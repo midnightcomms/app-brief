@@ -1,7 +1,7 @@
 title: Atera DNS Presence
 id: 2c5ea8e3-8576-54c0-8cda-fb348babff83
-description: Finds DNS lookups associated with Atera; correlate with the agent process
-  before attribution.
+description: Finds DNS lookups for documented Atera destinations; corroborate with
+  browser history and account records.
 status: experimental
 author: AppBrief
 date: '2026-12-05'

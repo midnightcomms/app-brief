@@ -1,7 +1,7 @@
 title: TeamViewer DNS Presence
 id: b08ed031-dd27-5428-9ba7-4bf0571dd80e
-description: Finds DNS lookups associated with TeamViewer; correlate with the agent
-  process before attribution.
+description: Finds DNS lookups for documented TeamViewer destinations; corroborate
+  with browser history and account records.
 status: experimental
 author: AppBrief
 date: '2026-12-05'

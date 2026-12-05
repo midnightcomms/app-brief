@@ -1,7 +1,7 @@
 title: Datto RMM DNS Presence
 id: d241ffb6-74b1-50c8-ba2a-4ef900c56967
-description: Finds DNS lookups associated with Datto RMM; correlate with the agent
-  process before attribution.
+description: Finds DNS lookups for documented Datto RMM destinations; corroborate
+  with browser history and account records.
 status: experimental
 author: AppBrief
 date: '2026-12-05'
