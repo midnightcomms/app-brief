@@ -1,0 +1,22 @@
+title: Datto RMM Agent Process Presence
+id: 5bcd4f16-0564-5ccd-be0a-c08b032f50d7
+description: Finds Windows processes associated with Datto RMM for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AllowListRequirements.htm
+falsepositives:
+- Authorized administrative deployment; verify against the organization's approved
+  RMM inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \CagService.exe
+    - \AEMAgent.exe
+  condition: selection

@@ -1,0 +1,7 @@
+_site/
+schema/current.json
+__pycache__/
+*.pyc
+.venv/
+tools/KqlLint/bin/
+tools/KqlLint/obj/

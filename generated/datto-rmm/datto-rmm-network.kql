@@ -1,0 +1,9 @@
+// Application: Datto RMM
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("CagService.exe", "AEMAgent.exe")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where RemoteHost endswith ".centrastage.net" or RemoteHost endswith ".rmm.datto.com"
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

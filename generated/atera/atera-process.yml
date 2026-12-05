@@ -1,0 +1,22 @@
+title: Atera Agent Process Presence
+id: 32c91088-b1da-554f-adf3-b066be4e8e0c
+description: Finds Windows processes associated with Atera for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://support.atera.com/hc/en-us/articles/215955967-Troubleshoot-Atera-s-Windows-agent
+- https://support.atera.com/hc/en-us/articles/360015461139-Firewall-settings-for-Atera-s-integrations
+falsepositives:
+- Authorized administrative deployment; verify against the organization's approved
+  RMM inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \AteraAgent.exe
+  condition: selection

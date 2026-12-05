@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AppBrief">
+  <rect width="64" height="64" rx="14" fill="#172337"/>
+  <path d="M13 46 26 17h8l13 29h-8l-3-7H24l-3 7zm14-14h6l-3-8z" fill="#72dfc1"/>
+  <path d="M48 18h5v28h-5z" fill="#73d4ff"/>
+</svg>

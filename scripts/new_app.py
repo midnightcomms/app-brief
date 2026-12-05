@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Create a reviewable Markdown intake draft from an app name or base domain."""
+
+from __future__ import annotations
+
+import argparse
+import re
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+DOMAIN = re.compile(r"^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$")
+
+
+def main() -> None:
+    cli = argparse.ArgumentParser()
+    group = cli.add_mutually_exclusive_group(required=True)
+    group.add_argument("--domain", help="Vendor base domain, for example example.com")
+    group.add_argument("--name", help="Application or vendor name")
+    cli.add_argument("--category", required=True, help="Catalog category, for example rmm")
+    cli.add_argument("--website", help="Required for a name-only intake")
+    args = cli.parse_args()
+    if args.domain and not DOMAIN.fullmatch(args.domain.lower()):
+        cli.error("--domain must be a base DNS domain")
+    if args.name and not args.website:
+        cli.error("--website is required with --name")
+    website = args.website or f"https://{args.domain.lower()}/"
+    if not website.startswith("https://"):
+        cli.error("website must use HTTPS")
+    title = args.name or args.domain.split(".")[0].title()
+    slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+    category = re.sub(r"[^a-z0-9-]+", "-", args.category.lower()).strip("-")
+    if not slug or not category:
+        cli.error("name and category need letters or numbers")
+    dest = ROOT / "drafts" / f"{slug}.md"
+    if dest.exists() or (ROOT / "apps" / dest.name).exists():
+        cli.error(f"profile already exists: {dest.name}")
+    meta = {"title": title, "slug": slug, "category": category, "website": website,
+            "status": "draft", "indicators": {"binaries": [], "paths": [], "domains": []}}
+    body = f"""# {title}
+
+## Application brief
+
+Add a sourced description of the product and its management capabilities.
+
+## Endpoint footprint
+
+Add vendor-documented binary names and installation paths to front matter. Record version, platform, and exceptions here.
+
+## Network telemetry
+
+Add documented agent destinations to front matter. Set `detect: false` on console, download, or ambiguous domains.
+
+## Signing certificates
+
+Add a sourced signer subject or record that none is established. The generated signing hunt will inspect observed certificates.
+
+## Company and iconography
+
+Add publisher, parent company if applicable, and a source for the current logo or brand guide. Link to assets rather than copying them.
+
+## Analyst notes
+
+Explain likely benign uses, false positives, and what corroborating evidence is needed.
+
+## Sources
+
+- [Vendor website]({website})
+"""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text("---\n" + yaml.safe_dump(meta, sort_keys=False) + "---\n\n" + body, encoding="utf-8")
+    print(f"Created {dest}. Review evidence, complete required metadata, then move to apps/.")
+
+
+if __name__ == "__main__":
+    main()

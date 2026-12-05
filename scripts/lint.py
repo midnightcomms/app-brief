@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Fail publication on unsourced profiles, stale detections, or schema drift."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+from catalog import GENERATED, ROOT, expected_files, profiles, read_markdown
+from schema_check import REQUIRED
+
+KQL_WORDS = {"where", "ago", "in", "and", "or", "join", "kind", "leftouter", "on",
+             "project", "extend", "startswith", "endswith", "contains", "iff",
+             "tostring", "parse_url", "isnotempty", "Host"}
+
+
+def kql_field_errors(name: str, content: str, schema: dict) -> list[str]:
+    """Check identifiers in our deliberately small generated KQL dialect."""
+    code = "\n".join(line for line in content.splitlines() if not line.lstrip().startswith("//"))
+    code = re.sub(r'"(?:\\.|[^"\\])*"', '""', code)
+    code = re.sub(r"\b\d+[a-zA-Z]+\b", "", code)
+    tables = set(re.findall(r"(?m)^\s*(Device[A-Za-z]+)\s*$", code))
+    tables |= set(re.findall(r"\(\s*(Device[A-Za-z]+)\s*\n", code))
+    if not tables or tables - set(schema.get("columns", {})):
+        return [f"{name}: unknown Defender table: {', '.join(sorted(tables - set(schema.get('columns', {}))))}"]
+    columns = set().union(*(schema["columns"][table] for table in tables))
+    aliases = set(re.findall(r"\|\s*extend\s+([A-Za-z_][A-Za-z0-9_]*)\s*=", code))
+    tokens = set(re.findall(r"\b[A-Za-z_][A-Za-z0-9_]*\b", code))
+    unknown = tokens - tables - columns - aliases - KQL_WORDS
+    return [f"{name}: fields or operators absent from Microsoft schema: {', '.join(sorted(unknown))}"] if unknown else []
+
+
+def lint(schema_path: Path, allow_fixture: bool = False) -> list[str]:
+    errors: list[str] = []
+    schema: dict = {}
+    try:
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        for table, required in REQUIRED.items():
+            missing = required - set(schema["columns"][table])
+            if missing:
+                errors.append(f"schema: {table} is missing {', '.join(sorted(missing))}")
+        if not schema.get("checked_at") or schema.get("source") != "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables":
+            errors.append("schema: missing Microsoft Learn check provenance")
+        if schema.get("fixture") and not allow_fixture:
+            errors.append("schema: fixture cannot gate publication")
+        if not schema.get("fixture"):
+            age = datetime.now(timezone.utc) - datetime.fromisoformat(schema["checked_at"])
+            if age.total_seconds() < -300 or age.total_seconds() > 86400:
+                errors.append("schema: live check must be from the last 24 hours")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        errors.append(f"schema: {exc}")
+
+    for path in ROOT.rglob("*.md"):
+        if any(x in path.parts for x in ("_site", ".git", ".venv", "node_modules")):
+            continue
+        try:
+            read_markdown(path)
+        except (OSError, ValueError, yaml.YAMLError) as exc:
+            errors.append(str(exc))
+
+    try:
+        found = profiles()
+        if not found:
+            errors.append("apps: no profiles")
+        expected = {name: data for meta, _ in found for name, data in expected_files(meta).items()}
+        actual = {str(p.relative_to(GENERATED)): p.read_text(encoding="utf-8") for p in GENERATED.rglob("*") if p.is_file()}
+        for name in sorted(expected.keys() - actual.keys()):
+            errors.append(f"generated: missing {name}")
+        for name in sorted(actual.keys() - expected.keys()):
+            errors.append(f"generated: unexpected {name}")
+        for name in sorted(expected.keys() & actual.keys()):
+            if expected[name] != actual[name]:
+                errors.append(f"generated: stale or modified {name}")
+        for name, content in actual.items():
+            if name.endswith(".yml"):
+                rule = yaml.safe_load(content)
+                try:
+                    uuid.UUID(rule["id"])
+                    if not all(rule.get(k) for k in ("title", "logsource", "detection", "references", "level")):
+                        errors.append(f"{name}: incomplete Sigma rule")
+                    if not rule["detection"].get("condition"):
+                        errors.append(f"{name}: missing Sigma condition")
+                except (KeyError, ValueError, TypeError):
+                    errors.append(f"{name}: invalid Sigma rule")
+            elif name.endswith(".kql"):
+                if not content.endswith("\n") or "| where Timestamp > ago(30d)" not in content:
+                    errors.append(f"{name}: missing bounded time window")
+                if "DeviceProcessEvents" not in content and "DeviceNetworkEvents" not in content:
+                    errors.append(f"{name}: unexpected KQL table")
+                if "columns" in schema:
+                    errors.extend(kql_field_errors(name, content, schema))
+            else:
+                errors.append(f"{name}: unsupported detection extension")
+    except (OSError, ValueError, yaml.YAMLError) as exc:
+        errors.append(f"catalog: {exc}")
+    return errors
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--schema", type=Path, default=ROOT / "schema" / "current.json")
+    cli.add_argument("--allow-fixture", action="store_true", help="Local tests only; never use for publishing")
+    args = cli.parse_args()
+    issues = lint(args.schema, args.allow_fixture)
+    for issue in issues:
+        print(f"ERROR: {issue}", file=sys.stderr)
+    if issues:
+        sys.exit(1)
+    print("Catalog, Markdown, schema fields, Sigma structure, and generated file integrity passed")

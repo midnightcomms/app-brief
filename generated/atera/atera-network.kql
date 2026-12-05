@@ -1,0 +1,9 @@
+// Application: Atera
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("AteraAgent.exe")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "agent-api.atera.com" or RemoteHost endswith ".agent-api.atera.com") or (RemoteHost =~ "agent-api-v2.atera.com" or RemoteHost endswith ".agent-api-v2.atera.com")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

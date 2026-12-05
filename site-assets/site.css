@@ -1,0 +1,32 @@
+:root { color-scheme: dark; font: 16px/1.55 system-ui, sans-serif; background: #0d1420; color: #e9edf4; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+a { color: #73d4ff; }
+a:hover, a:focus-visible { color: #b9ebff; }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1rem max(1.5rem, calc((100vw - 1100px)/2)); border-bottom: 1px solid #334155; }
+header span, footer { color: #aab8cd; font-size: .9rem; }
+.brand { font-size: 1.25rem; font-weight: 800; color: #fff; text-decoration: none; }
+main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+.hero { padding: 3rem 0 2rem; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.12; margin: .3rem 0; letter-spacing: -.035em; }
+.hero p:last-child { color: #b7c6d9; max-width: 55ch; }
+.eyebrow { color: #72dfc1; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; font-size: .72rem; }
+.controls { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+.controls label { display: grid; gap: .35rem; min-width: min(100%, 270px); font-weight: 650; }
+input, select { width: 100%; border: 1px solid #52647e; border-radius: .5rem; padding: .7rem .8rem; background: #151f30; color: #fff; font: inherit; }
+:focus-visible { outline: 2px solid #72dfc1; outline-offset: 3px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 1rem; }
+.card { display: grid; gap: .7rem; padding: 1.25rem; min-height: 175px; border: 1px solid #35445a; border-radius: .75rem; background: #172337; color: #e9edf4; text-decoration: none; }
+.card:hover, .card:focus-visible { border-color: #72dfc1; background: #1d2d43; color: #fff; }
+.card strong { font-size: 1.3rem; }
+.card span:last-child { color: #b7c6d9; }
+[hidden] { display: none !important; }
+.footnote { color: #aab8cd; margin-top: 2rem; font-size: .85rem; }
+article { max-width: 78ch; }
+article h1 { font-size: 2.6rem; line-height: 1.15; }
+article h2 { margin-top: 2.5rem; border-bottom: 1px solid #35445a; padding-bottom: .3rem; }
+article p, article li { color: #d3dce8; }
+article code { background: #25334a; border-radius: .25rem; padding: .1rem .3rem; overflow-wrap: anywhere; }
+article a { overflow-wrap: anywhere; }
+footer { border-top: 1px solid #334155; padding: 1.5rem; text-align: center; }
+@media (max-width: 600px) { header { display: grid; } .hero { padding-top: 1rem; } }

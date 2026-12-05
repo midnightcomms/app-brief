@@ -1,0 +1,22 @@
+title: Datto RMM DNS Presence
+id: d241ffb6-74b1-50c8-ba2a-4ef900c56967
+description: Finds DNS lookups associated with Datto RMM; correlate with the agent
+  process before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AllowListRequirements.htm
+falsepositives:
+- Authorized administrative deployment; verify against the organization's approved
+  RMM inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_subdomain:
+    QueryName|endswith:
+    - .centrastage.net
+    - .rmm.datto.com
+  condition: selection_subdomain

@@ -1,0 +1,23 @@
+title: TeamViewer DNS Presence
+id: b08ed031-dd27-5428-9ba7-4bf0571dd80e
+description: Finds DNS lookups associated with TeamViewer; correlate with the agent
+  process before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://dl.teamviewer.com/docs/en/TeamViewer_Tensor_SetupGuide_ScriptSolution.pdf
+- https://static.teamviewer.com/resources/2022/05/Remote-Management-User-Guide_v11-01-2205.pdf
+- https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/troubleshooting/ports-used-by-teamviewer/
+falsepositives:
+- Authorized administrative deployment; verify against the organization's approved
+  RMM inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_subdomain:
+    QueryName|endswith:
+    - .teamviewer.com
+  condition: selection_subdomain
