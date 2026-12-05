@@ -13,7 +13,7 @@ from pathlib import Path
 
 import yaml
 
-from catalog import GENERATED, ROOT, expected_files, profiles, read_markdown
+from catalog import GENERATED, ROOT, expected_files, profiles, publisher_facts, read_markdown
 from schema_check import REQUIRED
 
 KQL_WORDS = {"where", "ago", "in", "and", "or", "join", "kind", "leftouter", "on",
@@ -103,6 +103,9 @@ def lint(schema_path: Path, allow_fixture: bool = False) -> list[str]:
         found = profiles()
         if not found:
             errors.append("apps: no profiles")
+        publishers = publisher_facts()
+        for vendor in sorted({meta["vendor"] for meta, _ in found} - publishers.keys()):
+            errors.append(f"publisher facts: missing {vendor}")
         expected = {name: data for meta, _ in found for name, data in expected_files(meta).items()}
         actual = {str(p.relative_to(GENERATED)): p.read_text(encoding="utf-8") for p in GENERATED.rglob("*") if p.is_file()}
         for name in sorted(expected.keys() - actual.keys()):

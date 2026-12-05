@@ -2,11 +2,12 @@
   "use strict";
   const search = document.getElementById("search");
   const category = document.getElementById("category");
+  const intelOnly = document.getElementById("intel-only");
   const grid = document.getElementById("cards");
   const count = document.getElementById("count");
   const pagination = document.getElementById("pagination");
   const suggestions = document.getElementById("suggestions");
-  if (!search || !category || !grid || !count || !pagination || !suggestions) return;
+  if (!search || !category || !intelOnly || !grid || !count || !pagination || !suggestions) return;
 
   const cards = [...grid.querySelectorAll(".card")];
   const pageSize = 18;
@@ -149,7 +150,8 @@
     const term = normalize(search.value);
     const selected = category.value;
     const ranked = cards.map((card) => ({ card, rank: score(card, term) }))
-      .filter(({ card, rank }) => rank && (!selected || card.dataset.category === selected));
+      .filter(({ card, rank }) => rank && (!selected || card.dataset.category === selected)
+        && (!intelOnly.checked || card.dataset.threatIntel === "true"));
     ranked.sort((a, b) => b.rank - a.rank ||
       (a.card.dataset.title || "").localeCompare(b.card.dataset.title || ""));
     matches = ranked.map(({ card }) => card);
@@ -173,6 +175,7 @@
     }
   });
   category.addEventListener("change", update);
+  intelOnly.addEventListener("change", update);
   document.addEventListener("pointerdown", (event) => {
     if (!event.target.closest(".search-shell")) hideSuggestions();
   });

@@ -3,11 +3,11 @@ title: Adot
 slug: adot
 category: ai-tools
 presence_mode: web
-summary: an AI answer and search service that synthesizes responses from web content.
-vendor: Adot
+summary: SK Telecom's AI assistant for search, notes, and model-assisted answers.
+vendor: SK Telecom
 website: https://adot.ai/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T22:27:31Z'
 supported_os:
 - name: Browser-based access
   scope: Web service; access depends on a supported browser and device. This profile does not assert a native client on any operating system.
@@ -27,7 +27,7 @@ recent_research: []
 
 ## Application brief
 
-**Adot** is an AI answer and search service that synthesizes responses from web content. The reviewed [product site](https://adot.ai/) is the source for its current product positioning. This profile covers browser access to the service; native clients and API integrations need separate evidence before they can be attributed at the endpoint.
+**A.Dot (Adot)** is SK Telecom's AI assistant for search, notes, and model-assisted answers. [SK Telecom identifies `adot.ai` as its PC web service](https://news.sktelecom.com/207937). This profile covers browser access to the service; native clients and API integrations need separate evidence before they can be attributed at the endpoint.
 
 ## Endpoint footprint
 
@@ -43,7 +43,7 @@ No native executable is attributed in this web-access profile, so there is no se
 
 ## Company and iconography
 
-The service is presented under the **Adot** brand. The [official product site](https://adot.ai/) is the current reference for product naming, logo, and visual identity. Confirm the contracting legal entity, service operator, subprocessors, and any reseller before procurement; no logo asset is redistributed here.
+The service is presented under the **A.Dot / Adot** brand and is operated by **SK Telecom Co., Ltd.** [SK Telecom's announcement](https://news.sktelecom.com/207937) connects the web domain with its AI assistant. Use the [official product site](https://adot.ai/) for current iconography. SK Telecom's [financial report](https://www.sktelecom.com/img/eng/audit/20250311/FY2024_Audit_Report%28Consolidated%29.pdf#page=15) records its 1984 incorporation in South Korea. Confirm the contracting entity, subprocessors, and regional data handling before procurement; no logo asset is redistributed here.
 
 ## Analyst notes
 

@@ -108,6 +108,12 @@ class LintGateTest(unittest.TestCase):
         path.write_text(original.replace("published_utc: '2026-11-05'", "published_utc: '2027-11-05'"), encoding="utf-8")
         self.assertIn("future", self.run_lint("--allow-fixture").stderr)
 
+    def test_missing_publisher_facts_are_rejected(self):
+        path = self.root / "data" / "publisher_facts.yml"
+        path.write_text("\n".join(line for line in path.read_text(encoding="utf-8").splitlines()
+                                  if not line.startswith("Acronis: ")) + "\n", encoding="utf-8")
+        self.assertIn("publisher facts: missing Acronis", self.run_lint("--allow-fixture").stderr)
+
     def test_web_profile_uses_domain_without_browser_process_attribution(self):
         folder = self.root / "generated" / "ai-tools" / "chatgpt"
         kql = (folder / "chatgpt-web-presence.kql").read_text(encoding="utf-8")
@@ -125,7 +131,8 @@ class LintGateTest(unittest.TestCase):
     def test_site_displays_detection_code_and_sourced_inventory(self):
         script = """import sys
 sys.path.insert(0, 'scripts')
-from catalog import ROOT, build
+from catalog import ROOT, build, profiles, recent_research
+from datetime import datetime, timezone
 import catalog
 catalog.SITE = ROOT / '_site'
 catalog.subprocess.run = lambda *args, **kwargs: None
@@ -150,6 +157,7 @@ assert 'X · @midnight_comms' in page
 assert 'https://github.com/midnightcomms' in page
 assert 'Application name' in page and 'Base domain' in page
 assert 'Publisher founded' in page and 'Country of origin' in page
+assert 'Publisher or project' in page and 'Israel' in page
 assert 'Threat intelligence and security research' in page
 chatgpt = (ROOT / '_site/apps/chatgpt/index.html').read_text(encoding='utf-8')
 assert 'ChatGPT Lockdown Mode Bypass' in chatgpt
@@ -158,8 +166,18 @@ seven_zip = (ROOT / '_site/apps/seven-zip/index.html').read_text(encoding='utf-8
 assert 'macOS process names' in seven_zip and 'Linux process names' in seven_zip
 assert '/usr/lib/7zip/' in seven_zip and '7zz.exe' in seven_zip
 assert 'First Party' in seven_zip and 'Third Party' in seven_zip
+assert 'Project started' in seven_zip and 'Russia' in seven_zip
 index = (ROOT / '_site/index.html').read_text(encoding='utf-8')
 assert 'id="suggestions"' in index and 'id="pagination"' in index
+assert 'id="intel-only"' in index
+expected_intel = sum(bool(recent_research(meta, datetime.now(timezone.utc).date())) for meta, _ in profiles())
+assert index.count('data-threat-intel="true"') == expected_intel
+assert index.count('class="intel-badge"') == expected_intel
+assert 'data-threat-intel="false"' in index
+assert ('class="intel-badge"' in chatgpt) == bool(recent_research(next(meta for meta, _ in profiles() if meta['slug'] == 'chatgpt'), datetime.now(timezone.utc).date()))
+assert 'class="intel-badge"' not in seven_zip
+adot = (ROOT / '_site/apps/adot/index.html').read_text(encoding='utf-8')
+assert 'SK Telecom' in adot and '1984' in adot and 'South Korea' in adot
 """
         result = subprocess.run([sys.executable, "-c", script], cwd=self.root,
                                 capture_output=True, text=True)

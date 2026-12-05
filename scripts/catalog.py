@@ -447,7 +447,12 @@ def publisher_facts() -> dict:
                 or not isinstance(item.get("year"), int) or not 1800 <= item["year"] <= date.today().year
                 or not isinstance(item.get("country"), str) or not item["country"].strip()
                 or not isinstance(item.get("source"), str) or not item["source"].startswith("https://")
-                or item.get("source_party") not in ("first-party", "third-party")):
+                or item.get("source_party") not in ("first-party", "third-party")
+                or item.get("fact_scope", "organization") not in ("organization", "project", "product")
+                or ("entity" in item and (not isinstance(item["entity"], str) or not item["entity"].strip()))
+                or ("country_source" in item and (not isinstance(item["country_source"], str)
+                    or not item["country_source"].startswith("https://")))
+                or ("country_source_party" in item and item["country_source_party"] not in ("first-party", "third-party"))):
             raise ValueError(f"invalid publisher facts for {name}")
     return facts
 
@@ -481,22 +486,40 @@ def profile_facts(meta: dict, publishers: dict) -> str:
         source = html.escape(company["source"], quote=True)
         badge = f' <span class="source-party {company["source_party"]}">{company["source_party"].replace("-", " ").title()}</span>'
         founded = f'<a href="{source}">{company["year"]}</a>{badge}'
-        origin = f'<a href="{source}">{html.escape(company["country"])}</a>{badge}'
+        country_source = html.escape(company.get("country_source", company["source"]), quote=True)
+        country_party = company.get("country_source_party", company["source_party"])
+        country_badge = f' <span class="source-party {country_party}">{country_party.replace("-", " ").title()}</span>'
+        origin = f'<a href="{country_source}">{html.escape(company["country"])}</a>{country_badge}'
+        founded_label = {"organization": "Publisher founded", "project": "Project started", "product": "Product launched"}[company.get("fact_scope", "organization")]
+        entity = company.get("entity", meta["vendor"])
     else:
         founded = origin = '<span class="unverified">Not verified</span>'
+        founded_label = "Publisher founded"
+        entity = meta["vendor"]
     domain = html.escape(base_domain(meta["website"]))
     website = html.escape(meta["website"], quote=True)
     facts = (("Application name", html.escape(meta["title"])),
              ("Base domain", f'<a href="{website}"><code>{domain}</code></a>'),
-             ("Publisher founded", founded),
+             ("Publisher or project", html.escape(entity)),
+             (founded_label, founded),
              ("Country of origin", origin))
     return '<dl class="profile-facts">' + ''.join(f'<div><dt>{label}</dt><dd>{value}</dd></div>' for label, value in facts) + '</dl>'
 
 
-def research_panel(meta: dict) -> str:
-    cutoff = datetime.now(timezone.utc).date() - timedelta(days=90)
-    recent = [item for item in meta.get("recent_research", [])
-              if date.fromisoformat(item["published_utc"]) >= cutoff]
+def recent_research(meta: dict, as_of: date) -> list[dict]:
+    cutoff = as_of - timedelta(days=90)
+    return [item for item in meta.get("recent_research", [])
+            if cutoff <= date.fromisoformat(item["published_utc"]) <= as_of]
+
+
+def threat_intel_badge(count: int) -> str:
+    if not count:
+        return ""
+    label = f"Threat intel · {count}"
+    return f'<span class="intel-badge" title="{count} linked research item{"s" if count != 1 else ""} from the last 90 days">{label}</span>'
+
+
+def research_panel(recent: list[dict]) -> str:
     if not recent:
         content = '<p>No reviewed security or threat research is linked to this profile for the past 90 days. This is not an exhaustive claim about public reporting.</p>'
     else:
@@ -564,6 +587,8 @@ def build() -> None:
     shutil.copytree(ROOT / "site-assets", SITE / "assets")
     cards = []
     categories = sorted({m["category"] for m, _ in found})
+    as_of = datetime.now(timezone.utc).date()
+    intel_count = 0
     for meta, body in found:
         slug = meta["slug"]
         downloads = expected_files(meta)
@@ -577,9 +602,12 @@ def build() -> None:
             inventory += indicator_table(platform_items.get("paths", []), f"{platform} executable paths and folders", meta)
         inventory += certificate_table(indicators["certificates"], meta, bool(indicators["binaries"])) + '</section>'
         updated = html.escape(meta["updated_utc"])
+        research = recent_research(meta, as_of)
+        intel_count += bool(research)
+        badge = threat_intel_badge(len(research))
         article_body = re.sub(r"\n## Threat intelligence and security research\n[\s\S]*$", "", body)
         article_body = re.sub(r"^\s*# [^\n]+\n", "", article_body, count=1)
-        article = f'<p class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</p><h1 class="profile-title">{html.escape(meta["title"])}</h1><p class="updated"><time datetime="{updated}">Last updated {updated} (UTC)</time></p>{profile_facts(meta, publishers)}<article>{MD.render(article_body)}</article>{research_panel(meta)}{os_table(meta["supported_os"], meta)}{inventory}{detection_previews(downloads)}'
+        article = f'<p class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</p><h1 class="profile-title">{html.escape(meta["title"])}</h1><div class="profile-meta"><p class="updated"><time datetime="{updated}">Last updated {updated} (UTC)</time></p>{badge}</div>{profile_facts(meta, publishers)}<article>{MD.render(article_body)}</article>{research_panel(research)}{os_table(meta["supported_os"], meta)}{inventory}{detection_previews(downloads)}'
         dest = SITE / "apps" / slug
         dest.mkdir()
         (dest / "index.html").write_text(page(meta["title"], article, "../../"), encoding="utf-8")
@@ -588,9 +616,9 @@ def build() -> None:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
         search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *[x["name"] for x in meta["supported_os"]], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["value"] for inventory in meta.get("platform_indicators", {}).values() for kind in ("processes", "paths") for x in inventory.get(kind, [])], *[x["subject"] for x in indicators["certificates"]]])
-        cards.append(f'<a class="card" href="apps/{slug}/index.html" data-category="{html.escape(meta["category"])}" data-title="{html.escape(meta["title"], quote=True)}" data-vendor="{html.escape(meta["vendor"], quote=True)}" data-search="{html.escape(search_text.lower(), quote=True)}"><span class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</span><strong>{html.escape(meta["title"])}</strong><span>{html.escape(meta["summary"])}</span><small>Updated {updated} UTC</small></a>')
+        cards.append(f'<a class="card" href="apps/{slug}/index.html" data-category="{html.escape(meta["category"])}" data-title="{html.escape(meta["title"], quote=True)}" data-vendor="{html.escape(meta["vendor"], quote=True)}" data-threat-intel="{str(bool(research)).lower()}" data-search="{html.escape(search_text.lower(), quote=True)}"><div class="card-top"><span class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</span>{badge}</div><strong>{html.escape(meta["title"])}</strong><span>{html.escape(meta["summary"])}</span><small>Updated {updated} UTC</small></a>')
     options = "".join(f'<option value="{html.escape(c)}">{html.escape(c.upper())}</option>' for c in categories)
-    home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1>Know what is on the network.</h1><p>Source-linked application briefs, business context, and ready-to-review presence hunts.</p></section><section class="controls"><div class="search-control"><label for="search">Search applications</label><div class="search-shell"><input id="search" type="search" placeholder="Try ChatGPT, remote access, or a domain" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"><div id="suggestions" class="suggestions" role="listbox" hidden></div></div><p class="field-hint">Suggestions appear as you type. Use arrow keys and Enter to open a brief.</p></div><div class="filter-control"><label for="category">Category</label><select id="category"><option value="">All categories</option>{options}</select></div></section><p id="count" class="result-count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><nav id="pagination" class="pagination" aria-label="Application pages"></nav><p class="footnote">{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation. <a href="https://github.com/midnightcomms/app-brief/blob/main/docs/selection-methodology.md">Selection methodology</a></p>'
+    home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1>Know what is on the network.</h1><p>Source-linked application briefs, business context, and ready-to-review presence hunts.</p></section><section class="controls"><div class="search-control"><label for="search">Search applications</label><div class="search-shell"><input id="search" type="search" placeholder="Try ChatGPT, remote access, or a domain" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"><div id="suggestions" class="suggestions" role="listbox" hidden></div></div><p class="field-hint">Suggestions appear as you type. Use arrow keys and Enter to open a brief.</p></div><div class="filter-control"><label for="category">Category</label><select id="category"><option value="">All categories</option>{options}</select></div><div class="intel-filter"><label for="intel-only">Threat intelligence</label><label class="intel-toggle" for="intel-only"><input id="intel-only" type="checkbox"><span>Findings only</span></label><p class="field-hint">{intel_count} briefs with linked research from the last 90 days.</p></div></section><p id="count" class="result-count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><nav id="pagination" class="pagination" aria-label="Application pages"></nav><p class="footnote">{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation. <a href="https://github.com/midnightcomms/app-brief/blob/main/docs/selection-methodology.md">Selection methodology</a></p>'
     (SITE / "index.html").write_text(page("Catalog", home, "", search=True), encoding="utf-8")
     shutil.copy2(ROOT / "schema" / "current.json", SITE / "schema-provenance.json")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
