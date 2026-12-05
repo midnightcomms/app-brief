@@ -7,6 +7,7 @@ import argparse
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 import yaml
 
@@ -21,6 +22,7 @@ def main() -> None:
     group.add_argument("--name", help="Application or vendor name")
     cli.add_argument("--category", required=True, help="Catalog category, for example rmm")
     cli.add_argument("--website", help="Required for a name-only intake")
+    cli.add_argument("--web", action="store_true", help="Draft a browser-only service profile")
     args = cli.parse_args()
     if args.domain and not DOMAIN.fullmatch(args.domain.lower()):
         cli.error("--domain must be a base DNS domain")
@@ -42,6 +44,16 @@ def main() -> None:
             "updated": now.date().isoformat(), "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "supported_os": [],
             "status": "draft", "indicators": {"binaries": [], "paths": [], "domains": [], "certificates": []}}
+    if args.web:
+        host = urlparse(website).hostname
+        if not host or not DOMAIN.fullmatch(host.lower()):
+            cli.error("--web requires an HTTPS website with a DNS hostname")
+        meta["presence_mode"] = "web"
+        meta["supported_os"] = [{"name": "Browser-based access", "scope": "Confirm supported browsers and devices before publication.", "source": website}]
+        meta["indicators"]["domains"] = [{"value": host.lower(), "role": "Official web entry point; verify before publication", "source": website}]
+    footprint_note = "Document native client binaries only when supported by product-specific evidence. Shared browsers do not identify an installed web service." if args.web else "Add vendor-documented binary names and installation paths to front matter. Record version, platform, and exceptions here."
+    network_note = "Verify the exact web entry hostname and document its limits; it is not a complete backend allowlist." if args.web else "Add documented agent destinations to front matter. Set `detect: false` on console, download, or ambiguous domains."
+    signing_note = "No local signing certificate can be assigned to browser access; document separately verified native clients if present." if args.web else "Add a sourced signer subject or record that none is established. The generated signing hunt will inspect observed certificates."
     body = f"""# {title}
 
 ## Application brief
@@ -50,7 +62,7 @@ Add a sourced description of the product and its management capabilities.
 
 ## Endpoint footprint
 
-Add vendor-documented binary names and installation paths to front matter. Record version, platform, and exceptions here.
+{footprint_note}
 
 ## Operating system support
 
@@ -58,11 +70,11 @@ Add each supported operating system under `supported_os` in front matter with it
 
 ## Network telemetry
 
-Add documented agent destinations to front matter. Set `detect: false` on console, download, or ambiguous domains.
+{network_note}
 
 ## Signing certificates
 
-Add a sourced signer subject or record that none is established. The generated signing hunt will inspect observed certificates.
+{signing_note}
 
 ## Company and iconography
 

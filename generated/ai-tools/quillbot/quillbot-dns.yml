@@ -1,0 +1,21 @@
+title: QuillBot DNS Presence
+id: 64f4c5e9-3ef2-5764-8fb0-a58e599e8edb
+description: Finds DNS lookups for documented QuillBot destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://quillbot.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - quillbot.com
+  condition: selection_exact

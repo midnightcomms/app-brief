@@ -1,0 +1,21 @@
+title: Qwen DNS Presence
+id: 9230122c-31d5-5bf1-a037-36479ae4fb5a
+description: Finds DNS lookups for documented Qwen destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://qwen.ai/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - qwen.ai
+  condition: selection_exact

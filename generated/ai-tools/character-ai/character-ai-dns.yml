@@ -1,0 +1,21 @@
+title: Character.AI DNS Presence
+id: 21cc2d85-4f12-5ee1-81b3-614d38771984
+description: Finds DNS lookups for documented Character.AI destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://character.ai/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - character.ai
+  condition: selection_exact

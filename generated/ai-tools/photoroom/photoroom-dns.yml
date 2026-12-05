@@ -1,0 +1,21 @@
+title: Photoroom DNS Presence
+id: c7bd8532-c5bb-5ba8-bb18-7ab5d6428316
+description: Finds DNS lookups for documented Photoroom destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://www.photoroom.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - www.photoroom.com
+  condition: selection_exact

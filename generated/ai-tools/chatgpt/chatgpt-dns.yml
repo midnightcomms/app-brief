@@ -1,0 +1,21 @@
+title: ChatGPT DNS Presence
+id: 7f19afcc-73d8-5471-a405-c4b4e4991f7f
+description: Finds DNS lookups for documented ChatGPT destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://chatgpt.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - chatgpt.com
+  condition: selection_exact

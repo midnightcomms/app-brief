@@ -1,0 +1,21 @@
+title: OpenRouter DNS Presence
+id: 56aea376-5567-5c87-bbef-0ef846ad6819
+description: Finds DNS lookups for documented OpenRouter destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://openrouter.ai/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - openrouter.ai
+  condition: selection_exact

@@ -1,0 +1,21 @@
+title: Replit DNS Presence
+id: 3fb76a56-4703-5fd9-85e0-ffc0fae53dea
+description: Finds DNS lookups for documented Replit destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://replit.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - replit.com
+  condition: selection_exact

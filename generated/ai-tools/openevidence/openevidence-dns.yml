@@ -1,0 +1,21 @@
+title: OpenEvidence DNS Presence
+id: 522c1f83-abc7-5cee-94fc-47a5cee24ff6
+description: Finds DNS lookups for documented OpenEvidence destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://www.openevidence.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - www.openevidence.com
+  condition: selection_exact

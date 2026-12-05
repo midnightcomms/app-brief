@@ -1,0 +1,21 @@
+title: Gemini DNS Presence
+id: 8dd48809-8156-59fc-807d-17b50bb0fc01
+description: Finds DNS lookups for documented Gemini destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://gemini.google.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - gemini.google.com
+  condition: selection_exact

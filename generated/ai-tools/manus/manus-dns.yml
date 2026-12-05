@@ -1,0 +1,21 @@
+title: Manus DNS Presence
+id: 0acf5734-b737-5428-ad63-e67402cd5a8d
+description: Finds DNS lookups for documented Manus destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://manus.im/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - manus.im
+  condition: selection_exact

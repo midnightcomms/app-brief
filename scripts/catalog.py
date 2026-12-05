@@ -81,8 +81,17 @@ def validate_profile(path: Path, meta: dict) -> None:
     indicators = meta.get("indicators")
     if not isinstance(indicators, dict):
         raise ValueError(f"{path}: indicators mapping is required")
-    if not indicators.get("binaries"):
-        raise ValueError(f"{path}: at least one sourced executable is required")
+    mode = meta.get("presence_mode", "endpoint")
+    if mode not in ("endpoint", "web"):
+        raise ValueError(f"{path}: presence_mode must be endpoint or web")
+    if mode == "endpoint" and not indicators.get("binaries"):
+        raise ValueError(f"{path}: endpoint profile requires a sourced executable")
+    if mode == "web" and (indicators.get("binaries") or indicators.get("paths") or not indicators.get("domains")):
+        raise ValueError(f"{path}: web profile requires domains and no Windows binaries or paths")
+    if mode == "web" and (not isinstance(indicators["domains"], list)
+                          or not any(isinstance(x, dict) and x.get("detect", True) for x in indicators["domains"])
+                          or any(not isinstance(x, dict) or str(x.get("value", "")).startswith("*.") for x in indicators["domains"])):
+        raise ValueError(f"{path}: web profile requires a detected exact hostname")
     for kind in ("binaries", "paths", "domains"):
         items = indicators.get(kind, [])
         if not isinstance(items, list):
@@ -155,10 +164,16 @@ def kql(meta: dict) -> dict[str, str]:
     names = [x["value"] for x in detected(meta, "binaries")]
     paths = [x["value"] for x in detected(meta, "paths")]
     domains = [x["value"] for x in detected(meta, "domains")]
-    if not names:
-        return {}
-    name_list = ", ".join(map(q, names))
     prefix = f"// Application: {meta['title']}\n// Category: {meta['category']}\n// Purpose: presence hunting, not a maliciousness verdict\n"
+    if not names:
+        host_list = ", ".join(map(q, domains))
+        return {f"{slug}-web-presence.kql": prefix +
+            "// Browser destination lead; shared browsers do not prove an installed application.\n"
+            "DeviceNetworkEvents\n| where Timestamp > ago(30d)\n"
+            "| extend RemoteHost = iff(RemoteUrl contains \"://\", tostring(parse_url(RemoteUrl).Host), RemoteUrl)\n"
+            f"| where RemoteHost in~ ({host_list})\n"
+            "| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType\n"}
+    name_list = ", ".join(map(q, names))
     out = {
         f"{slug}-process.kql": prefix +
         "DeviceProcessEvents\n| where Timestamp > ago(30d)\n"
@@ -201,7 +216,7 @@ def sigma(meta: dict) -> dict[str, str]:
         "author": "AppBrief",
         "date": meta["updated"],
         "references": sorted({x["source"] for kind in ("binaries", "domains") for x in meta["indicators"].get(kind, [])}),
-        "falsepositives": ["Authorized installation or use; verify against the organization's approved software inventory."],
+        "falsepositives": ["Ordinary website visit, preview, or authorized use; corroborate with account and browser records."] if meta.get("presence_mode") == "web" else ["Authorized installation or use; verify against the organization's approved software inventory."],
         "level": "informational",
     }
     if names:
@@ -249,7 +264,7 @@ def sigma(meta: dict) -> dict[str, str]:
         rule = {
             "title": f"{meta['title']} DNS Presence",
             "id": str(uuid.uuid5(NAMESPACE, slug + ":dns")),
-            "description": f"Finds DNS lookups associated with {meta['title']}; correlate with the agent process before attribution.",
+            "description": f"Finds DNS lookups for documented {meta['title']} destinations; corroborate with browser history and account records.",
             **common,
             "logsource": {"category": "dns_query", "product": "windows"},
             "detection": detection,
@@ -297,9 +312,10 @@ def indicator_table(items: list[dict], heading: str) -> str:
     return f'<section><h3>{heading}</h3><div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Role</th><th>Detection</th><th>Evidence</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>'
 
 
-def certificate_table(items: list[dict]) -> str:
+def certificate_table(items: list[dict], has_binary: bool = True) -> str:
     if not items:
-        return '<section><h3>Code-signing certificates</h3><p>No verified certificate subject, serial, and fingerprint are recorded for this profile. Run the signing KQL to inspect observed binaries.</p></section>'
+        note = 'Run the signing KQL to inspect observed binaries.' if has_binary else 'Browser-only access has no service-specific local signing certificate in this profile.'
+        return f'<section><h3>Code-signing certificates</h3><p>No verified certificate subject, serial, and fingerprint are recorded for this profile. {note}</p></section>'
     rows = []
     for cert in items:
         cells = [cert[key] for key in ("subject", "issuer", "serial", "valid_to", "sha256")]
@@ -315,7 +331,7 @@ def os_table(items: list[dict]) -> str:
         scope = html.escape(entry["scope"])
         source = html.escape(entry["source"], quote=True)
         rows.append(f'<tr><td><strong>{name}</strong></td><td>{scope}</td><td><a href="{source}">Vendor support matrix</a></td></tr>')
-    return '<section class="supported-os"><h2>Supported operating systems</h2><p>Support varies by product module, version, and device role. The Windows detection templates on this page do not cover other platforms.</p><div class="table-wrap"><table><thead><tr><th>Operating system</th><th>Supported scope</th><th>Evidence</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div></section>'
+    return '<section class="supported-os"><h2>Supported operating systems and access platforms</h2><p>Support varies by product module, version, and device role. Windows process templates, where present, do not cover other platforms.</p><div class="table-wrap"><table><thead><tr><th>Operating system or platform</th><th>Supported scope</th><th>Evidence</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div></section>'
 
 
 def detection_previews(downloads: dict[str, str]) -> str:
@@ -346,7 +362,7 @@ def build() -> None:
         inventory += indicator_table(indicators["binaries"], "Windows process names")
         inventory += indicator_table(indicators["paths"], "Windows folders")
         inventory += indicator_table(indicators["domains"], "Network destinations")
-        inventory += certificate_table(indicators["certificates"]) + '</section>'
+        inventory += certificate_table(indicators["certificates"], bool(indicators["binaries"])) + '</section>'
         updated = html.escape(meta["updated_utc"])
         article = f'<p class="eyebrow">{html.escape(meta["category"])}</p><p class="updated"><time datetime="{updated}">Last updated {updated} (UTC)</time></p><article>{MD.render(body)}</article>{os_table(meta["supported_os"])}{inventory}{detection_previews(downloads)}'
         dest = SITE / "apps" / slug
@@ -359,7 +375,7 @@ def build() -> None:
         search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *[x["name"] for x in meta["supported_os"]], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["subject"] for x in indicators["certificates"]]])
         cards.append(f'<a class="card" href="apps/{slug}/index.html" data-category="{html.escape(meta["category"])}" data-search="{html.escape(search_text.lower(), quote=True)}"><span class="eyebrow">{html.escape(meta["category"])}</span><strong>{html.escape(meta["title"])}</strong><span>{html.escape(meta["summary"])}</span><small>Updated {updated} UTC</small></a>')
     options = "".join(f'<option value="{html.escape(c)}">{html.escape(c.upper())}</option>' for c in categories)
-    home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1>Find the software behind the signal.</h1><p>Source-linked application briefs and downloadable presence hunts for defenders.</p></section><section class="controls"><label>Search <input id="search" type="search" placeholder="Name, vendor, OS, domain, binary"></label><label>Category <select id="category"><option value="">All categories</option>{options}</select></label></section><p id="count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><p class="footnote">50 widely used workplace applications in eight categories. This editorial selection is not a measured market-share ranking. <a href="https://github.com/midnightcomms/app-brief/blob/main/docs/selection-methodology.md">Selection methodology</a></p>'
+    home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1>Find the software behind the signal.</h1><p>Source-linked application briefs and downloadable presence hunts for defenders.</p></section><section class="controls"><label>Search <input id="search" type="search" placeholder="Name, vendor, OS, domain, binary"></label><label>Category <select id="category"><option value="">All categories</option>{options}</select></label></section><p id="count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><p class="footnote">{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation. <a href="https://github.com/midnightcomms/app-brief/blob/main/docs/selection-methodology.md">Selection methodology</a></p>'
     (SITE / "index.html").write_text(page("Catalog", home, "", search=True), encoding="utf-8")
     shutil.copy2(ROOT / "schema" / "current.json", SITE / "schema-provenance.json")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")

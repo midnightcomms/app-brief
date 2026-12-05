@@ -1,0 +1,21 @@
+title: Picsart DNS Presence
+id: e1a1baf8-0d9f-5ab4-bc37-68c3463a63e7
+description: Finds DNS lookups for documented Picsart destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://picsart.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - picsart.com
+  condition: selection_exact

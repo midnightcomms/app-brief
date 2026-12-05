@@ -1,0 +1,21 @@
+title: Cursor DNS Presence
+id: efc18fad-a746-51a7-9ed4-25c66d04dd34
+description: Finds DNS lookups for documented Cursor destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://cursor.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - cursor.com
+  condition: selection_exact

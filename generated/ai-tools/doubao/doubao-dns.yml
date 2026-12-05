@@ -1,0 +1,21 @@
+title: Doubao DNS Presence
+id: 83520ec7-a50c-52c3-864f-8ca2267e70f0
+description: Finds DNS lookups for documented Doubao destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://www.doubao.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - www.doubao.com
+  condition: selection_exact

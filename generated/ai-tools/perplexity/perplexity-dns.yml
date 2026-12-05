@@ -1,0 +1,21 @@
+title: Perplexity DNS Presence
+id: 8f175cd8-76c4-5da9-8266-8783fdcafaa9
+description: Finds DNS lookups for documented Perplexity destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://www.perplexity.ai/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - www.perplexity.ai
+  condition: selection_exact

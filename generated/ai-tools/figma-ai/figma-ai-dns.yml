@@ -1,0 +1,21 @@
+title: Figma AI DNS Presence
+id: 589c991c-90b0-58dc-8f75-b6ddfb4fe9a1
+description: Finds DNS lookups for documented Figma AI destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://www.figma.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - www.figma.com
+  condition: selection_exact

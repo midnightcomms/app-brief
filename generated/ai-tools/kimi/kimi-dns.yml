@@ -1,0 +1,21 @@
+title: Kimi DNS Presence
+id: d274620d-7e98-54eb-a166-b545fb9603be
+description: Finds DNS lookups for documented Kimi destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://kimi.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - kimi.com
+  condition: selection_exact

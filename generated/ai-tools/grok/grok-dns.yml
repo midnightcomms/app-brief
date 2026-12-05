@@ -1,0 +1,21 @@
+title: Grok DNS Presence
+id: 216e501d-6295-5853-92d7-e2f9197de9e4
+description: Finds DNS lookups for documented Grok destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://grok.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - grok.com
+  condition: selection_exact

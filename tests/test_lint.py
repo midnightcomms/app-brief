@@ -85,6 +85,20 @@ class LintGateTest(unittest.TestCase):
         path.write_text(path.read_text().replace("updated_utc:", "reviewed_at:"), encoding="utf-8")
         self.assertIn("updated_utc", self.run_lint("--allow-fixture").stderr)
 
+    def test_web_profile_uses_domain_without_browser_process_attribution(self):
+        folder = self.root / "generated" / "ai-tools" / "chatgpt"
+        kql = (folder / "chatgpt-web-presence.kql").read_text(encoding="utf-8")
+        sigma = (folder / "chatgpt-dns.yml").read_text(encoding="utf-8")
+        self.assertIn('RemoteHost in~ ("chatgpt.com")', kql)
+        self.assertNotIn('chrome.exe', kql)
+        self.assertIn('QueryName:', sigma)
+        self.assertFalse((folder / "chatgpt-process.kql").exists())
+
+    def test_web_profile_without_detected_domain_is_rejected(self):
+        path = self.root / "apps" / "ai-tools" / "chatgpt.md"
+        path.write_text(path.read_text(encoding="utf-8").replace("    role: Official web entry point", "    detect: false\n    role: Official web entry point"), encoding="utf-8")
+        self.assertIn("web profile requires a detected exact hostname", self.run_lint("--allow-fixture").stderr)
+
     def test_site_displays_detection_code_and_sourced_inventory(self):
         script = """import sys
 sys.path.insert(0, 'scripts')

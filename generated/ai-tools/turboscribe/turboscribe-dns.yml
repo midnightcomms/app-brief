@@ -1,0 +1,21 @@
+title: TurboScribe DNS Presence
+id: d265bfc7-f746-55e4-a3ab-e94066845379
+description: Finds DNS lookups for documented TurboScribe destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://turboscribe.ai/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - turboscribe.ai
+  condition: selection_exact

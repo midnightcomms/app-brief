@@ -1,0 +1,21 @@
+title: Quark DNS Presence
+id: 1f185e64-46e7-5d29-8255-d3bfa42025f3
+description: Finds DNS lookups for documented Quark destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://so.quark.cn/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - so.quark.cn
+  condition: selection_exact

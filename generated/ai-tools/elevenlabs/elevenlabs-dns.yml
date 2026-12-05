@@ -1,0 +1,21 @@
+title: ElevenLabs DNS Presence
+id: 975c1026-d972-5d44-abe8-9b19111449a0
+description: Finds DNS lookups for documented ElevenLabs destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://elevenlabs.io/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - elevenlabs.io
+  condition: selection_exact

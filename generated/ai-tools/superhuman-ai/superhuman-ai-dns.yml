@@ -1,0 +1,21 @@
+title: Superhuman DNS Presence
+id: 759ee41c-d1c4-5c75-994b-7e9fa892801f
+description: Finds DNS lookups for documented Superhuman destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://superhuman.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - superhuman.com
+  condition: selection_exact

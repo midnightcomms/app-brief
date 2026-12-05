@@ -1,0 +1,21 @@
+title: Duck.ai DNS Presence
+id: e2e09843-cd87-50d3-a72b-ce80e3f72e99
+description: Finds DNS lookups for documented Duck.ai destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://duck.ai/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - duck.ai
+  condition: selection_exact

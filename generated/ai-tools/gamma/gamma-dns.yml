@@ -1,0 +1,21 @@
+title: Gamma DNS Presence
+id: f3db46fd-53ac-59b9-81ac-30e717d4529e
+description: Finds DNS lookups for documented Gamma destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://gamma.app/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - gamma.app
+  condition: selection_exact

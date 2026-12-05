@@ -1,0 +1,21 @@
+title: remove.bg DNS Presence
+id: 4ce57263-324c-51d6-b3f0-2e6192fc95f2
+description: Finds DNS lookups for documented remove.bg destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://www.remove.bg/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - www.remove.bg
+  condition: selection_exact

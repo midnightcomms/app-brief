@@ -1,0 +1,21 @@
+title: Arena DNS Presence
+id: b017c980-a8b3-545c-a9c4-9f2b2565b748
+description: Finds DNS lookups for documented Arena destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://lmarena.ai/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - lmarena.ai
+  condition: selection_exact

@@ -1,0 +1,21 @@
+title: Google Antigravity DNS Presence
+id: f5e07a69-973d-5ebe-b02c-0d84b3c0cbf9
+description: Finds DNS lookups for documented Google Antigravity destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://www.antigravity.google/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - www.antigravity.google
+  condition: selection_exact

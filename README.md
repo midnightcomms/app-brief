@@ -5,9 +5,9 @@ title: AppBrief
 
 # AppBrief
 
-AppBrief is a static, searchable catalog of application presence intelligence. The current catalog covers 50 widely used workplace endpoint applications across eight categories. Each profile is Markdown in `apps/<category>/` with a required `category`, an exact UTC content-update timestamp, and source-linked indicators. The [selection methodology](docs/selection-methodology.md) describes the editorial cohort; it is not a measured global market-share ranking.
+AppBrief is a static, searchable catalog of application presence intelligence. The current catalog covers 50 workplace endpoint applications and 50 prominent generative AI web products across nine categories. Each profile is Markdown in `apps/<category>/` with a required `category`, an exact UTC content-update timestamp, and source-linked indicators. The [selection methodology](docs/selection-methodology.md) explains the separate cohorts and their limitations.
 
-Each reviewed profile displays its sourced operating system support, process names, documented folders, network destinations, and verified certificate files on the page. When a fixed destination, path, or current certificate cannot be established, the page says so. OS entries distinguish endpoint agents from mobile apps and other roles. Its Sigma and Microsoft Defender for Endpoint KQL templates can be read in the browser and downloaded as original files. Every application has process, process-attributed network activity, and signing hunts; sourced paths and service destinations produce additional focused rules. The briefs include TPRM intake considerations. A hit is an inventory lead; it does not establish maliciousness. Do not turn a name, domain, or certificate observation into an allowlist without validating it in your environment.
+Each reviewed profile displays its access platform or sourced operating system support, process names, documented folders, network destinations, and verified certificate files on the page. When a fixed destination, path, or current certificate cannot be established, the page says so. Endpoint profiles have process, process-attributed network activity, and signing hunts. Web-only AI profiles have exact-host Defender network and Sigma DNS searches, with no invented browser process or local certificate attribution. Templates can be read in the browser and downloaded. The briefs include TPRM intake considerations. A hit is an inventory lead; it does not establish authenticated use or maliciousness.
 
 ## Add an application
 
@@ -15,6 +15,8 @@ Each reviewed profile displays its sourced operating system support, process nam
 python scripts/new_app.py --domain example.com --category rmm
 # or
 python scripts/new_app.py --name 'Example App' --website https://example.com/ --category rmm
+# browser-only service
+python scripts/new_app.py --name 'Example AI' --website https://ai.example.com/ --category ai-tools --web
 ```
 
 This creates a draft in `drafts/`. Research vendor documentation, fill the brief and YAML indicators, and move the file to `apps/<category>/`. A domain or name alone cannot establish binaries, paths, certificate subjects, or agent traffic reliably; the publication gate requires source links and rejects incomplete profiles. Detections are generated from reviewed evidence.

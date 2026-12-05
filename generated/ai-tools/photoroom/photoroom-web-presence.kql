@@ -1,0 +1,9 @@
+// Application: Photoroom
+// Category: ai-tools
+// Purpose: presence hunting, not a maliciousness verdict
+// Browser destination lead; shared browsers do not prove an installed application.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where RemoteHost in~ ("www.photoroom.com")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

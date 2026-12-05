@@ -1,0 +1,21 @@
+title: Meta AI DNS Presence
+id: 19d93db6-b59b-5fcd-954e-878b11aebfec
+description: Finds DNS lookups for documented Meta AI destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://www.meta.ai/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - www.meta.ai
+  condition: selection_exact

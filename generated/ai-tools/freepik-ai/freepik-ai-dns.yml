@@ -1,0 +1,21 @@
+title: Freepik AI DNS Presence
+id: 01a76b79-32ba-5363-9ccf-8c44bc21929e
+description: Finds DNS lookups for documented Freepik AI destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://www.freepik.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - www.freepik.com
+  condition: selection_exact

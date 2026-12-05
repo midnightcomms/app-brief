@@ -1,0 +1,21 @@
+title: ZeroGPT DNS Presence
+id: a8ff17f0-4140-5381-a5d0-b10904ec0fe2
+description: Finds DNS lookups for documented ZeroGPT destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://www.zerogpt.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - www.zerogpt.com
+  condition: selection_exact

@@ -1,0 +1,21 @@
+title: CapCut DNS Presence
+id: 4a7b5b58-bca4-58e2-a3dd-083a7b457ca6
+description: Finds DNS lookups for documented CapCut destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://www.capcut.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - www.capcut.com
+  condition: selection_exact

@@ -1,0 +1,21 @@
+title: Microsoft Copilot DNS Presence
+id: 73b1ef4d-4463-5987-99f1-96c79a322342
+description: Finds DNS lookups for documented Microsoft Copilot destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://copilot.microsoft.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - copilot.microsoft.com
+  condition: selection_exact

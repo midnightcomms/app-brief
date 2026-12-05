@@ -1,0 +1,21 @@
+title: Google Labs DNS Presence
+id: 2cedfce5-1edc-5d42-a691-47c5a9e27329
+description: Finds DNS lookups for documented Google Labs destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://labs.google/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - labs.google
+  condition: selection_exact

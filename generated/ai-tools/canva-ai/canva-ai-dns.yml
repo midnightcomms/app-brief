@@ -1,0 +1,21 @@
+title: Canva AI DNS Presence
+id: 6a304d56-c67a-54e2-af60-b33cdf857d85
+description: Finds DNS lookups for documented Canva AI destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://www.canva.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - www.canva.com
+  condition: selection_exact

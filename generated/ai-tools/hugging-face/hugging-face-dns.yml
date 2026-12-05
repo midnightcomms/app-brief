@@ -1,0 +1,21 @@
+title: Hugging Face DNS Presence
+id: fea13e14-7833-5762-8b71-e5b9ca526aaf
+description: Finds DNS lookups for documented Hugging Face destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://huggingface.co/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - huggingface.co
+  condition: selection_exact
