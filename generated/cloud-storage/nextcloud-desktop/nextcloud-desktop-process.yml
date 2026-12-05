@@ -1,0 +1,21 @@
+title: Nextcloud Desktop Application Process Presence
+id: b1dbaac8-b84b-5dd4-830d-0792887d164e
+description: Finds Windows processes associated with Nextcloud Desktop for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://docs.nextcloud.com/server/stable/admin_manual/desktop/troubleshooting.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \nextcloud.exe
+  condition: selection

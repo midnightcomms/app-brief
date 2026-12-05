@@ -1,0 +1,21 @@
+title: VLC media player Process Network Activity
+id: 2cf2c609-bd0b-5de4-895b-d45d70631a20
+description: Finds network connections by Windows processes associated with VLC media
+  player; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/vlc.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \vlc.exe
+  condition: selection

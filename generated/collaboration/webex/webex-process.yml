@@ -1,0 +1,21 @@
+title: Webex App Application Process Presence
+id: fef6f7a5-0243-53c8-8b8a-9c929ffe6de9
+description: Finds Windows processes associated with Webex App for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/webex.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \CiscoCollabHost.exe
+  condition: selection

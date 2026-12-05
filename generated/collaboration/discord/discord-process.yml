@@ -1,0 +1,21 @@
+title: Discord Application Process Presence
+id: 47d9795e-6c47-5189-8d4c-3f4df051caba
+description: Finds Windows processes associated with Discord for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://learn.microsoft.com/en-gb/answers/questions/5892712/how-to-kill-a-unkillable-process
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Discord.exe
+  condition: selection

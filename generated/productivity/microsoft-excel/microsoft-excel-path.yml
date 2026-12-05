@@ -1,0 +1,23 @@
+title: Microsoft Excel Application Path Presence
+id: aec5cdd6-365d-5f38-b8c8-b5b56a05d809
+description: Finds Microsoft Excel process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://support.microsoft.com/en-au/office/lifecycle/command-line-switches-for-microsoft-office-products
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \EXCEL.EXE
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Microsoft Office\root\Office16\
+  condition: selection_name and selection_path

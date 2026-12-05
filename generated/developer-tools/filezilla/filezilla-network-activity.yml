@@ -1,0 +1,21 @@
+title: FileZilla Client Process Network Activity
+id: ccc27037-01f4-5d45-9121-538bf1d6824e
+description: Finds network connections by Windows processes associated with FileZilla
+  Client; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/filezilla.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \filezilla.exe
+  condition: selection

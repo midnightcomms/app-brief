@@ -1,0 +1,21 @@
+title: RustDesk Process Network Activity
+id: 266876ed-043a-5da3-aad6-70655200cc8d
+description: Finds network connections by Windows processes associated with RustDesk;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://rustdesk.com/docs/en/client/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \rustdesk.exe
+  condition: selection

@@ -1,0 +1,21 @@
+title: WinSCP Process Network Activity
+id: d2655db5-2ac7-5d3f-9551-7fbf9d059758
+description: Finds network connections by Windows processes associated with WinSCP;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/winscp.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \WinSCP.exe
+  condition: selection

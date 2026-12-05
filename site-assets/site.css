@@ -11,6 +11,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
 .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.12; margin: .3rem 0; letter-spacing: -.035em; }
 .hero p:last-child { color: #b7c6d9; max-width: 55ch; }
 .eyebrow { color: #72dfc1; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; font-size: .72rem; }
+.updated, .card small { color: #aab8cd; font-size: .85rem; }
 .controls { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
 .controls label { display: grid; gap: .35rem; min-width: min(100%, 270px); font-weight: 650; }
 input, select { width: 100%; border: 1px solid #52647e; border-radius: .5rem; padding: .7rem .8rem; background: #151f30; color: #fff; font: inherit; }

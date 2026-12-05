@@ -1,0 +1,21 @@
+title: Telegram Desktop Process Network Activity
+id: 902be4d6-f196-5852-9df7-74e2cabc9c78
+description: Finds network connections by Windows processes associated with Telegram
+  Desktop; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/telegram.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Telegram.exe
+  condition: selection

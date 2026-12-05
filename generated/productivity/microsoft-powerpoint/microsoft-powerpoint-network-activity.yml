@@ -1,0 +1,21 @@
+title: Microsoft PowerPoint Process Network Activity
+id: 0ab9cb30-506b-5ef7-be4a-49e20b8ce9c7
+description: Finds network connections by Windows processes associated with Microsoft
+  PowerPoint; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://support.microsoft.com/en-au/office/lifecycle/command-line-switches-for-microsoft-office-products
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \POWERPNT.EXE
+  condition: selection

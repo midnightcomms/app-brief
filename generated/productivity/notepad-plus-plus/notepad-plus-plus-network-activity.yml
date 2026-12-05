@@ -1,0 +1,21 @@
+title: Notepad++ Process Network Activity
+id: eb74cdcf-c4ba-5909-9806-32d2b694b9c7
+description: Finds network connections by Windows processes associated with Notepad++;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/notepadplusplus.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \notepad++.exe
+  condition: selection

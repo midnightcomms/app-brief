@@ -1,0 +1,23 @@
+title: Box Drive Application Path Presence
+id: 12b52c2a-15af-534c-a1b8-ea479db12c1b
+description: Finds Box Drive process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://support.box.com/hc/en-us/articles/360043695894-Technical-Information-for-Box-Drive-Administrators
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Box.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Box\Box\
+  condition: selection_name and selection_path

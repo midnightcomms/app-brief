@@ -1,0 +1,22 @@
+title: Tanium Client Application Process Presence
+id: 38d4780e-2004-535c-87e2-ec65f78dbda6
+description: Finds Windows processes associated with Tanium Client for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://help.tanium.com/bundle/ug_client_cloud/page/client/requirements.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \TaniumClient.exe
+    - \TaniumCX.exe
+  condition: selection

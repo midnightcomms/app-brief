@@ -1,0 +1,21 @@
+title: Signal Desktop Process Network Activity
+id: 748ae5a3-d2cc-578a-b4a3-802ada03dd21
+description: Finds network connections by Windows processes associated with Signal
+  Desktop; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/signal.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Signal.exe
+  condition: selection

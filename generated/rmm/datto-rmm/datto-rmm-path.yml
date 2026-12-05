@@ -1,0 +1,26 @@
+title: Datto RMM Application Path Presence
+id: f8f0cf85-e93a-5289-9726-5467fd011e9d
+description: Finds Datto RMM process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://rmm.datto.com/help/en/Content/0HOME/ReleaseNotes/2026/ReleaseNotesDattoRMMv15.1.4.htm
+- https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AllowListRequirements.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \CagService.exe
+    - \AEMAgent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\CentraStage\
+    - C:\ProgramData\CentraStage\AEMAgent\
+  condition: selection_name and selection_path

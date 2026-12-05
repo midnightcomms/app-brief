@@ -1,0 +1,22 @@
+title: Git for Windows Process Network Activity
+id: 3d8db990-b327-5162-acf4-a1b26be3ce41
+description: Finds network connections by Windows processes associated with Git for
+  Windows; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Main/blob/master/bucket/git.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \git.exe
+    - \git-bash.exe
+  condition: selection

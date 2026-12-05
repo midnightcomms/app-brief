@@ -1,0 +1,21 @@
+title: Zoom Workplace Process Network Activity
+id: 88797929-41da-52ee-9dc4-3adb0a32e60f
+description: Finds network connections by Windows processes associated with Zoom Workplace;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/zoom.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Zoom.exe
+  condition: selection

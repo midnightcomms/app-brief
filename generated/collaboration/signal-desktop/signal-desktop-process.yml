@@ -1,0 +1,21 @@
+title: Signal Desktop Application Process Presence
+id: a9300234-6c70-52f4-a0fd-8b426a4fbc9a
+description: Finds Windows processes associated with Signal Desktop for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/signal.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Signal.exe
+  condition: selection

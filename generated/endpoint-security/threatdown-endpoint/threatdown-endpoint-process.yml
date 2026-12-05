@@ -1,0 +1,22 @@
+title: ThreatDown Endpoint Application Process Presence
+id: e0e8d85f-cf36-5031-a67a-a2806353eff7
+description: Finds Windows processes associated with ThreatDown Endpoint for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \MBCloudEA.exe
+    - \MBAMService.exe
+  condition: selection

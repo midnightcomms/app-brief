@@ -1,0 +1,21 @@
+title: Adobe Acrobat Reader Process Network Activity
+id: a9102b8e-f479-5c75-b2f9-33836ab79857
+description: Finds network connections by Windows processes associated with Adobe
+  Acrobat Reader; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://helpx.adobe.com/acrobat/kb/cant-view-pdf-web.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \AcroRd32.exe
+  condition: selection

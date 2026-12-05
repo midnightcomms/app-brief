@@ -1,0 +1,21 @@
+title: Qualys Cloud Agent Application Process Presence
+id: 0c395906-66b7-5c5d-8375-a8d90b358f88
+description: Finds Windows processes associated with Qualys Cloud Agent for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://docs.qualys.com/en/ca/install-guide/windows/configuration/configure_exclusions.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \QualysAgent.exe
+  condition: selection

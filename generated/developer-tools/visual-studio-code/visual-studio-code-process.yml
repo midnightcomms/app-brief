@@ -1,0 +1,21 @@
+title: Visual Studio Code Application Process Presence
+id: 4fb6a633-f6d5-5cf0-8c45-13e1f16409b2
+description: Finds Windows processes associated with Visual Studio Code for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/vscode.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Code.exe
+  condition: selection

@@ -1,0 +1,21 @@
+title: LibreOffice Process Network Activity
+id: e717ef08-46f1-5956-8cf9-3f229fb2d83c
+description: Finds network connections by Windows processes associated with LibreOffice;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/libreoffice.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \soffice.exe
+  condition: selection

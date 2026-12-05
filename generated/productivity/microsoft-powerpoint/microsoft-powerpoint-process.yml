@@ -1,0 +1,21 @@
+title: Microsoft PowerPoint Application Process Presence
+id: 47d87d18-c67d-5b0c-aa1f-7b0954c385ae
+description: Finds Windows processes associated with Microsoft PowerPoint for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://support.microsoft.com/en-au/office/lifecycle/command-line-switches-for-microsoft-office-products
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \POWERPNT.EXE
+  condition: selection

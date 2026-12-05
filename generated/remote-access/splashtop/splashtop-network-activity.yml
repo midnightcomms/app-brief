@@ -1,0 +1,21 @@
+title: Splashtop Process Network Activity
+id: cffc4d1b-1b8a-581f-aa56-0583f6f20ecc
+description: Finds network connections by Windows processes associated with Splashtop;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/212724303-How-to-fix-Unable-to-reach-Splashtop-servers-error-on-Splashtop
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \SRManager.exe
+  condition: selection

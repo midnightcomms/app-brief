@@ -1,0 +1,21 @@
+title: LogMeIn Rescue Process Network Activity
+id: e5d8cee6-4134-5b71-89a8-e4d0e058e267
+description: Finds network connections by Windows processes associated with LogMeIn
+  Rescue; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://secure.logmeinrescue.com/Common/Pdfs/LogMeInRescue_ConnectionGuide.pdf
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Support-LogMeInRescue.exe
+  condition: selection

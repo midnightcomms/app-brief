@@ -1,0 +1,21 @@
+title: Box Drive Process Network Activity
+id: d6b47d59-34ef-5c2e-936a-739edb524e44
+description: Finds network connections by Windows processes associated with Box Drive;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://support.box.com/hc/en-us/articles/360043695894-Technical-Information-for-Box-Drive-Administrators
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Box.exe
+  condition: selection

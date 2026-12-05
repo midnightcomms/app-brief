@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import sys
 import uuid
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import yaml
@@ -24,7 +24,7 @@ SITE = ROOT / "_site"
 NAMESPACE = uuid.UUID("4e2a4e2d-2efb-48ea-b6ab-f4cfb3f9d36d")
 SLUG = re.compile(r"^[a-z][a-z0-9-]*$")
 DOMAIN = re.compile(r"^(?:\*\.)?[a-z0-9.-]+\.[a-z]{2,}$")
-FILE = re.compile(r"^[A-Za-z0-9._-]+\.exe$", re.I)
+FILE = re.compile(r"^[A-Za-z0-9._+-]+\.exe$", re.I)
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")
 
 
@@ -42,17 +42,27 @@ def read_markdown(path: Path) -> tuple[dict, str]:
 
 
 def validate_profile(path: Path, meta: dict) -> None:
-    for key in ("title", "slug", "category", "summary", "vendor", "website", "updated"):
+    for key in ("title", "slug", "category", "summary", "vendor", "website", "updated", "updated_utc"):
         if not isinstance(meta.get(key), str) or not meta[key].strip():
             raise ValueError(f"{path}: {key} is required")
     if meta["slug"] != path.stem or not SLUG.fullmatch(meta["slug"]):
         raise ValueError(f"{path}: slug must match filename")
     if not SLUG.fullmatch(meta["category"]):
         raise ValueError(f"{path}: category must be a lowercase slug")
+    if path.parent != APPS / meta["category"]:
+        raise ValueError(f"{path}: profile must be in apps/{meta['category']}/")
     try:
         date.fromisoformat(meta["updated"])
     except ValueError as exc:
         raise ValueError(f"{path}: updated must be YYYY-MM-DD") from exc
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", meta["updated_utc"]):
+        raise ValueError(f"{path}: updated_utc must be YYYY-MM-DDTHH:MM:SSZ")
+    try:
+        updated_at = datetime.fromisoformat(meta["updated_utc"].replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError(f"{path}: invalid updated_utc timestamp") from exc
+    if updated_at.date().isoformat() != meta["updated"] or updated_at > datetime.now(timezone.utc):
+        raise ValueError(f"{path}: updated and updated_utc must match a past UTC date")
     if not meta["website"].startswith("https://"):
         raise ValueError(f"{path}: website must use HTTPS")
     supported_os = meta.get("supported_os")
@@ -118,9 +128,13 @@ def validate_profile(path: Path, meta: dict) -> None:
 
 def profiles() -> list[tuple[dict, str]]:
     found = []
-    for path in sorted(APPS.glob("*.md")):
+    seen_slugs: set[str] = set()
+    for path in sorted(APPS.rglob("*.md")):
         meta, body = read_markdown(path)
         validate_profile(path, meta)
+        if meta["slug"] in seen_slugs:
+            raise ValueError(f"{path}: duplicate slug {meta['slug']}")
+        seen_slugs.add(meta["slug"])
         headings = ("## Application brief", "## Endpoint footprint", "## Network telemetry", "## Signing certificates", "## Company and iconography", "## Analyst notes", "## TPRM intake considerations")
         if any(heading not in body for heading in headings):
             raise ValueError(f"{path}: missing required brief section")
@@ -157,6 +171,11 @@ def kql(meta: dict) -> dict[str, str]:
         "    | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber\n"
         ") on SHA1\n"
         "| project Timestamp, DeviceName, FileName, FolderPath, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber\n",
+        f"{slug}-network-activity.kql": prefix +
+        "// Process-attributed network activity; destinations are observations, not vendor IOCs.\n"
+        "DeviceNetworkEvents\n| where Timestamp > ago(30d)\n"
+        f"| where InitiatingProcessFileName in~ ({name_list})\n"
+        "| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType\n",
     }
     if paths:
         clauses = " or ".join(f"FolderPath startswith {q(p)}" for p in paths)
@@ -182,12 +201,12 @@ def sigma(meta: dict) -> dict[str, str]:
         "author": "AppBrief",
         "date": meta["updated"],
         "references": sorted({x["source"] for kind in ("binaries", "domains") for x in meta["indicators"].get(kind, [])}),
-        "falsepositives": ["Authorized administrative deployment; verify against the organization's approved RMM inventory."],
+        "falsepositives": ["Authorized installation or use; verify against the organization's approved software inventory."],
         "level": "informational",
     }
     if names:
         rule = {
-            "title": f"{meta['title']} Agent Process Presence",
+            "title": f"{meta['title']} Application Process Presence",
             "id": str(uuid.uuid5(NAMESPACE, slug + ":process")),
             "description": f"Finds Windows processes associated with {meta['title']} for application inventory and threat hunting.",
             **common,
@@ -195,9 +214,18 @@ def sigma(meta: dict) -> dict[str, str]:
             "detection": {"selection": {"Image|endswith": ["\\" + name for name in names]}, "condition": "selection"},
         }
         out[f"{slug}-process.yml"] = yaml.safe_dump(rule, sort_keys=False, allow_unicode=True)
+        network_rule = {
+            "title": f"{meta['title']} Process Network Activity",
+            "id": str(uuid.uuid5(NAMESPACE, slug + ":network-activity")),
+            "description": f"Finds network connections by Windows processes associated with {meta['title']}; review destinations and signer before attribution.",
+            **common,
+            "logsource": {"category": "network_connection", "product": "windows"},
+            "detection": {"selection": {"Image|endswith": ["\\" + name for name in names]}, "condition": "selection"},
+        }
+        out[f"{slug}-network-activity.yml"] = yaml.safe_dump(network_rule, sort_keys=False, allow_unicode=True)
         if paths:
             path_rule = {
-                "title": f"{meta['title']} Agent Path Presence",
+                "title": f"{meta['title']} Application Path Presence",
                 "id": str(uuid.uuid5(NAMESPACE, slug + ":path")),
                 "description": f"Finds {meta['title']} process images in documented installation paths.",
                 **common,
@@ -232,7 +260,7 @@ def sigma(meta: dict) -> dict[str, str]:
 
 def expected_files(meta: dict) -> dict[str, str]:
     slug = meta["slug"]
-    return {f"{slug}/{name}": content for name, content in {**kql(meta), **sigma(meta)}.items()}
+    return {f"{meta['category']}/{slug}/{name}": content for name, content in {**kql(meta), **sigma(meta)}.items()}
 
 
 def generate() -> None:
@@ -294,7 +322,7 @@ def detection_previews(downloads: dict[str, str]) -> str:
     blocks = []
     for name, content in sorted(downloads.items()):
         filename = html.escape(Path(name).name)
-        href = '../../downloads/' + html.escape(name, quote=True)
+        href = '../../downloads/' + html.escape('/'.join(Path(name).parts[-2:]), quote=True)
         language = 'kql' if name.endswith('.kql') else 'yaml'
         blocks.append(f'<details class="rule-preview"><summary><code>{filename}</code></summary><p><a download href="{href}">Download {filename}</a></p><pre><code class="language-{language}">{html.escape(content)}</code></pre></details>')
     return '<section class="detections"><h2>Detection templates</h2><p>Expand a template to read it in the browser or download the original file.</p>' + ''.join(blocks) + '</section>'
@@ -319,18 +347,19 @@ def build() -> None:
         inventory += indicator_table(indicators["paths"], "Windows folders")
         inventory += indicator_table(indicators["domains"], "Network destinations")
         inventory += certificate_table(indicators["certificates"]) + '</section>'
-        article = f'<p class="eyebrow">{html.escape(meta["category"])}</p><article>{MD.render(body)}</article>{os_table(meta["supported_os"])}{inventory}{detection_previews(downloads)}'
+        updated = html.escape(meta["updated_utc"])
+        article = f'<p class="eyebrow">{html.escape(meta["category"])}</p><p class="updated"><time datetime="{updated}">Last updated {updated} (UTC)</time></p><article>{MD.render(body)}</article>{os_table(meta["supported_os"])}{inventory}{detection_previews(downloads)}'
         dest = SITE / "apps" / slug
         dest.mkdir()
         (dest / "index.html").write_text(page(meta["title"], article, "../../"), encoding="utf-8")
         for name, content in downloads.items():
-            path = SITE / "downloads" / name
+            path = SITE / "downloads" / Path(name).parts[-2] / Path(name).name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
         search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *[x["name"] for x in meta["supported_os"]], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["subject"] for x in indicators["certificates"]]])
-        cards.append(f'<a class="card" href="apps/{slug}/index.html" data-category="{html.escape(meta["category"])}" data-search="{html.escape(search_text.lower(), quote=True)}"><span class="eyebrow">{html.escape(meta["category"])}</span><strong>{html.escape(meta["title"])}</strong><span>{html.escape(meta["summary"])}</span></a>')
+        cards.append(f'<a class="card" href="apps/{slug}/index.html" data-category="{html.escape(meta["category"])}" data-search="{html.escape(search_text.lower(), quote=True)}"><span class="eyebrow">{html.escape(meta["category"])}</span><strong>{html.escape(meta["title"])}</strong><span>{html.escape(meta["summary"])}</span><small>Updated {updated} UTC</small></a>')
     options = "".join(f'<option value="{html.escape(c)}">{html.escape(c.upper())}</option>' for c in categories)
-    home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1>Find the software behind the signal.</h1><p>Source-linked application briefs and downloadable presence hunts for defenders.</p></section><section class="controls"><label>Search <input id="search" type="search" placeholder="Name, vendor, OS, domain, binary"></label><label>Category <select id="category"><option value="">All categories</option>{options}</select></label></section><p id="count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><p class="footnote">Initial cohort follows G2’s 2026 five-product RMM selection; this is not a market-share ranking. <a href="https://learn.g2.com/best-rmm-software">Selection source</a></p>'
+    home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1>Find the software behind the signal.</h1><p>Source-linked application briefs and downloadable presence hunts for defenders.</p></section><section class="controls"><label>Search <input id="search" type="search" placeholder="Name, vendor, OS, domain, binary"></label><label>Category <select id="category"><option value="">All categories</option>{options}</select></label></section><p id="count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><p class="footnote">50 widely used workplace applications in eight categories. This editorial selection is not a measured market-share ranking. <a href="https://github.com/midnightcomms/app-brief/blob/main/docs/selection-methodology.md">Selection methodology</a></p>'
     (SITE / "index.html").write_text(page("Catalog", home, "", search=True), encoding="utf-8")
     shutil.copy2(ROOT / "schema" / "current.json", SITE / "schema-provenance.json")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")

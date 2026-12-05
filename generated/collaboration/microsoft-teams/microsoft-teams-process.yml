@@ -1,0 +1,21 @@
+title: Microsoft Teams Application Process Presence
+id: 98cf11c3-04c8-5d52-aa97-3515e106a7c4
+description: Finds Windows processes associated with Microsoft Teams for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-administration/include-exclude-teams-from-antivirus-dlp
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ms-teams.exe
+  condition: selection

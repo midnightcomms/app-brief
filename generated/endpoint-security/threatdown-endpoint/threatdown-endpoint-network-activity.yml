@@ -1,0 +1,22 @@
+title: ThreatDown Endpoint Process Network Activity
+id: dda67593-0828-5f7f-9fe5-4f5ea380a8e7
+description: Finds network connections by Windows processes associated with ThreatDown
+  Endpoint; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \MBCloudEA.exe
+    - \MBAMService.exe
+  condition: selection

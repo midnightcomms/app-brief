@@ -1,0 +1,21 @@
+title: Opera Browser Process Network Activity
+id: c1da1c33-4ce7-5ec9-a4ab-a953da93554c
+description: Finds network connections by Windows processes associated with Opera
+  Browser; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/opera.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \opera.exe
+  condition: selection

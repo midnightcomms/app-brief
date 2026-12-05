@@ -1,0 +1,22 @@
+title: Dropbox Process Network Activity
+id: ced5c505-d827-5a28-b34d-ffa0ae56beb6
+description: Finds network connections by Windows processes associated with Dropbox;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://help.dropbox.com/installs/configuring-firewall
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Dropbox.exe
+    - \DropboxUpdate.exe
+  condition: selection

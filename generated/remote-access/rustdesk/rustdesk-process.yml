@@ -1,0 +1,21 @@
+title: RustDesk Application Process Presence
+id: 31a35822-c95e-51cc-9b9c-24ed7b7196c9
+description: Finds Windows processes associated with RustDesk for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://rustdesk.com/docs/en/client/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \rustdesk.exe
+  condition: selection

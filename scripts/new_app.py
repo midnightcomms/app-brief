@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
@@ -34,9 +35,11 @@ def main() -> None:
     if not slug or not category:
         cli.error("name and category need letters or numbers")
     dest = ROOT / "drafts" / f"{slug}.md"
-    if dest.exists() or (ROOT / "apps" / dest.name).exists():
+    if dest.exists() or any((ROOT / "apps").rglob(dest.name)):
         cli.error(f"profile already exists: {dest.name}")
+    now = datetime.now(timezone.utc)
     meta = {"title": title, "slug": slug, "category": category, "website": website,
+            "updated": now.date().isoformat(), "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "supported_os": [],
             "status": "draft", "indicators": {"binaries": [], "paths": [], "domains": [], "certificates": []}}
     body = f"""# {title}
@@ -79,7 +82,7 @@ Describe the vendor's access to endpoints and data, potential risk, and question
 """
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text("---\n" + yaml.safe_dump(meta, sort_keys=False) + "---\n\n" + body, encoding="utf-8")
-    print(f"Created {dest}. Review evidence, complete required metadata, then move to apps/.")
+    print(f"Created {dest}. Review evidence, complete required metadata, then move to apps/{category}/.")
 
 
 if __name__ == "__main__":

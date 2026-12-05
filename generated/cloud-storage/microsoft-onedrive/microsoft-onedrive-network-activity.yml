@@ -1,0 +1,21 @@
+title: Microsoft OneDrive Process Network Activity
+id: f383d17a-97be-5446-8359-9f9ba4fe4ff2
+description: Finds network connections by Windows processes associated with Microsoft
+  OneDrive; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://learn.microsoft.com/en-us/sharepoint/use-group-policy
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \OneDrive.exe
+  condition: selection

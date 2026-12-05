@@ -1,0 +1,21 @@
+title: PuTTY Application Process Presence
+id: 33aebf09-7bf6-53dc-8045-1b7745681019
+description: Finds Windows processes associated with PuTTY for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \putty.exe
+  condition: selection

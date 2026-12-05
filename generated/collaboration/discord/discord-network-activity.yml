@@ -1,0 +1,21 @@
+title: Discord Process Network Activity
+id: 1dfbb204-de7d-5f85-8e92-2b6719773011
+description: Finds network connections by Windows processes associated with Discord;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://learn.microsoft.com/en-gb/answers/questions/5892712/how-to-kill-a-unkillable-process
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Discord.exe
+  condition: selection

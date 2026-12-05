@@ -60,7 +60,7 @@ class LintGateTest(unittest.TestCase):
         self.assertNotEqual(self.run_lint().returncode, 0)
 
     def test_missing_certificate_inventory_or_tprm_section_is_rejected(self):
-        path = self.root / "apps" / "ninjaone.md"
+        path = self.root / "apps" / "rmm" / "ninjaone.md"
         original = path.read_text(encoding="utf-8")
         path.write_text(original.replace("  certificates: []\n", ""), encoding="utf-8")
         self.assertIn("certificates", self.run_lint("--allow-fixture").stderr)
@@ -68,10 +68,22 @@ class LintGateTest(unittest.TestCase):
         self.assertIn("required brief section", self.run_lint("--allow-fixture").stderr)
 
     def test_unsourced_os_support_is_rejected(self):
-        path = self.root / "apps" / "ninjaone.md"
+        path = self.root / "apps" / "rmm" / "ninjaone.md"
         original = path.read_text(encoding="utf-8")
         path.write_text(original.replace("    source: https://www.ninjaone.com/docs/mdm/device-and-os-compatibility/\n", "    source: http://invalid.example/\n", 1), encoding="utf-8")
         self.assertIn("non-HTTPS OS source", self.run_lint("--allow-fixture").stderr)
+
+    def test_profile_in_wrong_category_folder_is_rejected(self):
+        source = self.root / "apps" / "rmm" / "ninjaone.md"
+        dest = self.root / "apps" / "browsers" / source.name
+        dest.parent.mkdir(exist_ok=True)
+        source.replace(dest)
+        self.assertIn("profile must be in apps/rmm/", self.run_lint("--allow-fixture").stderr)
+
+    def test_missing_utc_timestamp_is_rejected(self):
+        path = self.root / "apps" / "rmm" / "ninjaone.md"
+        path.write_text(path.read_text().replace("updated_utc:", "reviewed_at:"), encoding="utf-8")
+        self.assertIn("updated_utc", self.run_lint("--allow-fixture").stderr)
 
     def test_site_displays_detection_code_and_sourced_inventory(self):
         script = """import sys
@@ -84,6 +96,7 @@ build()
 page = (ROOT / '_site/apps/atera/index.html').read_text(encoding='utf-8')
 assert '<details class=\"rule-preview\">' in page
 assert 'Download atera-process.kql' in page
+assert 'Download atera-network-activity.kql' in page
 assert 'DeviceProcessEvents' in page
 assert 'AteraAgent.exe' in page
 assert 'AteraUpgradeAgentPackage' in page
@@ -91,6 +104,7 @@ assert 'Supported operating systems' in page
 assert 'Windows Server 2019' in page
 assert '09D3CBF84332886FF689B04BAF7F768C' in page
 assert 'TPRM intake considerations' in page
+assert 'Last updated ' in page and '(UTC)' in page
 """
         result = subprocess.run([sys.executable, "-c", script], cwd=self.root,
                                 capture_output=True, text=True)

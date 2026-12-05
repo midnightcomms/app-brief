@@ -1,0 +1,21 @@
+title: 7-Zip Process Network Activity
+id: 5d661545-7277-5570-bb96-96266cbd0a75
+description: Finds network connections by Windows processes associated with 7-Zip;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Main/blob/master/bucket/7zip.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \7zFM.exe
+  condition: selection

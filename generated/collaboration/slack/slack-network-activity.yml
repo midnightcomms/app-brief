@@ -1,0 +1,21 @@
+title: Slack Process Network Activity
+id: 888264e4-41b5-5fef-ac3a-23b70b61f189
+description: Finds network connections by Windows processes associated with Slack;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/slack.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \slack.exe
+  condition: selection

@@ -1,0 +1,21 @@
+title: Microsoft OneDrive Application Process Presence
+id: 9a665693-4f27-5d07-8324-bc1858c60b59
+description: Finds Windows processes associated with Microsoft OneDrive for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://learn.microsoft.com/en-us/sharepoint/use-group-policy
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \OneDrive.exe
+  condition: selection

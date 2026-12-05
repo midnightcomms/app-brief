@@ -1,0 +1,21 @@
+title: Webex App Process Network Activity
+id: 11b30a22-8e06-5a2b-845b-ae1d5c4270f0
+description: Finds network connections by Windows processes associated with Webex
+  App; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/webex.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \CiscoCollabHost.exe
+  condition: selection

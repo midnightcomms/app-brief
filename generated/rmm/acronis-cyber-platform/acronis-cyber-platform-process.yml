@@ -1,0 +1,23 @@
+title: Acronis Cyber Platform Application Process Presence
+id: 0cebdf6e-2fc4-5a2a-8b30-7940237fc652
+description: Finds Windows processes associated with Acronis Cyber Platform for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://care.acronis.com/s/article/47189-Acronis-Cyber-Protect-Cloud-access-ports-and-hostnames?language=en_US
+- https://care.acronis.com/s/article/Acronis-Cyber-Protect-Cloud-Windows-services-and-processes?language=en_US
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \aakore.exe
+    - \adp-agent.exe
+  condition: selection

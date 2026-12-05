@@ -1,0 +1,7 @@
+// Application: Box Drive
+// Category: cloud-storage
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Box.exe") and (FolderPath startswith "C:\\Program Files\\Box\\Box\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

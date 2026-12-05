@@ -1,0 +1,21 @@
+title: AnyDesk Process Network Activity
+id: 38a712ac-a484-54cc-8092-568c67d5d892
+description: Finds network connections by Windows processes associated with AnyDesk;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/anydesk.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \AnyDesk.exe
+  condition: selection

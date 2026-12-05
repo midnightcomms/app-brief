@@ -1,0 +1,21 @@
+title: Microsoft Defender for Endpoint Process Network Activity
+id: ef2afd02-1537-53ae-a162-b8b09a56a1c7
+description: Finds network connections by Windows processes associated with Microsoft
+  Defender for Endpoint; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://learn.microsoft.com/en-us/defender-endpoint/streamlined-device-connectivity-urls-gov?tabs=Windows
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \MsSense.exe
+  condition: selection

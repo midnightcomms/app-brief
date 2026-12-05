@@ -1,0 +1,21 @@
+title: Qualys Cloud Agent Process Network Activity
+id: f7e502f2-e264-5807-bcb8-092a35456002
+description: Finds network connections by Windows processes associated with Qualys
+  Cloud Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://docs.qualys.com/en/ca/install-guide/windows/configuration/configure_exclusions.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \QualysAgent.exe
+  condition: selection

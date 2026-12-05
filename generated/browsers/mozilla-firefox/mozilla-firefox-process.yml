@@ -1,0 +1,21 @@
+title: Mozilla Firefox Application Process Presence
+id: bf268549-4c20-54b4-84c1-1c73b460dac7
+description: Finds Windows processes associated with Mozilla Firefox for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/firefox.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \firefox.exe
+  condition: selection

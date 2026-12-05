@@ -1,0 +1,21 @@
+title: PuTTY Process Network Activity
+id: 27fe8e1e-e963-55ea-8ab7-53c55b82f694
+description: Finds network connections by Windows processes associated with PuTTY;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \putty.exe
+  condition: selection

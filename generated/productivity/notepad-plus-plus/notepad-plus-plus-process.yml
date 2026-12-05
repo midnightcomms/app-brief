@@ -1,0 +1,21 @@
+title: Notepad++ Application Process Presence
+id: 5c12a98d-1a5e-5205-b45c-e1889c051cde
+description: Finds Windows processes associated with Notepad++ for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/notepadplusplus.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \notepad++.exe
+  condition: selection

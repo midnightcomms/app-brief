@@ -4,7 +4,7 @@
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables",
   "columns": {
     "DeviceProcessEvents": ["Timestamp", "DeviceName", "FileName", "FolderPath", "SHA1", "ProcessCommandLine"],
-    "DeviceNetworkEvents": ["Timestamp", "DeviceName", "InitiatingProcessFileName", "InitiatingProcessFolderPath", "RemoteUrl", "RemoteIP", "RemotePort", "Protocol"],
+    "DeviceNetworkEvents": ["Timestamp", "DeviceName", "InitiatingProcessFileName", "InitiatingProcessFolderPath", "InitiatingProcessSHA1", "RemoteUrl", "RemoteIP", "RemotePort", "Protocol", "ActionType"],
     "DeviceFileCertificateInfo": ["SHA1", "IsSigned", "IsTrusted", "Signer", "Issuer", "CertificateSerialNumber"]
   }
 }

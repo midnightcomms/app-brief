@@ -1,0 +1,21 @@
+title: Brave Browser Process Network Activity
+id: cccfc012-5c1f-55ff-92d1-a2de366bdeb6
+description: Finds network connections by Windows processes associated with Brave
+  Browser; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/brave.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \brave.exe
+  condition: selection

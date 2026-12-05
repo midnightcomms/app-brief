@@ -1,0 +1,23 @@
+title: Datto RMM Process Network Activity
+id: 5fc4a13e-9cbb-57f7-a92d-c39b745e255a
+description: Finds network connections by Windows processes associated with Datto
+  RMM; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://rmm.datto.com/help/en/Content/0HOME/ReleaseNotes/2026/ReleaseNotesDattoRMMv15.1.4.htm
+- https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AllowListRequirements.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \CagService.exe
+    - \AEMAgent.exe
+  condition: selection

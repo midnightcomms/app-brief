@@ -1,0 +1,21 @@
+title: Google Chrome Process Network Activity
+id: f7b42aa9-c43f-5b65-9037-10066aa42d60
+description: Finds network connections by Windows processes associated with Google
+  Chrome; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://support.google.com/chrome/answer/142063?hl=en
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \chrome.exe
+  condition: selection

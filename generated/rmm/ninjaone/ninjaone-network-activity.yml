@@ -1,0 +1,23 @@
+title: NinjaOne Process Network Activity
+id: bad62321-b64f-5af6-b02f-fb23ea419373
+description: Finds network connections by Windows processes associated with NinjaOne;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://www.ninjaone.com/docs/getting-started/users-and-permissions/ninjaone-platform-connecting-to-endpoints-as-an-end-user/
+- https://www.ninjaone.com/docs/patch-management/patch-caching-software-deployment/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \NinjaRMMAgent.exe
+    - \NinjaRMMAgentPatcher.exe
+  condition: selection

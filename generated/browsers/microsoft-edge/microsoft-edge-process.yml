@@ -1,0 +1,21 @@
+title: Microsoft Edge Application Process Presence
+id: bd13e7c8-5385-5199-b399-070bc0551557
+description: Finds Windows processes associated with Microsoft Edge for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://learn.microsoft.com/en-us/troubleshoot/microsoft-edge/performance/edge-crashes-fails-to-launch
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \msedge.exe
+  condition: selection

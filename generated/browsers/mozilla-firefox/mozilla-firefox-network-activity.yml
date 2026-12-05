@@ -1,0 +1,21 @@
+title: Mozilla Firefox Process Network Activity
+id: f5a6d3bf-dbd1-5381-827f-450464a8b8f0
+description: Finds network connections by Windows processes associated with Mozilla
+  Firefox; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/firefox.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \firefox.exe
+  condition: selection

@@ -1,0 +1,7 @@
+// Application: Git for Windows
+// Category: developer-tools
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("git.exe", "git-bash.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

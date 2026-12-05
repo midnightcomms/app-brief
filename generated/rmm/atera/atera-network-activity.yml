@@ -1,0 +1,22 @@
+title: Atera Process Network Activity
+id: 816090bd-65b3-5842-a14a-ed507b7eaf7a
+description: Finds network connections by Windows processes associated with Atera;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://support.atera.com/hc/en-us/articles/215955967-Troubleshoot-Atera-s-Windows-agent
+- https://support.atera.com/hc/en-us/articles/360015461139-Firewall-settings-for-Atera-s-integrations
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \AteraAgent.exe
+  condition: selection

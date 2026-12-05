@@ -1,0 +1,7 @@
+// Application: Rapid7 Insight Agent
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("ir_agent.exe", "rapid7_agent_core.exe") and (FolderPath startswith "C:\\Program Files\\Rapid7\\Insight Agent\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

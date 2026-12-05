@@ -1,0 +1,21 @@
+title: Google Drive for desktop Process Network Activity
+id: 635b3428-8721-5f52-b0fc-dbbe0c5ffb4f
+description: Finds network connections by Windows processes associated with Google
+  Drive for desktop; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://support.google.com/drive/thread/402032011/google-drive-error-message-on-windows-following-update-and-unable-to-uninstall-or-reinstall?hl=en
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \GoogleDriveFS.exe
+  condition: selection

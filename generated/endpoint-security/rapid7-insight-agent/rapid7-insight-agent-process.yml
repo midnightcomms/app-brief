@@ -1,0 +1,22 @@
+title: Rapid7 Insight Agent Application Process Presence
+id: 8a958b3e-6ef7-5292-bc77-659df6bfd2e1
+description: Finds Windows processes associated with Rapid7 Insight Agent for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://docs.rapid7.com/insight-agent/data-collected/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ir_agent.exe
+    - \rapid7_agent_core.exe
+  condition: selection

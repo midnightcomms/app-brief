@@ -1,0 +1,21 @@
+title: Microsoft Word Process Network Activity
+id: 102c279f-abea-58bb-a87e-cf888757d7a5
+description: Finds network connections by Windows processes associated with Microsoft
+  Word; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://support.microsoft.com/en-au/office/lifecycle/command-line-switches-for-microsoft-office-products
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \WINWORD.EXE
+  condition: selection

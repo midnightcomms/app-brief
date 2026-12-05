@@ -1,0 +1,21 @@
+title: Docker Desktop Process Network Activity
+id: fd3f3198-459a-5024-aff5-2fc256cd1e03
+description: Finds network connections by Windows processes associated with Docker
+  Desktop; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://docs.docker.com/desktop/features/networking/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \com.docker.backend.exe
+  condition: selection

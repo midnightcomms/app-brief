@@ -1,0 +1,22 @@
+title: Sophos Endpoint Process Network Activity
+id: cb3388f9-d071-5f37-bb73-eaad71e4264c
+description: Finds network connections by Windows processes associated with Sophos
+  Endpoint; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://support.sophos.com/support/s/article/KBA-000048553?language=en_US
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \SophosHealth.exe
+    - \SophosLiveQueryService.exe
+  condition: selection

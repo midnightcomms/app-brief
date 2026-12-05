@@ -1,0 +1,23 @@
+title: Docker Desktop Application Path Presence
+id: 4856d791-edd6-50b3-bb87-23efff3129a0
+description: Finds Docker Desktop process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://docs.docker.com/desktop/features/networking/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \com.docker.backend.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Docker\Docker\
+  condition: selection_name and selection_path

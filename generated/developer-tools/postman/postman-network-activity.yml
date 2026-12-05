@@ -1,0 +1,21 @@
+title: Postman Process Network Activity
+id: 20342993-c1dd-57f8-b447-e4c86c35d282
+description: Finds network connections by Windows processes associated with Postman;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/postman.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Postman.exe
+  condition: selection

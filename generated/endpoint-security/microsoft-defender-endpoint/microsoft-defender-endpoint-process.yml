@@ -1,0 +1,21 @@
+title: Microsoft Defender for Endpoint Application Process Presence
+id: 72185b24-a07c-53be-8fd0-0983dcf4283d
+description: Finds Windows processes associated with Microsoft Defender for Endpoint
+  for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://learn.microsoft.com/en-us/defender-endpoint/streamlined-device-connectivity-urls-gov?tabs=Windows
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \MsSense.exe
+  condition: selection

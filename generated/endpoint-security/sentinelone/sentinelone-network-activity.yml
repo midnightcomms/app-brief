@@ -1,0 +1,21 @@
+title: SentinelOne Singularity Endpoint Process Network Activity
+id: 78e04941-c9cd-562b-b87c-71c2d17ec04f
+description: Finds network connections by Windows processes associated with SentinelOne
+  Singularity Endpoint; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/sentinel-one/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \SentinelAgent.exe
+  condition: selection

@@ -1,0 +1,21 @@
+title: Adobe Acrobat Reader Application Process Presence
+id: 7a2e3d97-4123-5b06-a8d8-4b2529e24f22
+description: Finds Windows processes associated with Adobe Acrobat Reader for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://helpx.adobe.com/acrobat/kb/cant-view-pdf-web.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \AcroRd32.exe
+  condition: selection

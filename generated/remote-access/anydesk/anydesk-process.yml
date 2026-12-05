@@ -1,0 +1,21 @@
+title: AnyDesk Application Process Presence
+id: 75ea1892-a5f6-5526-a9bc-f4e4893a43b6
+description: Finds Windows processes associated with AnyDesk for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/anydesk.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \AnyDesk.exe
+  condition: selection

@@ -1,0 +1,21 @@
+title: Google Chrome Application Process Presence
+id: 0832d2ff-15a6-54db-8421-c2ff8ff4db38
+description: Finds Windows processes associated with Google Chrome for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://support.google.com/chrome/answer/142063?hl=en
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \chrome.exe
+  condition: selection

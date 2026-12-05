@@ -1,0 +1,21 @@
+title: Google Drive for desktop Application Process Presence
+id: a86e5074-5889-5f1d-a18b-c28f7f10ec7a
+description: Finds Windows processes associated with Google Drive for desktop for
+  application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://support.google.com/drive/thread/402032011/google-drive-error-message-on-windows-following-update-and-unable-to-uninstall-or-reinstall?hl=en
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \GoogleDriveFS.exe
+  condition: selection

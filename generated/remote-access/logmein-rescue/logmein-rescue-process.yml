@@ -1,0 +1,21 @@
+title: LogMeIn Rescue Application Process Presence
+id: dd10a7b6-5ef4-5733-a8a5-e3eccd9707dc
+description: Finds Windows processes associated with LogMeIn Rescue for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://secure.logmeinrescue.com/Common/Pdfs/LogMeInRescue_ConnectionGuide.pdf
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Support-LogMeInRescue.exe
+  condition: selection

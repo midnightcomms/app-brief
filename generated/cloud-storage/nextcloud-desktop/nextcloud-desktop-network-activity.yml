@@ -1,0 +1,21 @@
+title: Nextcloud Desktop Process Network Activity
+id: da0a3ca5-6794-5b08-919e-95c5f664817d
+description: Finds network connections by Windows processes associated with Nextcloud
+  Desktop; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://docs.nextcloud.com/server/stable/admin_manual/desktop/troubleshooting.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \nextcloud.exe
+  condition: selection

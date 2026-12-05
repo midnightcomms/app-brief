@@ -1,0 +1,21 @@
+title: Opera Browser Application Process Presence
+id: 99c72cd1-3caf-5078-80e6-ea69695db4df
+description: Finds Windows processes associated with Opera Browser for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/opera.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \opera.exe
+  condition: selection

@@ -1,0 +1,21 @@
+title: CrowdStrike Falcon Sensor Application Process Presence
+id: d30f4da0-a0a9-5f31-bfbe-660c5b958096
+description: Finds Windows processes associated with CrowdStrike Falcon Sensor for
+  application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://www.crowdstrike.com/wp-content/uploads/2024/07/Repairing-Falcon-Windows-Sensors-1.pdf
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \CSFalconService.exe
+  condition: selection

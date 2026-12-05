@@ -1,0 +1,21 @@
+title: Visual Studio Code Process Network Activity
+id: 38710b37-06f4-54bd-bcb1-9bdd8e287570
+description: Finds network connections by Windows processes associated with Visual
+  Studio Code; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/vscode.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Code.exe
+  condition: selection

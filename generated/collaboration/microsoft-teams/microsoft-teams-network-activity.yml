@@ -1,0 +1,21 @@
+title: Microsoft Teams Process Network Activity
+id: 4b6baa48-000c-5231-8e42-a352bfdb667a
+description: Finds network connections by Windows processes associated with Microsoft
+  Teams; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-administration/include-exclude-teams-from-antivirus-dlp
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ms-teams.exe
+  condition: selection
