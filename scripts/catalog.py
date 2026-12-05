@@ -86,6 +86,21 @@ def validate_profile(path: Path, meta: dict) -> None:
                 raise ValueError(f"{path}: invalid domain {value}")
             if kind == "paths" and (not re.match(r"^[A-Z]:\\", value, re.I) or '"' in value):
                 raise ValueError(f"{path}: invalid Windows path {value}")
+    certificates = indicators.get("certificates")
+    if not isinstance(certificates, list):
+        raise ValueError(f"{path}: indicators.certificates must be a list (empty if unverified)")
+    for cert in certificates:
+        if not isinstance(cert, dict):
+            raise ValueError(f"{path}: invalid certificate")
+        for field in ("subject", "issuer", "serial", "sha256", "valid_to", "source"):
+            if not isinstance(cert.get(field), str) or not cert[field].strip():
+                raise ValueError(f"{path}: certificate {field} is required")
+        if not cert["source"].startswith("https://") or not re.fullmatch(r"[0-9A-Fa-f]{64}", cert["sha256"]):
+            raise ValueError(f"{path}: certificate requires HTTPS source and SHA-256 fingerprint")
+        try:
+            date.fromisoformat(cert["valid_to"])
+        except ValueError as exc:
+            raise ValueError(f"{path}: invalid certificate expiry") from exc
 
 
 def profiles() -> list[tuple[dict, str]]:
@@ -93,7 +108,7 @@ def profiles() -> list[tuple[dict, str]]:
     for path in sorted(APPS.glob("*.md")):
         meta, body = read_markdown(path)
         validate_profile(path, meta)
-        headings = ("## Application brief", "## Endpoint footprint", "## Network telemetry", "## Signing certificates", "## Company and iconography", "## Analyst notes")
+        headings = ("## Application brief", "## Endpoint footprint", "## Network telemetry", "## Signing certificates", "## Company and iconography", "## Analyst notes", "## TPRM intake considerations")
         if any(heading not in body for heading in headings):
             raise ValueError(f"{path}: missing required brief section")
         found.append((meta, body))
@@ -228,6 +243,40 @@ def page(title: str, body: str, asset_prefix: str, search: bool = False) -> str:
 <main>{body}</main><footer>Read-only catalog · Verify indicators against your environment before use. · <a href="{asset_prefix}schema-provenance.json">Schema check</a></footer></body></html>'''
 
 
+def indicator_table(items: list[dict], heading: str) -> str:
+    rows = []
+    for item in items:
+        value = html.escape(item["value"])
+        role = html.escape(item["role"])
+        status = "Included" if item.get("detect", True) else "Context only"
+        source = html.escape(item["source"], quote=True)
+        rows.append(f'<tr><td><code>{value}</code></td><td>{role}</td><td>{status}</td><td><a href="{source}">Vendor source</a></td></tr>')
+    if not rows:
+        return f'<section><h3>{heading}</h3><p>No verified indicators recorded.</p></section>'
+    return f'<section><h3>{heading}</h3><div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Role</th><th>Detection</th><th>Evidence</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>'
+
+
+def certificate_table(items: list[dict]) -> str:
+    if not items:
+        return '<section><h3>Code-signing certificates</h3><p>No verified certificate subject, serial, and fingerprint are recorded for this profile. Run the signing KQL to inspect observed binaries.</p></section>'
+    rows = []
+    for cert in items:
+        cells = [cert[key] for key in ("subject", "issuer", "serial", "valid_to", "sha256")]
+        source = html.escape(cert["source"], quote=True)
+        rows.append('<tr>' + ''.join(f'<td><code>{html.escape(value)}</code></td>' for value in cells) + f'<td><a href="{source}">Vendor certificate</a></td></tr>')
+    return '<section><h3>Code-signing certificates</h3><p>These are documented certificate files, not a claim that a current installed binary uses them. Check validity dates and the observed file signature before trust decisions.</p><div class="table-wrap"><table><thead><tr><th>Subject</th><th>Issuer</th><th>Serial</th><th>Valid through (UTC)</th><th>SHA-256 fingerprint</th><th>Evidence</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div></section>'
+
+
+def detection_previews(downloads: dict[str, str]) -> str:
+    blocks = []
+    for name, content in sorted(downloads.items()):
+        filename = html.escape(Path(name).name)
+        href = '../../downloads/' + html.escape(name, quote=True)
+        language = 'kql' if name.endswith('.kql') else 'yaml'
+        blocks.append(f'<details class="rule-preview"><summary><code>{filename}</code></summary><p><a download href="{href}">Download {filename}</a></p><pre><code class="language-{language}">{html.escape(content)}</code></pre></details>')
+    return '<section class="detections"><h2>Detection templates</h2><p>Expand a template to read it in the browser or download the original file.</p>' + ''.join(blocks) + '</section>'
+
+
 def build() -> None:
     subprocess.run([sys.executable, str(ROOT / "scripts" / "lint.py")], check=True)
     found = profiles()
@@ -241,8 +290,13 @@ def build() -> None:
     for meta, body in found:
         slug = meta["slug"]
         downloads = expected_files(meta)
-        dl = "".join(f'<li><a download href="../../downloads/{html.escape(name)}">{html.escape(Path(name).name)}</a></li>' for name in sorted(downloads))
-        article = f'<p class="eyebrow">{html.escape(meta["category"])}</p><article>{MD.render(body)}</article><section><h2>Detection downloads</h2><ul>{dl}</ul></section>'
+        indicators = meta["indicators"]
+        inventory = '<section class="inventory"><h2>Endpoint indicator inventory</h2><p>Every listed value is source-linked. “Context only” values are excluded from generated detection filters.</p>'
+        inventory += indicator_table(indicators["binaries"], "Windows process names")
+        inventory += indicator_table(indicators["paths"], "Windows folders")
+        inventory += indicator_table(indicators["domains"], "Network destinations")
+        inventory += certificate_table(indicators["certificates"]) + '</section>'
+        article = f'<p class="eyebrow">{html.escape(meta["category"])}</p><article>{MD.render(body)}</article>{inventory}{detection_previews(downloads)}'
         dest = SITE / "apps" / slug
         dest.mkdir()
         (dest / "index.html").write_text(page(meta["title"], article, "../../"), encoding="utf-8")
@@ -250,7 +304,7 @@ def build() -> None:
             path = SITE / "downloads" / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
-        search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *[x["value"] for kind in ("binaries", "domains") for x in meta["indicators"].get(kind, [])]])
+        search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["subject"] for x in indicators["certificates"]]])
         cards.append(f'<a class="card" href="apps/{slug}/index.html" data-category="{html.escape(meta["category"])}" data-search="{html.escape(search_text.lower(), quote=True)}"><span class="eyebrow">{html.escape(meta["category"])}</span><strong>{html.escape(meta["title"])}</strong><span>{html.escape(meta["summary"])}</span></a>')
     options = "".join(f'<option value="{html.escape(c)}">{html.escape(c.upper())}</option>' for c in categories)
     home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1>Find the software behind the signal.</h1><p>Source-linked application briefs and downloadable presence hunts for defenders.</p></section><section class="controls"><label>Search <input id="search" type="search" placeholder="Name, vendor, domain, binary"></label><label>Category <select id="category"><option value="">All categories</option>{options}</select></label></section><p id="count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><p class="footnote">Initial cohort follows G2’s 2026 five-product RMM selection; this is not a market-share ranking. <a href="https://learn.g2.com/best-rmm-software">Selection source</a></p>'

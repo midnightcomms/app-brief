@@ -14,6 +14,10 @@ indicators:
     - value: TeamViewer_Service.exe
       role: Windows service
       source: https://static.teamviewer.com/resources/2022/05/Remote-Management-User-Guide_v11-01-2205.pdf
+    - value: TeamViewer_Desktop.exe
+      role: Optional desktop component in managed deployments
+      detect: false
+      source: https://dl.teamviewer.com/docs/en/TeamViewer_Tensor_SetupGuide_ScriptSolution.pdf
   paths:
     - value: C:\Program Files (x86)\TeamViewer\
       role: Documented Windows service installation directory
@@ -22,25 +26,26 @@ indicators:
     - value: '*.teamviewer.com'
       role: TeamViewer network infrastructure; broad vendor domain
       source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/troubleshooting/ports-used-by-teamviewer/
+  certificates: []
 ---
 
 # TeamViewer
 
 ## Application brief
 
-TeamViewer provides remote access, support, and endpoint management. It may be deployed as a full client, host, or managed endpoint service. An installed service can be legitimate even when no interactive session is active.
+TeamViewer provides attended and unattended remote access, support, and managed endpoint functions. A Windows service can remain active outside an interactive session, while the client and desktop components support user-facing interaction. The access scope depends on account assignment, device enrollment, session permissions, and whether unattended access is enabled. Investigate session and account logs alongside process presence; an installed service alone does not prove a remote session.
 
 ## Endpoint footprint
 
-The [official setup guide](https://dl.teamviewer.com/docs/en/TeamViewer_Tensor_SetupGuide_ScriptSolution.pdf) names `TeamViewer.exe` and `TeamViewer_Service.exe`. A [remote management guide](https://static.teamviewer.com/resources/2022/05/Remote-Management-User-Guide_v11-01-2205.pdf) shows the Windows service under `C:\Program Files (x86)\TeamViewer\`. The path can vary by architecture and installation type.
+The [official setup guide](https://dl.teamviewer.com/docs/en/TeamViewer_Tensor_SetupGuide_ScriptSolution.pdf) names `TeamViewer.exe`, `TeamViewer_Service.exe`, and optional `TeamViewer_Desktop.exe`. A [remote management guide](https://static.teamviewer.com/resources/2022/05/Remote-Management-User-Guide_v11-01-2205.pdf) shows the Windows service under `C:\Program Files (x86)\TeamViewer\`. The desktop component is listed as context because it is not present in every deployment. Paths vary by architecture and installation type.
 
 ## Network telemetry
 
-TeamViewer's [port guidance](https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/troubleshooting/ports-used-by-teamviewer/) lists `master*.teamviewer.com` and `router*.teamviewer.com`, with 5938 as a preferred port and 443 as a fallback. The generated query uses a broad `*.teamviewer.com` match scoped to the documented process names. Review the exact host and port before attributing traffic to a remote session.
+TeamViewer's [port guidance](https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/troubleshooting/ports-used-by-teamviewer/) lists `master*.teamviewer.com` and `router*.teamviewer.com`, with TCP/UDP 5938 preferred and 443 available as a fallback. The generated query uses a broad `*.teamviewer.com` match scoped to the documented process names. Correlate the destination and port with a known tenant and session record; general vendor web traffic is not proof of remote control.
 
 ## Signing certificates
 
-No stable signer subject or certificate serial is asserted. The downloadable signing KQL joins process SHA1 with Defender's certificate table to show observed signer and trust details.
+TeamViewer's [security statement](https://www.teamviewer.com/apac/global/support/knowledge-base/teamviewer-remote/security/security-statement/) describes DigiCert code signing, but does not establish a durable certificate subject, serial, and fingerprint for the current Windows binaries. The downloadable signing KQL joins process SHA1 with Defender's certificate table to show the observed signer and trust details.
 
 ## Company and iconography
 
@@ -49,3 +54,15 @@ The publisher is TeamViewer. Its [legal imprint](https://www.teamviewer.com/en/l
 ## Analyst notes
 
 Confirm the deployment owner and management tenant. Examine service install time and session records before treating a presence or network hit as suspicious.
+
+## TPRM intake considerations
+
+**Potential risk.** Unattended access or a support session can expose an endpoint's screen, files, and interactive controls to a remote operator. The scale of impact depends on device assignment, technician roles, and how session approval is configured. Treat this as a scenario to evaluate, not evidence of misuse.
+
+**Questions and evidence to request.**
+
+- Specify full client, Host, Tensor, and remote-management modules; enrolled devices; unattended-access scope; external support parties; and whether end-user consent is required for each session type.
+- Verify SSO/MFA, technician roles, device assignment, session allowlists, conditional access, and emergency access. Request configuration screenshots, session-log samples, recording policy, and SIEM export evidence.
+- Identify screen, file-transfer, clipboard, chat, diagnostic, and session metadata processing. Review region, retention, DPA, subprocessors, and deletion terms using [TeamViewer's privacy resources](https://www.teamviewer.com/en-us/resources/trust-center/world-class-privacy/).
+- Request current audit reports and scope, penetration test summary, incident notification process, service availability commitments, and support escalation terms for the specific product purchased.
+- Define offboarding: revoke operator accounts, remove device assignments and unattended credentials, uninstall services, export required logs, and confirm deletion of stored tenant data.

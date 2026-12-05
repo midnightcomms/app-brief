@@ -14,6 +14,10 @@ indicators:
     - value: AEMAgent.exe
       role: Windows agent component
       source: https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AllowListRequirements.htm
+    - value: RMM.WebRemote.exe
+      role: Optional Web Remote support component; version dependent
+      detect: false
+      source: https://rmm.datto.com/help/en/Content/0HOME/ReleaseNotes/2026/ReleaseNotesDattoRMMv15.1.4.htm
   paths:
     - value: C:\Program Files (x86)\CentraStage\
       role: Service install directory
@@ -28,21 +32,22 @@ indicators:
     - value: '*.rmm.datto.com'
       role: RMM service domain
       source: https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AllowListRequirements.htm
+  certificates: []
 ---
 
 # Datto RMM
 
 ## Application brief
 
-Datto RMM manages, monitors, patches, and supports endpoints through a cloud console and installed agent. The Datto brand is part of [Kaseya](https://www.kaseya.com/). The original CentraStage name remains visible in Windows paths and service components.
+Datto RMM uses an installed agent and cloud console to collect endpoint health and inventory, deploy patches and policies, schedule jobs and scripts, and support remote takeover. The [agent documentation](https://rmm.datto.com/help/en/Content/5AGENT/AGENTANDAGENTBROWSER.htm?Highlight=Agent+Browser) distinguishes the background agent from the Agent Browser used for interactive support. A technician with job or remote-control rights can change endpoint state; review those permissions separately. The original CentraStage name remains visible in Windows components.
 
 ## Endpoint footprint
 
-The [Datto allowlist requirements](https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AllowListRequirements.htm) identify `CagService.exe` under `C:\Program Files (x86)\CentraStage\` and `AEMAgent.exe` under `C:\ProgramData\CentraStage\AEMAgent\`. These are the basis of the process and path templates. Versioned components and tenant-specific installations may add more files.
+The [Datto allowlist requirements](https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AllowListRequirements.htm) identify `CagService.exe` under `C:\Program Files (x86)\CentraStage\` and `AEMAgent.exe` under `C:\ProgramData\CentraStage\AEMAgent\`. A [2026 release note](https://rmm.datto.com/help/en/Content/0HOME/ReleaseNotes/2026/ReleaseNotesDattoRMMv15.1.4.htm) also names the optional, versioned `RMM.WebRemote.exe`. It is listed for analyst context and excluded from the generated presence query because it is tied to a remote-support component. Versioned components and tenant installations may add more files.
 
 ## Network telemetry
 
-The same [official requirements](https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AllowListRequirements.htm) list `*.centrastage.net` and `*.rmm.datto.com` as service domains. The generated network hunt scopes matches to documented agent filenames, and the DNS Sigma rule is deliberately broader because generic DNS logs do not always identify a process.
+The same [official requirements](https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AllowListRequirements.htm) list `*.centrastage.net` and `*.rmm.datto.com` as service domains. Service endpoints vary by platform and geography, so a DNS match alone does not identify an enrolled agent. The KQL network hunt scopes matches to documented agent process names; the DNS Sigma rule lacks that process context and needs correlation.
 
 ## Signing certificates
 
@@ -55,3 +60,14 @@ Datto's [product page](https://www.datto.com/products/rmm/) provides the current
 ## Analyst notes
 
 Compare the service installation, process tree, signer, tenant, and remote support activity with authorized administration records. A CentraStage path can persist through product rebranding.
+
+## TPRM intake considerations
+
+**Potential risk.** Datto RMM can execute jobs and scripts, deploy policies and patches, and initiate remote support across enrolled devices. A compromised account or broadly scoped policy could affect many endpoints. This is a capability-based intake scenario, not an allegation about the vendor.
+
+**Questions and evidence to request.**
+
+- Identify the contracting entity, tenant, MSP and subcontractor access, enrollment method, device groups, and exact modules licensed. Document who may create, approve, and run scripts, jobs, patches, and remote sessions.
+- Review enforced MFA, SSO, role and security levels, IP restrictions, agent policies, and the activity log against [Datto's security guidance](https://rmm.datto.com/help/en/Content/1INTRODUCTION/Infrastructure/SecurityBestPractices.htm?cshid=5125). Ask for tenant-specific configuration evidence and a log export or SIEM integration test.
+- Define collected inventory, script output, support session content, personal data, geographic hosting, retention, DPA, subprocessors, and deletion terms. Request current audit reports and scope, penetration test summary, incident notification terms, and continuity objectives from the contracting entity.
+- Set offboarding criteria: revoke technicians and integrations, cancel jobs and remote-control rights, remove agents, export required records, and confirm data deletion.

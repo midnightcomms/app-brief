@@ -37,7 +37,7 @@ def main() -> None:
     if dest.exists() or (ROOT / "apps" / dest.name).exists():
         cli.error(f"profile already exists: {dest.name}")
     meta = {"title": title, "slug": slug, "category": category, "website": website,
-            "status": "draft", "indicators": {"binaries": [], "paths": [], "domains": []}}
+            "status": "draft", "indicators": {"binaries": [], "paths": [], "domains": [], "certificates": []}}
     body = f"""# {title}
 
 ## Application brief
@@ -63,6 +63,10 @@ Add publisher, parent company if applicable, and a source for the current logo o
 ## Analyst notes
 
 Explain likely benign uses, false positives, and what corroborating evidence is needed.
+
+## TPRM intake considerations
+
+Describe the vendor's access to endpoints and data, potential risk, and questions for security, privacy, legal, resilience, and exit planning. Link to vendor evidence and distinguish unanswered questions from verified controls.
 
 ## Sources
 

@@ -15,7 +15,7 @@ class LintGateTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for directory in ("apps", "docs", "generated", "schema", "scripts"):
+        for directory in ("apps", "docs", "generated", "schema", "scripts", "site-assets"):
             shutil.copytree(SOURCE / directory, self.root / directory,
                             ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copy2(SOURCE / "README.md", self.root / "README.md")
@@ -58,6 +58,35 @@ class LintGateTest(unittest.TestCase):
 
     def test_fixture_cannot_gate_publication(self):
         self.assertNotEqual(self.run_lint().returncode, 0)
+
+    def test_missing_certificate_inventory_or_tprm_section_is_rejected(self):
+        path = self.root / "apps" / "ninjaone.md"
+        original = path.read_text(encoding="utf-8")
+        path.write_text(original.replace("  certificates: []\n", ""), encoding="utf-8")
+        self.assertIn("certificates", self.run_lint("--allow-fixture").stderr)
+        path.write_text(original.replace("## TPRM intake considerations", "## Intake notes"), encoding="utf-8")
+        self.assertIn("required brief section", self.run_lint("--allow-fixture").stderr)
+
+    def test_site_displays_detection_code_and_sourced_inventory(self):
+        script = """import sys
+sys.path.insert(0, 'scripts')
+from catalog import ROOT, build
+import catalog
+catalog.SITE = ROOT / '_site'
+catalog.subprocess.run = lambda *args, **kwargs: None
+build()
+page = (ROOT / '_site/apps/atera/index.html').read_text(encoding='utf-8')
+assert '<details class=\"rule-preview\">' in page
+assert 'Download atera-process.kql' in page
+assert 'DeviceProcessEvents' in page
+assert 'AteraAgent.exe' in page
+assert 'AteraUpgradeAgentPackage' in page
+assert '09D3CBF84332886FF689B04BAF7F768C' in page
+assert 'TPRM intake considerations' in page
+"""
+        result = subprocess.run([sys.executable, "-c", script], cwd=self.root,
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
 
 if __name__ == "__main__":

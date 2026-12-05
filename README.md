@@ -7,7 +7,7 @@ title: AppBrief
 
 AppBrief is a static, searchable catalog of application presence intelligence. Each profile is Markdown with a required `category` and source-linked indicators. The first cohort covers five products from [G2's 2026 RMM selection](https://learn.g2.com/best-rmm-software): NinjaOne, Acronis Cyber Platform, Atera, Datto RMM, and TeamViewer. This is an editorial selection, not a market-share ranking.
 
-Each reviewed profile generates downloadable Microsoft Defender for Endpoint KQL and Sigma presence hunts. A hit is an inventory lead; it does not establish maliciousness. Do not turn a name, domain, or certificate observation into an allowlist without validating it in your environment.
+Each reviewed profile displays its sourced process names, folders, network destinations, and verified certificate files on the page. Its Sigma and Microsoft Defender for Endpoint KQL templates can be read in the browser and downloaded as original files. The briefs include a TPRM intake section with product-specific risk scenarios and evidence requests. A hit is an inventory lead; it does not establish maliciousness. Do not turn a name, domain, or certificate observation into an allowlist without validating it in your environment.
 
 ## Add an application
 

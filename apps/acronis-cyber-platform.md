@@ -12,7 +12,31 @@ indicators:
       role: Agent communication component
       source: https://care.acronis.com/s/article/Acronis-Cyber-Protect-Cloud-Windows-services-and-processes?language=en_US
     - value: adp-agent.exe
-      role: Cyber Protect agent component
+      role: Vulnerability assessment and patch-management component
+      source: https://care.acronis.com/s/article/Acronis-Cyber-Protect-Cloud-Windows-services-and-processes?language=en_US
+    - value: mms.exe
+      role: Backup and recovery component shared across Acronis products
+      detect: false
+      source: https://care.acronis.com/s/article/Acronis-Cyber-Protect-Cloud-Windows-services-and-processes?language=en_US
+    - value: cyber-scripting-executor.exe
+      role: Optional remote scripting component
+      detect: false
+      source: https://care.acronis.com/s/article/Acronis-Cyber-Protect-Cloud-Windows-services-and-processes?language=en_US
+    - value: mi-monitoring.exe
+      role: Optional monitoring component
+      detect: false
+      source: https://care.acronis.com/s/article/Acronis-Cyber-Protect-Cloud-Windows-services-and-processes?language=en_US
+    - value: sh-inventory.exe
+      role: Optional software and hardware inventory component
+      detect: false
+      source: https://care.acronis.com/s/article/Acronis-Cyber-Protect-Cloud-Windows-services-and-processes?language=en_US
+    - value: remote-shell-agent.exe
+      role: Optional remote shell component
+      detect: false
+      source: https://care.acronis.com/s/article/Acronis-Cyber-Protect-Cloud-Windows-services-and-processes?language=en_US
+    - value: cyber-desktop-service.exe
+      role: Optional remote desktop component
+      detect: false
       source: https://care.acronis.com/s/article/Acronis-Cyber-Protect-Cloud-Windows-services-and-processes?language=en_US
   paths:
     - value: C:\Program Files\BackupClient\
@@ -27,21 +51,22 @@ indicators:
       role: Cloud portal, not a stable agent endpoint
       detect: false
       source: https://care.acronis.com/s/article/47189-Acronis-Cyber-Protect-Cloud-access-ports-and-hostnames?language=en_US
+  certificates: []
 ---
 
 # Acronis Cyber Platform
 
 ## Application brief
 
-Acronis Cyber Platform combines endpoint protection, backup, and managed service capabilities. Its [Cyber Protect Cloud agent documentation](https://care.acronis.com/s/article/Acronis-Cyber-Protect-Cloud-Windows-services-and-processes?language=en_US) identifies several Windows services and processes. The product also appears in RMM comparisons, though deployments may use only some platform modules.
+Acronis Cyber Platform combines backup and recovery, endpoint protection, vulnerability assessment, patching, monitoring, and optional remote management in a modular cloud service. The [Windows service inventory](https://care.acronis.com/s/article/Acronis-Cyber-Protect-Cloud-Windows-services-and-processes?language=en_US) identifies separate agents for communication, patching, monitoring, inventory, scripting, shell, and desktop functions. Optional RMM components can run as `Local System`. An installation can therefore have materially different endpoint control and data exposure depending on enabled modules.
 
 ## Endpoint footprint
 
-The documented agent components include `aakore.exe` and `adp-agent.exe`. The [user guide](https://dl.acronis.com/u/pdf/CyberProtectionService_userguide_en-US.pdf) gives `C:\Program Files\BackupClient\` as a default installation directory; administrators can change it. `mms.exe` occurs in other Acronis products and is intentionally omitted from automatic attribution.
+The documented core components include `aakore.exe` and `adp-agent.exe`; the inventory below lists additional module processes. The [user guide](https://dl.acronis.com/u/pdf/CyberProtectionService_userguide_en-US.pdf) gives `C:\Program Files\BackupClient\` as a default installation directory; administrators can change it. `mms.exe` is shared with other Acronis products, and optional RMM executables are excluded from the baseline process hunt to reduce ambiguous attribution.
 
 ## Network telemetry
 
-The [Acronis port and host reference](https://care.acronis.com/s/article/47189-Acronis-Cyber-Protect-Cloud-access-ports-and-hostnames?language=en_US) includes regional and role-specific hosts. `dl.managed-protection.com` is a download service and `cloud.acronis.com` is a portal, so neither is treated as a reliable agent connection indicator here. Use tenant and data-center-specific host information when building a network hunt.
+The [Acronis port and host reference](https://care.acronis.com/s/article/47189-Acronis-Cyber-Protect-Cloud-access-ports-and-hostnames?language=en_US) lists regional and role-specific hosts and distinct ports for management and backup transfer. `dl.managed-protection.com` is a download service and `cloud.acronis.com` is a portal, so neither is treated as a reliable agent connection indicator here. Use the tenant's selected data center and module-specific host list when building a network hunt.
 
 ## Signing certificates
 
@@ -54,3 +79,15 @@ The software publisher is Acronis, which describes itself as a [Swiss technology
 ## Analyst notes
 
 The generated process and path searches are inventory leads. Confirm the licensed product, installed modules, service configuration, and signer before deciding whether the agent is expected.
+
+## TPRM intake considerations
+
+**Potential risk.** Depending on licensed modules, the service can access backup data, execute scripts or shell commands, deploy patches, and start remote desktop sessions. A tenant-wide administrative account or backup administrator could affect both endpoints and recovery copies. Confirm the purchased modules before assigning risk.
+
+**Questions and evidence to request.**
+
+- Inventory enabled backup, protection, monitoring, scripting, shell, and remote desktop components; their Windows service privileges; technician and MSP roles; and approval requirements for endpoint actions.
+- Require evidence of SSO/MFA, role separation, audit and session logs, alerting, API token management, and backup immutability or isolation where contracted. Test log export to the organization's monitoring system.
+- Classify backed-up content, endpoint inventory, command output, and personal data. Identify selected data-center region, cross-border transfers, retention, DPA, and subprocessors using the [Acronis privacy materials](https://www.acronis.com/en/trust-center/privacy/).
+- Request current assurance reports with product scope, recovery objectives and exercise evidence, incident notification commitments, and data restoration responsibilities.
+- Document exit: disable remote functions and accounts, revoke tokens, uninstall agents, export backups, and verify backup and tenant-data deletion after contractual retention.
