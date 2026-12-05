@@ -6,7 +6,7 @@ summary: Remote access and endpoint management platform with a persistent Window
 vendor: TeamViewer
 website: https://www.teamviewer.com/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T20:27:07Z'
+updated_utc: '2026-12-05T21:13:16Z'
 supported_os:
   - name: Windows
     scope: "TeamViewer Remote and Tensor on supported Windows client and Server releases; versions and features vary by OS."
@@ -47,6 +47,7 @@ indicators:
       role: TeamViewer network infrastructure; broad vendor domain
       source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/troubleshooting/ports-used-by-teamviewer/
   certificates: []
+recent_research: []
 ---
 
 # TeamViewer
@@ -86,3 +87,7 @@ Confirm the deployment owner and management tenant. Examine service install time
 - Identify screen, file-transfer, clipboard, chat, diagnostic, and session metadata processing. Review region, retention, DPA, subprocessors, and deletion terms using [TeamViewer's privacy resources](https://www.teamviewer.com/en-us/resources/trust-center/world-class-privacy/).
 - Request current audit reports and scope, penetration test summary, incident notification process, service availability commitments, and support escalation terms for the specific product purchased.
 - Define offboarding: revoke operator accounts, remove device assignments and unattended credentials, uninstall services, export required logs, and confirm deletion of stored tenant data.
+
+## Threat intelligence and security research
+
+No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.

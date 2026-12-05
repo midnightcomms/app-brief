@@ -6,7 +6,7 @@ summary: File sync and sharing platform with desktop integration and mobile acce
 vendor: Dropbox
 website: https://www.dropbox.com/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T20:35:20Z'
+updated_utc: '2026-12-05T21:13:16Z'
 supported_os:
 - name: Windows
   scope: Desktop sync client; feature and version support follow the linked vendor requirements.
@@ -34,6 +34,7 @@ indicators:
   paths: []
   domains: []
   certificates: []
+recent_research: []
 ---
 
 # Dropbox
@@ -72,3 +73,7 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 - Map the data processed: Synchronized files, sharing links, collaboration metadata, and account identifiers. Specify region, retention, deletion, cross-border transfers, and subprocessors; review the DPA if the service is externally hosted.
 - Confirm update channel, patch cadence, application or plugin controls, vulnerability disclosure, incident notification, and recovery commitments applicable to this product.
 - Test log export and endpoint removal. Define offboarding for accounts, tokens, local software, cached data, and externally stored content.
+
+## Threat intelligence and security research
+
+No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.

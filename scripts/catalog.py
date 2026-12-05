@@ -69,7 +69,9 @@ def validate_profile(path: Path, meta: dict) -> None:
         raise ValueError(f"{path}: website must use HTTPS")
     if not urlsplit(meta["website"]).hostname:
         raise ValueError(f"{path}: website needs a host")
-    for item in meta.get("recent_research", []):
+    if not isinstance(meta.get("recent_research"), list):
+        raise ValueError(f"{path}: recent_research must be a list")
+    for item in meta["recent_research"]:
         if not isinstance(item, dict) or any(not isinstance(item.get(key), str) or not item[key].strip()
                                              for key in ("title", "url", "published_utc", "scope_note")):
             raise ValueError(f"{path}: research item needs title, URL, UTC date, and scope note")
@@ -160,7 +162,7 @@ def profiles() -> list[tuple[dict, str]]:
         if meta["slug"] in seen_slugs:
             raise ValueError(f"{path}: duplicate slug {meta['slug']}")
         seen_slugs.add(meta["slug"])
-        headings = ("## Application brief", "## Endpoint footprint", "## Network telemetry", "## Signing certificates", "## Company and iconography", "## Analyst notes", "## TPRM intake considerations")
+        headings = ("## Application brief", "## Endpoint footprint", "## Network telemetry", "## Signing certificates", "## Company and iconography", "## Analyst notes", "## TPRM intake considerations", "## Threat intelligence and security research")
         if any(heading not in body for heading in headings):
             raise ValueError(f"{path}: missing required brief section")
         found.append((meta, body))

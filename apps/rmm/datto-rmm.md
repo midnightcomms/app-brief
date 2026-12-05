@@ -6,7 +6,7 @@ summary: Cloud remote monitoring and management platform with CentraStage Window
 vendor: Datto, a Kaseya company
 website: https://www.datto.com/products/rmm/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T20:27:07Z'
+updated_utc: '2026-12-05T21:13:16Z'
 supported_os:
   - name: Windows
     scope: "Datto RMM agent on Windows 10/11 and Windows Server 2016/2019/2022/2025; Home and IoT editions are excluded."
@@ -44,6 +44,7 @@ indicators:
       role: RMM service domain
       source: https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AllowListRequirements.htm
   certificates: []
+recent_research: []
 ---
 
 # Datto RMM
@@ -82,3 +83,7 @@ Compare the service installation, process tree, signer, tenant, and remote suppo
 - Review enforced MFA, SSO, role and security levels, IP restrictions, agent policies, and the activity log against [Datto's security guidance](https://rmm.datto.com/help/en/Content/1INTRODUCTION/Infrastructure/SecurityBestPractices.htm?cshid=5125). Ask for tenant-specific configuration evidence and a log export or SIEM integration test.
 - Define collected inventory, script output, support session content, personal data, geographic hosting, retention, DPA, subprocessors, and deletion terms. Request current audit reports and scope, penetration test summary, incident notification terms, and continuity objectives from the contracting entity.
 - Set offboarding criteria: revoke technicians and integrations, cancel jobs and remote-control rights, remove agents, export required records, and confirm data deletion.
+
+## Threat intelligence and security research
+
+No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.

@@ -42,7 +42,7 @@ def main() -> None:
     now = datetime.now(timezone.utc)
     meta = {"title": title, "slug": slug, "category": category, "website": website,
             "updated": now.date().isoformat(), "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "supported_os": [],
+            "supported_os": [], "recent_research": [],
             "status": "draft", "indicators": {"binaries": [], "paths": [], "domains": [], "certificates": []}}
     if args.web:
         host = urlparse(website).hostname
@@ -87,6 +87,10 @@ Explain likely benign uses, false positives, and what corroborating evidence is 
 ## TPRM intake considerations
 
 Describe the vendor's access to endpoints and data, potential risk, and questions for security, privacy, legal, resilience, and exit planning. Link to vendor evidence and distinguish unanswered questions from verified controls.
+
+## Threat intelligence and security research
+
+Add reviewed security or malware research published in the past 90 days, including the article title, publication date, direct HTTPS link, and a precise scope note. If no stories have been reviewed, state that clearly.
 
 ## Sources
 

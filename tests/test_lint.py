@@ -85,6 +85,14 @@ class LintGateTest(unittest.TestCase):
         path.write_text(path.read_text().replace("updated_utc:", "reviewed_at:"), encoding="utf-8")
         self.assertIn("updated_utc", self.run_lint("--allow-fixture").stderr)
 
+    def test_missing_research_section_or_invalid_date_is_rejected(self):
+        path = self.root / "apps" / "ai-tools" / "chatgpt.md"
+        original = path.read_text(encoding="utf-8")
+        path.write_text(original.replace("## Threat intelligence and security research", "## Research notes"), encoding="utf-8")
+        self.assertIn("required brief section", self.run_lint("--allow-fixture").stderr)
+        path.write_text(original.replace("published_utc: '2026-11-05'", "published_utc: '2027-11-05'"), encoding="utf-8")
+        self.assertIn("future", self.run_lint("--allow-fixture").stderr)
+
     def test_web_profile_uses_domain_without_browser_process_attribution(self):
         folder = self.root / "generated" / "ai-tools" / "chatgpt"
         kql = (folder / "chatgpt-web-presence.kql").read_text(encoding="utf-8")

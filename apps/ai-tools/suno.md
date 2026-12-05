@@ -7,7 +7,7 @@ summary: an AI music and audio-generation service.
 vendor: Suno
 website: https://suno.com/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T20:53:15Z'
+updated_utc: '2026-12-05T21:13:16Z'
 supported_os:
 - name: Browser-based access
   scope: Web service; access depends on a supported browser and device. This profile does not assert a native client on any operating system.
@@ -20,6 +20,7 @@ indicators:
     role: Official web entry point; presence lead, not a complete backend allowlist
     source: https://suno.com/
   certificates: []
+recent_research: []
 ---
 
 # Suno
@@ -55,3 +56,7 @@ This product appears in [a16z's October 2026 top-50 generative AI web products](
 **Data and access to scope.** Prompts, uploaded reference audio, generated tracks, account sharing, and commercial rights need review. Identify prompts, uploads, generated outputs, connected repositories or applications, account identifiers, and administrator actions that the organization permits.
 
 **Evidence to request.** Obtain the vendor's DPA, subprocessor list, retention and deletion terms, data residency options, training and model-improvement settings, security assessment or audit report, SSO/MFA and role controls, audit export, incident notification terms, and business continuity commitments. Confirm whether enterprise controls differ from personal accounts. Define account, token, integration, and content offboarding.
+
+## Threat intelligence and security research
+
+No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.

@@ -6,7 +6,7 @@ summary: Cloud cyber protection and endpoint management platform with Acronis Wi
 vendor: Acronis
 website: https://www.acronis.com/en-us/products/cloud/cyber-protect/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T20:27:07Z'
+updated_utc: '2026-12-05T21:13:16Z'
 supported_os:
   - name: Windows
     scope: "Cyber Protection agent for supported Windows client and Server releases; Windows on ARM has a separate agent with feature limits."
@@ -69,6 +69,7 @@ indicators:
       detect: false
       source: https://care.acronis.com/s/article/47189-Acronis-Cyber-Protect-Cloud-access-ports-and-hostnames?language=en_US
   certificates: []
+recent_research: []
 ---
 
 # Acronis Cyber Platform
@@ -108,3 +109,7 @@ The generated process and path searches are inventory leads. Confirm the license
 - Classify backed-up content, endpoint inventory, command output, and personal data. Identify selected data-center region, cross-border transfers, retention, DPA, and subprocessors using the [Acronis privacy materials](https://www.acronis.com/en/trust-center/privacy/).
 - Request current assurance reports with product scope, recovery objectives and exercise evidence, incident notification commitments, and data restoration responsibilities.
 - Document exit: disable remote functions and accounts, revoke tokens, uninstall agents, export backups, and verify backup and tenant-data deletion after contractual retention.
+
+## Threat intelligence and security research
+
+No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.

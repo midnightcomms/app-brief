@@ -6,7 +6,7 @@ summary: Endpoint management and remote support platform with a Windows RMM agen
 vendor: NinjaOne
 website: https://www.ninjaone.com/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T20:27:07Z'
+updated_utc: '2026-12-05T21:13:16Z'
 supported_os:
   - name: Windows
     scope: "Endpoint Management agent for supported Windows workstations and servers; feature support varies by release."
@@ -51,6 +51,7 @@ indicators:
       detect: false
       source: https://www.ninjaone.com/docs/getting-started/users-and-permissions/ninjaone-platform-connecting-to-endpoints-as-an-end-user/
   certificates: []
+recent_research: []
 ---
 
 # NinjaOne
@@ -90,3 +91,7 @@ Correlate process names with installation path, signer, parent process, deployme
 - Specify what inventory, script output, backup content, and personal data will be processed; request region, retention, DPA, and subprocessor details from the [NinjaOne Trust Center](https://trustpage.ninjaone.com/controls/) and [subprocessor page](https://trustpage.ninjaone.com/subprocessors/).
 - Request current SOC 2 or ISO evidence with scope, exceptions, penetration test summary, incident notification terms, and disaster recovery objectives. Confirm the purchased services are in scope.
 - Define exit steps: disable remote access and scripts, revoke technician accounts and API tokens, uninstall agents, and confirm deletion or export of tenant data.
+
+## Threat intelligence and security research
+
+No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.

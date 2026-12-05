@@ -6,7 +6,7 @@ summary: RMM and IT service platform with a Windows AteraAgent and documented ag
 vendor: Atera
 website: https://www.atera.com/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T20:27:07Z'
+updated_utc: '2026-12-05T21:13:16Z'
 supported_os:
   - name: Windows
     scope: "Atera agent on Windows 11 and Windows Server 2019, 2022, and 2025; older releases are unsupported."
@@ -66,6 +66,7 @@ indicators:
       sha256: F166BF0CC1FB75EA35DB8FB76143A4946A63FF5B1720F787B99014D4777D81D7
       valid_to: '2025-03-18'
       source: https://support.atera.com/hc/article_attachments/21961996265116
+recent_research: []
 ---
 
 # Atera
@@ -105,3 +106,7 @@ Check whether the device is in an approved tenant, who installed the agent, and 
 - What endpoint inventory, command output, ticket content, and personal data are sent to Atera? Identify region, retention, deletion, and incident notification commitments in the contract and DPA.
 - Request the current SOC 2 report, scope, exceptions, pen test summary, business continuity evidence, and subprocessor list from [Atera's Trust Center](https://trust.atera.com/). Confirm the report covers the specific service and period being purchased.
 - Define offboarding: disable technician access, terminate remote sessions, remove agents and add-ons, revoke integration tokens, and obtain data deletion confirmation.
+
+## Threat intelligence and security research
+
+No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.
