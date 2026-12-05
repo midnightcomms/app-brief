@@ -1,0 +1,29 @@
+title: 7-Zip Application Path Presence
+id: b191c93e-8c1a-58c9-ad6a-7963d4408465
+description: Finds 7-Zip process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/ScoopInstaller/Main/blob/master/bucket/7zip.json
+- https://github.com/ip7z/7zip/blob/main/DOC/readme.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \7zFM.exe
+    - \7zG.exe
+    - \7z.exe
+    - \7za.exe
+    - \7zr.exe
+    - \7zz.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\7-Zip\
+  condition: selection_name and selection_path

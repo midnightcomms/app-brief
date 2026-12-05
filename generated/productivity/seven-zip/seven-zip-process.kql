@@ -3,5 +3,5 @@
 // Purpose: presence hunting, not a maliciousness verdict
 DeviceProcessEvents
 | where Timestamp > ago(30d)
-| where FileName in~ ("7zFM.exe")
+| where FileName in~ ("7zFM.exe", "7zG.exe", "7z.exe", "7za.exe", "7zr.exe", "7zz.exe")
 | project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

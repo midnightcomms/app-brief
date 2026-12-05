@@ -5,8 +5,9 @@ category: browsers
 summary: Mozilla browser with extensions, profiles, enterprise policies, and optional account synchronization.
 vendor: Mozilla
 website: https://www.firefox.com/
+first_party_domains: [mozilla.org]
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T22:01:08Z'
 supported_os:
 - name: Windows
   scope: Desktop browser; feature and version support follow the linked vendor requirements.

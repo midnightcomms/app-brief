@@ -5,8 +5,9 @@ category: remote-access
 summary: Attended remote support service that launches a temporary applet on a customer device.
 vendor: GoTo
 website: https://www.logmeinrescue.com/
+first_party_domains: [logmein.com]
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T22:01:08Z'
 supported_os:
 - name: Windows
   scope: Attended support applet; feature and version support follow the linked vendor requirements.

@@ -17,6 +17,7 @@ from urllib.parse import urlsplit
 
 import yaml
 from markdown_it import MarkdownIt
+from highlight import highlight_code
 
 ROOT = Path(__file__).resolve().parents[1]
 APPS = ROOT / "apps"
@@ -96,6 +97,13 @@ def validate_profile(path: Path, meta: dict) -> None:
         if entry["name"].lower() in seen_os or not entry["source"].startswith("https://"):
             raise ValueError(f"{path}: duplicate OS or non-HTTPS OS source")
         seen_os.add(entry["name"].lower())
+        if entry.get("source_party") not in (None, "first-party", "third-party"):
+            raise ValueError(f"{path}: invalid OS source_party")
+    if not isinstance(meta.get("first_party_domains", []), list) or any(
+        not isinstance(host, str) or not DOMAIN.fullmatch(host) or host.startswith("*.")
+        for host in meta.get("first_party_domains", [])
+    ):
+        raise ValueError(f"{path}: first_party_domains must be exact domains")
     indicators = meta.get("indicators")
     if not isinstance(indicators, dict):
         raise ValueError(f"{path}: indicators mapping is required")
@@ -120,6 +128,8 @@ def validate_profile(path: Path, meta: dict) -> None:
                 raise ValueError(f"{path}: invalid {kind} indicator")
             if not isinstance(item.get("source"), str) or not item["source"].startswith("https://"):
                 raise ValueError(f"{path}: every {kind} indicator needs an HTTPS source")
+            if item.get("source_party") not in (None, "first-party", "third-party"):
+                raise ValueError(f"{path}: invalid {kind} source_party")
             if not isinstance(item.get("role"), str) or not item["role"].strip():
                 raise ValueError(f"{path}: every {kind} indicator needs a role")
             if "detect" in item and not isinstance(item["detect"], bool):
@@ -147,10 +157,37 @@ def validate_profile(path: Path, meta: dict) -> None:
                 raise ValueError(f"{path}: certificate {field} is required")
         if not cert["source"].startswith("https://") or not re.fullmatch(r"[0-9A-Fa-f]{64}", cert["sha256"]):
             raise ValueError(f"{path}: certificate requires HTTPS source and SHA-256 fingerprint")
+        if cert.get("source_party") not in (None, "first-party", "third-party"):
+            raise ValueError(f"{path}: invalid certificate source_party")
         try:
             date.fromisoformat(cert["valid_to"])
         except ValueError as exc:
             raise ValueError(f"{path}: invalid certificate expiry") from exc
+    platforms = meta.get("platform_indicators", {})
+    if not isinstance(platforms, dict):
+        raise ValueError(f"{path}: platform_indicators must be a mapping")
+    for platform, inventory in platforms.items():
+        if platform not in ("Linux", "macOS") or platform.lower() not in seen_os or not isinstance(inventory, dict):
+            raise ValueError(f"{path}: unsupported platform indicator inventory")
+        for kind in ("processes", "paths"):
+            items = inventory.get(kind, [])
+            if not isinstance(items, list):
+                raise ValueError(f"{path}: platform {kind} must be a list")
+            seen_values: set[str] = set()
+            for item in items:
+                if (not isinstance(item, dict) or any(not isinstance(item.get(key), str) or not item[key].strip()
+                    for key in ("value", "role", "source")) or not item["source"].startswith("https://")
+                    or item.get("source_party") not in (None, "first-party", "third-party")
+                    or item.get("detect", True) not in (True, False)):
+                    raise ValueError(f"{path}: invalid {platform} {kind} indicator")
+                value = item["value"]
+                if value.lower() in seen_values or any(c in value for c in "\r\n\x00"):
+                    raise ValueError(f"{path}: duplicate or unsafe {platform} indicator")
+                seen_values.add(value.lower())
+                if kind == "processes" and not re.fullmatch(r"[A-Za-z0-9._+-]+", value):
+                    raise ValueError(f"{path}: invalid {platform} process name")
+                if kind == "paths" and (not value.startswith("/") or not re.fullmatch(r"/[A-Za-z0-9/._+-]+", value)):
+                    raise ValueError(f"{path}: invalid {platform} path")
 
 
 def profiles() -> list[tuple[dict, str]]:
@@ -220,6 +257,21 @@ def kql(meta: dict) -> dict[str, str]:
             for d in domains
         )
         out[f"{slug}-network.kql"] = prefix + "DeviceNetworkEvents\n| where Timestamp > ago(30d)\n" + f"| where InitiatingProcessFileName in~ ({name_list})\n" + "| extend RemoteHost = iff(RemoteUrl contains \"://\", tostring(parse_url(RemoteUrl).Host), RemoteUrl)\n" + f"| where {clauses}\n" + "| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol\n"
+    for platform, inventory in meta.get("platform_indicators", {}).items():
+        posix_names = [x["value"] for x in inventory.get("processes", []) if x.get("detect", True)]
+        if not posix_names:
+            continue
+        os_slug = platform.lower()
+        posix_list = ", ".join(map(q, posix_names))
+        out[f"{slug}-{os_slug}-process.kql"] = (prefix + "DeviceProcessEvents\n| where Timestamp > ago(30d)\n"
+            f"| where FileName in~ ({posix_list})\n"
+            "| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine\n")
+        posix_paths = [x["value"] for x in inventory.get("paths", []) if x.get("detect", True)]
+        if posix_paths:
+            path_clauses = " or ".join(f"FolderPath startswith {q(p)}" for p in posix_paths)
+            out[f"{slug}-{os_slug}-path.kql"] = (prefix + "DeviceProcessEvents\n| where Timestamp > ago(30d)\n"
+                f"| where FileName in~ ({posix_list}) and ({path_clauses})\n"
+                "| project Timestamp, DeviceName, FileName, FolderPath, SHA1\n")
     return out
 
 
@@ -288,12 +340,81 @@ def sigma(meta: dict) -> dict[str, str]:
             "detection": detection,
         }
         out[f"{slug}-dns.yml"] = yaml.safe_dump(rule, sort_keys=False, allow_unicode=True)
+    for platform, inventory in meta.get("platform_indicators", {}).items():
+        posix_names = [x["value"] for x in inventory.get("processes", []) if x.get("detect", True)]
+        if not posix_names:
+            continue
+        os_slug = platform.lower()
+        posix_rule = {
+            "title": f"{meta['title']} {platform} Process Presence",
+            "id": str(uuid.uuid5(NAMESPACE, f"{slug}:{os_slug}:process")),
+            "description": f"Finds {platform} processes associated with {meta['title']}; corroborate with package and path evidence.",
+            **common,
+            "references": sorted({x["source"] for x in inventory.get("processes", [])}),
+            "logsource": {"category": "process_creation", "product": "linux" if platform == "Linux" else "macos"},
+            "detection": {"selection": {"Image|endswith": ["/" + name for name in posix_names]}, "condition": "selection"},
+        }
+        out[f"{slug}-{os_slug}-process.yml"] = yaml.safe_dump(posix_rule, sort_keys=False, allow_unicode=True)
+    return out
+
+
+def logscale(meta: dict) -> dict[str, str]:
+    """Generate a bounded CQL subset for Falcon FDR/FLTR parsed events."""
+    slug = meta["slug"]
+    names = [x["value"] for x in detected(meta, "binaries")]
+    paths = [x["value"] for x in detected(meta, "paths")]
+    domains = [x["value"] for x in detected(meta, "domains")]
+    prefix = (f"// Application: {meta['title']}\n// Category: {meta['category']}\n"
+              "// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.\n"
+              "// Purpose: presence hunting, not a maliciousness verdict.\n")
+    out: dict[str, str] = {}
+    if names:
+        name_pattern = "|".join(re.escape(name) for name in names)
+        out[f"{slug}-process.logscale"] = (prefix +
+            "#event_simpleName=ProcessRollup2\n| event_platform=Win\n"
+            f"| ImageFileName=/\\\\(?:{name_pattern})$/i\n"
+            "| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)\n")
+        if paths:
+            path_pattern = "|".join(re.escape(path).replace(r"\ ", " ") for path in paths)
+            out[f"{slug}-path.logscale"] = (prefix +
+                "#event_simpleName=ProcessRollup2\n| event_platform=Win\n"
+                f"| ImageFileName=/^(?:{path_pattern})/i\n"
+                "| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)\n")
+    if domains:
+        patterns = []
+        for domain in domains:
+            if domain.startswith("*."):
+                patterns.append(r"(?:[^.]+\.)+" + re.escape(domain[2:]))
+            else:
+                patterns.append(re.escape(domain))
+        out[f"{slug}-dns.logscale"] = (prefix +
+            "#event_simpleName=DnsRequest\n"
+            f"| DomainName=/^(?:{'|'.join(patterns)})$/i\n"
+            "| table([@timestamp, aid, event_platform, DomainName, ContextProcessId], limit=1000)\n")
+    for platform, inventory in meta.get("platform_indicators", {}).items():
+        posix_names = [x["value"] for x in inventory.get("processes", []) if x.get("detect", True)]
+        if not posix_names:
+            continue
+        os_slug = platform.lower()
+        event_platform = "Lin" if platform == "Linux" else "Mac"
+        posix_pattern = "|".join(re.escape(name) for name in posix_names)
+        out[f"{slug}-{os_slug}-process.logscale"] = (prefix +
+            f"#event_simpleName=ProcessRollup2\n| event_platform={event_platform}\n"
+            f"| ImageFileName=/\\/(?:{posix_pattern})$/i\n"
+            "| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)\n")
+        posix_paths = [x["value"] for x in inventory.get("paths", []) if x.get("detect", True)]
+        if posix_paths:
+            path_pattern = "|".join("^" + re.escape(path).replace("/", r"\/") + ("" if path.endswith("/") else "$") for path in posix_paths)
+            out[f"{slug}-{os_slug}-path.logscale"] = (prefix +
+                f"#event_simpleName=ProcessRollup2\n| event_platform={event_platform}\n"
+                f"| ImageFileName=/(?:{path_pattern})/i\n"
+                "| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)\n")
     return out
 
 
 def expected_files(meta: dict) -> dict[str, str]:
     slug = meta["slug"]
-    return {f"{meta['category']}/{slug}/{name}": content for name, content in {**kql(meta), **sigma(meta)}.items()}
+    return {f"{meta['category']}/{slug}/{name}": content for name, content in {**kql(meta), **sigma(meta), **logscale(meta)}.items()}
 
 
 def generate() -> None:
@@ -325,7 +446,8 @@ def publisher_facts() -> dict:
         if (not isinstance(name, str) or not isinstance(item, dict)
                 or not isinstance(item.get("year"), int) or not 1800 <= item["year"] <= date.today().year
                 or not isinstance(item.get("country"), str) or not item["country"].strip()
-                or not isinstance(item.get("source"), str) or not item["source"].startswith("https://")):
+                or not isinstance(item.get("source"), str) or not item["source"].startswith("https://")
+                or item.get("source_party") not in ("first-party", "third-party")):
             raise ValueError(f"invalid publisher facts for {name}")
     return facts
 
@@ -338,12 +460,28 @@ def base_domain(website: str) -> str:
     return ".".join(parts[-2:])
 
 
+def source_party(item: dict, meta: dict) -> str:
+    """Label the publisher of evidence; explicit overrides handle hosted first-party docs."""
+    if item.get("source_party"):
+        return item["source_party"]
+    source_host = (urlsplit(item["source"]).hostname or "").lower()
+    owned = [base_domain(meta["website"]), *meta.get("first_party_domains", [])]
+    return "first-party" if any(source_host == host or source_host.endswith("." + host) for host in owned) else "third-party"
+
+
+def evidence_link(item: dict, meta: dict) -> str:
+    source = html.escape(item["source"], quote=True)
+    party = source_party(item, meta)
+    return f'<a href="{source}">Evidence</a> <span class="source-party {party}">{party.replace("-", " ").title()}</span>'
+
+
 def profile_facts(meta: dict, publishers: dict) -> str:
     company = publishers.get(meta["vendor"])
     if company:
         source = html.escape(company["source"], quote=True)
-        founded = f'<a href="{source}">{company["year"]}</a>'
-        origin = f'<a href="{source}">{html.escape(company["country"])}</a>'
+        badge = f' <span class="source-party {company["source_party"]}">{company["source_party"].replace("-", " ").title()}</span>'
+        founded = f'<a href="{source}">{company["year"]}</a>{badge}'
+        origin = f'<a href="{source}">{html.escape(company["country"])}</a>{badge}'
     else:
         founded = origin = '<span class="unverified">Not verified</span>'
     domain = html.escape(base_domain(meta["website"]))
@@ -373,39 +511,36 @@ def research_panel(meta: dict) -> str:
     return '<section class="recent-research"><h2>Threat intelligence and security research</h2><p>Reviewed items published within the last 90 days and directly relevant to this application or its distribution.</p>' + content + '</section>'
 
 
-def indicator_table(items: list[dict], heading: str) -> str:
+def indicator_table(items: list[dict], heading: str, meta: dict) -> str:
     rows = []
     for item in items:
         value = html.escape(item["value"])
         role = html.escape(item["role"])
         status = "Included" if item.get("detect", True) else "Context only"
-        source = html.escape(item["source"], quote=True)
-        rows.append(f'<tr><td><code>{value}</code></td><td>{role}</td><td>{status}</td><td><a href="{source}">Vendor source</a></td></tr>')
+        rows.append(f'<tr><td><code>{value}</code></td><td>{role}</td><td>{status}</td><td>{evidence_link(item, meta)}</td></tr>')
     if not rows:
         return f'<section><h3>{heading}</h3><p>No verified indicators recorded.</p></section>'
     return f'<section><h3>{heading}</h3><div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Role</th><th>Detection</th><th>Evidence</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>'
 
 
-def certificate_table(items: list[dict], has_binary: bool = True) -> str:
+def certificate_table(items: list[dict], meta: dict, has_binary: bool = True) -> str:
     if not items:
         note = 'Run the signing KQL to inspect observed binaries.' if has_binary else 'Browser-only access has no service-specific local signing certificate in this profile.'
         return f'<section><h3>Code-signing certificates</h3><p>No verified certificate subject, serial, and fingerprint are recorded for this profile. {note}</p></section>'
     rows = []
     for cert in items:
         cells = [cert[key] for key in ("subject", "issuer", "serial", "valid_to", "sha256")]
-        source = html.escape(cert["source"], quote=True)
-        rows.append('<tr>' + ''.join(f'<td><code>{html.escape(value)}</code></td>' for value in cells) + f'<td><a href="{source}">Vendor certificate</a></td></tr>')
+        rows.append('<tr>' + ''.join(f'<td><code>{html.escape(value)}</code></td>' for value in cells) + f'<td>{evidence_link(cert, meta)}</td></tr>')
     return '<section><h3>Code-signing certificates</h3><p>These are documented certificate files, not a claim that a current installed binary uses them. Check validity dates and the observed file signature before trust decisions.</p><div class="table-wrap"><table><thead><tr><th>Subject</th><th>Issuer</th><th>Serial</th><th>Valid through (UTC)</th><th>SHA-256 fingerprint</th><th>Evidence</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div></section>'
 
 
-def os_table(items: list[dict]) -> str:
+def os_table(items: list[dict], meta: dict) -> str:
     rows = []
     for entry in items:
         name = html.escape(entry["name"])
         scope = html.escape(entry["scope"])
-        source = html.escape(entry["source"], quote=True)
-        rows.append(f'<tr><td><strong>{name}</strong></td><td>{scope}</td><td><a href="{source}">Vendor support matrix</a></td></tr>')
-    return '<section class="supported-os"><h2>Supported operating systems and access platforms</h2><p>Support varies by product module, version, and device role. Windows process templates, where present, do not cover other platforms.</p><div class="table-wrap"><table><thead><tr><th>Operating system or platform</th><th>Supported scope</th><th>Evidence</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div></section>'
+        rows.append(f'<tr><td><strong>{name}</strong></td><td>{scope}</td><td>{evidence_link(entry, meta)}</td></tr>')
+    return '<section class="supported-os"><h2>Supported operating systems and access platforms</h2><p>Support varies by product module, version, and device role. Detection coverage follows the sourced indicators listed below.</p><div class="table-wrap"><table><thead><tr><th>Operating system or platform</th><th>Supported scope</th><th>Evidence</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div></section>'
 
 
 def detection_previews(downloads: dict[str, str]) -> str:
@@ -413,8 +548,8 @@ def detection_previews(downloads: dict[str, str]) -> str:
     for name, content in sorted(downloads.items()):
         filename = html.escape(Path(name).name)
         href = '../../downloads/' + html.escape('/'.join(Path(name).parts[-2:]), quote=True)
-        language = 'kql' if name.endswith('.kql') else 'yaml'
-        blocks.append(f'<details class="rule-preview"><summary><code>{filename}</code></summary><p><a download href="{href}">Download {filename}</a></p><pre><code class="language-{language}">{html.escape(content)}</code></pre></details>')
+        language = 'kql' if name.endswith('.kql') else ('logscale' if name.endswith('.logscale') else 'yaml')
+        blocks.append(f'<details class="rule-preview"><summary><code>{filename}</code></summary><p><a download href="{href}">Download {filename}</a></p><pre><code class="language-{language}">{highlight_code(content, language)}</code></pre></details>')
     return '<section class="detections"><h2>Detection templates</h2><p>Expand a template to read it in the browser or download the original file.</p>' + ''.join(blocks) + '</section>'
 
 
@@ -434,14 +569,17 @@ def build() -> None:
         downloads = expected_files(meta)
         indicators = meta["indicators"]
         inventory = '<section class="inventory"><h2>Endpoint indicator inventory</h2><p>Every listed value is source-linked. “Context only” values are excluded from generated detection filters.</p>'
-        inventory += indicator_table(indicators["binaries"], "Windows process names")
-        inventory += indicator_table(indicators["paths"], "Windows folders")
-        inventory += indicator_table(indicators["domains"], "Network destinations")
-        inventory += certificate_table(indicators["certificates"], bool(indicators["binaries"])) + '</section>'
+        inventory += indicator_table(indicators["binaries"], "Windows process names", meta)
+        inventory += indicator_table(indicators["paths"], "Windows folders", meta)
+        inventory += indicator_table(indicators["domains"], "Network destinations", meta)
+        for platform, platform_items in meta.get("platform_indicators", {}).items():
+            inventory += indicator_table(platform_items.get("processes", []), f"{platform} process names", meta)
+            inventory += indicator_table(platform_items.get("paths", []), f"{platform} executable paths and folders", meta)
+        inventory += certificate_table(indicators["certificates"], meta, bool(indicators["binaries"])) + '</section>'
         updated = html.escape(meta["updated_utc"])
         article_body = re.sub(r"\n## Threat intelligence and security research\n[\s\S]*$", "", body)
         article_body = re.sub(r"^\s*# [^\n]+\n", "", article_body, count=1)
-        article = f'<p class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</p><h1 class="profile-title">{html.escape(meta["title"])}</h1><p class="updated"><time datetime="{updated}">Last updated {updated} (UTC)</time></p>{profile_facts(meta, publishers)}<article>{MD.render(article_body)}</article>{research_panel(meta)}{os_table(meta["supported_os"])}{inventory}{detection_previews(downloads)}'
+        article = f'<p class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</p><h1 class="profile-title">{html.escape(meta["title"])}</h1><p class="updated"><time datetime="{updated}">Last updated {updated} (UTC)</time></p>{profile_facts(meta, publishers)}<article>{MD.render(article_body)}</article>{research_panel(meta)}{os_table(meta["supported_os"], meta)}{inventory}{detection_previews(downloads)}'
         dest = SITE / "apps" / slug
         dest.mkdir()
         (dest / "index.html").write_text(page(meta["title"], article, "../../"), encoding="utf-8")
@@ -449,7 +587,7 @@ def build() -> None:
             path = SITE / "downloads" / Path(name).parts[-2] / Path(name).name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
-        search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *[x["name"] for x in meta["supported_os"]], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["subject"] for x in indicators["certificates"]]])
+        search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *[x["name"] for x in meta["supported_os"]], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["value"] for inventory in meta.get("platform_indicators", {}).values() for kind in ("processes", "paths") for x in inventory.get(kind, [])], *[x["subject"] for x in indicators["certificates"]]])
         cards.append(f'<a class="card" href="apps/{slug}/index.html" data-category="{html.escape(meta["category"])}" data-title="{html.escape(meta["title"], quote=True)}" data-vendor="{html.escape(meta["vendor"], quote=True)}" data-search="{html.escape(search_text.lower(), quote=True)}"><span class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</span><strong>{html.escape(meta["title"])}</strong><span>{html.escape(meta["summary"])}</span><small>Updated {updated} UTC</small></a>')
     options = "".join(f'<option value="{html.escape(c)}">{html.escape(c.upper())}</option>' for c in categories)
     home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1>Know what is on the network.</h1><p>Source-linked application briefs, business context, and ready-to-review presence hunts.</p></section><section class="controls"><div class="search-control"><label for="search">Search applications</label><div class="search-shell"><input id="search" type="search" placeholder="Try ChatGPT, remote access, or a domain" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"><div id="suggestions" class="suggestions" role="listbox" hidden></div></div><p class="field-hint">Suggestions appear as you type. Use arrow keys and Enter to open a brief.</p></div><div class="filter-control"><label for="category">Category</label><select id="category"><option value="">All categories</option>{options}</select></div></section><p id="count" class="result-count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><nav id="pagination" class="pagination" aria-label="Application pages"></nav><p class="footnote">{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation. <a href="https://github.com/midnightcomms/app-brief/blob/main/docs/selection-methodology.md">Selection methodology</a></p>'

@@ -6,8 +6,9 @@ presence_mode: web
 summary: a general-purpose AI assistant for chat, analysis, writing, coding, and multimodal tasks.
 vendor: OpenAI
 website: https://chatgpt.com/
+first_party_domains: [openai.com]
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:08:27Z'
+updated_utc: '2026-12-05T22:01:08Z'
 supported_os:
 - name: Browser-based access
   scope: Web service; access depends on a supported browser and device. This profile does not assert a native client on any operating system.

@@ -52,6 +52,21 @@ class LintGateTest(unittest.TestCase):
         path.write_text("detection: [invalid\n", encoding="utf-8")
         self.assertNotEqual(self.run_lint("--allow-fixture").returncode, 0)
 
+    def test_modified_logscale_is_rejected(self):
+        path = next((self.root / "generated").rglob("*.logscale"))
+        path.write_text("#event_simpleName=ProcessRollup2\n| dangerous()\n", encoding="utf-8")
+        result = self.run_lint("--allow-fixture")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("stale or modified", result.stderr)
+
+    def test_every_application_has_logscale_download(self):
+        profiles = list((self.root / "apps").rglob("*.md"))
+        logscale = list((self.root / "generated").rglob("*.logscale"))
+        self.assertEqual(len(profiles), 100)
+        self.assertGreaterEqual(len(logscale), len(profiles))
+        self.assertTrue((self.root / "generated/productivity/seven-zip/seven-zip-macos-process.logscale").exists())
+        self.assertTrue((self.root / "generated/productivity/seven-zip/seven-zip-linux-process.logscale").exists())
+
     def test_uncategorized_markdown_is_rejected(self):
         (self.root / "docs" / "uncategorized.md").write_text("# Untagged\n", encoding="utf-8")
         self.assertNotEqual(self.run_lint("--allow-fixture").returncode, 0)
@@ -118,7 +133,11 @@ build()
 page = (ROOT / '_site/apps/atera/index.html').read_text(encoding='utf-8')
 assert '<details class=\"rule-preview\">' in page
 assert 'Download atera-process.kql' in page
+assert 'class="language-kql"' in page and 'class="language-yaml"' in page
+assert 'class="tok-keyword"' in page and 'class="tok-key"' in page
 assert 'Download atera-network-activity.kql' in page
+assert 'Download atera-process.logscale' in page
+assert 'class="language-logscale"' in page
 assert 'DeviceProcessEvents' in page
 assert 'AteraAgent.exe' in page
 assert 'AteraUpgradeAgentPackage' in page
@@ -135,6 +154,10 @@ assert 'Threat intelligence and security research' in page
 chatgpt = (ROOT / '_site/apps/chatgpt/index.html').read_text(encoding='utf-8')
 assert 'ChatGPT Lockdown Mode Bypass' in chatgpt
 assert '2015' in chatgpt and 'United States' in chatgpt
+seven_zip = (ROOT / '_site/apps/seven-zip/index.html').read_text(encoding='utf-8')
+assert 'macOS process names' in seven_zip and 'Linux process names' in seven_zip
+assert '/usr/lib/7zip/' in seven_zip and '7zz.exe' in seven_zip
+assert 'First Party' in seven_zip and 'Third Party' in seven_zip
 index = (ROOT / '_site/index.html').read_text(encoding='utf-8')
 assert 'id="suggestions"' in index and 'id="pagination"' in index
 """

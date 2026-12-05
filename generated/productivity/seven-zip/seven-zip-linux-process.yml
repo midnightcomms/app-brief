@@ -1,0 +1,25 @@
+title: 7-Zip Linux Process Presence
+id: 8ff3b1e2-c5ec-5ca7-9ce7-f33c4b1f874b
+description: Finds Linux processes associated with 7-Zip; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://packages.debian.org/trixie/amd64/7zip-standalone/filelist
+- https://packages.debian.org/trixie/amd64/7zip/filelist
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /7z
+    - /7za
+    - /7zr
+    - /7zz
+  condition: selection

@@ -4,5 +4,5 @@
 // Process-attributed network activity; destinations are observations, not vendor IOCs.
 DeviceNetworkEvents
 | where Timestamp > ago(30d)
-| where InitiatingProcessFileName in~ ("7zFM.exe")
+| where InitiatingProcessFileName in~ ("7zFM.exe", "7zG.exe", "7z.exe", "7za.exe", "7zr.exe", "7zz.exe")
 | project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

@@ -7,6 +7,7 @@ author: AppBrief
 date: '2026-12-05'
 references:
 - https://github.com/ScoopInstaller/Main/blob/master/bucket/7zip.json
+- https://github.com/ip7z/7zip/blob/main/DOC/readme.txt
 falsepositives:
 - Authorized installation or use; verify against the organization's approved software
   inventory.
@@ -18,4 +19,9 @@ detection:
   selection:
     Image|endswith:
     - \7zFM.exe
+    - \7zG.exe
+    - \7z.exe
+    - \7za.exe
+    - \7zr.exe
+    - \7zz.exe
   condition: selection

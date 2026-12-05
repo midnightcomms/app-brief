@@ -5,8 +5,9 @@ category: remote-access
 summary: Remote support and access platform with persistent access agents and technician clients.
 vendor: ConnectWise
 website: https://www.connectwise.com/platform/screenconnect
+first_party_domains: [screenconnect.com]
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:08:27Z'
+updated_utc: '2026-12-05T22:01:08Z'
 supported_os:
 - name: Windows
   scope: Access agent and control client; feature and version support follow the linked vendor requirements.

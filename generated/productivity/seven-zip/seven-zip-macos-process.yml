@@ -1,0 +1,24 @@
+title: 7-Zip macOS Process Presence
+id: 11a0177b-af36-5d1e-a7df-d0ba7abe92ce
+description: Finds macOS processes associated with 7-Zip; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-05'
+references:
+- https://github.com/Homebrew/homebrew-core/blob/main/Formula/s/sevenzip.rb
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /7z
+    - /7za
+    - /7zr
+    - /7zz
+  condition: selection

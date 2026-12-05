@@ -1,31 +1,31 @@
 # Founding year and country refer to the publisher or organization, not the product launch.
 # Omitted publishers render as unverified instead of receiving inferred values.
-Adobe: {year: 1982, country: United States, source: 'https://www.wikidata.org/wiki/Q11463'}
-Alibaba Cloud: {year: 2009, country: China, source: 'https://www.wikidata.org/wiki/Q17062154'}
-Anthropic: {year: 2021, country: United States, source: 'https://www.wikidata.org/wiki/Q116758847'}
-Base44: {year: 2025, country: Israel, source: 'https://www.timesofisrael.com/six-month-old-israeli-startup-is-bought-up-by-website-builder-wix-for-80-million/'}
-Brave Software: {year: 2015, country: United States, source: 'https://www.wikidata.org/wiki/Q50391972'}
-Canva: {year: 2013, country: Australia, source: 'https://www.wikidata.org/wiki/Q23498528'}
-Cisco: {year: 1984, country: United States, source: 'https://www.wikidata.org/wiki/Q173395'}
-CrowdStrike: {year: 2011, country: United States, source: 'https://www.wikidata.org/wiki/Q24890758'}
-DeepSeek: {year: 2023, country: China, source: 'https://www.wikidata.org/wiki/Q131577453'}
-DuckDuckGo: {year: 2008, country: United States, source: 'https://www.wikidata.org/wiki/Q12805'}
-Freepik: {year: 2010, country: Spain, source: 'https://www.wikidata.org/wiki/Q97573128'}
-GoTo: {year: 2003, country: United States, source: 'https://www.wikidata.org/wiki/Q823303'}
-Google: {year: 1998, country: United States, source: 'https://www.wikidata.org/wiki/Q95'}
-Hugging Face: {year: 2016, country: United States, source: 'https://www.ibm.com/think/topics/hugging-face'}
-Lovable: {year: 2023, country: Sweden, source: 'https://www.wikidata.org/wiki/Q135998012'}
-Malwarebytes: {year: 2008, country: United States, source: 'https://www.wikidata.org/wiki/Q19831929'}
-Microsoft: {year: 1975, country: United States, source: 'https://www.wikidata.org/wiki/Q2283'}
-Moonshot AI: {year: 2023, country: China, source: 'https://www.wikidata.org/wiki/Q130270266'}
-OpenAI: {year: 2015, country: United States, source: 'https://www.wikidata.org/wiki/Q21708200'}
-Opera: {year: 1995, country: Norway, source: 'https://www.wikidata.org/wiki/Q215639'}
-Picsart: {year: 2011, country: Armenia, source: 'https://picsart.com/press-kit/'}
-Qualys: {year: 1999, country: United States, source: 'https://www.wikidata.org/wiki/Q7268802'}
-Rapid7: {year: 2000, country: United States, source: 'https://www.wikidata.org/wiki/Q85874460'}
-Salesforce: {year: 1999, country: United States, source: 'https://www.wikidata.org/wiki/Q941127'}
-SentinelOne: {year: 2013, country: United States, source: 'https://www.sec.gov/Archives/edgar/data/1583708/000158370826000020/s-20260131.htm'}
-Sophos: {year: 1985, country: United Kingdom, source: 'https://www.wikidata.org/wiki/Q1934568'}
-Tanium: {year: 2007, country: United States, source: 'https://www.wikidata.org/wiki/Q28222607'}
-The Document Foundation: {year: 2010, country: Germany, source: 'https://www.wikidata.org/wiki/Q313103'}
-VideoLAN: {year: 2009, country: France, source: 'https://www.wikidata.org/wiki/Q1282963'}
+Adobe: {year: 1982, country: United States, source: 'https://www.wikidata.org/wiki/Q11463', source_party: third-party}
+Alibaba Cloud: {year: 2009, country: China, source: 'https://www.wikidata.org/wiki/Q17062154', source_party: third-party}
+Anthropic: {year: 2021, country: United States, source: 'https://www.wikidata.org/wiki/Q116758847', source_party: third-party}
+Base44: {year: 2025, country: Israel, source: 'https://www.timesofisrael.com/six-month-old-israeli-startup-is-bought-up-by-website-builder-wix-for-80-million/', source_party: third-party}
+Brave Software: {year: 2015, country: United States, source: 'https://www.wikidata.org/wiki/Q50391972', source_party: third-party}
+Canva: {year: 2013, country: Australia, source: 'https://www.wikidata.org/wiki/Q23498528', source_party: third-party}
+Cisco: {year: 1984, country: United States, source: 'https://www.wikidata.org/wiki/Q173395', source_party: third-party}
+CrowdStrike: {year: 2011, country: United States, source: 'https://www.wikidata.org/wiki/Q24890758', source_party: third-party}
+DeepSeek: {year: 2023, country: China, source: 'https://www.wikidata.org/wiki/Q131577453', source_party: third-party}
+DuckDuckGo: {year: 2008, country: United States, source: 'https://www.wikidata.org/wiki/Q12805', source_party: third-party}
+Freepik: {year: 2010, country: Spain, source: 'https://www.wikidata.org/wiki/Q97573128', source_party: third-party}
+GoTo: {year: 2003, country: United States, source: 'https://www.wikidata.org/wiki/Q823303', source_party: third-party}
+Google: {year: 1998, country: United States, source: 'https://www.wikidata.org/wiki/Q95', source_party: third-party}
+Hugging Face: {year: 2016, country: United States, source: 'https://www.ibm.com/think/topics/hugging-face', source_party: third-party}
+Lovable: {year: 2023, country: Sweden, source: 'https://www.wikidata.org/wiki/Q135998012', source_party: third-party}
+Malwarebytes: {year: 2008, country: United States, source: 'https://www.wikidata.org/wiki/Q19831929', source_party: third-party}
+Microsoft: {year: 1975, country: United States, source: 'https://www.wikidata.org/wiki/Q2283', source_party: third-party}
+Moonshot AI: {year: 2023, country: China, source: 'https://www.wikidata.org/wiki/Q130270266', source_party: third-party}
+OpenAI: {year: 2015, country: United States, source: 'https://www.wikidata.org/wiki/Q21708200', source_party: third-party}
+Opera: {year: 1995, country: Norway, source: 'https://www.wikidata.org/wiki/Q215639', source_party: third-party}
+Picsart: {year: 2011, country: Armenia, source: 'https://picsart.com/press-kit/', source_party: first-party}
+Qualys: {year: 1999, country: United States, source: 'https://www.wikidata.org/wiki/Q7268802', source_party: third-party}
+Rapid7: {year: 2000, country: United States, source: 'https://www.wikidata.org/wiki/Q85874460', source_party: third-party}
+Salesforce: {year: 1999, country: United States, source: 'https://www.wikidata.org/wiki/Q941127', source_party: third-party}
+SentinelOne: {year: 2013, country: United States, source: 'https://www.sec.gov/Archives/edgar/data/1583708/000158370826000020/s-20260131.htm', source_party: third-party}
+Sophos: {year: 1985, country: United Kingdom, source: 'https://www.wikidata.org/wiki/Q1934568', source_party: third-party}
+Tanium: {year: 2007, country: United States, source: 'https://www.wikidata.org/wiki/Q28222607', source_party: third-party}
+The Document Foundation: {year: 2010, country: Germany, source: 'https://www.wikidata.org/wiki/Q313103', source_party: third-party}
+VideoLAN: {year: 2009, country: France, source: 'https://www.wikidata.org/wiki/Q1282963', source_party: third-party}

@@ -3,7 +3,7 @@
 // Purpose: presence hunting, not a maliciousness verdict
 DeviceProcessEvents
 | where Timestamp > ago(30d)
-| where FileName in~ ("7zFM.exe") and isnotempty(SHA1)
+| where FileName in~ ("7zFM.exe", "7zG.exe", "7z.exe", "7za.exe", "7zr.exe", "7zz.exe") and isnotempty(SHA1)
 | join kind=leftouter (DeviceFileCertificateInfo
     | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber
 ) on SHA1

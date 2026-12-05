@@ -19,6 +19,40 @@ from schema_check import REQUIRED
 KQL_WORDS = {"where", "ago", "in", "and", "or", "join", "kind", "leftouter", "on",
              "project", "extend", "startswith", "endswith", "contains", "iff",
              "tostring", "parse_url", "isnotempty", "Host"}
+LOGSCALE_TABLES = {
+    "process": "table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)",
+    "path": "table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)",
+    "dns": "table([@timestamp, aid, event_platform, DomainName, ContextProcessId], limit=1000)",
+}
+
+
+def logscale_errors(name: str, content: str) -> list[str]:
+    """Validate the exact small CQL shape emitted by catalog.logscale."""
+    errors = []
+    lines = [line for line in content.splitlines() if not line.startswith("//")]
+    kind = name.removesuffix(".logscale").rsplit("-", 1)[-1]
+    if kind not in LOGSCALE_TABLES:
+        return [f"{name}: unsupported LogScale query type"]
+    expected_event = "#event_simpleName=DnsRequest" if kind == "dns" else "#event_simpleName=ProcessRollup2"
+    expected_lines = 3 if kind == "dns" else 4
+    if len(lines) != expected_lines or lines[0] != expected_event or lines[-1] != "| " + LOGSCALE_TABLES[kind]:
+        errors.append(f"{name}: invalid LogScale event, pipeline, or table fields")
+        return errors
+    if kind != "dns" and lines[1] not in ("| event_platform=Win", "| event_platform=Mac", "| event_platform=Lin"):
+        errors.append(f"{name}: invalid LogScale platform filter")
+    filter_line = lines[1] if kind == "dns" else lines[2]
+    field = "DomainName" if kind == "dns" else "ImageFileName"
+    match = re.fullmatch(rf"\| {field}=/((?:\\.|[^/\\])*)/i", filter_line)
+    if not match or not match[1]:
+        errors.append(f"{name}: invalid LogScale regex filter")
+    else:
+        try:
+            re.compile(match[1], re.IGNORECASE)
+        except re.error as exc:
+            errors.append(f"{name}: invalid LogScale regex: {exc}")
+    if not content.endswith("\n"):
+        errors.append(f"{name}: missing final newline")
+    return errors
 
 
 def kql_field_errors(name: str, content: str, schema: dict) -> list[str]:
@@ -96,6 +130,8 @@ def lint(schema_path: Path, allow_fixture: bool = False) -> list[str]:
                     errors.append(f"{name}: unexpected KQL table")
                 if "columns" in schema:
                     errors.extend(kql_field_errors(name, content, schema))
+            elif name.endswith(".logscale"):
+                errors.extend(logscale_errors(name, content))
             else:
                 errors.append(f"{name}: unsupported detection extension")
     except (OSError, ValueError, yaml.YAMLError) as exc:
@@ -113,4 +149,4 @@ if __name__ == "__main__":
         print(f"ERROR: {issue}", file=sys.stderr)
     if issues:
         sys.exit(1)
-    print("Catalog, Markdown, schema fields, Sigma structure, and generated file integrity passed")
+    print("Catalog, Markdown, Defender schema, Sigma, LogScale, and generated file integrity passed")
