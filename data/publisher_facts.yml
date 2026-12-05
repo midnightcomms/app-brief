@@ -1,0 +1,30 @@
+# Founding year and country refer to the publisher or organization, not the product launch.
+# Omitted publishers render as unverified instead of receiving inferred values.
+Adobe: {year: 1982, country: United States, source: 'https://www.wikidata.org/wiki/Q11463'}
+Alibaba Cloud: {year: 2009, country: China, source: 'https://www.wikidata.org/wiki/Q17062154'}
+Anthropic: {year: 2021, country: United States, source: 'https://www.wikidata.org/wiki/Q116758847'}
+Base44: {year: 2024, country: Israel, source: 'https://www.wikidata.org/wiki/Q134980661'}
+Brave Software: {year: 2015, country: United States, source: 'https://www.wikidata.org/wiki/Q50391972'}
+Canva: {year: 2013, country: Australia, source: 'https://www.wikidata.org/wiki/Q23498528'}
+Cisco: {year: 1984, country: United States, source: 'https://www.wikidata.org/wiki/Q173395'}
+CrowdStrike: {year: 2011, country: United States, source: 'https://www.wikidata.org/wiki/Q24890758'}
+DeepSeek: {year: 2023, country: China, source: 'https://www.wikidata.org/wiki/Q131577453'}
+DuckDuckGo: {year: 2008, country: United States, source: 'https://www.wikidata.org/wiki/Q12805'}
+Freepik: {year: 2010, country: Spain, source: 'https://www.wikidata.org/wiki/Q97573128'}
+GoTo: {year: 2003, country: United States, source: 'https://www.wikidata.org/wiki/Q823303'}
+Google: {year: 1998, country: United States, source: 'https://www.wikidata.org/wiki/Q95'}
+Hugging Face: {year: 2016, country: France, source: 'https://www.wikidata.org/wiki/Q108943604'}
+Lovable: {year: 2023, country: Sweden, source: 'https://www.wikidata.org/wiki/Q135998012'}
+Malwarebytes: {year: 2008, country: United States, source: 'https://www.wikidata.org/wiki/Q19831929'}
+Microsoft: {year: 1975, country: United States, source: 'https://www.wikidata.org/wiki/Q2283'}
+Moonshot AI: {year: 2023, country: China, source: 'https://www.wikidata.org/wiki/Q130270266'}
+OpenAI: {year: 2015, country: United States, source: 'https://www.wikidata.org/wiki/Q21708200'}
+Opera: {year: 1995, country: Norway, source: 'https://www.wikidata.org/wiki/Q215639'}
+Qualys: {year: 1999, country: United States, source: 'https://www.wikidata.org/wiki/Q7268802'}
+Rapid7: {year: 2000, country: United States, source: 'https://www.wikidata.org/wiki/Q85874460'}
+Salesforce: {year: 1999, country: United States, source: 'https://www.wikidata.org/wiki/Q941127'}
+SentinelOne: {year: 2013, country: Israel, source: 'https://www.wikidata.org/wiki/Q104844406'}
+Sophos: {year: 1985, country: United Kingdom, source: 'https://www.wikidata.org/wiki/Q1934568'}
+Tanium: {year: 2007, country: United States, source: 'https://www.wikidata.org/wiki/Q28222607'}
+The Document Foundation: {year: 2010, country: Germany, source: 'https://www.wikidata.org/wiki/Q313103'}
+VideoLAN: {year: 2009, country: France, source: 'https://www.wikidata.org/wiki/Q1282963'}

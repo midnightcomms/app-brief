@@ -7,7 +7,7 @@ summary: an AI assistant for writing, analysis, coding, and document workflows.
 vendor: Anthropic
 website: https://claude.ai/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T20:55:15Z'
+updated_utc: '2026-12-05T21:08:27Z'
 supported_os:
 - name: Browser-based access
   scope: Web service; access depends on a supported browser and device. This profile does not assert a native client on any operating system.
@@ -29,6 +29,12 @@ indicators:
     role: Official web entry point; presence lead, not a complete backend allowlist
     source: https://claude.ai/
   certificates: []
+recent_research:
+- title: Trojanized Claude Code Extension on Cursor’s Marketplace
+  url: https://labs.cloudsecurityalliance.org/research/csa-research-note-cursor-claude-code-extension-trojan-202611/
+  published_utc: '2026-11-03'
+  scope_note: Tampered Claude Code extension builds came from Cursor’s marketplace,
+    not Anthropic’s official distribution.
 ---
 
 # Claude
@@ -66,3 +72,9 @@ This product appears in [a16z's October 2026 top-50 generative AI web products](
 **Data and access to scope.** Prompts, files, project knowledge, connectors, code workspaces, and conversation history need review. Identify prompts, uploads, generated outputs, connected repositories or applications, account identifiers, and administrator actions that the organization permits.
 
 **Evidence to request.** Obtain the vendor's DPA, subprocessor list, retention and deletion terms, data residency options, training and model-improvement settings, security assessment or audit report, SSO/MFA and role controls, audit export, incident notification terms, and business continuity commitments. Confirm whether enterprise controls differ from personal accounts. Define account, token, integration, and content offboarding.
+
+## Threat intelligence and security research
+
+Reviewed research published in the past 90 days as of 2026-12-05:
+
+- [Trojanized Claude Code Extension on Cursor’s Marketplace](https://labs.cloudsecurityalliance.org/research/csa-research-note-cursor-claude-code-extension-trojan-202611/) — 2026-11-03 UTC. Tampered Claude Code extension builds came from Cursor’s marketplace, not Anthropic’s official distribution.

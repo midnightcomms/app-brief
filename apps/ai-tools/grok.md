@@ -7,7 +7,7 @@ summary: an AI assistant for conversation, research, coding, and multimodal gene
 vendor: xAI
 website: https://grok.com/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T20:53:15Z'
+updated_utc: '2026-12-05T21:08:27Z'
 supported_os:
 - name: Browser-based access
   scope: Web service; access depends on a supported browser and device. This profile does not assert a native client on any operating system.
@@ -20,6 +20,12 @@ indicators:
     role: Official web entry point; presence lead, not a complete backend allowlist
     source: https://grok.com/
   certificates: []
+recent_research:
+- title: 'Groklem: an Android banker that rents Grok to read your texts'
+  url: https://starlabs.sg/blog/2026/11-groklem-an-android-banker-that-rents-grok-to-read-your-texts/
+  published_utc: '2026-11-06'
+  scope_note: Android malware misuses Grok as a service; the article does not report
+    a compromise of Grok.
 ---
 
 # Grok
@@ -55,3 +61,9 @@ This product appears in [a16z's October 2026 top-50 generative AI web products](
 **Data and access to scope.** Prompts, uploads, account identity, X-linked context, generated media, and sharing settings need review. Identify prompts, uploads, generated outputs, connected repositories or applications, account identifiers, and administrator actions that the organization permits.
 
 **Evidence to request.** Obtain the vendor's DPA, subprocessor list, retention and deletion terms, data residency options, training and model-improvement settings, security assessment or audit report, SSO/MFA and role controls, audit export, incident notification terms, and business continuity commitments. Confirm whether enterprise controls differ from personal accounts. Define account, token, integration, and content offboarding.
+
+## Threat intelligence and security research
+
+Reviewed research published in the past 90 days as of 2026-12-05:
+
+- [Groklem: an Android banker that rents Grok to read your texts](https://starlabs.sg/blog/2026/11-groklem-an-android-banker-that-rents-grok-to-read-your-texts/) — 2026-11-06 UTC. Android malware misuses Grok as a service; the article does not report a compromise of Grok.

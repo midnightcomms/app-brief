@@ -7,7 +7,7 @@ summary: a general-purpose AI assistant for chat, analysis, writing, coding, and
 vendor: OpenAI
 website: https://chatgpt.com/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T20:55:15Z'
+updated_utc: '2026-12-05T21:08:27Z'
 supported_os:
 - name: Browser-based access
   scope: Web service; access depends on a supported browser and device. This profile does not assert a native client on any operating system.
@@ -26,6 +26,12 @@ indicators:
     role: Official web entry point; presence lead, not a complete backend allowlist
     source: https://chatgpt.com/
   certificates: []
+recent_research:
+- title: 'ChatGPT Lockdown Mode Bypass: Phishing, Malware Delivery, and Silent Data
+    Exfiltration'
+  url: https://research.checkpoint.com/2026/chatgpt-lockdown-mode-bypass-phishing-malware-delivery-and-silent-data-exfiltration/
+  published_utc: '2026-11-05'
+  scope_note: Check Point reports a since-fixed ChatGPT sandbox bypass.
 ---
 
 # ChatGPT
@@ -63,3 +69,9 @@ This product appears in [a16z's October 2026 top-50 generative AI web products](
 **Data and access to scope.** Prompts, uploaded files, connectors, conversation history, generated outputs, and workspace roles need review. Identify prompts, uploads, generated outputs, connected repositories or applications, account identifiers, and administrator actions that the organization permits.
 
 **Evidence to request.** Obtain the vendor's DPA, subprocessor list, retention and deletion terms, data residency options, training and model-improvement settings, security assessment or audit report, SSO/MFA and role controls, audit export, incident notification terms, and business continuity commitments. Confirm whether enterprise controls differ from personal accounts. Define account, token, integration, and content offboarding.
+
+## Threat intelligence and security research
+
+Reviewed research published in the past 90 days as of 2026-12-05:
+
+- [ChatGPT Lockdown Mode Bypass: Phishing, Malware Delivery, and Silent Data Exfiltration](https://research.checkpoint.com/2026/chatgpt-lockdown-mode-bypass-phishing-malware-delivery-and-silent-data-exfiltration/) — 2026-11-05 UTC. Check Point reports a since-fixed ChatGPT sandbox bypass.

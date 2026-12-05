@@ -15,7 +15,7 @@ class LintGateTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for directory in ("apps", "docs", "generated", "schema", "scripts", "site-assets"):
+        for directory in ("apps", "data", "docs", "generated", "schema", "scripts", "site-assets"):
             shutil.copytree(SOURCE / directory, self.root / directory,
                             ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copy2(SOURCE / "README.md", self.root / "README.md")
@@ -119,6 +119,16 @@ assert 'Windows Server 2019' in page
 assert '09D3CBF84332886FF689B04BAF7F768C' in page
 assert 'TPRM intake considerations' in page
 assert 'Last updated ' in page and '(UTC)' in page
+assert 'X · @midnight_comms' in page
+assert 'https://github.com/midnightcomms' in page
+assert 'Application name' in page and 'Base domain' in page
+assert 'Publisher founded' in page and 'Country of origin' in page
+assert 'Threat intelligence and security research' in page
+chatgpt = (ROOT / '_site/apps/chatgpt/index.html').read_text(encoding='utf-8')
+assert 'ChatGPT Lockdown Mode Bypass' in chatgpt
+assert '2015' in chatgpt and 'United States' in chatgpt
+index = (ROOT / '_site/index.html').read_text(encoding='utf-8')
+assert 'id="suggestions"' in index and 'id="pagination"' in index
 """
         result = subprocess.run([sys.executable, "-c", script], cwd=self.root,
                                 capture_output=True, text=True)

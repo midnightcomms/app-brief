@@ -11,8 +11,9 @@ import shutil
 import subprocess
 import sys
 import uuid
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import yaml
 from markdown_it import MarkdownIt
@@ -21,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 APPS = ROOT / "apps"
 GENERATED = ROOT / "generated"
 SITE = ROOT / "_site"
+PUBLISHERS = ROOT / "data" / "publisher_facts.yml"
 NAMESPACE = uuid.UUID("4e2a4e2d-2efb-48ea-b6ab-f4cfb3f9d36d")
 SLUG = re.compile(r"^[a-z][a-z0-9-]*$")
 DOMAIN = re.compile(r"^(?:\*\.)?[a-z0-9.-]+\.[a-z]{2,}$")
@@ -65,6 +67,20 @@ def validate_profile(path: Path, meta: dict) -> None:
         raise ValueError(f"{path}: updated and updated_utc must match a past UTC date")
     if not meta["website"].startswith("https://"):
         raise ValueError(f"{path}: website must use HTTPS")
+    if not urlsplit(meta["website"]).hostname:
+        raise ValueError(f"{path}: website needs a host")
+    for item in meta.get("recent_research", []):
+        if not isinstance(item, dict) or any(not isinstance(item.get(key), str) or not item[key].strip()
+                                             for key in ("title", "url", "published_utc", "scope_note")):
+            raise ValueError(f"{path}: research item needs title, URL, UTC date, and scope note")
+        if not item["url"].startswith("https://"):
+            raise ValueError(f"{path}: research URL must use HTTPS")
+        try:
+            published = date.fromisoformat(item["published_utc"])
+        except ValueError as exc:
+            raise ValueError(f"{path}: invalid research publication date") from exc
+        if published > datetime.now(timezone.utc).date():
+            raise ValueError(f"{path}: research publication date is in the future")
     supported_os = meta.get("supported_os")
     if not isinstance(supported_os, list) or not supported_os:
         raise ValueError(f"{path}: supported_os must be a nonempty list")
@@ -295,8 +311,64 @@ def page(title: str, body: str, asset_prefix: str, search: bool = False) -> str:
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>{html.escape(title)} | AppBrief</title><link rel="icon" type="image/svg+xml" href="{asset_prefix}assets/favicon.svg"><link rel="stylesheet" href="{asset_prefix}assets/site.css">{script}</head>
-<body><header><a class="brand" href="{asset_prefix}index.html">AppBrief</a><span>Evidence-led application presence</span></header>
+<body><header class="site-header"><div class="header-inner"><div class="brand-group"><a class="brand" href="{asset_prefix}index.html"><img class="brand-mark" src="{asset_prefix}assets/favicon.svg" alt="">AppBrief</a><nav class="header-links" aria-label="Creator profiles"><a href="https://x.com/midnight_comms" rel="me noopener">X · @midnight_comms</a><a href="https://github.com/midnightcomms" rel="me noopener">GitHub</a></nav></div><span class="header-tagline">Evidence-led application presence</span></div></header>
 <main>{body}</main><footer>Read-only catalog · Verify indicators against your environment before use. · <a href="{asset_prefix}schema-provenance.json">Schema check</a></footer></body></html>'''
+
+
+def publisher_facts() -> dict:
+    facts = yaml.safe_load(PUBLISHERS.read_text(encoding="utf-8"))
+    if not isinstance(facts, dict):
+        raise ValueError("publisher facts must be a mapping")
+    for name, item in facts.items():
+        if (not isinstance(name, str) or not isinstance(item, dict)
+                or not isinstance(item.get("year"), int) or not 1800 <= item["year"] <= date.today().year
+                or not isinstance(item.get("country"), str) or not item["country"].strip()
+                or not isinstance(item.get("source"), str) or not item["source"].startswith("https://")):
+            raise ValueError(f"invalid publisher facts for {name}")
+    return facts
+
+
+def base_domain(website: str) -> str:
+    host = (urlsplit(website).hostname or "").lower().rstrip(".")
+    parts = host.split(".")
+    if len(parts) > 2 and ".".join(parts[-2:]) in {"org.uk", "co.uk", "com.au", "co.jp", "com.cn"}:
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:])
+
+
+def profile_facts(meta: dict, publishers: dict) -> str:
+    company = publishers.get(meta["vendor"])
+    if company:
+        source = html.escape(company["source"], quote=True)
+        founded = f'<a href="{source}">{company["year"]}</a>'
+        origin = f'<a href="{source}">{html.escape(company["country"])}</a>'
+    else:
+        founded = origin = '<span class="unverified">Not verified</span>'
+    domain = html.escape(base_domain(meta["website"]))
+    website = html.escape(meta["website"], quote=True)
+    facts = (("Application name", html.escape(meta["title"])),
+             ("Base domain", f'<a href="{website}"><code>{domain}</code></a>'),
+             ("Publisher founded", founded),
+             ("Country of origin", origin))
+    return '<dl class="profile-facts">' + ''.join(f'<div><dt>{label}</dt><dd>{value}</dd></div>' for label, value in facts) + '</dl>'
+
+
+def research_panel(meta: dict) -> str:
+    cutoff = datetime.now(timezone.utc).date() - timedelta(days=90)
+    recent = [item for item in meta.get("recent_research", [])
+              if date.fromisoformat(item["published_utc"]) >= cutoff]
+    if not recent:
+        content = '<p>No reviewed security or threat research is linked to this profile for the past 90 days. This is not an exhaustive claim about public reporting.</p>'
+    else:
+        entries = []
+        for item in sorted(recent, key=lambda x: x["published_utc"], reverse=True):
+            title = html.escape(item["title"])
+            url = html.escape(item["url"], quote=True)
+            published = html.escape(item["published_utc"])
+            note = html.escape(item["scope_note"])
+            entries.append(f'<li><a href="{url}">{title}</a><small>Published {published} UTC · {note}</small></li>')
+        content = '<ul class="research-list">' + ''.join(entries) + '</ul>'
+    return '<section class="recent-research"><h2>Threat intelligence and security research</h2><p>Reviewed items published within the last 90 days and directly relevant to this application or its distribution.</p>' + content + '</section>'
 
 
 def indicator_table(items: list[dict], heading: str) -> str:
@@ -347,6 +419,7 @@ def detection_previews(downloads: dict[str, str]) -> str:
 def build() -> None:
     subprocess.run([sys.executable, str(ROOT / "scripts" / "lint.py")], check=True)
     found = profiles()
+    publishers = publisher_facts()
     if SITE.exists():
         shutil.rmtree(SITE)
     (SITE / "apps").mkdir(parents=True)
@@ -364,7 +437,9 @@ def build() -> None:
         inventory += indicator_table(indicators["domains"], "Network destinations")
         inventory += certificate_table(indicators["certificates"], bool(indicators["binaries"])) + '</section>'
         updated = html.escape(meta["updated_utc"])
-        article = f'<p class="eyebrow">{html.escape(meta["category"])}</p><p class="updated"><time datetime="{updated}">Last updated {updated} (UTC)</time></p><article>{MD.render(body)}</article>{os_table(meta["supported_os"])}{inventory}{detection_previews(downloads)}'
+        article_body = re.sub(r"\n## Threat intelligence and security research\n[\s\S]*$", "", body)
+        article_body = re.sub(r"^\s*# [^\n]+\n", "", article_body, count=1)
+        article = f'<p class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</p><h1 class="profile-title">{html.escape(meta["title"])}</h1><p class="updated"><time datetime="{updated}">Last updated {updated} (UTC)</time></p>{profile_facts(meta, publishers)}<article>{MD.render(article_body)}</article>{research_panel(meta)}{os_table(meta["supported_os"])}{inventory}{detection_previews(downloads)}'
         dest = SITE / "apps" / slug
         dest.mkdir()
         (dest / "index.html").write_text(page(meta["title"], article, "../../"), encoding="utf-8")
@@ -373,9 +448,9 @@ def build() -> None:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
         search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *[x["name"] for x in meta["supported_os"]], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["subject"] for x in indicators["certificates"]]])
-        cards.append(f'<a class="card" href="apps/{slug}/index.html" data-category="{html.escape(meta["category"])}" data-search="{html.escape(search_text.lower(), quote=True)}"><span class="eyebrow">{html.escape(meta["category"])}</span><strong>{html.escape(meta["title"])}</strong><span>{html.escape(meta["summary"])}</span><small>Updated {updated} UTC</small></a>')
+        cards.append(f'<a class="card" href="apps/{slug}/index.html" data-category="{html.escape(meta["category"])}" data-title="{html.escape(meta["title"], quote=True)}" data-vendor="{html.escape(meta["vendor"], quote=True)}" data-search="{html.escape(search_text.lower(), quote=True)}"><span class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</span><strong>{html.escape(meta["title"])}</strong><span>{html.escape(meta["summary"])}</span><small>Updated {updated} UTC</small></a>')
     options = "".join(f'<option value="{html.escape(c)}">{html.escape(c.upper())}</option>' for c in categories)
-    home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1>Find the software behind the signal.</h1><p>Source-linked application briefs and downloadable presence hunts for defenders.</p></section><section class="controls"><label>Search <input id="search" type="search" placeholder="Name, vendor, OS, domain, binary"></label><label>Category <select id="category"><option value="">All categories</option>{options}</select></label></section><p id="count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><p class="footnote">{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation. <a href="https://github.com/midnightcomms/app-brief/blob/main/docs/selection-methodology.md">Selection methodology</a></p>'
+    home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1>Know what is on the network.</h1><p>Source-linked application briefs, business context, and ready-to-review presence hunts.</p></section><section class="controls"><div class="search-control"><label for="search">Search applications</label><div class="search-shell"><input id="search" type="search" placeholder="Try ChatGPT, remote access, or a domain" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"><div id="suggestions" class="suggestions" role="listbox" hidden></div></div><p class="field-hint">Suggestions appear as you type. Use arrow keys and Enter to open a brief.</p></div><div class="filter-control"><label for="category">Category</label><select id="category"><option value="">All categories</option>{options}</select></div></section><p id="count" class="result-count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><nav id="pagination" class="pagination" aria-label="Application pages"></nav><p class="footnote">{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation. <a href="https://github.com/midnightcomms/app-brief/blob/main/docs/selection-methodology.md">Selection methodology</a></p>'
     (SITE / "index.html").write_text(page("Catalog", home, "", search=True), encoding="utf-8")
     shutil.copy2(ROOT / "schema" / "current.json", SITE / "schema-provenance.json")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")

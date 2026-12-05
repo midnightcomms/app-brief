@@ -2,22 +2,179 @@
   "use strict";
   const search = document.getElementById("search");
   const category = document.getElementById("category");
-  const cards = [...document.querySelectorAll("#cards .card")];
+  const grid = document.getElementById("cards");
   const count = document.getElementById("count");
-  if (!search || !category || !count) return;
-  const update = () => {
-    const term = search.value.trim().toLocaleLowerCase();
-    const selected = category.value;
-    let visible = 0;
-    for (const card of cards) {
-      const match = (!selected || card.dataset.category === selected) &&
-        (!term || (card.dataset.search || "").includes(term));
-      card.hidden = !match;
-      if (match) visible += 1;
+  const pagination = document.getElementById("pagination");
+  const suggestions = document.getElementById("suggestions");
+  if (!search || !category || !grid || !count || !pagination || !suggestions) return;
+
+  const cards = [...grid.querySelectorAll(".card")];
+  const pageSize = 18;
+  let page = 1;
+  let matches = cards;
+  let suggested = [];
+  let active = -1;
+
+  const normalize = (value) => value.normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+  const distance = (a, b, limit) => {
+    if (Math.abs(a.length - b.length) > limit) return limit + 1;
+    let previous = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i += 1) {
+      const next = [i];
+      let best = i;
+      for (let j = 1; j <= b.length; j += 1) {
+        next[j] = Math.min(next[j - 1] + 1, previous[j] + 1,
+          previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        best = Math.min(best, next[j]);
+      }
+      if (best > limit) return limit + 1;
+      previous = next;
     }
-    count.textContent = `${visible} application${visible === 1 ? "" : "s"}`;
+    return previous[b.length];
   };
+
+  const score = (card, term) => {
+    if (!term) return 1;
+    const title = normalize(card.dataset.title || "");
+    const vendor = normalize(card.dataset.vendor || "");
+    const body = normalize(card.dataset.search || "");
+    if (title === term) return 100;
+    if (title.startsWith(term)) return 95;
+    if (title.split(" ").some((word) => word.startsWith(term))) return 88;
+    if (vendor === term || vendor.startsWith(term)) return 82;
+    if (title.includes(term)) return 76;
+    if (term.split(" ").every((word) => body.includes(word))) return 62;
+    if (term.length >= 4) {
+      const limit = term.length >= 7 ? 2 : 1;
+      if (title.split(" ").some((word) => distance(word, term, limit) <= limit)) return 45;
+    }
+    return 0;
+  };
+
+  const pageButton = (label, target, disabled = false, current = false) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.disabled = disabled;
+    if (current) button.setAttribute("aria-current", "page");
+    button.addEventListener("click", () => {
+      page = target;
+      render();
+      count.scrollIntoView({ block: "start" });
+    });
+    return button;
+  };
+
+  const renderPagination = (pages) => {
+    pagination.replaceChildren();
+    pagination.hidden = pages <= 1;
+    if (pages <= 1) return;
+    pagination.append(pageButton("Previous", page - 1, page === 1));
+    const numbers = new Set([1, pages, page - 1, page, page + 1]);
+    let previous = 0;
+    for (const value of [...numbers].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b)) {
+      if (value > previous + 1) {
+        const gap = document.createElement("span");
+        gap.className = "page-gap";
+        gap.textContent = "…";
+        pagination.append(gap);
+      }
+      pagination.append(pageButton(String(value), value, false, value === page));
+      previous = value;
+    }
+    pagination.append(pageButton("Next", page + 1, page === pages));
+  };
+
+  const hideSuggestions = () => {
+    suggestions.hidden = true;
+    suggestions.replaceChildren();
+    search.setAttribute("aria-expanded", "false");
+    search.removeAttribute("aria-activedescendant");
+    suggested = [];
+    active = -1;
+  };
+
+  const selectSuggestion = (index) => {
+    active = index;
+    for (const [position, option] of [...suggestions.children].entries()) {
+      option.setAttribute("aria-selected", String(position === active));
+    }
+    if (active >= 0) search.setAttribute("aria-activedescendant", `suggestion-${active}`);
+    else search.removeAttribute("aria-activedescendant");
+  };
+
+  const renderSuggestions = () => {
+    if (!normalize(search.value) || document.activeElement !== search) {
+      hideSuggestions();
+      return;
+    }
+    suggested = matches.slice(0, 6);
+    suggestions.replaceChildren();
+    if (!suggested.length) { hideSuggestions(); return; }
+    for (const [index, card] of suggested.entries()) {
+      const option = document.createElement("a");
+      option.id = `suggestion-${index}`;
+      option.href = card.href;
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-selected", "false");
+      const title = document.createElement("strong");
+      title.textContent = card.dataset.title || "";
+      const detail = document.createElement("small");
+      detail.textContent = `${card.dataset.vendor || ""} · ${(card.dataset.category || "").replace(/-/g, " ")}`;
+      option.append(title, detail);
+      suggestions.append(option);
+    }
+    suggestions.hidden = false;
+    search.setAttribute("aria-expanded", "true");
+    selectSuggestion(-1);
+  };
+
+  const render = () => {
+    const pages = Math.max(1, Math.ceil(matches.length / pageSize));
+    page = Math.min(Math.max(page, 1), pages);
+    const start = (page - 1) * pageSize;
+    for (const [index, card] of matches.entries()) card.hidden = index < start || index >= start + pageSize;
+    for (const card of cards) if (!matches.includes(card)) card.hidden = true;
+    count.textContent = matches.length
+      ? `${matches.length} application${matches.length === 1 ? "" : "s"} · Page ${page} of ${pages}`
+      : "No matching applications";
+    renderPagination(pages);
+    renderSuggestions();
+  };
+
+  const update = () => {
+    const term = normalize(search.value);
+    const selected = category.value;
+    const ranked = cards.map((card) => ({ card, rank: score(card, term) }))
+      .filter(({ card, rank }) => rank && (!selected || card.dataset.category === selected));
+    ranked.sort((a, b) => b.rank - a.rank ||
+      (a.card.dataset.title || "").localeCompare(b.card.dataset.title || ""));
+    matches = ranked.map(({ card }) => card);
+    for (const card of matches) grid.append(card);
+    page = 1;
+    render();
+  };
+
   search.addEventListener("input", update);
+  search.addEventListener("focus", renderSuggestions);
+  search.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") { hideSuggestions(); return; }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (!suggested.length) return;
+      event.preventDefault();
+      selectSuggestion((active + (event.key === "ArrowDown" ? 1 : -1) + suggested.length) % suggested.length);
+    }
+    if (event.key === "Enter" && suggested.length) {
+      event.preventDefault();
+      window.location.assign(suggested[active < 0 ? 0 : active].href);
+    }
+  });
   category.addEventListener("change", update);
+  document.addEventListener("pointerdown", (event) => {
+    if (!event.target.closest(".search-shell")) hideSuggestions();
+  });
   update();
 })();
