@@ -3,7 +3,7 @@
 Adobe: {year: 1982, country: United States, source: 'https://www.wikidata.org/wiki/Q11463'}
 Alibaba Cloud: {year: 2009, country: China, source: 'https://www.wikidata.org/wiki/Q17062154'}
 Anthropic: {year: 2021, country: United States, source: 'https://www.wikidata.org/wiki/Q116758847'}
-Base44: {year: 2024, country: Israel, source: 'https://www.wikidata.org/wiki/Q134980661'}
+Base44: {year: 2025, country: Israel, source: 'https://www.timesofisrael.com/six-month-old-israeli-startup-is-bought-up-by-website-builder-wix-for-80-million/'}
 Brave Software: {year: 2015, country: United States, source: 'https://www.wikidata.org/wiki/Q50391972'}
 Canva: {year: 2013, country: Australia, source: 'https://www.wikidata.org/wiki/Q23498528'}
 Cisco: {year: 1984, country: United States, source: 'https://www.wikidata.org/wiki/Q173395'}
@@ -13,17 +13,18 @@ DuckDuckGo: {year: 2008, country: United States, source: 'https://www.wikidata.o
 Freepik: {year: 2010, country: Spain, source: 'https://www.wikidata.org/wiki/Q97573128'}
 GoTo: {year: 2003, country: United States, source: 'https://www.wikidata.org/wiki/Q823303'}
 Google: {year: 1998, country: United States, source: 'https://www.wikidata.org/wiki/Q95'}
-Hugging Face: {year: 2016, country: France, source: 'https://www.wikidata.org/wiki/Q108943604'}
+Hugging Face: {year: 2016, country: United States, source: 'https://www.ibm.com/think/topics/hugging-face'}
 Lovable: {year: 2023, country: Sweden, source: 'https://www.wikidata.org/wiki/Q135998012'}
 Malwarebytes: {year: 2008, country: United States, source: 'https://www.wikidata.org/wiki/Q19831929'}
 Microsoft: {year: 1975, country: United States, source: 'https://www.wikidata.org/wiki/Q2283'}
 Moonshot AI: {year: 2023, country: China, source: 'https://www.wikidata.org/wiki/Q130270266'}
 OpenAI: {year: 2015, country: United States, source: 'https://www.wikidata.org/wiki/Q21708200'}
 Opera: {year: 1995, country: Norway, source: 'https://www.wikidata.org/wiki/Q215639'}
+Picsart: {year: 2011, country: Armenia, source: 'https://picsart.com/press-kit/'}
 Qualys: {year: 1999, country: United States, source: 'https://www.wikidata.org/wiki/Q7268802'}
 Rapid7: {year: 2000, country: United States, source: 'https://www.wikidata.org/wiki/Q85874460'}
 Salesforce: {year: 1999, country: United States, source: 'https://www.wikidata.org/wiki/Q941127'}
-SentinelOne: {year: 2013, country: Israel, source: 'https://www.wikidata.org/wiki/Q104844406'}
+SentinelOne: {year: 2013, country: United States, source: 'https://www.sec.gov/Archives/edgar/data/1583708/000158370826000020/s-20260131.htm'}
 Sophos: {year: 1985, country: United Kingdom, source: 'https://www.wikidata.org/wiki/Q1934568'}
 Tanium: {year: 2007, country: United States, source: 'https://www.wikidata.org/wiki/Q28222607'}
 The Document Foundation: {year: 2010, country: Germany, source: 'https://www.wikidata.org/wiki/Q313103'}
