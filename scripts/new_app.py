@@ -37,6 +37,7 @@ def main() -> None:
     if dest.exists() or (ROOT / "apps" / dest.name).exists():
         cli.error(f"profile already exists: {dest.name}")
     meta = {"title": title, "slug": slug, "category": category, "website": website,
+            "supported_os": [],
             "status": "draft", "indicators": {"binaries": [], "paths": [], "domains": [], "certificates": []}}
     body = f"""# {title}
 
@@ -47,6 +48,10 @@ Add a sourced description of the product and its management capabilities.
 ## Endpoint footprint
 
 Add vendor-documented binary names and installation paths to front matter. Record version, platform, and exceptions here.
+
+## Operating system support
+
+Add each supported operating system under `supported_os` in front matter with its product or agent scope and a vendor source. Distinguish agent-based support from MDM, mobile apps, and agentless integrations.
 
 ## Network telemetry
 

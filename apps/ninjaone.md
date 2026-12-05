@@ -6,6 +6,28 @@ summary: Endpoint management and remote support platform with a Windows RMM agen
 vendor: NinjaOne
 website: https://www.ninjaone.com/
 updated: '2026-12-05'
+supported_os:
+  - name: Windows
+    scope: "Endpoint Management agent for supported Windows workstations and servers; feature support varies by release."
+    source: https://www.ninjaone.com/docs/endpoint-management/ninjaone-endpoint-management-system-requirements-and-compatibility/
+  - name: macOS
+    scope: "Endpoint Management agent; available features differ from Windows."
+    source: https://www.ninjaone.com/docs/getting-started/platform-getting-started/os-feature-and-application/
+  - name: Linux
+    scope: "Endpoint Management agent on supported distributions; available features differ from Windows."
+    source: https://www.ninjaone.com/docs/getting-started/platform-getting-started/os-feature-and-application/
+  - name: iOS
+    scope: "Mobile Device Management enrollment from iOS 10; Remote and Quick Connect from iOS 16. Separate from the desktop agent."
+    source: https://www.ninjaone.com/docs/mdm/device-and-os-compatibility/
+  - name: iPadOS
+    scope: "Mobile Device Management enrollment; separate from the desktop agent."
+    source: https://www.ninjaone.com/docs/mdm/device-and-os-compatibility/
+  - name: Android
+    scope: "Mobile Device Management enrollment from Android 8; separate from the desktop agent."
+    source: https://www.ninjaone.com/docs/mdm/device-and-os-compatibility/
+  - name: ChromeOS
+    scope: "Device inventory and support through Google Workspace integration in NinjaOne 16.0; no NinjaOne endpoint agent."
+    source: https://www.ninjaone.com/blog/chromeos-support-generally-available/
 indicators:
   binaries:
     - value: NinjaRMMAgent.exe

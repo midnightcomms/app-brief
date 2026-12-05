@@ -6,6 +6,25 @@ summary: Remote access and endpoint management platform with a persistent Window
 vendor: TeamViewer
 website: https://www.teamviewer.com/
 updated: '2026-12-05'
+supported_os:
+  - name: Windows
+    scope: "TeamViewer Remote and Tensor on supported Windows client and Server releases; versions and features vary by OS."
+    source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/download-and-installation/supported-operating-systems-for-teamviewer-remote/
+  - name: macOS
+    scope: "TeamViewer Remote and Tensor on supported macOS releases; current matrix includes macOS 14, 15, 26, and 27."
+    source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/download-and-installation/supported-operating-systems-for-teamviewer-remote/
+  - name: Linux
+    scope: "TeamViewer Classic on listed distributions; Wayland support has limitations."
+    source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/download-and-installation/supported-operating-systems-for-teamviewer-remote/
+  - name: Android
+    scope: "Remote Control, QuickSupport, and Host apps on Android 8 or later; control capability depends on device."
+    source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/download-and-installation/supported-operating-systems-for-teamviewer-remote/
+  - name: iOS / iPadOS
+    scope: "Remote Control and QuickSupport apps on iOS or iPadOS 17 or later."
+    source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/download-and-installation/supported-operating-systems-for-teamviewer-remote/
+  - name: ChromeOS
+    scope: "Remote Control, QuickSupport, and Host apps; QuickSupport and Host provide screen sharing rather than full remote control."
+    source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/download-and-installation/supported-operating-systems-for-teamviewer-remote/
 indicators:
   binaries:
     - value: TeamViewer.exe

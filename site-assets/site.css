@@ -28,7 +28,7 @@ article h2 { margin-top: 2.5rem; border-bottom: 1px solid #35445a; padding-botto
 article p, article li { color: #d3dce8; }
 article code { background: #25334a; border-radius: .25rem; padding: .1rem .3rem; overflow-wrap: anywhere; }
 article a { overflow-wrap: anywhere; }
-.inventory, .detections { margin-top: 3rem; border-top: 1px solid #35445a; padding-top: 1rem; }
+.supported-os, .inventory, .detections { margin-top: 3rem; border-top: 1px solid #35445a; padding-top: 1rem; }
 .inventory h3 { margin: 2rem 0 .6rem; }
 .table-wrap { overflow-x: auto; border: 1px solid #35445a; border-radius: .6rem; }
 table { width: 100%; border-collapse: collapse; text-align: left; }

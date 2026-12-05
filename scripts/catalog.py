@@ -55,6 +55,19 @@ def validate_profile(path: Path, meta: dict) -> None:
         raise ValueError(f"{path}: updated must be YYYY-MM-DD") from exc
     if not meta["website"].startswith("https://"):
         raise ValueError(f"{path}: website must use HTTPS")
+    supported_os = meta.get("supported_os")
+    if not isinstance(supported_os, list) or not supported_os:
+        raise ValueError(f"{path}: supported_os must be a nonempty list")
+    seen_os: set[str] = set()
+    for entry in supported_os:
+        if not isinstance(entry, dict) or any(
+            not isinstance(entry.get(key), str) or not entry[key].strip()
+            for key in ("name", "scope", "source")
+        ):
+            raise ValueError(f"{path}: each supported OS needs a name, scope, and source")
+        if entry["name"].lower() in seen_os or not entry["source"].startswith("https://"):
+            raise ValueError(f"{path}: duplicate OS or non-HTTPS OS source")
+        seen_os.add(entry["name"].lower())
     indicators = meta.get("indicators")
     if not isinstance(indicators, dict):
         raise ValueError(f"{path}: indicators mapping is required")
@@ -267,6 +280,16 @@ def certificate_table(items: list[dict]) -> str:
     return '<section><h3>Code-signing certificates</h3><p>These are documented certificate files, not a claim that a current installed binary uses them. Check validity dates and the observed file signature before trust decisions.</p><div class="table-wrap"><table><thead><tr><th>Subject</th><th>Issuer</th><th>Serial</th><th>Valid through (UTC)</th><th>SHA-256 fingerprint</th><th>Evidence</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div></section>'
 
 
+def os_table(items: list[dict]) -> str:
+    rows = []
+    for entry in items:
+        name = html.escape(entry["name"])
+        scope = html.escape(entry["scope"])
+        source = html.escape(entry["source"], quote=True)
+        rows.append(f'<tr><td><strong>{name}</strong></td><td>{scope}</td><td><a href="{source}">Vendor support matrix</a></td></tr>')
+    return '<section class="supported-os"><h2>Supported operating systems</h2><p>Support varies by product module, version, and device role. The Windows detection templates on this page do not cover other platforms.</p><div class="table-wrap"><table><thead><tr><th>Operating system</th><th>Supported scope</th><th>Evidence</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div></section>'
+
+
 def detection_previews(downloads: dict[str, str]) -> str:
     blocks = []
     for name, content in sorted(downloads.items()):
@@ -296,7 +319,7 @@ def build() -> None:
         inventory += indicator_table(indicators["paths"], "Windows folders")
         inventory += indicator_table(indicators["domains"], "Network destinations")
         inventory += certificate_table(indicators["certificates"]) + '</section>'
-        article = f'<p class="eyebrow">{html.escape(meta["category"])}</p><article>{MD.render(body)}</article>{inventory}{detection_previews(downloads)}'
+        article = f'<p class="eyebrow">{html.escape(meta["category"])}</p><article>{MD.render(body)}</article>{os_table(meta["supported_os"])}{inventory}{detection_previews(downloads)}'
         dest = SITE / "apps" / slug
         dest.mkdir()
         (dest / "index.html").write_text(page(meta["title"], article, "../../"), encoding="utf-8")
@@ -304,10 +327,10 @@ def build() -> None:
             path = SITE / "downloads" / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
-        search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["subject"] for x in indicators["certificates"]]])
+        search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *[x["name"] for x in meta["supported_os"]], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["subject"] for x in indicators["certificates"]]])
         cards.append(f'<a class="card" href="apps/{slug}/index.html" data-category="{html.escape(meta["category"])}" data-search="{html.escape(search_text.lower(), quote=True)}"><span class="eyebrow">{html.escape(meta["category"])}</span><strong>{html.escape(meta["title"])}</strong><span>{html.escape(meta["summary"])}</span></a>')
     options = "".join(f'<option value="{html.escape(c)}">{html.escape(c.upper())}</option>' for c in categories)
-    home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1>Find the software behind the signal.</h1><p>Source-linked application briefs and downloadable presence hunts for defenders.</p></section><section class="controls"><label>Search <input id="search" type="search" placeholder="Name, vendor, domain, binary"></label><label>Category <select id="category"><option value="">All categories</option>{options}</select></label></section><p id="count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><p class="footnote">Initial cohort follows G2’s 2026 five-product RMM selection; this is not a market-share ranking. <a href="https://learn.g2.com/best-rmm-software">Selection source</a></p>'
+    home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1>Find the software behind the signal.</h1><p>Source-linked application briefs and downloadable presence hunts for defenders.</p></section><section class="controls"><label>Search <input id="search" type="search" placeholder="Name, vendor, OS, domain, binary"></label><label>Category <select id="category"><option value="">All categories</option>{options}</select></label></section><p id="count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><p class="footnote">Initial cohort follows G2’s 2026 five-product RMM selection; this is not a market-share ranking. <a href="https://learn.g2.com/best-rmm-software">Selection source</a></p>'
     (SITE / "index.html").write_text(page("Catalog", home, "", search=True), encoding="utf-8")
     shutil.copy2(ROOT / "schema" / "current.json", SITE / "schema-provenance.json")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")

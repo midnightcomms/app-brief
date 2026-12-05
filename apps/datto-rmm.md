@@ -6,6 +6,16 @@ summary: Cloud remote monitoring and management platform with CentraStage Window
 vendor: Datto, a Kaseya company
 website: https://www.datto.com/products/rmm/
 updated: '2026-12-05'
+supported_os:
+  - name: Windows
+    scope: "Datto RMM agent on Windows 10/11 and Windows Server 2016/2019/2022/2025; Home and IoT editions are excluded."
+    source: https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AgentRequirements.htm
+  - name: macOS
+    scope: "Datto RMM agent on macOS 15, 26, and 27; Mono runtime is required."
+    source: https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AgentRequirements.htm
+  - name: Linux
+    scope: "Datto RMM agent on listed Fedora, Debian, CentOS Stream, Ubuntu, and RHEL releases; Mono and distribution dependencies apply."
+    source: https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AgentRequirements.htm
 indicators:
   binaries:
     - value: CagService.exe

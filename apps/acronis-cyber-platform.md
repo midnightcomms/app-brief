@@ -6,6 +6,22 @@ summary: Cloud cyber protection and endpoint management platform with Acronis Wi
 vendor: Acronis
 website: https://www.acronis.com/en-us/products/cloud/cyber-protect/
 updated: '2026-12-05'
+supported_os:
+  - name: Windows
+    scope: "Cyber Protection agent for supported Windows client and Server releases; Windows on ARM has a separate agent with feature limits."
+    source: https://www.acronis.com/en/support/documentation/CyberProtectionService/supported-operating-systems-and-environments.html
+  - name: macOS
+    scope: "Agent for Mac on macOS 13, 14, 15, 26, and 27; protection capabilities vary by version."
+    source: https://www.acronis.com/en/support/documentation/CyberProtectionService/supported-operating-systems-and-environments.html
+  - name: Linux
+    scope: "Agent for Linux on supported distributions and kernels; backup and security feature matrices differ."
+    source: https://www.acronis.com/en/support/documentation/CyberProtectionService/supported-operating-systems-and-environments.html
+  - name: iOS / iPadOS
+    scope: "Separate Acronis Cyber Protect mobile backup app for iOS 17 through 26; it is not the desktop protection agent."
+    source: https://www.acronis.com/en/support/documentation/CyberProtectionService/protecting-mobile-devices.html
+  - name: Android
+    scope: "Separate Acronis Cyber Protect mobile backup app for Android 12 through 16; it is not the desktop protection agent."
+    source: https://www.acronis.com/en/support/documentation/CyberProtectionService/protecting-mobile-devices.html
 indicators:
   binaries:
     - value: aakore.exe

@@ -6,6 +6,16 @@ summary: RMM and IT service platform with a Windows AteraAgent and documented ag
 vendor: Atera
 website: https://www.atera.com/
 updated: '2026-12-05'
+supported_os:
+  - name: Windows
+    scope: "Atera agent on Windows 11 and Windows Server 2019, 2022, and 2025; older releases are unsupported."
+    source: https://support.atera.com/hc/en-us/articles/10799709643804-Atera-agent-FAQ
+  - name: macOS
+    scope: "Atera agent on vendor-supported macOS releases; check the current installation matrix for version requirements."
+    source: https://support.atera.com/hc/en-us/articles/10799709643804-Atera-agent-FAQ
+  - name: Linux
+    scope: "Atera agent on supported Linux distributions; check the current installation matrix for version requirements."
+    source: https://support.atera.com/hc/en-us/articles/10799709643804-Atera-agent-FAQ
 indicators:
   binaries:
     - value: AteraAgent.exe

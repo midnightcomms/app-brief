@@ -67,6 +67,12 @@ class LintGateTest(unittest.TestCase):
         path.write_text(original.replace("## TPRM intake considerations", "## Intake notes"), encoding="utf-8")
         self.assertIn("required brief section", self.run_lint("--allow-fixture").stderr)
 
+    def test_unsourced_os_support_is_rejected(self):
+        path = self.root / "apps" / "ninjaone.md"
+        original = path.read_text(encoding="utf-8")
+        path.write_text(original.replace("    source: https://www.ninjaone.com/docs/mdm/device-and-os-compatibility/\n", "    source: http://invalid.example/\n", 1), encoding="utf-8")
+        self.assertIn("non-HTTPS OS source", self.run_lint("--allow-fixture").stderr)
+
     def test_site_displays_detection_code_and_sourced_inventory(self):
         script = """import sys
 sys.path.insert(0, 'scripts')
@@ -81,6 +87,8 @@ assert 'Download atera-process.kql' in page
 assert 'DeviceProcessEvents' in page
 assert 'AteraAgent.exe' in page
 assert 'AteraUpgradeAgentPackage' in page
+assert 'Supported operating systems' in page
+assert 'Windows Server 2019' in page
 assert '09D3CBF84332886FF689B04BAF7F768C' in page
 assert 'TPRM intake considerations' in page
 """
