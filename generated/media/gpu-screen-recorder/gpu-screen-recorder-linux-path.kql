@@ -1,0 +1,7 @@
+// Application: GPU Screen Recorder
+// Category: media
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("gpu-screen-recorder-gtk", "gpu-screen-recorder", "gsr-ui", "gsr-global-hotkeys", "gsr-game-tracker", "gsr-wayland-bridge", "gsr-kms-server") and (FolderPath startswith "/app/bin/gpu-screen-recorder-gtk" or FolderPath startswith "/app/bin/gpu-screen-recorder" or FolderPath startswith "/app/bin/gsr-ui" or FolderPath startswith "/app/bin/gsr-global-hotkeys" or FolderPath startswith "/app/bin/gsr-game-tracker" or FolderPath startswith "/app/bin/gsr-wayland-bridge" or FolderPath startswith "/app/bin/gsr-kms-server")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

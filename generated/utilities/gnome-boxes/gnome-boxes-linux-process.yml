@@ -1,0 +1,21 @@
+title: Boxes Linux Process Presence
+id: 6dbbc845-dad8-5d38-8e50-8810a69ac9eb
+description: Finds Linux processes associated with Boxes; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/GNOME/gnome-boxes/blob/50.0/src/meson.build
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /gnome-boxes
+  condition: selection

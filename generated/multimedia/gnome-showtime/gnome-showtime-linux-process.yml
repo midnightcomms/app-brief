@@ -1,0 +1,24 @@
+title: Video Player Linux Process Presence
+id: c0ce9272-f4db-5a18-8206-4c8989bd5730
+description: Finds Linux processes associated with Video Player; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/GNOME/showtime/blob/50.1.1/showtime/meson.build
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /showtime
+  selection_launcher:
+    CommandLine|contains:
+    - /app/bin/showtime
+  condition: selection or selection_launcher

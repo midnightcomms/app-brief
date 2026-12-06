@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ClamUI
+  scope_note: No exact current NVD CPE was returned for the reviewed ClamUI product search; similar
+    names and dependencies are excluded. NVD exact ClamUI product searches returned no CPE/CVE.
+    ClamAV engine, VirusTotal, Rust/Tauri, and WebKitGTK vulnerabilities belong to separate components
+    unless their impact on this build is established.
+cves: []
+checked_utc: '2026-12-06T20:20:13Z'
+window_start_utc: '2026-06-06'

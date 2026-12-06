@@ -1,0 +1,27 @@
+title: GPU Screen Recorder Linux Process Presence
+id: 2c2ef5ac-a07f-5fc4-a810-19160098be31
+description: Finds Linux processes associated with GPU Screen Recorder; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.dec05eba.gpu_screen_recorder/blob/master/com.dec05eba.gpu_screen_recorder.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /gpu-screen-recorder-gtk
+    - /gpu-screen-recorder
+    - /gsr-ui
+    - /gsr-global-hotkeys
+    - /gsr-game-tracker
+    - /gsr-wayland-bridge
+    - /gsr-kms-server
+  condition: selection

@@ -1,0 +1,21 @@
+title: Vivaldi Linux Process Presence
+id: e034c27e-64f5-57a9-a48a-29c03403580b
+description: Finds Linux processes associated with Vivaldi; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.vivaldi.Vivaldi/blob/master/cobalt.ini
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /vivaldi
+  condition: selection

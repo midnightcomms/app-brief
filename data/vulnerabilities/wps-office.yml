@@ -1,0 +1,12 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:kingsoft:wps_office:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=WPS+Office
+  scope_note: NVD has the product family a:kingsoft:wps_office; match affected versions to the
+    installed Flathub build. The NVD a:kingsoft:wps_office family includes other versions and
+    Windows-specific findings. The pinned Linux 11.1.0.11723.XA build requires separate platform/version
+    validation; a matching family is not evidence that every family CVE affects this Flatpak.
+cves: []
+checked_utc: '2026-12-06T20:20:13Z'
+window_start_utc: '2026-06-06'

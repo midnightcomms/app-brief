@@ -1,0 +1,21 @@
+title: Portal for Teams Linux Process Presence
+id: 6b70f2b3-dc64-571f-a51d-aff4339ca6f5
+description: Finds Linux processes associated with Portal for Teams; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.github.IsmaelMartinez.teams_for_linux/blob/master/com.github.IsmaelMartinez.teams_for_linux.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /teams-for-linux
+  condition: selection

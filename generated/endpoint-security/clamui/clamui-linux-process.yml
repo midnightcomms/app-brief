@@ -1,0 +1,23 @@
+title: ClamUI Linux Process Presence
+id: ffde162d-df88-5a10-881a-9620ad20611f
+description: Finds Linux processes associated with ClamUI; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://clamui.com/docs/installation/
+- https://github.com/flathub/io.github.linx_systems.ClamUI/blob/master/io.github.linx_systems.ClamUI.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /clamui
+    - /clamui-scheduled-scan
+  condition: selection

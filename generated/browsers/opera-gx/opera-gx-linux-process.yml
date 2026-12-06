@@ -1,0 +1,21 @@
+title: Opera GX Linux Process Presence
+id: 1ca367c1-ca12-5184-9007-b6a018a96ce1
+description: Finds Linux processes associated with Opera GX; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.opera.opera-gx/blob/master/com.opera.opera-gx.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /opera-gx
+  condition: selection

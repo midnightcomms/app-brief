@@ -1,0 +1,7 @@
+// Application: WPS Office
+// Category: productivity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where ((FileName in~ ("wps") and (FolderPath startswith "/app/extra/wps-office/office6/wps")) or ProcessCommandLine contains "/app/extra/wps-office/wps")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

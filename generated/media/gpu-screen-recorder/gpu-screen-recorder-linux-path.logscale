@@ -1,0 +1,8 @@
+// Application: GPU Screen Recorder
+// Category: media
+// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.
+// Purpose: presence hunting, not a maliciousness verdict.
+#event_simpleName=ProcessRollup2
+| event_platform=Lin
+| ImageFileName=/(?:^\/app\/bin\/gpu\-screen\-recorder\-gtk$|^\/app\/bin\/gpu\-screen\-recorder$|^\/app\/bin\/gsr\-ui$|^\/app\/bin\/gsr\-global\-hotkeys$|^\/app\/bin\/gsr\-game\-tracker$|^\/app\/bin\/gsr\-wayland\-bridge$|^\/app\/bin\/gsr\-kms\-server$)/i
+| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

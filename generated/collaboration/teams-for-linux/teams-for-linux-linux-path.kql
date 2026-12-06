@@ -1,0 +1,7 @@
+// Application: Portal for Teams
+// Category: collaboration
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("teams-for-linux") and (FolderPath startswith "/app/teams-for-linux/teams-for-linux")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

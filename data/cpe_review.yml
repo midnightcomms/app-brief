@@ -1197,3 +1197,75 @@ modrinth-app:
   scope_note: No exact current NVD CPE was returned for the reviewed Modrinth App product search;
     similar names and dependencies are excluded.
   search_term: Modrinth App
+gnome-showtime:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Video Player product search;
+    similar names and dependencies are excluded.
+  search_term: GNOME Showtime
+gnome-boxes:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Boxes product search; similar
+    names and dependencies are excluded.
+  search_term: GNOME Boxes
+vacuumtube:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed VacuumTube product search;
+    similar names and dependencies are excluded.
+  search_term: VacuumTube
+parabolic:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Parabolic product search;
+    similar names and dependencies are excluded.
+  search_term: Nickvision Parabolic
+opera-gx:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Opera GX product search;
+    similar names and dependencies are excluded. No exact Opera GX NVD CPE was returned. Do not
+    substitute the standard Opera browser family, Yokogawa GX recorders, or all Chromium CVEs.
+    Two Chromium CVEs below have first-party Opera GX fixed-version confirmation.
+  search_term: Opera GX
+clamui:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed ClamUI product search; similar
+    names and dependencies are excluded. NVD exact ClamUI product searches returned no CPE/CVE.
+    ClamAV engine, VirusTotal, Rust/Tauri, and WebKitGTK vulnerabilities belong to separate components
+    unless their impact on this build is established.
+  search_term: ClamUI
+gpu-screen-recorder:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed GPU Screen Recorder product
+    search; similar names and dependencies are excluded. No exact NVD CPE or published CVE was
+    returned for dec05eba GPU Screen Recorder. Do not substitute unrelated screen recorders or
+    bundled FFmpeg/GPU-driver CVEs without version and impact evidence.
+  search_term: GPU Screen Recorder
+wps-office:
+  status: matched
+  families:
+  - a:kingsoft:wps_office
+  scope_note: NVD has the product family a:kingsoft:wps_office; match affected versions to the
+    installed Flathub build. The NVD a:kingsoft:wps_office family includes other versions and
+    Windows-specific findings. The pinned Linux 11.1.0.11723.XA build requires separate platform/version
+    validation; a matching family is not evidence that every family CVE affects this Flatpak.
+  search_term: WPS Office
+teams-for-linux:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Portal for Teams product
+    search; similar names and dependencies are excluded.
+  search_term: teams-for-linux
+vivaldi:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Vivaldi product search; similar
+    names and dependencies are excluded. The only NVD keyword CPE found was historical Windows-only
+    vivaldi_installer 1.7.735.46, not a current Vivaldi desktop-browser family. Do not match it
+    to this Linux Flatpak or to arbitrary Chromium CVEs.
+  search_term: Vivaldi browser
+  historical_only: true

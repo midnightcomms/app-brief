@@ -1,0 +1,39 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Vivaldi+browser
+  scope_note: No exact current NVD CPE was returned for the reviewed Vivaldi product search; similar
+    names and dependencies are excluded. The only NVD keyword CPE found was historical Windows-only
+    vivaldi_installer 1.7.735.46, not a current Vivaldi desktop-browser family. Do not match it
+    to this Linux Flatpak or to arbitrary Chromium CVEs.
+  historical_only: true
+cves:
+- id: CVE-2026-85046
+  published_utc: '2026-09-03'
+  summary: Upstream Chromium V8 type confusion could allow a remote attacker to execute code inside
+    the browser sandbox after a crafted page is opened. Vivaldi says its September 4 desktop update
+    included the Chromium fix.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://vivaldi.com/blog/desktop/minor-update-8-2/
+  score_source: https://nvd.nist.gov/vuln/detail/CVE-2026-85046
+  scope_note: Vendor-confirmed inherited Chromium component issue. Vivaldi names the CVE in its
+    desktop release; exact affected Vivaldi builds and Linux Flatpak revision require comparison.
+    The reviewed 8.3.4191.52 build is later than the fix.
+- id: CVE-2026-125350
+  published_utc: '2026-11-10'
+  summary: Upstream Chromium XML use-after-free could allow a remote attacker to execute code
+    inside the browser sandbox after a crafted page is opened. Vivaldi says its November 10 desktop
+    update included the Chromium fix.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://vivaldi.com/blog/desktop/minor-update-two-8-3/
+  score_source: https://nvd.nist.gov/vuln/detail/CVE-2026-125350
+  scope_note: Vendor-confirmed inherited Chromium component issue with known exploitation reported
+    by Vivaldi. Exact affected Vivaldi builds and Linux Flatpak revision require comparison. The
+    reviewed 8.3.4191.52 build is later than the fix.
+checked_utc: '2026-12-06T20:20:13Z'
+window_start_utc: '2026-06-06'
+cve_basis: vendor-confirmed-component

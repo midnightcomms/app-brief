@@ -780,3 +780,73 @@ links:
   reviewed_utc: '2026-12-06T20:12:59Z'
   scope_note: The process and executable path are scoped to the reviewed Flathub package com.modrinth.ModrinthApp;
     verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.gnome.Showtime
+  brief_slug: gnome-showtime
+  identity_source: https://flathub.org/apps/org.gnome.Showtime
+  reviewed_utc: '2026-12-06T20:20:13Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.gnome.Showtime;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.gnome.Boxes
+  brief_slug: gnome-boxes
+  identity_source: https://flathub.org/apps/org.gnome.Boxes
+  reviewed_utc: '2026-12-06T20:20:13Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.gnome.Boxes;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: rocks.shy.VacuumTube
+  brief_slug: vacuumtube
+  identity_source: https://flathub.org/apps/rocks.shy.VacuumTube
+  reviewed_utc: '2026-12-06T20:20:13Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package rocks.shy.VacuumTube;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.nickvision.tubeconverter
+  brief_slug: parabolic
+  identity_source: https://flathub.org/apps/org.nickvision.tubeconverter
+  reviewed_utc: '2026-12-06T20:20:13Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.nickvision.tubeconverter;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.opera.opera-gx
+  brief_slug: opera-gx
+  identity_source: https://flathub.org/apps/com.opera.opera-gx
+  reviewed_utc: '2026-12-06T20:20:13Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.opera.opera-gx;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: io.github.linx_systems.ClamUI
+  brief_slug: clamui
+  identity_source: https://flathub.org/apps/io.github.linx_systems.ClamUI
+  reviewed_utc: '2026-12-06T20:20:13Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package io.github.linx_systems.ClamUI;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.dec05eba.gpu_screen_recorder
+  brief_slug: gpu-screen-recorder
+  identity_source: https://flathub.org/apps/com.dec05eba.gpu_screen_recorder
+  reviewed_utc: '2026-12-06T20:20:13Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.dec05eba.gpu_screen_recorder;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.wps.Office
+  brief_slug: wps-office
+  identity_source: https://flathub.org/apps/com.wps.Office
+  reviewed_utc: '2026-12-06T20:20:13Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.wps.Office;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.github.IsmaelMartinez.teams_for_linux
+  brief_slug: teams-for-linux
+  identity_source: https://flathub.org/apps/com.github.IsmaelMartinez.teams_for_linux
+  reviewed_utc: '2026-12-06T20:20:13Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.github.IsmaelMartinez.teams_for_linux;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.vivaldi.Vivaldi
+  brief_slug: vivaldi
+  identity_source: https://flathub.org/apps/com.vivaldi.Vivaldi
+  reviewed_utc: '2026-12-06T20:20:13Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.vivaldi.Vivaldi;
+    verify the installed revision and Flatpak app ID.

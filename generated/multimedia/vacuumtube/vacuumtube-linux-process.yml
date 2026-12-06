@@ -1,0 +1,21 @@
+title: VacuumTube Linux Process Presence
+id: 06278cc8-8956-5174-9c45-6948c6f0e63d
+description: Finds Linux processes associated with VacuumTube; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/rocks.shy.VacuumTube/blob/master/startvacuumtube
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /vacuumtube
+  condition: selection

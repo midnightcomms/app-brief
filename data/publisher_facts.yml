@@ -576,3 +576,65 @@ Rinth, Inc. / Modrinth:
   fact_scope: project
   country_source: https://modrinth.com/legal/terms/
   country_source_party: first-party
+The GNOME Project:
+  year: 1997
+  country: Mexico
+  source: https://www.gnome.org/about/
+  source_party: first-party
+  fact_scope: project
+  country_source: https://wiki.gnome.org/GUADEC(2f)2006(2f)PrintedContent(2f)PressKitSpanish.html
+  country_source_party: first-party
+shy / VacuumTube project:
+  year: 2024
+  country: Not established
+  source: https://api.github.com/repos/shy1132/VacuumTube
+  source_party: third-party
+  fact_scope: project
+Nickvision:
+  year: 2021
+  country: Not established
+  source: https://api.github.com/repos/NickvisionApps/Parabolic
+  source_party: third-party
+  fact_scope: project
+Opera Limited:
+  year: 1995
+  country: Norway
+  source: https://jobs.opera.com/locations/oslo
+  source_party: first-party
+  fact_scope: organization
+Linx Systems / ClamUI Contributors:
+  year: 2025
+  country: Not established
+  source: https://api.github.com/repos/linx-systems/clamui
+  source_party: third-party
+  fact_scope: project
+  country_source: https://github.com/linx-systems
+  country_source_party: first-party
+dec05eba:
+  year: 2020
+  country: Not established
+  source: https://git.polynom.me/PapaTutuWawa/gpu-screen-recorder/commit/e223556b5d
+  source_party: third-party
+  fact_scope: project
+Kingsoft Office Software Inc.:
+  year: 1988
+  country: China
+  source: https://www.wps.com/blog/what-is-kingsoft/
+  source_party: first-party
+  fact_scope: organization
+  country_source: https://www.wps.com/blog/what-is-kingsoft/
+  country_source_party: first-party
+Ismael Martinez and Teams for Linux contributors:
+  year: 2018
+  country: Not established
+  source: https://www.gitgenius.co/repos/IsmaelMartinez/teams-for-linux
+  source_party: third-party
+  fact_scope: project
+Vivaldi Technologies AS:
+  year: 2013
+  country: Norway
+  source: https://virksomhet.brreg.no/nn/oppslag/enheter/912309975
+  source_party: third-party
+  fact_scope: organization
+  country_source: https://vivaldi.com/contact/
+  country_source_party: first-party

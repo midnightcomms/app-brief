@@ -1,0 +1,36 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Opera+GX
+  scope_note: No exact current NVD CPE was returned for the reviewed Opera GX product search;
+    similar names and dependencies are excluded. No exact Opera GX NVD CPE was returned. Do not
+    substitute the standard Opera browser family, Yokogawa GX recorders, or all Chromium CVEs.
+    Two Chromium CVEs below have first-party Opera GX fixed-version confirmation.
+cves:
+- id: CVE-2026-85046
+  published_utc: '2026-09-03'
+  summary: Chromium V8 type confusion reachable by crafted web content; Opera confirms Opera GX
+    was updated in 135.0.5973.94. The reviewed Linux Flatpak 140.0.6074.48 is later. NVD describes
+    Google Chrome, not a GX CPE.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blogs.opera.com/security/2026/09/update-your-browser-security-fix-for-chrome-zero-day-cve-2026-85046/
+  basis: 'NVD direct CVE ID plus vendor-confirmed Opera GX fixed version: https://blogs.opera.com/security/2026/09/update-your-browser-security-fix-for-chrome-zero-day-cve-2026-85046/'
+  scope_note: Inherited Chromium component; Opera GX 135.0.5973.94 is vendor-listed as fixed.
+    No NVD GX product CPE mapping.
+- id: CVE-2026-125350
+  published_utc: '2026-11-10'
+  summary: Chromium XML use-after-free reachable by crafted web content; Opera confirms Opera
+    GX was updated in 139.0.6053.63. The reviewed Linux Flatpak 140.0.6074.48 is later. NVD describes
+    Google Chrome, not a GX CPE.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blogs.opera.com/security/2026/11/update-your-browser-security-fix-for-chrome-zero-day-cve-2026-125350/
+  basis: 'NVD direct CVE ID plus vendor-confirmed Opera GX fixed version: https://blogs.opera.com/security/2026/11/update-your-browser-security-fix-for-chrome-zero-day-cve-2026-125350/'
+  scope_note: Inherited Chromium component; Opera GX 139.0.6053.63 is vendor-listed as fixed.
+    No NVD GX product CPE mapping.
+checked_utc: '2026-12-06T20:20:13Z'
+window_start_utc: '2026-06-06'
+cve_basis: vendor-confirmed-component

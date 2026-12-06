@@ -1,0 +1,7 @@
+// Application: Video Player
+// Category: multimedia
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where (FileName in~ ("showtime") or ProcessCommandLine contains "/app/bin/showtime")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

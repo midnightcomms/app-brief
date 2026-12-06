@@ -1,0 +1,21 @@
+title: Parabolic Linux Process Presence
+id: 79b1596f-8c89-57f2-9037-6fb893c2f9c6
+description: Finds Linux processes associated with Parabolic; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/NickvisionApps/Parabolic/blob/2026.5.0/resources/linux/publish-and-install.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /Nickvision.Parabolic.GNOME
+  condition: selection

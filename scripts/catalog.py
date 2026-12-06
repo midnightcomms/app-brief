@@ -112,12 +112,12 @@ def validate_profile(path: Path, meta: dict) -> None:
     if snapshot.get("source") != "https://services.nvd.nist.gov/rest/json/cves/2.0":
         raise ValueError(f"{path}: CVE snapshot needs NVD API provenance")
     cve_basis = snapshot.get("cve_basis", "cpe")
-    if cve_basis not in ("cpe", "product-mention"):
+    if cve_basis not in ("cpe", "product-mention", "vendor-confirmed-component"):
         raise ValueError(f"{path}: invalid CVE evidence basis")
-    if cpe["status"] == "not-found" and snapshot["cves"] and cve_basis != "product-mention":
-        raise ValueError(f"{path}: CVEs need a matched product CPE or verified product mentions")
-    if cve_basis == "product-mention" and not snapshot["cves"]:
-        raise ValueError(f"{path}: product-mention basis needs a verified CVE")
+    if cpe["status"] == "not-found" and snapshot["cves"] and cve_basis == "cpe":
+        raise ValueError(f"{path}: CVEs need a matched product CPE or separate product evidence")
+    if cve_basis != "cpe" and not snapshot["cves"]:
+        raise ValueError(f"{path}: non-CPE basis needs a verified CVE")
     seen_cves: set[str] = set()
     for item in snapshot["cves"]:
         if not isinstance(item, dict) or not CVSS_ID.fullmatch(str(item.get("id", ""))):
@@ -125,9 +125,18 @@ def validate_profile(path: Path, meta: dict) -> None:
         if item["id"] in seen_cves:
             raise ValueError(f"{path}: duplicate CVE ID")
         seen_cves.add(item["id"])
-        if cve_basis == "product-mention" and (not isinstance(item.get("evidence_url"), str)
-                                                or not item["evidence_url"].startswith("https://")):
-            raise ValueError(f"{path}: product-mentioned CVE needs a product-specific evidence URL")
+        if cve_basis != "cpe" and (not isinstance(item.get("evidence_url"), str)
+                                    or not item["evidence_url"].startswith("https://")):
+            label = ("product-mentioned CVE" if cve_basis == "product-mention"
+                     else "vendor-confirmed component CVE")
+            raise ValueError(f"{path}: {label} needs a product-specific evidence URL")
+        if cve_basis == "vendor-confirmed-component":
+            evidence_host = (urlsplit(item["evidence_url"]).hostname or "").lower()
+            owned_hosts = {base_domain(meta["website"]), *meta.get("first_party_domains", [])}
+            if (not isinstance(item.get("scope_note"), str) or not item["scope_note"].strip()
+                    or not any(evidence_host == host or evidence_host.endswith("." + host)
+                               for host in owned_hosts)):
+                raise ValueError(f"{path}: inherited-component CVE needs scoped first-party confirmation")
         try:
             published = date.fromisoformat(item["published_utc"])
         except (KeyError, TypeError, ValueError) as exc:
@@ -791,6 +800,8 @@ def vulnerability_sections(meta: dict) -> tuple[str, str]:
             score = item["score"]
             score_text = (f"{score:.1f} (v{item['score_version']}, {item['severity']})"
                           if score is not None else "Not scored")
+            if snapshot.get("cve_basis") == "vendor-confirmed-component":
+                summary += f" [Vendor confirmation]({item['evidence_url']})"
             cve_section += (f"| [{item['id']}](https://nvd.nist.gov/vuln/detail/{item['id']}) | "
                             f"{item['published_utc']} | {summary} | {score_text} |\n")
     return cpe_section, cve_section
@@ -801,6 +812,13 @@ def cve_intro(meta: dict) -> str:
     snapshot = meta["cve_snapshot"]
     start = snapshot["window_start_utc"]
     checked = snapshot["checked_utc"]
+    if snapshot.get("cve_basis") == "vendor-confirmed-component":
+        return (f"**Vendor-confirmed inherited-component CVEs: at least {len(snapshot['cves'])}.** "
+                f"These NVD CVEs were published from {start} through {checked[:10]} UTC; checked {checked}. "
+                "The publisher's linked release notes document fixes in this application, while NVD names the "
+                "shared component rather than mapping the CVEs to this product. Verify the affected application "
+                "and component versions before treating an installed build as vulnerable. This is a minimum "
+                "observed list, not an exhaustive product CVE count.")
     if snapshot.get("cve_basis") == "product-mention":
         mapping_note = ("The reviewed CPE family did not link these CVEs, so this is a minimum observed list, "
                         if cpe["status"] == "matched" else
@@ -844,6 +862,9 @@ def cve_panel(meta: dict) -> str:
             score = (f'<span class="cve-score cve-score-{severity_class}"><strong>{item["score"]:.1f}</strong>'
                      f'<span>{html.escape(severity.title())}</span></span>'
                      f'<small class="cve-version">CVSS v{html.escape(item["score_version"])}</small>')
+        if meta["cve_snapshot"].get("cve_basis") == "vendor-confirmed-component":
+            description += (f' <a href="{html.escape(item["evidence_url"], quote=True)}" '
+                            'rel="noopener">Vendor confirmation</a>')
         rows.append(f'<tr data-severity="{severity_class}"><td data-label="CVE"><a class="cve-id" href="https://nvd.nist.gov/vuln/detail/{cve_id}">{cve_id}</a></td>'
                     f'<td data-label="Published"><time datetime="{published}">{published}</time></td>'
                     f'<td data-label="What it was">{description}</td><td data-label="CVSS score">{score}</td></tr>')
@@ -857,6 +878,7 @@ def cve_panel(meta: dict) -> str:
                  f'<label>Severity<select class="cve-filter"><option value="">All severities</option>{options}</select></label></div>'
                  '<p class="cve-result" role="status" aria-live="polite"></p>')
     caption = ("Verified NVD CVEs mentioning this product" if meta["cve_snapshot"].get("cve_basis") == "product-mention"
+               else "Vendor-confirmed inherited-component CVEs" if meta["cve_snapshot"].get("cve_basis") == "vendor-confirmed-component"
                else "NVD CVEs for the mapped product CPE")
     table = (f'<div class="cve-table-wrap"><table class="cve-table"><caption class="visually-hidden">{caption}</caption>'
              '<colgroup><col class="cve-col-id"><col class="cve-col-date"><col><col class="cve-col-score"></colgroup>'

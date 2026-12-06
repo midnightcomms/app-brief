@@ -1,0 +1,26 @@
+title: WPS Office Linux Process Presence
+id: 3deb2af3-5640-5c98-9ae6-0dc047cfbe65
+description: Finds Linux processes associated with WPS Office; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.wps.Office/blob/master/apply_extra.sh
+- https://github.com/flathub/com.wps.Office/blob/master/com.wps.Office.yml
+- https://github.com/flathub/com.wps.Office/issues/120
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /wps
+  selection_launcher:
+    CommandLine|contains:
+    - /app/extra/wps-office/wps
+  condition: selection or selection_launcher

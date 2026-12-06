@@ -1,0 +1,7 @@
+// Application: VacuumTube
+// Category: multimedia
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("vacuumtube") and (FolderPath startswith "/app/bin/vacuumtube/vacuumtube")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1
