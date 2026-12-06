@@ -1,0 +1,189 @@
+{
+  "as_of_utc": "2026-12-06T02:49:18Z",
+  "published": "2026-11-03",
+  "source": "Torii Research, anonymized and aggregated usage data",
+  "source_url": "https://www.toriihq.com/research/reports/adoption-index-november-2026",
+  "scope": "global Torii customer adoption; not country-specific",
+  "applications": [
+    {
+      "rank": 1,
+      "name": "Claude AI",
+      "website": "https://claude.ai",
+      "category": "Productivity"
+    },
+    {
+      "rank": 2,
+      "name": "Slack",
+      "website": "https://www.slack.com",
+      "category": "Operations"
+    },
+    {
+      "rank": 3,
+      "name": "GitHub",
+      "website": "https://www.github.com",
+      "category": "Developer Tools"
+    },
+    {
+      "rank": 4,
+      "name": "Microsoft 365",
+      "website": "https://www.office.com",
+      "category": "Operations"
+    },
+    {
+      "rank": 5,
+      "name": "Zoom",
+      "website": "https://www.zoom.us",
+      "category": "Operations"
+    },
+    {
+      "rank": 6,
+      "name": "Atlassian",
+      "website": "https://www.atlassian.com",
+      "category": "Project Management"
+    },
+    {
+      "rank": 7,
+      "name": "ChatGPT",
+      "website": "https://chatgpt.com",
+      "category": "Productivity"
+    },
+    {
+      "rank": 8,
+      "name": "Google Workspace (G Suite)",
+      "website": "https://workspace.google.com",
+      "category": "IT & Security"
+    },
+    {
+      "rank": 9,
+      "name": "Google Chrome",
+      "website": "https://google.com/chrome",
+      "category": "IT & Security"
+    },
+    {
+      "rank": 10,
+      "name": "Adobe",
+      "website": "https://www.adobe.com",
+      "category": "Design"
+    },
+    {
+      "rank": 11,
+      "name": "Figma",
+      "website": "https://www.figma.com",
+      "category": "Design"
+    },
+    {
+      "rank": 12,
+      "name": "Microsoft Teams",
+      "website": "https://products.office.com/en-us/microsoft-teams/group-chat-software",
+      "category": "IT & Security"
+    },
+    {
+      "rank": 13,
+      "name": "OneDrive",
+      "website": "https://www.microsoft.com/en/microsoft-365/onedrive/online-cloud-storage?market=af",
+      "category": "Operations"
+    },
+    {
+      "rank": 14,
+      "name": "Amazon Web Services (AWS)",
+      "website": "https://aws.amazon.com",
+      "category": "Developer Tools"
+    },
+    {
+      "rank": 15,
+      "name": "Salesforce",
+      "website": "https://www.salesforce.com",
+      "category": "Sales & Marketing"
+    },
+    {
+      "rank": 16,
+      "name": "OpenAI",
+      "website": "https://platform.openai.com",
+      "category": "Productivity"
+    },
+    {
+      "rank": 17,
+      "name": "Adobe Acrobat",
+      "website": "https://adobe.com/acrobat.html",
+      "category": "Productivity"
+    },
+    {
+      "rank": 18,
+      "name": "Jira",
+      "website": "https://jira.atlassian.com",
+      "category": "Project Management"
+    },
+    {
+      "rank": 19,
+      "name": "Microsoft Excel",
+      "website": "https://microsoft.com/en-us/microsoft-365/excel",
+      "category": "Operations"
+    },
+    {
+      "rank": 20,
+      "name": "Microsoft Outlook",
+      "website": "https://account.microsoft.com/account/outlook",
+      "category": "Productivity"
+    },
+    {
+      "rank": 21,
+      "name": "Canva",
+      "website": "https://www.canva.com",
+      "category": "Design"
+    },
+    {
+      "rank": 22,
+      "name": "Docker Hub",
+      "website": "https://www.docker.com",
+      "category": "Developer Tools"
+    },
+    {
+      "rank": 23,
+      "name": "Microsoft PowerPoint",
+      "website": "https://microsoft.com/en-us/microsoft-365/powerpoint",
+      "category": "Operations"
+    },
+    {
+      "rank": 24,
+      "name": "Google Cloud",
+      "website": "https://cloud.google.com",
+      "category": "Developer Tools"
+    },
+    {
+      "rank": 25,
+      "name": "1Password",
+      "website": "https://www.1password.com",
+      "category": "IT & Security"
+    },
+    {
+      "rank": 26,
+      "name": "DocuSign",
+      "website": "https://www.docusign.com",
+      "category": "Operations"
+    },
+    {
+      "rank": 27,
+      "name": "LinkedIn",
+      "website": "https://www.linkedin.com",
+      "category": "Sales & Marketing"
+    },
+    {
+      "rank": 28,
+      "name": "Google Gemini",
+      "website": "https://gemini.google.com",
+      "category": "Productivity"
+    },
+    {
+      "rank": 29,
+      "name": "Microsoft Word",
+      "website": "https://microsoft.com/en-us/microsoft-365/word",
+      "category": "Operations"
+    },
+    {
+      "rank": 30,
+      "name": "Notion",
+      "website": "https://www.notion.so",
+      "category": "Project Management"
+    }
+  ]
+}

@@ -13,7 +13,8 @@ from pathlib import Path
 
 import yaml
 
-from catalog import GENERATED, ROOT, expected_files, profiles, publisher_facts, read_markdown
+from catalog import GENERATED, ROOT, expected_files, profiles, publisher_facts, ranking_snapshots, read_markdown
+from ranked_catalog import load as load_ranked
 from schema_check import REQUIRED
 
 KQL_WORDS = {"where", "ago", "in", "and", "or", "join", "kind", "leftouter", "inner", "on",
@@ -73,6 +74,11 @@ def kql_field_errors(name: str, content: str, schema: dict) -> list[str]:
 
 def lint(schema_path: Path, allow_fixture: bool = False) -> list[str]:
     errors: list[str] = []
+    try:
+        load_ranked()
+        ranking_snapshots()
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        errors.append(f"rankings: {exc}")
     schema: dict = {}
     try:
         schema = json.loads(schema_path.read_text(encoding="utf-8"))

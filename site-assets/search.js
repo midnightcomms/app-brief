@@ -2,12 +2,14 @@
   "use strict";
   const search = document.getElementById("search");
   const category = document.getElementById("category");
+  const coverage = document.getElementById("coverage");
+  const region = document.getElementById("region");
   const intelOnly = document.getElementById("intel-only");
   const grid = document.getElementById("cards");
   const count = document.getElementById("count");
   const pagination = document.getElementById("pagination");
   const suggestions = document.getElementById("suggestions");
-  if (!search || !category || !intelOnly || !grid || !count || !pagination || !suggestions) return;
+  if (!search || !category || !coverage || !region || !intelOnly || !grid || !count || !pagination || !suggestions) return;
 
   const cards = [...grid.querySelectorAll(".card")];
   const pageSize = 18;
@@ -137,8 +139,9 @@
     const pages = Math.max(1, Math.ceil(matches.length / pageSize));
     page = Math.min(Math.max(page, 1), pages);
     const start = (page - 1) * pageSize;
+    const matched = new Set(matches);
     for (const [index, card] of matches.entries()) card.hidden = index < start || index >= start + pageSize;
-    for (const card of cards) if (!matches.includes(card)) card.hidden = true;
+    for (const card of cards) if (!matched.has(card)) card.hidden = true;
     count.textContent = matches.length
       ? `${matches.length} application${matches.length === 1 ? "" : "s"} · Page ${page} of ${pages}`
       : "No matching applications";
@@ -149,10 +152,18 @@
   const update = () => {
     const term = normalize(search.value);
     const selected = category.value;
+    const selectedCoverage = coverage.value;
+    const selectedRegion = region.value;
     const ranked = cards.map((card) => ({ card, rank: score(card, term) }))
       .filter(({ card, rank }) => rank && (!selected || card.dataset.category === selected)
+        && (!selectedRegion || (card.dataset.regions || "").split(" ").includes(selectedRegion))
+        && (!selectedCoverage || card.dataset.coverage === selectedCoverage
+          || (selectedCoverage === "workplace" && !!card.dataset.workplaceRank)
+          || (selectedCoverage === "web" && !!card.dataset.webRank))
         && (!intelOnly.checked || card.dataset.threatIntel === "true"));
     ranked.sort((a, b) => b.rank - a.rank ||
+      (selectedCoverage === "workplace" ? Number(a.card.dataset.workplaceRank) - Number(b.card.dataset.workplaceRank) : 0) ||
+      (selectedCoverage === "web" ? Number(a.card.dataset.webRank) - Number(b.card.dataset.webRank) : 0) ||
       (a.card.dataset.title || "").localeCompare(b.card.dataset.title || ""));
     matches = ranked.map(({ card }) => card);
     for (const card of matches) grid.append(card);
@@ -175,6 +186,8 @@
     }
   });
   category.addEventListener("change", update);
+  coverage.addEventListener("change", update);
+  region.addEventListener("change", update);
   intelOnly.addEventListener("change", update);
   document.addEventListener("pointerdown", (event) => {
     if (!event.target.closest(".search-shell")) hideSuggestions();
