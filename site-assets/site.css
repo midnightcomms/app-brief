@@ -32,6 +32,10 @@ main { max-width: 1160px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
 .hero .milk-carton { display: block; flex: none; width: auto; height: clamp(4rem, 7vw, 6rem); }
 .profile-title { font-size: clamp(2.2rem, 4.5vw, 3.7rem); margin: .3rem 0 .35rem; }
 .hero p:last-child { color: var(--muted); font-size: clamp(.78rem, 2.1vw, 1.08rem); white-space: nowrap; }
+.agent-note { margin: -1rem 0 2rem; padding: 1.15rem 1.45rem; border: 1px solid #c9d0c2; border-left: 4px solid var(--olive); border-radius: .85rem; background: linear-gradient(120deg, #f1f3eb, #e8ebe3); box-shadow: 0 4px 16px #25313a09; }
+.agent-note h2 { margin: 0 0 .65rem; color: #3f5945; font: 750 .93rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: -.01em; }
+.agent-note pre { margin: 0; color: #35463d; font: .79rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.agent-note a { color: #355a3f; font-weight: 750; }
 .catalog-downloads { margin: 0 0 2rem; padding: 1.2rem 1.35rem; border: 1px solid var(--line); border-radius: .85rem; background: #edeae1; }
 .catalog-downloads h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; letter-spacing: -.025em; }
 .catalog-downloads p { margin: .3rem 0 1rem; color: var(--muted); font-size: .88rem; }
@@ -169,4 +173,5 @@ footer { border-top: 1px solid var(--line); padding: 1.5rem; text-align: center;
   .cve-version { display: inline; margin-left: .45rem; }
 }
 @media (max-width: 470px) { .header-inner { align-items: flex-start; } .brand-group { display: grid; gap: .4rem; } .profile-facts { grid-template-columns: 1fr 1fr; } .hero { padding: 1.3rem 1.2rem; } }
+@media (max-width: 470px) { .agent-note { padding: 1rem 1.05rem; } .agent-note pre { font-size: .73rem; line-height: 1.55; } }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
