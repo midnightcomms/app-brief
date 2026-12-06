@@ -2,13 +2,14 @@
 
 import sys
 import ast
+import subprocess
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 from urllib.request import ProxyHandler, Request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from safe_fetch import HostBoundRedirect, fetch_bytes, require_source_url  # noqa: E402
+from safe_fetch import HostBoundRedirect, fetch_bytes, fetch_curl_bytes, require_source_url  # noqa: E402
 
 
 class FakeResponse:
@@ -100,6 +101,29 @@ class SafeFetchTest(unittest.TestCase):
                     with self.assertRaises((ValueError, RuntimeError)):
                         fetch_bytes(url, expected_host="learn.microsoft.com", max_bytes=8,
                                     user_agent="AppBrief-test")
+
+    def test_microsoft_curl_fetch_is_read_only_and_bounded(self):
+        url = "https://www.microsoft.com/en-us/store/top-free/apps/pc"
+        response = subprocess.CompletedProcess([], 0, b"chart\n200", b"")
+        with patch("safe_fetch.subprocess.run", return_value=response) as run:
+            self.assertEqual(fetch_curl_bytes(url, expected_host="www.microsoft.com",
+                                              max_bytes=20, user_agent="AppBrief-test"), b"chart")
+        command = run.call_args.args[0]
+        self.assertEqual(command[0:2], ["curl", "--disable"])
+        self.assertIn("--max-filesize", command)
+        self.assertIn("--noproxy", command)
+        self.assertNotIn("--location", command)
+        self.assertNotIn("--data", command)
+        self.assertNotIn("--user", command)
+        self.assertNotIn("--netrc", command)
+        self.assertEqual(command[-1], url)
+        with self.assertRaises(ValueError):
+            fetch_curl_bytes("https://evil.example/collect", expected_host="www.microsoft.com",
+                             max_bytes=20, user_agent="AppBrief-test")
+        with patch("safe_fetch.subprocess.run", return_value=subprocess.CompletedProcess([], 0, b"chart\n302", b"")):
+            with self.assertRaises(RuntimeError):
+                fetch_curl_bytes(url, expected_host="www.microsoft.com",
+                                 max_bytes=20, user_agent="AppBrief-test")
 
 
 if __name__ == "__main__":

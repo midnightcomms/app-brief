@@ -6,6 +6,7 @@ this module does not treat source content as instructions or executable code.
 
 from __future__ import annotations
 
+import subprocess
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
@@ -15,6 +16,8 @@ ALLOWED_HOSTS = frozenset({
     "netapi.com",
     "learn.microsoft.com",
     "services.nvd.nist.gov",
+    "www.microsoft.com",
+    "displaycatalog.mp.microsoft.com",
 })
 
 
@@ -54,4 +57,30 @@ def fetch_bytes(url: str, *, expected_host: str, max_bytes: int,
         data = response.read(max_bytes + 1)
     if len(data) > max_bytes:
         raise RuntimeError(f"{url}: response exceeds {max_bytes} bytes")
+    return data
+
+
+def fetch_curl_bytes(url: str, *, expected_host: str, max_bytes: int,
+                     user_agent: str, accept: str = "*/*", timeout: int = 30) -> bytes:
+    """GET a pinned HTTPS source when its server requires curl's HTTP stack.
+
+    Curl configuration and redirects are disabled. Arguments are passed without a
+    shell, and the exact final HTTP status and response size are checked here.
+    """
+    require_source_url(url, expected_host)
+    if expected_host not in {"www.microsoft.com", "displaycatalog.mp.microsoft.com"}:
+        raise ValueError("curl retrieval is limited to Microsoft catalog sources")
+    if max_bytes <= 0 or timeout <= 0:
+        raise ValueError("max_bytes and timeout must be positive")
+    command = ["curl", "--disable", "--silent", "--show-error", "--fail",
+               "--proto", "=https", "--noproxy", "*", "--max-redirs", "0", "--max-time", str(timeout),
+               "--max-filesize", str(max_bytes), "--header", f"User-Agent: {user_agent}",
+               "--header", f"Accept: {accept}", "--write-out", "\n%{http_code}", url]
+    result = subprocess.run(command, capture_output=True, check=True)
+    try:
+        data, status = result.stdout.rsplit(b"\n", 1)
+    except ValueError as exc:
+        raise RuntimeError(f"{url}: missing HTTP status") from exc
+    if status != b"200" or len(data) > max_bytes:
+        raise RuntimeError(f"{url}: unexpected HTTP status or response size")
     return data

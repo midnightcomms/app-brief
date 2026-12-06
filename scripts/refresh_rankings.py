@@ -1,30 +1,32 @@
 #!/usr/bin/env python3
 """Snapshot public, source-specific popularity charts for the catalog.
 
-App Store chart rows are selected round-robin by country and chart rank. The resulting
-selection position is not a popularity rank; only source country ranks are.
+Windows PC chart rows are selected round-robin by country and rank. The
+selection position is not a synthesized cross-country popularity rank.
 """
 
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import csv
 import io
 import json
 import re
+import subprocess
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 
-from ranked_catalog import write_markdown
-from safe_fetch import fetch_bytes, require_source_url
+from ranked_catalog import COUNTRIES, LOCALES, STORE_ID, chart_url, write_markdown
+from safe_fetch import fetch_bytes, fetch_curl_bytes, require_source_url
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "rankings"
-COUNTRIES = ("us", "gb", "at", "be", "bg", "hr", "cy", "cz", "dk", "ee", "fi", "fr", "de", "gr", "hu", "ie", "it", "lv", "lt", "lu", "mt", "nl", "pl", "pt", "ro", "sk", "si", "es", "se")
 WEB_COUNTRIES = ("us", "gb", "de", "fr")
-APP_URL = "https://itunes.apple.com/{country}/rss/top{chart}applications/limit=100/json"
+DEEP_PC_MARKETS = ("us", "gb", "de", "fr")
+CATALOG_URL = "https://displaycatalog.mp.microsoft.com/v7.0/products"
 TORII_URL = "https://www.toriihq.com/research/data/adoption-index-november-2026.json"
 NETAPI_URL = "https://netapi.com/top-websites/{country}/download/"
 DOMAIN = re.compile(r"^[a-z0-9-]+(?:\.[a-z0-9-]+)+$")
@@ -46,66 +48,135 @@ def get(url: str, expected_host: str) -> str:
     raise AssertionError("unreachable")
 
 
-def mobile_snapshot(as_of: str) -> dict:
-    charts = {}
-    for country in COUNTRIES:
-        for chart in ("free", "paid"):
-            url = APP_URL.format(country=country, chart=chart)
-            entries = json.loads(get(url, "itunes.apple.com"))["feed"]["entry"]
-            rows = [{"id": row["id"]["attributes"]["im:id"],
-                     "name": row["im:name"]["label"],
-                     "artistName": row["im:artist"]["label"],
-                     "url": row["id"]["label"].split("?", 1)[0],
-                     "category": row["category"]["attributes"]["term"],
-                     "bundle_id": row["id"]["attributes"].get("im:bundleId", "")}
-                    for row in entries]
-            if not 90 <= len(rows) <= 100 or len({row["id"] for row in rows}) != len(rows):
-                raise ValueError(f"{country} top-{chart}: expected 90–100 distinct apps")
-            if any(not str(row["id"]).isdigit() or not row["name"] or not row["artistName"]
-                   or not row["url"].startswith("https://apps.apple.com/") for row in rows):
-                raise ValueError(f"{country} top-{chart}: invalid app metadata")
-            charts[(country, chart)] = rows
-        print(f"{country}: {len(charts[(country, 'free')])} free + {len(charts[(country, 'paid')])} paid App Store rows", flush=True)
-    by_id = {}
-    for rank in range(1, 101):
-        for country in COUNTRIES:
-            for chart in ("free", "paid"):
-                if rank > len(charts[(country, chart)]):
-                    continue
-                row = charts[(country, chart)][rank - 1]
-                app_id = str(row["id"])
-                record = by_id.get(app_id)
-                if record is None:
-                    record = {"app_store_id": app_id, "name": row["name"],
-                              "publisher": row["artistName"], "category": row["category"],
-                              "bundle_id": row["bundle_id"],
-                              "store_url": row["url"], "country_ranks": {}}
-                    by_id[app_id] = record
-                record["country_ranks"].setdefault(country, {})[chart] = rank
-    # Round-robin selection is deterministic and avoids inventing a single
-    # comparable rank across differently sized national markets.
-    chosen = []
+def get_pc(url: str, expected_host: str) -> dict:
+    require_source_url(url, expected_host)
+    for attempt in range(4):
+        try:
+            raw = fetch_curl_bytes(url, expected_host=expected_host, max_bytes=8_000_000,
+                                   user_agent="AppBrief research catalog (+https://github.com/midnightcomms/app-brief)",
+                                   accept="text/html,application/json", timeout=30)
+            if expected_host == "www.microsoft.com":
+                match = re.search(rb"<script>window\.__List__=(\{.*?\})</script>", raw, re.S)
+                if not match:
+                    raise ValueError(f"{url}: missing official PC chart data")
+                return json.loads(match.group(1))
+            return json.loads(raw)
+        except (subprocess.CalledProcessError, TimeoutError):
+            if attempt == 3:
+                raise
+            time.sleep(min(2 ** attempt, 4))
+    raise AssertionError("unreachable")
+
+
+def pc_page(job: tuple[str, int]) -> tuple[str, int, list[dict]]:
+    country, offset = job
+    data = get_pc(chart_url(country, offset + 1), "www.microsoft.com")
+    expected = {"locale": LOCALES[country], "listName": "top-free",
+                "deviceType": "pc", "department": "apps"}
+    if (data.get("baseParams") != expected or data.get("offset") != offset
+            or data.get("productType") != "apps" or data.get("totalProducts", 0) < 1000
+            or not 40 <= len(data.get("cards", [])) <= 50):
+        raise ValueError(f"{country} PC chart at {offset}: incomplete or changed")
+    rows = []
+    for index, card in enumerate(data["cards"]):
+        product_id = str(card.get("productId", "")).upper()
+        listing = str(card.get("pdpUri", ""))
+        if (not STORE_ID.fullmatch(product_id) or not card.get("title")
+                or not listing.startswith(f"https://www.microsoft.com/{LOCALES[country]}/p/")
+                or listing.lower().split("?", 1)[0].split("/")[-1] != product_id.lower()):
+            raise ValueError(f"{country} PC chart at {offset}: invalid product identity")
+        rows.append({"store_id": product_id, "name": card["title"],
+                     "store_url": listing.split("?", 1)[0], "rank": offset + index + 1})
+    return country, offset, rows
+
+
+def catalog_batch(job: tuple[str, list[str]]) -> dict[str, dict]:
+    country, ids = job
+    url = (f"{CATALOG_URL}?bigIds={','.join(ids)}&market={country.upper()}"
+           "&languages=en-US&fieldsTemplate=details")
+    products = get_pc(url, "displaycatalog.mp.microsoft.com").get("Products", [])
+    if any(str(product.get("ProductId", "")).upper() not in ids for product in products):
+        raise ValueError("Microsoft catalog returned an unrequested product")
+    return {str(product["ProductId"]).upper(): product for product in products}
+
+
+def is_windows_desktop(product: dict) -> bool:
+    if product.get("ProductKind") != "Application" or product.get("ProductFamily") != "Apps":
+        return False
+    return any(dependency.get("PlatformName") == "Windows.Desktop"
+               for item in product.get("DisplaySkuAvailabilities", [])
+               for package in item.get("Sku", {}).get("Properties", {}).get("Packages", [])
+               for dependency in package.get("PlatformDependencies", []))
+
+
+def windows_snapshot(as_of: str) -> dict:
+    jobs = [(country, 0) for country in COUNTRIES]
+    jobs += [(country, offset) for country in DEEP_PC_MARKETS for offset in range(50, 1000, 50)]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        pages = list(pool.map(pc_page, jobs))
+    positions: dict[str, dict[int, dict]] = {country: {} for country in COUNTRIES}
+    by_id: dict[str, dict] = {}
+    for country, _, rows in pages:
+        for row in rows:
+            rank = row["rank"]
+            positions[country][rank] = row
+            record = by_id.setdefault(row["store_id"], {"store_id": row["store_id"],
+                                    "store_url": row["store_url"], "country_ranks": {}})
+            old = record["country_ranks"].get(country, {}).get("free", 1001)
+            record["country_ranks"][country] = {"free": min(rank, old)}
+    ordered = []
     seen = set()
-    for rank in range(1, 101):
+    for rank in range(1, 1001):
         for country in COUNTRIES:
-            for chart in ("free", "paid"):
-                if rank > len(charts[(country, chart)]):
-                    continue
-                app_id = str(charts[(country, chart)][rank - 1]["id"])
-                if app_id not in seen:
-                    seen.add(app_id)
-                    chosen.append(by_id[app_id])
-                if len(chosen) == 1000:
-                    break
-            if len(chosen) == 1000:
-                break
-        if len(chosen) == 1000:
+            row = positions[country].get(rank)
+            if row and row["store_id"] not in seen:
+                seen.add(row["store_id"])
+                ordered.append(row["store_id"])
+    first_market = {product_id: next(iter(by_id[product_id]["country_ranks"])) for product_id in ordered}
+    grouped: dict[str, list[str]] = {}
+    for product_id in ordered:
+        grouped.setdefault(first_market[product_id], []).append(product_id)
+    batches = [(country, ids[start:start + 20])
+               for country, ids in grouped.items() for start in range(0, len(ids), 20)]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        verified = {}
+        for result in pool.map(catalog_batch, batches):
+            verified.update(result)
+    selected = []
+    names = set()
+    for product_id in ordered:
+        product = verified.get(product_id)
+        if not product or not is_windows_desktop(product):
+            continue
+        properties = product.get("Properties", {})
+        localized = product.get("LocalizedProperties", [{}])[0]
+        name = localized.get("ProductTitle")
+        publisher = localized.get("PublisherName")
+        category = properties.get("Category")
+        if not all(isinstance(value, str) and value.strip() for value in (name, publisher, category)):
+            continue
+        identity = (name.casefold(), publisher.casefold())
+        if identity in names:
+            continue
+        names.add(identity)
+        record = by_id[product_id]
+        country = first_market[product_id]
+        record.update({"name": name, "publisher": publisher, "category": category,
+                       "product_kind": "Application", "supported_os": ["Windows"],
+                       "platform_evidence": "Windows.Desktop",
+                       "platform_evidence_url": (f"{CATALOG_URL}/{product_id}"
+                                                 f"?market={country.upper()}&languages=en-US")})
+        selected.append(record)
+        if len(selected) == 1000:
             break
-    if len(chosen) != 1000:
-        raise ValueError(f"only {len(chosen)} unique App Store apps across source charts")
-    return {"as_of_utc": as_of, "source": "Apple App Store Top Free and Top Paid feeds",
-            "source_template": APP_URL, "selection": "first 1000 unique App Store IDs in round-robin country and chart-rank order",
-            "countries": list(COUNTRIES), "applications": chosen}
+    if len(selected) != 1000:
+        raise ValueError(f"only {len(selected)} distinct Windows desktop apps have product-level evidence")
+    print(f"Verified 1,000 Windows desktop chart apps from {len(ordered)} candidates", flush=True)
+    return {"as_of_utc": as_of, "source": "Microsoft Store Top free Apps on PC",
+            "source_template": "https://www.microsoft.com/{locale}/store/top-free/apps/pc?skipitems={offset}",
+            "platform_source": CATALOG_URL,
+            "selection": "first 1000 distinct Windows.Desktop products in round-robin country and PC chart-rank order; deeper positions collected in US, UK, Germany, and France",
+            "countries": list(COUNTRIES), "applications": selected}
 
 
 def workplace_snapshot(as_of: str) -> dict:
@@ -137,17 +208,17 @@ def web_snapshot(as_of: str) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--kind", choices=("all", "mobile", "workplace", "web"), default="all")
+    parser.add_argument("--kind", choices=("all", "windows", "workplace", "web"), default="all")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     as_of = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-    jobs = {"mobile": mobile_snapshot, "workplace": workplace_snapshot, "web": web_snapshot}
+    jobs = {"windows": windows_snapshot, "workplace": workplace_snapshot, "web": web_snapshot}
     for kind, fn in jobs.items():
         if args.kind not in ("all", kind):
             continue
         payload = fn(as_of)
         (OUT / f"{kind}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        if kind == "mobile":
+        if kind == "windows":
             write_markdown(payload)
         print(f"Wrote {kind} ranking snapshot", flush=True)
 

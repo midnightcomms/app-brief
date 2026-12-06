@@ -1,0 +1,35 @@
+---
+title: Ciphra VPN - secure, fast, unblockable
+slug: store-9n97fbl2dpnn
+category: security
+publisher: Bit Expert
+store_id: 9N97FBL2DPNN
+supported_os:
+- Windows
+platform_evidence: Windows.Desktop
+platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9N97FBL2DPNN?market=US&languages=en-US
+updated_utc: '2026-12-06T05:06:41Z'
+coverage: chart-only
+---
+
+# Ciphra VPN - secure, fast, unblockable
+
+## Application identity
+
+- **Publisher:** Bit Expert ([Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9N97FBL2DPNN?market=US&languages=en-US); first-party platform source)
+- **Store category:** Security
+- **Microsoft Store ID:** `9N97FBL2DPNN`
+- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9N97FBL2DPNN?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`; this does not establish support for macOS or Linux.
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/ciphra-vpn-secure-fast-unblockable/9n97fbl2dpnn)
+- **Chart snapshot:** 2026-12-06T05:06:41Z UTC
+
+## Country chart positions
+
+Country | Top Free PC | Chart source
+--- | ---: | ---
+United States | 248 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=200)
+United Kingdom | 716 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=700)
+
+## Research and detection status
+
+This is a source-linked Windows PC chart card. Product ownership beyond the Store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. Chart position is a Store popularity signal, not evidence of use on a specific endpoint or in a workplace.

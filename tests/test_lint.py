@@ -1,5 +1,6 @@
 """Publication gate regression tests using isolated copies of the catalog."""
 
+import json
 import shutil
 import subprocess
 import sys
@@ -49,6 +50,15 @@ class LintGateTest(unittest.TestCase):
         result = self.run_lint("--allow-fixture")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("missing or stale Markdown", result.stderr)
+
+    def test_mobile_only_chart_record_is_rejected(self):
+        path = self.root / "data" / "rankings" / "windows.json"
+        snapshot = json.loads(path.read_text(encoding="utf-8"))
+        snapshot["applications"][0]["supported_os"] = ["iOS"]
+        path.write_text(json.dumps(snapshot), encoding="utf-8")
+        result = self.run_lint("--allow-fixture")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("missing product-specific Windows desktop evidence", result.stderr)
 
     def test_modified_kql_is_rejected(self):
         path = next((self.root / "generated").rglob("*.kql"))
