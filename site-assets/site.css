@@ -26,11 +26,11 @@ a:hover, a:focus-visible { color: var(--accent); }
 .header-links a:hover { border-color: var(--accent); color: var(--accent-dark); }
 .header-tagline { color: var(--muted); font-size: .86rem; }
 main { max-width: 1160px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
-.hero { max-width: 780px; padding: 3rem 0 2.2rem; }
+.hero { padding: 3rem 0 2.2rem; }
 .hero h1, .profile-title, article h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: -.045em; line-height: 1.1; }
-.hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.5rem); margin: .4rem 0 .8rem; }
+.hero h1 { font-size: clamp(1rem, 5vw, 4.5rem); margin: .4rem 0 .8rem; white-space: nowrap; }
 .profile-title { font-size: clamp(2.2rem, 4.5vw, 3.7rem); margin: .3rem 0 .35rem; }
-.hero p:last-child { color: var(--muted); max-width: 60ch; font-size: 1.08rem; }
+.hero p:last-child { color: var(--muted); font-size: clamp(.78rem, 2.1vw, 1.08rem); white-space: nowrap; }
 .catalog-downloads { margin: 0 0 2rem; padding: 1.2rem 1.35rem; border: 1px solid var(--line); border-radius: .85rem; background: #edeae1; }
 .catalog-downloads h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; letter-spacing: -.025em; }
 .catalog-downloads p { margin: .3rem 0 1rem; color: var(--muted); font-size: .88rem; }
