@@ -472,3 +472,53 @@ products:
     status: not-established
     scope: Reviewed Linux Flatpak package io.gitlab.librewolf-community; no product-specific
       signing certificate subject or fingerprint was verified.
+  retroarch:
+    status: not-established
+    reviewed_utc: '2026-12-06T18:55:02Z'
+    scope: Reviewed Linux Flatpak org.libretro.RetroArch; no product-specific certificate subject
+      or fingerprint was verified.
+  gimp:
+    status: not-established
+    reviewed_utc: '2026-12-06T18:55:02Z'
+    scope: Reviewed Linux Flatpak org.gimp.GIMP; no product-specific certificate subject or fingerprint
+      was verified.
+  stremio:
+    status: not-established
+    reviewed_utc: '2026-12-06T18:55:02Z'
+    scope: Reviewed Linux Flatpak com.stremio.Stremio; no product-specific certificate subject or
+      fingerprint was verified.
+  kdenlive:
+    status: not-established
+    reviewed_utc: '2026-12-06T18:55:02Z'
+    scope: Reviewed Linux Flatpak org.kde.kdenlive; no product-specific certificate subject or fingerprint
+      was verified.
+  melonds:
+    status: not-established
+    reviewed_utc: '2026-12-06T18:55:02Z'
+    scope: Reviewed Linux Flatpak net.kuribo64.melonDS; no product-specific certificate subject
+      or fingerprint was verified.
+  krita:
+    status: not-established
+    reviewed_utc: '2026-12-06T18:55:02Z'
+    scope: Reviewed Linux Flatpak org.kde.krita; no product-specific certificate subject or fingerprint
+      was verified.
+  freecad:
+    status: not-established
+    reviewed_utc: '2026-12-06T18:55:02Z'
+    scope: Reviewed Linux Flatpak org.freecad.FreeCAD; no product-specific certificate subject or
+      fingerprint was verified.
+  handbrake:
+    status: not-established
+    reviewed_utc: '2026-12-06T18:55:02Z'
+    scope: Reviewed Linux Flatpak fr.handbrake.ghb; no product-specific certificate subject or fingerprint
+      was verified.
+  audacity:
+    status: not-established
+    reviewed_utc: '2026-12-06T18:55:02Z'
+    scope: Reviewed Linux Flatpak org.audacityteam.Audacity; no product-specific certificate subject
+      or fingerprint was verified.
+  gnome-calculator:
+    status: not-established
+    reviewed_utc: '2026-12-06T18:55:02Z'
+    scope: Reviewed Linux Flatpak org.gnome.Calculator; no product-specific certificate subject
+      or fingerprint was verified.

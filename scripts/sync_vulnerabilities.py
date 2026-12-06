@@ -21,8 +21,8 @@ def main() -> None:
         product = snapshot["products"][meta["slug"]]
         meta["cpe"] = product["cpe"]
         meta["cve_snapshot"] = {
-            "checked_utc": checked,
-            "window_start_utc": snapshot["window_start_utc"],
+            "checked_utc": product.get("checked_utc", checked),
+            "window_start_utc": product.get("window_start_utc", snapshot["window_start_utc"]),
             "source": snapshot["source"],
             "cves": product["cves"],
             "cve_basis": product.get("cve_basis", "cpe"),

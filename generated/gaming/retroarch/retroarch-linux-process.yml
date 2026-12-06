@@ -1,0 +1,21 @@
+title: RetroArch Linux Process Presence
+id: 62c562ab-6bf9-5713-8570-1462baa8d9d4
+description: Finds Linux processes associated with RetroArch; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.libretro.RetroArch/blob/master/org.libretro.RetroArch.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /retroarch
+  condition: selection

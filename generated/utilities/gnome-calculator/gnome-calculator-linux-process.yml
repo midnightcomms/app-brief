@@ -1,0 +1,21 @@
+title: Calculator Linux Process Presence
+id: 05e1a03e-f0d3-5c9b-a71d-5d557347af46
+description: Finds Linux processes associated with Calculator; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.gnome.Calculator/blob/master/org.gnome.Calculator.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /gnome-calculator
+  condition: selection

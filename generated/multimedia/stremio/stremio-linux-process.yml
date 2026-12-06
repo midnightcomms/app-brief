@@ -1,0 +1,21 @@
+title: Stremio Linux Process Presence
+id: 33684df7-0e6d-5101-8a4f-8b6ae6105be8
+description: Finds Linux processes associated with Stremio; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.stremio.Stremio/blob/master/com.stremio.Stremio.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /stremio
+  condition: selection

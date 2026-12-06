@@ -1,0 +1,325 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:gimp:gimp:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=GIMP
+  scope_note: NVD has the product family a:gimp:gimp; match affected versions to the installed
+    Flathub build.
+cves:
+- id: CVE-2026-2050
+  published_utc: '2026-06-24'
+  summary: GIMP HDR File Parsing Heap-based Buffer Overflow Remote Code Execution Vulnerability.
+    This vulnerability allows remote attackers to execute arbitrary code on affected installations
+    of GIMP. User interaction is required to exploit this vulnerability in that the target must
+    visit a malicious page or open a malicious file. The specific flaw exists within…
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-58381
+  published_utc: '2026-07-02'
+  summary: A flaw was found in GIMP's PSP file format parser. A double-free condition occurs in
+    the read_layer_block() function when processing a specially crafted PSP file. This could allow
+    an attacker to cause memory corruption, potentially leading to denial of service or arbitrary
+    code execution.
+  score: 7.3
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-58379
+  published_utc: '2026-07-03'
+  summary: A flaw was found in GIMP's Paint Shop Pro (PSP) file format parser. This heap buffer
+    overflow vulnerability allows a remote attacker to cause arbitrary code execution or a denial
+    of service (DoS) by tricking a user into opening a specially crafted PSP image file. The vulnerability
+    occurs because the software incorrectly calculates buffer sizes when…
+  score: 7.3
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-58380
+  published_utc: '2026-07-06'
+  summary: A flaw was found in GIMP's PNM file format parser. When parsing a specially crafted
+    PNM file, the pnmscanner_gettoken() function writes a null terminator one byte past the end
+    of a stack-allocated buffer due to an off-by-one error in the loop boundary check. This could
+    lead to memory corruption, potentially resulting in denial of service or arbitrary…
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-59089
+  published_utc: '2026-07-06'
+  summary: A flaw was found in GIMP. The PlayStation TIM loader, responsible for handling PlayStation
+    image files, incorrectly calculates the size of the Color Look-Up Table (CLUT) due to an integer
+    overflow. This occurs when multiplying num_colors and num_cluts, both 16-bit unsigned short
+    integers, resulting in a value exceeding the maximum integer limit. An…
+  score: 5.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-58384
+  published_utc: '2026-07-07'
+  summary: A flaw was found in GIMP's PSD parser. An integer overflow in read_RLE_channel() can
+    cause an undersized heap allocation for the RLE row-length table, after which subsequent per-row
+    writes corrupt heap memory. This could lead to memory corruption, potentially resulting in
+    denial of service or arbitrary code execution.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-66757
+  published_utc: '2026-07-27'
+  summary: A flaw was found in the file-sgi plugin in GIMP. When processing an RLE-compressed
+    SGI image, the plugin allocates memory for a row table. The image header dimensions (ysize
+    and zsize) are read as 16-bit unsigned integers. If a crafted file sets both dimensions to
+    their maximum value (65535), the multiplication ysize * zsize overflows the standard 32-bit…
+  score: 5.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-66758
+  published_utc: '2026-07-27'
+  summary: A flaw was found in the file-fits plugin in GIMP. When processing a FITS image file,
+    the plugin calculates memory allocation sizes using signed 32-bit integers for width and height.
+    If a crafted file sets both values to large values, their product exceeds 2^31 and overflows,
+    resulting in an undersized heap-based buffer allocation. This integer overflow…
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-66759
+  published_utc: '2026-07-27'
+  summary: A flaw was found in the file-icns plugin in GIMP. When applying a decompressed mask
+    during ICNS image processing, the plugin reads from the mask data buffer without verifying
+    if the cursor exceeds the allocated resource size. If a crafted file contains a truncated
+    mask resource, the icns_decompress function continues reading past the bounds of the…
+  score: 7.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-6695
+  published_utc: '2026-08-03'
+  summary: A flaw was found in GIMP. A remote attacker could exploit this by tricking a user into
+    opening a specially crafted PAA (Paint Shop Pro Array) image file. This vulnerability, a heap-based
+    out-of-bounds write in the decode_lzss() function of the PAA file format plugin, allows data
+    to be written beyond the intended memory buffer. This could lead to heap…
+  score: 5.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-59087
+  published_utc: '2026-08-10'
+  summary: A flaw was found in the GIMP image manipulation program, specifically within its Seattle
+    Filmworks file loader. A remote attacker could exploit this vulnerability by tricking a user
+    into opening a specially crafted Seattle Filmworks file. This could lead to a heap overflow,
+    allowing the attacker to write several kilobytes of controlled data beyond the…
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-59088
+  published_utc: '2026-08-10'
+  summary: A flaw was found in GIMP. A signed integer overflow vulnerability exists in the `file-fli`
+    plugin when processing FLI image files. This occurs due to an incorrect calculation during
+    memory allocation for image buffers, where the multiplication of image width and height can
+    exceed the maximum integer value. A remote attacker could exploit this by tricking…
+  score: 5.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-59090
+  published_utc: '2026-08-10'
+  summary: A flaw was found in GIMP's PSD file format plugin. This vulnerability, an unsigned
+    integer underflow in the `block_rem` variable, occurs when a user opens a specially crafted
+    `.psd` image file. The underflow leads to parser confusion, enabling an attacker to inject
+    arbitrary data as layer resource blocks. This can ultimately result in arbitrary code…
+  score: 9.9
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-59091
+  published_utc: '2026-08-10'
+  summary: A flaw was found in GIMP's file format plugins, including those for PSD and PAA files.
+    A remote attacker could exploit these vulnerabilities by tricking a user into opening a specially
+    crafted image file. This could lead to unexpected application behavior or other potential
+    security impacts without requiring further user interaction.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-18300
+  published_utc: '2026-08-20'
+  summary: GIMP HDR File Parsing Integer Overflow Remote Code Execution Vulnerability. This vulnerability
+    allows remote attackers to execute arbitrary code on affected installations of GIMP. User
+    interaction is required to exploit this vulnerability in that the target must visit a malicious
+    page or open a malicious file. The specific flaw exists within the parsing…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+- id: CVE-2026-18301
+  published_utc: '2026-08-20'
+  summary: GIMP PSD File Parsing Integer Overflow Remote Code Execution Vulnerability. This vulnerability
+    allows remote attackers to execute arbitrary code on affected installations of GIMP. User
+    interaction is required to exploit this vulnerability in that the target must visit a malicious
+    page or open a malicious file. The specific flaw exists within the parsing…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+- id: CVE-2026-18302
+  published_utc: '2026-08-20'
+  summary: GIMP TIF File Parsing Heap-based Buffer Overflow Remote Code Execution Vulnerability.
+    This vulnerability allows remote attackers to execute arbitrary code on affected installations
+    of GIMP. User interaction is required to exploit this vulnerability in that the target must
+    visit a malicious page or open a malicious file. The specific flaw exists within…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+- id: CVE-2026-18303
+  published_utc: '2026-08-20'
+  summary: GIMP TIF File Parsing Stack-based Buffer Overflow Remote Code Execution Vulnerability.
+    This vulnerability allows remote attackers to execute arbitrary code on affected installations
+    of GIMP. User interaction is required to exploit this vulnerability in that the target must
+    visit a malicious page or open a malicious file. The specific flaw exists within…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+- id: CVE-2026-18304
+  published_utc: '2026-08-20'
+  summary: GIMP TIF File Parsing Integer Overflow Remote Code Execution Vulnerability. This vulnerability
+    allows remote attackers to execute arbitrary code on affected installations of GIMP. User
+    interaction is required to exploit this vulnerability in that the target must visit a malicious
+    page or open a malicious file. The specific flaw exists within the parsing…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+- id: CVE-2026-18305
+  published_utc: '2026-08-20'
+  summary: GIMP TIF File Parsing Integer Overflow Remote Code Execution Vulnerability. This vulnerability
+    allows remote attackers to execute arbitrary code on affected installations of GIMP. User
+    interaction is required to exploit this vulnerability in that the target must visit a malicious
+    page or open a malicious file. The specific flaw exists within the parsing…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+- id: CVE-2026-18306
+  published_utc: '2026-08-20'
+  summary: GIMP SGI File Parsing Integer Overflow Remote Code Execution Vulnerability. This vulnerability
+    allows remote attackers to execute arbitrary code on affected installations of GIMP. User
+    interaction is required to exploit this vulnerability in that the target must visit a malicious
+    page or open a malicious file. The specific flaw exists within the parsing…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+- id: CVE-2026-18307
+  published_utc: '2026-08-20'
+  summary: GIMP TIF File Parsing Heap-based Buffer Overflow Remote Code Execution Vulnerability.
+    This vulnerability allows remote attackers to execute arbitrary code on affected installations
+    of GIMP. User interaction is required to exploit this vulnerability in that the target must
+    visit a malicious page or open a malicious file. The specific flaw exists within…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+- id: CVE-2026-18308
+  published_utc: '2026-08-20'
+  summary: GIMP TIF File Parsing Integer Overflow Remote Code Execution Vulnerability. This vulnerability
+    allows remote attackers to execute arbitrary code on affected installations of GIMP. User
+    interaction is required to exploit this vulnerability in that the target must visit a malicious
+    page or open a malicious file. The specific flaw exists within the parsing…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+- id: CVE-2026-18309
+  published_utc: '2026-08-20'
+  summary: GIMP APNG File Parsing Integer Overflow Remote Code Execution Vulnerability. This vulnerability
+    allows remote attackers to execute arbitrary code on affected installations of GIMP. User
+    interaction is required to exploit this vulnerability in that the target must visit a malicious
+    page or open a malicious file. The specific flaw exists within the parsing…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+- id: CVE-2026-78465
+  published_utc: '2026-08-24'
+  summary: A flaw was found in the file-pcx plugin in GIMP, affecting 32-bit builds only. When
+    processing a PCX image file, the plugin calculates memory allocation sizes based on the image
+    dimensions and the number of color planes. If a crafted file sets the number of planes to
+    4 alongside sufficiently large dimensions, the calculation exceeds the 32-bit integer…
+  score: 7.0
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-78475
+  published_utc: '2026-08-24'
+  summary: A flaw was found in the file-pix (ESM) plugin in GIMP. When processing a specially
+    crafted PIX image file, the plugin allocates a Variable-Length Array (VLA) on the stack without
+    proper bounds checking, causing an unbounded stack allocation followed by a 21-byte stack
+    over-read. This can result in a denial of service due to stack exhaustion and a limited…
+  score: 6.1
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-80101
+  published_utc: '2026-08-25'
+  summary: A flaw was found in the file-xwd plugin in GIMP. When processing a specially crafted
+    XWD image file, the plugin validates the image width and bytes-per-line parameters independently
+    rather than ensuring their combined values are consistent with the allocated buffer size.
+    This incorrect validation leads to improper bounds checking, causing a heap…
+  score: 4.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-79902
+  published_utc: '2026-08-26'
+  summary: A flaw was found in the Seattle FilmWorks plugin in GIMP. When processing a specially
+    crafted SFW image file, the plugin allocates a Variable-Length Array (VLA) on the stack without
+    integer overflow checks, causing an unbounded stack allocation. This issue leads to an application
+    crash, resulting in a denial of service.
+  score: 5.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-82324
+  published_utc: '2026-08-28'
+  summary: A flaw was found in the file-iff (IFF/ILBM) plugin in GIMP. When processing a specially
+    crafted IFF/ILBM image file, the plugin does not properly validate the HAM row size and improperly
+    handles cases where the number of color planes (nPlanes) is zero. This causes a row size mismatch
+    that bypasses memory bounds checking, resulting in heap out-of-bounds…
+  score: 6.1
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-82328
+  published_utc: '2026-08-28'
+  summary: A flaw was found in the file-ico plugin in GIMP. When processing a specially crafted
+    ICO image file, the plugin does not properly validate the used_clrs (palette count) parameter.
+    This incorrect validation leads to improper memory bounds checking, resulting in a heap out-of-bounds
+    read. This issue can result in an application crash, leading to a denial…
+  score: 6.1
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-82330
+  published_utc: '2026-08-28'
+  summary: A flaw was found in the file-pvr plugin in GIMP. When processing a specially crafted
+    PVR image file, the VQ (compressed) decoder does not properly perform memory bounds checking.
+    This missing validation results in a heap out-of-bounds read. This issue can result in an
+    application crash, leading to a denial of service or a limited information disclosure…
+  score: 6.1
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-82343
+  published_utc: '2026-08-28'
+  summary: A flaw was found in the file-psd plugin in GIMP. When processing a specially crafted
+    PSD image file, the plugin does not properly validate the channel-count parameter. This incorrect
+    validation leads to improper memory bounds checking, resulting in both a heap out-of-bounds
+    read and a stack out-of-bounds access. This issue can result in an application…
+  score: 6.1
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-90948
+  published_utc: '2026-09-14'
+  summary: A flaw was found in GIMP's ICO file loader. When processing an ICO file containing
+    an embedded PNG image, an integer overflow can occur during the calculation of the required
+    buffer size. This leads to an undersized buffer being allocated, causing a heap-based buffer
+    overflow when the decoded pixel data is written. A remote attacker could exploit this by…
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-90949
+  published_utc: '2026-09-14'
+  summary: A flaw was found in GIMP's PSP (Paint Shop Pro) file loader. When processing a compressed
+    selection channel, a heap-based buffer overflow can occur due to a mismatch between the allocated
+    buffer size and the amount of data decompressed. A remote attacker could exploit this vulnerability
+    by crafting a malicious PSP file. Opening this file in GIMP could…
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-90947
+  published_utc: '2026-09-14'
+  summary: A flaw was found in GIMP. When processing a specially crafted lighting preset file,
+    the Lighting Effects filter does not properly validate the number of light sources. This can
+    lead to an out-of-bounds write, corrupting memory. An attacker could exploit this by convincing
+    a user to open a malicious preset file, potentially causing a crash or enabling…
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+checked_utc: '2026-12-06T18:55:02Z'
+window_start_utc: '2026-06-06'

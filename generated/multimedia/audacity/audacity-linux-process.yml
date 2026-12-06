@@ -1,0 +1,21 @@
+title: Audacity Linux Process Presence
+id: c33998e5-c714-59da-a9f1-9e0e7e60a6da
+description: Finds Linux processes associated with Audacity; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.audacityteam.Audacity/blob/master/org.audacityteam.Audacity.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /audacity
+  condition: selection

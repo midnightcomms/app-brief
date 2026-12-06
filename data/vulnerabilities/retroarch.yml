@@ -1,0 +1,10 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:libretro:retroarch:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=RetroArch
+  scope_note: NVD has the product family a:libretro:retroarch; match affected versions to the
+    installed Flathub build.
+cves: []
+checked_utc: '2026-12-06T18:55:02Z'
+window_start_utc: '2026-06-06'

@@ -116,8 +116,8 @@ def validate_profile(path: Path, meta: dict) -> None:
         raise ValueError(f"{path}: invalid CVE evidence basis")
     if cpe["status"] == "not-found" and snapshot["cves"] and cve_basis != "product-mention":
         raise ValueError(f"{path}: CVEs need a matched product CPE or verified product mentions")
-    if cve_basis == "product-mention" and (cpe["status"] != "not-found" or not snapshot["cves"]):
-        raise ValueError(f"{path}: product-mention basis needs a CVE and no current CPE")
+    if cve_basis == "product-mention" and not snapshot["cves"]:
+        raise ValueError(f"{path}: product-mention basis needs a verified CVE")
     seen_cves: set[str] = set()
     for item in snapshot["cves"]:
         if not isinstance(item, dict) or not CVSS_ID.fullmatch(str(item.get("id", ""))):
@@ -268,7 +268,10 @@ def validate_profile(path: Path, meta: dict) -> None:
                 seen_values.add(value.lower())
                 if kind == "processes" and (value != value.strip() or not re.fullmatch(r"[A-Za-z0-9._+ -]+", value)):
                     raise ValueError(f"{path}: invalid {platform} process name")
-                if kind == "paths" and (value != value.strip() or not value.startswith("/") or not re.fullmatch(r"/[A-Za-z0-9/._+ -]+", value)):
+                absolute_path = value.startswith("/") and re.fullmatch(r"/[A-Za-z0-9/._+ -]+", value)
+                flatpak_data_path = (item.get("detect") is False and
+                                     re.fullmatch(r"~/\.var/app/[A-Za-z0-9._-]+/", value))
+                if kind == "paths" and (value != value.strip() or not (absolute_path or flatpak_data_path)):
                     raise ValueError(f"{path}: invalid {platform} path")
 
 
@@ -282,7 +285,7 @@ def vulnerability_snapshot() -> dict:
         product = yaml.safe_load(path.read_text(encoding="utf-8"))
         if (slug in vulnerability_data["products"] or not isinstance(product, dict)
                 or not {"cpe", "cves"} <= set(product)
-                or set(product) - {"cpe", "cves", "cve_basis"}):
+                or set(product) - {"cpe", "cves", "cve_basis", "checked_utc", "window_start_utc"}):
             raise ValueError(f"{path}: duplicate or invalid product vulnerability record")
         vulnerability_data["products"][slug] = product
     return vulnerability_data
@@ -299,8 +302,8 @@ def profiles() -> list[tuple[dict, str]]:
             raise ValueError(f"{path}: missing CPE/CVE research in data/vulnerabilities.yml")
         meta["cpe"] = product_vulns.get("cpe")
         meta["cve_snapshot"] = {
-            "checked_utc": vulnerability_data.get("checked_utc"),
-            "window_start_utc": vulnerability_data.get("window_start_utc"),
+            "checked_utc": product_vulns.get("checked_utc", vulnerability_data.get("checked_utc")),
+            "window_start_utc": product_vulns.get("window_start_utc", vulnerability_data.get("window_start_utc")),
             "source": vulnerability_data.get("source"),
             "cves": product_vulns.get("cves"),
             "cve_basis": product_vulns.get("cve_basis", "cpe"),
@@ -321,7 +324,7 @@ def profiles() -> list[tuple[dict, str]]:
     reviewed, reviews = signing_reviews(found)
     for meta, _ in found:
         meta["signing_review"] = reviews[meta["slug"]]
-        meta["signing_reviewed_utc"] = reviewed
+        meta["signing_reviewed_utc"] = reviews[meta["slug"]].get("reviewed_utc", reviewed)
     return found
 
 
@@ -345,6 +348,14 @@ def signing_reviews(found: list[tuple[dict, str]]) -> tuple[str, dict]:
         entry = products[slug]
         if not isinstance(entry, dict):
             raise ValueError(f"signing review: {slug}: entry must be a mapping")
+        individual_reviewed = entry.get("reviewed_utc", reviewed)
+        try:
+            individual_checked = datetime.fromisoformat(individual_reviewed.replace("Z", "+00:00"))
+        except (AttributeError, ValueError) as exc:
+            raise ValueError(f"signing review: {slug}: invalid reviewed_utc") from exc
+        if (not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", individual_reviewed)
+                or individual_checked > datetime.now(timezone.utc)):
+            raise ValueError(f"signing review: {slug}: reviewed_utc must be a past UTC timestamp")
         status = entry.get("status")
         certs = meta["indicators"]["certificates"]
         web_only = meta.get("presence_mode", "endpoint") == "web"
@@ -756,10 +767,13 @@ def cve_intro(meta: dict) -> str:
     start = snapshot["window_start_utc"]
     checked = snapshot["checked_utc"]
     if snapshot.get("cve_basis") == "product-mention":
+        mapping_note = ("The reviewed CPE family did not link these CVEs, so this is a minimum observed list, "
+                        if cpe["status"] == "matched" else
+                        "No current product CPE is mapped, so this is a minimum observed list, ")
         return (f"**Verified NVD product mentions: at least {len(snapshot['cves'])}.** "
                 f"These CVEs were published from {start} through {checked[:10]} UTC and mention this product explicitly; "
-                f"checked {checked}. No current product CPE is mapped, so this is a minimum observed list, "
-                "not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.")
+                f"checked {checked}. {mapping_note}not an exhaustive product CVE count. "
+                "Check the affected edition, OS, and version for each row.")
     if cpe["status"] == "matched":
         return (f"**NVD count for mapped CPE: {len(snapshot['cves'])}.** CVEs published from {start} through {checked[:10]} UTC "
                  f"and associated with the mapped CPE family; checked {checked}. "

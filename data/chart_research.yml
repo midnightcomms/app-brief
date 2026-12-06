@@ -290,3 +290,73 @@ links:
   scope_note: LibreWolf Flathub package io.gitlab.librewolf-community has a sourced
     Linux executable and process; other OS distributions require their own indicator
     review.
+- source_type: linux
+  source_id: org.libretro.RetroArch
+  brief_slug: retroarch
+  identity_source: https://flathub.org/apps/org.libretro.RetroArch
+  reviewed_utc: '2026-12-06T18:55:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.libretro.RetroArch;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.gimp.GIMP
+  brief_slug: gimp
+  identity_source: https://flathub.org/apps/org.gimp.GIMP
+  reviewed_utc: '2026-12-06T18:55:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.gimp.GIMP;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.stremio.Stremio
+  brief_slug: stremio
+  identity_source: https://flathub.org/apps/com.stremio.Stremio
+  reviewed_utc: '2026-12-06T18:55:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.stremio.Stremio;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.kde.kdenlive
+  brief_slug: kdenlive
+  identity_source: https://flathub.org/apps/org.kde.kdenlive
+  reviewed_utc: '2026-12-06T18:55:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.kde.kdenlive;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: net.kuribo64.melonDS
+  brief_slug: melonds
+  identity_source: https://flathub.org/apps/net.kuribo64.melonDS
+  reviewed_utc: '2026-12-06T18:55:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package net.kuribo64.melonDS;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.kde.krita
+  brief_slug: krita
+  identity_source: https://flathub.org/apps/org.kde.krita
+  reviewed_utc: '2026-12-06T18:55:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.kde.krita;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.freecad.FreeCAD
+  brief_slug: freecad
+  identity_source: https://flathub.org/apps/org.freecad.FreeCAD
+  reviewed_utc: '2026-12-06T18:55:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.freecad.FreeCAD;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: fr.handbrake.ghb
+  brief_slug: handbrake
+  identity_source: https://flathub.org/apps/fr.handbrake.ghb
+  reviewed_utc: '2026-12-06T18:55:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package fr.handbrake.ghb;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.audacityteam.Audacity
+  brief_slug: audacity
+  identity_source: https://flathub.org/apps/org.audacityteam.Audacity
+  reviewed_utc: '2026-12-06T18:55:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.audacityteam.Audacity;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.gnome.Calculator
+  brief_slug: gnome-calculator
+  identity_source: https://flathub.org/apps/org.gnome.Calculator
+  reviewed_utc: '2026-12-06T18:55:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.gnome.Calculator;
+    verify the installed revision and Flatpak app ID.

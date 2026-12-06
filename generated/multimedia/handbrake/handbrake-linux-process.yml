@@ -1,0 +1,21 @@
+title: HandBrake Linux Process Presence
+id: f673bfe8-7084-561f-b7d7-a41b365c30e3
+description: Finds Linux processes associated with HandBrake; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/fr.handbrake.ghb/blob/master/fr.handbrake.ghb.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /ghb
+  condition: selection

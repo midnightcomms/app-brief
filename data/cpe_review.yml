@@ -736,3 +736,69 @@ librewolf:
   families: []
   scope_note: An exact current NVD CPE for the LibreWolf Linux Flatpak build was not
     established in this review; do not match unrelated products or bundled components.
+retroarch:
+  status: matched
+  families:
+  - a:libretro:retroarch
+  scope_note: NVD has the product family a:libretro:retroarch; match affected versions to the
+    installed Flathub build.
+  search_term: RetroArch
+gimp:
+  status: matched
+  families:
+  - a:gimp:gimp
+  scope_note: NVD has the product family a:gimp:gimp; match affected versions to the installed
+    Flathub build.
+  search_term: GIMP
+stremio:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Stremio product search; similar
+    names and dependencies are excluded.
+  search_term: Stremio
+kdenlive:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Kdenlive product search;
+    similar names and dependencies are excluded.
+  search_term: Kdenlive
+melonds:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed melonDS product search; similar
+    names and dependencies are excluded.
+  search_term: melonDS
+krita:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Krita product search; similar
+    names and dependencies are excluded.
+  search_term: Krita
+freecad:
+  status: matched
+  families:
+  - a:freecad:freecad
+  - a:freecad_project:freecad
+  scope_note: NVD has the product family a:freecad:freecad, a:freecad_project:freecad; match affected
+    versions to the installed Flathub build. Recent product-specific CVEs were verified from NVD
+    descriptions because the reviewed family query did not return them.
+  search_term: FreeCAD
+handbrake:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed HandBrake product search;
+    similar names and dependencies are excluded.
+  search_term: HandBrake
+audacity:
+  status: matched
+  families:
+  - a:audacityteam:audacity
+  scope_note: NVD has the product family a:audacityteam:audacity; match affected versions to the
+    installed Flathub build.
+  search_term: Audacity
+gnome-calculator:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Calculator product search;
+    similar names and dependencies are excluded.
+  search_term: Calculator

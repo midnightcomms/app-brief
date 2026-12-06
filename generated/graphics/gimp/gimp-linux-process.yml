@@ -1,0 +1,21 @@
+title: GNU Image Manipulation Program Linux Process Presence
+id: 8d24ed45-0c3c-5447-a60f-69fa67de7769
+description: Finds Linux processes associated with GNU Image Manipulation Program;
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.gimp.GIMP/blob/master/org.gimp.GIMP.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /gimp
+  condition: selection

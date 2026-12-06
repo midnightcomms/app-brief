@@ -1,0 +1,10 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:audacityteam:audacity:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Audacity
+  scope_note: NVD has the product family a:audacityteam:audacity; match affected versions to the
+    installed Flathub build.
+cves: []
+checked_utc: '2026-12-06T18:55:02Z'
+window_start_utc: '2026-06-06'

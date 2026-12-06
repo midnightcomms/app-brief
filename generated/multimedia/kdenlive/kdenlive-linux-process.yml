@@ -1,0 +1,21 @@
+title: Kdenlive Linux Process Presence
+id: d9368362-6d25-5183-972a-b1ad665efc95
+description: Finds Linux processes associated with Kdenlive; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.kde.kdenlive/blob/master/org.kde.kdenlive.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /kdenlive
+  condition: selection

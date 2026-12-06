@@ -112,3 +112,75 @@ Obsidian: {"year":2020,"country":"Canada","source":"https://obsidian.md/about","
 Henrik Rydgård: {"year":2012,"country":"Not established","source":"https://dev.ppsspp.org/news/ppsspp-open-sourced/","source_party":"first-party","fact_scope":"project","entity":"PPSSPP by Henrik Rydgård"}
 The qBittorrent Project: {"year":2006,"country":"France","source":"https://torrentfreak.com/qbittorrent-the-ultimate-linux-bittorrent-client/","source_party":"third-party","fact_scope":"project","entity":"qBittorrent project (Christophe Dumez)"}
 LibreWolf Community: {"year":2020,"country":"Not established","source":"https://prodcs.lwn.net/Articles/1012453/","source_party":"third-party","fact_scope":"project","entity":"LibreWolf project"}
+libretro:
+  year: 2012
+  country: Not established
+  source: https://www.retroarch.com/
+  source_party: first-party
+  fact_scope: project
+The GIMP team:
+  year: 1995
+  country: United States
+  source: https://www.gimp.org/about/prehistory.html
+  source_party: first-party
+  fact_scope: project
+  country_source: https://www.gimp.org/about/ancient_history.html
+  country_source_party: first-party
+Stremio:
+  year: 2012
+  country: Bulgaria
+  source: https://en.wikipedia.org/wiki/Stremio
+  source_party: third-party
+  fact_scope: product
+  country_source: https://www.stremio.com/website/Job-description-DA.pdf
+  country_source_party: first-party
+KDE:
+  year: 1996
+  country: Germany
+  source: https://kde.org/contact/
+  source_party: first-party
+  fact_scope: project
+  country_source: https://kde.org/anniversaries/30/
+  country_source_party: first-party
+Arisotura:
+  year: 2017
+  country: Not established
+  source: https://melonds.kuribo64.net/comments.php?id=17
+  source_party: first-party
+  fact_scope: product
+Krita Foundation:
+  year: 2012
+  country: Netherlands
+  source: https://krita.org/en/about/krita-foundation/
+  source_party: first-party
+  fact_scope: organization
+The FreeCAD Team:
+  year: 2002
+  country: Germany
+  source: https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Manual_Introduction.md
+  source_party: first-party
+  fact_scope: project
+  country_source: https://archive.fosdem.org/2018/schedule/event/oshw_wikilab/attachments/slides/2058/export/events/attachments/oshw_wikilab/slides/2058/freecad_fosdem18.pdf#page=25
+  country_source_party: third-party
+HandBrake Team:
+  year: 2003
+  country: Not established
+  source: https://handbrake.fr/docs/en/1.4.0/about/history.html
+  source_party: first-party
+  fact_scope: project
+Muse Group:
+  year: 2021
+  country: Cyprus
+  source: https://www.mu.se/posts/i125mfl9s1-muse-group-opens-its-headquarters-in-lim
+  source_party: first-party
+  fact_scope: organization
+  country_source: https://www.mu.se/posts/i125mfl9s1-muse-group-opens-its-headquarters-in-lim
+  country_source_party: first-party
+GNOME Foundation:
+  year: 2001
+  country: United States
+  source: https://en.wikipedia.org/wiki/GNOME_Foundation
+  source_party: third-party
+  fact_scope: organization
+  country_source: https://teams.pages.gitlab.gnome.org/Websites/handbook.gnome.org/foundation.html
+  country_source_party: first-party

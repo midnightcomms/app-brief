@@ -1,0 +1,100 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Krita
+  scope_note: No exact current NVD CPE was returned for the reviewed Krita product search; similar
+    names and dependencies are excluded.
+cves:
+- id: CVE-2026-134035
+  published_utc: '2026-11-20'
+  summary: Krita JC2 File Parsing Heap-based Buffer Overflow Remote Code Execution Vulnerability.
+    This vulnerability allows remote attackers to execute arbitrary code on affected installations
+    of Krita. User interaction is required to exploit this vulnerability in that the target must
+    visit a malicious page or open a malicious file. The issue results from the use…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-134035
+- id: CVE-2026-134036
+  published_utc: '2026-11-20'
+  summary: Krita ABR File Parsing Heap-based Buffer Overflow Remote Code Execution Vulnerability.
+    This vulnerability allows remote attackers to execute arbitrary code on affected installations
+    of Krita. User interaction is required to exploit this vulnerability in that the target must
+    visit a malicious page or open a malicious file. The specific flaw exists within…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-134036
+- id: CVE-2026-134037
+  published_utc: '2026-11-20'
+  summary: Krita ASL File Parsing Integer Overflow Remote Code Execution Vulnerability. This vulnerability
+    allows remote attackers to execute arbitrary code on affected installations of Krita. User
+    interaction is required to exploit this vulnerability in that the target must visit a malicious
+    page or open a malicious file. The specific flaw exists within the…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-134037
+- id: CVE-2026-134038
+  published_utc: '2026-11-20'
+  summary: Krita PSB File Parsing Integer Overflow Remote Code Execution Vulnerability. This vulnerability
+    allows remote attackers to execute arbitrary code on affected installations of Krita. User
+    interaction is required to exploit this vulnerability in that the target must visit a malicious
+    page or open a malicious file. The specific flaw exists within the…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-134038
+- id: CVE-2026-134039
+  published_utc: '2026-11-20'
+  summary: Krita TIFF File Parsing Out-Of-Bounds Write Remote Code Execution Vulnerability. This
+    vulnerability allows remote attackers to execute arbitrary code on affected installations
+    of Krita. User interaction is required to exploit this vulnerability in that the target must
+    visit a malicious page or open a malicious file. The specific flaw exists within the…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-134039
+- id: CVE-2026-134040
+  published_utc: '2026-11-20'
+  summary: Krita HEIC File Parsing Heap-based Buffer Overflow Remote Code Execution Vulnerability.
+    This vulnerability allows remote attackers to execute arbitrary code on affected installations
+    of Krita. User interaction is required to exploit this vulnerability in that the target must
+    visit a malicious page or open a malicious file. The issue results from the use…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-134040
+- id: CVE-2026-134041
+  published_utc: '2026-11-20'
+  summary: Krita EXR File Parsing Integer Overflow Remote Code Execution Vulnerability. This vulnerability
+    allows remote attackers to execute arbitrary code on affected installations of Krita. User
+    interaction is required to exploit this vulnerability in that the target must visit a malicious
+    page or open a malicious file. The specific flaw exists within the…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-134041
+- id: CVE-2026-134042
+  published_utc: '2026-11-20'
+  summary: Krita HEIC File Parsing Out-Of-Bounds Write Remote Code Execution Vulnerability. This
+    vulnerability allows remote attackers to execute arbitrary code on affected installations
+    of Krita. User interaction is required to exploit this vulnerability in that the target must
+    visit a malicious page or open a malicious file. The issue results from the use of a…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-134042
+- id: CVE-2026-134043
+  published_utc: '2026-11-20'
+  summary: Krita TIF File Parsing Heap-based Buffer Overflow Remote Code Execution Vulnerability.
+    This vulnerability allows remote attackers to execute arbitrary code on affected installations
+    of Krita. User interaction is required to exploit this vulnerability in that the target must
+    visit a malicious page or open a malicious file. The specific flaw exists within…
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-134043
+checked_utc: '2026-12-06T18:55:02Z'
+window_start_utc: '2026-06-06'
+cve_basis: product-mention

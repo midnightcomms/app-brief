@@ -1,0 +1,21 @@
+title: Krita Linux Process Presence
+id: 0fdd4fac-81a6-5557-a67a-11179ae0e796
+description: Finds Linux processes associated with Krita; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.kde.krita/blob/master/org.kde.krita.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /krita
+  condition: selection
