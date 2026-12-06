@@ -1,0 +1,7 @@
+// Application: Spotify
+// Category: media
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("spotify") and (FolderPath startswith "/app/extra/bin/spotify" or FolderPath startswith "/app/bin/spotify")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

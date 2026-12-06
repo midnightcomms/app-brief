@@ -1,0 +1,21 @@
+title: Spotify Linux Process Presence
+id: df25f3f1-4e71-596e-884e-47f112b51a67
+description: Finds Linux processes associated with Spotify; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.spotify.Client/blob/a3afae117b3403923846053fac2bdfbc43a20a7d/spotify-bin
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /spotify
+  condition: selection

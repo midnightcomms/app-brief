@@ -123,6 +123,20 @@ links:
   reviewed_utc: '2026-12-06T14:29:40Z'
   scope_note: The Linux executable names and paths are from the pinned Flathub package
     manifest; corroborate the Flatpak app ID and release on the endpoint.
+- source_type: windows
+  source_id: 9NCBCSZSJRSB
+  brief_slug: spotify
+  identity_source: https://www.microsoft.com/en-us/p/spotify-music-and-podcasts/9ncbcszsjrsb
+  reviewed_utc: '2026-12-06T14:42:21Z'
+  scope_note: Store package identity and installation path are version-dependent; confirm
+    the installed package and signer before classifying a matching process.
+- source_type: linux
+  source_id: com.spotify.Client
+  brief_slug: spotify
+  identity_source: https://flathub.org/apps/com.spotify.Client
+  reviewed_utc: '2026-12-06T14:42:21Z'
+  scope_note: The process and paths are specific to the reviewed community Flatpak;
+    confirm com.spotify.Client and the installed package release.
 - source_type: linux
   source_id: com.nextcloud.desktopclient.nextcloud
   brief_slug: nextcloud-desktop

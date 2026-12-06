@@ -602,3 +602,7 @@ sober:
   status: not-found
   families: []
   scope_note: No exact NVD CPE was returned for the VinegarHQ Sober Linux runtime; Roblox client and unrelated sober-named products are excluded.
+spotify:
+  status: not-found
+  families: []
+  scope_note: NVD returned a historic version-specific desktop entry but no maintained current-client CPE family; the Spotify Luigi project is excluded.

@@ -1,0 +1,21 @@
+title: Spotify Process Network Activity
+id: 2f2acdf5-cef9-5b30-a458-d7e869ee80ba
+description: Finds network connections by Windows processes associated with Spotify;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://www.freefixer.com/library/file/Spotify.exe-323637/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Spotify.exe
+  condition: selection

@@ -1,0 +1,21 @@
+title: Spotify Application Process Presence
+id: f5b390a5-249e-5800-aad6-3c661d6e3647
+description: Finds Windows processes associated with Spotify for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://www.freefixer.com/library/file/Spotify.exe-323637/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Spotify.exe
+  condition: selection
