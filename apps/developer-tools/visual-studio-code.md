@@ -5,8 +5,8 @@ category: developer-tools
 summary: Extensible code editor with integrated terminal, debugging, source control, and remote development features.
 vendor: Microsoft
 website: https://code.visualstudio.com/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T14:08:39Z'
 supported_os:
 - name: Windows
   scope: Desktop editor; feature and version support follow the linked vendor requirements.
@@ -25,6 +25,18 @@ indicators:
   paths: []
   domains: []
   certificates: []
+platform_indicators:
+  Linux:
+    processes:
+    - value: code
+      role: VS Code executable launched by the Flathub wrapper
+      source: https://github.com/flathub/com.visualstudio.code/blob/a4eed917606b3a410f100be715d96dfef1b7657e/code.sh
+      source_party: third-party
+    paths:
+    - value: /app/extra/vscode/code
+      role: VS Code executable path invoked by the Flathub wrapper
+      source: https://github.com/flathub/com.visualstudio.code/blob/a4eed917606b3a410f100be715d96dfef1b7657e/code.sh
+      source_party: third-party
 recent_research: []
 ---
 
@@ -41,6 +53,8 @@ NVD CPE family: `cpe:2.3:a:microsoft:visual_studio_code:*:*:*:*:*:*:*:*`. [NVD C
 ## Endpoint footprint
 
 The community package manifest identifies `Code.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/vscode.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+The [Flathub manifest](https://github.com/flathub/com.visualstudio.code/blob/a4eed917606b3a410f100be715d96dfef1b7657e/com.visualstudio.code.yaml) (Third party) builds an unofficial Flatpak from Microsoft's DEB. Its [launcher script](https://github.com/flathub/com.visualstudio.code/blob/a4eed917606b3a410f100be715d96dfef1b7657e/code.sh) runs `code` from `/app/extra/vscode/code`. These are scoped to `com.visualstudio.code`; other Linux packages may use different paths. Correlate process evidence with the Flatpak app ID and package version.
 
 ## Network telemetry
 

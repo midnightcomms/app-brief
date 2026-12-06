@@ -109,7 +109,14 @@ def research_links(records: list[dict]) -> dict[tuple[str, str], dict]:
             raise ValueError("chart research: brief lacks product and OS-specific endpoint evidence")
         if not isinstance(link.get("scope_note"), str) or not link["scope_note"].strip():
             raise ValueError("chart research: source scope note is required")
-        result[key] = {**link, "reviewed_utc": payload["reviewed_utc"]}
+        review_time = link.get("reviewed_utc", payload["reviewed_utc"])
+        try:
+            review_date = datetime.fromisoformat(review_time.replace("Z", "+00:00"))
+        except (AttributeError, ValueError) as exc:
+            raise ValueError("chart research: invalid per-link review timestamp") from exc
+        if review_date.tzinfo is None or review_date > datetime.now(timezone.utc):
+            raise ValueError("chart research: future or naive per-link review timestamp")
+        result[key] = {**link, "reviewed_utc": review_time}
     return result
 
 

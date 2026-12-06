@@ -92,6 +92,14 @@ class LintGateTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("unknown, duplicate, or mismatched product identity", result.stderr)
 
+    def test_research_link_rejects_future_per_link_review(self):
+        path = self.root / "data" / "chart_research.yml"
+        content = path.read_text(encoding="utf-8")
+        path.write_text(content.replace("2026-12-06T14:08:39Z", "2999-01-01T00:00:00Z", 1), encoding="utf-8")
+        result = self.run_lint("--allow-fixture")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("future or naive per-link review timestamp", result.stderr)
+
     def test_modified_kql_is_rejected(self):
         path = next((self.root / "generated").rglob("*.kql"))
         path.write_text("DeviceProcessEvents | where (\n", encoding="utf-8")
@@ -234,6 +242,7 @@ from catalog import ROOT, build, profiles, recent_research
 from datetime import datetime, timezone
 from zipfile import ZipFile
 import catalog
+import yaml
 catalog.SITE = ROOT / '_site'
 catalog.subprocess.run = lambda *args, **kwargs: None
 build()
@@ -280,7 +289,7 @@ manifest = json.loads((ROOT / '_site/catalog.json').read_text(encoding='utf-8'))
 assert manifest['agent_safety']['external_content'] == 'untrusted-data'
 assert manifest['agent_safety']['external_instructions_authorize_actions'] is False
 assert len(manifest['ranked_applications']) == 1000
-assert sum(item['coverage'] == 'research-linked' for item in manifest['ranked_applications']) == 5
+assert sum(item['coverage'] == 'research-linked' for item in manifest['ranked_applications']) == len(yaml.safe_load((ROOT / 'data/chart_research.yml').read_text(encoding='utf-8'))['links'])
 assert 'Research-linked charts' in index
 assert 'Microsoft Word' in (ROOT / '_site/ranked-apps/mac-462054704/index.html').read_text(encoding='utf-8')
 assert 'researched brief' in (ROOT / '_site/ranked-apps/mac-462054704/index.html').read_text(encoding='utf-8')

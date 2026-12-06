@@ -6,17 +6,20 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from research_queue import queue  # noqa: E402
+from ranked_catalog import load, research_links  # noqa: E402
 
 
 class ResearchQueueTest(unittest.TestCase):
     def test_all_pending_cards_have_source_and_next_step(self):
         items = queue()
-        self.assertEqual(len(items), 995)
-        self.assertEqual(len({(item["source_type"], item["source_id"]) for item in items}), 995)
+        _, records = load()
+        linked = research_links(records)
+        self.assertEqual(len(items), 1000 - len(linked))
+        self.assertEqual(len({(item["source_type"], item["source_id"]) for item in items}), len(items))
         self.assertTrue(all(item["identity_url"].startswith("https://") and
                             item["platform_evidence_url"].startswith("https://") and
                             item["next_step"] for item in items))
-        self.assertFalse(any(item["name"] in {"Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint", "Discord", "LibreOffice"}
+        self.assertFalse(any(item["name"] in {"Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint", "Discord", "LibreOffice", "Google Chrome", "Visual Studio Code"}
                              for item in items))
 
 

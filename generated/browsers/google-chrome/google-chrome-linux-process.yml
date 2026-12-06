@@ -1,0 +1,21 @@
+title: Google Chrome Linux Process Presence
+id: f13253dc-a588-5cad-ae9d-a52eea762ed0
+description: Finds Linux processes associated with Google Chrome; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.google.Chrome/issues/497
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /chrome
+  condition: selection

@@ -25,3 +25,15 @@ links:
     brief_slug: discord
     identity_source: https://flathub.org/apps/com.discordapp.Discord
     scope_note: The reviewed brief has sourced Linux process and path observations for the Flathub package; corroborate a hit with the Flatpak app ID.
+  - source_type: linux
+    source_id: com.google.Chrome
+    brief_slug: google-chrome
+    identity_source: https://flathub.org/apps/com.google.Chrome
+    reviewed_utc: '2026-12-06T14:08:39Z'
+    scope_note: The Linux process and path are observations for the Flathub package, not every Google Chrome Linux installation; corroborate the Flatpak app ID.
+  - source_type: linux
+    source_id: com.visualstudio.code
+    brief_slug: visual-studio-code
+    identity_source: https://flathub.org/apps/com.visualstudio.code
+    reviewed_utc: '2026-12-06T14:08:39Z'
+    scope_note: The Linux process and path are specific to the unofficial Flathub package built from Microsoft's DEB; corroborate the Flatpak app ID and package version.

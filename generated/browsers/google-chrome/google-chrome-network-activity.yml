@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Goog
   Chrome; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://support.google.com/chrome/answer/142063?hl=en
 falsepositives:

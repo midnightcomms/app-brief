@@ -5,8 +5,8 @@ category: browsers
 summary: Chromium-based browser with managed profiles, extensions, synchronization, and enterprise policies.
 vendor: Google
 website: https://www.google.com/chrome/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T14:08:39Z'
 supported_os:
 - name: Windows
   scope: Desktop browser; feature and version support follow the linked vendor requirements.
@@ -31,6 +31,18 @@ indicators:
   paths: []
   domains: []
   certificates: []
+platform_indicators:
+  Linux:
+    processes:
+    - value: chrome
+      role: Chrome executable observed in the com.google.Chrome Flatpak
+      source: https://github.com/flathub/com.google.Chrome/issues/497
+      source_party: third-party
+    paths:
+    - value: /app/extra/chrome
+      role: Chrome executable path observed in a Flathub package crash report
+      source: https://github.com/flathub/com.google.Chrome/issues/497
+      source_party: third-party
 recent_research:
 - title: Stable Channel Update for Desktop
   url: https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_01744469280.html
@@ -52,6 +64,8 @@ NVD CPE family: `cpe:2.3:a:google:chrome:*:*:*:*:*:*:*:*`. [NVD CPE search](http
 ## Endpoint footprint
 
 The linked technical source identifies `chrome.exe` on Windows. [Review the source](https://support.google.com/chrome/answer/142063?hl=en) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On Linux, a [Flathub package crash report](https://github.com/flathub/com.google.Chrome/issues/497) (Third party, user-submitted evidence) records the `chrome` executable at `/app/extra/chrome` for `com.google.Chrome`. The [Flathub manifest](https://github.com/flathub/com.google.Chrome/blob/1c000a594914b2b6e99bf9ffdcde4155fca4c4db/com.google.Chrome.yaml) identifies the `chrome` launch command and the package's bundled Chrome DEB. This path is Flatpak-specific; correlate it with the Flatpak app ID and package version before attribution.
 
 ## Network telemetry
 

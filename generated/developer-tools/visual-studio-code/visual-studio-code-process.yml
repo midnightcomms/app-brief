@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Visual Studio Code for appl
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://github.com/ScoopInstaller/Extras/blob/master/bucket/vscode.json
 falsepositives:
