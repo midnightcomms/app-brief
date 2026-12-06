@@ -6,12 +6,13 @@
   const ranking = document.getElementById("ranking");
   const osFilter = document.getElementById("os");
   const region = document.getElementById("region");
+  const sort = document.getElementById("sort");
   const intelOnly = document.getElementById("intel-only");
   const grid = document.getElementById("cards");
   const count = document.getElementById("count");
   const pagination = document.getElementById("pagination");
   const suggestions = document.getElementById("suggestions");
-  if (!search || !category || !status || !ranking || !osFilter || !region || !intelOnly || !grid || !count || !pagination || !suggestions) return;
+  if (!search || !category || !status || !ranking || !osFilter || !region || !sort || !intelOnly || !grid || !count || !pagination || !suggestions) return;
 
   const cards = [...grid.querySelectorAll(".card")];
   const pageSize = 18;
@@ -116,7 +117,9 @@
       hideSuggestions();
       return;
     }
-    suggested = matches.slice(0, 6);
+    const term = normalize(search.value);
+    suggested = [...matches].sort((a, b) => score(b, term) - score(a, term) ||
+      (a.dataset.title || "").localeCompare(b.dataset.title || "")).slice(0, 6);
     suggestions.replaceChildren();
     if (!suggested.length) { hideSuggestions(); return; }
     for (const [index, card] of suggested.entries()) {
@@ -167,10 +170,19 @@
           || (selectedRanking === "workplace" && !!card.dataset.workplaceRank)
           || (selectedRanking === "web" && !!card.dataset.webRank))
         && (!intelOnly.checked || card.dataset.threatIntel === "true"));
-    ranked.sort((a, b) => b.rank - a.rank ||
-      (selectedRanking === "workplace" ? Number(a.card.dataset.workplaceRank) - Number(b.card.dataset.workplaceRank) : 0) ||
-      (selectedRanking === "web" ? Number(a.card.dataset.webRank) - Number(b.card.dataset.webRank) : 0) ||
-      (a.card.dataset.title || "").localeCompare(b.card.dataset.title || ""));
+    const byTitle = (a, b) => (a.card.dataset.title || "").localeCompare(b.card.dataset.title || "") ||
+      a.card.href.localeCompare(b.card.href);
+    ranked.sort((a, b) => {
+      if (sort.value === "az") return byTitle(a, b);
+      if (sort.value === "updated-newest" || sort.value === "updated-oldest") {
+        const dates = (a.card.dataset.updated || "").localeCompare(b.card.dataset.updated || "");
+        return (sort.value === "updated-newest" ? -dates : dates) || byTitle(a, b);
+      }
+      return b.rank - a.rank ||
+        (selectedRanking === "workplace" ? Number(a.card.dataset.workplaceRank) - Number(b.card.dataset.workplaceRank) : 0) ||
+        (selectedRanking === "web" ? Number(a.card.dataset.webRank) - Number(b.card.dataset.webRank) : 0) ||
+        byTitle(a, b);
+    });
     matches = ranked.map(({ card }) => card);
     for (const card of matches) grid.append(card);
     page = 1;
@@ -196,6 +208,7 @@
   ranking.addEventListener("change", update);
   osFilter.addEventListener("change", update);
   region.addEventListener("change", update);
+  sort.addEventListener("change", update);
   intelOnly.addEventListener("change", update);
   document.addEventListener("pointerdown", (event) => {
     if (!event.target.closest(".search-shell")) hideSuggestions();
