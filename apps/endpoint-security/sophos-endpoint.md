@@ -6,7 +6,7 @@ summary: Endpoint security suite managed from Sophos Central.
 vendor: Sophos
 website: https://www.sophos.com/en-us/products/endpoint-antivirus
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
 - name: Windows
   scope: Endpoint agent; feature and version support follow the linked vendor requirements.
@@ -28,10 +28,19 @@ indicators:
   paths: []
   domains: []
   certificates: []
-recent_research: []
+recent_research:
+- title: Resolved LPE in Endpoint for macOS (CVE-2026-18367)
+  url: https://www.sophos.com/en-us/security-advisories/sophos-sa-20260806-ep-macos-lpe
+  published_utc: '2026-08-06'
+  scope_note: Sophos reports a fixed local privilege escalation in Endpoint for macOS and says it has no evidence of exploitation
+    or customer impact.
 ---
 
 # Sophos Endpoint
+
+## CPE and vulnerability identity
+
+NVD CPE family: `cpe:2.3:a:sophos:endpoint_protection:*:*:*:*:*:*:*:*`, `cpe:2.3:a:sophos:intercept_x_endpoint:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Sophos+Endpoint). Endpoint Protection and Intercept X Endpoint cover the endpoint suite; the distinct Taegis agent is excluded.
 
 ## Application brief
 
@@ -68,6 +77,12 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 - Confirm update channel, patch cadence, application or plugin controls, vulnerability disclosure, incident notification, and recovery commitments applicable to this product.
 - Test log export and endpoint removal. Define offboarding for accounts, tokens, local software, cached data, and externally stored content.
 
+## CVEs published in the past six months
+
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+
 ## Threat intelligence and security research
 
-No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.
+Reviewed research published in the past six calendar months as of 2026-12-05:
+
+- [Resolved LPE in Endpoint for macOS (CVE-2026-18367)](https://www.sophos.com/en-us/security-advisories/sophos-sa-20260806-ep-macos-lpe) — 2026-08-06 UTC. Sophos reports a fixed local privilege escalation in Endpoint for macOS and says it has no evidence of exploitation or customer impact.

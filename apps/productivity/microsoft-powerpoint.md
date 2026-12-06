@@ -6,7 +6,7 @@ summary: Microsoft 365 presentation application for slide creation and collabora
 vendor: Microsoft
 website: https://www.microsoft.com/microsoft-365/powerpoint
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
 - name: Windows
   scope: Desktop app; feature and version support follow the linked vendor requirements.
@@ -35,6 +35,10 @@ recent_research: []
 ---
 
 # Microsoft PowerPoint
+
+## CPE and vulnerability identity
+
+NVD CPE family: `cpe:2.3:a:microsoft:powerpoint:*:*:*:*:*:*:*:*`, `cpe:2.3:a:microsoft:powerpoint_for_mac:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft+PowerPoint). The reviewed NVD application family identifies Microsoft PowerPoint; unrelated plugins, extensions, and sibling products are excluded.
 
 ## Application brief
 
@@ -70,6 +74,26 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 - Map the data processed: Slides, notes, media, comments, and cloud sharing metadata. Specify region, retention, deletion, cross-border transfers, and subprocessors; review the DPA if the service is externally hosted.
 - Confirm update channel, patch cadence, application or plugin controls, vulnerability disclosure, incident notification, and recovery commitments applicable to this product.
 - Test log export and endpoint removal. Define offboarding for accounts, tokens, local software, cached data, and externally stored content.
+
+## CVEs published in the past six months
+
+**NVD count for mapped CPE: 13.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+
+| CVE | Published UTC | What it was | CVSS score |
+| --- | --- | --- | --- |
+| [CVE-2026-78513](https://nvd.nist.gov/vuln/detail/CVE-2026-78513) | 2026-09-08 | Out-of-bounds read in Microsoft Office PowerPoint allows an unauthorized attacker to disclose information locally. | 5.5 (v3.1, MEDIUM) |
+| [CVE-2026-72977](https://nvd.nist.gov/vuln/detail/CVE-2026-72977) | 2026-09-08 | Out-of-bounds read in Microsoft Office PowerPoint allows an unauthorized attacker to disclose information over a network. | 6.5 (v3.1, MEDIUM) |
+| [CVE-2026-72975](https://nvd.nist.gov/vuln/detail/CVE-2026-72975) | 2026-09-08 | Out-of-bounds read in Microsoft Office PowerPoint allows an unauthorized attacker to disclose information over a network. | 6.5 (v3.1, MEDIUM) |
+| [CVE-2026-69797](https://nvd.nist.gov/vuln/detail/CVE-2026-69797) | 2026-09-08 | Use after free in Microsoft Office PowerPoint allows an unauthorized attacker to execute code over a network. | 8.8 (v3.1, HIGH) |
+| [CVE-2026-69767](https://nvd.nist.gov/vuln/detail/CVE-2026-69767) | 2026-09-08 | Use after free in Microsoft Office PowerPoint allows an unauthorized attacker to execute code over a network. | 8.8 (v3.1, HIGH) |
+| [CVE-2026-69678](https://nvd.nist.gov/vuln/detail/CVE-2026-69678) | 2026-09-08 | Use after free in Microsoft Office PowerPoint allows an unauthorized attacker to execute code over a network. | 8.8 (v3.1, HIGH) |
+| [CVE-2026-68809](https://nvd.nist.gov/vuln/detail/CVE-2026-68809) | 2026-08-11 | Incomplete cleanup in Microsoft Office PowerPoint allows an unauthorized attacker to disclose information locally. | 5.5 (v3.1, MEDIUM) |
+| [CVE-2026-55123](https://nvd.nist.gov/vuln/detail/CVE-2026-55123) | 2026-07-14 | Heap-based buffer overflow in Microsoft Office PowerPoint allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
+| [CVE-2026-55120](https://nvd.nist.gov/vuln/detail/CVE-2026-55120) | 2026-07-14 | Heap-based buffer overflow in Microsoft Office PowerPoint allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
+| [CVE-2026-55043](https://nvd.nist.gov/vuln/detail/CVE-2026-55043) | 2026-07-14 | Heap-based buffer overflow in Microsoft Office PowerPoint allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
+| [CVE-2026-45649](https://nvd.nist.gov/vuln/detail/CVE-2026-45649) | 2026-06-09 | Improper access control in Office for Android allows an unauthorized attacker to perform spoofing locally. | 7.1 (v3.1, HIGH) |
+| [CVE-2026-44812](https://nvd.nist.gov/vuln/detail/CVE-2026-44812) | 2026-06-09 | Integer overflow or wraparound in Windows Win32K - GRFX allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
+| [CVE-2026-44803](https://nvd.nist.gov/vuln/detail/CVE-2026-44803) | 2026-06-09 | Integer overflow or wraparound in Windows Win32K - GRFX allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
 
 ## Threat intelligence and security research
 

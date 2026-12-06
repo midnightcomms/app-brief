@@ -6,7 +6,7 @@ summary: Endpoint management and remote support platform with a Windows RMM agen
 vendor: NinjaOne
 website: https://www.ninjaone.com/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
   - name: Windows
     scope: "Endpoint Management agent for supported Windows workstations and servers; feature support varies by release."
@@ -56,6 +56,10 @@ recent_research: []
 
 # NinjaOne
 
+## CPE and vulnerability identity
+
+NVD CPE family: `cpe:2.3:a:ninjarmm:ninjarmm:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Ninja). NVD retains a sparse historical NinjaRMM family from before the NinjaOne rebrand; this is not comprehensive coverage of current NinjaOne agents.
+
 ## Application brief
 
 NinjaOne manages endpoint inventory, patching, monitoring, software deployment, scripting, and remote support through a cloud console and installed agent. Its [remote command documentation](https://www.ninjaone.com/docs/endpoint-management/remote-control/remote-commands/) describes PowerShell and CMD execution on Windows and shell execution on other platforms. Scripts can run on demand, on a schedule, or under policy conditions. [NinjaOne Remote](https://www.ninjaone.com/docs/endpoint-management/remote-control/ninjaone-remote/) is permission gated, and end-user approval can be required by policy. A process hit is an **application presence lead**, not evidence of unauthorized use.
@@ -91,6 +95,10 @@ Correlate process names with installation path, signer, parent process, deployme
 - Specify what inventory, script output, backup content, and personal data will be processed; request region, retention, DPA, and subprocessor details from the [NinjaOne Trust Center](https://trustpage.ninjaone.com/controls/) and [subprocessor page](https://trustpage.ninjaone.com/subprocessors/).
 - Request current SOC 2 or ISO evidence with scope, exceptions, penetration test summary, incident notification terms, and disaster recovery objectives. Confirm the purchased services are in scope.
 - Define exit steps: disable remote access and scripts, revoke technician accounts and API tokens, uninstall agents, and confirm deletion or export of tenant data.
+
+## CVEs published in the past six months
+
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

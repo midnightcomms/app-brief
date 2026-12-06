@@ -7,7 +7,7 @@ summary: an AI-focused development environment for assisted coding and agent tas
 vendor: Google
 website: https://www.antigravity.google/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
 - name: Browser-based access
   scope: Web service; access depends on a supported browser and device. This profile does not assert a native client on any operating system.
@@ -20,10 +20,19 @@ indicators:
     role: Official web entry point; presence lead, not a complete backend allowlist
     source: https://www.antigravity.google/
   certificates: []
-recent_research: []
+recent_research:
+- title: Antigravity App & CLI Assessment
+  url: https://services.google.com/fh/files/misc/antigravity_attestation_10-26-2026.pdf
+  published_utc: '2026-10-26'
+  scope_note: Coalfire assessed Google Antigravity App and CLI under a scoped US public-sector deployment; the assessment
+    is not a general claim about every deployment.
 ---
 
 # Google Antigravity
+
+## CPE and vulnerability identity
+
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Google+Antigravity). No exact NVD CPE for the Google Antigravity web service was established from the reviewed search; similarly named products are excluded.
 
 ## Application brief
 
@@ -57,6 +66,12 @@ This product appears in [a16z's October 2026 top-50 generative AI web products](
 
 **Evidence to request.** Obtain the vendor's DPA, subprocessor list, retention and deletion terms, data residency options, training and model-improvement settings, security assessment or audit report, SSO/MFA and role controls, audit export, incident notification terms, and business continuity commitments. Confirm whether enterprise controls differ from personal accounts. Define account, token, integration, and content offboarding.
 
+## CVEs published in the past six months
+
+**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-05 through 2026-12-05 UTC; checked 2026-12-05T22:59:43Z. This is not a claim of zero vulnerabilities.
+
 ## Threat intelligence and security research
 
-No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.
+Reviewed research published in the past six calendar months as of 2026-12-05:
+
+- [Antigravity App & CLI Assessment](https://services.google.com/fh/files/misc/antigravity_attestation_10-26-2026.pdf) — 2026-10-26 UTC. Coalfire assessed Google Antigravity App and CLI under a scoped US public-sector deployment; the assessment is not a general claim about every deployment.

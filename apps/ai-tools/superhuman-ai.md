@@ -7,7 +7,7 @@ summary: an AI-assisted productivity and writing suite.
 vendor: Superhuman
 website: https://superhuman.com/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
 - name: Browser-based access
   scope: Web service; access depends on a supported browser and device. This profile does not assert a native client on any operating system.
@@ -24,6 +24,10 @@ recent_research: []
 ---
 
 # Superhuman
+
+## CPE and vulnerability identity
+
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Superhuman). No exact NVD CPE for the Superhuman web service was established from the reviewed search; similarly named products are excluded.
 
 ## Application brief
 
@@ -56,6 +60,10 @@ This product appears in [a16z's October 2026 top-50 generative AI web products](
 **Data and access to scope.** Email or document content, connected accounts, prompts, generated text, and sharing settings need review. Identify prompts, uploads, generated outputs, connected repositories or applications, account identifiers, and administrator actions that the organization permits.
 
 **Evidence to request.** Obtain the vendor's DPA, subprocessor list, retention and deletion terms, data residency options, training and model-improvement settings, security assessment or audit report, SSO/MFA and role controls, audit export, incident notification terms, and business continuity commitments. Confirm whether enterprise controls differ from personal accounts. Define account, token, integration, and content offboarding.
+
+## CVEs published in the past six months
+
+**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-05 through 2026-12-05 UTC; checked 2026-12-05T22:59:43Z. This is not a claim of zero vulnerabilities.
 
 ## Threat intelligence and security research
 

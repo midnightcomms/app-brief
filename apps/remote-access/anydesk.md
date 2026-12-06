@@ -6,7 +6,7 @@ summary: Remote desktop and support software for interactive sessions and unatte
 vendor: AnyDesk
 website: https://anydesk.com/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
 - name: Windows
   scope: Remote-access client and host; feature and version support follow the linked vendor requirements.
@@ -34,10 +34,24 @@ indicators:
   paths: []
   domains: []
   certificates: []
-recent_research: []
+recent_research:
+- title: 'AnyDesk Security Advisory: Remote Code Execution in AnyDesk Linux Client'
+  url: https://trust.anydesk.com/faq
+  published_utc: '2026-10-14'
+  scope_note: AnyDesk describes CVE-2026-109390, a pre-authentication flaw exploitable on Linux 8.0.2 over a direct connection;
+    8.0.3 fixes it, and the vendor reports no known customer exploitation.
+- title: Ransomware incidents in Japan in the first half of 2026
+  url: https://blog.talosintelligence.com/ransomware-incidents-in-japan-in-the-first-half-of-2026/
+  published_utc: '2026-09-17'
+  scope_note: Cisco Talos identified AnyDesk among tools in infrastructure associated with The Gentlemen ransomware; this
+    is adversary use of legitimate software.
 ---
 
 # AnyDesk
+
+## CPE and vulnerability identity
+
+NVD CPE family: `cpe:2.3:a:anydesk:anydesk:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=AnyDesk). The reviewed NVD application family identifies AnyDesk; unrelated plugins, extensions, and sibling products are excluded.
 
 ## Application brief
 
@@ -74,6 +88,19 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 - Confirm update channel, patch cadence, application or plugin controls, vulnerability disclosure, incident notification, and recovery commitments applicable to this product.
 - Test log export and endpoint removal. Define offboarding for accounts, tokens, local software, cached data, and externally stored content.
 
+## CVEs published in the past six months
+
+**NVD count for mapped CPE: 3.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+
+| CVE | Published UTC | What it was | CVSS score |
+| --- | --- | --- | --- |
+| [CVE-2026-15682](https://nvd.nist.gov/vuln/detail/CVE-2026-15682) | 2026-07-13 | AnyDesk Support Information Link Following Denial-of-Service Vulnerability. This vulnerability allows local attackers to create a denial-of-service condition on affected installations of AnyDesk. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The specific flaw exists… | 5.5 (v3.1, MEDIUM) |
+| [CVE-2026-15681](https://nvd.nist.gov/vuln/detail/CVE-2026-15681) | 2026-07-13 | AnyDesk Screen Recording Link Following Denial-of-Service Vulnerability. This vulnerability allows local attackers to create a denial-of-service condition on affected installations of AnyDesk. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The specific flaw exists… | 5.5 (v3.1, MEDIUM) |
+| [CVE-2016-20094](https://nvd.nist.gov/vuln/detail/CVE-2016-20094) | 2026-06-19 | AnyDesk 2.5.0 contains an unquoted service path vulnerability that allows local users to execute arbitrary code with SYSTEM privileges by exploiting the service installation. Attackers can insert malicious executables in the system root path that execute with elevated privileges during application startup or system reboot. | 8.5 (v4.0, HIGH) |
+
 ## Threat intelligence and security research
 
-No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.
+Reviewed research published in the past six calendar months as of 2026-12-05:
+
+- [AnyDesk Security Advisory: Remote Code Execution in AnyDesk Linux Client](https://trust.anydesk.com/faq) — 2026-10-14 UTC. AnyDesk describes CVE-2026-109390, a pre-authentication flaw exploitable on Linux 8.0.2 over a direct connection; 8.0.3 fixes it, and the vendor reports no known customer exploitation.
+- [Ransomware incidents in Japan in the first half of 2026](https://blog.talosintelligence.com/ransomware-incidents-in-japan-in-the-first-half-of-2026/) — 2026-09-17 UTC. Cisco Talos identified AnyDesk among tools in infrastructure associated with The Gentlemen ransomware; this is adversary use of legitimate software.

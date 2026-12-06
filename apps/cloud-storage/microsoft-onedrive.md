@@ -6,7 +6,7 @@ summary: Microsoft file synchronization client for OneDrive and SharePoint libra
 vendor: Microsoft
 website: https://www.microsoft.com/microsoft-365/onedrive/online-cloud-storage
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
 - name: Windows
   scope: Desktop sync client; feature and version support follow the linked vendor requirements.
@@ -32,6 +32,10 @@ recent_research: []
 ---
 
 # Microsoft OneDrive
+
+## CPE and vulnerability identity
+
+NVD CPE family: `cpe:2.3:a:microsoft:onedrive:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft+OneDrive). The reviewed NVD application family identifies Microsoft OneDrive; unrelated plugins, extensions, and sibling products are excluded.
 
 ## Application brief
 
@@ -67,6 +71,14 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 - Map the data processed: Synchronized files, file metadata, user identities, sharing links, and device information. Specify region, retention, deletion, cross-border transfers, and subprocessors; review the DPA if the service is externally hosted.
 - Confirm update channel, patch cadence, application or plugin controls, vulnerability disclosure, incident notification, and recovery commitments applicable to this product.
 - Test log export and endpoint removal. Define offboarding for accounts, tokens, local software, cached data, and externally stored content.
+
+## CVEs published in the past six months
+
+**NVD count for mapped CPE: 1.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+
+| CVE | Published UTC | What it was | CVSS score |
+| --- | --- | --- | --- |
+| [CVE-2026-65680](https://nvd.nist.gov/vuln/detail/CVE-2026-65680) | 2026-08-11 | Improper link resolution before file access ('link following') in Microsoft OneDrive allows an authorized attacker to elevate privileges locally. | 6.7 (v3.1, MEDIUM) |
 
 ## Threat intelligence and security research
 

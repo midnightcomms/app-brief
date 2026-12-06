@@ -6,7 +6,7 @@ summary: Cisco collaboration client for meetings, messaging, and calling.
 vendor: Cisco
 website: https://www.webex.com/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
@@ -35,6 +35,10 @@ recent_research: []
 ---
 
 # Webex App
+
+## CPE and vulnerability identity
+
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Webex+App). NVD search returned only an old iOS WebEx CPE and CPEs for the Webex web app; no exact current desktop Webex App CPE was established.
 
 ## Application brief
 
@@ -70,6 +74,10 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 - Map the data processed: Meeting content, messages, recordings, call metadata, and shared files. Specify region, retention, deletion, cross-border transfers, and subprocessors; review the DPA if the service is externally hosted.
 - Confirm update channel, patch cadence, application or plugin controls, vulnerability disclosure, incident notification, and recovery commitments applicable to this product.
 - Test log export and endpoint removal. Define offboarding for accounts, tokens, local software, cached data, and externally stored content.
+
+## CVEs published in the past six months
+
+**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-05 through 2026-12-05 UTC; checked 2026-12-05T22:59:43Z. This is not a claim of zero vulnerabilities.
 
 ## Threat intelligence and security research
 

@@ -6,7 +6,7 @@ summary: Desktop file system integration for cloud content stored in Box.
 vendor: Box
 website: https://www.box.com/drive
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
@@ -25,10 +25,19 @@ indicators:
     source: https://support.box.com/hc/en-us/articles/360043695894-Technical-Information-for-Box-Drive-Administrators
   domains: []
   certificates: []
-recent_research: []
+recent_research:
+- title: Box Drive v2.55.145 - Critical Update
+  url: https://support.box.com/hc/en-us/articles/56737045787795-Box-Drive-v2-55-145-Critical-Update
+  published_utc: '2026-10-24'
+  scope_note: Box says older Box Drive clients trusted compromised eMudhra intermediates, potentially enabling an on-path
+    attacker to impersonate Box; v2.55.145 removes that trust.
 ---
 
 # Box Drive
+
+## CPE and vulnerability identity
+
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Box+Drive). The returned CPE belongs to a third-party Box integration, not Box Drive.
 
 ## Application brief
 
@@ -65,6 +74,12 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 - Confirm update channel, patch cadence, application or plugin controls, vulnerability disclosure, incident notification, and recovery commitments applicable to this product.
 - Test log export and endpoint removal. Define offboarding for accounts, tokens, local software, cached data, and externally stored content.
 
+## CVEs published in the past six months
+
+**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-05 through 2026-12-05 UTC; checked 2026-12-05T22:59:43Z. This is not a claim of zero vulnerabilities.
+
 ## Threat intelligence and security research
 
-No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.
+Reviewed research published in the past six calendar months as of 2026-12-05:
+
+- [Box Drive v2.55.145 - Critical Update](https://support.box.com/hc/en-us/articles/56737045787795-Box-Drive-v2-55-145-Critical-Update) — 2026-10-24 UTC. Box says older Box Drive clients trusted compromised eMudhra intermediates, potentially enabling an on-path attacker to impersonate Box; v2.55.145 removes that trust.

@@ -6,7 +6,7 @@ summary: Work chat, meetings, calling, and file collaboration within Microsoft 3
 vendor: Microsoft
 website: https://www.microsoft.com/microsoft-teams/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
@@ -31,10 +31,19 @@ indicators:
   paths: []
   domains: []
   certificates: []
-recent_research: []
+recent_research:
+- title: 'Impersonating IT support: how threat actors turn a remote session into enterprise-wide access'
+  url: https://www.microsoft.com/en-us/security/blog/2026/09/02/impersonating-it-support-threat-actors-turn-remote-session-into-enterprise-wide-access/
+  published_utc: '2026-09-02'
+  scope_note: Microsoft reports attackers using external Teams chats and calls to pose as IT support and obtain remote control;
+    this is social engineering through Teams, not a Teams exploit.
 ---
 
 # Microsoft Teams
+
+## CPE and vulnerability identity
+
+NVD CPE family: `cpe:2.3:a:microsoft:teams:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft+Teams). The reviewed NVD application family identifies Microsoft Teams; unrelated plugins, extensions, and sibling products are excluded.
 
 ## Application brief
 
@@ -71,6 +80,24 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 - Confirm update channel, patch cadence, application or plugin controls, vulnerability disclosure, incident notification, and recovery commitments applicable to this product.
 - Test log export and endpoint removal. Define offboarding for accounts, tokens, local software, cached data, and externally stored content.
 
+## CVEs published in the past six months
+
+**NVD count for mapped CPE: 9.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+
+| CVE | Published UTC | What it was | CVSS score |
+| --- | --- | --- | --- |
+| [CVE-2026-69559](https://nvd.nist.gov/vuln/detail/CVE-2026-69559) | 2026-09-08 | Origin validation error in Microsoft Teams for Android allows an authorized attacker to disclose information over a network. | 6.3 (v3.1, MEDIUM) |
+| [CVE-2026-65812](https://nvd.nist.gov/vuln/detail/CVE-2026-65812) | 2026-09-08 | Insertion of sensitive information into sent data in Microsoft Teams for Android allows an authorized attacker to disclose information over a network. | 6.8 (v3.1, MEDIUM) |
+| [CVE-2026-65769](https://nvd.nist.gov/vuln/detail/CVE-2026-65769) | 2026-08-11 | Exposure of sensitive information to an unauthorized actor in Microsoft Teams Mobile allows an unauthorized attacker to disclose information over a network. | 7.5 (v3.1, HIGH) |
+| [CVE-2026-65768](https://nvd.nist.gov/vuln/detail/CVE-2026-65768) | 2026-08-11 | Improper limitation of a pathname to a restricted directory ('path traversal') in Microsoft Teams for Android allows an unauthorized attacker to execute code over a network. | 9.8 (v3.1, CRITICAL) |
+| [CVE-2026-65767](https://nvd.nist.gov/vuln/detail/CVE-2026-65767) | 2026-08-11 | Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Teams for Android allows an authorized attacker to perform spoofing over a network. | 7.6 (v3.1, HIGH) |
+| [CVE-2026-65667](https://nvd.nist.gov/vuln/detail/CVE-2026-65667) | 2026-08-07 | Missing authorization in Microsoft Teams allows an unauthorized attacker to elevate privileges over a network. | 10.0 (v3.1, CRITICAL) |
+| [CVE-2026-62918](https://nvd.nist.gov/vuln/detail/CVE-2026-62918) | 2026-08-07 | Improper verification of cryptographic signature in Microsoft Teams allows an unauthorized attacker to perform spoofing over a network. | 7.5 (v3.1, HIGH) |
+| [CVE-2026-62896](https://nvd.nist.gov/vuln/detail/CVE-2026-62896) | 2026-08-07 | Improper authentication in Microsoft Teams allows an authorized attacker to elevate privileges over a network. | 9.6 (v3.1, CRITICAL) |
+| [CVE-2026-42835](https://nvd.nist.gov/vuln/detail/CVE-2026-42835) | 2026-06-09 | Improper neutralization of special elements in output used by a downstream component ('injection') in Microsoft Teams for Android allows an authorized attacker to disclose information over a network. | 8.1 (v3.1, HIGH) |
+
 ## Threat intelligence and security research
 
-No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.
+Reviewed research published in the past six calendar months as of 2026-12-05:
+
+- [Impersonating IT support: how threat actors turn a remote session into enterprise-wide access](https://www.microsoft.com/en-us/security/blog/2026/09/02/impersonating-it-support-threat-actors-turn-remote-session-into-enterprise-wide-access/) — 2026-09-02 UTC. Microsoft reports attackers using external Teams chats and calls to pose as IT support and obtain remote control; this is social engineering through Teams, not a Teams exploit.

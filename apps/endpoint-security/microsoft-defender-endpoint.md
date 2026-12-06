@@ -6,7 +6,7 @@ summary: Endpoint detection and response platform for telemetry, investigation, 
 vendor: Microsoft
 website: https://www.microsoft.com/security/business/endpoint-security/microsoft-defender-endpoint
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
 - name: Windows
   scope: Endpoint sensor; feature and version support follow the linked vendor requirements.
@@ -35,6 +35,10 @@ recent_research: []
 ---
 
 # Microsoft Defender for Endpoint
+
+## CPE and vulnerability identity
+
+NVD CPE family: `cpe:2.3:a:microsoft:defender_for_endpoint:*:*:*:*:*:*:*:*`, `cpe:2.3:a:microsoft:defender_for_endpoint_edr_sensor:*:*:*:*:*:*:*:*`, `cpe:2.3:a:microsoft:windows_defender_for_endpoint:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft+Defender+for+Endpoint). The reviewed NVD application family identifies Microsoft Defender for Endpoint; unrelated plugins, extensions, and sibling products are excluded.
 
 ## Application brief
 
@@ -70,6 +74,18 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 - Map the data processed: Endpoint events, file metadata, user identities, alerts, and investigation artifacts. Specify region, retention, deletion, cross-border transfers, and subprocessors; review the DPA if the service is externally hosted.
 - Confirm update channel, patch cadence, application or plugin controls, vulnerability disclosure, incident notification, and recovery commitments applicable to this product.
 - Test log export and endpoint removal. Define offboarding for accounts, tokens, local software, cached data, and externally stored content.
+
+## CVEs published in the past six months
+
+**NVD count for mapped CPE: 5.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+
+| CVE | Published UTC | What it was | CVSS score |
+| --- | --- | --- | --- |
+| [CVE-2026-54123](https://nvd.nist.gov/vuln/detail/CVE-2026-54123) | 2026-08-11 | Exposure of sensitive information to an unauthorized actor in Microsoft Defender for Endpoint allows an authorized attacker to disclose information locally. | 5.5 (v3.1, MEDIUM) |
+| [CVE-2026-56178](https://nvd.nist.gov/vuln/detail/CVE-2026-56178) | 2026-07-14 | Time-of-check time-of-use (toctou) race condition in Microsoft Defender for Endpoint allows an authorized attacker to elevate privileges locally. | 7.0 (v3.1, HIGH) |
+| [CVE-2026-50658](https://nvd.nist.gov/vuln/detail/CVE-2026-50658) | 2026-07-14 | Time-of-check time-of-use (toctou) race condition in Microsoft Defender allows an authorized attacker to elevate privileges locally. | 7.0 (v3.1, HIGH) |
+| [CVE-2026-50657](https://nvd.nist.gov/vuln/detail/CVE-2026-50657) | 2026-07-14 | Exposure of private personal information to an unauthorized actor in Microsoft Defender allows an authorized attacker to disclose information locally. | 5.5 (v3.1, MEDIUM) |
+| [CVE-2026-45647](https://nvd.nist.gov/vuln/detail/CVE-2026-45647) | 2026-06-09 | Time-of-check time-of-use (toctou) race condition in Microsoft Defender for Endpoint allows an authorized attacker to elevate privileges locally. | 7.0 (v3.1, HIGH) |
 
 ## Threat intelligence and security research
 

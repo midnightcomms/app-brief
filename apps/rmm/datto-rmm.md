@@ -6,7 +6,7 @@ summary: Cloud remote monitoring and management platform with CentraStage Window
 vendor: Datto, a Kaseya company
 website: https://www.datto.com/products/rmm/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
   - name: Windows
     scope: "Datto RMM agent on Windows 10/11 and Windows Server 2016/2019/2022/2025; Home and IoT editions are excluded."
@@ -44,10 +44,19 @@ indicators:
       role: RMM service domain
       source: https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AllowListRequirements.htm
   certificates: []
-recent_research: []
+recent_research:
+- title: Fake Adobe Update Emails Are Handing Threat Actors Remote Control of Victims’ Computers
+  url: https://cofense.com/blog/fake-adobe-update-emails-are-handing-threat-actors-remote-control-of-victims-computers
+  published_utc: '2026-12-02'
+  scope_note: Cofense lists Datto RMM in 8% of its observed software-update lure campaigns; this is attacker abuse of a legitimate
+    tool.
 ---
 
 # Datto RMM
+
+## CPE and vulnerability identity
+
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Datto+RMM). No exact NVD CPE for the Datto RMM endpoint agent was established from the reviewed product searches.
 
 ## Application brief
 
@@ -84,6 +93,12 @@ Compare the service installation, process tree, signer, tenant, and remote suppo
 - Define collected inventory, script output, support session content, personal data, geographic hosting, retention, DPA, subprocessors, and deletion terms. Request current audit reports and scope, penetration test summary, incident notification terms, and continuity objectives from the contracting entity.
 - Set offboarding criteria: revoke technicians and integrations, cancel jobs and remote-control rights, remove agents, export required records, and confirm data deletion.
 
+## CVEs published in the past six months
+
+**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-05 through 2026-12-05 UTC; checked 2026-12-05T22:59:43Z. This is not a claim of zero vulnerabilities.
+
 ## Threat intelligence and security research
 
-No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.
+Reviewed research published in the past six calendar months as of 2026-12-05:
+
+- [Fake Adobe Update Emails Are Handing Threat Actors Remote Control of Victims’ Computers](https://cofense.com/blog/fake-adobe-update-emails-are-handing-threat-actors-remote-control-of-victims-computers) — 2026-12-02 UTC. Cofense lists Datto RMM in 8% of its observed software-update lure campaigns; this is attacker abuse of a legitimate tool.

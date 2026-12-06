@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Render the reviewed NVD CPE/CVE snapshot into GitHub-readable app briefs."""
+
+from __future__ import annotations
+
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+from catalog import APPS, VULNERABILITIES, read_markdown, vulnerability_sections
+
+
+def main() -> None:
+    snapshot = yaml.safe_load(VULNERABILITIES.read_text(encoding="utf-8"))
+    checked = snapshot["checked_utc"]
+    date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    changed = 0
+    for path in sorted(APPS.rglob("*.md")):
+        meta, body = read_markdown(path)
+        product = snapshot["products"][meta["slug"]]
+        meta["cpe"] = product["cpe"]
+        meta["cve_snapshot"] = {
+            "checked_utc": checked,
+            "window_start_utc": snapshot["window_start_utc"],
+            "source": snapshot["source"],
+            "cves": product["cves"],
+        }
+        cpe_section, cve_section = vulnerability_sections(meta)
+        top_pattern = r"## CPE and vulnerability identity\n[\s\S]*?(?=\n## Application brief\n)"
+        if re.search(top_pattern, body):
+            body = re.sub(top_pattern, lambda _: cpe_section.rstrip() + "\n", body, count=1)
+        else:
+            body = body.replace("## Application brief\n", cpe_section + "\n## Application brief\n", 1)
+        cve_pattern = r"## CVEs published in the past six months\n[\s\S]*?(?=\n## Threat intelligence and security research\n)"
+        if re.search(cve_pattern, body):
+            body = re.sub(cve_pattern, lambda _: cve_section.rstrip() + "\n", body, count=1)
+        else:
+            body = body.replace("## Threat intelligence and security research\n",
+                                cve_section + "\n## Threat intelligence and security research\n", 1)
+        raw = path.read_text(encoding="utf-8")
+        front = raw.split("\n---\n", 1)[0]
+        original_body = raw.split("\n---\n", 1)[1]
+        if body == original_body:
+            continue
+        front = re.sub(r"updated: '[^']+'", f"updated: '{date}'", front, count=1)
+        front = re.sub(r"updated_utc: '[^']+'", f"updated_utc: '{timestamp}'", front, count=1)
+        path.write_text(front + "\n---\n" + body, encoding="utf-8")
+        changed += 1
+    print(f"Synchronized CPE/CVE sections in {changed} briefs")
+
+
+if __name__ == "__main__":
+    main()

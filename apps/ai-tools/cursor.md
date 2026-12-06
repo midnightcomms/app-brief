@@ -7,7 +7,7 @@ summary: an AI-assisted code editor and development environment.
 vendor: Cursor
 website: https://cursor.com/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:08:27Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
 - name: Browser-based access
   scope: Web service; access depends on a supported browser and device. This profile does not assert a native client on any operating system.
@@ -41,6 +41,10 @@ recent_research:
 ---
 
 # Cursor
+
+## CPE and vulnerability identity
+
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Cursor). NVD lists the separate Cursor desktop IDE; this brief tracks browser access only, so desktop vulnerabilities are outside this page’s scope.
 
 ## Application brief
 
@@ -76,9 +80,13 @@ This product appears in [a16z's October 2026 top-50 generative AI web products](
 
 **Evidence to request.** Obtain the vendor's DPA, subprocessor list, retention and deletion terms, data residency options, training and model-improvement settings, security assessment or audit report, SSO/MFA and role controls, audit export, incident notification terms, and business continuity commitments. Confirm whether enterprise controls differ from personal accounts. Define account, token, integration, and content offboarding.
 
+## CVEs published in the past six months
+
+**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-05 through 2026-12-05 UTC; checked 2026-12-05T22:59:43Z. This is not a claim of zero vulnerabilities.
+
 ## Threat intelligence and security research
 
-Reviewed research published in the past 90 days as of 2026-12-05:
+Reviewed research published in the past six calendar months as of 2026-12-05:
 
 - [From Inference Vendor to IDE Backdoor: The Fireworks–Cursor Chain](https://labs.cloudsecurityalliance.org/research/csa-research-note-fireworks-cursor-extension-chain-20261116/) — 2026-11-16 UTC. Supply chain analysis of the Cursor marketplace incident.
 - [Trojanized Claude Code Extension on Cursor’s Marketplace](https://labs.cloudsecurityalliance.org/research/csa-research-note-cursor-claude-code-extension-trojan-202611/) — 2026-11-03 UTC. Tampered extension builds were distributed through Cursor’s marketplace.

@@ -56,6 +56,10 @@ def main() -> None:
     signing_note = "No local signing certificate can be assigned to browser access; document separately verified native clients if present." if args.web else "Add a sourced signer subject or record that none is established. The generated signing hunt will inspect observed certificates."
     body = f"""# {title}
 
+## CPE and vulnerability identity
+
+Review the exact product in the NVD CPE dictionary, including platform and component scope. Add the reviewed mapping to `data/vulnerabilities.yml`, then run `scripts/sync_vulnerabilities.py`.
+
 ## Application brief
 
 Add a sourced description of the product and its management capabilities.
@@ -88,9 +92,13 @@ Explain likely benign uses, false positives, and what corroborating evidence is 
 
 Describe the vendor's access to endpoints and data, potential risk, and questions for security, privacy, legal, resilience, and exit planning. Link to vendor evidence and distinguish unanswered questions from verified controls.
 
+## CVEs published in the past six months
+
+Use the NVD CPE-associated CVE snapshot for the six calendar months ending on the review date. Record the count, descriptions, scores, and any unscored CVEs in `data/vulnerabilities.yml`, then synchronize this section.
+
 ## Threat intelligence and security research
 
-Add reviewed security or malware research published in the past 90 days, including the article title, publication date, direct HTTPS link, and a precise scope note. If no stories have been reviewed, state that clearly.
+Add reviewed security or malware research published in the past six calendar months, including the article title, publication date, direct HTTPS link, and a precise scope note. If no stories have been reviewed, state that clearly.
 
 ## Sources
 

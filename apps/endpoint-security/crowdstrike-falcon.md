@@ -6,7 +6,7 @@ summary: Cloud-managed endpoint security sensor for prevention, detection, and r
 vendor: CrowdStrike
 website: https://www.crowdstrike.com/platform/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
 - name: Windows
   scope: Endpoint sensor; feature and version support follow the linked vendor requirements.
@@ -28,10 +28,19 @@ indicators:
     source: https://www.crowdstrike.com/wp-content/uploads/2024/07/Repairing-Falcon-Windows-Sensors-1.pdf
   domains: []
   certificates: []
-recent_research: []
+recent_research:
+- title: CVE-2026-40058 - Vulnerability Affecting Office Macro Removal in CrowdStrike Falcon Sensor for Windows
+  url: https://www.crowdstrike.com/en-us/security-advisories/cve-2026-40058/
+  published_utc: '2026-09-15'
+  scope_note: CrowdStrike describes a Falcon sensor for Windows vulnerability in Office macro removal; scope depends on the
+    relevant policy and sensor version.
 ---
 
 # CrowdStrike Falcon Sensor
+
+## CPE and vulnerability identity
+
+NVD CPE family: `cpe:2.3:a:crowdstrike:falcon:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Falcon). NVD identifies the Falcon endpoint sensor under the Falcon application family; container-only components are excluded.
 
 ## Application brief
 
@@ -68,6 +77,12 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 - Confirm update channel, patch cadence, application or plugin controls, vulnerability disclosure, incident notification, and recovery commitments applicable to this product.
 - Test log export and endpoint removal. Define offboarding for accounts, tokens, local software, cached data, and externally stored content.
 
+## CVEs published in the past six months
+
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+
 ## Threat intelligence and security research
 
-No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.
+Reviewed research published in the past six calendar months as of 2026-12-05:
+
+- [CVE-2026-40058 - Vulnerability Affecting Office Macro Removal in CrowdStrike Falcon Sensor for Windows](https://www.crowdstrike.com/en-us/security-advisories/cve-2026-40058/) — 2026-09-15 UTC. CrowdStrike describes a Falcon sensor for Windows vulnerability in Office macro removal; scope depends on the relevant policy and sensor version.

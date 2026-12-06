@@ -6,7 +6,7 @@ summary: Remote access platform using a streamer on controlled devices and opera
 vendor: Splashtop
 website: https://www.splashtop.com/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
 - name: Windows
   scope: Business client and streamer; feature and version support follow the linked vendor requirements.
@@ -31,10 +31,24 @@ indicators:
   paths: []
   domains: []
   certificates: []
-recent_research: []
+recent_research:
+- title: The Addressed CVEs in Splashtop Version 3.8.6.0
+  url: https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/55401318953883-The-Addressed-CVEs-in-Splashtop-Version-3-8-6-0
+  published_utc: '2026-09-04'
+  scope_note: Splashtop documents OpenSSL dependency CVEs addressed by updating the bundled library in version 3.8.6.0; these
+    are dependency fixes, not claimed exploitation.
+- title: Fake Adobe Update Emails Are Handing Threat Actors Remote Control of Victims’ Computers
+  url: https://cofense.com/blog/fake-adobe-update-emails-are-handing-threat-actors-remote-control-of-victims-computers
+  published_utc: '2026-12-02'
+  scope_note: Cofense lists Splashtop in 4% of its observed software-update lure campaigns; this is attacker abuse of legitimate
+    remote access software.
 ---
 
 # Splashtop
+
+## CPE and vulnerability identity
+
+NVD CPE family: `cpe:2.3:a:splashtop:splashtop:*:*:*:*:*:*:*:*`, `cpe:2.3:a:splashtop:streamer:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Splashtop). The Splashtop and Streamer families cover the access client and managed host; separate RMM integrations are excluded.
 
 ## Application brief
 
@@ -71,6 +85,13 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 - Confirm update channel, patch cadence, application or plugin controls, vulnerability disclosure, incident notification, and recovery commitments applicable to this product.
 - Test log export and endpoint removal. Define offboarding for accounts, tokens, local software, cached data, and externally stored content.
 
+## CVEs published in the past six months
+
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+
 ## Threat intelligence and security research
 
-No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.
+Reviewed research published in the past six calendar months as of 2026-12-05:
+
+- [Fake Adobe Update Emails Are Handing Threat Actors Remote Control of Victims’ Computers](https://cofense.com/blog/fake-adobe-update-emails-are-handing-threat-actors-remote-control-of-victims-computers) — 2026-12-02 UTC. Cofense lists Splashtop in 4% of its observed software-update lure campaigns; this is attacker abuse of legitimate remote access software.
+- [The Addressed CVEs in Splashtop Version 3.8.6.0](https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/55401318953883-The-Addressed-CVEs-in-Splashtop-Version-3-8-6-0) — 2026-09-04 UTC. Splashtop documents OpenSSL dependency CVEs addressed by updating the bundled library in version 3.8.6.0; these are dependency fixes, not claimed exploitation.

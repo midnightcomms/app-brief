@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import calendar
 import html
 import json
 import re
@@ -11,7 +12,7 @@ import shutil
 import subprocess
 import sys
 import uuid
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -24,9 +25,11 @@ APPS = ROOT / "apps"
 GENERATED = ROOT / "generated"
 SITE = ROOT / "_site"
 PUBLISHERS = ROOT / "data" / "publisher_facts.yml"
+VULNERABILITIES = ROOT / "data" / "vulnerabilities.yml"
 NAMESPACE = uuid.UUID("4e2a4e2d-2efb-48ea-b6ab-f4cfb3f9d36d")
 SLUG = re.compile(r"^[a-z][a-z0-9-]*$")
 DOMAIN = re.compile(r"^(?:\*\.)?[a-z0-9.-]+\.[a-z]{2,}$")
+CVSS_ID = re.compile(r"^CVE-\d{4}-\d{4,}$")
 FILE = re.compile(r"^[A-Za-z0-9._+-]+\.exe$", re.I)
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")
 
@@ -70,6 +73,61 @@ def validate_profile(path: Path, meta: dict) -> None:
         raise ValueError(f"{path}: website must use HTTPS")
     if not urlsplit(meta["website"]).hostname:
         raise ValueError(f"{path}: website needs a host")
+    cpe = meta.get("cpe")
+    if not isinstance(cpe, dict) or cpe.get("status") not in ("matched", "not-found"):
+        raise ValueError(f"{path}: cpe needs matched or not-found status")
+    identifiers = cpe.get("identifiers")
+    if not isinstance(identifiers, list) or (cpe["status"] == "matched") != bool(identifiers):
+        raise ValueError(f"{path}: cpe identifiers must match status")
+    if any(not isinstance(identifier, str) or len(identifier.split(":")) != 13 or
+           not identifier.startswith("cpe:2.3:a:")
+           for identifier in identifiers):
+        raise ValueError(f"{path}: invalid CPE identifier")
+    if not isinstance(cpe.get("source"), str) or not cpe["source"].startswith("https://services.nvd.nist.gov/rest/json/cpes/2.0?"):
+        raise ValueError(f"{path}: cpe needs an NVD CPE source")
+    if not isinstance(cpe.get("scope_note"), str) or not cpe["scope_note"].strip():
+        raise ValueError(f"{path}: cpe needs a scope note")
+    snapshot = meta.get("cve_snapshot")
+    if not isinstance(snapshot, dict) or not isinstance(snapshot.get("cves"), list):
+        raise ValueError(f"{path}: cve_snapshot with a CVE list is required")
+    try:
+        checked_at = datetime.fromisoformat(snapshot["checked_utc"].replace("Z", "+00:00"))
+        window_start = date.fromisoformat(snapshot["window_start_utc"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ValueError(f"{path}: invalid CVE snapshot date") from exc
+    if checked_at.tzinfo is None or checked_at > datetime.now(timezone.utc):
+        raise ValueError(f"{path}: invalid future CVE snapshot")
+    if (datetime.now(timezone.utc) - checked_at).days > 7:
+        raise ValueError(f"{path}: CVE snapshot is stale; refresh NVD before publication")
+    if window_start != six_month_cutoff(checked_at.date()):
+        raise ValueError(f"{path}: CVE snapshot window must cover six calendar months")
+    if snapshot.get("source") != "https://services.nvd.nist.gov/rest/json/cves/2.0":
+        raise ValueError(f"{path}: CVE snapshot needs NVD API provenance")
+    if cpe["status"] == "not-found" and snapshot["cves"]:
+        raise ValueError(f"{path}: CVEs need a matched product CPE")
+    seen_cves: set[str] = set()
+    for item in snapshot["cves"]:
+        if not isinstance(item, dict) or not CVSS_ID.fullmatch(str(item.get("id", ""))):
+            raise ValueError(f"{path}: invalid CVE ID")
+        if item["id"] in seen_cves:
+            raise ValueError(f"{path}: duplicate CVE ID")
+        seen_cves.add(item["id"])
+        try:
+            published = date.fromisoformat(item["published_utc"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ValueError(f"{path}: invalid CVE publication date") from exc
+        if not window_start <= published <= checked_at.date():
+            raise ValueError(f"{path}: CVE outside six-month snapshot")
+        if not isinstance(item.get("summary"), str) or not item["summary"].strip():
+            raise ValueError(f"{path}: CVE summary is required")
+        score = item.get("score")
+        if score is not None and (not isinstance(score, (int, float)) or not 0 <= score <= 10):
+            raise ValueError(f"{path}: invalid CVSS score")
+        if item.get("score_version") not in (None, "4.0", "3.1", "3.0", "2.0"):
+            raise ValueError(f"{path}: invalid CVSS version")
+        if score is not None and (item["score_version"] is None or
+                                  not isinstance(item.get("severity"), str) or not item["severity"]):
+            raise ValueError(f"{path}: scored CVE needs version and severity")
     if not isinstance(meta.get("recent_research"), list):
         raise ValueError(f"{path}: recent_research must be a list")
     for item in meta["recent_research"]:
@@ -193,16 +251,34 @@ def validate_profile(path: Path, meta: dict) -> None:
 def profiles() -> list[tuple[dict, str]]:
     found = []
     seen_slugs: set[str] = set()
+    vulnerability_data = yaml.safe_load(VULNERABILITIES.read_text(encoding="utf-8"))
+    if not isinstance(vulnerability_data, dict) or not isinstance(vulnerability_data.get("products"), dict):
+        raise ValueError("data/vulnerabilities.yml: products mapping is required")
     for path in sorted(APPS.rglob("*.md")):
         meta, body = read_markdown(path)
+        product_vulns = vulnerability_data["products"].get(meta.get("slug"))
+        if not isinstance(product_vulns, dict):
+            raise ValueError(f"{path}: missing CPE/CVE research in data/vulnerabilities.yml")
+        meta["cpe"] = product_vulns.get("cpe")
+        meta["cve_snapshot"] = {
+            "checked_utc": vulnerability_data.get("checked_utc"),
+            "window_start_utc": vulnerability_data.get("window_start_utc"),
+            "source": vulnerability_data.get("source"),
+            "cves": product_vulns.get("cves"),
+        }
         validate_profile(path, meta)
         if meta["slug"] in seen_slugs:
             raise ValueError(f"{path}: duplicate slug {meta['slug']}")
         seen_slugs.add(meta["slug"])
-        headings = ("## Application brief", "## Endpoint footprint", "## Network telemetry", "## Signing certificates", "## Company and iconography", "## Analyst notes", "## TPRM intake considerations", "## Threat intelligence and security research")
+        headings = ("## CPE and vulnerability identity", "## Application brief", "## Endpoint footprint", "## Network telemetry", "## Signing certificates", "## Company and iconography", "## Analyst notes", "## TPRM intake considerations", "## CVEs published in the past six months", "## Threat intelligence and security research")
         if any(heading not in body for heading in headings):
             raise ValueError(f"{path}: missing required brief section")
+        cpe_section, cve_section = vulnerability_sections(meta)
+        if cpe_section not in body or cve_section not in body:
+            raise ValueError(f"{path}: CPE/CVE Markdown is stale; run scripts/sync_vulnerabilities.py")
         found.append((meta, body))
+    if set(vulnerability_data["products"]) != seen_slugs:
+        raise ValueError("data/vulnerabilities.yml: product set must match application briefs")
     return found
 
 
@@ -433,8 +509,8 @@ def page(title: str, body: str, asset_prefix: str, search: bool = False) -> str:
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>{html.escape(title)} | AppBrief</title><link rel="icon" type="image/svg+xml" href="{asset_prefix}assets/favicon.svg"><link rel="stylesheet" href="{asset_prefix}assets/site.css">{script}</head>
-<body><header class="site-header"><div class="header-inner"><div class="brand-group"><a class="brand" href="{asset_prefix}index.html"><img class="brand-mark" src="{asset_prefix}assets/favicon.svg" alt="">AppBrief</a><nav class="header-links" aria-label="Creator profiles"><a href="https://x.com/midnight_comms" rel="me noopener">X · @midnight_comms</a><a href="https://github.com/midnightcomms" rel="me noopener">GitHub</a></nav></div><span class="header-tagline">Evidence-led application presence</span></div></header>
+<title>{html.escape(title)} | AppBrief</title><link rel="icon" type="image/png" sizes="64x64" href="{asset_prefix}assets/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="{asset_prefix}assets/apple-touch-icon.png"><link rel="stylesheet" href="{asset_prefix}assets/site.css">{script}</head>
+<body><header class="site-header"><div class="header-inner"><div class="brand-group"><a class="brand" href="{asset_prefix}index.html"><img class="brand-mark" src="{asset_prefix}assets/avatar.png" alt="">AppBrief</a><nav class="header-links" aria-label="Creator profiles"><a href="https://x.com/midnight_comms" rel="me noopener">X · @midnight_comms</a><a href="https://github.com/midnightcomms" rel="me noopener">GitHub</a></nav></div><span class="header-tagline">Evidence-led application presence</span></div></header>
 <main>{body}</main><footer>Read-only catalog · Verify indicators against your environment before use. · <a href="{asset_prefix}schema-provenance.json">Schema check</a></footer></body></html>'''
 
 
@@ -498,30 +574,81 @@ def profile_facts(meta: dict, publishers: dict) -> str:
         entity = meta["vendor"]
     domain = html.escape(base_domain(meta["website"]))
     website = html.escape(meta["website"], quote=True)
+    cpe = meta["cpe"]
+    cpe_source = html.escape(cpe["source"], quote=True)
+    if cpe["status"] == "matched":
+        cpe_fact = "<br>".join(f'<code>{html.escape(identifier)}</code>' for identifier in cpe["identifiers"])
+    else:
+        cpe_fact = "No exact product CPE found"
+    cpe_fact += f' <a href="{cpe_source}">NVD search</a>'
     facts = (("Application name", html.escape(meta["title"])),
              ("Base domain", f'<a href="{website}"><code>{domain}</code></a>'),
+             ("NVD CPE", cpe_fact),
              ("Publisher or project", html.escape(entity)),
              (founded_label, founded),
              ("Country of origin", origin))
     return '<dl class="profile-facts">' + ''.join(f'<div><dt>{label}</dt><dd>{value}</dd></div>' for label, value in facts) + '</dl>'
 
 
+def six_month_cutoff(as_of: date) -> date:
+    year = as_of.year - (as_of.month <= 6)
+    month = (as_of.month - 7) % 12 + 1
+    return date(year, month, min(as_of.day, calendar.monthrange(year, month)[1]))
+
+
 def recent_research(meta: dict, as_of: date) -> list[dict]:
-    cutoff = as_of - timedelta(days=90)
+    cutoff = six_month_cutoff(as_of)
     return [item for item in meta.get("recent_research", [])
             if cutoff <= date.fromisoformat(item["published_utc"]) <= as_of]
+
+
+def vulnerability_sections(meta: dict) -> tuple[str, str]:
+    cpe = meta["cpe"]
+    snapshot = meta["cve_snapshot"]
+    source = cpe["source"]
+    if cpe["status"] == "matched":
+        identifiers = ", ".join(f"`{item}`" for item in cpe["identifiers"])
+        cpe_text = f"NVD CPE family: {identifiers}. [NVD CPE search]({source}). {cpe['scope_note']}"
+    else:
+        cpe_text = f"NVD CPE: **No exact product CPE found**. [NVD CPE search]({source}). {cpe['scope_note']}"
+    cpe_section = f"## CPE and vulnerability identity\n\n{cpe_text}\n"
+    start = snapshot["window_start_utc"]
+    checked = snapshot["checked_utc"]
+    cves = sorted(snapshot["cves"], key=lambda item: (item["published_utc"], item["id"]), reverse=True)
+    if cpe["status"] == "matched":
+        intro = (f"**NVD count for mapped CPE: {len(cves)}.** CVEs published from {start} through {checked[:10]} UTC "
+                 f"and associated with the mapped CPE family; checked {checked}. "
+                 "Check the CPE scope note above before applying this count to a specific product edition or endpoint. "
+                 "The count can change as NVD records are enriched.")
+    else:
+        intro = (f"**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. "
+                 f"The review window was {start} through {checked[:10]} UTC; checked {checked}. "
+                 "This is not a claim of zero vulnerabilities.")
+    cve_section = f"## CVEs published in the past six months\n\n{intro}\n"
+    if cves:
+        cve_section += "\n| CVE | Published UTC | What it was | CVSS score |\n| --- | --- | --- | --- |\n"
+        for item in cves:
+            summary = (item["summary"].replace("\\", "\\\\").replace("|", "\\|")
+                       .replace("[", "\\[").replace("]", "\\]")
+                       .replace("<", "&lt;").replace(">", "&gt;").replace("\n", " "))
+            score = item["score"]
+            score_text = (f"{score:.1f} (v{item['score_version']}, {item['severity']})"
+                          if score is not None else "Not scored")
+            cve_section += (f"| [{item['id']}](https://nvd.nist.gov/vuln/detail/{item['id']}) | "
+                            f"{item['published_utc']} | {summary} | {score_text} |\n")
+    return cpe_section, cve_section
 
 
 def threat_intel_badge(count: int) -> str:
     if not count:
         return ""
     label = f"Threat intel · {count}"
-    return f'<span class="intel-badge" title="{count} linked research item{"s" if count != 1 else ""} from the last 90 days">{label}</span>'
+    return f'<span class="intel-badge" title="{count} linked research item{"s" if count != 1 else ""} from the past six months">{label}</span>'
 
 
 def research_panel(recent: list[dict]) -> str:
     if not recent:
-        content = '<p>No reviewed security or threat research is linked to this profile for the past 90 days. This is not an exhaustive claim about public reporting.</p>'
+        content = '<p>No reviewed security or threat research is linked to this profile for the past six months. This is not an exhaustive claim about public reporting.</p>'
     else:
         entries = []
         for item in sorted(recent, key=lambda x: x["published_utc"], reverse=True):
@@ -531,7 +658,7 @@ def research_panel(recent: list[dict]) -> str:
             note = html.escape(item["scope_note"])
             entries.append(f'<li><a href="{url}">{title}</a><small>Published {published} UTC · {note}</small></li>')
         content = '<ul class="research-list">' + ''.join(entries) + '</ul>'
-    return '<section class="recent-research"><h2>Threat intelligence and security research</h2><p>Reviewed items published within the last 90 days and directly relevant to this application or its distribution.</p>' + content + '</section>'
+    return '<section class="recent-research"><h2>Threat intelligence and security research</h2><p>Reviewed items published within the past six months and directly relevant to this application or its distribution.</p>' + content + '</section>'
 
 
 def indicator_table(items: list[dict], heading: str, meta: dict) -> str:
@@ -615,10 +742,10 @@ def build() -> None:
             path = SITE / "downloads" / Path(name).parts[-2] / Path(name).name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
-        search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *[x["name"] for x in meta["supported_os"]], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["value"] for inventory in meta.get("platform_indicators", {}).values() for kind in ("processes", "paths") for x in inventory.get(kind, [])], *[x["subject"] for x in indicators["certificates"]]])
+        search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *meta["cpe"]["identifiers"], *[x["id"] for x in meta["cve_snapshot"]["cves"]], *[x["name"] for x in meta["supported_os"]], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["value"] for inventory in meta.get("platform_indicators", {}).values() for kind in ("processes", "paths") for x in inventory.get(kind, [])], *[x["subject"] for x in indicators["certificates"]]])
         cards.append(f'<a class="card" href="apps/{slug}/index.html" data-category="{html.escape(meta["category"])}" data-title="{html.escape(meta["title"], quote=True)}" data-vendor="{html.escape(meta["vendor"], quote=True)}" data-threat-intel="{str(bool(research)).lower()}" data-search="{html.escape(search_text.lower(), quote=True)}"><div class="card-top"><span class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</span>{badge}</div><strong>{html.escape(meta["title"])}</strong><span>{html.escape(meta["summary"])}</span><small>Updated {updated} UTC</small></a>')
     options = "".join(f'<option value="{html.escape(c)}">{html.escape(c.upper())}</option>' for c in categories)
-    home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1>Know what is on the network.</h1><p>Source-linked application briefs, business context, and ready-to-review presence hunts.</p></section><section class="controls"><div class="search-control"><label for="search">Search applications</label><div class="search-shell"><input id="search" type="search" placeholder="Try ChatGPT, remote access, or a domain" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"><div id="suggestions" class="suggestions" role="listbox" hidden></div></div><p class="field-hint">Suggestions appear as you type. Use arrow keys and Enter to open a brief.</p></div><div class="filter-control"><label for="category">Category</label><select id="category"><option value="">All categories</option>{options}</select></div><div class="intel-filter"><label for="intel-only">Threat intelligence</label><label class="intel-toggle" for="intel-only"><input id="intel-only" type="checkbox"><span>Findings only</span></label><p class="field-hint">{intel_count} briefs with linked research from the last 90 days.</p></div></section><p id="count" class="result-count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><nav id="pagination" class="pagination" aria-label="Application pages"></nav><p class="footnote">{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation. <a href="https://github.com/midnightcomms/app-brief/blob/main/docs/selection-methodology.md">Selection methodology</a></p>'
+    home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1>Know what is on the network.</h1><p>Source-linked application briefs, business context, and ready-to-review presence hunts.</p></section><section class="controls"><div class="search-control"><label for="search">Search applications</label><div class="search-shell"><input id="search" type="search" placeholder="Try ChatGPT, remote access, or a domain" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"><div id="suggestions" class="suggestions" role="listbox" hidden></div></div><p class="field-hint">Suggestions appear as you type. Use arrow keys and Enter to open a brief.</p></div><div class="filter-control"><label for="category">Category</label><select id="category"><option value="">All categories</option>{options}</select></div><div class="intel-filter"><label for="intel-only">Threat intelligence</label><label class="intel-toggle" for="intel-only"><input id="intel-only" type="checkbox"><span>Findings only</span></label><p class="field-hint">{intel_count} briefs with linked research from the past six months.</p></div></section><p id="count" class="result-count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><nav id="pagination" class="pagination" aria-label="Application pages"></nav><p class="footnote">{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation. <a href="https://github.com/midnightcomms/app-brief/blob/main/docs/selection-methodology.md">Selection methodology</a></p>'
     (SITE / "index.html").write_text(page("Catalog", home, "", search=True), encoding="utf-8")
     shutil.copy2(ROOT / "schema" / "current.json", SITE / "schema-provenance.json")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")

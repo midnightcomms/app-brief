@@ -6,7 +6,7 @@ summary: Media player that opens local files, discs, and network streams across 
 vendor: VideoLAN
 website: https://www.videolan.org/vlc/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
 - name: Windows
   scope: Desktop player; feature and version support follow the linked vendor requirements.
@@ -31,10 +31,19 @@ indicators:
   paths: []
   domains: []
   certificates: []
-recent_research: []
+recent_research:
+- title: DSA-6515-1 vlc security update
+  url: https://lists.debian.org/debian-security-announce/2026/msg00428.html
+  published_utc: '2026-09-25'
+  scope_note: Debian reports VLC flaws CVE-2026-56711 and CVE-2026-73324 that can lead to code execution or denial of service
+    when opening malformed media.
 ---
 
 # VLC media player
+
+## CPE and vulnerability identity
+
+NVD CPE family: `cpe:2.3:a:videolan:vlc_media_player:*:*:*:*:*:*:*:*`, `cpe:2.3:a:videolan:vlc:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=VLC+media+player). The reviewed NVD application family identifies VLC media player; unrelated plugins, extensions, and sibling products are excluded.
 
 ## Application brief
 
@@ -71,6 +80,12 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 - Confirm update channel, patch cadence, application or plugin controls, vulnerability disclosure, incident notification, and recovery commitments applicable to this product.
 - Test log export and endpoint removal. Define offboarding for accounts, tokens, local software, cached data, and externally stored content.
 
+## CVEs published in the past six months
+
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+
 ## Threat intelligence and security research
 
-No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.
+Reviewed research published in the past six calendar months as of 2026-12-05:
+
+- [DSA-6515-1 vlc security update](https://lists.debian.org/debian-security-announce/2026/msg00428.html) — 2026-09-25 UTC. Debian reports VLC flaws CVE-2026-56711 and CVE-2026-73324 that can lead to code execution or denial of service when opening malformed media.

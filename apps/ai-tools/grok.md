@@ -7,7 +7,7 @@ summary: an AI assistant for conversation, research, coding, and multimodal gene
 vendor: xAI
 website: https://grok.com/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:08:27Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
 - name: Browser-based access
   scope: Web service; access depends on a supported browser and device. This profile does not assert a native client on any operating system.
@@ -26,9 +26,18 @@ recent_research:
   published_utc: '2026-11-06'
   scope_note: Android malware misuses Grok as a service; the article does not report
     a compromise of Grok.
+- title: 'Public by Default: Exposed Grok Apps and the AI App-Builder Leak Pattern'
+  url: https://labs.cloudsecurityalliance.org/research/csa-research-note-grok-build-apps-exposed-by-default-2026111/
+  published_utc: '2026-11-11'
+  scope_note: CSA summarizes Claroc research on public Grok Build apps; findings concern hosted apps and default sharing,
+    and the quantitative estimates are not independently verified by CSA.
 ---
 
 # Grok
+
+## CPE and vulnerability identity
+
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Grok). No exact NVD CPE for the Grok web service was established from the reviewed search; similarly named products are excluded.
 
 ## Application brief
 
@@ -62,8 +71,13 @@ This product appears in [a16z's October 2026 top-50 generative AI web products](
 
 **Evidence to request.** Obtain the vendor's DPA, subprocessor list, retention and deletion terms, data residency options, training and model-improvement settings, security assessment or audit report, SSO/MFA and role controls, audit export, incident notification terms, and business continuity commitments. Confirm whether enterprise controls differ from personal accounts. Define account, token, integration, and content offboarding.
 
+## CVEs published in the past six months
+
+**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-05 through 2026-12-05 UTC; checked 2026-12-05T22:59:43Z. This is not a claim of zero vulnerabilities.
+
 ## Threat intelligence and security research
 
-Reviewed research published in the past 90 days as of 2026-12-05:
+Reviewed research published in the past six calendar months as of 2026-12-05:
 
+- [Public by Default: Exposed Grok Apps and the AI App-Builder Leak Pattern](https://labs.cloudsecurityalliance.org/research/csa-research-note-grok-build-apps-exposed-by-default-2026111/) — 2026-11-11 UTC. CSA summarizes Claroc research on public Grok Build apps; findings concern hosted apps and default sharing, and the quantitative estimates are not independently verified by CSA.
 - [Groklem: an Android banker that rents Grok to read your texts](https://starlabs.sg/blog/2026/11-groklem-an-android-banker-that-rents-grok-to-read-your-texts/) — 2026-11-06 UTC. Android malware misuses Grok as a service; the article does not report a compromise of Grok.

@@ -6,7 +6,7 @@ summary: Remote access and endpoint management platform with a persistent Window
 vendor: TeamViewer
 website: https://www.teamviewer.com/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
   - name: Windows
     scope: "TeamViewer Remote and Tensor on supported Windows client and Server releases; versions and features vary by OS."
@@ -47,10 +47,19 @@ indicators:
       role: TeamViewer network infrastructure; broad vendor domain
       source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/troubleshooting/ports-used-by-teamviewer/
   certificates: []
-recent_research: []
+recent_research:
+- title: TeamViewer security advisory (AV26-977)
+  url: https://www.cyber.gc.ca/en/alerts-advisories/teamviewer-security-advisory-av26-977
+  published_utc: '2026-09-29'
+  scope_note: The Canadian Cyber Centre lists affected TeamViewer Full Client and Host versions on Windows, macOS, and Linux
+    and directs administrators to vendor fixes.
 ---
 
 # TeamViewer
+
+## CPE and vulnerability identity
+
+NVD CPE family: `cpe:2.3:a:teamviewer:teamviewer:*:*:*:*:*:*:*:*`, `cpe:2.3:a:teamviewer:remote:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=TeamViewer). TeamViewer and TeamViewer Remote reflect the classic and current remote-access clients.
 
 ## Application brief
 
@@ -88,6 +97,12 @@ Confirm the deployment owner and management tenant. Examine service install time
 - Request current audit reports and scope, penetration test summary, incident notification process, service availability commitments, and support escalation terms for the specific product purchased.
 - Define offboarding: revoke operator accounts, remove device assignments and unattended credentials, uninstall services, export required logs, and confirm deletion of stored tenant data.
 
+## CVEs published in the past six months
+
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+
 ## Threat intelligence and security research
 
-No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.
+Reviewed research published in the past six calendar months as of 2026-12-05:
+
+- [TeamViewer security advisory (AV26-977)](https://www.cyber.gc.ca/en/alerts-advisories/teamviewer-security-advisory-av26-977) — 2026-09-29 UTC. The Canadian Cyber Centre lists affected TeamViewer Full Client and Host versions on Windows, macOS, and Linux and directs administrators to vendor fixes.

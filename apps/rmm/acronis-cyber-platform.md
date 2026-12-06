@@ -6,7 +6,7 @@ summary: Cloud cyber protection and endpoint management platform with Acronis Wi
 vendor: Acronis
 website: https://www.acronis.com/en-us/products/cloud/cyber-protect/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
   - name: Windows
     scope: "Cyber Protection agent for supported Windows client and Server releases; Windows on ARM has a separate agent with feature limits."
@@ -74,6 +74,10 @@ recent_research: []
 
 # Acronis Cyber Platform
 
+## CPE and vulnerability identity
+
+NVD CPE family: `cpe:2.3:a:acronis:cyber_protect_cloud_agent:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Acronis+Cyber+Protect). NVD names the managed endpoint component Cyber Protect Cloud Agent; standalone Cyber Protect and Home Office products are excluded.
+
 ## Application brief
 
 Acronis Cyber Platform combines backup and recovery, endpoint protection, vulnerability assessment, patching, monitoring, and optional remote management in a modular cloud service. The [Windows service inventory](https://care.acronis.com/s/article/Acronis-Cyber-Protect-Cloud-Windows-services-and-processes?language=en_US) identifies separate agents for communication, patching, monitoring, inventory, scripting, shell, and desktop functions. Optional RMM components can run as `Local System`. An installation can therefore have materially different endpoint control and data exposure depending on enabled modules.
@@ -109,6 +113,10 @@ The generated process and path searches are inventory leads. Confirm the license
 - Classify backed-up content, endpoint inventory, command output, and personal data. Identify selected data-center region, cross-border transfers, retention, DPA, and subprocessors using the [Acronis privacy materials](https://www.acronis.com/en/trust-center/privacy/).
 - Request current assurance reports with product scope, recovery objectives and exercise evidence, incident notification commitments, and data restoration responsibilities.
 - Document exit: disable remote functions and accounts, revoke tokens, uninstall agents, export backups, and verify backup and tenant-data deletion after contractual retention.
+
+## CVEs published in the past six months
+
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

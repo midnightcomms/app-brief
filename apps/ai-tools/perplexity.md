@@ -7,7 +7,7 @@ summary: an AI answer engine that combines search with generated responses and c
 vendor: Perplexity
 website: https://www.perplexity.ai/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
 - name: Browser-based access
   scope: Web service; access depends on a supported browser and device. This profile does not assert a native client on any operating system.
@@ -20,10 +20,19 @@ indicators:
     role: Official web entry point; presence lead, not a complete backend allowlist
     source: https://www.perplexity.ai/
   certificates: []
-recent_research: []
+recent_research:
+- title: How Perplexity defended against an autonomous AI attacker
+  url: https://www.perplexity.ai/en-GB/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker
+  published_utc: '2026-12-02'
+  scope_note: Perplexity reports automated probing for cloud credentials against its infrastructure and says its controls
+    blocked access to internal systems and customer data.
 ---
 
 # Perplexity
+
+## CPE and vulnerability identity
+
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Perplexity). No exact NVD CPE for the Perplexity web service was established from the reviewed search; similarly named products are excluded.
 
 ## Application brief
 
@@ -57,6 +66,12 @@ This product appears in [a16z's October 2026 top-50 generative AI web products](
 
 **Evidence to request.** Obtain the vendor's DPA, subprocessor list, retention and deletion terms, data residency options, training and model-improvement settings, security assessment or audit report, SSO/MFA and role controls, audit export, incident notification terms, and business continuity commitments. Confirm whether enterprise controls differ from personal accounts. Define account, token, integration, and content offboarding.
 
+## CVEs published in the past six months
+
+**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-05 through 2026-12-05 UTC; checked 2026-12-05T22:59:43Z. This is not a claim of zero vulnerabilities.
+
 ## Threat intelligence and security research
 
-No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.
+Reviewed research published in the past six calendar months as of 2026-12-05:
+
+- [How Perplexity defended against an autonomous AI attacker](https://www.perplexity.ai/en-GB/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) — 2026-12-02 UTC. Perplexity reports automated probing for cloud credentials against its infrastructure and says its controls blocked access to internal systems and customer data.

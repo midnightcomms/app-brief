@@ -74,6 +74,8 @@ article h2, .supported-os h2, .inventory h2, .detections h2, .recent-research h2
 article p, article li { color: #39464c; }
 article code, .profile-facts code { background: #ece9e1; border-radius: .25rem; padding: .1rem .3rem; overflow-wrap: anywhere; }
 article a { overflow-wrap: anywhere; }
+article table { display: block; overflow-x: auto; border: 1px solid var(--line); border-radius: .65rem; background: var(--paper); }
+article table td:nth-child(3) { min-width: 18rem; }
 .profile-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin: 1.2rem 0 2rem; }
 .profile-facts > div { background: var(--paper); border: 1px solid var(--line); border-radius: .7rem; padding: .8rem .9rem; min-width: 0; }
 .profile-facts dt { color: var(--muted); font-size: .76rem; font-weight: 750; text-transform: uppercase; letter-spacing: .06em; }

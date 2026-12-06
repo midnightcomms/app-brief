@@ -6,7 +6,7 @@ summary: File synchronization client for a selected Nextcloud server deployment.
 vendor: Nextcloud
 website: https://nextcloud.com/install/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
 - name: Windows
   scope: Desktop sync client; feature and version support follow the linked vendor requirements.
@@ -32,6 +32,10 @@ recent_research: []
 ---
 
 # Nextcloud Desktop
+
+## CPE and vulnerability identity
+
+NVD CPE family: `cpe:2.3:a:nextcloud:desktop:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Nextcloud+Desktop). The reviewed NVD application family identifies Nextcloud Desktop; unrelated plugins, extensions, and sibling products are excluded.
 
 ## Application brief
 
@@ -67,6 +71,10 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 - Map the data processed: Synchronized documents, server address, account credentials, and local client logs. Specify region, retention, deletion, cross-border transfers, and subprocessors; review the DPA if the service is externally hosted.
 - Confirm update channel, patch cadence, application or plugin controls, vulnerability disclosure, incident notification, and recovery commitments applicable to this product.
 - Test log export and endpoint removal. Define offboarding for accounts, tokens, local software, cached data, and externally stored content.
+
+## CVEs published in the past six months
+
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

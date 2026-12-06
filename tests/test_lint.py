@@ -5,12 +5,26 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
+
+import yaml
 
 SOURCE = Path(__file__).resolve().parents[1]
 
 
 class LintGateTest(unittest.TestCase):
+    def test_six_calendar_month_research_boundary(self):
+        sys.path.insert(0, str(SOURCE / "scripts"))
+        from catalog import recent_research
+
+        items = [{"published_utc": day} for day in ("2026-06-04", "2026-06-05", "2026-12-05", "2026-12-06")]
+        self.assertEqual([item["published_utc"] for item in recent_research({"recent_research": items}, date(2026, 12, 5))],
+                         ["2026-06-05", "2026-12-05"])
+        leap_items = [{"published_utc": day} for day in ("2024-02-28", "2024-02-29", "2024-08-31")]
+        self.assertEqual([item["published_utc"] for item in recent_research({"recent_research": leap_items}, date(2024, 8, 31))],
+                         ["2024-02-29", "2024-08-31"])
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -108,6 +122,18 @@ class LintGateTest(unittest.TestCase):
         path.write_text(original.replace("published_utc: '2026-11-05'", "published_utc: '2027-11-05'"), encoding="utf-8")
         self.assertIn("future", self.run_lint("--allow-fixture").stderr)
 
+    def test_invalid_cpe_and_stale_cve_markdown_are_rejected(self):
+        data_path = self.root / "data" / "vulnerabilities.yml"
+        original = data_path.read_text(encoding="utf-8")
+        data = yaml.safe_load(original)
+        data["products"]["screenconnect"]["cpe"]["identifiers"] = ["not-a-cpe"]
+        data_path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+        self.assertIn("invalid CPE identifier", self.run_lint("--allow-fixture").stderr)
+        data_path.write_text(original, encoding="utf-8")
+        path = self.root / "apps" / "productivity" / "seven-zip.md"
+        path.write_text(path.read_text(encoding="utf-8").replace("## CVEs published in the past six months", "## Old CVEs"), encoding="utf-8")
+        self.assertIn("missing required brief section", self.run_lint("--allow-fixture").stderr)
+
     def test_missing_publisher_facts_are_rejected(self):
         path = self.root / "data" / "publisher_facts.yml"
         path.write_text("\n".join(line for line in path.read_text(encoding="utf-8").splitlines()
@@ -154,8 +180,10 @@ assert '09D3CBF84332886FF689B04BAF7F768C' in page
 assert 'TPRM intake considerations' in page
 assert 'Last updated ' in page and '(UTC)' in page
 assert 'X · @midnight_comms' in page
+assert 'assets/avatar.png' in page and 'assets/favicon.png' in page
 assert 'https://github.com/midnightcomms' in page
 assert 'Application name' in page and 'Base domain' in page
+assert 'NVD CPE' in page and 'CVEs published in the past six months' in page
 assert 'Publisher founded' in page and 'Country of origin' in page
 assert 'Publisher or project' in page and 'Israel' in page
 assert 'Threat intelligence and security research' in page
@@ -167,6 +195,7 @@ assert 'macOS process names' in seven_zip and 'Linux process names' in seven_zip
 assert '/usr/lib/7zip/' in seven_zip and '7zz.exe' in seven_zip
 assert 'First Party' in seven_zip and 'Third Party' in seven_zip
 assert 'Project started' in seven_zip and 'Russia' in seven_zip
+assert 'CVE-2026-' in seven_zip
 index = (ROOT / '_site/index.html').read_text(encoding='utf-8')
 assert 'id="suggestions"' in index and 'id="pagination"' in index
 assert 'id="intel-only"' in index
@@ -175,7 +204,7 @@ assert index.count('data-threat-intel="true"') == expected_intel
 assert index.count('class="intel-badge"') == expected_intel
 assert 'data-threat-intel="false"' in index
 assert ('class="intel-badge"' in chatgpt) == bool(recent_research(next(meta for meta, _ in profiles() if meta['slug'] == 'chatgpt'), datetime.now(timezone.utc).date()))
-assert 'class="intel-badge"' not in seven_zip
+assert 'class="intel-badge"' in seven_zip
 adot = (ROOT / '_site/apps/adot/index.html').read_text(encoding='utf-8')
 assert 'SK Telecom' in adot and '1984' in adot and 'South Korea' in adot
 """

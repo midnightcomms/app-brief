@@ -6,7 +6,7 @@ summary: RMM and IT service platform with a Windows AteraAgent and documented ag
 vendor: Atera
 website: https://www.atera.com/
 updated: '2026-12-05'
-updated_utc: '2026-12-05T21:13:16Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
   - name: Windows
     scope: "Atera agent on Windows 11 and Windows Server 2019, 2022, and 2025; older releases are unsupported."
@@ -66,10 +66,19 @@ indicators:
       sha256: F166BF0CC1FB75EA35DB8FB76143A4946A63FF5B1720F787B99014D4777D81D7
       valid_to: '2025-03-18'
       source: https://support.atera.com/hc/article_attachments/21961996265116
-recent_research: []
+recent_research:
+- title: Tenant Spray - Wider SaaS Supply Chain Targeting Beyond ConnectWise
+  url: https://www.obsidiansecurity.com/incident-watch/wider-saas-supply-chain-targeting-beyond-connectwise
+  published_utc: '2026-10-23'
+  scope_note: Obsidian observed attempts using a valid Atera Microsoft 365 integration credential; attempts in its monitored
+    tenants failed because the integration was absent. Atera said it contained the attack.
 ---
 
 # Atera
+
+## CPE and vulnerability identity
+
+NVD CPE family: `cpe:2.3:a:atera:atera:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Atera). The reviewed NVD application family identifies Atera; unrelated plugins, extensions, and sibling products are excluded.
 
 ## Application brief
 
@@ -107,6 +116,12 @@ Check whether the device is in an approved tenant, who installed the agent, and 
 - Request the current SOC 2 report, scope, exceptions, pen test summary, business continuity evidence, and subprocessor list from [Atera's Trust Center](https://trust.atera.com/). Confirm the report covers the specific service and period being purchased.
 - Define offboarding: disable technician access, terminate remote sessions, remove agents and add-ons, revoke integration tokens, and obtain data deletion confirmation.
 
+## CVEs published in the past six months
+
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+
 ## Threat intelligence and security research
 
-No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.
+Reviewed research published in the past six calendar months as of 2026-12-05:
+
+- [Tenant Spray - Wider SaaS Supply Chain Targeting Beyond ConnectWise](https://www.obsidiansecurity.com/incident-watch/wider-saas-supply-chain-targeting-beyond-connectwise) — 2026-10-23 UTC. Obsidian observed attempts using a valid Atera Microsoft 365 integration credential; attempts in its monitored tenants failed because the integration was absent. Atera said it contained the attack.

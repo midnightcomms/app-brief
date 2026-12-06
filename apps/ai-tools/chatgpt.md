@@ -8,7 +8,7 @@ vendor: OpenAI
 website: https://chatgpt.com/
 first_party_domains: [openai.com]
 updated: '2026-12-05'
-updated_utc: '2026-12-05T22:01:08Z'
+updated_utc: '2026-12-05T23:06:58Z'
 supported_os:
 - name: Browser-based access
   scope: Web service; access depends on a supported browser and device. This profile does not assert a native client on any operating system.
@@ -33,9 +33,18 @@ recent_research:
   url: https://research.checkpoint.com/2026/chatgpt-lockdown-mode-bypass-phishing-malware-delivery-and-silent-data-exfiltration/
   published_utc: '2026-11-05'
   scope_note: Check Point reports a since-fixed ChatGPT sandbox bypass.
+- title: 'AI brands as bait: How threat actors are using the AI hype in social engineering'
+  url: https://www.microsoft.com/en-us/security/blog/2026/06/08/ai-brands-as-bait-how-threat-actors-are-using-the-ai-hype-in-social-engineering/
+  published_utc: '2026-06-08'
+  scope_note: Microsoft documented ChatGPT-branded phishing and fraud lures; this is impersonation and does not indicate compromise
+    of ChatGPT.
 ---
 
 # ChatGPT
+
+## CPE and vulnerability identity
+
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ChatGPT). NVD results refer to third-party ChatGPT plugins and wrappers, not OpenAI’s ChatGPT web service.
 
 ## Application brief
 
@@ -71,8 +80,13 @@ This product appears in [a16z's October 2026 top-50 generative AI web products](
 
 **Evidence to request.** Obtain the vendor's DPA, subprocessor list, retention and deletion terms, data residency options, training and model-improvement settings, security assessment or audit report, SSO/MFA and role controls, audit export, incident notification terms, and business continuity commitments. Confirm whether enterprise controls differ from personal accounts. Define account, token, integration, and content offboarding.
 
+## CVEs published in the past six months
+
+**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-05 through 2026-12-05 UTC; checked 2026-12-05T22:59:43Z. This is not a claim of zero vulnerabilities.
+
 ## Threat intelligence and security research
 
-Reviewed research published in the past 90 days as of 2026-12-05:
+Reviewed research published in the past six calendar months as of 2026-12-05:
 
 - [ChatGPT Lockdown Mode Bypass: Phishing, Malware Delivery, and Silent Data Exfiltration](https://research.checkpoint.com/2026/chatgpt-lockdown-mode-bypass-phishing-malware-delivery-and-silent-data-exfiltration/) — 2026-11-05 UTC. Check Point reports a since-fixed ChatGPT sandbox bypass.
+- [AI brands as bait: How threat actors are using the AI hype in social engineering](https://www.microsoft.com/en-us/security/blog/2026/06/08/ai-brands-as-bait-how-threat-actors-are-using-the-ai-hype-in-social-engineering/) — 2026-06-08 UTC. Microsoft documented ChatGPT-branded phishing and fraud lures; this is impersonation and does not indicate compromise of ChatGPT.
