@@ -46,7 +46,9 @@ main { max-width: 1160px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
 .bundle-button small { color: var(--muted); font-size: .72rem; font-weight: 550; }
 .eyebrow { color: var(--olive); text-transform: uppercase; letter-spacing: .12em; font-weight: 800; font-size: .72rem; }
 .updated, .card small { color: var(--muted); font-size: .82rem; }
-.controls { display: grid; grid-template-columns: minmax(250px, 2fr) repeat(6, minmax(120px, 1fr)); gap: 1rem; align-items: start; margin: 0 0 1.4rem; }
+.controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; align-items: start; margin: 0 0 1.4rem; }
+.search-control { grid-column: span 2; }
+.controls > * { min-width: 0; }
 .controls label { display: block; margin-bottom: .4rem; font-size: .86rem; font-weight: 750; }
 .search-shell { position: relative; }
 input, select { width: 100%; min-height: 3rem; border: 1px solid #b8b8af; border-radius: .7rem; padding: .72rem .9rem; background: var(--paper); color: var(--ink); font: inherit; }
@@ -164,9 +166,8 @@ td code { overflow-wrap: anywhere; }
 .research-list li { border: 1px solid var(--line); border-radius: .65rem; background: var(--paper); padding: .85rem 1rem; }
 .research-list small { display: block; color: var(--muted); margin-top: .2rem; }
 footer { border-top: 1px solid var(--line); padding: 1.5rem; text-align: center; color: var(--muted); font-size: .85rem; background: var(--paper); }
-@media (max-width: 1150px) { .controls { grid-template-columns: repeat(3, minmax(0, 1fr)); } .search-control { grid-column: 1 / -1; } }
-@media (max-width: 950px) { .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } .intel-filter { grid-column: auto; } }
-@media (max-width: 700px) { .controls { grid-template-columns: 1fr; } .intel-filter { grid-column: auto; } .profile-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .header-tagline { display: none; } }
+@media (max-width: 950px) { .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } .search-control { grid-column: 1 / -1; } }
+@media (max-width: 700px) { .controls { grid-template-columns: 1fr; } .search-control { grid-column: auto; } .profile-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .header-tagline { display: none; } }
 @media (max-width: 760px) {
   .cve-tools { grid-template-columns: 1fr; }
   .cve-table-wrap { overflow: visible; border: 0; box-shadow: none; background: transparent; }
