@@ -1,0 +1,21 @@
+title: JDownloader Linux Process Presence
+id: 72c5690f-91dd-5450-b873-03de10aea248
+description: Finds Linux processes associated with JDownloader; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.jdownloader.JDownloader/blob/master/jd-wrapper.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /java
+    CommandLine|contains: /jdownloader/JDownloader.jar
+  condition: selection_guarded_1

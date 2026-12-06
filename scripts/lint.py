@@ -47,7 +47,10 @@ def logscale_errors(name: str, content: str) -> list[str]:
     launcher = (re.fullmatch(
         rf"\| \({field}=/((?:\\.|[^/\\])*)/i or CommandLine=/((?:\\.|[^/\\])*)/i\)",
         filter_line) if kind != "dns" else None)
-    patterns = simple.groups() if simple else launcher.groups() if launcher else ()
+    guarded = (re.fullmatch(
+        rf"\| \({field}=/((?:\\.|[^/\\])*)/i and CommandLine=/((?:\\.|[^/\\])*)/i\)",
+        filter_line) if kind == "process" else None)
+    patterns = simple.groups() if simple else launcher.groups() if launcher else guarded.groups() if guarded else ()
     if not patterns or not all(patterns):
         errors.append(f"{name}: invalid LogScale regex filter")
     else:

@@ -1269,3 +1269,78 @@ vivaldi:
     to this Linux Flatpak or to arbitrary Chromium CVEs.
   search_term: Vivaldi browser
   historical_only: true
+okular:
+  status: matched
+  families:
+  - a:kde:okular
+  scope_note: NVD has the product family a:kde:okular; match affected versions to the installed
+    Flathub build.
+  search_term: Okular
+gnome-document-scanner:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Document Scanner product
+    search; similar names and dependencies are excluded.
+  search_term: GNOME Simple Scan
+openrgb:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed OpenRGB product search; similar
+    names and dependencies are excluded.
+  search_term: OpenRGB
+jdownloader:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed JDownloader product search;
+    similar names and dependencies are excluded. NVD keyword CPE and CVE queries returned no exact
+    product entry. Do not substitute jDownloads (Joomla), Java runtime, FFmpeg, file-host plugins,
+    or the malicious May 2026 installer link targets.
+  search_term: JDownloader
+konsole:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Konsole product search; similar
+    names and dependencies are excluded. No exact KDE Konsole CPE was returned by NVD keyword
+    search. Exclude ClusterLabs Hawk HA Web Konsole, generic consoles, and the Flatpak runtime;
+    CVE-2025-49091 is a real Konsole CVE but was published before the six-month window.
+  search_term: Konsole
+shotcut:
+  status: matched
+  families:
+  - a:meltytech:shotcut
+  scope_note: NVD has the product family a:meltytech:shotcut; match affected versions to the installed
+    Flathub build. NVD application family a:meltytech:shotcut matches the current video editor.
+    Do not count the original unrelated 2004 codebase, FFmpeg/MLT dependency CVEs, or the September
+    2026 GHSA without an assigned NVD CVE as a product CVE.
+  search_term: Shotcut
+deskflow:
+  status: matched
+  families:
+  - a:deskflow:deskflow
+  scope_note: NVD has the product family a:deskflow:deskflow; match affected versions to the installed
+    Flathub build. NVD returns versioned a:deskflow:deskflow entries through older builds; family
+    membership is not evidence that the reviewed v1.27.0 is affected by each historical CVE.
+  search_term: Deskflow
+kde-dolphin:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Dolphin product search; similar
+    names and dependencies are excluded. The exact KDE Dolphin NVD CPE keyword query returned
+    zero records. Do not substitute Dolphin Emulator CPEs, generic KDE framework CPEs, or speculative
+    guessed CPEs.
+  search_term: KDE Dolphin
+mocktail:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Mocktail product search;
+    similar names and dependencies are excluded. No exact NVD Mocktail Roblox product CPE was
+    returned. Do not substitute the unrelated Huseyinnurbaki/mocktail mock-server project or Roblox
+    Corporation client CPEs.
+  search_term: Mocktail Roblox
+rufin:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Rufin product search; similar
+    names and dependencies are excluded. No exact NVD CPE was returned for this Rufin music player.
+    Avoid homonymous people/products and separate media-server or GStreamer dependency identifiers.
+  search_term: Rufin music player

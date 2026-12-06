@@ -1,0 +1,21 @@
+title: Okular Linux Process Presence
+id: a0053792-3376-56ec-8059-693ff65fe3ed
+description: Finds Linux processes associated with Okular; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.kde.okular/blob/master/org.kde.okular.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /okular-bin
+  condition: selection

@@ -1,0 +1,12 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:meltytech:shotcut:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Shotcut
+  scope_note: NVD has the product family a:meltytech:shotcut; match affected versions to the installed
+    Flathub build. NVD application family a:meltytech:shotcut matches the current video editor.
+    Do not count the original unrelated 2004 codebase, FFmpeg/MLT dependency CVEs, or the September
+    2026 GHSA without an assigned NVD CVE as a product CVE.
+cves: []
+checked_utc: '2026-12-06T20:28:18Z'
+window_start_utc: '2026-06-06'

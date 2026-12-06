@@ -1,0 +1,21 @@
+title: Rufin Linux Process Presence
+id: b5dc3737-46e8-5a90-a6fe-05fcf376c0df
+description: Finds Linux processes associated with Rufin; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/rufin-app/rufin/blob/v0.21.0/CMakeLists.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /rufin
+  condition: selection

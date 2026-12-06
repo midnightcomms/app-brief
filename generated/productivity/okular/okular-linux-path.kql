@@ -1,0 +1,7 @@
+// Application: Okular
+// Category: productivity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("okular-bin") and (FolderPath startswith "/app/bin/okular-bin")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

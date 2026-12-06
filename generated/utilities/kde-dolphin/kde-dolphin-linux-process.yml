@@ -1,0 +1,21 @@
+title: Dolphin Linux Process Presence
+id: 0c7fd607-185d-5fd8-9485-31875851c6d6
+description: Finds Linux processes associated with Dolphin; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.kde.dolphin/blob/master/run_dolphin.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /dolphin-bin
+  condition: selection

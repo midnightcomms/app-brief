@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=JDownloader
+  scope_note: No exact current NVD CPE was returned for the reviewed JDownloader product search;
+    similar names and dependencies are excluded. NVD keyword CPE and CVE queries returned no exact
+    product entry. Do not substitute jDownloads (Joomla), Java runtime, FFmpeg, file-host plugins,
+    or the malicious May 2026 installer link targets.
+cves: []
+checked_utc: '2026-12-06T20:28:18Z'
+window_start_utc: '2026-06-06'

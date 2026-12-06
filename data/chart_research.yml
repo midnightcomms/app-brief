@@ -850,3 +850,73 @@ links:
   reviewed_utc: '2026-12-06T20:20:13Z'
   scope_note: The process and executable path are scoped to the reviewed Flathub package com.vivaldi.Vivaldi;
     verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.kde.okular
+  brief_slug: okular
+  identity_source: https://flathub.org/apps/org.kde.okular
+  reviewed_utc: '2026-12-06T20:28:18Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.kde.okular;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.gnome.SimpleScan
+  brief_slug: gnome-document-scanner
+  identity_source: https://flathub.org/apps/org.gnome.SimpleScan
+  reviewed_utc: '2026-12-06T20:28:18Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.gnome.SimpleScan;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.openrgb.OpenRGB
+  brief_slug: openrgb
+  identity_source: https://flathub.org/apps/org.openrgb.OpenRGB
+  reviewed_utc: '2026-12-06T20:28:18Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.openrgb.OpenRGB;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.jdownloader.JDownloader
+  brief_slug: jdownloader
+  identity_source: https://flathub.org/apps/org.jdownloader.JDownloader
+  reviewed_utc: '2026-12-06T20:28:18Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.jdownloader.JDownloader;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.kde.konsole
+  brief_slug: konsole
+  identity_source: https://flathub.org/apps/org.kde.konsole
+  reviewed_utc: '2026-12-06T20:28:18Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.kde.konsole;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.shotcut.Shotcut
+  brief_slug: shotcut
+  identity_source: https://flathub.org/apps/org.shotcut.Shotcut
+  reviewed_utc: '2026-12-06T20:28:18Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.shotcut.Shotcut;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.deskflow.deskflow
+  brief_slug: deskflow
+  identity_source: https://flathub.org/apps/org.deskflow.deskflow
+  reviewed_utc: '2026-12-06T20:28:18Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.deskflow.deskflow;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.kde.dolphin
+  brief_slug: kde-dolphin
+  identity_source: https://flathub.org/apps/org.kde.dolphin
+  reviewed_utc: '2026-12-06T20:28:18Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.kde.dolphin;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: space.bigrat.mocktail
+  brief_slug: mocktail
+  identity_source: https://flathub.org/apps/space.bigrat.mocktail
+  reviewed_utc: '2026-12-06T20:28:18Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package space.bigrat.mocktail;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: app.rufin.rufin
+  brief_slug: rufin
+  identity_source: https://flathub.org/apps/app.rufin.rufin
+  reviewed_utc: '2026-12-06T20:28:18Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package app.rufin.rufin;
+    verify the installed revision and Flatpak app ID.

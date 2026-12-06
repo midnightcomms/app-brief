@@ -1,0 +1,21 @@
+title: Konsole Linux Process Presence
+id: 7c301853-eafc-5896-bb20-bf52aee062ed
+description: Finds Linux processes associated with Konsole; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.kde.konsole/blob/master/org.kde.konsole.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /konsole
+  condition: selection

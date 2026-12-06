@@ -638,3 +638,71 @@ Vivaldi Technologies AS:
   fact_scope: organization
   country_source: https://vivaldi.com/contact/
   country_source_party: first-party
+KDE:
+  year: 1996
+  country: Germany
+  source: https://kde.org/contact/
+  source_party: first-party
+  fact_scope: project
+  country_source: https://timeline.kde.org/
+  country_source_party: first-party
+The GNOME Project:
+  year: 1997
+  country: Mexico
+  source: https://www.gnome.org/about/
+  source_party: first-party
+  fact_scope: project
+  country_source: https://wiki.gnome.org/GUADEC(2f)2006(2f)PrintedContent(2f)PressKitSpanish.html
+  country_source_party: first-party
+Adam Honse / OpenRGB team:
+  year: 2019
+  country: Not established
+  source: https://gitlab.com/CalcProgrammer1/OpenRGB
+  source_party: first-party
+  fact_scope: project
+AppWork GmbH:
+  year: 2009
+  country: Germany
+  source: https://lei.bloomberg.com/leis/view/529900ZOW6HSQ54MVJ82
+  source_party: third-party
+  fact_scope: organization
+  country_source: https://www.appwork.org/
+  country_source_party: first-party
+KDE Community / KDE e.V.:
+  year: 1997
+  country: Germany
+  source: https://timeline.kde.org/
+  source_party: first-party
+  fact_scope: organization
+Meltytech, LLC:
+  year: 2011
+  country: United States
+  source: https://www.bizprofile.net/ca/oceanside/meltytech-llc
+  source_party: third-party
+  fact_scope: organization
+Deskflow Developers:
+  year: 2024
+  country: Not established
+  source: https://github.com/deskflow/deskflow/wiki/History
+  source_party: first-party
+  fact_scope: project
+KDE community / KDE e.V.:
+  year: 1997
+  country: Germany
+  source: https://ev.kde.org/whatiskdeev/
+  source_party: first-party
+  fact_scope: organization
+  country_source: https://ev.kde.org/whatiskdeev/
+  country_source_party: first-party
+Mocktail Project Authors:
+  year: 2026
+  country: Not established
+  source: https://api.github.com/repos/komaruworld/mocktail
+  source_party: third-party
+  fact_scope: project
+screwy and Rufin contributors:
+  year: 2026
+  country: Not established
+  source: https://api.github.com/repos/rufin-app/rufin
+  source_party: third-party
+  fact_scope: project

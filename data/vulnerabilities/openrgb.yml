@@ -1,0 +1,43 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=OpenRGB
+  scope_note: No exact current NVD CPE was returned for the reviewed OpenRGB product search; similar
+    names and dependencies are excluded.
+cves:
+- id: CVE-2026-18794
+  published_utc: '2026-08-26'
+  summary: Malformed OpenRGB SDK network messages can exhaust memory or trigger out-of-bounds
+    reads and writes in the server or client.
+  score: 8.8
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://security.opensuse.org/2026/08/25/openrgb-remote-vulnerabilities.html
+  scope_note: NVD score and date. SUSE reproduced issues through 1.0rc3; some hardening landed
+    in 1.0rc3-hotfix but SUSE described remaining protocol validation concerns. Reviewed Flatpak
+    builds 1.1. Exposure requires SDK client/server use; exact 1.1 status was not established.
+- id: CVE-2026-59682
+  published_utc: '2026-08-26'
+  summary: An OpenRGB SDK client can use profile operations to overwrite or delete arbitrary files
+    accessible to a running server.
+  score: 8.8
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://security.opensuse.org/2026/08/25/openrgb-remote-vulnerabilities.html
+  scope_note: NVD says OpenRGB through 1.0rc3; SUSE describes a 1.0rc3 hotfix restricting paths.
+    Reviewed Flatpak builds 1.1 and is outside that described vulnerable range. Server must be
+    running; root-run distro service impact is not a Flatpak default.
+- id: CVE-2026-59683
+  published_utc: '2026-08-26'
+  summary: OpenRGB SDK profile writes combined with attacker-controlled controller strings can
+    enable account or system compromise according to server privileges.
+  score: 9.3
+  score_version: '4.0'
+  severity: CRITICAL
+  evidence_url: https://security.opensuse.org/2026/08/25/openrgb-remote-vulnerabilities.html
+  scope_note: SUSE reproduced in 1.0 release candidates through rc3 and describes a 1.0rc3 hotfix
+    blocking the direct path. Reviewed Flatpak builds 1.1. Server mode and reachable client path
+    are required; root impact pertains to a separate root-run distro service, not a default Flatpak.
+checked_utc: '2026-12-06T20:28:18Z'
+window_start_utc: '2026-06-06'
+cve_basis: product-mention

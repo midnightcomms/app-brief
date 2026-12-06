@@ -1,0 +1,21 @@
+title: Document Scanner Linux Process Presence
+id: 1d856efc-7164-5a52-9764-e8e877a7dcb5
+description: Finds Linux processes associated with Document Scanner; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.gnome.SimpleScan/blob/master/org.gnome.SimpleScan.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /simple-scan
+  condition: selection

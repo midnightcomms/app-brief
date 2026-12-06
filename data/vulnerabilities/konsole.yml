@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Konsole
+  scope_note: No exact current NVD CPE was returned for the reviewed Konsole product search; similar
+    names and dependencies are excluded. No exact KDE Konsole CPE was returned by NVD keyword
+    search. Exclude ClusterLabs Hawk HA Web Konsole, generic consoles, and the Flatpak runtime;
+    CVE-2025-49091 is a real Konsole CVE but was published before the six-month window.
+cves: []
+checked_utc: '2026-12-06T20:28:18Z'
+window_start_utc: '2026-06-06'

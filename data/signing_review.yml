@@ -872,3 +872,53 @@ products:
     reviewed_utc: '2026-12-06T20:20:13Z'
     scope: Reviewed Linux Flatpak com.vivaldi.Vivaldi; no product-specific certificate subject or
       fingerprint was verified.
+  okular:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:28:18Z'
+    scope: Reviewed Linux Flatpak org.kde.okular; no product-specific certificate subject or fingerprint
+      was verified.
+  gnome-document-scanner:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:28:18Z'
+    scope: Reviewed Linux Flatpak org.gnome.SimpleScan; no product-specific certificate subject
+      or fingerprint was verified.
+  openrgb:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:28:18Z'
+    scope: Reviewed Linux Flatpak org.openrgb.OpenRGB; no product-specific certificate subject or
+      fingerprint was verified.
+  jdownloader:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:28:18Z'
+    scope: Reviewed Linux Flatpak org.jdownloader.JDownloader; no product-specific certificate subject
+      or fingerprint was verified.
+  konsole:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:28:18Z'
+    scope: Reviewed Linux Flatpak org.kde.konsole; no product-specific certificate subject or fingerprint
+      was verified.
+  shotcut:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:28:18Z'
+    scope: Reviewed Linux Flatpak org.shotcut.Shotcut; no product-specific certificate subject or
+      fingerprint was verified.
+  deskflow:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:28:18Z'
+    scope: Reviewed Linux Flatpak org.deskflow.deskflow; no product-specific certificate subject
+      or fingerprint was verified.
+  kde-dolphin:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:28:18Z'
+    scope: Reviewed Linux Flatpak org.kde.dolphin; no product-specific certificate subject or fingerprint
+      was verified.
+  mocktail:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:28:18Z'
+    scope: Reviewed Linux Flatpak space.bigrat.mocktail; no product-specific certificate subject
+      or fingerprint was verified.
+  rufin:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:28:18Z'
+    scope: Reviewed Linux Flatpak app.rufin.rufin; no product-specific certificate subject or fingerprint
+      was verified.

@@ -1,0 +1,22 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=KDE+Dolphin
+  scope_note: No exact current NVD CPE was returned for the reviewed Dolphin product search; similar
+    names and dependencies are excluded. The exact KDE Dolphin NVD CPE keyword query returned
+    zero records. Do not substitute Dolphin Emulator CPEs, generic KDE framework CPEs, or speculative
+    guessed CPEs.
+cves:
+- id: CVE-2026-110236
+  published_utc: '2026-10-13'
+  summary: Crafted folder names containing shell metacharacters can escape quoting in Dolphin
+    custom-command {path} substitution when a user double-clicks the view background.
+  score: 7.1
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://www.vulncheck.com/advisories/kde-dolphin-24.08.0-through-26.08.2-os-command-injection-via-crafted-folder-name
+  scope_note: VulnCheck CNA product mention; affected Dolphin 24.08.0 through 26.08.2. Reviewed
+    Flatpak source pins 26.08.3, outside the stated range; deployed revision must be checked.
+checked_utc: '2026-12-06T20:28:18Z'
+window_start_utc: '2026-06-06'
+cve_basis: product-mention

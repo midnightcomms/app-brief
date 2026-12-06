@@ -1,0 +1,21 @@
+title: Mocktail Linux Process Presence
+id: 9e01f92e-2d41-5e3b-b912-3fe9f16ce89d
+description: Finds Linux processes associated with Mocktail; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/komaruworld/mocktail/blob/f7e519bae1250c9eea8b624c89bfe28deb3adcbb/CMakeLists.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /mocktail
+  condition: selection

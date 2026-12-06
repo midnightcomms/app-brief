@@ -112,7 +112,7 @@ def validate_profile(path: Path, meta: dict) -> None:
     if snapshot.get("source") != "https://services.nvd.nist.gov/rest/json/cves/2.0":
         raise ValueError(f"{path}: CVE snapshot needs NVD API provenance")
     cve_basis = snapshot.get("cve_basis", "cpe")
-    if cve_basis not in ("cpe", "product-mention", "vendor-confirmed-component"):
+    if cve_basis not in ("cpe", "product-mention", "vendor-confirmed-component", "vendor-advisory"):
         raise ValueError(f"{path}: invalid CVE evidence basis")
     if cpe["status"] == "not-found" and snapshot["cves"] and cve_basis == "cpe":
         raise ValueError(f"{path}: CVEs need a matched product CPE or separate product evidence")
@@ -128,15 +128,16 @@ def validate_profile(path: Path, meta: dict) -> None:
         if cve_basis != "cpe" and (not isinstance(item.get("evidence_url"), str)
                                     or not item["evidence_url"].startswith("https://")):
             label = ("product-mentioned CVE" if cve_basis == "product-mention"
+                     else "vendor-advisory CVE" if cve_basis == "vendor-advisory"
                      else "vendor-confirmed component CVE")
             raise ValueError(f"{path}: {label} needs a product-specific evidence URL")
-        if cve_basis == "vendor-confirmed-component":
+        if cve_basis in ("vendor-confirmed-component", "vendor-advisory"):
             evidence_host = (urlsplit(item["evidence_url"]).hostname or "").lower()
             owned_hosts = {base_domain(meta["website"]), *meta.get("first_party_domains", [])}
             if (not isinstance(item.get("scope_note"), str) or not item["scope_note"].strip()
                     or not any(evidence_host == host or evidence_host.endswith("." + host)
                                for host in owned_hosts)):
-                raise ValueError(f"{path}: inherited-component CVE needs scoped first-party confirmation")
+                raise ValueError(f"{path}: vendor CVE needs scoped first-party confirmation")
         try:
             published = date.fromisoformat(item["published_utc"])
         except (KeyError, TypeError, ValueError) as exc:
@@ -282,11 +283,20 @@ def validate_profile(path: Path, meta: dict) -> None:
                                            or not re.fullmatch(r"/[A-Za-z0-9/._+-]+", marker)
                                            or "//" in marker):
                     raise ValueError(f"{path}: invalid {platform} command-line marker")
+                if item.get("require_marker", False) not in (True, False) or (
+                        item.get("require_marker") and (kind != "processes" or marker is None
+                                                        or item.get("detect", True) is False)):
+                    raise ValueError(f"{path}: require_marker needs a detected process and marker")
                 absolute_path = value.startswith("/") and re.fullmatch(r"/[A-Za-z0-9/._+ -]+", value)
                 flatpak_data_path = (item.get("detect") is False and
                                      re.fullmatch(r"~/\.var/app/[A-Za-z0-9._-]+/", value))
                 if kind == "paths" and (value != value.strip() or not (absolute_path or flatpak_data_path)):
                     raise ValueError(f"{path}: invalid {platform} path")
+        detected_processes = [x for x in inventory.get("processes", []) if x.get("detect", True)]
+        if any(x.get("require_marker") for x in detected_processes) and (
+                len(detected_processes) != 1 or
+                any(x.get("detect", True) for x in inventory.get("paths", []))):
+            raise ValueError(f"{path}: guarded process mode needs one process and context-only paths")
 
 
 def vulnerability_snapshot() -> dict:
@@ -476,6 +486,29 @@ def kql(meta: dict) -> dict[str, str]:
         out[f"{slug}-network.kql"] = prefix + "DeviceNetworkEvents\n| where Timestamp > ago(30d)\n" + f"| where InitiatingProcessFileName in~ ({name_list})\n" + "| extend RemoteHost = iff(RemoteUrl contains \"://\", tostring(parse_url(RemoteUrl).Host), RemoteUrl)\n" + f"| where {clauses}\n" + "| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol\n"
     for platform, inventory in meta.get("platform_indicators", {}).items():
         process_items = [x for x in inventory.get("processes", []) if x.get("detect", True)]
+        guarded_items = [x for x in process_items if x.get("require_marker")]
+        if guarded_items:
+            ordinary_items = [x for x in process_items if not x.get("require_marker")]
+            clauses = []
+            if ordinary_items:
+                ordinary_names = ", ".join(q(x["value"]) for x in ordinary_items)
+                clauses.append(f"FileName in~ ({ordinary_names})")
+                clauses.extend(f"ProcessCommandLine contains {q(x['command_line_marker'])}"
+                               for x in ordinary_items if x.get("command_line_marker"))
+            clauses.extend(f"(FileName =~ {q(x['value'])} and ProcessCommandLine contains {q(x['command_line_marker'])})"
+                           for x in guarded_items)
+            process_clause = " or ".join(clauses)
+            os_slug = platform.lower()
+            out[f"{slug}-{os_slug}-process.kql"] = (prefix + "DeviceProcessEvents\n| where Timestamp > ago(30d)\n"
+                f"| where {process_clause}\n"
+                "| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine\n")
+            guarded_paths = [x["value"] for x in inventory.get("paths", []) if x.get("detect", True)]
+            if guarded_paths:
+                path_clause = " or ".join(f"FolderPath startswith {q(p)}" for p in guarded_paths)
+                out[f"{slug}-{os_slug}-path.kql"] = (prefix + "DeviceProcessEvents\n| where Timestamp > ago(30d)\n"
+                    f"| where ({process_clause}) and ({path_clause})\n"
+                    "| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine\n")
+            continue
         posix_names = [x["value"] for x in process_items]
         if not posix_names:
             continue
@@ -576,12 +609,21 @@ def sigma(meta: dict) -> dict[str, str]:
         if not posix_names:
             continue
         os_slug = platform.lower()
-        launch_markers = list(dict.fromkeys(x["command_line_marker"] for x in process_items
-                                                if x.get("command_line_marker")))
-        detection = {"selection": {"Image|endswith": ["/" + name for name in posix_names]}}
-        if launch_markers:
-            detection["selection_launcher"] = {"CommandLine|contains": launch_markers}
-        detection["condition"] = "selection or selection_launcher" if launch_markers else "selection"
+        guarded_items = [x for x in process_items if x.get("require_marker")]
+        ordinary_items = [x for x in process_items if not x.get("require_marker")]
+        detection = {}
+        if ordinary_items:
+            detection["selection"] = {"Image|endswith": ["/" + x["value"] for x in ordinary_items]}
+            launch_markers = list(dict.fromkeys(x["command_line_marker"] for x in ordinary_items
+                                                    if x.get("command_line_marker")))
+            if launch_markers:
+                detection["selection_launcher"] = {"CommandLine|contains": launch_markers}
+        for index, item in enumerate(guarded_items, 1):
+            detection[f"selection_guarded_{index}"] = {
+                "Image|endswith": "/" + item["value"],
+                "CommandLine|contains": item["command_line_marker"],
+            }
+        detection["condition"] = " or ".join(detection)
         posix_rule = {
             "title": f"{meta['title']} {platform} Process Presence",
             "id": str(uuid.uuid5(NAMESPACE, f"{slug}:{os_slug}:process")),
@@ -630,6 +672,37 @@ def logscale(meta: dict) -> dict[str, str]:
             "| table([@timestamp, aid, event_platform, DomainName, ContextProcessId], limit=1000)\n")
     for platform, inventory in meta.get("platform_indicators", {}).items():
         process_items = [x for x in inventory.get("processes", []) if x.get("detect", True)]
+        guarded_items = [x for x in process_items if x.get("require_marker")]
+        if guarded_items:
+            os_slug = platform.lower()
+            event_platform = "Lin" if platform == "Linux" else "Mac"
+            ordinary_items = [x for x in process_items if not x.get("require_marker")]
+            clauses = []
+            if ordinary_items:
+                names_pattern = "|".join(re.escape(x["value"]).replace(r"\ ", " ") for x in ordinary_items)
+                clauses.append(f"ImageFileName=/\\/(?:{names_pattern})$/i")
+                ordinary_markers = [x["command_line_marker"] for x in ordinary_items if x.get("command_line_marker")]
+                if ordinary_markers:
+                    marker_pattern = "|".join(re.escape(marker).replace("/", r"\/") for marker in ordinary_markers)
+                    clauses.append(f"CommandLine=/(?:{marker_pattern})/i")
+            for item in guarded_items:
+                name_pattern = re.escape(item["value"]).replace(r"\ ", " ")
+                marker_pattern = re.escape(item["command_line_marker"]).replace("/", r"\/")
+                clauses.append(f"(ImageFileName=/\\/{name_pattern}$/i and CommandLine=/{marker_pattern}/i)")
+            process_clause = " or ".join(clauses)
+            out[f"{slug}-{os_slug}-process.logscale"] = (prefix +
+                f"#event_simpleName=ProcessRollup2\n| event_platform={event_platform}\n"
+                f"| {process_clause}\n"
+                "| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)\n")
+            guarded_paths = [x["value"] for x in inventory.get("paths", []) if x.get("detect", True)]
+            if guarded_paths:
+                path_pattern = "|".join("^" + re.escape(path).replace("/", r"\/").replace(r"\ ", " ")
+                                        + ("" if path.endswith("/") else "$") for path in guarded_paths)
+                out[f"{slug}-{os_slug}-path.logscale"] = (prefix +
+                    f"#event_simpleName=ProcessRollup2\n| event_platform={event_platform}\n"
+                    f"| ({process_clause}) and ImageFileName=/(?:{path_pattern})/i\n"
+                    "| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)\n")
+            continue
         posix_names = [x["value"] for x in process_items]
         if not posix_names:
             continue
@@ -799,10 +872,15 @@ def vulnerability_sections(meta: dict) -> tuple[str, str]:
                        .replace("<", "&lt;").replace(">", "&gt;").replace("\n", " "))
             score = item["score"]
             score_text = (f"{score:.1f} (v{item['score_version']}, {item['severity']})"
-                          if score is not None else "Not scored")
-            if snapshot.get("cve_basis") == "vendor-confirmed-component":
+                          if score is not None else
+                          f"Not scored ({item['severity'].title()} vendor rating)"
+                          if snapshot.get("cve_basis") == "vendor-advisory" and item.get("severity")
+                          else "Not scored")
+            if snapshot.get("cve_basis") in ("vendor-confirmed-component", "vendor-advisory"):
                 summary += f" [Vendor confirmation]({item['evidence_url']})"
-            cve_section += (f"| [{item['id']}](https://nvd.nist.gov/vuln/detail/{item['id']}) | "
+            cve_url = (item["evidence_url"] if snapshot.get("cve_basis") == "vendor-advisory"
+                       else f"https://nvd.nist.gov/vuln/detail/{item['id']}")
+            cve_section += (f"| [{item['id']}]({cve_url}) | "
                             f"{item['published_utc']} | {summary} | {score_text} |\n")
     return cpe_section, cve_section
 
@@ -812,6 +890,12 @@ def cve_intro(meta: dict) -> str:
     snapshot = meta["cve_snapshot"]
     start = snapshot["window_start_utc"]
     checked = snapshot["checked_utc"]
+    if snapshot.get("cve_basis") == "vendor-advisory":
+        return (f"**Publisher advisory CVEs: at least {len(snapshot['cves'])}.** "
+                f"The publisher's linked advisories assign these CVE IDs in the {start} through {checked[:10]} UTC "
+                f"publication window; checked {checked}. NVD had no matching product record at review time, "
+                "so scores and affected versions come from the advisory when available. Verify the installed "
+                "version before treating an endpoint as vulnerable. This is a minimum observed list.")
     if snapshot.get("cve_basis") == "vendor-confirmed-component":
         return (f"**Vendor-confirmed inherited-component CVEs: at least {len(snapshot['cves'])}.** "
                 f"These NVD CVEs were published from {start} through {checked[:10]} UTC; checked {checked}. "
@@ -858,14 +942,18 @@ def cve_panel(meta: dict) -> str:
         severity_class = severity.lower() if severity in {"CRITICAL", "HIGH", "MEDIUM", "LOW", "NONE"} else "unscored"
         if item["score"] is None:
             score = '<span class="cve-score cve-score-unscored">Not scored</span>'
+            if meta["cve_snapshot"].get("cve_basis") == "vendor-advisory" and item.get("severity"):
+                score += f'<small class="cve-version">Vendor rating: {html.escape(item["severity"].title())}</small>'
         else:
             score = (f'<span class="cve-score cve-score-{severity_class}"><strong>{item["score"]:.1f}</strong>'
                      f'<span>{html.escape(severity.title())}</span></span>'
                      f'<small class="cve-version">CVSS v{html.escape(item["score_version"])}</small>')
-        if meta["cve_snapshot"].get("cve_basis") == "vendor-confirmed-component":
+        if meta["cve_snapshot"].get("cve_basis") in ("vendor-confirmed-component", "vendor-advisory"):
             description += (f' <a href="{html.escape(item["evidence_url"], quote=True)}" '
                             'rel="noopener">Vendor confirmation</a>')
-        rows.append(f'<tr data-severity="{severity_class}"><td data-label="CVE"><a class="cve-id" href="https://nvd.nist.gov/vuln/detail/{cve_id}">{cve_id}</a></td>'
+        cve_url = (item["evidence_url"] if meta["cve_snapshot"].get("cve_basis") == "vendor-advisory"
+                   else f"https://nvd.nist.gov/vuln/detail/{cve_id}")
+        rows.append(f'<tr data-severity="{severity_class}"><td data-label="CVE"><a class="cve-id" href="{html.escape(cve_url, quote=True)}">{cve_id}</a></td>'
                     f'<td data-label="Published"><time datetime="{published}">{published}</time></td>'
                     f'<td data-label="What it was">{description}</td><td data-label="CVSS score">{score}</td></tr>')
     tools = ""
@@ -879,6 +967,7 @@ def cve_panel(meta: dict) -> str:
                  '<p class="cve-result" role="status" aria-live="polite"></p>')
     caption = ("Verified NVD CVEs mentioning this product" if meta["cve_snapshot"].get("cve_basis") == "product-mention"
                else "Vendor-confirmed inherited-component CVEs" if meta["cve_snapshot"].get("cve_basis") == "vendor-confirmed-component"
+               else "Publisher advisory CVEs" if meta["cve_snapshot"].get("cve_basis") == "vendor-advisory"
                else "NVD CVEs for the mapped product CPE")
     table = (f'<div class="cve-table-wrap"><table class="cve-table"><caption class="visually-hidden">{caption}</caption>'
              '<colgroup><col class="cve-col-id"><col class="cve-col-date"><col><col class="cve-col-score"></colgroup>'

@@ -42,6 +42,25 @@ class NvdApplicabilityTests(unittest.TestCase):
         self.assertIn("Vendor confirmation", panel)
         self.assertNotIn("CVEs mentioning this product", panel)
 
+    def test_vendor_advisory_links_to_the_advisory_when_nvd_has_no_record(self):
+        advisory = "https://kde.org/info/security/advisory-for-okular"
+        profile = {
+            "cpe": {"status": "not-found"},
+            "cve_snapshot": {
+                "cve_basis": "vendor-advisory",
+                "window_start_utc": "2026-06-06",
+                "checked_utc": "2026-12-06T20:00:00Z",
+                "cves": [{"id": "CVE-2026-124454", "published_utc": "2026-11-12",
+                          "summary": "PDF JavaScript issue fixed in an upstream release.",
+                          "score": None, "score_version": None, "severity": None,
+                          "evidence_url": advisory}],
+            },
+        }
+        panel = cve_panel(profile)
+        self.assertIn("Publisher advisory CVEs", cve_intro(profile))
+        self.assertIn(f'href="{advisory}"', panel)
+        self.assertNotIn("https://nvd.nist.gov/vuln/detail/CVE-2026-124454", panel)
+
 
 if __name__ == "__main__":
     unittest.main()

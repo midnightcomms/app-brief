@@ -1,0 +1,53 @@
+"""A shared interpreter must never become an unqualified presence rule."""
+
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+from catalog import kql, logscale, sigma
+from lint import logscale_errors
+
+
+class GuardedProcessTests(unittest.TestCase):
+    def test_java_requires_the_product_jar_in_every_query_language(self):
+        profile = {
+            "title": "JDownloader",
+            "slug": "guarded-example",
+            "category": "download-managers",
+            "updated": "2026-12-06",
+            "signing_review": {"status": "not-established"},
+            "indicators": {"binaries": [], "paths": [], "domains": [], "certificates": []},
+            "platform_indicators": {"Linux": {
+                "processes": [{"value": "java", "detect": True,
+                               "command_line_marker": "/jdownloader/JDownloader.jar",
+                               "require_marker": True, "source": "https://example.org/manifest"}],
+                "paths": [{"value": "/app/bin/jd-wrapper", "detect": False,
+                           "source": "https://example.org/manifest"}],
+            }},
+        }
+        kql_files = kql(profile)
+        query = kql_files["guarded-example-linux-process.kql"]
+        self.assertIn('FileName =~ "java" and ProcessCommandLine contains "/jdownloader/JDownloader.jar"', query)
+        self.assertNotIn("guarded-example-linux-path.kql", kql_files)
+
+        rule = yaml.safe_load(sigma(profile)["guarded-example-linux-process.yml"])
+        selection = rule["detection"]["selection_guarded_1"]
+        self.assertEqual(rule["detection"]["condition"], "selection_guarded_1")
+        self.assertEqual(selection["Image|endswith"], "/java")
+        self.assertEqual(selection["CommandLine|contains"], "/jdownloader/JDownloader.jar")
+
+        logscale_files = logscale(profile)
+        self.assertIn("and CommandLine=", logscale_files["guarded-example-linux-process.logscale"])
+        self.assertNotIn("guarded-example-linux-path.logscale", logscale_files)
+        self.assertEqual(logscale_errors("guarded-example-linux-process.logscale",
+                                         logscale_files["guarded-example-linux-process.logscale"]), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

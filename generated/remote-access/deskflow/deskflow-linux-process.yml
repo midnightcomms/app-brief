@@ -1,0 +1,23 @@
+title: Deskflow Linux Process Presence
+id: 3a435f25-7f78-5498-98c7-d444b18af405
+description: Finds Linux processes associated with Deskflow; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/deskflow/deskflow/blob/v1.27.0/src/apps/deskflow-core/CMakeLists.txt
+- https://github.com/flathub/org.deskflow.deskflow/blob/master/org.deskflow.deskflow.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /deskflow
+    - /deskflow-core
+  condition: selection

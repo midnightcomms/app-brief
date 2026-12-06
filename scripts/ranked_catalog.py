@@ -122,14 +122,21 @@ def research_links(records: list[dict]) -> dict[tuple[str, str], dict]:
             and item["scope_note"].strip()
             for item in meta.get("chart_aliases", [])
         )
+        guarded_process = any(isinstance(x, dict) and x.get("detect", True)
+                              and x.get("require_marker") and x.get("command_line_marker")
+                              for x in indicator_list)
+        path_evidence = any(isinstance(x, dict)
+                            and str(x.get("source", "")).startswith("https://")
+                            and (x.get("detect", True) or
+                                 (guarded_process and str(x.get("value", "")).startswith("/app/")
+                                  and key[1].lower() in str(x.get("source", "")).lower()))
+                            for x in path_list)
         if ((not same_title and not alias)
                 or meta.get("slug") != slug_value or meta.get("presence_mode", "endpoint") != "endpoint"
                 or not any(x.get("name") == os_name for x in meta.get("supported_os", []))
                 or not any(isinstance(x, dict) and x.get("detect", True) and
                            str(x.get("source", "")).startswith("https://") for x in indicator_list)
-                or (key[0] != "windows" and not any(
-                    isinstance(x, dict) and x.get("detect", True) and
-                    str(x.get("source", "")).startswith("https://") for x in path_list))):
+                or (key[0] != "windows" and not path_evidence)):
             raise ValueError("chart research: brief lacks product and OS-specific endpoint evidence")
         if not isinstance(link.get("scope_note"), str) or not link["scope_note"].strip():
             raise ValueError("chart research: source scope note is required")

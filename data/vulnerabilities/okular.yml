@@ -1,0 +1,22 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:kde:okular:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Okular
+  scope_note: NVD has the product family a:kde:okular; match affected versions to the installed
+    Flathub build.
+cves:
+- id: CVE-2026-124454
+  published_utc: '2026-11-12'
+  summary: A crafted PDF can trigger a use-after-free in Okular’s optional, default-enabled PDF
+    JavaScript engine and potentially execute code when opened.
+  score: null
+  score_version: null
+  severity: HIGH
+  evidence_url: https://kde.org/info/security/advisory-20261112-1.txt
+  scope_note: Publication date is the KDE advisory date; NVD had not indexed this CVE by exact
+    ID on 2026-12-06. KDE rates it High but provides no numeric CVSS. Affects Okular before 26.08.2;
+    reviewed Flatpak builds 26.08.3.
+checked_utc: '2026-12-06T20:28:18Z'
+window_start_utc: '2026-06-06'
+cve_basis: vendor-advisory

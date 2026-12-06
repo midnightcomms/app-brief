@@ -1,0 +1,7 @@
+// Application: JDownloader
+// Category: download-managers
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where (FileName =~ "java" and ProcessCommandLine contains "/jdownloader/JDownloader.jar")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

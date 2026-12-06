@@ -1,0 +1,41 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:deskflow:deskflow:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Deskflow
+  scope_note: NVD has the product family a:deskflow:deskflow; match affected versions to the installed
+    Flathub build. NVD returns versioned a:deskflow:deskflow entries through older builds; family
+    membership is not evidence that the reviewed v1.27.0 is affected by each historical CVE.
+cves:
+- id: CVE-2026-63409
+  published_utc: '2026-08-17'
+  summary: A malicious Deskflow server can send an odd-length DSOP options vector that causes
+    the connected client to read beyond the vector and crash.
+  score: 8.2
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://github.com/deskflow/deskflow/security/advisories/GHSA-gmvh-3c73-m5gg
+  scope_note: Affected 1.17.0 through pre-1.26.0.296; client role. Reviewed Flatpak pins 1.27.0,
+    later than the fixed build.
+- id: CVE-2026-65832
+  published_utc: '2026-08-17'
+  summary: An attacker-controlled Deskflow server can send a crafted DSOP modifier value that
+    causes an out-of-bounds client read, exposing four bytes of memory or crashing the client.
+  score: 8.2
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://github.com/deskflow/deskflow/security/advisories/GHSA-8rcq-7w87-h64j
+  scope_note: Affected through pre-1.26.0.299; client role. Reviewed Flatpak pins 1.27.0, later
+    than the fixed build.
+- id: CVE-2026-65976
+  published_utc: '2026-08-17'
+  summary: A connected Deskflow peer can stream clipboard chunks beyond the configured limit and
+    exhaust receiver memory on client or server.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://github.com/deskflow/deskflow/security/advisories/GHSA-jf7g-qghg-p54x
+  scope_note: Affected 1.17.0 through pre-1.26.0.300; both peer roles. Reviewed Flatpak pins 1.27.0,
+    later than the fixed build.
+checked_utc: '2026-12-06T20:28:18Z'
+window_start_utc: '2026-06-06'

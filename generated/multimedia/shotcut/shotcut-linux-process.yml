@@ -1,0 +1,21 @@
+title: Shotcut Linux Process Presence
+id: 2da236ee-50e3-527d-9ccb-0a9e66ab9b93
+description: Finds Linux processes associated with Shotcut; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/mltframework/shotcut/blob/v26.11.15/src/CMakeLists.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /shotcut
+  condition: selection
