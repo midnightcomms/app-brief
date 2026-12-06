@@ -845,12 +845,13 @@ def profile_facts(meta: dict, publishers: dict) -> str:
         founded = origin = '<span class="unverified">Not verified</span>'
         founded_label = "Publisher founded"
         entity = meta["vendor"]
-    domain = html.escape(base_domain(meta["website"]))
+    domain = html.escape(base_domain(meta["website"])).replace(".", ".<wbr>")
     website = html.escape(meta["website"], quote=True)
     cpe = meta["cpe"]
     cpe_source = html.escape(cpe["source"], quote=True)
     if cpe["status"] == "matched":
-        cpe_fact = "<br>".join(f'<code>{html.escape(identifier)}</code>' for identifier in cpe["identifiers"])
+        cpe_fact = ", ".join(f'<code>{html.escape(identifier).replace(":", ":<wbr>")}</code>'
+                             for identifier in cpe["identifiers"])
     else:
         cpe_fact = "No exact product CPE found"
     cpe_fact += f' <a href="{cpe_source}">NVD search</a>'
@@ -860,7 +861,9 @@ def profile_facts(meta: dict, publishers: dict) -> str:
              ("Publisher or project", html.escape(entity)),
              (founded_label, founded),
              ("Country of origin", origin))
-    return '<dl class="profile-facts">' + ''.join(f'<div><dt>{label}</dt><dd>{value}</dd></div>' for label, value in facts) + '</dl>'
+    return '<dl class="profile-facts">' + ''.join(
+        f'<div{(" class=\"fact-cpe\"" if label == "NVD CPE" else "")}><dt>{label}</dt><dd>{value}</dd></div>'
+        for label, value in facts) + '</dl>'
 
 
 def six_month_cutoff(as_of: date) -> date:
@@ -1038,12 +1041,18 @@ def indicator_table(items: list[dict], heading: str, meta: dict) -> str:
     rows = []
     for item in items:
         value = html.escape(item["value"])
+        if "/" in value or "\\" in value:
+            value = value.replace("/", "/<wbr>").replace("\\", "\\<wbr>")
+        elif len(value) > 25 and "." in value:
+            value = value.replace(".", ".<wbr>")
         role = html.escape(item["role"])
         status = "Included" if item.get("detect", True) else "Context only"
-        rows.append(f'<tr><td><code>{value}</code></td><td>{role}</td><td>{status}</td><td>{evidence_link(item, meta)}</td></tr>')
+        rows.append(f'<tr><td data-label="Indicator"><code>{value}</code></td>'
+                    f'<td data-label="Role">{role}</td><td data-label="Detection">{status}</td>'
+                    f'<td data-label="Evidence">{evidence_link(item, meta)}</td></tr>')
     if not rows:
         return f'<section><h3>{heading}</h3><p>No verified indicators recorded.</p></section>'
-    return f'<section><h3>{heading}</h3><div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Role</th><th>Detection</th><th>Evidence</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>'
+    return f'<section><h3>{heading}</h3><div class="table-wrap evidence-table-wrap"><table class="evidence-table indicator-table"><thead><tr><th>Indicator</th><th>Role</th><th>Detection</th><th>Evidence</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>'
 
 
 def certificate_table(items: list[dict], meta: dict) -> str:
@@ -1056,10 +1065,19 @@ def certificate_table(items: list[dict], meta: dict) -> str:
             note = 'This profile has no Windows binary or certificate inventory; verify the package source and installed Linux or macOS executable separately.'
         return f'<section><h3>Code-signing certificates</h3><p>No verified certificate subject, serial, and fingerprint are recorded for this profile. {note}</p></section>'
     rows = []
+    labels = {"subject": "Subject", "issuer": "Issuer", "serial": "Serial",
+              "valid_to": "Valid through (UTC)", "sha256": "SHA-256 fingerprint"}
     for cert in items:
-        cells = [cert[key] for key in ("subject", "issuer", "serial", "valid_to", "sha256")]
-        rows.append('<tr>' + ''.join(f'<td><code>{html.escape(value)}</code></td>' for value in cells) + f'<td>{evidence_link(cert, meta)}</td></tr>')
-    return '<section><h3>Code-signing certificates</h3><p>These are documented certificate files, not a claim that a current installed binary uses them. Check validity dates and the observed file signature before trust decisions.</p><div class="table-wrap"><table><thead><tr><th>Subject</th><th>Issuer</th><th>Serial</th><th>Valid through (UTC)</th><th>SHA-256 fingerprint</th><th>Evidence</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div></section>'
+        cells = []
+        for key, label in labels.items():
+            value = html.escape(cert[key])
+            if key in ("subject", "issuer"):
+                value = value.replace(",", ",<wbr>")
+            elif key in ("serial", "sha256"):
+                value = "<wbr>".join(value[index:index + 16] for index in range(0, len(value), 16))
+            cells.append(f'<td data-label="{label}"><code>{value}</code></td>')
+        rows.append('<tr>' + ''.join(cells) + f'<td data-label="Evidence">{evidence_link(cert, meta)}</td></tr>')
+    return '<section><h3>Code-signing certificates</h3><p>These are documented certificate files, not a claim that a current installed binary uses them. Check validity dates and the observed file signature before trust decisions.</p><div class="table-wrap evidence-table-wrap"><table class="evidence-table certificate-table"><thead><tr><th>Subject</th><th>Issuer</th><th>Serial</th><th>Valid through (UTC)</th><th>SHA-256 fingerprint</th><th>Evidence</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div></section>'
 
 
 def certificate_signer(subject: str) -> str:
