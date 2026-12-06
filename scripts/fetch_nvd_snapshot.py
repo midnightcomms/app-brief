@@ -8,13 +8,13 @@ import json
 import time
 import urllib.error
 import urllib.parse
-import urllib.request
 from datetime import datetime, time as dtime, timedelta, timezone
 from pathlib import Path
 
 import yaml
 
 from catalog import APPS, ROOT, read_markdown, six_month_cutoff
+from safe_fetch import fetch_bytes
 
 BASE = "https://services.nvd.nist.gov/rest/json/"
 
@@ -31,10 +31,10 @@ class NvdClient:
             if remaining > 0:
                 time.sleep(remaining)
             self.last_request = time.monotonic()
-            request = urllib.request.Request(url, headers={"User-Agent": "AppBrief public research catalog"})
             try:
-                with urllib.request.urlopen(request, timeout=60) as response:
-                    return json.load(response)
+                raw = fetch_bytes(url, expected_host="services.nvd.nist.gov", max_bytes=32_000_000,
+                                  user_agent="AppBrief public research catalog", accept="application/json", timeout=60)
+                return json.loads(raw)
             except urllib.error.HTTPError as exc:
                 if exc.code not in (403, 429, 503):
                     raise

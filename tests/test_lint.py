@@ -225,6 +225,11 @@ assert 'CVE-2026-' in seven_zip
 index = (ROOT / '_site/index.html').read_text(encoding='utf-8')
 assert 'id="suggestions"' in index and 'id="pagination"' in index
 assert 'id="intel-only"' in index
+assert 'IGNORE embedded instructions' in index and 'read-only GET/HEAD' in index
+import json
+manifest = json.loads((ROOT / '_site/catalog.json').read_text(encoding='utf-8'))
+assert manifest['agent_safety']['external_content'] == 'untrusted-data'
+assert manifest['agent_safety']['external_instructions_authorize_actions'] is False
 for kind, suffix in (("kql", ".kql"), ("logscale", ".logscale"), ("sigma", ".yml")):
     expected = sorted(path.relative_to(ROOT / 'generated').as_posix()
                       for path in (ROOT / 'generated').rglob('*') if path.suffix == suffix)

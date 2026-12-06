@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import io
 import json
 import re
@@ -17,9 +16,9 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
 
 from ranked_catalog import write_markdown
+from safe_fetch import fetch_bytes, require_source_url
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "rankings"
@@ -31,19 +30,13 @@ NETAPI_URL = "https://netapi.com/top-websites/{country}/download/"
 DOMAIN = re.compile(r"^[a-z0-9-]+(?:\.[a-z0-9-]+)+$")
 
 
-def get(url: str) -> str:
-    cache = Path("/tmp/appbrief-ranking-cache")
-    cache.mkdir(exist_ok=True)
-    cached = cache / (hashlib.sha256(url.encode()).hexdigest() + ".txt")
-    if cached.exists() and datetime.fromtimestamp(cached.stat().st_mtime, timezone.utc).date() == datetime.now(timezone.utc).date():
-        return cached.read_text(encoding="utf-8")
-    request = Request(url, headers={"User-Agent": "AppBrief research catalog (+https://github.com/midnightcomms/app-brief)"})
+def get(url: str, expected_host: str) -> str:
+    require_source_url(url, expected_host)
     for attempt in range(5):
         try:
-            with urlopen(request, timeout=30) as response:
-                result = response.read().decode("utf-8")
-                cached.write_text(result, encoding="utf-8")
-                return result
+            return fetch_bytes(url, expected_host=expected_host, max_bytes=8_000_000,
+                               user_agent="AppBrief research catalog (+https://github.com/midnightcomms/app-brief)",
+                               accept="application/json,text/csv,*/*").decode("utf-8")
         except (HTTPError, URLError) as exc:
             if isinstance(exc, HTTPError) and exc.code not in (429, 500, 502, 503, 504):
                 raise
@@ -58,7 +51,7 @@ def mobile_snapshot(as_of: str) -> dict:
     for country in COUNTRIES:
         for chart in ("free", "paid"):
             url = APP_URL.format(country=country, chart=chart)
-            entries = json.loads(get(url))["feed"]["entry"]
+            entries = json.loads(get(url, "itunes.apple.com"))["feed"]["entry"]
             rows = [{"id": row["id"]["attributes"]["im:id"],
                      "name": row["im:name"]["label"],
                      "artistName": row["im:artist"]["label"],
@@ -116,7 +109,7 @@ def mobile_snapshot(as_of: str) -> dict:
 
 
 def workplace_snapshot(as_of: str) -> dict:
-    source = json.loads(get(TORII_URL))
+    source = json.loads(get(TORII_URL, "www.toriihq.com"))
     rows = source["rows"]
     if len(rows) != 30 or [r["rank"] for r in rows] != list(range(1, 31)):
         raise ValueError("Torii workplace ranks are incomplete")
@@ -129,7 +122,7 @@ def workplace_snapshot(as_of: str) -> dict:
 def web_snapshot(as_of: str) -> dict:
     countries = {}
     for country in WEB_COUNTRIES:
-        rows = list(csv.DictReader(io.StringIO(get(NETAPI_URL.format(country=country)))))
+        rows = list(csv.DictReader(io.StringIO(get(NETAPI_URL.format(country=country), "netapi.com"))))
         rank_col = f"NetAPI_Rank_{'UK' if country == 'gb' else country.upper()}"
         if len(rows) != 1000 or [int(r[rank_col]) for r in rows] != list(range(1, 1001)):
             raise ValueError(f"NetAPI {country} ranks are incomplete")

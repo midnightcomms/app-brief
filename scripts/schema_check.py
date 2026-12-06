@@ -9,7 +9,8 @@ import json
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.request import Request, urlopen
+
+from safe_fetch import fetch_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://learn.microsoft.com/en-us/defender-xdr/"
@@ -59,14 +60,8 @@ class Tables(HTMLParser):
 
 
 def fetch(url: str) -> bytes:
-    request = Request(url, headers={"User-Agent": "AppBrief-schema-check/1.0", "Accept": "text/html"})
-    with urlopen(request, timeout=30) as response:
-        if response.status != 200:
-            raise RuntimeError(f"{url}: HTTP {response.status}")
-        data = response.read(4_000_001)
-    if len(data) > 4_000_000:
-        raise RuntimeError(f"{url}: response exceeds 4 MB")
-    return data
+    return fetch_bytes(url, expected_host="learn.microsoft.com", max_bytes=4_000_000,
+                       user_agent="AppBrief-schema-check/1.0", accept="text/html")
 
 
 def check() -> dict:
