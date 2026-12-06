@@ -19,7 +19,7 @@ class ResearchQueueTest(unittest.TestCase):
         self.assertTrue(all(item["identity_url"].startswith("https://") and
                             item["platform_evidence_url"].startswith("https://") and
                             item["next_step"] for item in items))
-        self.assertFalse(any(item["name"] in {"Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint", "Discord", "LibreOffice", "Google Chrome", "Visual Studio Code"}
+        self.assertFalse(any(item["name"] in {"Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint", "Discord", "LibreOffice", "Google Chrome", "Visual Studio Code", "Firefox", "VLC"}
                              for item in items))
 
 

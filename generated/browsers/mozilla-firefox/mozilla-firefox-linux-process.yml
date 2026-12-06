@@ -1,0 +1,21 @@
+title: Mozilla Firefox Linux Process Presence
+id: 1c59f41c-0dfc-5980-a185-2264ba48bd70
+description: Finds Linux processes associated with Mozilla Firefox; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/mozilla-firefox/firefox/blob/3e9b55ee9bf86e8de3b35bab1770b9474f9cf6dc/browser/installer/linux/app/flatpak/files/bin/firefox.in
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /firefox
+  condition: selection

@@ -100,6 +100,14 @@ class LintGateTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("future or naive per-link review timestamp", result.stderr)
 
+    def test_research_link_requires_exact_product_alias(self):
+        path = self.root / "apps" / "browsers" / "mozilla-firefox.md"
+        content = path.read_text(encoding="utf-8")
+        path.write_text(content.replace("  source_id: org.mozilla.firefox\n", "  source_id: org.mozilla.other\n", 1), encoding="utf-8")
+        result = self.run_lint("--allow-fixture")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("brief lacks product and OS-specific endpoint evidence", result.stderr)
+
     def test_modified_kql_is_rejected(self):
         path = next((self.root / "generated").rglob("*.kql"))
         path.write_text("DeviceProcessEvents | where (\n", encoding="utf-8")

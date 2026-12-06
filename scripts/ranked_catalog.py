@@ -98,7 +98,25 @@ def research_links(records: list[dict]) -> dict[tuple[str, str], dict]:
                           else meta.get("platform_indicators", {}).get(os_name, {}).get("processes", []))
         path_list = (meta.get("indicators", {}).get("paths", []) if key[0] == "windows"
                      else meta.get("platform_indicators", {}).get(os_name, {}).get("paths", []))
-        if (meta.get("title", "").casefold() != record["name"].casefold()
+        same_title = meta.get("title", "").casefold() == record["name"].casefold()
+        party_hosts = {urlsplit(meta.get("website", "")).hostname, *meta.get("first_party_domains", [])}
+        alias = any(
+            isinstance(item, dict)
+            and item.get("source_type") == key[0]
+            and str(item.get("source_id")) == key[1]
+            and item.get("name") == record["name"]
+            and item.get("identity_source") == record["store_url"]
+            and isinstance(item.get("corroboration_source"), str)
+            and urlsplit(item["corroboration_source"]).scheme == "https"
+            and (key[1].lower() in item["corroboration_source"].lower()
+                 or any(host and (urlsplit(item["corroboration_source"]).hostname == host
+                                   or (urlsplit(item["corroboration_source"]).hostname or "").endswith("." + host))
+                        for host in party_hosts))
+            and isinstance(item.get("scope_note"), str)
+            and item["scope_note"].strip()
+            for item in meta.get("chart_aliases", [])
+        )
+        if ((not same_title and not alias)
                 or meta.get("slug") != slug_value or meta.get("presence_mode", "endpoint") != "endpoint"
                 or not any(x.get("name") == os_name for x in meta.get("supported_os", []))
                 or not any(isinstance(x, dict) and x.get("detect", True) and

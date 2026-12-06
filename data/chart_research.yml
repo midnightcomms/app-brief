@@ -37,3 +37,15 @@ links:
     identity_source: https://flathub.org/apps/com.visualstudio.code
     reviewed_utc: '2026-12-06T14:08:39Z'
     scope_note: The Linux process and path are specific to the unofficial Flathub package built from Microsoft's DEB; corroborate the Flatpak app ID and package version.
+  - source_type: linux
+    source_id: org.mozilla.firefox
+    brief_slug: mozilla-firefox
+    identity_source: https://flathub.org/apps/org.mozilla.firefox
+    reviewed_utc: '2026-12-06T14:14:29Z'
+    scope_note: Flathub lists this product as Firefox while the existing brief uses Mozilla Firefox; the Linux executable path is package-specific, so corroborate the Flatpak app ID.
+  - source_type: linux
+    source_id: org.videolan.VLC
+    brief_slug: vlc
+    identity_source: https://flathub.org/apps/org.videolan.VLC
+    reviewed_utc: '2026-12-06T14:14:29Z'
+    scope_note: Flathub lists this product as VLC while the existing brief uses VLC media player; the Linux executable path is package-specific, so corroborate the Flatpak app ID.

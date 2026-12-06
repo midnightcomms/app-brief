@@ -6,8 +6,15 @@ summary: Mozilla browser with extensions, profiles, enterprise policies, and opt
 vendor: Mozilla
 website: https://www.firefox.com/
 first_party_domains: [mozilla.org]
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T14:14:29Z'
+chart_aliases:
+- source_type: linux
+  source_id: org.mozilla.firefox
+  name: Firefox
+  identity_source: https://flathub.org/apps/org.mozilla.firefox
+  corroboration_source: https://support.mozilla.org/en-US/kb/install-firefox-linux
+  scope_note: Mozilla's installation guide names Firefox and the org.mozilla.firefox Flathub package; this is the same browser as the Mozilla Firefox brief.
 supported_os:
 - name: Windows
   scope: Desktop browser; feature and version support follow the linked vendor requirements.
@@ -32,6 +39,18 @@ indicators:
   paths: []
   domains: []
   certificates: []
+platform_indicators:
+  Linux:
+    processes:
+    - value: firefox
+      role: Firefox executable launched by the Mozilla Flatpak wrapper
+      source: https://github.com/mozilla-firefox/firefox/blob/3e9b55ee9bf86e8de3b35bab1770b9474f9cf6dc/browser/installer/linux/app/flatpak/files/bin/firefox.in
+      source_party: third-party
+    paths:
+    - value: /app/lib/firefox/firefox
+      role: Firefox executable path invoked by the Mozilla Flatpak wrapper
+      source: https://github.com/mozilla-firefox/firefox/blob/3e9b55ee9bf86e8de3b35bab1770b9474f9cf6dc/browser/installer/linux/app/flatpak/files/bin/firefox.in
+      source_party: third-party
 recent_research:
 - title: Security Vulnerabilities fixed in Firefox 161
   url: https://www.mozilla.org/en-US/security/advisories/mfsa2026-131/
@@ -53,6 +72,8 @@ NVD CPE family: `cpe:2.3:a:mozilla:firefox:*:*:*:*:*:*:*:*`, `cpe:2.3:a:mozilla:
 ## Endpoint footprint
 
 The community package manifest identifies `firefox.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/firefox.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+Mozilla's [Linux installation guide](https://support.mozilla.org/en-US/kb/install-firefox-linux) (First party) identifies its `org.mozilla.firefox` Flathub package. The [Flatpak launcher source](https://github.com/mozilla-firefox/firefox/blob/3e9b55ee9bf86e8de3b35bab1770b9474f9cf6dc/browser/installer/linux/app/flatpak/files/bin/firefox.in) (Third party source mirror) invokes `firefox` at `/app/lib/firefox/firefox`. This is a path inside the Flatpak sandbox, not a universal host path; confirm the app ID and installed version.
 
 ## Network telemetry
 

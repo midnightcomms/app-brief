@@ -5,8 +5,15 @@ category: productivity
 summary: Media player that opens local files, discs, and network streams across many codecs.
 vendor: VideoLAN
 website: https://www.videolan.org/vlc/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T14:14:29Z'
+chart_aliases:
+- source_type: linux
+  source_id: org.videolan.VLC
+  name: VLC
+  identity_source: https://flathub.org/apps/org.videolan.VLC
+  corroboration_source: https://github.com/flathub/org.videolan.VLC/blob/a0f425f6a9a8f2d11735cf6abf10c64821a50ea2/org.videolan.VLC.yaml
+  scope_note: The Flathub VLC package app ID and VideoLAN source identify the VLC media player profiled here.
 supported_os:
 - name: Windows
   scope: Desktop player; feature and version support follow the linked vendor requirements.
@@ -31,6 +38,18 @@ indicators:
   paths: []
   domains: []
   certificates: []
+platform_indicators:
+  Linux:
+    processes:
+    - value: vlc.bin
+      role: VLC executable launched by the Flathub wrapper
+      source: https://github.com/flathub/org.videolan.VLC/blob/a0f425f6a9a8f2d11735cf6abf10c64821a50ea2/vlc.sh
+      source_party: third-party
+    paths:
+    - value: /app/bin/vlc.bin
+      role: VLC executable path invoked by the Flathub wrapper
+      source: https://github.com/flathub/org.videolan.VLC/blob/a0f425f6a9a8f2d11735cf6abf10c64821a50ea2/vlc.sh
+      source_party: third-party
 recent_research:
 - title: DSA-6515-1 vlc security update
   url: https://lists.debian.org/debian-security-announce/2026/msg00428.html
@@ -52,6 +71,8 @@ NVD CPE family: `cpe:2.3:a:videolan:vlc_media_player:*:*:*:*:*:*:*:*`, `cpe:2.3:
 ## Endpoint footprint
 
 The community package manifest identifies `vlc.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/vlc.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+The [Flathub manifest](https://github.com/flathub/org.videolan.VLC/blob/a0f425f6a9a8f2d11735cf6abf10c64821a50ea2/org.videolan.VLC.yaml) (Third party) builds the `org.videolan.VLC` package and renames the compiled `/app/bin/vlc` to `/app/bin/vlc.bin`. Its [launch script](https://github.com/flathub/org.videolan.VLC/blob/a0f425f6a9a8f2d11735cf6abf10c64821a50ea2/vlc.sh) invokes `vlc.bin`. This path is inside the Flatpak sandbox; confirm the app ID and package version on the endpoint.
 
 ## Network telemetry
 

@@ -1,0 +1,21 @@
+title: VLC media player Linux Process Presence
+id: 7a477a78-6cd8-51b0-ac74-84ea241db090
+description: Finds Linux processes associated with VLC media player; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.videolan.VLC/blob/a0f425f6a9a8f2d11735cf6abf10c64821a50ea2/vlc.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /vlc.bin
+  condition: selection
