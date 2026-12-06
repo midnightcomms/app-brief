@@ -1,0 +1,23 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:lizardbyte:sunshine:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=LizardByte+Sunshine
+  scope_note: NVD has the product family a:lizardbyte:sunshine; match affected versions to the
+    installed Flathub build.
+cves:
+- id: CVE-2026-111044
+  published_utc: '2026-10-16'
+  summary: Sunshine versions 2026.329.165800 through before 2026.906.222525 can let a previously
+    paired client with its private key present a derived certificate and bypass a Disable action;
+    an unpaired client cannot use this path.
+  score: 7.6
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://github.com/SunshineStream/Sunshine/security/advisories/GHSA-6jvv-jqr7-m6m3
+  scope_note: CVE Program publication was October 16, 2026; the first-party GHSA was September
+    7. The reviewed Flatpak pins v2026.914.233613, which is later than the fixed v2026.906.222525
+    release.
+checked_utc: '2026-12-06T20:05:38Z'
+window_start_utc: '2026-06-06'
+cve_basis: product-mention

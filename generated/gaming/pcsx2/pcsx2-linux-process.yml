@@ -1,0 +1,21 @@
+title: PCSX2 Linux Process Presence
+id: c70f287d-a587-5b72-8523-b86fc470a09c
+description: Finds Linux processes associated with PCSX2; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/PCSX2/pcsx2/blob/master/.github/workflows/scripts/linux/flatpak/net.pcsx2.PCSX2.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /pcsx2-qt
+  condition: selection

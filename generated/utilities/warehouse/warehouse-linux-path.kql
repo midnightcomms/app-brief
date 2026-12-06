@@ -1,0 +1,7 @@
+// Application: Warehouse
+// Category: utilities
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where ((FileName in~ ("warehouse") and (FolderPath startswith "/app/bin/warehouse")) or ProcessCommandLine contains "/app/bin/warehouse")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

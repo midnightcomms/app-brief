@@ -1,0 +1,24 @@
+title: Warehouse Linux Process Presence
+id: f7bb9a88-51d3-511c-bf72-3248e81f46dc
+description: Finds Linux processes associated with Warehouse; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flattool/warehouse/blob/main/src/meson.build
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /warehouse
+  selection_launcher:
+    CommandLine|contains:
+    - /app/bin/warehouse
+  condition: selection or selection_launcher

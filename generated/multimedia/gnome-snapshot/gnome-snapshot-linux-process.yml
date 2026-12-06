@@ -1,0 +1,21 @@
+title: Camera Linux Process Presence
+id: 7ec6d798-020e-5e8e-b9ea-f103ef3f78f9
+description: Finds Linux processes associated with Camera; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/GNOME/snapshot/blob/51.0/src/meson.build
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /snapshot
+  condition: selection

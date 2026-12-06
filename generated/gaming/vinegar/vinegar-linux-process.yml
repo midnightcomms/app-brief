@@ -1,0 +1,23 @@
+title: Vinegar Linux Process Presence
+id: 895fcedf-97ad-5f77-836f-e4868865b639
+description: Finds Linux processes associated with Vinegar; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/vinegarhq/vinegar/issues/927
+- https://github.com/vinegarhq/vinegar/issues/957
+- https://raw.githubusercontent.com/vinegarhq/vinegar/v1.9.4/Makefile
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /vinegar
+  condition: selection

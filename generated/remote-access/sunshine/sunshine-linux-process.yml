@@ -1,0 +1,21 @@
+title: Sunshine Linux Process Presence
+id: c99229bc-579e-5adb-ac5c-367d3ecfea23
+description: Finds Linux processes associated with Sunshine; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/dev.lizardbyte.app.Sunshine/blob/master/dev.lizardbyte.app.Sunshine.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /sunshine
+  condition: selection

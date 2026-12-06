@@ -442,3 +442,71 @@ The GNOME Project:
   fact_scope: project
   country_source: https://wiki.gnome.org/GUADEC(2f)2006(2f)PrintedContent(2f)PressKitSpanish.html
   country_source_party: first-party
+Mikhail Tergoev / Linux-Gaming.ru:
+  year: 2023
+  country: Not established
+  source: https://api.github.com/repos/Castro-Fidel/PortProton_ALT
+  source_party: third-party
+  fact_scope: project
+  country_source: https://habr.com/ru/companies/basealtspo/news/786476/
+  country_source_party: third-party
+The GNOME Project:
+  year: 1997
+  country: Mexico
+  source: https://www.gnome.org/about/
+  source_party: first-party
+  fact_scope: project
+  country_source: https://wiki.gnome.org/GUADEC(2f)2006(2f)PrintedContent(2f)PressKitSpanish.html
+  country_source_party: first-party
+VSCodium community:
+  year: 2018
+  country: Not established
+  source: https://api.github.com/repos/VSCodium/vscodium
+  source_party: third-party
+  fact_scope: project
+VinegarHQ:
+  year: 2023
+  country: Not established
+  source: https://api.github.com/repos/vinegarhq/vinegar
+  source_party: third-party
+  fact_scope: project
+PCSX2 Team:
+  year: 2001
+  country: Not established
+  source: https://github.com/PCSX2/pcsx2/blob/master/pcsx2/Docs/README.md
+  source_party: first-party
+  fact_scope: project
+minecraft-linux community:
+  year: 2018
+  country: Not established
+  source: https://api.github.com/repos/minecraft-linux/mcpelauncher-manifest
+  source_party: third-party
+  fact_scope: project
+Heliguy and flattool contributors:
+  year: 2023
+  country: Not established
+  source: https://api.github.com/repos/flattool/warehouse
+  source_party: third-party
+  fact_scope: project
+LizardByte / SunshineStream:
+  year: 2021
+  country: United States
+  source: https://api.github.com/repos/SunshineStream/Sunshine
+  source_party: third-party
+  fact_scope: project
+  country_source: https://github.com/SunshineStream
+  country_source_party: first-party
+Mojang Studios (Microsoft):
+  year: 2009
+  country: Sweden
+  source: https://www.minecraft.net/en-us/article/meet-mojang-studios
+  source_party: first-party
+  fact_scope: organization
+Felix Häcker / GNOME community:
+  year: 2018
+  country: Germany
+  source: https://gitlab.gnome.org/api/v4/projects/World%2FShortwave
+  source_party: third-party
+  fact_scope: project
+  country_source: https://apps.gnome.org/Shortwave/
+  country_source_party: first-party

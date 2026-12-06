@@ -1065,3 +1065,69 @@ gnome-loupe:
   scope_note: No exact current NVD CPE was returned for the reviewed Image Viewer product search;
     similar names and dependencies are excluded.
   search_term: GNOME Loupe
+portproton:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed PortProton product search;
+    similar names and dependencies are excluded.
+  search_term: PortProton
+gnome-snapshot:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Camera product search; similar
+    names and dependencies are excluded.
+  search_term: GNOME Snapshot
+vscodium:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed VSCodium product search;
+    similar names and dependencies are excluded.
+  search_term: VSCodium
+vinegar:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Vinegar product search; similar
+    names and dependencies are excluded. NVD CPE keyword searches for VinegarHQ returned no product-specific
+    CPE. Do not substitute Roblox Studio, Wine, or VinegarHQ Sober CPEs.
+  search_term: VinegarHQ Vinegar
+pcsx2:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed PCSX2 product search; similar
+    names and dependencies are excluded. NVD CPE keyword search for PCSX2 returned no exact product
+    CPE. NVD keyword results include two older PCSX2 CVEs, both outside this six-month publication
+    window.
+  search_term: PCSX2
+minecraft-bedrock-launcher:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Minecraft Bedrock Launcher
+    product search; similar names and dependencies are excluded. NVD CPE searches for mcpelauncher
+    returned no exact product CPE. Do not substitute Minecraft Bedrock, Mojang, or Microsoft Launcher
+    CPEs.
+  search_term: mcpelauncher
+warehouse:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Warehouse product search;
+    similar names and dependencies are excluded.
+  search_term: flattool Warehouse
+sunshine:
+  status: matched
+  families:
+  - a:lizardbyte:sunshine
+  scope_note: NVD has the product family a:lizardbyte:sunshine; match affected versions to the
+    installed Flathub build.
+  search_term: LizardByte Sunshine
+minecraft-launcher:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Minecraft Launcher product
+    search; similar names and dependencies are excluded.
+  search_term: Minecraft Launcher
+shortwave:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Shortwave product search;
+    similar names and dependencies are excluded.
+  search_term: Shortwave internet radio

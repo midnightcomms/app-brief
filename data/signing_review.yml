@@ -722,3 +722,53 @@ products:
     reviewed_utc: '2026-12-06T20:00:05Z'
     scope: Reviewed Linux Flatpak org.gnome.Loupe; no product-specific certificate subject or fingerprint
       was verified.
+  portproton:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:05:38Z'
+    scope: Reviewed Linux Flatpak ru.linux_gaming.PortProton; no product-specific certificate subject
+      or fingerprint was verified.
+  gnome-snapshot:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:05:38Z'
+    scope: Reviewed Linux Flatpak org.gnome.Snapshot; no product-specific certificate subject or
+      fingerprint was verified.
+  vscodium:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:05:38Z'
+    scope: Reviewed Linux Flatpak com.vscodium.codium; no product-specific certificate subject or
+      fingerprint was verified.
+  vinegar:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:05:38Z'
+    scope: Reviewed Linux Flatpak org.vinegarhq.Vinegar; no product-specific certificate subject
+      or fingerprint was verified.
+  pcsx2:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:05:38Z'
+    scope: Reviewed Linux Flatpak net.pcsx2.PCSX2; no product-specific certificate subject or fingerprint
+      was verified.
+  minecraft-bedrock-launcher:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:05:38Z'
+    scope: Reviewed Linux Flatpak io.mrarm.mcpelauncher; no product-specific certificate subject
+      or fingerprint was verified.
+  warehouse:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:05:38Z'
+    scope: Reviewed Linux Flatpak io.github.flattool.Warehouse; no product-specific certificate
+      subject or fingerprint was verified.
+  sunshine:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:05:38Z'
+    scope: Reviewed Linux Flatpak dev.lizardbyte.app.Sunshine; no product-specific certificate subject
+      or fingerprint was verified.
+  minecraft-launcher:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:05:38Z'
+    scope: Reviewed Linux Flatpak com.mojang.Minecraft; no product-specific certificate subject
+      or fingerprint was verified.
+  shortwave:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:05:38Z'
+    scope: Reviewed Linux Flatpak de.haeckerfelix.Shortwave; no product-specific certificate subject
+      or fingerprint was verified.

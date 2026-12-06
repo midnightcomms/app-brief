@@ -1,0 +1,21 @@
+title: Shortwave Linux Process Presence
+id: 052cce12-f96f-5313-80f0-09513c70919f
+description: Finds Linux processes associated with Shortwave; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://gitlab.gnome.org/World/Shortwave/-/blob/5.1.0/src/meson.build
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /shortwave
+  condition: selection

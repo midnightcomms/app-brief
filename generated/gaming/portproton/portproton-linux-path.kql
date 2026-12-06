@@ -1,0 +1,7 @@
+// Application: PortProton
+// Category: gaming
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where ((FileName in~ ("portproton") and (FolderPath startswith "/app/bin/portproton")) or ProcessCommandLine contains "/app/bin/portproton")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

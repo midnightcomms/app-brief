@@ -1,0 +1,21 @@
+title: VSCodium Linux Process Presence
+id: f6d33d3c-1995-5a56-a697-575c492b03f8
+description: Finds Linux processes associated with VSCodium; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.vscodium.codium/blob/master/com.vscodium.codium.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /com.vscodium.codium
+  condition: selection

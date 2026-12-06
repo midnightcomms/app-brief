@@ -1,0 +1,7 @@
+// Application: PCSX2
+// Category: gaming
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("pcsx2-qt") and (FolderPath startswith "/app/bin/pcsx2-qt")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

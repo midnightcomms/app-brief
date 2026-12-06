@@ -1,0 +1,23 @@
+title: Minecraft Bedrock Launcher Linux Process Presence
+id: dd7cc9ce-c64c-51de-b3a1-f6dd6c42076c
+description: Finds Linux processes associated with Minecraft Bedrock Launcher; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://raw.githubusercontent.com/minecraft-linux/mcpelauncher-client/78904982c13d7bcec7af4b572b18cac83d930d31/CMakeLists.txt
+- https://raw.githubusercontent.com/minecraft-linux/mcpelauncher-ui-qt/024618fd554c9aedea3ad4ea1635cd60c9199df7/CMakeLists.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /mcpelauncher-ui-qt
+    - /mcpelauncher-client
+  condition: selection

@@ -1,0 +1,24 @@
+title: Minecraft Launcher Linux Process Presence
+id: 312da3ca-dba2-5bf0-9030-01b1ecfc12e9
+description: Finds Linux processes associated with Minecraft Launcher; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.mojang.Minecraft/blob/master/minecraft
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /minecraft-launcher
+  selection_launcher:
+    CommandLine|contains:
+    - /app/extra/minecraft-launcher/minecraft-launcher
+  condition: selection or selection_launcher

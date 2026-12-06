@@ -1,0 +1,24 @@
+title: PortProton Linux Process Presence
+id: a92214fc-c288-58c9-bd90-dc888d81e49c
+description: Finds Linux processes associated with PortProton; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/ru.linux_gaming.PortProton/blob/master/ru.linux_gaming.PortProton.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /portproton
+  selection_launcher:
+    CommandLine|contains:
+    - /app/bin/portproton
+  condition: selection or selection_launcher

@@ -640,3 +640,73 @@ links:
   reviewed_utc: '2026-12-06T20:00:05Z'
   scope_note: The process and executable path are scoped to the reviewed Flathub package org.gnome.Loupe;
     verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: ru.linux_gaming.PortProton
+  brief_slug: portproton
+  identity_source: https://flathub.org/apps/ru.linux_gaming.PortProton
+  reviewed_utc: '2026-12-06T20:05:38Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package ru.linux_gaming.PortProton;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.gnome.Snapshot
+  brief_slug: gnome-snapshot
+  identity_source: https://flathub.org/apps/org.gnome.Snapshot
+  reviewed_utc: '2026-12-06T20:05:38Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.gnome.Snapshot;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.vscodium.codium
+  brief_slug: vscodium
+  identity_source: https://flathub.org/apps/com.vscodium.codium
+  reviewed_utc: '2026-12-06T20:05:38Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.vscodium.codium;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.vinegarhq.Vinegar
+  brief_slug: vinegar
+  identity_source: https://flathub.org/apps/org.vinegarhq.Vinegar
+  reviewed_utc: '2026-12-06T20:05:38Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.vinegarhq.Vinegar;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: net.pcsx2.PCSX2
+  brief_slug: pcsx2
+  identity_source: https://flathub.org/apps/net.pcsx2.PCSX2
+  reviewed_utc: '2026-12-06T20:05:38Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package net.pcsx2.PCSX2;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: io.mrarm.mcpelauncher
+  brief_slug: minecraft-bedrock-launcher
+  identity_source: https://flathub.org/apps/io.mrarm.mcpelauncher
+  reviewed_utc: '2026-12-06T20:05:38Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package io.mrarm.mcpelauncher;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: io.github.flattool.Warehouse
+  brief_slug: warehouse
+  identity_source: https://flathub.org/apps/io.github.flattool.Warehouse
+  reviewed_utc: '2026-12-06T20:05:38Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package io.github.flattool.Warehouse;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: dev.lizardbyte.app.Sunshine
+  brief_slug: sunshine
+  identity_source: https://flathub.org/apps/dev.lizardbyte.app.Sunshine
+  reviewed_utc: '2026-12-06T20:05:38Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package dev.lizardbyte.app.Sunshine;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.mojang.Minecraft
+  brief_slug: minecraft-launcher
+  identity_source: https://flathub.org/apps/com.mojang.Minecraft
+  reviewed_utc: '2026-12-06T20:05:38Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.mojang.Minecraft;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: de.haeckerfelix.Shortwave
+  brief_slug: shortwave
+  identity_source: https://flathub.org/apps/de.haeckerfelix.Shortwave
+  reviewed_utc: '2026-12-06T20:05:38Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package de.haeckerfelix.Shortwave;
+    verify the installed revision and Flatpak app ID.
