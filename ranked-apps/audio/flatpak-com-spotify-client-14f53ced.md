@@ -9,7 +9,7 @@ supported_os:
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/com.spotify.Client
 updated_utc: '2026-12-06T14:42:21Z'
-coverage: research-linked
+status: completed
 research_brief: spotify
 app_id: com.spotify.Client
 ---
@@ -29,6 +29,7 @@ app_id: com.spotify.Client
 
 Position 7 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
-## Research and detection status
+## Status
 
+**Completed.**
 A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/spotify/index.html) contains sourced Linux process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The process and paths are specific to the reviewed community Flatpak; confirm com.spotify.Client and the installed package release. The chart position is a popularity signal, not evidence of use on a particular endpoint.

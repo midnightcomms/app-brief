@@ -9,7 +9,7 @@ supported_os:
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/com.visualstudio.code
 updated_utc: '2026-12-06T14:08:39Z'
-coverage: research-linked
+status: completed
 research_brief: visual-studio-code
 app_id: com.visualstudio.code
 ---
@@ -29,6 +29,7 @@ app_id: com.visualstudio.code
 
 Position 23 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
-## Research and detection status
+## Status
 
+**Completed.**
 A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/visual-studio-code/index.html) contains sourced Linux process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The Linux process and path are specific to the unofficial Flathub package built from Microsoft's DEB; corroborate the Flatpak app ID and package version. The chart position is a popularity signal, not evidence of use on a particular endpoint.

@@ -9,7 +9,7 @@ supported_os:
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9P6K58THS811?market=US&languages=en-US
 updated_utc: '2026-12-06T15:06:30Z'
-coverage: research-linked
+status: completed
 research_brief: claude-desktop-windows
 store_id: 9P6K58THS811
 ---
@@ -59,6 +59,7 @@ Slovenia | 5 | [Microsoft Store PC chart](https://www.microsoft.com/sl-si/store/
 Spain | 3 | [Microsoft Store PC chart](https://www.microsoft.com/es-es/store/top-free/apps/pc)
 Sweden | 3 | [Microsoft Store PC chart](https://www.microsoft.com/sv-se/store/top-free/apps/pc)
 
-## Research and detection status
+## Status
 
+**Completed.**
 A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/claude-desktop-windows/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The Store listing is Claude by Anthropic; the observed Claude.exe MSIX path is versioned, and the Claude Code CLI and web service have separate footprints. The chart position is a popularity signal, not evidence of use on a particular endpoint.

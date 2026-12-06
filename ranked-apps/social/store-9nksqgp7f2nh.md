@@ -9,7 +9,7 @@ supported_os:
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NKSQGP7F2NH?market=US&languages=en-US
 updated_utc: '2026-12-06T14:47:51Z'
-coverage: research-linked
+status: completed
 research_brief: whatsapp
 store_id: 9NKSQGP7F2NH
 ---
@@ -59,6 +59,7 @@ Slovenia | 7 | [Microsoft Store PC chart](https://www.microsoft.com/sl-si/store/
 Spain | 2 | [Microsoft Store PC chart](https://www.microsoft.com/es-es/store/top-free/apps/pc)
 Sweden | 8 | [Microsoft Store PC chart](https://www.microsoft.com/sv-se/store/top-free/apps/pc)
 
-## Research and detection status
+## Status
 
+**Completed.**
 A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/whatsapp/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The Windows process and package path are scoped to the Store product; corroborate the AppX identity, version, hash, and current signer. The chart position is a popularity signal, not evidence of use on a particular endpoint.

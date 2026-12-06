@@ -2,7 +2,8 @@
   "use strict";
   const search = document.getElementById("search");
   const category = document.getElementById("category");
-  const coverage = document.getElementById("coverage");
+  const status = document.getElementById("status");
+  const ranking = document.getElementById("ranking");
   const osFilter = document.getElementById("os");
   const region = document.getElementById("region");
   const intelOnly = document.getElementById("intel-only");
@@ -10,7 +11,7 @@
   const count = document.getElementById("count");
   const pagination = document.getElementById("pagination");
   const suggestions = document.getElementById("suggestions");
-  if (!search || !category || !coverage || !osFilter || !region || !intelOnly || !grid || !count || !pagination || !suggestions) return;
+  if (!search || !category || !status || !ranking || !osFilter || !region || !intelOnly || !grid || !count || !pagination || !suggestions) return;
 
   const cards = [...grid.querySelectorAll(".card")];
   const pageSize = 18;
@@ -153,20 +154,22 @@
   const update = () => {
     const term = normalize(search.value);
     const selected = category.value;
-    const selectedCoverage = coverage.value;
+    const selectedStatus = status.value;
+    const selectedRanking = ranking.value;
     const selectedOs = osFilter.value;
     const selectedRegion = region.value;
     const ranked = cards.map((card) => ({ card, rank: score(card, term) }))
       .filter(({ card, rank }) => rank && (!selected || card.dataset.category === selected)
         && (!selectedRegion || (card.dataset.regions || "").split(" ").includes(selectedRegion))
         && (!selectedOs || (card.dataset.os || "").split(" ").includes(selectedOs))
-        && (!selectedCoverage || card.dataset.coverage === selectedCoverage
-          || (selectedCoverage === "workplace" && !!card.dataset.workplaceRank)
-          || (selectedCoverage === "web" && !!card.dataset.webRank))
+        && (!selectedStatus || card.dataset.status === selectedStatus)
+        && (!selectedRanking || (selectedRanking === "chart" && card.dataset.recordType === "chart")
+          || (selectedRanking === "workplace" && !!card.dataset.workplaceRank)
+          || (selectedRanking === "web" && !!card.dataset.webRank))
         && (!intelOnly.checked || card.dataset.threatIntel === "true"));
     ranked.sort((a, b) => b.rank - a.rank ||
-      (selectedCoverage === "workplace" ? Number(a.card.dataset.workplaceRank) - Number(b.card.dataset.workplaceRank) : 0) ||
-      (selectedCoverage === "web" ? Number(a.card.dataset.webRank) - Number(b.card.dataset.webRank) : 0) ||
+      (selectedRanking === "workplace" ? Number(a.card.dataset.workplaceRank) - Number(b.card.dataset.workplaceRank) : 0) ||
+      (selectedRanking === "web" ? Number(a.card.dataset.webRank) - Number(b.card.dataset.webRank) : 0) ||
       (a.card.dataset.title || "").localeCompare(b.card.dataset.title || ""));
     matches = ranked.map(({ card }) => card);
     for (const card of matches) grid.append(card);
@@ -189,7 +192,8 @@
     }
   });
   category.addEventListener("change", update);
-  coverage.addEventListener("change", update);
+  status.addEventListener("change", update);
+  ranking.addEventListener("change", update);
   osFilter.addEventListener("change", update);
   region.addEventListener("change", update);
   intelOnly.addEventListener("change", update);

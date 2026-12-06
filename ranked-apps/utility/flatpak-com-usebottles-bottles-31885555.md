@@ -9,7 +9,7 @@ supported_os:
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/com.usebottles.bottles
 updated_utc: '2026-12-06T14:52:18Z'
-coverage: research-linked
+status: completed
 research_brief: bottles
 app_id: com.usebottles.bottles
 ---
@@ -29,6 +29,7 @@ app_id: com.usebottles.bottles
 
 Position 6 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
-## Research and detection status
+## Status
 
+**Completed.**
 A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/bottles/index.html) contains sourced Linux process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The process and paths are scoped to the reviewed Flathub package; corroborate its app ID and installed revision before attributing Wine activity. The chart position is a popularity signal, not evidence of use on a particular endpoint.

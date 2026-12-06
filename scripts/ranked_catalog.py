@@ -160,7 +160,7 @@ def markdown(record: dict, as_of: str, links: dict | None = None) -> str:
                 "platform_evidence": record["platform_evidence"],
                 "platform_evidence_url": record["platform_evidence_url"],
                 "updated_utc": link["reviewed_utc"] if link else as_of,
-                "coverage": "research-linked" if link else "chart-only"}
+                "status": "completed" if link else "in-progress"}
     if link:
         metadata["research_brief"] = link["brief_slug"]
     identity_key = {"windows": "store_id", "macos": "app_store_id", "linux": "app_id"}[kind]
@@ -191,10 +191,10 @@ def markdown(record: dict, as_of: str, links: dict | None = None) -> str:
                   f"- **Collection snapshot:** {as_of} UTC", "", "## Popularity signal", "",
                   f"Position {record['popularity_position']} in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank."]
     if link:
-        lines += ["", "## Research and detection status", "",
+        lines += ["", "## Status", "", "**Completed.**",
                   f"A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/{link['brief_slug']}/index.html) contains sourced {record['supported_os'][0]} process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. {md_text(link['scope_note'])} The chart position is a popularity signal, not evidence of use on a particular endpoint.", ""]
     else:
-        lines += ["", "## Research and detection status", "",
+        lines += ["", "## Status", "", "**In progress.**",
                   "This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.", ""]
     return "\n".join(lines)
 

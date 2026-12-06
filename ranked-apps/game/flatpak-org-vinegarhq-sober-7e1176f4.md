@@ -9,7 +9,7 @@ supported_os:
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/org.vinegarhq.Sober
 updated_utc: '2026-12-06T14:29:40Z'
-coverage: research-linked
+status: completed
 research_brief: sober
 app_id: org.vinegarhq.Sober
 ---
@@ -29,6 +29,7 @@ app_id: org.vinegarhq.Sober
 
 Position 2 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
-## Research and detection status
+## Status
 
+**Completed.**
 A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/sober/index.html) contains sourced Linux process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The Linux executable names and paths are from the pinned Flathub package manifest; corroborate the Flatpak app ID and release on the endpoint. The chart position is a popularity signal, not evidence of use on a particular endpoint.

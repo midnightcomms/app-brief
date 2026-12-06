@@ -9,7 +9,7 @@ supported_os:
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NZTWSQNTD0S?market=US&languages=en-US
 updated_utc: '2026-12-06T14:37:00Z'
-coverage: research-linked
+status: completed
 research_brief: telegram-desktop
 store_id: 9NZTWSQNTD0S
 ---
@@ -44,6 +44,7 @@ Romania | 45 | [Microsoft Store PC chart](https://www.microsoft.com/ro-ro/store/
 Spain | 41 | [Microsoft Store PC chart](https://www.microsoft.com/es-es/store/top-free/apps/pc)
 Germany | 54 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=50)
 
-## Research and detection status
+## Status
 
+**Completed.**
 A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/telegram-desktop/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The Windows process is scoped to the Microsoft Store product; corroborate the installed package identity, version, path, and signer. The chart position is a popularity signal, not evidence of use on a particular endpoint.

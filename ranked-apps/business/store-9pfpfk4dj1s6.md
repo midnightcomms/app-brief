@@ -9,7 +9,7 @@ supported_os:
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9PFPFK4DJ1S6?market=EE&languages=en-US
 updated_utc: '2026-12-06T17:22:27Z'
-coverage: research-linked
+status: completed
 research_brief: digidoc4-windows
 store_id: 9PFPFK4DJ1S6
 ---
@@ -32,6 +32,7 @@ Country | Top Free PC | Chart source
 Estonia | 1 | [Microsoft Store PC chart](https://www.microsoft.com/et-ee/store/top-free/apps/pc)
 Lithuania | 38 | [Microsoft Store PC chart](https://www.microsoft.com/lt-lt/store/top-free/apps/pc)
 
-## Research and detection status
+## Status
 
+**Completed.**
 A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/digidoc4-windows/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. RIA administrator guide maps this exact Store ID to DigiDoc4; process qdigidoc4.exe is first-party documented, while the folder and signer observations are MSI/installer scoped. The chart position is a popularity signal, not evidence of use on a particular endpoint.

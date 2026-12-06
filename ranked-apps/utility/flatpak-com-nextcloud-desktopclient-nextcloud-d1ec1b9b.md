@@ -9,7 +9,7 @@ supported_os:
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/com.nextcloud.desktopclient.nextcloud
 updated_utc: '2026-12-06T14:30:10Z'
-coverage: research-linked
+status: completed
 research_brief: nextcloud-desktop
 app_id: com.nextcloud.desktopclient.nextcloud
 ---
@@ -29,6 +29,7 @@ app_id: com.nextcloud.desktopclient.nextcloud
 
 Position 181 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
-## Research and detection status
+## Status
 
+**Completed.**
 A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/nextcloud-desktop/index.html) contains sourced Linux process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The Linux process and path are scoped to the Flathub Nextcloud Desktop Client package; corroborate the Flatpak app ID and installed version. The chart position is a popularity signal, not evidence of use on a particular endpoint.

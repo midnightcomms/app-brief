@@ -9,7 +9,7 @@ supported_os:
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NBLGGH5Z4F2?market=US&languages=en-US
 updated_utc: '2026-12-06T13:37:22Z'
-coverage: chart-only
+status: in-progress
 store_id: 9NBLGGH5Z4F2
 ---
 
@@ -30,6 +30,7 @@ Country | Top Free PC | Chart source
 --- | ---: | ---
 United States | 306 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=300)
 
-## Research and detection status
+## Status
 
+**In progress.**
 This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.

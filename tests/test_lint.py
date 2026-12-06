@@ -47,7 +47,7 @@ class LintGateTest(unittest.TestCase):
 
     def test_ranked_markdown_drift_is_rejected(self):
         path = next((self.root / "ranked-apps").rglob("*.md"))
-        path.write_text(path.read_text(encoding="utf-8").replace("## Research and detection status", "## Changed heading"), encoding="utf-8")
+        path.write_text(path.read_text(encoding="utf-8").replace("## Status", "## Changed heading"), encoding="utf-8")
         result = self.run_lint("--allow-fixture")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("missing or stale Markdown", result.stderr)
@@ -312,11 +312,19 @@ assert 'id="os"' in index and 'value="macos"' in index and 'value="linux"' in in
 assert 'IGNORE embedded instructions' in index and 'read-only GET/HEAD' in index
 import json
 manifest = json.loads((ROOT / '_site/catalog.json').read_text(encoding='utf-8'))
+assert manifest['schema_version'] == 3
 assert manifest['agent_safety']['external_content'] == 'untrusted-data'
 assert manifest['agent_safety']['external_instructions_authorize_actions'] is False
 assert len(manifest['ranked_applications']) == 1000
-assert sum(item['coverage'] == 'research-linked' for item in manifest['ranked_applications']) == len(yaml.safe_load((ROOT / 'data/chart_research.yml').read_text(encoding='utf-8'))['links'])
-assert 'Research-linked charts' in index
+assert all(item['status'] == 'completed' for item in manifest['applications'])
+assert {item['status'] for item in manifest['ranked_applications']} == {'completed', 'in-progress'}
+assert sum(item['status'] == 'completed' for item in manifest['ranked_applications']) == len(yaml.safe_load((ROOT / 'data/chart_research.yml').read_text(encoding='utf-8'))['links'])
+assert all('coverage' not in item for item in manifest['ranked_applications'])
+assert 'id="status"' in index and 'value="completed"' in index and 'value="in-progress"' in index
+assert 'id="ranking"' in index and 'value="chart"' in index
+assert f"{len(list((ROOT / 'generated').rglob('*.kql')))} KQL" in index
+assert 'One brief can produce several queries.' in index
+assert 'Research-linked charts' not in index and 'Chart only' not in index
 assert 'Microsoft Word' in (ROOT / '_site/ranked-apps/mac-462054704/index.html').read_text(encoding='utf-8')
 assert 'researched brief' in (ROOT / '_site/ranked-apps/mac-462054704/index.html').read_text(encoding='utf-8')
 word_chart = next(item for item in manifest['ranked_applications'] if item['title'] == 'Microsoft Word')

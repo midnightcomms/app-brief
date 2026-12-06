@@ -9,7 +9,7 @@ supported_os:
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/com.obsproject.Studio
 updated_utc: '2026-12-06T18:13:37Z'
-coverage: research-linked
+status: completed
 research_brief: obs-studio
 app_id: com.obsproject.Studio
 ---
@@ -29,6 +29,7 @@ app_id: com.obsproject.Studio
 
 Position 14 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
-## Research and detection status
+## Status
 
+**Completed.**
 A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/obs-studio/index.html) contains sourced Linux process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. OBS Studio Flathub package com.obsproject.Studio has a sourced Linux executable and process; other OS distributions require their own indicator review. The chart position is a popularity signal, not evidence of use on a particular endpoint.

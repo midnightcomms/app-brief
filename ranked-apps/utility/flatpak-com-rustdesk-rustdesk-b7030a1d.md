@@ -9,7 +9,7 @@ supported_os:
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/com.rustdesk.RustDesk
 updated_utc: '2026-12-06T14:18:22Z'
-coverage: research-linked
+status: completed
 research_brief: rustdesk
 app_id: com.rustdesk.RustDesk
 ---
@@ -29,6 +29,7 @@ app_id: com.rustdesk.RustDesk
 
 Position 50 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
-## Research and detection status
+## Status
 
+**Completed.**
 A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/rustdesk/index.html) contains sourced Linux process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The process and path are from the RustDesk Flathub package; corroborate the Flatpak app ID and installation scope. The chart position is a popularity signal, not evidence of use on a particular endpoint.

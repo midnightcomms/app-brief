@@ -9,7 +9,7 @@ supported_os:
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9PLM9XGG6VKS?market=US&languages=en-US
 updated_utc: '2026-12-06T15:01:00Z'
-coverage: research-linked
+status: completed
 research_brief: chatgpt-windows
 store_id: 9PLM9XGG6VKS
 ---
@@ -59,6 +59,7 @@ Slovenia | 3 | [Microsoft Store PC chart](https://www.microsoft.com/sl-si/store/
 Spain | 1 | [Microsoft Store PC chart](https://www.microsoft.com/es-es/store/top-free/apps/pc)
 Sweden | 1 | [Microsoft Store PC chart](https://www.microsoft.com/sv-se/store/top-free/apps/pc)
 
-## Research and detection status
+## Status
 
+**Completed.**
 A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/chatgpt-windows/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. OpenAI maps this Store ID to the current Windows app package OpenAI.Codex; ChatGPT Classic uses a separate Store listing and must not be conflated. The chart position is a popularity signal, not evidence of use on a particular endpoint.

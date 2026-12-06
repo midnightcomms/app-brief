@@ -9,7 +9,7 @@ supported_os:
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NTXR16HNW1T?market=US&languages=en-US
 updated_utc: '2026-12-06T14:58:00Z'
-coverage: research-linked
+status: completed
 research_brief: power-bi-desktop
 store_id: 9NTXR16HNW1T
 ---
@@ -56,6 +56,7 @@ Slovakia | 25 | [Microsoft Store PC chart](https://www.microsoft.com/sk-sk/store
 Spain | 16 | [Microsoft Store PC chart](https://www.microsoft.com/es-es/store/top-free/apps/pc)
 Sweden | 19 | [Microsoft Store PC chart](https://www.microsoft.com/sv-se/store/top-free/apps/pc)
 
-## Research and detection status
+## Status
 
+**Completed.**
 A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/power-bi-desktop/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The Windows Store package and direct-download installer are separate channels; verify the installed package identity, version, path, and signer before attribution. The chart position is a popularity signal, not evidence of use on a particular endpoint.
