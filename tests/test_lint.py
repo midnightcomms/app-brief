@@ -159,6 +159,7 @@ class LintGateTest(unittest.TestCase):
 sys.path.insert(0, 'scripts')
 from catalog import ROOT, build, profiles, recent_research
 from datetime import datetime, timezone
+from zipfile import ZipFile
 import catalog
 catalog.SITE = ROOT / '_site'
 catalog.subprocess.run = lambda *args, **kwargs: None
@@ -199,12 +200,33 @@ assert 'CVE-2026-' in seven_zip
 index = (ROOT / '_site/index.html').read_text(encoding='utf-8')
 assert 'id="suggestions"' in index and 'id="pagination"' in index
 assert 'id="intel-only"' in index
+for kind, suffix in (("kql", ".kql"), ("logscale", ".logscale"), ("sigma", ".yml")):
+    expected = sorted(path.relative_to(ROOT / 'generated').as_posix()
+                      for path in (ROOT / 'generated').rglob('*') if path.suffix == suffix)
+    with ZipFile(ROOT / '_site' / 'downloads' / 'bundles' / f'{kind}-all.zip') as archive:
+        assert archive.namelist() == expected
+        assert archive.read(expected[0]) == (ROOT / 'generated' / expected[0]).read_bytes()
+    with ZipFile(ROOT / '_site' / 'downloads' / 'bundles' / f'atera-{kind}.zip') as archive:
+        app_expected = sorted(path.name for path in (ROOT / 'generated' / 'rmm' / 'atera').glob(f'*{suffix}'))
+        assert archive.namelist() == app_expected
+    assert f'downloads/bundles/{kind}-all.zip' in index
+    assert f'downloads/bundles/atera-{kind}.zip' in page
 expected_intel = sum(bool(recent_research(meta, datetime.now(timezone.utc).date())) for meta, _ in profiles())
 assert index.count('data-threat-intel="true"') == expected_intel
 assert index.count('class="intel-badge"') == expected_intel
 assert 'data-threat-intel="false"' in index
 assert ('class="intel-badge"' in chatgpt) == bool(recent_research(next(meta for meta, _ in profiles() if meta['slug'] == 'chatgpt'), datetime.now(timezone.utc).date()))
 assert 'class="intel-badge"' in seven_zip
+screenconnect = (ROOT / '_site/apps/screenconnect/index.html').read_text(encoding='utf-8')
+assert '<section class="cve-panel"' in screenconnect
+assert 'class="cve-score cve-score-critical"' in screenconnect
+assert 'data-label="What it was"' in screenconnect
+assert 'assets/cves.js' in screenconnect
+assert '<div class="cve-tools">' not in screenconnect
+chrome = (ROOT / '_site/apps/google-chrome/index.html').read_text(encoding='utf-8')
+assert 'class="cve-search"' in chrome and 'class="cve-filter"' in chrome
+assert 'class="cve-pagination"' in chrome and chrome.count('<tr data-severity=') > 25
+assert chrome.count('CVEs published in the past six months') == 1
 adot = (ROOT / '_site/apps/adot/index.html').read_text(encoding='utf-8')
 assert 'SK Telecom' in adot and '1984' in adot and 'South Korea' in adot
 """

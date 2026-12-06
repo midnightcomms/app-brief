@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import uuid
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -32,6 +33,7 @@ DOMAIN = re.compile(r"^(?:\*\.)?[a-z0-9.-]+\.[a-z]{2,}$")
 CVSS_ID = re.compile(r"^CVE-\d{4}-\d{4,}$")
 FILE = re.compile(r"^[A-Za-z0-9._+-]+\.exe$", re.I)
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")
+BUNDLE_TYPES = (("KQL", ".kql", "kql"), ("LogScale", ".logscale", "logscale"), ("Sigma", ".yml", "sigma"))
 
 
 def read_markdown(path: Path) -> tuple[dict, str]:
@@ -504,8 +506,10 @@ def generate() -> None:
     print(f"Generated {len(all_files)} detection downloads")
 
 
-def page(title: str, body: str, asset_prefix: str, search: bool = False) -> str:
+def page(title: str, body: str, asset_prefix: str, search: bool = False, cves: bool = False) -> str:
     script = f'<script defer src="{asset_prefix}assets/search.js"></script>' if search else ""
+    if cves:
+        script += f'<script defer src="{asset_prefix}assets/cves.js"></script>'
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
@@ -612,19 +616,8 @@ def vulnerability_sections(meta: dict) -> tuple[str, str]:
     else:
         cpe_text = f"NVD CPE: **No exact product CPE found**. [NVD CPE search]({source}). {cpe['scope_note']}"
     cpe_section = f"## CPE and vulnerability identity\n\n{cpe_text}\n"
-    start = snapshot["window_start_utc"]
-    checked = snapshot["checked_utc"]
     cves = sorted(snapshot["cves"], key=lambda item: (item["published_utc"], item["id"]), reverse=True)
-    if cpe["status"] == "matched":
-        intro = (f"**NVD count for mapped CPE: {len(cves)}.** CVEs published from {start} through {checked[:10]} UTC "
-                 f"and associated with the mapped CPE family; checked {checked}. "
-                 "Check the CPE scope note above before applying this count to a specific product edition or endpoint. "
-                 "The count can change as NVD records are enriched.")
-    else:
-        intro = (f"**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. "
-                 f"The review window was {start} through {checked[:10]} UTC; checked {checked}. "
-                 "This is not a claim of zero vulnerabilities.")
-    cve_section = f"## CVEs published in the past six months\n\n{intro}\n"
+    cve_section = f"## CVEs published in the past six months\n\n{cve_intro(meta)}\n"
     if cves:
         cve_section += "\n| CVE | Published UTC | What it was | CVSS score |\n| --- | --- | --- | --- |\n"
         for item in cves:
@@ -637,6 +630,63 @@ def vulnerability_sections(meta: dict) -> tuple[str, str]:
             cve_section += (f"| [{item['id']}](https://nvd.nist.gov/vuln/detail/{item['id']}) | "
                             f"{item['published_utc']} | {summary} | {score_text} |\n")
     return cpe_section, cve_section
+
+
+def cve_intro(meta: dict) -> str:
+    cpe = meta["cpe"]
+    snapshot = meta["cve_snapshot"]
+    start = snapshot["window_start_utc"]
+    checked = snapshot["checked_utc"]
+    if cpe["status"] == "matched":
+        return (f"**NVD count for mapped CPE: {len(snapshot['cves'])}.** CVEs published from {start} through {checked[:10]} UTC "
+                 f"and associated with the mapped CPE family; checked {checked}. "
+                 "Check the CPE scope note above before applying this count to a specific product edition or endpoint. "
+                 "The count can change as NVD records are enriched.")
+    return (f"**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. "
+            f"The review window was {start} through {checked[:10]} UTC; checked {checked}. "
+            "This is not a claim of zero vulnerabilities.")
+
+
+def cve_panel(meta: dict) -> str:
+    cves = sorted(meta["cve_snapshot"]["cves"], key=lambda item: (item["published_utc"], item["id"]), reverse=True)
+    intro = MD.render(cve_intro(meta))
+    heading = '<h2 id="cve-heading">CVEs published in the past six months</h2>'
+    if not cves:
+        empty = ("No CVEs were matched to this NVD CPE in the review window."
+                 if meta["cpe"]["status"] == "matched" else
+                 "A product-specific CVE list cannot be calculated without an exact CPE mapping.")
+        return f'<section class="cve-panel" aria-labelledby="cve-heading">{heading}<div class="cve-intro">{intro}</div><p class="cve-empty">{empty}</p></section>'
+    rows = []
+    for item in cves:
+        cve_id = html.escape(item["id"])
+        published = html.escape(item["published_utc"])
+        description = html.escape(item["summary"])
+        severity = str(item.get("severity") or "UNSCORED").upper()
+        severity_class = severity.lower() if severity in {"CRITICAL", "HIGH", "MEDIUM", "LOW", "NONE"} else "unscored"
+        if item["score"] is None:
+            score = '<span class="cve-score cve-score-unscored">Not scored</span>'
+        else:
+            score = (f'<span class="cve-score cve-score-{severity_class}"><strong>{item["score"]:.1f}</strong>'
+                     f'<span>{html.escape(severity.title())}</span></span>'
+                     f'<small class="cve-version">CVSS v{html.escape(item["score_version"])}</small>')
+        rows.append(f'<tr data-severity="{severity_class}"><td data-label="CVE"><a class="cve-id" href="https://nvd.nist.gov/vuln/detail/{cve_id}">{cve_id}</a></td>'
+                    f'<td data-label="Published"><time datetime="{published}">{published}</time></td>'
+                    f'<td data-label="What it was">{description}</td><td data-label="CVSS score">{score}</td></tr>')
+    tools = ""
+    if len(cves) > 25:
+        severities = sorted({str(item.get("severity") or "UNSCORED").upper() for item in cves},
+                            key=lambda value: ({"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3, "NONE": 4}.get(value, 5), value))
+        options = ''.join(f'<option value="{html.escape(value.lower())}">{html.escape(value.title())}</option>' for value in severities)
+        tools = ('<div class="cve-tools"><label>Search CVEs<input class="cve-search" type="search" '
+                 'placeholder="CVE ID or description" autocomplete="off"></label>'
+                 f'<label>Severity<select class="cve-filter"><option value="">All severities</option>{options}</select></label></div>'
+                 '<p class="cve-result" role="status" aria-live="polite"></p>')
+    table = ('<div class="cve-table-wrap"><table class="cve-table"><caption class="visually-hidden">NVD CVEs for the mapped product CPE</caption>'
+             '<colgroup><col class="cve-col-id"><col class="cve-col-date"><col><col class="cve-col-score"></colgroup>'
+             '<thead><tr><th scope="col">CVE</th><th scope="col">Published UTC</th><th scope="col">What it was</th><th scope="col">CVSS score</th></tr></thead>'
+             f'<tbody>{"".join(rows)}</tbody></table></div>')
+    pager = '<nav class="cve-pagination" aria-label="CVE pages"></nav>' if len(cves) > 25 else ""
+    return f'<section class="cve-panel" aria-labelledby="cve-heading">{heading}<div class="cve-intro">{intro}</div>{tools}{table}{pager}</section>'
 
 
 def threat_intel_badge(count: int) -> str:
@@ -693,14 +743,36 @@ def os_table(items: list[dict], meta: dict) -> str:
     return '<section class="supported-os"><h2>Supported operating systems and access platforms</h2><p>Support varies by product module, version, and device role. Detection coverage follows the sourced indicators listed below.</p><div class="table-wrap"><table><thead><tr><th>Operating system or platform</th><th>Supported scope</th><th>Evidence</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div></section>'
 
 
-def detection_previews(downloads: dict[str, str]) -> str:
+def write_bundle(path: Path, files: dict[str, str]) -> None:
+    """Write a reproducible archive from already validated detection content."""
+    with ZipFile(path, "w", compression=ZIP_DEFLATED, compresslevel=9) as archive:
+        for name, content in sorted(files.items()):
+            entry = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            entry.compress_type = ZIP_DEFLATED
+            entry.external_attr = 0o644 << 16
+            archive.writestr(entry, content.encode("utf-8"))
+
+
+def bundle_actions(downloads: dict[str, str], prefix: str, slug: str | None = None) -> str:
+    links = []
+    for label, suffix, key in BUNDLE_TYPES:
+        count = sum(name.endswith(suffix) for name in downloads)
+        if not count:
+            continue
+        filename = f"{slug}-{key}.zip" if slug else f"{key}-all.zip"
+        links.append(f'<a class="bundle-button" download href="{prefix}downloads/bundles/{filename}">Download all {label}<small>{count} templates · ZIP</small></a>')
+    return '<div class="bundle-actions">' + ''.join(links) + '</div>'
+
+
+def detection_previews(downloads: dict[str, str], slug: str) -> str:
     blocks = []
     for name, content in sorted(downloads.items()):
         filename = html.escape(Path(name).name)
         href = '../../downloads/' + html.escape('/'.join(Path(name).parts[-2:]), quote=True)
         language = 'kql' if name.endswith('.kql') else ('logscale' if name.endswith('.logscale') else 'yaml')
         blocks.append(f'<details class="rule-preview"><summary><code>{filename}</code></summary><p><a download href="{href}">Download {filename}</a></p><pre><code class="language-{language}">{highlight_code(content, language)}</code></pre></details>')
-    return '<section class="detections"><h2>Detection templates</h2><p>Expand a template to read it in the browser or download the original file.</p>' + ''.join(blocks) + '</section>'
+    return ('<section class="detections"><h2>Detection templates</h2><p>Download every template for this application by format, or expand an individual template to read it in the browser.</p>'
+            + bundle_actions(downloads, "../../", slug) + ''.join(blocks) + '</section>')
 
 
 def build() -> None:
@@ -711,14 +783,22 @@ def build() -> None:
         shutil.rmtree(SITE)
     (SITE / "apps").mkdir(parents=True)
     (SITE / "downloads").mkdir(parents=True)
+    bundle_dir = SITE / "downloads" / "bundles"
+    bundle_dir.mkdir()
     shutil.copytree(ROOT / "site-assets", SITE / "assets")
     cards = []
     categories = sorted({m["category"] for m, _ in found})
     as_of = datetime.now(timezone.utc).date()
     intel_count = 0
+    all_downloads: dict[str, str] = {}
     for meta, body in found:
         slug = meta["slug"]
         downloads = expected_files(meta)
+        all_downloads.update(downloads)
+        for _, suffix, key in BUNDLE_TYPES:
+            app_files = {Path(name).name: content for name, content in downloads.items() if name.endswith(suffix)}
+            if app_files:
+                write_bundle(bundle_dir / f"{slug}-{key}.zip", app_files)
         indicators = meta["indicators"]
         inventory = '<section class="inventory"><h2>Endpoint indicator inventory</h2><p>Every listed value is source-linked. “Context only” values are excluded from generated detection filters.</p>'
         inventory += indicator_table(indicators["binaries"], "Windows process names", meta)
@@ -733,11 +813,12 @@ def build() -> None:
         intel_count += bool(research)
         badge = threat_intel_badge(len(research))
         article_body = re.sub(r"\n## Threat intelligence and security research\n[\s\S]*$", "", body)
+        article_body = re.sub(r"\n## CVEs published in the past six months\n[\s\S]*$", "", article_body)
         article_body = re.sub(r"^\s*# [^\n]+\n", "", article_body, count=1)
-        article = f'<p class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</p><h1 class="profile-title">{html.escape(meta["title"])}</h1><div class="profile-meta"><p class="updated"><time datetime="{updated}">Last updated {updated} (UTC)</time></p>{badge}</div>{profile_facts(meta, publishers)}<article>{MD.render(article_body)}</article>{research_panel(research)}{os_table(meta["supported_os"], meta)}{inventory}{detection_previews(downloads)}'
+        article = f'<p class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</p><h1 class="profile-title">{html.escape(meta["title"])}</h1><div class="profile-meta"><p class="updated"><time datetime="{updated}">Last updated {updated} (UTC)</time></p>{badge}</div>{profile_facts(meta, publishers)}<article>{MD.render(article_body)}</article>{cve_panel(meta)}{research_panel(research)}{os_table(meta["supported_os"], meta)}{inventory}{detection_previews(downloads, slug)}'
         dest = SITE / "apps" / slug
         dest.mkdir()
-        (dest / "index.html").write_text(page(meta["title"], article, "../../"), encoding="utf-8")
+        (dest / "index.html").write_text(page(meta["title"], article, "../../", cves=True), encoding="utf-8")
         for name, content in downloads.items():
             path = SITE / "downloads" / Path(name).parts[-2] / Path(name).name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -745,7 +826,9 @@ def build() -> None:
         search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *meta["cpe"]["identifiers"], *[x["id"] for x in meta["cve_snapshot"]["cves"]], *[x["name"] for x in meta["supported_os"]], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["value"] for inventory in meta.get("platform_indicators", {}).values() for kind in ("processes", "paths") for x in inventory.get(kind, [])], *[x["subject"] for x in indicators["certificates"]]])
         cards.append(f'<a class="card" href="apps/{slug}/index.html" data-category="{html.escape(meta["category"])}" data-title="{html.escape(meta["title"], quote=True)}" data-vendor="{html.escape(meta["vendor"], quote=True)}" data-threat-intel="{str(bool(research)).lower()}" data-search="{html.escape(search_text.lower(), quote=True)}"><div class="card-top"><span class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</span>{badge}</div><strong>{html.escape(meta["title"])}</strong><span>{html.escape(meta["summary"])}</span><small>Updated {updated} UTC</small></a>')
     options = "".join(f'<option value="{html.escape(c)}">{html.escape(c.upper())}</option>' for c in categories)
-    home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1>Know what is on the network.</h1><p>Source-linked application briefs, business context, and ready-to-review presence hunts.</p></section><section class="controls"><div class="search-control"><label for="search">Search applications</label><div class="search-shell"><input id="search" type="search" placeholder="Try ChatGPT, remote access, or a domain" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"><div id="suggestions" class="suggestions" role="listbox" hidden></div></div><p class="field-hint">Suggestions appear as you type. Use arrow keys and Enter to open a brief.</p></div><div class="filter-control"><label for="category">Category</label><select id="category"><option value="">All categories</option>{options}</select></div><div class="intel-filter"><label for="intel-only">Threat intelligence</label><label class="intel-toggle" for="intel-only"><input id="intel-only" type="checkbox"><span>Findings only</span></label><p class="field-hint">{intel_count} briefs with linked research from the past six months.</p></div></section><p id="count" class="result-count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><nav id="pagination" class="pagination" aria-label="Application pages"></nav><p class="footnote">{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation. <a href="https://github.com/midnightcomms/app-brief/blob/main/docs/selection-methodology.md">Selection methodology</a></p>'
+    for _, suffix, key in BUNDLE_TYPES:
+        write_bundle(bundle_dir / f"{key}-all.zip", {name: content for name, content in all_downloads.items() if name.endswith(suffix)})
+    home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1>Know what is on the network.</h1><p>Source-linked application briefs, business context, and ready-to-review presence hunts.</p></section><section class="catalog-downloads"><h2>Download detection templates</h2><p>Validated templates for the full catalog, grouped by application in each archive.</p>{bundle_actions(all_downloads, "")}</section><section class="controls"><div class="search-control"><label for="search">Search applications</label><div class="search-shell"><input id="search" type="search" placeholder="Try ChatGPT, remote access, or a domain" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"><div id="suggestions" class="suggestions" role="listbox" hidden></div></div><p class="field-hint">Suggestions appear as you type. Use arrow keys and Enter to open a brief.</p></div><div class="filter-control"><label for="category">Category</label><select id="category"><option value="">All categories</option>{options}</select></div><div class="intel-filter"><label for="intel-only">Threat intelligence</label><label class="intel-toggle" for="intel-only"><input id="intel-only" type="checkbox"><span>Findings only</span></label><p class="field-hint">{intel_count} briefs with linked research from the past six months.</p></div></section><p id="count" class="result-count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><nav id="pagination" class="pagination" aria-label="Application pages"></nav><p class="footnote">{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation. <a href="https://github.com/midnightcomms/app-brief/blob/main/docs/selection-methodology.md">Selection methodology</a></p>'
     (SITE / "index.html").write_text(page("Catalog", home, "", search=True), encoding="utf-8")
     shutil.copy2(ROOT / "schema" / "current.json", SITE / "schema-provenance.json")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
