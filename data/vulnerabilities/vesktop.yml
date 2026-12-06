@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Vesktop
+  scope_note: No exact current NVD CPE was returned for the reviewed Vesktop product search; similar
+    names and dependencies are excluded.
+cves: []
+checked_utc: '2026-12-06T19:30:42Z'
+window_start_utc: '2026-06-06'

@@ -1,0 +1,24 @@
+title: Protontricks Linux Process Presence
+id: 747ba641-072f-5c92-9162-02f58017cc7f
+description: Finds Linux processes associated with Protontricks; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.github.Matoking.protontricks/blob/master/com.github.Matoking.protontricks.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /protontricks
+  selection_launcher:
+    CommandLine|contains:
+    - /app/bin/protontricks
+  condition: selection or selection_launcher

@@ -1,0 +1,30 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Zen
+  scope_note: No exact current NVD CPE was returned for the reviewed Zen product search; similar
+    names and dependencies are excluded.
+cves:
+- id: CVE-2026-57501
+  published_utc: '2026-07-09'
+  summary: Zen is a firefox-based browser. Prior to 1.21.5b, Zen's glance and split-view context-menu
+    actions, Open link in glance and Split link in new tab, load a page-controlled link URL with
+    the System principal instead of the originating page's principal, allowing a malicious web
+    page to place a link to a file URL that can load with System privileges when…
+  score: 0.0
+  score_version: '3.1'
+  severity: NONE
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-57501
+- id: CVE-2026-45150
+  published_utc: '2026-07-15'
+  summary: Zen is a firefox-based browser. Prior to 1.19.13b, Zen Browser did not provide a persistent,
+    clearly visible security notification when a webpage entered fullscreen mode, allowing an
+    attacker-controlled page to hide the real browser UI and origin information, imitate a trusted
+    website UI, and combine with long-domain URL eliding to spoof a trusted origin…
+  score: 6.3
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-45150
+checked_utc: '2026-12-06T19:32:56Z'
+window_start_utc: '2026-06-06'
+cve_basis: product-mention

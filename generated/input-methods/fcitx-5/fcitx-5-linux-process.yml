@@ -1,0 +1,21 @@
+title: Fcitx 5 Linux Process Presence
+id: b5b5e680-3951-5b4f-9362-f112e8c7739f
+description: Finds Linux processes associated with Fcitx 5; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.fcitx.Fcitx5/blob/master/fcitx5.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /fcitx5-bin
+  condition: selection

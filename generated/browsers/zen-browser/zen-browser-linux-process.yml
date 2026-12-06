@@ -1,0 +1,21 @@
+title: Zen Linux Process Presence
+id: 5c15ddeb-1f54-5578-b860-cacae93bc3c8
+description: Finds Linux processes associated with Zen; corroborate with package and
+  path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/zen-browser/flatpak/blob/main/launch-script.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /zen
+  condition: selection

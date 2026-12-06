@@ -1,0 +1,21 @@
+title: ProtonPlus Linux Process Presence
+id: 9f8c54fa-327d-5740-97f3-37f46ddd86c4
+description: Finds Linux processes associated with ProtonPlus; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.vysp3r.ProtonPlus/blob/master/com.vysp3r.ProtonPlus.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /protonplus
+  condition: selection

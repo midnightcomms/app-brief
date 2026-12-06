@@ -430,3 +430,73 @@ links:
   reviewed_utc: '2026-12-06T19:18:02Z'
   scope_note: The process and executable path are scoped to the reviewed Flathub package org.chromium.Chromium;
     verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.protonvpn.www
+  brief_slug: proton-vpn
+  identity_source: https://flathub.org/apps/com.protonvpn.www
+  reviewed_utc: '2026-12-06T19:33:50Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.protonvpn.www;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: app.zen_browser.zen
+  brief_slug: zen-browser
+  identity_source: https://flathub.org/apps/app.zen_browser.zen
+  reviewed_utc: '2026-12-06T19:32:56Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package app.zen_browser.zen;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.vysp3r.ProtonPlus
+  brief_slug: protonplus
+  identity_source: https://flathub.org/apps/com.vysp3r.ProtonPlus
+  reviewed_utc: '2026-12-06T19:30:42Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.vysp3r.ProtonPlus;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: io.missioncenter.MissionCenter
+  brief_slug: mission-center
+  identity_source: https://flathub.org/apps/io.missioncenter.MissionCenter
+  reviewed_utc: '2026-12-06T19:30:42Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package io.missioncenter.MissionCenter;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.bitwarden.desktop
+  brief_slug: bitwarden-password-manager
+  identity_source: https://flathub.org/apps/com.bitwarden.desktop
+  reviewed_utc: '2026-12-06T19:30:42Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.bitwarden.desktop;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.github.Matoking.protontricks
+  brief_slug: protontricks
+  identity_source: https://flathub.org/apps/com.github.Matoking.protontricks
+  reviewed_utc: '2026-12-06T19:30:42Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.github.Matoking.protontricks;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.fcitx.Fcitx5
+  brief_slug: fcitx-5
+  identity_source: https://flathub.org/apps/org.fcitx.Fcitx5
+  reviewed_utc: '2026-12-06T19:30:42Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.fcitx.Fcitx5;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: io.freetubeapp.FreeTube
+  brief_slug: freetube
+  identity_source: https://flathub.org/apps/io.freetubeapp.FreeTube
+  reviewed_utc: '2026-12-06T19:30:42Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package io.freetubeapp.FreeTube;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: dev.vencord.Vesktop
+  brief_slug: vesktop
+  identity_source: https://flathub.org/apps/dev.vencord.Vesktop
+  reviewed_utc: '2026-12-06T19:30:42Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package dev.vencord.Vesktop;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: app.xemu.xemu
+  brief_slug: xemu
+  identity_source: https://flathub.org/apps/app.xemu.xemu
+  reviewed_utc: '2026-12-06T19:30:42Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package app.xemu.xemu;
+    verify the installed revision and Flatpak app ID.

@@ -1,0 +1,25 @@
+title: Proton VPN Linux Process Presence
+id: 15558329-8b0b-5f05-91c7-46f6df433536
+description: Finds Linux processes associated with Proton VPN; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.protonvpn.www/blob/master/com.protonvpn.www.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /protonvpn-app
+    - /nm-protun-service
+  selection_launcher:
+    CommandLine|contains:
+    - /app/bin/protonvpn-app
+  condition: selection or selection_launcher

@@ -1,0 +1,10 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:proton:protonvpn:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ProtonVPN
+  scope_note: NVD maps the ProtonVPN product family; compare affected versions and the installed
+    Linux GUI build. Legacy vendor spellings were not merged into this family.
+cves: []
+checked_utc: '2026-12-06T19:33:50Z'
+window_start_utc: '2026-06-06'

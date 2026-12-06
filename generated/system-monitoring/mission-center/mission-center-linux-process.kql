@@ -1,0 +1,7 @@
+// Application: Mission Center
+// Category: system-monitoring
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("missioncenter")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

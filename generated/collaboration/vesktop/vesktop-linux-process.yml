@@ -1,0 +1,21 @@
+title: Vesktop Linux Process Presence
+id: e7a874a8-de10-5ca3-b98f-e386d1a7c914
+description: Finds Linux processes associated with Vesktop; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/dev.vencord.Vesktop/blob/master/startvesktop
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /vesktop.bin
+  condition: selection

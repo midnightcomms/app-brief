@@ -1,0 +1,21 @@
+title: Mission Center Linux Process Presence
+id: b1b97939-982d-5a84-bbd5-636f8849549c
+description: Finds Linux processes associated with Mission Center; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/io.missioncenter.MissionCenter/blob/master/io.missioncenter.MissionCenter.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /missioncenter
+  condition: selection

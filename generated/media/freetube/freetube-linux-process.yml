@@ -1,0 +1,21 @@
+title: FreeTube Linux Process Presence
+id: d310c1d5-6113-59b5-ade1-2d06edae4fe6
+description: Finds Linux processes associated with FreeTube; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/io.freetubeapp.FreeTube/blob/master/run.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /freetube
+  condition: selection

@@ -246,3 +246,63 @@ The Chromium Authors:
   fact_scope: project
   country_source: https://googlepress.blogspot.com/2008/09/google-chrome-new-take-on-browser_02.html
   country_source_party: first-party
+Proton AG:
+  year: 2014
+  country: Switzerland
+  source: https://protonvpn.com/about
+  source_party: first-party
+  fact_scope: organization
+Zen Team:
+  year: 2024
+  country: Not established
+  source: https://api.github.com/repos/zen-browser/desktop
+  source_party: third-party
+  fact_scope: project
+Vysp3r:
+  year: 2022
+  country: Not established
+  source: https://api.github.com/repos/Vysp3r/ProtonPlus
+  source_party: third-party
+  fact_scope: project
+Mission Center Developers:
+  year: 2023
+  country: Not established
+  source: https://gitlab.com/api/v4/projects/mission-center-devs%2Fmission-center
+  source_party: third-party
+  fact_scope: project
+Bitwarden Inc.:
+  year: 2016
+  country: United States
+  source: https://bitwarden.com/tips/
+  source_party: first-party
+  fact_scope: organization
+Janne Pulkkinen:
+  year: 2018
+  country: Not established
+  source: https://api.github.com/repos/Matoking/protontricks
+  source_party: third-party
+  fact_scope: project
+The Fcitx Team:
+  year: 2015
+  country: Not established
+  source: https://api.github.com/repos/fcitx/fcitx5
+  source_party: third-party
+  fact_scope: project
+FreeTube Team:
+  year: 2018
+  country: Not established
+  source: https://api.github.com/repos/FreeTubeApp/FreeTube
+  source_party: third-party
+  fact_scope: project
+Vencord Contributors:
+  year: 2023
+  country: Not established
+  source: https://api.github.com/repos/Vencord/Vesktop
+  source_party: third-party
+  fact_scope: project
+xemu project:
+  year: 2020
+  country: Not established
+  source: https://api.github.com/repos/xemu-project/xemu
+  source_party: third-party
+  fact_scope: project

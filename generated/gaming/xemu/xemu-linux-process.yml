@@ -1,0 +1,21 @@
+title: xemu Linux Process Presence
+id: 66d9ef13-1344-52cf-90e3-5cef1b83dc03
+description: Finds Linux processes associated with xemu; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/app.xemu.xemu/blob/master/app.xemu.xemu.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /xemu
+  condition: selection

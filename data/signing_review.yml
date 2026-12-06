@@ -572,3 +572,53 @@ products:
     reviewed_utc: '2026-12-06T19:18:02Z'
     scope: Reviewed Linux Flatpak org.chromium.Chromium; no product-specific certificate subject
       or fingerprint was verified.
+  proton-vpn:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:30:42Z'
+    scope: Reviewed Linux Flatpak com.protonvpn.www; no product-specific certificate subject or
+      fingerprint was verified.
+  zen-browser:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:30:42Z'
+    scope: Reviewed Linux Flatpak app.zen_browser.zen; no product-specific certificate subject or
+      fingerprint was verified.
+  protonplus:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:30:42Z'
+    scope: Reviewed Linux Flatpak com.vysp3r.ProtonPlus; no product-specific certificate subject
+      or fingerprint was verified.
+  mission-center:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:30:42Z'
+    scope: Reviewed Linux Flatpak io.missioncenter.MissionCenter; no product-specific certificate
+      subject or fingerprint was verified.
+  bitwarden-password-manager:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:30:42Z'
+    scope: Reviewed Linux Flatpak com.bitwarden.desktop; no product-specific certificate subject
+      or fingerprint was verified.
+  protontricks:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:30:42Z'
+    scope: Reviewed Linux Flatpak com.github.Matoking.protontricks; no product-specific certificate
+      subject or fingerprint was verified.
+  fcitx-5:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:30:42Z'
+    scope: Reviewed Linux Flatpak org.fcitx.Fcitx5; no product-specific certificate subject or fingerprint
+      was verified.
+  freetube:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:30:42Z'
+    scope: Reviewed Linux Flatpak io.freetubeapp.FreeTube; no product-specific certificate subject
+      or fingerprint was verified.
+  vesktop:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:30:42Z'
+    scope: Reviewed Linux Flatpak dev.vencord.Vesktop; no product-specific certificate subject or
+      fingerprint was verified.
+  xemu:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:30:42Z'
+    scope: Reviewed Linux Flatpak app.xemu.xemu; no product-specific certificate subject or fingerprint
+      was verified.

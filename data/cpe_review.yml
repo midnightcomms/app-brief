@@ -866,3 +866,66 @@ chromium-web-browser:
     Flathub build. The NVD Chromium CPE family is not an exhaustive inventory of vulnerabilities
     in Chromium-derived browser-engine code.
   search_term: Chromium
+proton-vpn:
+  status: matched
+  families:
+  - a:proton:protonvpn
+  scope_note: NVD maps the ProtonVPN product family; compare affected versions and the installed Linux GUI build. Legacy vendor spellings were not merged into this family.
+  search_term: ProtonVPN
+zen-browser:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Zen product search; similar
+    names and dependencies are excluded.
+  search_term: Zen
+protonplus:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed ProtonPlus product search;
+    similar names and dependencies are excluded.
+  search_term: ProtonPlus
+mission-center:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Mission Center product search;
+    similar names and dependencies are excluded.
+  search_term: Mission Center
+bitwarden-password-manager:
+  status: matched
+  families:
+  - a:bitwarden:bitwarden
+  scope_note: NVD has the product family a:bitwarden:bitwarden; match affected versions to the
+    installed Flathub build. This product family may be broader than the Linux desktop app; exclude
+    server-only CVEs from desktop counts.
+  search_term: Bitwarden
+protontricks:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Protontricks product search;
+    similar names and dependencies are excluded.
+  search_term: Protontricks
+fcitx-5:
+  status: matched
+  families:
+  - a:fcitx_5_project:fcitx_5
+  scope_note: NVD has the product family a:fcitx_5_project:fcitx_5; match affected versions to
+    the installed Flathub build.
+  search_term: Fcitx 5
+freetube:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed FreeTube product search;
+    similar names and dependencies are excluded.
+  search_term: FreeTube
+vesktop:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Vesktop product search; similar
+    names and dependencies are excluded.
+  search_term: Vesktop
+xemu:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed xemu product search; similar
+    names and dependencies are excluded.
+  search_term: xemu
