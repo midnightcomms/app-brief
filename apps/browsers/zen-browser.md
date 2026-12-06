@@ -6,7 +6,7 @@ summary: Firefox-based browser with vertical tabs, spaces, profiles, and extensi
 vendor: Zen Team
 website: https://zen-browser.app/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T19:32:56Z'
+updated_utc: '2026-12-06T20:41:30Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
@@ -100,6 +100,7 @@ The exact reviewed launcher invokes /app/zen/zen; launch-script.sh is a wrapper 
 | --- | --- | --- | --- |
 | [CVE-2026-45150](https://nvd.nist.gov/vuln/detail/CVE-2026-45150) | 2026-07-15 | Zen is a firefox-based browser. Prior to 1.19.13b, Zen Browser did not provide a persistent, clearly visible security notification when a webpage entered fullscreen mode, allowing an attacker-controlled page to hide the real browser UI and origin information, imitate a trusted website UI, and combine with long-domain URL eliding to spoof a trusted origin… | 6.3 (v4.0, MEDIUM) |
 | [CVE-2026-57501](https://nvd.nist.gov/vuln/detail/CVE-2026-57501) | 2026-07-09 | Zen is a firefox-based browser. Prior to 1.21.5b, Zen's glance and split-view context-menu actions, Open link in glance and Split link in new tab, load a page-controlled link URL with the System principal instead of the originating page's principal, allowing a malicious web page to place a link to a file URL that can load with System privileges when… | 0.0 (v3.1, NONE) |
+
 ## Threat intelligence and security research
 
 - [Zen Browser release notes: security fixes in 1.24.3b](https://zen-browser.app/release-notes/1.24.3b) (2026-11-17 UTC): The project lists security fixes; verify the installed Flatpak revision and affected Firefox engine version.

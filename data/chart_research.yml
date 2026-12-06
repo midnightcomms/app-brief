@@ -920,3 +920,73 @@ links:
   reviewed_utc: '2026-12-06T20:28:18Z'
   scope_note: The process and executable path are scoped to the reviewed Flathub package app.rufin.rufin;
     verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.gnome.TextEditor
+  brief_slug: gnome-text-editor
+  identity_source: https://flathub.org/apps/org.gnome.TextEditor
+  reviewed_utc: '2026-12-06T20:37:50Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.gnome.TextEditor;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.kde.isoimagewriter
+  brief_slug: kde-iso-image-writer
+  identity_source: https://flathub.org/apps/org.kde.isoimagewriter
+  reviewed_utc: '2026-12-06T20:37:50Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.kde.isoimagewriter;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.flameshot.Flameshot
+  brief_slug: flameshot
+  identity_source: https://flathub.org/apps/org.flameshot.Flameshot
+  reviewed_utc: '2026-12-06T20:37:50Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.flameshot.Flameshot;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.gnome.Firmware
+  brief_slug: gnome-firmware
+  identity_source: https://flathub.org/apps/org.gnome.Firmware
+  reviewed_utc: '2026-12-06T20:37:50Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.gnome.Firmware;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: net.retrodeck.retrodeck
+  brief_slug: retrodeck
+  identity_source: https://flathub.org/apps/net.retrodeck.retrodeck
+  reviewed_utc: '2026-12-06T20:37:50Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package net.retrodeck.retrodeck;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.jeffser.Alpaca
+  brief_slug: alpaca-jeffser
+  identity_source: https://flathub.org/apps/com.jeffser.Alpaca
+  reviewed_utc: '2026-12-06T20:37:50Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.jeffser.Alpaca;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.ranfdev.DistroShelf
+  brief_slug: distroshelf
+  identity_source: https://flathub.org/apps/com.ranfdev.DistroShelf
+  reviewed_utc: '2026-12-06T20:37:50Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.ranfdev.DistroShelf;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.prusa3d.PrusaSlicer
+  brief_slug: prusaslicer
+  identity_source: https://flathub.org/apps/com.prusa3d.PrusaSlicer
+  reviewed_utc: '2026-12-06T20:37:50Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.prusa3d.PrusaSlicer;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: ai.lmstudio.lm-studio
+  brief_slug: lm-studio
+  identity_source: https://flathub.org/apps/ai.lmstudio.lm-studio
+  reviewed_utc: '2026-12-06T20:37:50Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package ai.lmstudio.lm-studio;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.gnome.clocks
+  brief_slug: gnome-clocks
+  identity_source: https://flathub.org/apps/org.gnome.clocks
+  reviewed_utc: '2026-12-06T20:37:50Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.gnome.clocks;
+    verify the installed revision and Flatpak app ID.

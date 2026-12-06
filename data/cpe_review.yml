@@ -1344,3 +1344,78 @@ rufin:
     names and dependencies are excluded. No exact NVD CPE was returned for this Rufin music player.
     Avoid homonymous people/products and separate media-server or GStreamer dependency identifiers.
   search_term: Rufin music player
+gnome-text-editor:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Text Editor product search;
+    similar names and dependencies are excluded.
+  search_term: GNOME Text Editor
+kde-iso-image-writer:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed ISO Image Writer product
+    search; similar names and dependencies are excluded.
+  search_term: KDE ISO Image Writer
+flameshot:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Flameshot product search;
+    similar names and dependencies are excluded.
+  search_term: Flameshot
+gnome-firmware:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Firmware product search;
+    similar names and dependencies are excluded. NVD exact GNOME Firmware keyword queries returned
+    no CPE family or product CVE. Do not substitute fwupd daemon, GNOME runtime, or hardware firmware
+    CVEs for the GUI.
+  search_term: GNOME Firmware
+retrodeck:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed RetroDECK product search;
+    similar names and dependencies are excluded. NVD exact RetroDECK keyword queries returned
+    no CPE family or product CVE. Do not count vulnerabilities in bundled emulators, ES-DE, rclone,
+    the Flatpak runtime, or unrelated same-name products as a RetroDECK CVE.
+  search_term: RetroDECK
+alpaca-jeffser:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Alpaca product search; similar
+    names and dependencies are excluded. NVD exact Jeffser Alpaca and generic Alpaca CPE keyword
+    queries returned no CPE family or product CVE. Exclude Alpaca Markets, the ALPACA TLS technique,
+    Meta Alpaca models and Ollama dependency CVEs without product-scope confirmation.
+  search_term: Jeffser Alpaca
+distroshelf:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed DistroShelf product search;
+    similar names and dependencies are excluded. Exact NVD CPE and product-name CVE queries returned
+    zero; Distrobox and container-engine vulnerabilities belong to their own components, not this
+    front-end package.
+  search_term: DistroShelf
+prusaslicer:
+  status: matched
+  families:
+  - a:prusa3d:prusaslicer
+  scope_note: NVD has the product family a:prusa3d:prusaslicer; match affected versions to the
+    installed Flathub build. The product family exists in NVD, but the reviewed 2.9.7 is absent
+    from its versioned dictionary records as of 2026-12-06; family membership alone does not establish
+    a vulnerable build.
+  search_term: PrusaSlicer
+lm-studio:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed LM Studio product search;
+    similar names and dependencies are excluded. NVD returned no exact LM Studio CPE. One six-month
+    CVE is indexed as an NVD product mention; five additional product CVE IDs are currently supported
+    by direct ZDI CNA advisories but absent from the NVD CVE API.
+  search_term: LM Studio
+gnome-clocks:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Clocks product search; similar
+    names and dependencies are excluded. No exact NVD GNOME Clocks product CPE was returned. Do
+    not substitute GNOME desktop, geocode-glib, libsoup, Fedora package CPEs, or a downstream
+    package listing for product-specific vulnerability evidence.
+  search_term: GNOME Clocks

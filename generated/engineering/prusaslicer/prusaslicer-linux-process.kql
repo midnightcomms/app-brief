@@ -1,0 +1,7 @@
+// Application: PrusaSlicer
+// Category: engineering
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("prusa-slicer")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

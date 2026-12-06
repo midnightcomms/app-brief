@@ -1,0 +1,102 @@
+reviewed_utc: '2026-12-06T20:40:00Z'
+# Curated cross-OS product families. Each member keeps its original chart record.
+# These links establish product identity only; endpoint indicators are in progress.
+groups:
+- slug: todoist
+  title: Todoist
+  category: productivity
+  publisher: Doist
+  identity_evidence: https://www.todoist.com/downloads
+  identity_party: first-party
+  scope_note: >-
+    Todoist publishes Mac and Windows desktop editions. The storefronts use
+    Doist Inc. and Todoist Inc. display names; the vendor's support article
+    discusses both Mac App Store and Microsoft Store editions. The downloads
+    page does not itself link these exact store IDs, so each listing remains
+    separately sourced. No product-specific endpoint indicators have been reviewed.
+  members:
+  - source_type: windows
+    source_id: 9MWF2DWS5Z9N
+    identity_source: https://www.microsoft.com/en-us/p/todoist-to-do-list-calendar/9mwf2dws5z9n
+    corroboration_source: https://www.todoist.com/pt-BR/help/todoist/get-started/update-todoist-to-the-latest-version-G8Oa5yeHV
+    corroboration_party: first-party
+    scope_note: The exact Microsoft Store listing is Todoist by Doist Inc.; vendor support confirms a Microsoft Store desktop edition without naming this store ID.
+  - source_type: macos
+    source_id: '585829637'
+    identity_source: https://apps.apple.com/gb/app/todoist-to-do-list-calendar/id585829637
+    corroboration_source: https://www.todoist.com/pt-BR/help/todoist/get-started/update-todoist-to-the-latest-version-G8Oa5yeHV
+    corroboration_party: first-party
+    scope_note: The exact Mac App Store listing names Todoist Inc. and the todoist.com developer site; vendor support confirms a Mac App Store edition.
+- slug: keeper-password-manager
+  title: Keeper Password Manager
+  category: password-managers
+  publisher: Keeper Security
+  identity_evidence: https://www.keepersecurity.com/download.html
+  identity_party: first-party
+  scope_note: >-
+    Keeper's official download page links to these exact Mac and Windows
+    storefront IDs. Apple's Callpod Inc. publisher display name differs from
+    the Windows Keeper Security Inc. name; the vendor links establish their
+    shared product family. The storefront packages and OS evidence stay separate.
+  members:
+  - source_type: windows
+    source_id: 9N040SRQ0S8C
+    identity_source: https://www.microsoft.com/en-us/p/keeper-password-manager/9n040srq0s8c
+    corroboration_source: https://www.keepersecurity.com/download.html
+    corroboration_party: first-party
+    scope_note: The vendor download page links this exact Microsoft Store ID; chart publisher is Keeper Security Inc.
+  - source_type: macos
+    source_id: '414781829'
+    identity_source: https://apps.apple.com/si/app/keeper-password-manager/id414781829
+    corroboration_source: https://www.keepersecurity.com/download.html
+    corroboration_party: first-party
+    scope_note: The vendor download page links this exact Mac App Store ID; Apple lists Callpod Inc. as publisher.
+- slug: planner-5d
+  title: Planner 5D
+  category: design-tools
+  publisher: Planner 5D
+  identity_evidence: https://planner5d.com/promo/windows
+  identity_party: first-party
+  scope_note: >-
+    Planner 5D's vendor Windows page links the exact Microsoft Store ID.
+    The exact Mac App Store listing identifies Planner5D, UAB and links to
+    planner5d.com. A vendor cross-device article links a different Apple ID
+    for a mobile/universal listing; that ID is excluded from this group.
+  members:
+  - source_type: windows
+    source_id: 9NBLGGH4MP71
+    identity_source: https://www.microsoft.com/en-us/p/planner-5d-ai-home-design/9nblggh4mp71
+    corroboration_source: https://planner5d.com/promo/windows
+    corroboration_party: first-party
+    scope_note: The vendor's Windows download page links this exact Microsoft Store ID.
+  - source_type: macos
+    source_id: '1310584536'
+    identity_source: https://apps.apple.com/sk/app/planner-5d-ai-home-design/id1310584536
+    corroboration_source: https://apps.apple.com/us/app/planner-5d-ai-home-design/id1310584536
+    corroboration_party: third-party
+    scope_note: This exact Mac App Store ID names Planner5D, UAB and its planner5d.com developer site; the vendor cross-device article links a different Apple ID.
+- slug: myfaba-desktop
+  title: myFaba Desktop App
+  category: entertainment
+  publisher: FABA
+  identity_evidence: https://www.myfaba.it/content/da.html
+  identity_party: first-party
+  scope_note: >-
+    FABA's desktop download page offers Mac and Windows editions and links
+    directly to the exact Mac App Store ID. Its Windows download path does
+    not expose the exact Microsoft Store ID, which remains separately tied
+    to the FABA Windows store listing. Vendor support describes one desktop
+    app for Windows 10 or later and macOS 11 or later.
+  members:
+  - source_type: windows
+    source_id: 9MW0Q6LCDTVM
+    identity_source: https://www.microsoft.com/it-it/p/myfaba-desktop-app/9mw0q6lcdtvm
+    corroboration_source: https://support.myfaba.com/hc/it/articles/9200761155740-Con-quali-sistemi-operativi-%C3%A8-compatibile-l-app-per-computer
+    corroboration_party: first-party
+    scope_note: The exact Microsoft Store listing names FABA; vendor support confirms the Windows desktop app without naming the store ID.
+  - source_type: macos
+    source_id: '6745263342'
+    identity_source: https://apps.apple.com/be/app/myfaba-desktop-app/id6745263342
+    corroboration_source: https://www.myfaba.it/content/da.html
+    corroboration_party: first-party
+    scope_note: The vendor download page links this exact Mac App Store ID, whose publisher display name is FABA S.R.L.

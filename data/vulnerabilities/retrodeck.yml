@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=RetroDECK
+  scope_note: No exact current NVD CPE was returned for the reviewed RetroDECK product search;
+    similar names and dependencies are excluded. NVD exact RetroDECK keyword queries returned
+    no CPE family or product CVE. Do not count vulnerabilities in bundled emulators, ES-DE, rclone,
+    the Flatpak runtime, or unrelated same-name products as a RetroDECK CVE.
+cves: []
+checked_utc: '2026-12-06T20:37:50Z'
+window_start_utc: '2026-06-06'

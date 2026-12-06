@@ -1,0 +1,23 @@
+title: DistroShelf Linux Process Presence
+id: 4ddcb763-ec50-5d5b-a079-1415e51618dd
+description: Finds Linux processes associated with DistroShelf; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/ranfdev/DistroShelf/blob/v1.5.2/README.md
+- https://github.com/ranfdev/DistroShelf/blob/v1.5.2/src/backends/flatpak.rs
+- https://github.com/ranfdev/DistroShelf/blob/v1.5.2/src/meson.build
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /distroshelf
+  condition: selection

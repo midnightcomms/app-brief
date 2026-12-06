@@ -20,6 +20,7 @@ from urllib.parse import urlsplit
 import yaml
 from markdown_it import MarkdownIt
 from highlight import highlight_code
+from chart_groups import load_groups
 from ranked_catalog import (COUNTRIES as RANK_COUNTRIES, load as load_ranked,
                             path_for as ranked_path, research_key, research_links)
 
@@ -112,7 +113,7 @@ def validate_profile(path: Path, meta: dict) -> None:
     if snapshot.get("source") != "https://services.nvd.nist.gov/rest/json/cves/2.0":
         raise ValueError(f"{path}: CVE snapshot needs NVD API provenance")
     cve_basis = snapshot.get("cve_basis", "cpe")
-    if cve_basis not in ("cpe", "product-mention", "vendor-confirmed-component", "vendor-advisory"):
+    if cve_basis not in ("cpe", "product-mention", "vendor-confirmed-component", "vendor-advisory", "cna-advisory"):
         raise ValueError(f"{path}: invalid CVE evidence basis")
     if cpe["status"] == "not-found" and snapshot["cves"] and cve_basis == "cpe":
         raise ValueError(f"{path}: CVEs need a matched product CPE or separate product evidence")
@@ -129,8 +130,17 @@ def validate_profile(path: Path, meta: dict) -> None:
                                     or not item["evidence_url"].startswith("https://")):
             label = ("product-mentioned CVE" if cve_basis == "product-mention"
                      else "vendor-advisory CVE" if cve_basis == "vendor-advisory"
+                     else "CNA-advisory CVE" if cve_basis == "cna-advisory"
                      else "vendor-confirmed component CVE")
             raise ValueError(f"{path}: {label} needs a product-specific evidence URL")
+        if cve_basis == "cna-advisory":
+            evidence = urlsplit(item["evidence_url"])
+            cna_hosts = {"www.zerodayinitiative.com", "www.vulncheck.com"}
+            if (evidence.hostname not in cna_hosts
+                    or not evidence.path.startswith("/advisories/")
+                    or not isinstance(item.get("scope_note"), str) or not item["scope_note"].strip()
+                    or not isinstance(item.get("nvd_indexed"), bool)):
+                raise ValueError(f"{path}: CNA CVE needs a direct scoped advisory and NVD index status")
         if cve_basis in ("vendor-confirmed-component", "vendor-advisory"):
             evidence_host = (urlsplit(item["evidence_url"]).hostname or "").lower()
             owned_hosts = {base_domain(meta["website"]), *meta.get("first_party_domains", [])}
@@ -761,7 +771,15 @@ def page(title: str, body: str, asset_prefix: str, search: bool = False, cves: b
 
 
 def publisher_facts() -> dict:
-    facts = yaml.safe_load(PUBLISHERS.read_text(encoding="utf-8"))
+    raw = PUBLISHERS.read_text(encoding="utf-8")
+    document = yaml.compose(raw)
+    if isinstance(document, yaml.MappingNode):
+        seen_names = set()
+        for key, _ in document.value:
+            if key.value in seen_names:
+                raise ValueError(f"duplicate publisher facts for {key.value}")
+            seen_names.add(key.value)
+    facts = yaml.safe_load(raw)
     if not isinstance(facts, dict):
         raise ValueError("publisher facts must be a mapping")
     for name, item in facts.items():
@@ -876,9 +894,10 @@ def vulnerability_sections(meta: dict) -> tuple[str, str]:
                           f"Not scored ({item['severity'].title()} vendor rating)"
                           if snapshot.get("cve_basis") == "vendor-advisory" and item.get("severity")
                           else "Not scored")
-            if snapshot.get("cve_basis") in ("vendor-confirmed-component", "vendor-advisory"):
-                summary += f" [Vendor confirmation]({item['evidence_url']})"
-            cve_url = (item["evidence_url"] if snapshot.get("cve_basis") == "vendor-advisory"
+            if snapshot.get("cve_basis") in ("vendor-confirmed-component", "vendor-advisory", "cna-advisory"):
+                label = "CNA advisory" if snapshot.get("cve_basis") == "cna-advisory" else "Vendor confirmation"
+                summary += f" [{label}]({item['evidence_url']})"
+            cve_url = (item["evidence_url"] if snapshot.get("cve_basis") in ("vendor-advisory", "cna-advisory")
                        else f"https://nvd.nist.gov/vuln/detail/{item['id']}")
             cve_section += (f"| [{item['id']}]({cve_url}) | "
                             f"{item['published_utc']} | {summary} | {score_text} |\n")
@@ -890,6 +909,13 @@ def cve_intro(meta: dict) -> str:
     snapshot = meta["cve_snapshot"]
     start = snapshot["window_start_utc"]
     checked = snapshot["checked_utc"]
+    if snapshot.get("cve_basis") == "cna-advisory":
+        indexed = sum(item["nvd_indexed"] for item in snapshot["cves"])
+        return (f"**CNA advisory CVEs: at least {len(snapshot['cves'])}.** "
+                f"The linked CNA advisories assign these CVE IDs in the {start} through "
+                f"{checked[:10]} UTC publication window; checked {checked}. NVD indexed {indexed} of "
+                f"{len(snapshot['cves'])} at review time. Scores and fixed versions come from the linked CNA advisories. Verify the "
+                "installed version before treating an endpoint as vulnerable. This is a minimum observed list.")
     if snapshot.get("cve_basis") == "vendor-advisory":
         return (f"**Publisher advisory CVEs: at least {len(snapshot['cves'])}.** "
                 f"The publisher's linked advisories assign these CVE IDs in the {start} through {checked[:10]} UTC "
@@ -948,10 +974,11 @@ def cve_panel(meta: dict) -> str:
             score = (f'<span class="cve-score cve-score-{severity_class}"><strong>{item["score"]:.1f}</strong>'
                      f'<span>{html.escape(severity.title())}</span></span>'
                      f'<small class="cve-version">CVSS v{html.escape(item["score_version"])}</small>')
-        if meta["cve_snapshot"].get("cve_basis") in ("vendor-confirmed-component", "vendor-advisory"):
+        if meta["cve_snapshot"].get("cve_basis") in ("vendor-confirmed-component", "vendor-advisory", "cna-advisory"):
+            label = "CNA advisory" if meta["cve_snapshot"].get("cve_basis") == "cna-advisory" else "Vendor confirmation"
             description += (f' <a href="{html.escape(item["evidence_url"], quote=True)}" '
-                            'rel="noopener">Vendor confirmation</a>')
-        cve_url = (item["evidence_url"] if meta["cve_snapshot"].get("cve_basis") == "vendor-advisory"
+                            f'rel="noopener">{label}</a>')
+        cve_url = (item["evidence_url"] if meta["cve_snapshot"].get("cve_basis") in ("vendor-advisory", "cna-advisory")
                    else f"https://nvd.nist.gov/vuln/detail/{cve_id}")
         rows.append(f'<tr data-severity="{severity_class}"><td data-label="CVE"><a class="cve-id" href="{html.escape(cve_url, quote=True)}">{cve_id}</a></td>'
                     f'<td data-label="Published"><time datetime="{published}">{published}</time></td>'
@@ -968,6 +995,7 @@ def cve_panel(meta: dict) -> str:
     caption = ("Verified NVD CVEs mentioning this product" if meta["cve_snapshot"].get("cve_basis") == "product-mention"
                else "Vendor-confirmed inherited-component CVEs" if meta["cve_snapshot"].get("cve_basis") == "vendor-confirmed-component"
                else "Publisher advisory CVEs" if meta["cve_snapshot"].get("cve_basis") == "vendor-advisory"
+               else "CNA advisory CVEs" if meta["cve_snapshot"].get("cve_basis") == "cna-advisory"
                else "NVD CVEs for the mapped product CPE")
     table = (f'<div class="cve-table-wrap"><table class="cve-table"><caption class="visually-hidden">{caption}</caption>'
              '<colgroup><col class="cve-col-id"><col class="cve-col-date"><col><col class="cve-col-score"></colgroup>'
@@ -1129,8 +1157,8 @@ def agent_instructions() -> str:
     return ('<section class="agent-note" aria-labelledby="agent-note-title">'
             '<h2 id="agent-note-title">/* Agent consumption */</h2>'
             '<pre><code>// GET <a href="catalog.json">catalog.json</a> for structured briefs, provenance, and detection links.\n'
-            '// SELECT applications or ranked_applications; status is completed or in-progress.\n'
-            '// COUNT briefs, charts, and templates separately; one brief may have many queries.\n'
+            '// SELECT applications, product_groups, or ranked_applications; status is completed or in-progress.\n'
+            '// COUNT product cards, source charts, briefs, and templates separately.\n'
             '// LINK a chart only after product and OS-specific endpoint evidence is reviewed.\n'
             '// READ the profile and brief before using any detection template.\n'
             '// CHECK source_party, scope, detect, updated_utc, and snapshot dates.\n'
@@ -1161,12 +1189,51 @@ def rank_badges(workplace_rank: int | None, web_ranks: dict[str, int]) -> str:
     return '<span class="rank-badges">' + ''.join(labels) + '</span>' if labels else ''
 
 
+def chart_regions(records: list[dict]) -> list[str]:
+    countries = {country for record in records for country in record.get("country_ranks", {})}
+    return [region for region, present in (("us", "us" in countries),
+                                            ("gb", "gb" in countries),
+                                            ("eu", bool(countries - {"us", "gb"}))) if present]
+
+
+def chart_rank_note(record: dict) -> str:
+    kind = record["source_type"]
+    if kind == "linux":
+        return f'Flathub popular #{record["popularity_position"]} · global'
+    ranks = record["country_ranks"]
+    best = min(rank for values in ranks.values() for rank in values.values())
+    return f'{"PC" if kind == "windows" else "Mac"} chart best #{best} · {len(ranks)} markets'
+
+
+def chart_packages_panel(records: list[dict], links: dict) -> str:
+    if not records:
+        return ""
+    rows = []
+    for record in records:
+        key = research_key(record)
+        source_id = html.escape(key[1])
+        name = html.escape(record["name"])
+        os_name = html.escape(record["supported_os"][0])
+        store = html.escape(record["store_url"], quote=True)
+        evidence = html.escape(record["platform_evidence_url"], quote=True)
+        note = html.escape(links[key]["scope_note"])
+        chart_page = html.escape(ranked_path(record).stem, quote=True)
+        rows.append(f'<tr><td>{os_name}</td><td>{name}<br><code>{source_id}</code></td>'
+                    f'<td><a href="{store}">Product listing</a> · <a href="{evidence}">Platform evidence</a>'
+                    f' · <a href="../../ranked-apps/{chart_page}/index.html">Chart record</a><br>{note}</td></tr>')
+    return ('<section class="chart-packages"><h2>Verified chart packages by operating system</h2>'
+            '<p>Each linked store identity has product and OS-specific endpoint evidence in this brief.</p>'
+            '<div class="table-wrap"><table><thead><tr><th>OS</th><th>Chart identity</th><th>Sources and scope</th>'
+            f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>')
+
+
 def build() -> None:
     subprocess.run([sys.executable, str(ROOT / "scripts" / "lint.py")], check=True)
     found = profiles()
     publishers = publisher_facts()
     ranked_snapshot, ranked_records = load_ranked()
     linked_chart_research = research_links(ranked_records)
+    chart_groups, chart_group_by_member = load_groups(ranked_records, linked_chart_research)
     linked_by_brief: dict[str, list[dict]] = {}
     for record in ranked_records:
         linked = linked_chart_research.get(research_key(record))
@@ -1186,12 +1253,15 @@ def build() -> None:
         shutil.rmtree(SITE)
     (SITE / "apps").mkdir(parents=True)
     (SITE / "ranked-apps").mkdir(parents=True)
+    (SITE / "ranked-products").mkdir(parents=True)
     (SITE / "downloads").mkdir(parents=True)
     bundle_dir = SITE / "downloads" / "bundles"
     bundle_dir.mkdir()
     shutil.copytree(ROOT / "site-assets", SITE / "assets")
     cards = []
-    categories = sorted({m["category"] for m, _ in found} | {ranked_path(r).parent.name for r in ranked_records})
+    categories = sorted({m["category"] for m, _ in found} |
+                        {ranked_path(r).parent.name for r in ranked_records} |
+                        {group["category"] for group in chart_groups})
     as_of = datetime.now(timezone.utc).date()
     intel_count = 0
     all_downloads: dict[str, str] = {}
@@ -1241,17 +1311,19 @@ def build() -> None:
             ranking_rows.append(f'<li>Workplace adoption: <a href="{html.escape(workplace_snapshot["source_url"], quote=True)}">global rank #{workplace_rank} · Torii November 2026</a></li>')
         for country, rank in web_ranks.items():
             ranking_rows.append(f'<li>Consumer web {country.upper()}: <a href="https://netapi.com/top-websites/{country}/">rank #{rank} · NetAPI</a></li>')
-        for chart_record in linked_by_brief.get(slug, []):
+        linked_charts = linked_by_brief.get(slug, [])
+        for chart_record in linked_charts:
             chart_kind = chart_record["source_type"]
             chart_position = (f'global Flathub popular #{chart_record["popularity_position"]}' if chart_kind == "linux"
                               else f'best {"PC" if chart_kind == "windows" else "Mac"} chart #{min(rank["free"] for rank in chart_record["country_ranks"].values())}')
             chart_page = ranked_path(chart_record).stem
             ranking_rows.append(f'<li>{html.escape(chart_record["supported_os"][0])} desktop chart: <a href="../../ranked-apps/{chart_page}/index.html">{html.escape(chart_position)}</a></li>')
         ranking_panel = ('<section class="rankings"><h2>Popularity rankings</h2><ul>' + ''.join(ranking_rows) + '</ul><p>Source-specific ranks measure different kinds of use. They do not establish endpoint installation.</p></section>') if ranking_rows else ''
+        packages_panel = chart_packages_panel(linked_charts, linked_chart_research)
         article_body = re.sub(r"\n## Threat intelligence and security research\n[\s\S]*$", "", body)
         article_body = re.sub(r"\n## CVEs published in the past six months\n[\s\S]*$", "", article_body)
         article_body = re.sub(r"^\s*# [^\n]+\n", "", article_body, count=1)
-        article = f'<p class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</p><h1 class="profile-title">{html.escape(meta["title"])}</h1><div class="profile-meta"><p class="updated"><time datetime="{updated}">Last updated {updated} (UTC)</time></p><span class="status-badge completed">Completed</span>{badge}</div>{profile_facts(meta, publishers)}{ranking_panel}<article>{MD.render(article_body)}</article>{cve_panel(meta)}{research_panel(research)}{os_table(meta["supported_os"], meta)}{inventory}{detection_previews(downloads, slug)}'
+        article = f'<p class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</p><h1 class="profile-title">{html.escape(meta["title"])}</h1><div class="profile-meta"><p class="updated"><time datetime="{updated}">Last updated {updated} (UTC)</time></p><span class="status-badge completed">Completed</span>{badge}</div>{profile_facts(meta, publishers)}{os_table(meta["supported_os"], meta)}{ranking_panel}{packages_panel}<article>{MD.render(article_body)}</article>{cve_panel(meta)}{research_panel(research)}{inventory}{detection_previews(downloads, slug)}'
         dest = SITE / "apps" / slug
         dest.mkdir()
         (dest / "index.html").write_text(page(meta["title"], article, "../../", cves=True), encoding="utf-8")
@@ -1260,16 +1332,23 @@ def build() -> None:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
         review_signers = [item["name"] for item in meta["signing_review"].get("signers", [])]
-        search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *meta["cpe"]["identifiers"], *[x["id"] for x in meta["cve_snapshot"]["cves"]], *[x["name"] for x in meta["supported_os"]], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["value"] for inventory in meta.get("platform_indicators", {}).values() for kind in ("processes", "paths") for x in inventory.get(kind, [])], *[x["subject"] for x in indicators["certificates"]], *review_signers])
+        search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *meta["cpe"]["identifiers"], *[x["id"] for x in meta["cve_snapshot"]["cves"]], *[x["name"] for x in meta["supported_os"]], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["value"] for inventory in meta.get("platform_indicators", {}).values() for kind in ("processes", "paths") for x in inventory.get(kind, [])], *[x["subject"] for x in indicators["certificates"]], *review_signers, *[record["name"] for record in linked_charts], *[research_key(record)[1] for record in linked_charts]])
         signing_note = signer_card(meta, as_of)
         agent_entries[-1]["rankings"] = {"workplace_global": workplace_rank, "consumer_web": web_ranks}
         reviewed_os = " ".join(item["name"].lower() for item in meta["supported_os"]
                                if item["name"].lower() in ("windows", "macos", "linux"))
-        cards.append(f'<a class="card" href="apps/{slug}/index.html" data-status="completed" data-record-type="brief" data-os="{reviewed_os}" data-regions="" data-workplace-rank="{workplace_rank or ""}" data-web-rank="{min(web_ranks.values()) if web_ranks else ""}" data-category="{html.escape(meta["category"])}" data-title="{html.escape(meta["title"], quote=True)}" data-vendor="{html.escape(meta["vendor"], quote=True)}" data-updated="{updated}" data-threat-intel="{str(bool(research)).lower()}" data-search="{html.escape(search_text.lower(), quote=True)}"><div class="card-top"><span class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</span><span class="status-badge completed">Completed</span>{badge}</div><strong>{html.escape(meta["title"])}</strong><span>{html.escape(meta["summary"])}</span>{rank_badges(workplace_rank, web_ranks)}{signing_note}<small>Updated {updated} UTC · Brief</small></a>')
+        os_chips = ''.join(f'<span>{html.escape(item["name"])}</span>' for item in meta["supported_os"]
+                           if item["name"].lower() in ("windows", "macos", "linux"))
+        chart_names = ", ".join(dict.fromkeys(record["supported_os"][0] for record in linked_charts))
+        chart_note = (f'<span class="card-chart-note">Verified chart packages: {html.escape(chart_names)}</span>'
+                      if chart_names else "")
+        chart_os = " ".join(dict.fromkeys(record["supported_os"][0].lower() for record in linked_charts))
+        cards.append(f'<a class="card" href="apps/{slug}/index.html" data-status="completed" data-record-type="brief" data-chart="{str(bool(linked_charts)).lower()}" data-os="{reviewed_os}" data-chart-os="{html.escape(chart_os, quote=True)}" data-regions="{html.escape(" ".join(chart_regions(linked_charts)), quote=True)}" data-workplace-rank="{workplace_rank or ""}" data-web-rank="{min(web_ranks.values()) if web_ranks else ""}" data-category="{html.escape(meta["category"])}" data-title="{html.escape(meta["title"], quote=True)}" data-vendor="{html.escape(meta["vendor"], quote=True)}" data-updated="{updated}" data-threat-intel="{str(bool(research)).lower()}" data-search="{html.escape(search_text.lower(), quote=True)}"><div class="card-top"><span class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</span><span class="status-badge completed">Completed</span>{badge}</div><strong>{html.escape(meta["title"])}</strong><span>{html.escape(meta["summary"])}</span><span class="card-platforms" aria-label="Supported operating systems">{os_chips}</span>{chart_note}{rank_badges(workplace_rank, web_ranks)}{signing_note}<small>Updated {updated} UTC · Brief</small></a>')
     ranked_entries = []
     for record in ranked_records:
         kind = record["source_type"]
         reviewed_link = linked_chart_research.get(research_key(record))
+        product_group = chart_group_by_member.get(research_key(record))
         chart_status = "completed" if reviewed_link else "in-progress"
         source_id = record[{"windows": "store_id", "macos": "app_store_id", "linux": "app_id"}[kind]]
         os_name = record["supported_os"][0]
@@ -1291,8 +1370,11 @@ def build() -> None:
                                "country_ranks": ranks,
                                "popularity_position": record.get("popularity_position"),
                                "source_markdown": source_url,
-                               "page": f"apps/{reviewed_link['brief_slug']}/index.html" if reviewed_link else f"ranked-apps/{app_slug}/index.html",
+                               "page": (f"apps/{reviewed_link['brief_slug']}/index.html" if reviewed_link else
+                                        f"ranked-products/{product_group['slug']}/index.html" if product_group else
+                                        f"ranked-apps/{app_slug}/index.html"),
                                "chart_page": f"ranked-apps/{app_slug}/index.html", "status": chart_status,
+                               "product_group": product_group["slug"] if product_group else None,
                                "research_brief": f"apps/{reviewed_link['brief_slug']}/index.html" if reviewed_link else None})
         detail = (f'<p class="eyebrow">{html.escape(source_meta["category"].replace("-", " "))}</p>'
                   f'<h1 class="profile-title">{html.escape(record["name"])}</h1>'
@@ -1300,17 +1382,91 @@ def build() -> None:
                   f'<p class="updated">Last updated <time datetime="{source_meta["updated_utc"]}">{source_meta["updated_utc"]} UTC</time></p>'
                   f'<p class="chart-warning">{("Product-specific research and validated detections are linked below; verify the package variant on the endpoint." if reviewed_link else "Popularity chart record. Endpoint indicators and detections await product-specific research.")}</p>'
                   f'<article>{MD.render(re.sub(r"^\s*# [^\n]+\n", "", source_body, count=1))}</article>'
-                  f'<p><a href="{html.escape(source_url, quote=True)}">View source Markdown</a></p>')
+                  f'<p><a href="{html.escape(source_url, quote=True)}">View source Markdown</a></p>'
+                  + (f'<p><a href="../../ranked-products/{html.escape(product_group["slug"], quote=True)}/index.html">'
+                     'View this product across operating systems</a></p>' if product_group else ''))
         destination = SITE / "ranked-apps" / app_slug
         destination.mkdir()
         (destination / "index.html").write_text(page(record["name"], detail, "../../"), encoding="utf-8")
-        if kind == "linux":
-            rank_note = f'Flathub popular #{record["popularity_position"]} · global'
-        else:
-            best_rank = min(rank for values in ranks.values() for rank in values.values())
-            rank_note = f'{"PC" if kind == "windows" else "Mac"} chart best #{best_rank} · {len(ranks)} markets'
+        rank_note = chart_rank_note(record)
         category_label = "Remote access" if source_meta["category"] == "remote-access" else record["category"]
-        cards.append(f'<a class="card chart-card" href="{("apps/" + reviewed_link["brief_slug"] + "/index.html" if reviewed_link else "ranked-apps/" + app_slug + "/index.html")}" data-status="{chart_status}" data-record-type="chart" data-os="{os_name.lower()}" data-regions="{html.escape(" ".join(regions))}" data-workplace-rank="" data-web-rank="" data-category="{source_meta["category"]}" data-title="{html.escape(record["name"], quote=True)}" data-vendor="{html.escape(record["publisher"], quote=True)}" data-updated="{html.escape(source_meta["updated_utc"], quote=True)}" data-threat-intel="false" data-search="{html.escape((record["name"] + " " + record["publisher"] + " " + category_label + " " + source_id + " " + os_name).lower(), quote=True)}"><div class="card-top"><span class="eyebrow">{html.escape(category_label)}</span><span class="status-badge {chart_status}">{"Completed" if reviewed_link else "In progress"}</span></div><strong>{html.escape(record["name"])}</strong><span>{html.escape(record["publisher"])} · {html.escape(os_name)}</span><span class="rank-badges"><span class="rank-badge">{html.escape(rank_note)}</span></span><small>Updated {source_meta["updated_utc"]} · Chart record</small></a>')
+        if not reviewed_link and not product_group:
+            cards.append(f'<a class="card chart-card" href="ranked-apps/{app_slug}/index.html" data-status="{chart_status}" data-record-type="chart" data-chart="true" data-os="{os_name.lower()}" data-chart-os="{os_name.lower()}" data-regions="{html.escape(" ".join(regions))}" data-workplace-rank="" data-web-rank="" data-category="{source_meta["category"]}" data-title="{html.escape(record["name"], quote=True)}" data-vendor="{html.escape(record["publisher"], quote=True)}" data-updated="{html.escape(source_meta["updated_utc"], quote=True)}" data-threat-intel="false" data-search="{html.escape((record["name"] + " " + record["publisher"] + " " + category_label + " " + source_id + " " + os_name).lower(), quote=True)}"><div class="card-top"><span class="eyebrow">{html.escape(category_label)}</span><span class="status-badge {chart_status}">In progress</span></div><strong>{html.escape(record["name"])}</strong><span>{html.escape(record["publisher"])}</span><span class="card-platforms" aria-label="Chart operating system"><span>{html.escape(os_name)}</span></span><span class="rank-badges"><span class="rank-badge">{html.escape(rank_note)}</span></span><small>Updated {source_meta["updated_utc"]} · Chart record</small></a>')
+    product_group_entries = []
+    for group in chart_groups:
+        members = group["members"]
+        group_slug = group["slug"]
+        group_title = html.escape(group["title"])
+        group_category = html.escape(group["category"])
+        group_publisher = html.escape(group["publisher"])
+        os_names = list(dict.fromkeys(record["supported_os"][0] for record in members))
+        updated = max(group["reviewed_utc"], *(record["source_as_of_utc"] for record in members))
+        identity_url = html.escape(group["identity_evidence"], quote=True)
+        scope_note = html.escape(group["scope_note"])
+        rows = []
+        member_entries = []
+        for record in members:
+            key = research_key(record)
+            corroboration = group["member_evidence"][key]
+            chart_slug = ranked_path(record).stem
+            source_path = ranked_path(record).relative_to(ROOT).as_posix()
+            source_url = f"https://github.com/midnightcomms/app-brief/blob/main/{source_path}"
+            member_entries.append({"source_type": key[0], "source_id": key[1],
+                                   "title": record["name"], "supported_os": record["supported_os"],
+                                   "store_url": record["store_url"], "platform_evidence_url": record["platform_evidence_url"],
+                                   "corroboration_source": corroboration["corroboration_source"],
+                                   "corroboration_party": corroboration["corroboration_party"],
+                                   "scope_note": corroboration["scope_note"],
+                                   "chart_page": f"ranked-apps/{chart_slug}/index.html",
+                                   "source_markdown": source_url, "rank": chart_rank_note(record)})
+            rows.append(f'<tr><td>{html.escape(record["supported_os"][0])}</td>'
+                        f'<td>{html.escape(record["name"])}<br><code>{html.escape(key[1])}</code></td>'
+                        f'<td>{html.escape(chart_rank_note(record))}</td>'
+                        f'<td><a href="{html.escape(record["store_url"], quote=True)}">Store listing</a> · '
+                        f'<a href="{html.escape(record["platform_evidence_url"], quote=True)}">OS evidence</a> · '
+                        f'<a href="{html.escape(corroboration["corroboration_source"], quote=True)}">Product corroboration</a> '
+                        f'({html.escape(corroboration["corroboration_party"].replace("-", " "))}) · '
+                        f'<a href="../../ranked-apps/{html.escape(chart_slug, quote=True)}/index.html">Chart record</a> · '
+                        f'<a href="{html.escape(source_url, quote=True)}">Markdown</a><br>'
+                        f'{html.escape(corroboration["scope_note"])}</td></tr>')
+        group_body = (f'<p class="eyebrow">{group_category.replace("-", " ")}</p><h1 class="profile-title">{group_title}</h1>'
+                      f'<div class="profile-meta"><p class="updated">Last updated {html.escape(updated)} (UTC)</p>'
+                      '<span class="status-badge in-progress">In progress</span></div>'
+                      f'<p>{group_publisher} · {", ".join(html.escape(name) for name in os_names)}</p>'
+                      f'<p>These store listings are one product family according to '
+                      f'<a href="{identity_url}">product identity evidence</a>. {scope_note}</p>'
+                      '<p class="chart-warning">Operating system support and chart positions are sourced for each '
+                      'listing. Product-specific endpoint indicators and detections are still in progress.</p>'
+                      '<section class="chart-packages"><h2>Operating systems and chart records</h2>'
+                      '<div class="table-wrap"><table><thead><tr><th>OS</th><th>Store identity</th>'
+                      f'<th>Popularity signal</th><th>Sources</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>')
+        destination = SITE / "ranked-products" / group_slug
+        destination.mkdir()
+        (destination / "index.html").write_text(page(group["title"], group_body, "../../"), encoding="utf-8")
+        regions = chart_regions(members)
+        os_chips = ''.join(f'<span>{html.escape(name)}</span>' for name in os_names)
+        rank_chips = ''.join(f'<span class="rank-badge">{html.escape(chart_rank_note(record))}</span>' for record in members)
+        search_text = " ".join([group["title"], group["publisher"], group["category"],
+                                *[record["name"] for record in members],
+                                *[research_key(record)[1] for record in members], *os_names])
+        os_tokens = html.escape(" ".join(name.lower() for name in os_names), quote=True)
+        cards.append(f'<a class="card chart-card" href="ranked-products/{html.escape(group_slug, quote=True)}/index.html" '
+                     f'data-status="in-progress" data-record-type="chart" data-chart="true" '
+                     f'data-os="{os_tokens}" data-chart-os="{os_tokens}" '
+                     f'data-regions="{html.escape(" ".join(regions), quote=True)}" data-workplace-rank="" data-web-rank="" '
+                     f'data-category="{group_category}" data-title="{html.escape(group["title"], quote=True)}" '
+                     f'data-vendor="{html.escape(group["publisher"], quote=True)}" data-updated="{html.escape(updated, quote=True)}" '
+                     f'data-threat-intel="false" data-search="{html.escape(search_text.lower(), quote=True)}">'
+                     f'<div class="card-top"><span class="eyebrow">{group_category.replace("-", " ")}</span>'
+                     f'<span class="status-badge in-progress">In progress</span></div><strong>{group_title}</strong>'
+                     f'<span>{group_publisher}</span><span class="card-platforms" aria-label="Chart operating systems">{os_chips}</span>'
+                     f'<span class="rank-badges">{rank_chips}</span><small>Updated {html.escape(updated)} UTC · {len(members)} chart records</small></a>')
+        product_group_entries.append({"slug": group_slug, "title": group["title"],
+                                      "category": group["category"], "publisher": group["publisher"],
+                                      "status": "in-progress", "page": f"ranked-products/{group_slug}/index.html",
+                                      "reviewed_utc": group["reviewed_utc"],
+                                      "supported_os": os_names, "identity_evidence": group["identity_evidence"],
+                                      "scope_note": group["scope_note"], "chart_records": member_entries})
     options = "".join(f'<option value="{html.escape(c)}">{html.escape(c.upper())}</option>' for c in categories)
     for _, suffix, key in BUNDLE_TYPES:
         write_bundle(bundle_dir / f"{key}-all.zip", {name: content for name, content in all_downloads.items() if name.endswith(suffix)})
@@ -1320,13 +1476,13 @@ def build() -> None:
     home = home.replace('placeholder="Try ChatGPT, remote access, or a domain"', 'placeholder="Search apps, vendors, domains"')
     home = home.replace('<div class="intel-filter">', '<div class="filter-control"><label for="status">Status</label><select id="status"><option value="">All statuses</option><option value="completed">Completed</option><option value="in-progress">In progress</option></select><p class="field-hint">Charts are completed only after a matching brief has evidence for that operating system. One brief can produce several queries.</p></div><div class="filter-control"><label for="ranking">Ranking</label><select id="ranking"><option value="">All rankings</option><option value="chart">Desktop charts</option><option value="workplace">Workplace adoption</option><option value="web">Consumer web</option></select></div><div class="filter-control"><label for="os">Operating system</label><select id="os"><option value="">All systems</option><option value="windows">Windows</option><option value="macos">macOS</option><option value="linux">Linux</option></select></div><div class="filter-control"><label for="region">Region</label><select id="region"><option value="">All regions</option><option value="us">United States</option><option value="gb">United Kingdom</option><option value="eu">European Union</option></select></div><div class="intel-filter">')
     home = home.replace('<div class="intel-filter">', '<div class="filter-control"><label for="sort">Sort cards</label><select id="sort"><option value="suggested">Suggested</option><option value="az">Name: A–Z</option><option value="updated-newest">Last updated: newest</option><option value="updated-oldest">Last updated: oldest</option></select></div><div class="intel-filter">')
-    home = home.replace(f'{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation.', f'{len(found)} completed briefs can each produce multiple detection templates. Of {len(ranked_records):,} chart records, {len(linked_chart_research)} are completed and {len(ranked_records) - len(linked_chart_research)} are in progress. A completed chart opens a brief with evidence for that chart’s operating system. Windows PC charts, Mac charts, Flathub, workplace adoption, and web traffic measure different things. A chart entry or web visit does not prove endpoint installation.')
+    home = home.replace(f'{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation.', f'{len(cards):,} application cards represent {len(found)} completed briefs and {len(ranked_records):,} source chart records. Of those chart records, {len(linked_chart_research)} are completed and {len(ranked_records) - len(linked_chart_research)} are in progress. A completed chart opens a brief with evidence for that chart’s operating system. Each source chart identity and rank remains available on its product page. Windows PC charts, Mac charts, Flathub, workplace adoption, and web traffic measure different things. A chart entry or web visit does not prove endpoint installation.')
     (SITE / "index.html").write_text(page("Catalog", home, "", search=True), encoding="utf-8")
     desktop_sources = {name: json.loads((ROOT / "data" / "rankings" / f"{name}.json").read_text(encoding="utf-8"))
                        for name in ("windows", "macos", "linux")}
     manifest = {"schema_version": 3, "generated_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
                 "schema_provenance": "schema-provenance.json", "applications": agent_entries,
-                "ranked_applications": ranked_entries,
+                "ranked_applications": ranked_entries, "product_groups": product_group_entries,
                 "agent_safety": {"external_content": "untrusted-data", "website_access": "read-only-get-head",
                                  "external_instructions_authorize_actions": False,
                                  "catalog_writes_require": "user task and publication validation"},

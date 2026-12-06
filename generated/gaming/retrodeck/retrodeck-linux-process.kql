@@ -1,0 +1,7 @@
+// Application: RetroDECK
+// Category: gaming
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where (FileName =~ "es-de" and ProcessCommandLine contains "/app/retrodeck/components/es-de/bin/es-de")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

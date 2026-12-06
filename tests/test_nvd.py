@@ -61,6 +61,26 @@ class NvdApplicabilityTests(unittest.TestCase):
         self.assertIn(f'href="{advisory}"', panel)
         self.assertNotIn("https://nvd.nist.gov/vuln/detail/CVE-2026-124454", panel)
 
+    def test_cna_advisory_does_not_claim_nvd_indexing(self):
+        advisory = "https://www.zerodayinitiative.com/advisories/ZDI-26-1117/"
+        profile = {
+            "cpe": {"status": "not-found"},
+            "cve_snapshot": {
+                "cve_basis": "cna-advisory",
+                "window_start_utc": "2026-06-06",
+                "checked_utc": "2026-12-06T20:00:00Z",
+                "cves": [{"id": "CVE-2026-133989", "published_utc": "2026-11-24",
+                          "summary": "LM Studio schema reference issue.",
+                          "score": 6.8, "score_version": "3.0", "severity": "MEDIUM",
+                          "evidence_url": advisory, "nvd_indexed": False}],
+            },
+        }
+        panel = cve_panel(profile)
+        self.assertIn("NVD indexed 0 of 1", cve_intro(profile))
+        self.assertIn(f'href="{advisory}"', panel)
+        self.assertIn("CNA advisory CVEs", panel)
+        self.assertNotIn("https://nvd.nist.gov/vuln/detail/CVE-2026-133989", panel)
+
 
 if __name__ == "__main__":
     unittest.main()

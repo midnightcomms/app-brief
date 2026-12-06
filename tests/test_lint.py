@@ -180,6 +180,15 @@ class LintGateTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("product-mentioned CVE needs a product-specific evidence URL", result.stderr)
 
+    def test_cna_advisory_rejects_an_unrelated_source(self):
+        path = self.root / "data" / "vulnerabilities" / "lm-studio.yml"
+        product = yaml.safe_load(path.read_text(encoding="utf-8"))
+        product["cves"][0]["evidence_url"] = "https://nvd.nist.gov/vuln/detail/CVE-2026-133989"
+        path.write_text(yaml.safe_dump(product), encoding="utf-8")
+        result = self.run_lint("--allow-fixture")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("CNA CVE needs a direct scoped advisory and NVD index status", result.stderr)
+
     def test_uncategorized_markdown_is_rejected(self):
         (self.root / "docs" / "uncategorized.md").write_text("# Untagged\n", encoding="utf-8")
         self.assertNotEqual(self.run_lint("--allow-fixture").returncode, 0)
@@ -259,8 +268,9 @@ class LintGateTest(unittest.TestCase):
 
     def test_missing_publisher_facts_are_rejected(self):
         path = self.root / "data" / "publisher_facts.yml"
-        path.write_text("\n".join(line for line in path.read_text(encoding="utf-8").splitlines()
-                                  if not line.startswith("Acronis: ")) + "\n", encoding="utf-8")
+        facts = yaml.safe_load(path.read_text(encoding="utf-8"))
+        del facts["Acronis"]
+        path.write_text(yaml.safe_dump(facts, sort_keys=False), encoding="utf-8")
         self.assertIn("publisher facts: missing Acronis", self.run_lint("--allow-fixture").stderr)
 
     def test_web_profile_uses_domain_without_browser_process_attribution(self):
@@ -335,9 +345,43 @@ assert len(manifest['ranked_applications']) == 1000
 assert all(item['status'] == 'completed' for item in manifest['applications'])
 assert {item['status'] for item in manifest['ranked_applications']} == {'completed', 'in-progress'}
 assert sum(item['status'] == 'completed' for item in manifest['ranked_applications']) == len(yaml.safe_load((ROOT / 'data/chart_research.yml').read_text(encoding='utf-8'))['links'])
+from html.parser import HTMLParser
+class CardParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.cards = []
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == 'a' and 'card' in values.get('class', '').split():
+            self.cards.append(values)
+parsed = CardParser()
+parsed.feed(index)
+cards = parsed.cards
+group_savings = sum(len(group['chart_records']) - 1 for group in manifest['product_groups'])
+assert len(cards) == len(manifest['applications']) + 1000 - len(yaml.safe_load((ROOT / 'data/chart_research.yml').read_text(encoding='utf-8'))['links']) - group_savings
+assert len(list((ROOT / '_site/ranked-apps').glob('*/index.html'))) == 1000
+for brief in ('mozilla-firefox', 'spotify'):
+    href = f'apps/{brief}/index.html'
+    assert sum(card['href'] == href for card in cards) == 1
+    card = next(card for card in cards if card['href'] == href)
+    assert card['data-chart'] == 'true'
+    source_rows = [row for row in manifest['ranked_applications'] if row['research_brief'] == href]
+    assert len(source_rows) == 2
+    assert all(str(row['source_id']).lower() in card['data-search'] for row in source_rows)
+    assert all(row['supported_os'][0].lower() in card['data-os'].split() for row in source_rows)
+    assert set(card['data-chart-os'].split()) == {row['supported_os'][0].lower() for row in source_rows}
+for group in manifest['product_groups']:
+    href = group['page']
+    assert sum(card['href'] == href for card in cards) == 1
+    card = next(card for card in cards if card['href'] == href)
+    assert set(card['data-os'].split()) == {os.lower() for os in group['supported_os']}
+    assert card['data-chart-os'] == card['data-os']
+    assert all(str(row['source_id']).lower() in card['data-search'] for row in group['chart_records'])
+    assert (ROOT / '_site' / href).exists()
 assert all('coverage' not in item for item in manifest['ranked_applications'])
 assert 'id="status"' in index and 'value="completed"' in index and 'value="in-progress"' in index
 assert 'id="ranking"' in index and 'value="chart"' in index
+assert 'card.dataset.chartOs' in (ROOT / 'site-assets/search.js').read_text(encoding='utf-8')
 assert f"{len(list((ROOT / 'generated').rglob('*.kql')))} KQL" in index
 assert 'One brief can produce several queries.' in index
 assert 'Research-linked charts' not in index and 'Chart only' not in index

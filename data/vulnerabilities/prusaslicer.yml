@@ -1,0 +1,12 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:prusa3d:prusaslicer:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=PrusaSlicer
+  scope_note: NVD has the product family a:prusa3d:prusaslicer; match affected versions to the
+    installed Flathub build. The product family exists in NVD, but the reviewed 2.9.7 is absent
+    from its versioned dictionary records as of 2026-12-06; family membership alone does not establish
+    a vulnerable build.
+cves: []
+checked_utc: '2026-12-06T20:37:50Z'
+window_start_utc: '2026-06-06'

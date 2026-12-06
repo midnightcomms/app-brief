@@ -922,3 +922,53 @@ products:
     reviewed_utc: '2026-12-06T20:28:18Z'
     scope: Reviewed Linux Flatpak app.rufin.rufin; no product-specific certificate subject or fingerprint
       was verified.
+  gnome-text-editor:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:37:50Z'
+    scope: Reviewed Linux Flatpak org.gnome.TextEditor; no product-specific certificate subject
+      or fingerprint was verified.
+  kde-iso-image-writer:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:37:50Z'
+    scope: Reviewed Linux Flatpak org.kde.isoimagewriter; no product-specific certificate subject
+      or fingerprint was verified.
+  flameshot:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:37:50Z'
+    scope: Reviewed Linux Flatpak org.flameshot.Flameshot; no product-specific certificate subject
+      or fingerprint was verified.
+  gnome-firmware:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:37:50Z'
+    scope: Reviewed Linux Flatpak org.gnome.Firmware; no product-specific certificate subject or
+      fingerprint was verified.
+  retrodeck:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:37:50Z'
+    scope: Reviewed Linux Flatpak net.retrodeck.retrodeck; no product-specific certificate subject
+      or fingerprint was verified.
+  alpaca-jeffser:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:37:50Z'
+    scope: Reviewed Linux Flatpak com.jeffser.Alpaca; no product-specific certificate subject or
+      fingerprint was verified.
+  distroshelf:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:37:50Z'
+    scope: Reviewed Linux Flatpak com.ranfdev.DistroShelf; no product-specific certificate subject
+      or fingerprint was verified.
+  prusaslicer:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:37:50Z'
+    scope: Reviewed Linux Flatpak com.prusa3d.PrusaSlicer; no product-specific certificate subject
+      or fingerprint was verified.
+  lm-studio:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:37:50Z'
+    scope: Reviewed Linux Flatpak ai.lmstudio.lm-studio; no product-specific certificate subject
+      or fingerprint was verified.
+  gnome-clocks:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:37:50Z'
+    scope: Reviewed Linux Flatpak org.gnome.clocks; no product-specific certificate subject or fingerprint
+      was verified.

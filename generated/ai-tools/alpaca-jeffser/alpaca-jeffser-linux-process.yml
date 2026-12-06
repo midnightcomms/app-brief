@@ -1,0 +1,22 @@
+title: Alpaca Linux Process Presence
+id: 1c5d525a-b441-5aaf-a66a-9f1ae2fcaecb
+description: Finds Linux processes associated with Alpaca; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/Jeffser/Alpaca/blob/87137b09e34957917aa9cac49ceef9387e337583/src/constants.py
+- https://github.com/Jeffser/Alpaca/blob/87137b09e34957917aa9cac49ceef9387e337583/src/meson.build
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /python3
+    CommandLine|contains: /app/bin/alpaca
+  condition: selection_guarded_1

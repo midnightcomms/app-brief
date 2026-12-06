@@ -1,0 +1,78 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=LM+Studio
+  scope_note: No exact current NVD CPE was returned for the reviewed LM Studio product search;
+    similar names and dependencies are excluded. NVD returned no exact LM Studio CPE. One six-month
+    CVE is indexed as an NVD product mention; five additional product CVE IDs are currently supported
+    by direct ZDI CNA advisories but absent from the NVD CVE API.
+cves:
+- id: CVE-2026-133989
+  published_utc: '2026-11-24'
+  summary: Unauthenticated JSON schema reference processing can cause server-side requests and
+    disclose sensitive data.
+  score: 6.8
+  score_version: '3.0'
+  severity: MEDIUM
+  evidence_url: https://www.zerodayinitiative.com/advisories/ZDI-26-1117/
+  scope_note: Direct ZDI CNA advisory; absent from NVD exact-ID API at review. Fixed in LM Studio
+    0.4.16; reviewed Flatpak pins 0.4.30-2.
+  nvd_indexed: false
+- id: CVE-2026-133991
+  published_utc: '2026-11-24'
+  summary: JSON schema validation error messages can disclose sensitive information to a remote
+    requester.
+  score: 5.9
+  score_version: '3.0'
+  severity: MEDIUM
+  evidence_url: https://www.zerodayinitiative.com/advisories/ZDI-26-1118/
+  scope_note: Direct ZDI CNA advisory; absent from NVD exact-ID API at review. Fixed in LM Studio
+    0.4.16; reviewed Flatpak pins 0.4.30-2.
+  nvd_indexed: false
+- id: CVE-2026-133992
+  published_utc: '2026-11-24'
+  summary: Weak credentials in the CLI identity flow can permit authentication bypass.
+  score: 8.1
+  score_version: '3.0'
+  severity: HIGH
+  evidence_url: https://www.zerodayinitiative.com/advisories/ZDI-26-1119/
+  scope_note: Direct ZDI CNA advisory; absent from NVD exact-ID API at review. Fixed in LM Studio
+    0.4.16; reviewed Flatpak pins 0.4.30-2.
+  nvd_indexed: false
+- id: CVE-2026-133994
+  published_utc: '2026-11-24'
+  summary: Plugin sandbox directory traversal can permit arbitrary file creation; the ZDI advisory
+    says authentication is required.
+  score: 9.1
+  score_version: '3.0'
+  severity: CRITICAL
+  evidence_url: https://www.zerodayinitiative.com/advisories/ZDI-26-1120/
+  scope_note: Direct ZDI CNA advisory; absent from NVD exact-ID API at review. Fixed in LM Studio
+    0.4.16; reviewed Flatpak pins 0.4.30-2.
+  nvd_indexed: false
+- id: CVE-2026-133995
+  published_utc: '2026-11-24'
+  summary: MCP tool schema processing can inject generated code and allow unauthenticated remote
+    code execution in the service account context.
+  score: 9.8
+  score_version: '3.0'
+  severity: CRITICAL
+  evidence_url: https://www.zerodayinitiative.com/advisories/ZDI-26-1121/
+  scope_note: Direct ZDI CNA advisory; absent from NVD exact-ID API at review. Fixed in LM Studio
+    0.4.16; reviewed Flatpak pins 0.4.30-2.
+  nvd_indexed: false
+- id: CVE-2026-119979
+  published_utc: '2026-10-30'
+  summary: LM Studio before 0.4.22+1 permits path traversal in its model downloader. A crafted
+    model repository can write plugin files outside the models directory and run an attacker payload
+    when launched.
+  score: 8.7
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://www.vulncheck.com/advisories/lm-studio-before-0.4.22-1-path-traversal-via-model-downloader
+  scope_note: Direct VulnCheck CNA advisory; also indexed as an NVD product mention. Reviewed
+    Flatpak pins 0.4.30-2, later than the affected range.
+  nvd_indexed: true
+checked_utc: '2026-12-06T20:37:50Z'
+window_start_utc: '2026-06-06'
+cve_basis: cna-advisory

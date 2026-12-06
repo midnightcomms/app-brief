@@ -1,0 +1,21 @@
+title: LM Studio Linux Process Presence
+id: 51b034a4-459e-5fe6-b2e1-7cd633e95a84
+description: Finds Linux processes associated with LM Studio; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/ai.lmstudio.lm-studio/blob/master/ai.lmstudio.lm-studio.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /lm-studio
+  condition: selection

@@ -1,0 +1,110 @@
+"""Curated OS groups must preserve exact desktop store identities."""
+
+from __future__ import annotations
+
+import copy
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import chart_groups  # noqa: E402
+
+
+class ChartGroupTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.records = json.loads((ROOT / "data" / "rankings" / "desktop.json")
+                                 .read_text(encoding="utf-8"))["applications"]
+        cls.payload = yaml.safe_load(chart_groups.GROUPS.read_text(encoding="utf-8"))
+
+    def load_mutated(self, change, linked=None):
+        payload = copy.deepcopy(self.payload)
+        change(payload)
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "groups.yml"
+            source.write_text(yaml.safe_dump(payload), encoding="utf-8")
+            with patch.object(chart_groups, "GROUPS", source):
+                return chart_groups.load_groups(self.records, linked or {})
+
+    def test_exact_groups_preserve_original_chart_records(self):
+        groups, by_member = chart_groups.load_groups(self.records, {})
+        self.assertEqual([group["slug"] for group in groups],
+                         ["todoist", "keeper-password-manager", "planner-5d", "myfaba-desktop"])
+        self.assertEqual(len(by_member), 8)
+        self.assertEqual({record["supported_os"][0] for record in groups[0]["members"]},
+                         {"Windows", "macOS"})
+        for key, group in by_member.items():
+            self.assertIn(group, groups)
+            self.assertTrue(any(record is original for record in group["members"]
+                                for original in self.records))
+            self.assertTrue(any(record["source_type"] == key[0] and
+                                str(record[chart_groups.IDENTITY_KEYS[key[0]]]) == key[1]
+                                for record in group["members"]))
+
+    def test_wrong_store_url_or_id_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "mismatched product identity"):
+            self.load_mutated(lambda data: data["groups"][0]["members"][0]
+                              .update(identity_source="https://www.microsoft.com/en-us/p/other/9mwf2dws5z9n"))
+        with self.assertRaisesRegex(ValueError, "mismatched product identity"):
+            self.load_mutated(lambda data: data["groups"][0]["members"][0]
+                              .update(source_id="9MWF2DWS5Z9X"))
+
+    def test_duplicate_membership_is_rejected(self):
+        def duplicate(data):
+            extra = copy.deepcopy(data["groups"][0])
+            extra["slug"] = "todoist-copy"
+            data["groups"].append(extra)
+        with self.assertRaisesRegex(ValueError, "duplicate membership"):
+            self.load_mutated(duplicate)
+
+    def test_two_storefronts_for_same_os_are_rejected(self):
+        def duplicate_os(data):
+            data["groups"][0]["members"].append(copy.deepcopy(data["groups"][1]["members"][0]))
+        with self.assertRaisesRegex(ValueError, "multiple members for one OS"):
+            self.load_mutated(duplicate_os)
+
+    def test_completed_chart_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "completed chart"):
+            chart_groups.load_groups(self.records, {("macos", "585829637"): {"brief_slug": "todoist"}})
+
+    def test_evidence_and_scope_are_required(self):
+        with self.assertRaisesRegex(ValueError, "identity evidence"):
+            self.load_mutated(lambda data: data["groups"][0]
+                              .update(identity_evidence="http://www.todoist.com/downloads"))
+        with self.assertRaisesRegex(ValueError, "corroboration or scope"):
+            self.load_mutated(lambda data: data["groups"][0]["members"][0]
+                              .update(corroboration_source="javascript:alert(1)"))
+        with self.assertRaisesRegex(ValueError, "corroboration or scope"):
+            self.load_mutated(lambda data: data["groups"][0]["members"][0]
+                              .update(scope_note=""))
+
+    def test_unsafe_slug_or_category_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "unsafe or duplicate"):
+            self.load_mutated(lambda data: data["groups"][0]
+                              .update(slug="../todoist"))
+        with self.assertRaisesRegex(ValueError, "unsafe or duplicate"):
+            self.load_mutated(lambda data: data["groups"][0]
+                              .update(category="<script>"))
+
+    def test_duplicate_yaml_key_is_rejected_before_overwrite(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "groups.yml"
+            raw = chart_groups.GROUPS.read_text(encoding="utf-8")
+            source.write_text(raw.replace("  title: Todoist\n",
+                                          "  title: Impostor\n  title: Todoist\n", 1),
+                              encoding="utf-8")
+            with patch.object(chart_groups, "GROUPS", source):
+                with self.assertRaisesRegex(ValueError, "duplicate YAML key"):
+                    chart_groups.load_groups(self.records, {})
+
+
+if __name__ == "__main__":
+    unittest.main()

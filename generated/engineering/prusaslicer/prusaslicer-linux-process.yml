@@ -1,0 +1,22 @@
+title: PrusaSlicer Linux Process Presence
+id: fbb03fad-f659-5bff-aa8a-cc4cd00a297f
+description: Finds Linux processes associated with PrusaSlicer; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.prusa3d.PrusaSlicer/blob/master/entrypoint
+- https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.7/src/CMakeLists.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /prusa-slicer
+  condition: selection

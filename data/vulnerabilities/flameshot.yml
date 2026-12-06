@@ -1,0 +1,22 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Flameshot
+  scope_note: No exact current NVD CPE was returned for the reviewed Flameshot product search;
+    similar names and dependencies are excluded.
+cves:
+- id: CVE-2026-62294
+  published_utc: '2026-07-15'
+  summary: The Open With action in Flameshot before 14.0.0 used a predictable temporary PNG path
+    and followed symlinks, allowing another local user to overwrite files writable by the victim.
+  score: 5.1
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-62294
+  scope_note: NVD publication date and GitHub CNA CVSS v4 score. First-party GHSA-fqqf-4rj8-c392
+    displays a different CVSS v4 score, 2.4 Low. Affects versions before 14.0.0; reviewed Flatpak
+    manifest builds 15.0.0. This is a product-family finding, not evidence that the reviewed Flatpak
+    is vulnerable.
+checked_utc: '2026-12-06T20:37:50Z'
+window_start_utc: '2026-06-06'
+cve_basis: product-mention

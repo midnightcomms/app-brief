@@ -75,6 +75,9 @@ input::placeholder { color: #7b8586; }
 .status-badge.completed { border-color: #97b39d; background: #e8f1e7; color: #345a3d; }
 .rank-badges { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .15rem; }
 .rank-badge { display: inline-flex; padding: .2rem .45rem; border: 1px solid #d6d9ce; border-radius: .35rem; background: #f4f4ee; color: #4d5a52; font-size: .7rem; font-weight: 750; }
+.card-platforms { display: flex; flex-wrap: wrap; gap: .3rem; }
+.card-platforms span { display: inline-flex; padding: .18rem .43rem; border: 1px solid #b7c5bd; border-radius: .35rem; background: #eaf0e9; color: #385346; font-size: .72rem; font-weight: 750; }
+.card .card-chart-note { color: var(--olive); font-size: .74rem; font-weight: 700; }
 .chart-card { border-left: 3px solid #86a4b6; }
 .chart-card[data-status="completed"] { border-left-color: #547b64; }
 .chart-warning { max-width: 80ch; padding: .8rem 1rem; border-left: 4px solid #7897a5; background: #eaf1f4; color: #315165; }

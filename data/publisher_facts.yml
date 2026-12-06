@@ -1,117 +1,637 @@
-# Founding year and country refer to the named publisher or organization unless
-# fact_scope explicitly identifies a project start or product launch.
-# Country of origin is the founding location, not necessarily the current HQ.
-# All values have linked evidence. Separate country_source is used when needed.
-7-Zip: {year: 1999, country: 'Russia', source: 'https://www.loc.gov/preservation/digital/formats/fdd/fdd000539.shtml', source_party: 'third-party', country_source: 'https://www.crunchbase.com/organization/7-zip', country_source_party: 'third-party', fact_scope: 'project', entity: '7-Zip project (Igor Pavlov)'}
-Action1: {year: 2018, country: 'United States', source: 'https://www.prnewswire.com/news-releases/action1-new-cybersecurity-startup-founded-by-netwrix-veterans-300688035.html', source_party: 'first-party'}
-Acronis: {year: 2003, country: 'Singapore', source: 'https://www.acronis.com/en/pr/2017/acronis-celebrates-three-years-of-returning-the-international-hq-to-singapore-and-the-global-success-of-newly-released-products/', source_party: 'first-party'}
-Adobe: {year: 1982, country: 'United States', source: 'https://www.wikidata.org/wiki/Q11463', source_party: 'third-party'}
-Alibaba: {year: 1999, country: 'China', source: 'https://www.alibabagroup.com/en-US/about-alibaba', source_party: 'first-party'}
-Alibaba Cloud: {year: 2009, country: 'China', source: 'https://www.wikidata.org/wiki/Q17062154', source_party: 'third-party'}
-Anthropic: {year: 2021, country: 'United States', source: 'https://www.wikidata.org/wiki/Q116758847', source_party: 'third-party'}
-AnyDesk: {year: 2014, country: 'Germany', source: 'https://anydesk.com/en/career', source_party: 'first-party'}
-Automox: {year: 2015, country: 'United States', source: 'https://www.sec.gov/Archives/edgar/data/1674892/000167489218000001/xslFormDX01/primary_doc.xml', source_party: 'third-party'}
-Arena: {year: 2025, country: 'United States', source: 'https://research.contrary.com/company/lmarena', source_party: 'third-party', entity: 'LMArena'}
-Atera: {year: 2011, country: 'Israel', source: 'https://en.wikipedia.org/wiki/Atera_Networks', source_party: 'third-party'}
-Base44: {year: 2025, country: 'Israel', source: 'https://www.timesofisrael.com/six-month-old-israeli-startup-is-bought-up-by-website-builder-wix-for-80-million/', source_party: 'third-party'}
-Box: {year: 2005, country: 'United States', source: 'https://www.boxinvestorrelations.com/home/', source_party: 'first-party'}
-Brave Software: {year: 2015, country: 'United States', source: 'https://www.wikidata.org/wiki/Q50391972', source_party: 'third-party'}
-ByteDance: {year: 2012, country: 'China', source: 'https://en.wikipedia.org/wiki/ByteDance', source_party: 'third-party'}
-Canva: {year: 2013, country: 'Australia', source: 'https://www.wikidata.org/wiki/Q23498528', source_party: 'third-party'}
-Character.AI: {year: 2021, country: 'United States', source: 'https://pitchbook.com/profiles/company/512290-54', source_party: 'third-party'}
-Cisco: {year: 1984, country: 'United States', source: 'https://www.wikidata.org/wiki/Q173395', source_party: 'third-party'}
-ConnectWise: {year: 1982, country: 'United States', source: 'https://www.connectwise.com/globalassets/media/documents/soc3/connectwise-asio-2023-soc3-type-ii-report-final.pdf#page=8', source_party: 'first-party'}
-CrowdStrike: {year: 2011, country: 'United States', source: 'https://www.wikidata.org/wiki/Q24890758', source_party: 'third-party'}
-Cursor: {year: 2022, country: 'United States', source: 'https://agix.com/labs/cursor/', source_party: 'third-party', entity: 'Anysphere'}
-Datto, a Kaseya company: {year: 2007, country: 'United States', source: 'https://www.datto.com/about/', source_party: 'first-party', entity: 'Datto'}
-DeepSeek: {year: 2023, country: 'China', source: 'https://www.wikidata.org/wiki/Q131577453', source_party: 'third-party'}
-Discord: {year: 2015, country: 'United States', source: 'https://www.inc.com/profile/discord', source_party: 'third-party'}
-Docker: {year: 2008, country: 'France', source: 'https://www.docker.com/blog/au-revoir/', source_party: 'first-party', entity: 'Docker, Inc. (originally dotCloud)'}
-Dropbox: {year: 2007, country: 'United States', source: 'https://investors.dropbox.com/node/8226/html', source_party: 'first-party'}
-DuckDuckGo: {year: 2008, country: 'United States', source: 'https://www.wikidata.org/wiki/Q12805', source_party: 'third-party'}
-ElevenLabs: {year: 2022, country: 'United Kingdom', source: 'https://cdn.robinhood.com/app_assets/rhv/updates/elevenLabs_thesis.pdf#page=2', source_party: 'third-party'}
-Emochi: {year: 2023, country: 'United States', source: 'https://www.cbinsights.com/company/flowgpt', source_party: 'third-party', entity: 'Kaon AI (formerly FlowGPT)'}
-Figma: {year: 2012, country: 'United States', source: 'https://en.wikipedia.org/wiki/Figma', source_party: 'third-party'}
-FileZilla: {year: 2001, country: 'Germany', source: 'https://www.oclc.org/content/dam/oclc/reports/escan/downloads/technology.pdf#page=10', source_party: 'third-party', fact_scope: 'project', entity: 'FileZilla project'}
-Freepik: {year: 2010, country: 'Spain', source: 'https://www.wikidata.org/wiki/Q97573128', source_party: 'third-party'}
-Gamma: {year: 2020, country: 'United States', source: 'https://www.fobi.com/creative-tools/companies/gamma', source_party: 'third-party'}
-Genspark: {year: 2023, country: 'United States', source: 'https://www.preqin.com/data/profile/asset/genspark-inc-/646912', source_party: 'third-party'}
-Git for Windows: {year: 2007, country: 'Germany', source: 'https://podscripts.co/podcasts/software-at-scale/software-at-scale-35-maintaining-git-with-johannes-schindelin', source_party: 'third-party', country_source: 'https://pepa.holla.cz/wp-content/uploads/2016/01/Git-for-Teams.pdf#page=14', country_source_party: 'third-party', fact_scope: 'project', entity: 'Git for Windows project (Johannes Schindelin)'}
-Google: {year: 1998, country: 'United States', source: 'https://www.wikidata.org/wiki/Q95', source_party: 'third-party'}
-GoTo: {year: 2003, country: 'United States', source: 'https://www.wikidata.org/wiki/Q823303', source_party: 'third-party'}
-Higgsfield: {year: 2023, country: 'United States', source: 'https://www.cbinsights.com/company/higgsfield-agents', source_party: 'third-party'}
-Hugging Face: {year: 2016, country: 'United States', source: 'https://www.ibm.com/think/topics/hugging-face', source_party: 'third-party'}
-Kuaishou: {year: 2011, country: 'China', source: 'https://en.wikipedia.org/wiki/Kuaishou', source_party: 'third-party'}
-Lovable: {year: 2023, country: 'Sweden', source: 'https://www.wikidata.org/wiki/Q135998012', source_party: 'third-party'}
-Malwarebytes: {year: 2008, country: 'United States', source: 'https://www.wikidata.org/wiki/Q19831929', source_party: 'third-party'}
-Manus: {year: 2022, country: 'China', source: 'https://en.wikipedia.org/wiki/Manus_(AI_agent)', source_party: 'third-party', entity: 'Butterfly Effect (original developer)'}
-Meta: {year: 2004, country: 'United States', source: 'https://en.wikipedia.org/wiki/Meta_Platforms', source_party: 'third-party', entity: 'Meta Platforms'}
-Microsoft: {year: 1975, country: 'United States', source: 'https://news.microsoft.com/facts-about-microsoft/', source_party: 'first-party'}
-Moonshot AI: {year: 2023, country: 'China', source: 'https://www.wikidata.org/wiki/Q130270266', source_party: 'third-party'}
-Mozilla: {year: 2003, country: 'United States', source: 'https://blog.mozilla.org/press/2003/07/mozilla-org-announces-launch-of-the-mozilla-foundation-to-lead-open-source-browser-efforts/', source_party: 'first-party', entity: 'Mozilla Foundation'}
-Nextcloud: {year: 2016, country: 'Germany', source: 'https://vendorcompliance.surf.nl/wp-content/uploads/2026/07/260716-Technical-appendix-Nextcloud-1.0-public-version-clean.pdf#page=9', source_party: 'third-party', entity: 'Nextcloud GmbH'}
-NinjaOne: {year: 2013, country: 'United States', source: 'https://en.wikipedia.org/wiki/NinjaOne', source_party: 'third-party'}
-Notepad++: {year: 2003, country: 'France', source: 'https://sourceforge.net/blog/potm-201002/', source_party: 'third-party', fact_scope: 'project', entity: 'Notepad++ project (Don Ho)'}
-Notion: {year: 2013, country: 'United States', source: 'https://en.wikipedia.org/wiki/Notion_(productivity_software)', source_party: 'third-party', entity: 'Notion Labs'}
-OpenAI: {year: 2015, country: 'United States', source: 'https://openai.com/global-affairs/testimony-of-sam-altman-before-the-us-senate/', source_party: 'first-party'}
-OpenEvidence: {year: 2022, country: 'United States', source: 'https://en.wikipedia.org/wiki/OpenEvidence', source_party: 'third-party'}
-OpenRouter: {year: 2023, country: 'United States', source: 'https://www.sec.gov/Archives/edgar/data/2073423/000207342325000001/xslFormDX08/primary_doc.xml', source_party: 'third-party', entity: 'OpenRouter, Inc.'}
-Opera: {year: 1995, country: 'Norway', source: 'https://www.wikidata.org/wiki/Q215639', source_party: 'third-party'}
-Perplexity: {year: 2022, country: 'United States', source: 'https://www.lemonde.fr/en/about-us/article/2025/05/14/artificial-intelligence-le-monde-signs-partnership-agreement-with-perplexity_6741262_115.html', source_party: 'third-party', entity: 'Perplexity AI'}
-Photoroom: {year: 2019, country: 'France', source: 'https://photoroom.notion.site/PhotoRoom-Press-Kit-45a669f7b47a4089bd3019fa0797a476', source_party: 'first-party'}
-Picsart: {year: 2011, country: 'Armenia', source: 'https://picsart.com/press-kit/', source_party: 'first-party'}
-Postman: {year: 2014, country: 'India', source: 'https://www.postman.com/company/press-media/', source_party: 'first-party'}
-PuTTY: {year: 1999, country: 'United Kingdom', source: 'https://www.chiark.greenend.org.uk/~sgtatham/quasiblog/putty-history/', source_party: 'first-party', fact_scope: 'product', entity: 'PuTTY project (Simon Tatham)', country_source: 'https://www.chiark.greenend.org.uk/~sgtatham/', country_source_party: 'first-party'}
-Qualys: {year: 1999, country: 'United States', source: 'https://www.wikidata.org/wiki/Q7268802', source_party: 'third-party'}
-QuillBot: {year: 2017, country: 'United States', source: 'https://quillbot.com/about', source_party: 'first-party'}
-Rapid7: {year: 2000, country: 'United States', source: 'https://www.wikidata.org/wiki/Q85874460', source_party: 'third-party'}
-remove.bg: {year: 2017, country: 'Austria', source: 'https://informatics.tuwien.ac.at/news/2249', source_party: 'third-party', entity: 'Kaleido AI (original publisher; now Canva Austria)'}
-Replit: {year: 2016, country: 'United States', source: 'https://www.ycombinator.com/companies/replit', source_party: 'third-party'}
-RustDesk: {year: 2026, country: 'Singapore', source: 'https://www.sgpbusiness.com/company/Purslane-Tech-Pte-Ltd', source_party: 'third-party', entity: 'Purslane Tech Pte. Ltd. (current operator)'}
-Salesforce: {year: 1999, country: 'United States', source: 'https://www.wikidata.org/wiki/Q941127', source_party: 'third-party'}
-SeaArt: {year: 2023, country: 'Singapore', source: 'https://cloud.google.com/customers/seaart', source_party: 'third-party'}
-SentinelOne: {year: 2013, country: 'United States', source: 'https://www.sec.gov/Archives/edgar/data/1583708/000158370826000020/s-20260131.htm', source_party: 'third-party'}
-Signal: {year: 2018, country: 'United States', source: 'https://en.wikipedia.org/wiki/Signal_Foundation', source_party: 'third-party', entity: 'Signal Foundation'}
-SK Telecom: {year: 1984, country: 'South Korea', source: 'https://www.sktelecom.com/img/eng/audit/20250311/FY2024_Audit_Report%28Consolidated%29.pdf#page=15', source_party: 'first-party'}
-Sophos: {year: 1985, country: 'United Kingdom', source: 'https://www.wikidata.org/wiki/Q1934568', source_party: 'third-party'}
-Splashtop: {year: 2006, country: 'United States', source: 'https://support-splashtoponprem.splashtop.com/hc/en-us/article_attachments/31008169405081#page=5', source_party: 'first-party'}
-Suno: {year: 2022, country: 'United States', source: 'https://research.contrary.com/company/suno', source_party: 'third-party'}
-Superhuman: {year: 2014, country: 'United States', source: 'https://en.wikipedia.org/wiki/Superhuman_(email_client)', source_party: 'third-party'}
-Tanium: {year: 2007, country: 'United States', source: 'https://www.wikidata.org/wiki/Q28222607', source_party: 'third-party'}
-TeamViewer: {year: 2005, country: 'Germany', source: 'https://www.teamviewer.com/en/global/company/', source_party: 'first-party'}
-Telegram: {year: 2013, country: 'Russia', source: 'https://www.lemonde.fr/en/pixels/article/2024/08/26/telegram-an-app-like-no-other-that-has-largely-eluded-regulators_6721871_13.html', source_party: 'third-party', entity: 'Telegram (service origin)'}
-The Document Foundation: {year: 2010, country: 'Germany', source: 'https://www.wikidata.org/wiki/Q313103', source_party: 'third-party'}
-TurboScribe: {year: 2023, country: 'United States', source: 'https://aventure.vc/companies/turboscribe-bellevue-wa-us', source_party: 'third-party', fact_scope: 'product', entity: 'TurboScribe (Leif Erikson Ventures LLC)'}
-Venice: {year: 2024, country: 'United States', source: 'https://justraisedfunding.com/companies/venice', source_party: 'third-party', entity: 'Venice AI'}
-VideoLAN: {year: 2009, country: 'France', source: 'https://www.wikidata.org/wiki/Q1282963', source_party: 'third-party'}
-WinSCP: {year: 2000, country: 'Czech Republic', source: 'https://softpanorama.org/Bulletin/Sp2012_v24/bulletin24_08.shtml', source_party: 'third-party', fact_scope: 'project', entity: 'WinSCP project (Martin Prikryl)'}
-xAI: {year: 2023, country: 'United States', source: 'https://business.cch.com/ipld/InreApplicationXAISubpoenaOpenAI20250926.pdf#page=3', source_party: 'third-party'}
-Z.ai: {year: 2019, country: 'China', source: 'https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf#page=122', source_party: 'third-party', entity: 'Zhipu AI'}
-ZeroGPT: {year: 2023, country: 'United States', source: 'https://www.cbinsights.com/company/zerogpt', source_party: 'third-party', country_source: 'https://www.zerogpt.com/terms-of-use', country_source_party: 'first-party', fact_scope: 'product', entity: 'ZeroGPT (Olive Works LLC)'}
-Zoom: {year: 2011, country: 'United States', source: 'https://en.wikipedia.org/wiki/Zoom_Communications', source_party: 'third-party'}
-Kaseya: {year: 2000, country: 'United States', source: 'https://www.kaseya.com/company/', source_party: 'first-party'}
-Level: {year: 2019, country: 'United States', source: 'https://level.io/about', source_party: 'first-party', country_source: 'https://github.com/levelrmm/', country_source_party: 'first-party'}
-ManageEngine: {year: 2002, country: 'India', source: 'https://www.manageengine.com/in/makeinindia/', source_party: 'first-party', fact_scope: 'product', entity: 'ManageEngine division of Zoho Corporation'}
-MSP360: {year: 2011, country: 'United States', source: 'https://www.msp360.com/download/msp360-at-a-glance-2023.pdf#page=1', source_party: 'first-party'}
-N-able: {year: 2000, country: 'Canada', source: 'https://www.n-able.com/it/blog/happy-anniversary-to-me', source_party: 'first-party'}
-Pulseway: {year: 2011, country: 'Ireland', source: 'https://en.wikipedia.org/wiki/Pulseway', source_party: 'third-party'}
-SuperOps: {year: 2020, country: 'India', source: 'https://superops.com/press-room', source_party: 'first-party', country_source: 'https://economictimes.indiatimes.com/articleshow/117741246.cms', country_source_party: 'third-party'}
-Syncro: {year: 2011, country: 'United States', source: 'https://cdn.hl.com/pdf/2024/business-management-software-for-it-services-september-2024.pdf#page=16', source_party: 'third-party'}
-Sober project: {year: 2024, country: 'Not established', source: 'https://github.com/vinegarhq/sober', source_party: 'first-party', fact_scope: 'product', entity: 'Sober community project (VinegarHQ)'}
-Spotify AB: {year: 2006, country: 'Sweden', source: 'https://newsroom.spotify.com/spotify-timeline/', source_party: 'first-party', country_source: 'https://lei.bloomberg.com/leis/view/5493004INDUJX1TDHI57', country_source_party: 'third-party', entity: 'Spotify AB'}
-WhatsApp Inc.: {year: 2009, country: 'United States', source: 'https://www.sec.gov/Archives/edgar/data/1326801/000132680114000047/exhibit991auditedwhatsappi.htm', source_party: 'third-party', entity: 'WhatsApp Inc. (original California corporation)'}
-The Bottles Contributors: {year: 2017, country: 'Not established', source: 'https://usebottles.com/posts/2023-10-05-bottles-next-a-new-chapter/', source_party: 'first-party', fact_scope: 'project', entity: 'Bottles open-source project'}
-Riigi Infosüsteemi Amet: {year: 2011, country: 'Estonia', source: 'https://www.ria.ee/amet-uudised-ja-kontakt/amet-ja-juhtkond/ameti-ulesanded-ja-struktuur', source_party: 'first-party', fact_scope: 'organization', entity: 'Riigi Infosüsteemi Amet'}
-Trevor Williams: {"year":2018,"country":"Not established","source":"https://cassidyjames.com/blog/elementary/appcenter-spotlight-minder/","source_party":"third-party","fact_scope":"product","entity":"Minder by Trevor Williams"}
-OBS Project: {"year":2014,"country":"Not established","source":"https://obsproject.com/forum/threads/release-date.68661/","source_party":"third-party","fact_scope":"product","entity":"OBS Studio"}
-Heroic Games Launcher: {"year":2020,"country":"Not established","source":"https://github.com/sponsors/Heroic-Games-Launcher","source_party":"first-party","fact_scope":"project","entity":"Heroic Games Launcher project"}
-ONLYOFFICE: {"year":2016,"country":"Latvia","source":"https://www.onlyoffice.com/blog/2016/03/onlyoffice-desktop-editors-for-your-pc-or-mac-are-out","source_party":"first-party","country_source":"https://community.onlyoffice.com/t/we-are-hiring-start-your-career-at-onlyoffice/1543","country_source_party":"first-party","fact_scope":"product","entity":"ONLYOFFICE Desktop Editors (Ascensio System SIA)"}
-The KiCad Developers: {"year":1992,"country":"France","source":"https://www.kicad.org/about/kicad/","source_party":"first-party","country_source":"https://wiki.electroniciens.cnrs.fr/index.php/CAO_%3A_KICAD","country_source_party":"third-party","fact_scope":"project","entity":"KiCad project"}
-Prism Launcher Contributors: {"year":2022,"country":"Not established","source":"https://www.prismlauncher.org/news/release-5.0/","source_party":"first-party","fact_scope":"project","entity":"Prism Launcher fork"}
-Obsidian: {"year":2020,"country":"Canada","source":"https://obsidian.md/about","source_party":"first-party","country_source":"https://obsidian.md/terms","country_source_party":"first-party","fact_scope":"product","entity":"Obsidian (Dynalist Inc.)"}
-Henrik Rydgård: {"year":2012,"country":"Not established","source":"https://dev.ppsspp.org/news/ppsspp-open-sourced/","source_party":"first-party","fact_scope":"project","entity":"PPSSPP by Henrik Rydgård"}
-The qBittorrent Project: {"year":2006,"country":"France","source":"https://torrentfreak.com/qbittorrent-the-ultimate-linux-bittorrent-client/","source_party":"third-party","fact_scope":"project","entity":"qBittorrent project (Christophe Dumez)"}
-LibreWolf Community: {"year":2020,"country":"Not established","source":"https://prodcs.lwn.net/Articles/1012453/","source_party":"third-party","fact_scope":"project","entity":"LibreWolf project"}
+7-Zip:
+  year: 1999
+  country: Russia
+  source: https://www.loc.gov/preservation/digital/formats/fdd/fdd000539.shtml
+  source_party: third-party
+  country_source: https://www.crunchbase.com/organization/7-zip
+  country_source_party: third-party
+  fact_scope: project
+  entity: 7-Zip project (Igor Pavlov)
+Action1:
+  year: 2018
+  country: United States
+  source: https://www.prnewswire.com/news-releases/action1-new-cybersecurity-startup-founded-by-netwrix-veterans-300688035.html
+  source_party: first-party
+Acronis:
+  year: 2003
+  country: Singapore
+  source: https://www.acronis.com/en/pr/2017/acronis-celebrates-three-years-of-returning-the-international-hq-to-singapore-and-the-global-success-of-newly-released-products/
+  source_party: first-party
+Adobe:
+  year: 1982
+  country: United States
+  source: https://www.wikidata.org/wiki/Q11463
+  source_party: third-party
+Alibaba:
+  year: 1999
+  country: China
+  source: https://www.alibabagroup.com/en-US/about-alibaba
+  source_party: first-party
+Alibaba Cloud:
+  year: 2009
+  country: China
+  source: https://www.wikidata.org/wiki/Q17062154
+  source_party: third-party
+Anthropic:
+  year: 2021
+  country: United States
+  source: https://www.wikidata.org/wiki/Q116758847
+  source_party: third-party
+AnyDesk:
+  year: 2014
+  country: Germany
+  source: https://anydesk.com/en/career
+  source_party: first-party
+Automox:
+  year: 2015
+  country: United States
+  source: https://www.sec.gov/Archives/edgar/data/1674892/000167489218000001/xslFormDX01/primary_doc.xml
+  source_party: third-party
+Arena:
+  year: 2025
+  country: United States
+  source: https://research.contrary.com/company/lmarena
+  source_party: third-party
+  entity: LMArena
+Atera:
+  year: 2011
+  country: Israel
+  source: https://en.wikipedia.org/wiki/Atera_Networks
+  source_party: third-party
+Base44:
+  year: 2025
+  country: Israel
+  source: https://www.timesofisrael.com/six-month-old-israeli-startup-is-bought-up-by-website-builder-wix-for-80-million/
+  source_party: third-party
+Box:
+  year: 2005
+  country: United States
+  source: https://www.boxinvestorrelations.com/home/
+  source_party: first-party
+Brave Software:
+  year: 2015
+  country: United States
+  source: https://www.wikidata.org/wiki/Q50391972
+  source_party: third-party
+ByteDance:
+  year: 2012
+  country: China
+  source: https://en.wikipedia.org/wiki/ByteDance
+  source_party: third-party
+Canva:
+  year: 2013
+  country: Australia
+  source: https://www.wikidata.org/wiki/Q23498528
+  source_party: third-party
+Character.AI:
+  year: 2021
+  country: United States
+  source: https://pitchbook.com/profiles/company/512290-54
+  source_party: third-party
+Cisco:
+  year: 1984
+  country: United States
+  source: https://www.wikidata.org/wiki/Q173395
+  source_party: third-party
+ConnectWise:
+  year: 1982
+  country: United States
+  source: https://www.connectwise.com/globalassets/media/documents/soc3/connectwise-asio-2023-soc3-type-ii-report-final.pdf#page=8
+  source_party: first-party
+CrowdStrike:
+  year: 2011
+  country: United States
+  source: https://www.wikidata.org/wiki/Q24890758
+  source_party: third-party
+Cursor:
+  year: 2022
+  country: United States
+  source: https://agix.com/labs/cursor/
+  source_party: third-party
+  entity: Anysphere
+Datto, a Kaseya company:
+  year: 2007
+  country: United States
+  source: https://www.datto.com/about/
+  source_party: first-party
+  entity: Datto
+DeepSeek:
+  year: 2023
+  country: China
+  source: https://www.wikidata.org/wiki/Q131577453
+  source_party: third-party
+Discord:
+  year: 2015
+  country: United States
+  source: https://www.inc.com/profile/discord
+  source_party: third-party
+Docker:
+  year: 2008
+  country: France
+  source: https://www.docker.com/blog/au-revoir/
+  source_party: first-party
+  entity: Docker, Inc. (originally dotCloud)
+Dropbox:
+  year: 2007
+  country: United States
+  source: https://investors.dropbox.com/node/8226/html
+  source_party: first-party
+DuckDuckGo:
+  year: 2008
+  country: United States
+  source: https://www.wikidata.org/wiki/Q12805
+  source_party: third-party
+ElevenLabs:
+  year: 2022
+  country: United Kingdom
+  source: https://cdn.robinhood.com/app_assets/rhv/updates/elevenLabs_thesis.pdf#page=2
+  source_party: third-party
+Emochi:
+  year: 2023
+  country: United States
+  source: https://www.cbinsights.com/company/flowgpt
+  source_party: third-party
+  entity: Kaon AI (formerly FlowGPT)
+Figma:
+  year: 2012
+  country: United States
+  source: https://en.wikipedia.org/wiki/Figma
+  source_party: third-party
+FileZilla:
+  year: 2001
+  country: Germany
+  source: https://www.oclc.org/content/dam/oclc/reports/escan/downloads/technology.pdf#page=10
+  source_party: third-party
+  fact_scope: project
+  entity: FileZilla project
+Freepik:
+  year: 2010
+  country: Spain
+  source: https://www.wikidata.org/wiki/Q97573128
+  source_party: third-party
+Gamma:
+  year: 2020
+  country: United States
+  source: https://www.fobi.com/creative-tools/companies/gamma
+  source_party: third-party
+Genspark:
+  year: 2023
+  country: United States
+  source: https://www.preqin.com/data/profile/asset/genspark-inc-/646912
+  source_party: third-party
+Git for Windows:
+  year: 2007
+  country: Germany
+  source: https://podscripts.co/podcasts/software-at-scale/software-at-scale-35-maintaining-git-with-johannes-schindelin
+  source_party: third-party
+  country_source: https://pepa.holla.cz/wp-content/uploads/2016/01/Git-for-Teams.pdf#page=14
+  country_source_party: third-party
+  fact_scope: project
+  entity: Git for Windows project (Johannes Schindelin)
+Google:
+  year: 1998
+  country: United States
+  source: https://www.wikidata.org/wiki/Q95
+  source_party: third-party
+GoTo:
+  year: 2003
+  country: United States
+  source: https://www.wikidata.org/wiki/Q823303
+  source_party: third-party
+Higgsfield:
+  year: 2023
+  country: United States
+  source: https://www.cbinsights.com/company/higgsfield-agents
+  source_party: third-party
+Hugging Face:
+  year: 2016
+  country: United States
+  source: https://www.ibm.com/think/topics/hugging-face
+  source_party: third-party
+Kuaishou:
+  year: 2011
+  country: China
+  source: https://en.wikipedia.org/wiki/Kuaishou
+  source_party: third-party
+Lovable:
+  year: 2023
+  country: Sweden
+  source: https://www.wikidata.org/wiki/Q135998012
+  source_party: third-party
+Malwarebytes:
+  year: 2008
+  country: United States
+  source: https://www.wikidata.org/wiki/Q19831929
+  source_party: third-party
+Manus:
+  year: 2022
+  country: China
+  source: https://en.wikipedia.org/wiki/Manus_(AI_agent)
+  source_party: third-party
+  entity: Butterfly Effect (original developer)
+Meta:
+  year: 2004
+  country: United States
+  source: https://en.wikipedia.org/wiki/Meta_Platforms
+  source_party: third-party
+  entity: Meta Platforms
+Microsoft:
+  year: 1975
+  country: United States
+  source: https://news.microsoft.com/facts-about-microsoft/
+  source_party: first-party
+Moonshot AI:
+  year: 2023
+  country: China
+  source: https://www.wikidata.org/wiki/Q130270266
+  source_party: third-party
+Mozilla:
+  year: 2003
+  country: United States
+  source: https://blog.mozilla.org/press/2003/07/mozilla-org-announces-launch-of-the-mozilla-foundation-to-lead-open-source-browser-efforts/
+  source_party: first-party
+  entity: Mozilla Foundation
+Nextcloud:
+  year: 2016
+  country: Germany
+  source: https://vendorcompliance.surf.nl/wp-content/uploads/2026/07/260716-Technical-appendix-Nextcloud-1.0-public-version-clean.pdf#page=9
+  source_party: third-party
+  entity: Nextcloud GmbH
+NinjaOne:
+  year: 2013
+  country: United States
+  source: https://en.wikipedia.org/wiki/NinjaOne
+  source_party: third-party
+Notepad++:
+  year: 2003
+  country: France
+  source: https://sourceforge.net/blog/potm-201002/
+  source_party: third-party
+  fact_scope: project
+  entity: Notepad++ project (Don Ho)
+Notion:
+  year: 2013
+  country: United States
+  source: https://en.wikipedia.org/wiki/Notion_(productivity_software)
+  source_party: third-party
+  entity: Notion Labs
+OpenAI:
+  year: 2015
+  country: United States
+  source: https://openai.com/global-affairs/testimony-of-sam-altman-before-the-us-senate/
+  source_party: first-party
+OpenEvidence:
+  year: 2022
+  country: United States
+  source: https://en.wikipedia.org/wiki/OpenEvidence
+  source_party: third-party
+OpenRouter:
+  year: 2023
+  country: United States
+  source: https://www.sec.gov/Archives/edgar/data/2073423/000207342325000001/xslFormDX08/primary_doc.xml
+  source_party: third-party
+  entity: OpenRouter, Inc.
+Opera:
+  year: 1995
+  country: Norway
+  source: https://www.wikidata.org/wiki/Q215639
+  source_party: third-party
+Perplexity:
+  year: 2022
+  country: United States
+  source: https://www.lemonde.fr/en/about-us/article/2025/05/14/artificial-intelligence-le-monde-signs-partnership-agreement-with-perplexity_6741262_115.html
+  source_party: third-party
+  entity: Perplexity AI
+Photoroom:
+  year: 2019
+  country: France
+  source: https://photoroom.notion.site/PhotoRoom-Press-Kit-45a669f7b47a4089bd3019fa0797a476
+  source_party: first-party
+Picsart:
+  year: 2011
+  country: Armenia
+  source: https://picsart.com/press-kit/
+  source_party: first-party
+Postman:
+  year: 2014
+  country: India
+  source: https://www.postman.com/company/press-media/
+  source_party: first-party
+PuTTY:
+  year: 1999
+  country: United Kingdom
+  source: https://www.chiark.greenend.org.uk/~sgtatham/quasiblog/putty-history/
+  source_party: first-party
+  fact_scope: product
+  entity: PuTTY project (Simon Tatham)
+  country_source: https://www.chiark.greenend.org.uk/~sgtatham/
+  country_source_party: first-party
+Qualys:
+  year: 1999
+  country: United States
+  source: https://www.wikidata.org/wiki/Q7268802
+  source_party: third-party
+QuillBot:
+  year: 2017
+  country: United States
+  source: https://quillbot.com/about
+  source_party: first-party
+Rapid7:
+  year: 2000
+  country: United States
+  source: https://www.wikidata.org/wiki/Q85874460
+  source_party: third-party
+remove.bg:
+  year: 2017
+  country: Austria
+  source: https://informatics.tuwien.ac.at/news/2249
+  source_party: third-party
+  entity: Kaleido AI (original publisher; now Canva Austria)
+Replit:
+  year: 2016
+  country: United States
+  source: https://www.ycombinator.com/companies/replit
+  source_party: third-party
+RustDesk:
+  year: 2026
+  country: Singapore
+  source: https://www.sgpbusiness.com/company/Purslane-Tech-Pte-Ltd
+  source_party: third-party
+  entity: Purslane Tech Pte. Ltd. (current operator)
+Salesforce:
+  year: 1999
+  country: United States
+  source: https://www.wikidata.org/wiki/Q941127
+  source_party: third-party
+SeaArt:
+  year: 2023
+  country: Singapore
+  source: https://cloud.google.com/customers/seaart
+  source_party: third-party
+SentinelOne:
+  year: 2013
+  country: United States
+  source: https://www.sec.gov/Archives/edgar/data/1583708/000158370826000020/s-20260131.htm
+  source_party: third-party
+Signal:
+  year: 2018
+  country: United States
+  source: https://en.wikipedia.org/wiki/Signal_Foundation
+  source_party: third-party
+  entity: Signal Foundation
+SK Telecom:
+  year: 1984
+  country: South Korea
+  source: https://www.sktelecom.com/img/eng/audit/20250311/FY2024_Audit_Report%28Consolidated%29.pdf#page=15
+  source_party: first-party
+Sophos:
+  year: 1985
+  country: United Kingdom
+  source: https://www.wikidata.org/wiki/Q1934568
+  source_party: third-party
+Splashtop:
+  year: 2006
+  country: United States
+  source: https://support-splashtoponprem.splashtop.com/hc/en-us/article_attachments/31008169405081#page=5
+  source_party: first-party
+Suno:
+  year: 2022
+  country: United States
+  source: https://research.contrary.com/company/suno
+  source_party: third-party
+Superhuman:
+  year: 2014
+  country: United States
+  source: https://en.wikipedia.org/wiki/Superhuman_(email_client)
+  source_party: third-party
+Tanium:
+  year: 2007
+  country: United States
+  source: https://www.wikidata.org/wiki/Q28222607
+  source_party: third-party
+TeamViewer:
+  year: 2005
+  country: Germany
+  source: https://www.teamviewer.com/en/global/company/
+  source_party: first-party
+Telegram:
+  year: 2013
+  country: Russia
+  source: https://www.lemonde.fr/en/pixels/article/2024/08/26/telegram-an-app-like-no-other-that-has-largely-eluded-regulators_6721871_13.html
+  source_party: third-party
+  entity: Telegram (service origin)
+The Document Foundation:
+  year: 2010
+  country: Germany
+  source: https://www.wikidata.org/wiki/Q313103
+  source_party: third-party
+TurboScribe:
+  year: 2023
+  country: United States
+  source: https://aventure.vc/companies/turboscribe-bellevue-wa-us
+  source_party: third-party
+  fact_scope: product
+  entity: TurboScribe (Leif Erikson Ventures LLC)
+Venice:
+  year: 2024
+  country: United States
+  source: https://justraisedfunding.com/companies/venice
+  source_party: third-party
+  entity: Venice AI
+VideoLAN:
+  year: 2009
+  country: France
+  source: https://www.wikidata.org/wiki/Q1282963
+  source_party: third-party
+WinSCP:
+  year: 2000
+  country: Czech Republic
+  source: https://softpanorama.org/Bulletin/Sp2012_v24/bulletin24_08.shtml
+  source_party: third-party
+  fact_scope: project
+  entity: WinSCP project (Martin Prikryl)
+xAI:
+  year: 2023
+  country: United States
+  source: https://business.cch.com/ipld/InreApplicationXAISubpoenaOpenAI20250926.pdf#page=3
+  source_party: third-party
+Z.ai:
+  year: 2019
+  country: China
+  source: https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf#page=122
+  source_party: third-party
+  entity: Zhipu AI
+ZeroGPT:
+  year: 2023
+  country: United States
+  source: https://www.cbinsights.com/company/zerogpt
+  source_party: third-party
+  country_source: https://www.zerogpt.com/terms-of-use
+  country_source_party: first-party
+  fact_scope: product
+  entity: ZeroGPT (Olive Works LLC)
+Zoom:
+  year: 2011
+  country: United States
+  source: https://en.wikipedia.org/wiki/Zoom_Communications
+  source_party: third-party
+Kaseya:
+  year: 2000
+  country: United States
+  source: https://www.kaseya.com/company/
+  source_party: first-party
+Level:
+  year: 2019
+  country: United States
+  source: https://level.io/about
+  source_party: first-party
+  country_source: https://github.com/levelrmm/
+  country_source_party: first-party
+ManageEngine:
+  year: 2002
+  country: India
+  source: https://www.manageengine.com/in/makeinindia/
+  source_party: first-party
+  fact_scope: product
+  entity: ManageEngine division of Zoho Corporation
+MSP360:
+  year: 2011
+  country: United States
+  source: https://www.msp360.com/download/msp360-at-a-glance-2023.pdf#page=1
+  source_party: first-party
+N-able:
+  year: 2000
+  country: Canada
+  source: https://www.n-able.com/it/blog/happy-anniversary-to-me
+  source_party: first-party
+Pulseway:
+  year: 2011
+  country: Ireland
+  source: https://en.wikipedia.org/wiki/Pulseway
+  source_party: third-party
+SuperOps:
+  year: 2020
+  country: India
+  source: https://superops.com/press-room
+  source_party: first-party
+  country_source: https://economictimes.indiatimes.com/articleshow/117741246.cms
+  country_source_party: third-party
+Syncro:
+  year: 2011
+  country: United States
+  source: https://cdn.hl.com/pdf/2024/business-management-software-for-it-services-september-2024.pdf#page=16
+  source_party: third-party
+Sober project:
+  year: 2024
+  country: Not established
+  source: https://github.com/vinegarhq/sober
+  source_party: first-party
+  fact_scope: product
+  entity: Sober community project (VinegarHQ)
+Spotify AB:
+  year: 2006
+  country: Sweden
+  source: https://newsroom.spotify.com/spotify-timeline/
+  source_party: first-party
+  country_source: https://lei.bloomberg.com/leis/view/5493004INDUJX1TDHI57
+  country_source_party: third-party
+  entity: Spotify AB
+WhatsApp Inc.:
+  year: 2009
+  country: United States
+  source: https://www.sec.gov/Archives/edgar/data/1326801/000132680114000047/exhibit991auditedwhatsappi.htm
+  source_party: third-party
+  entity: WhatsApp Inc. (original California corporation)
+The Bottles Contributors:
+  year: 2017
+  country: Not established
+  source: https://usebottles.com/posts/2023-10-05-bottles-next-a-new-chapter/
+  source_party: first-party
+  fact_scope: project
+  entity: Bottles open-source project
+Riigi Infosüsteemi Amet:
+  year: 2011
+  country: Estonia
+  source: https://www.ria.ee/amet-uudised-ja-kontakt/amet-ja-juhtkond/ameti-ulesanded-ja-struktuur
+  source_party: first-party
+  fact_scope: organization
+  entity: Riigi Infosüsteemi Amet
+Trevor Williams:
+  year: 2018
+  country: Not established
+  source: https://cassidyjames.com/blog/elementary/appcenter-spotlight-minder/
+  source_party: third-party
+  fact_scope: product
+  entity: Minder by Trevor Williams
+OBS Project:
+  year: 2014
+  country: Not established
+  source: https://obsproject.com/forum/threads/release-date.68661/
+  source_party: third-party
+  fact_scope: product
+  entity: OBS Studio
+Heroic Games Launcher:
+  year: 2020
+  country: Not established
+  source: https://github.com/sponsors/Heroic-Games-Launcher
+  source_party: first-party
+  fact_scope: project
+  entity: Heroic Games Launcher project
+ONLYOFFICE:
+  year: 2016
+  country: Latvia
+  source: https://www.onlyoffice.com/blog/2016/03/onlyoffice-desktop-editors-for-your-pc-or-mac-are-out
+  source_party: first-party
+  country_source: https://community.onlyoffice.com/t/we-are-hiring-start-your-career-at-onlyoffice/1543
+  country_source_party: first-party
+  fact_scope: product
+  entity: ONLYOFFICE Desktop Editors (Ascensio System SIA)
+The KiCad Developers:
+  year: 1992
+  country: France
+  source: https://www.kicad.org/about/kicad/
+  source_party: first-party
+  country_source: https://wiki.electroniciens.cnrs.fr/index.php/CAO_%3A_KICAD
+  country_source_party: third-party
+  fact_scope: project
+  entity: KiCad project
+Prism Launcher Contributors:
+  year: 2022
+  country: Not established
+  source: https://www.prismlauncher.org/news/release-5.0/
+  source_party: first-party
+  fact_scope: project
+  entity: Prism Launcher fork
+Obsidian:
+  year: 2020
+  country: Canada
+  source: https://obsidian.md/about
+  source_party: first-party
+  country_source: https://obsidian.md/terms
+  country_source_party: first-party
+  fact_scope: product
+  entity: Obsidian (Dynalist Inc.)
+Henrik Rydgård:
+  year: 2012
+  country: Not established
+  source: https://dev.ppsspp.org/news/ppsspp-open-sourced/
+  source_party: first-party
+  fact_scope: project
+  entity: PPSSPP by Henrik Rydgård
+The qBittorrent Project:
+  year: 2006
+  country: France
+  source: https://torrentfreak.com/qbittorrent-the-ultimate-linux-bittorrent-client/
+  source_party: third-party
+  fact_scope: project
+  entity: qBittorrent project (Christophe Dumez)
+LibreWolf Community:
+  year: 2020
+  country: Not established
+  source: https://prodcs.lwn.net/Articles/1012453/
+  source_party: third-party
+  fact_scope: project
+  entity: LibreWolf project
 libretro:
   year: 2012
   country: Not established
@@ -135,12 +655,12 @@ Stremio:
   country_source: https://www.stremio.com/website/Job-description-DA.pdf
   country_source_party: first-party
 KDE:
-  year: 1996
+  year: 1997
   country: Germany
-  source: https://kde.org/contact/
+  source: https://timeline.kde.org/
   source_party: first-party
-  fact_scope: project
-  country_source: https://kde.org/anniversaries/30/
+  fact_scope: organization
+  country_source: https://timeline.kde.org/
   country_source_party: first-party
 Arisotura:
   year: 2017
@@ -440,7 +960,7 @@ The GNOME Project:
   source: https://www.gnome.org/about/
   source_party: first-party
   fact_scope: project
-  country_source: https://wiki.gnome.org/GUADEC(2f)2006(2f)PrintedContent(2f)PressKitSpanish.html
+  country_source: https://rtime.felk.cvut.cz/osp/prednasky/gui/the-gnome-story/
   country_source_party: first-party
 Mikhail Tergoev / Linux-Gaming.ru:
   year: 2023
@@ -450,14 +970,6 @@ Mikhail Tergoev / Linux-Gaming.ru:
   fact_scope: project
   country_source: https://habr.com/ru/companies/basealtspo/news/786476/
   country_source_party: third-party
-The GNOME Project:
-  year: 1997
-  country: Mexico
-  source: https://www.gnome.org/about/
-  source_party: first-party
-  fact_scope: project
-  country_source: https://wiki.gnome.org/GUADEC(2f)2006(2f)PrintedContent(2f)PressKitSpanish.html
-  country_source_party: first-party
 VSCodium community:
   year: 2018
   country: Not established
@@ -530,12 +1042,6 @@ Overwolf Ltd.:
   fact_scope: organization
   country_source: https://legal.overwolf.com/documents/iso-cert.pdf
   country_source_party: first-party
-The GNOME Project:
-  year: 1997
-  country: Mexico
-  source: https://wiki.gnome.org/Engagement%282f%29AnnualReport%282f%29AnnualReport2012/Birthday.html
-  source_party: first-party
-  fact_scope: project
 The PDF Arranger team:
   year: 2018
   country: Not established
@@ -575,14 +1081,6 @@ Rinth, Inc. / Modrinth:
   source_party: first-party
   fact_scope: project
   country_source: https://modrinth.com/legal/terms/
-  country_source_party: first-party
-The GNOME Project:
-  year: 1997
-  country: Mexico
-  source: https://www.gnome.org/about/
-  source_party: first-party
-  fact_scope: project
-  country_source: https://wiki.gnome.org/GUADEC(2f)2006(2f)PrintedContent(2f)PressKitSpanish.html
   country_source_party: first-party
 shy / VacuumTube project:
   year: 2024
@@ -638,22 +1136,6 @@ Vivaldi Technologies AS:
   fact_scope: organization
   country_source: https://vivaldi.com/contact/
   country_source_party: first-party
-KDE:
-  year: 1996
-  country: Germany
-  source: https://kde.org/contact/
-  source_party: first-party
-  fact_scope: project
-  country_source: https://timeline.kde.org/
-  country_source_party: first-party
-The GNOME Project:
-  year: 1997
-  country: Mexico
-  source: https://www.gnome.org/about/
-  source_party: first-party
-  fact_scope: project
-  country_source: https://wiki.gnome.org/GUADEC(2f)2006(2f)PrintedContent(2f)PressKitSpanish.html
-  country_source_party: first-party
 Adam Honse / OpenRGB team:
   year: 2019
   country: Not established
@@ -706,3 +1188,59 @@ screwy and Rufin contributors:
   source: https://api.github.com/repos/rufin-app/rufin
   source_party: third-party
   fact_scope: project
+Flameshot contributors:
+  year: 2017
+  country: Not established
+  source: https://flameshot.org/
+  source_party: first-party
+  fact_scope: project
+Richard Hughes / GNOME World contributors:
+  year: 2019
+  country: Not established
+  source: https://blogs.gnome.org/hughsie/2019/08/28/gnome-firmware-updater/
+  source_party: first-party
+  fact_scope: project
+RetroDECK Team:
+  year: 2022
+  country: Japan
+  source: https://retrodeck.readthedocs.io/en/latest/wiki_about/story-goals/
+  source_party: first-party
+  fact_scope: project
+Jeffry Samuel Eduarte Rojas (Jeffser):
+  year: 2024
+  country: Not established
+  source: https://api.github.com/repos/Jeffser/Alpaca
+  source_party: first-party
+  fact_scope: project
+Lorenzo Miglietta (ranfdev):
+  year: 2025
+  country: Italy
+  source: https://api.github.com/repos/ranfdev/DistroShelf
+  source_party: third-party
+  fact_scope: project
+  country_source: https://ranfdev.com/about/
+  country_source_party: first-party
+Prusa Research a.s.:
+  year: 2012
+  country: Czech Republic
+  source: https://www.prusa3d.com/p/company/
+  source_party: first-party
+  fact_scope: organization
+  country_source: https://www.prusa3d.com/p/company/
+  country_source_party: first-party
+Element Labs Inc.:
+  year: 2022
+  country: United States
+  source: https://jobs.firstmark.com/companies/lm-studio-2
+  source_party: third-party
+  fact_scope: organization
+  country_source: https://elementlabs.ai/
+  country_source_party: first-party
+GNOME Foundation / GNOME Clocks contributors:
+  year: 2000
+  country: United States
+  source: https://lists.gnome.org/archives/foundation-announcement/2000-August/msg00132.html
+  source_party: first-party
+  fact_scope: organization
+  country_source: https://handbook.gnome.org/foundation.html
+  country_source_party: first-party

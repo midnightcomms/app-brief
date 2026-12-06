@@ -7,7 +7,7 @@ summary: VPN client that establishes encrypted tunnels and manages server, proto
 vendor: Proton AG
 website: https://protonvpn.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T19:33:50Z'
+updated_utc: '2026-12-06T20:41:30Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
@@ -60,6 +60,7 @@ recent_research: []
 ## CPE and vulnerability identity
 
 NVD CPE family: `cpe:2.3:a:proton:protonvpn:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ProtonVPN). NVD maps the ProtonVPN product family; compare affected versions and the installed Linux GUI build. Legacy vendor spellings were not merged into this family.
+
 ## Application brief
 
 The Linux GUI authenticates a Proton account, selects VPN servers, configures NetworkManager, and starts tunnel components. The reviewed Flatpak installs a Python protonvpn-app entry point and a compiled nm-protun-service helper; GUI presence and an active VPN tunnel are separate observations. NetworkManager state and routes are stronger evidence of use than a domain lookup. [Official product](https://protonvpn.com/) (First party); [exact Flathub listing](https://flathub.org/apps/com.protonvpn.www) (Third party).
@@ -99,6 +100,7 @@ The Flatpak command protonvpn-app is a Python entry point and may appear under a
 ## CVEs published in the past six months
 
 **NVD count for mapped CPE: 0.** CVEs published from 2026-06-06 through 2026-12-06 UTC and associated with the mapped CPE family; checked 2026-12-06T19:33:50Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+
 ## Threat intelligence and security research
 
 No product-specific threat-intelligence, security, or malware research story from the reviewed six-month window was verified. This is a research disposition, not a safety verdict.

@@ -164,9 +164,9 @@
     const ranked = cards.map((card) => ({ card, rank: score(card, term) }))
       .filter(({ card, rank }) => rank && (!selected || card.dataset.category === selected)
         && (!selectedRegion || (card.dataset.regions || "").split(" ").includes(selectedRegion))
-        && (!selectedOs || (card.dataset.os || "").split(" ").includes(selectedOs))
+        && (!selectedOs || ((selectedRanking === "chart" ? card.dataset.chartOs : card.dataset.os) || "").split(" ").includes(selectedOs))
         && (!selectedStatus || card.dataset.status === selectedStatus)
-        && (!selectedRanking || (selectedRanking === "chart" && card.dataset.recordType === "chart")
+        && (!selectedRanking || (selectedRanking === "chart" && card.dataset.chart === "true")
           || (selectedRanking === "workplace" && !!card.dataset.workplaceRank)
           || (selectedRanking === "web" && !!card.dataset.webRank))
         && (!intelOnly.checked || card.dataset.threatIntel === "true"));

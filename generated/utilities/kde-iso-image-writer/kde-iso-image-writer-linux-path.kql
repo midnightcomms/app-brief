@@ -1,0 +1,7 @@
+// Application: ISO Image Writer
+// Category: utilities
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("isoimagewriter") and (FolderPath startswith "/app/bin/isoimagewriter")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

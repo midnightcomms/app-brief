@@ -1,0 +1,21 @@
+title: Clocks Linux Process Presence
+id: 1dadaa30-b0e0-53d6-8b2c-3005ba77bb82
+description: Finds Linux processes associated with Clocks; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/GNOME/gnome-clocks/blob/51.0/src/meson.build
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /gnome-clocks
+  condition: selection

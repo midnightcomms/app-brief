@@ -1,0 +1,21 @@
+title: Flameshot Linux Process Presence
+id: e99cf599-dc6f-5dff-8ae8-01767a31c497
+description: Finds Linux processes associated with Flameshot; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flameshot-org/flameshot/blob/master/src/CMakeLists.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /flameshot
+  condition: selection

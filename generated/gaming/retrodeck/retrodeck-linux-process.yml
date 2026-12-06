@@ -1,0 +1,23 @@
+title: RetroDECK Linux Process Presence
+id: 3685d38b-b235-50ee-a6c0-e5f8bd0340fb
+description: Finds Linux processes associated with RetroDECK; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/RetroDECK/components/blob/4b678a5bf4eac87c108cb9a5065f7daf4de92ff8/es-de/component_launcher.sh
+- https://github.com/flathub/net.retrodeck.retrodeck/blob/master/net.retrodeck.retrodeck.yml
+- https://retrodeck.readthedocs.io/en/cooker/wiki_development/general/debug-mode/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /es-de
+    CommandLine|contains: /app/retrodeck/components/es-de/bin/es-de
+  condition: selection_guarded_1
