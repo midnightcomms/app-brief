@@ -1,0 +1,24 @@
+title: Modrinth App Linux Process Presence
+id: f777aae5-e1f5-5d62-89ad-fce254e2af29
+description: Finds Linux processes associated with Modrinth App; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.modrinth.ModrinthApp/blob/master/com.modrinth.ModrinthApp.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /modrinth-app-wrapped
+  selection_launcher:
+    CommandLine|contains:
+    - /app/bin/modrinth-app-wrapped
+  condition: selection or selection_launcher

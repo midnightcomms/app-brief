@@ -710,3 +710,73 @@ links:
   reviewed_utc: '2026-12-06T20:05:38Z'
   scope_note: The process and executable path are scoped to the reviewed Flathub package de.haeckerfelix.Shortwave;
     verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.github.PintaProject.Pinta
+  brief_slug: pinta
+  identity_source: https://flathub.org/apps/com.github.PintaProject.Pinta
+  reviewed_utc: '2026-12-06T20:12:59Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.github.PintaProject.Pinta;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: io.github.jeffshee.Hidamari
+  brief_slug: hidamari
+  identity_source: https://flathub.org/apps/io.github.jeffshee.Hidamari
+  reviewed_utc: '2026-12-06T20:12:59Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package io.github.jeffshee.Hidamari;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.overwolf.curseforge
+  brief_slug: curseforge
+  identity_source: https://flathub.org/apps/com.overwolf.curseforge
+  reviewed_utc: '2026-12-06T20:12:59Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.overwolf.curseforge;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.gnome.baobab
+  brief_slug: disk-usage-analyzer
+  identity_source: https://flathub.org/apps/org.gnome.baobab
+  reviewed_utc: '2026-12-06T20:12:59Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.gnome.baobab;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.github.jeromerobert.pdfarranger
+  brief_slug: pdf-arranger
+  identity_source: https://flathub.org/apps/com.github.jeromerobert.pdfarranger
+  reviewed_utc: '2026-12-06T20:12:59Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.github.jeromerobert.pdfarranger;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.gnome.Papers
+  brief_slug: gnome-papers
+  identity_source: https://flathub.org/apps/org.gnome.Papers
+  reviewed_utc: '2026-12-06T20:12:59Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.gnome.Papers;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: io.github.ilya_zlobintsev.LACT
+  brief_slug: lact
+  identity_source: https://flathub.org/apps/io.github.ilya_zlobintsev.LACT
+  reviewed_utc: '2026-12-06T20:12:59Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package io.github.ilya_zlobintsev.LACT;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.remmina.Remmina
+  brief_slug: remmina
+  identity_source: https://flathub.org/apps/org.remmina.Remmina
+  reviewed_utc: '2026-12-06T20:12:59Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.remmina.Remmina;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: tv.kodi.Kodi
+  brief_slug: kodi
+  identity_source: https://flathub.org/apps/tv.kodi.Kodi
+  reviewed_utc: '2026-12-06T20:12:59Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package tv.kodi.Kodi;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.modrinth.ModrinthApp
+  brief_slug: modrinth-app
+  identity_source: https://flathub.org/apps/com.modrinth.ModrinthApp
+  reviewed_utc: '2026-12-06T20:12:59Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.modrinth.ModrinthApp;
+    verify the installed revision and Flatpak app ID.

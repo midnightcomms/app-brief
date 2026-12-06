@@ -1,0 +1,12 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:kodi:kodi:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Kodi
+  scope_note: NVD has the product family a:kodi:kodi; match affected versions to the installed
+    Flathub build. Use NVD application family a:kodi:kodi for this media-center product. Exclude
+    Kohana KodiCMS, NASA Kodiak, Kodi add-on-only records, kernel/codec dependencies, and unverified
+    derivative products.
+cves: []
+checked_utc: '2026-12-06T20:12:59Z'
+window_start_utc: '2026-06-06'

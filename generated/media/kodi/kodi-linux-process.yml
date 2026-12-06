@@ -1,0 +1,21 @@
+title: Kodi Linux Process Presence
+id: c666e830-1ddb-5c3b-b85e-b5af28021fe2
+description: Finds Linux processes associated with Kodi; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/xbmc/xbmc/blob/21.3-Omega/cmake/scripts/linux/Install.cmake
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /kodi.bin
+  condition: selection

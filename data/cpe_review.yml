@@ -1131,3 +1131,69 @@ shortwave:
   scope_note: No exact current NVD CPE was returned for the reviewed Shortwave product search;
     similar names and dependencies are excluded.
   search_term: Shortwave internet radio
+pinta:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Pinta product search; similar
+    names and dependencies are excluded.
+  search_term: Pinta
+hidamari:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Hidamari product search;
+    similar names and dependencies are excluded.
+  search_term: Hidamari
+curseforge:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed CurseForge product search;
+    similar names and dependencies are excluded. NVD CPE keyword CurseForge returned only the
+    Jenkins CurseForge Publisher plugin. That is not the Overwolf desktop app and must be excluded.
+  search_term: CurseForge desktop app
+disk-usage-analyzer:
+  status: not-found
+  families: []
+  scope_note: 'No exact current NVD CPE was returned for the reviewed Disk Usage Analyzer product
+    search; similar names and dependencies are excluded. Exclude NVD a:baobab_project:baobab:
+    it names a Yomguithereal JavaScript library, not the GNOME desktop utility. No exact GNOME
+    Baobab CPE was established.'
+  search_term: GNOME Baobab Disk Usage Analyzer
+pdf-arranger:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed PDF Arranger product search;
+    similar names and dependencies are excluded.
+  search_term: PDF Arranger
+gnome-papers:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Document Viewer product search;
+    similar names and dependencies are excluded.
+  search_term: GNOME Papers
+lact:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed LACT product search; similar
+    names and dependencies are excluded.
+  search_term: ilya-zlobintsev LACT
+remmina:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Remmina product search; similar
+    names and dependencies are excluded.
+  search_term: Remmina
+kodi:
+  status: matched
+  families:
+  - a:kodi:kodi
+  scope_note: NVD has the product family a:kodi:kodi; match affected versions to the installed
+    Flathub build. Use NVD application family a:kodi:kodi for this media-center product. Exclude
+    Kohana KodiCMS, NASA Kodiak, Kodi add-on-only records, kernel/codec dependencies, and unverified
+    derivative products.
+  search_term: Kodi
+modrinth-app:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Modrinth App product search;
+    similar names and dependencies are excluded.
+  search_term: Modrinth App

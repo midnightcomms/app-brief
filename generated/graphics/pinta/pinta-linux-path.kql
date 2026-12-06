@@ -1,0 +1,7 @@
+// Application: Pinta
+// Category: graphics
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where ((FileName in~ ("pinta") and (FolderPath startswith "/app/bin/pinta")) or ProcessCommandLine contains "/app/lib/pinta/Pinta.dll")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

@@ -772,3 +772,53 @@ products:
     reviewed_utc: '2026-12-06T20:05:38Z'
     scope: Reviewed Linux Flatpak de.haeckerfelix.Shortwave; no product-specific certificate subject
       or fingerprint was verified.
+  pinta:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:12:59Z'
+    scope: Reviewed Linux Flatpak com.github.PintaProject.Pinta; no product-specific certificate
+      subject or fingerprint was verified.
+  hidamari:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:12:59Z'
+    scope: Reviewed Linux Flatpak io.github.jeffshee.Hidamari; no product-specific certificate subject
+      or fingerprint was verified.
+  curseforge:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:12:59Z'
+    scope: Reviewed Linux Flatpak com.overwolf.curseforge; no product-specific certificate subject
+      or fingerprint was verified.
+  disk-usage-analyzer:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:12:59Z'
+    scope: Reviewed Linux Flatpak org.gnome.baobab; no product-specific certificate subject or fingerprint
+      was verified.
+  pdf-arranger:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:12:59Z'
+    scope: Reviewed Linux Flatpak com.github.jeromerobert.pdfarranger; no product-specific certificate
+      subject or fingerprint was verified.
+  gnome-papers:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:12:59Z'
+    scope: Reviewed Linux Flatpak org.gnome.Papers; no product-specific certificate subject or fingerprint
+      was verified.
+  lact:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:12:59Z'
+    scope: Reviewed Linux Flatpak io.github.ilya_zlobintsev.LACT; no product-specific certificate
+      subject or fingerprint was verified.
+  remmina:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:12:59Z'
+    scope: Reviewed Linux Flatpak org.remmina.Remmina; no product-specific certificate subject or
+      fingerprint was verified.
+  kodi:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:12:59Z'
+    scope: Reviewed Linux Flatpak tv.kodi.Kodi; no product-specific certificate subject or fingerprint
+      was verified.
+  modrinth-app:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:12:59Z'
+    scope: Reviewed Linux Flatpak com.modrinth.ModrinthApp; no product-specific certificate subject
+      or fingerprint was verified.

@@ -510,3 +510,69 @@ Felix Häcker / GNOME community:
   fact_scope: project
   country_source: https://apps.gnome.org/Shortwave/
   country_source_party: first-party
+PintaProject community:
+  year: 2010
+  country: Not established
+  source: https://github.com/PintaProject/Pinta/blob/3.1.2/readme.md
+  source_party: first-party
+  fact_scope: project
+Jeff Shee:
+  year: 2020
+  country: Not established
+  source: https://api.github.com/repos/jeffshee/hidamari
+  source_party: third-party
+  fact_scope: project
+Overwolf Ltd.:
+  year: 2010
+  country: Israel
+  source: https://www.overwolf.com/our-story/
+  source_party: first-party
+  fact_scope: organization
+  country_source: https://legal.overwolf.com/documents/iso-cert.pdf
+  country_source_party: first-party
+The GNOME Project:
+  year: 1997
+  country: Mexico
+  source: https://wiki.gnome.org/Engagement%282f%29AnnualReport%282f%29AnnualReport2012/Birthday.html
+  source_party: first-party
+  fact_scope: project
+The PDF Arranger team:
+  year: 2018
+  country: Not established
+  source: https://en.wikipedia.org/wiki/PDF_Arranger
+  source_party: third-party
+  fact_scope: project
+GNOME Project / GNOME Foundation:
+  year: 2000
+  country: United States
+  source: https://blogs.gnome.org/foundation/2019/11/27/step-up-and-become-a-friend-of-gnome/
+  source_party: first-party
+  fact_scope: organization
+  country_source: https://foundation.gnome.org/legal-and-trademarks/
+  country_source_party: first-party
+Ilya Zlobintsev and contributors:
+  year: 2020
+  country: Not established
+  source: https://www.gstars.dev/repo/ilya-zlobintsev/LACT
+  source_party: third-party
+  fact_scope: project
+Remmina community:
+  year: 2009
+  country: Not established
+  source: https://en.wikipedia.org/wiki/Remmina
+  source_party: third-party
+  fact_scope: project
+Kodi Foundation / Team Kodi:
+  year: 2009
+  country: United States
+  source: https://kodi.tv/article/xbmc-foundation/
+  source_party: first-party
+  fact_scope: organization
+Rinth, Inc. / Modrinth:
+  year: 2020
+  country: United States
+  source: https://modrinth.com/news/article/accelerating-development/
+  source_party: first-party
+  fact_scope: project
+  country_source: https://modrinth.com/legal/terms/
+  country_source_party: first-party

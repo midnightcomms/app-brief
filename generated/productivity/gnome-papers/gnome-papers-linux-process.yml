@@ -1,0 +1,21 @@
+title: Document Viewer Linux Process Presence
+id: 806c8a48-ab09-5252-b9e4-32115d59c8fd
+description: Finds Linux processes associated with Document Viewer; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://gitlab.gnome.org/GNOME/papers/-/blob/51.1/shell/src/meson.build
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /papers
+  condition: selection

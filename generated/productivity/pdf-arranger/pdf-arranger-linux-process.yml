@@ -1,0 +1,24 @@
+title: PDF Arranger Linux Process Presence
+id: c8f9761b-ee94-5cea-9f74-257689ba4c4e
+description: Finds Linux processes associated with PDF Arranger; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/pdfarranger/pdfarranger/blob/main/setup.py
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /pdfarranger
+  selection_launcher:
+    CommandLine|contains:
+    - /app/bin/pdfarranger
+  condition: selection or selection_launcher

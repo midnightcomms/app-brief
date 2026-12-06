@@ -1,0 +1,24 @@
+title: Pinta Linux Process Presence
+id: f591f0dd-1337-5f74-b7dc-6f12f7cc9384
+description: Finds Linux processes associated with Pinta; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/PintaProject/Pinta/blob/3.1.2/installer/linux/pinta.in
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /pinta
+  selection_launcher:
+    CommandLine|contains:
+    - /app/lib/pinta/Pinta.dll
+  condition: selection or selection_launcher

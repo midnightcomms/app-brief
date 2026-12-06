@@ -1,0 +1,21 @@
+title: Disk Usage Analyzer Linux Process Presence
+id: 5bdccb13-c509-555e-b6e6-571236a383d0
+description: Finds Linux processes associated with Disk Usage Analyzer; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/GNOME/baobab/blob/master/src/meson.build
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /baobab
+  condition: selection

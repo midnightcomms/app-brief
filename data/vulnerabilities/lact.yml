@@ -1,0 +1,32 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ilya-zlobintsev+LACT
+  scope_note: No exact current NVD CPE was returned for the reviewed LACT product search; similar
+    names and dependencies are excluded.
+cves:
+- id: CVE-2026-75037
+  published_utc: '2026-08-25'
+  summary: LACT through v0.10.0 used a peer PID for Polkit authorization, allowing a local socket-accessible
+    user to race PID reuse and potentially execute profile hooks as root.
+  score: 7.3
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-75037
+  scope_note: Linux host daemon and users with access to /run/lactd.sock; fixed upstream in v0.10.1,
+    which the reviewed Flatpak pins. NVD also lists CVSS 3.1 7.0.
+- id: CVE-2026-75038
+  published_utc: '2026-08-25'
+  summary: LACT through v0.10.0 created predictable root-owned snapshot files without exclusive
+    creation, allowing a local symlink or special-file attack that could cause denial of service
+    under susceptible host settings.
+  score: 6.9
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-75038
+  scope_note: Linux root daemon snapshot API; exploitability depends on local access and host
+    protected_symlinks/protected_regular settings. Fixed upstream in v0.10.1; NVD also lists CVSS
+    3.1 6.1.
+checked_utc: '2026-12-06T20:12:59Z'
+window_start_utc: '2026-06-06'
+cve_basis: product-mention

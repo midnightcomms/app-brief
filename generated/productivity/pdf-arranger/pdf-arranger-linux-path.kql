@@ -1,0 +1,7 @@
+// Application: PDF Arranger
+// Category: productivity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where ((FileName in~ ("pdfarranger") and (FolderPath startswith "/app/bin/pdfarranger")) or ProcessCommandLine contains "/app/bin/pdfarranger")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine
