@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 184" role="img" aria-labelledby="title">
+  <title id="title">.5% milk carton</title>
+  <path d="M29 55 53 15h58l24 40v112H29Z" fill="#25313a" opacity=".16" transform="translate(5 5)"/>
+  <path d="M24 54 49 12h58l25 42v111H24Z" fill="#fffefa" stroke="#25313a" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M24 54 49 12l26 42Z" fill="#669087" stroke="#25313a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M49 12h58l25 42H75Z" fill="#e8b485" stroke="#25313a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M24 55h108" stroke="#25313a" stroke-width="5"/>
+  <path d="M105 14v29" stroke="#25313a" stroke-width="4"/>
+  <rect x="34" y="72" width="88" height="70" rx="7" fill="#a94d32" stroke="#25313a" stroke-width="4"/>
+  <text x="78" y="121" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="44" font-weight="900" letter-spacing="-3" fill="#fffefa">.5%</text>
+  <path d="M36 151h84" stroke="#669087" stroke-width="7" stroke-linecap="round"/>
+</svg>
