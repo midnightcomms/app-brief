@@ -6,14 +6,14 @@ summary: Local Markdown knowledge-base editor with plugins and optional synchron
 vendor: Obsidian
 website: https://obsidian.md/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T18:13:40Z'
+updated_utc: '2026-12-06T21:19:34Z'
 supported_os:
 - name: Windows
   scope: Official desktop release; Windows paths require independent verification.
   source: https://obsidian.md/download
   source_party: first-party
 - name: macOS
-  scope: Official desktop release; macOS paths require independent verification.
+  scope: Main Obsidian macOS GUI image reviewed; vendor CLI is a distinct bundled binary.
   source: https://obsidian.md/download
   source_party: first-party
 - name: Linux
@@ -26,6 +26,22 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: Obsidian
+      role: Obsidian macOS GUI image referenced by independent packaging
+      source: https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ob/obsidian/package.nix
+      source_party: third-party
+    paths:
+    - value: /Applications/Obsidian.app/Contents/MacOS/Obsidian
+      role: Obsidian macOS GUI image referenced by independent packaging
+      source: https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ob/obsidian/package.nix
+      source_party: third-party
+    - value: /Applications/Obsidian.app/Contents/MacOS/obsidian-cli
+      role: Optional vendor CLI binary in 1.12.7+; not the GUI process
+      source: https://github.com/obsidianmd/obsidian-help/blob/master/en/Extending%20Obsidian/Obsidian%20CLI.md
+      source_party: first-party
+      detect: false
   Linux:
     processes:
     - value: obsidian
@@ -58,12 +74,14 @@ Obsidian stores linked Markdown notes in local vault directories and renders pre
 ## Operating system support
 
 - **Windows:** Official desktop release; Windows paths require independent verification. [Vendor source](https://obsidian.md/download) (first-party).
-- **macOS:** Official desktop release; macOS paths require independent verification. [Vendor source](https://obsidian.md/download) (first-party).
+- **macOS:** Main Obsidian macOS GUI image reviewed; vendor CLI is a distinct bundled binary. [Source](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ob/obsidian/package.nix) (Third party).
 - **Linux:** Vendor-documented Flatpak installation and reviewed executable. [Vendor source](https://obsidian.md/help/install) (first-party).
 
 ## Endpoint footprint
 
-The vendor installation guide documents the `md.obsidian.Obsidian` Flatpak ID. A November 2026 troubleshooting report in the vendor forum records `Executable: /app/obsidian` in that Flatpak context. The profile targets the Linux image `obsidian`; vault paths are user-selected and cannot be represented by a single universal directory. The reviewed Linux process is `obsidian` and its executable path is `/app/obsidian`. [Endpoint evidence](https://forum.obsidian.md/t/font-picker-crashes-obsidian/119627) (Third party). No Windows or macOS process or path is inferred from this Linux package.
+The [NixOS macOS package recipe](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ob/obsidian/package.nix) wraps the bundled `Obsidian` GUI executable, and the [Homebrew cask](https://formulae.brew.sh/cask/obsidian) places `Obsidian.app` in `/Applications`. The vendor [CLI documentation](https://github.com/obsidianmd/obsidian-help/blob/master/en/Extending%20Obsidian/Obsidian%20CLI.md) separately identifies `obsidian-cli` under that bundle for 1.12.7 and later; its `/usr/local/bin/obsidian` symlink is optional and is not the GUI process. The GUI image is a presence lead, while CLI activity needs its own review.
+
+The vendor installation guide documents the `md.obsidian.Obsidian` Flatpak ID. A November 2026 troubleshooting report in the vendor forum records `Executable: /app/obsidian` in that Flatpak context. The profile targets the Linux image `obsidian`; vault paths are user-selected and cannot be represented by a single universal directory. The reviewed Linux process is `obsidian` and its executable path is `/app/obsidian`. [Endpoint evidence](https://forum.obsidian.md/t/font-picker-crashes-obsidian/119627) (Third party). This Linux Flatpak evidence does not establish a Windows executable.
 
 ## Network telemetry
 
@@ -79,7 +97,7 @@ Obsidian says Erica Xu started the product in 2020. Its terms identify Dynalist 
 
 ## Analyst notes
 
-Two October 2026 advisories concern malicious Markdown content reaching a Node-enabled renderer. Validate the installed version and relevant plugin behavior when imported notes, presentations, or MathJax links are involved. The process search alone does not indicate exploitation. Generated KQL, Sigma, and LogScale hunts use only the sourced Linux executable identity. They are presence leads and require endpoint context.
+Two October 2026 advisories concern malicious Markdown content reaching a Node-enabled renderer. Validate the installed version and relevant plugin behavior when imported notes, presentations, or MathJax links are involved. The process search alone does not indicate exploitation. Detection inputs now include the separately sourced Linux and macOS GUI images; the macOS CLI binary is context only. They are presence leads and require endpoint context.
 
 ## TPRM intake considerations
 

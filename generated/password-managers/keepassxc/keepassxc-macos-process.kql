@@ -1,0 +1,7 @@
+// Application: KeePassXC
+// Category: password-managers
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("KeePassXC", "keepassxc-proxy")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

@@ -1,0 +1,37 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:anthropic:claude_desktop:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Claude%20Desktop
+  scope_note: NVD CPE search returns versioned a:anthropic:claude_desktop entries. Match the
+    installed macOS build and affected feature before interpreting a CVE; older Windows-only
+    records, Claude Code-only flaws, and unrelated Claude-named tools are excluded. Recent
+    product-mentioned records are not fully indexed under this CPE family.
+cves:
+- id: CVE-2026-7574
+  published_utc: '2026-06-24'
+  summary: Claude Desktop Cowork VM images observed in macOS builds 1.1348.0 through 1.2278.0
+    were trusted using file presence and a version marker without validating image content;
+    a local attacker could replace the image and persist code in the VM with access to
+    host-mounted directories. A fixed Desktop version was not verified in this NVD record.
+  score: 8.7
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-7574
+  scope_note: Mac Cowork VM image-handling issue. NVD has a direct product mention and CVSS
+    score, but its record does not provide an affected-CPE configuration or a verified fix.
+- id: CVE-2026-86063
+  published_utc: '2026-10-13'
+  summary: Before Claude Code 2.1.179, the shared Claude Code and Claude Desktop plugin
+    installation flow could resolve a SHA-shaped Git branch instead of the pinned commit,
+    allowing a malicious plugin repository to supply different code when a user installed it.
+  score: 7.5
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-86063
+  scope_note: Shared plugin installer; the CNA affected product is Claude Code. NVD explicitly
+    names Claude Desktop's plugin installation flow. The fix is specified as Claude Code
+    2.1.179; no separate macOS Desktop version mapping was verified.
+checked_utc: '2026-12-06T21:35:16Z'
+window_start_utc: '2026-06-06'
+cve_basis: product-mention

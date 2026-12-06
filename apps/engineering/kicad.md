@@ -7,14 +7,14 @@ summary: Electronic design automation suite for schematics, printed circuit boar
 vendor: The KiCad Developers
 website: https://www.kicad.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T18:13:40Z'
+updated_utc: '2026-12-06T21:22:09Z'
 supported_os:
 - name: Windows
   scope: Official desktop release; Windows paths require separate validation.
   source: https://www.kicad.org/about/kicad/
   source_party: first-party
 - name: macOS
-  scope: Official desktop release; macOS paths require separate validation.
+  scope: Official Mac release; project-manager and task-triggered CLI paths are scoped below.
   source: https://www.kicad.org/about/kicad/
   source_party: first-party
 - name: Linux
@@ -38,6 +38,27 @@ platform_indicators:
       role: Main Linux Flatpak executable image
       source: https://gitlab.com/kicad/code/kicad/-/issues/15022
       source_party: third-party
+  macOS:
+    processes:
+    - value: kicad
+      role: KiCad Mac project manager image in a version 10 installation report
+      source: https://forum.kicad.info/t/plugins-not-appearing-in-v10-on-macos/71939
+      source_party: third-party
+    - value: kicad-cli
+      role: KiCad command-line export and automation tool; context only
+      source: https://docs.kicad.org/10.0/en/cli/cli.html
+      source_party: first-party
+      detect: false
+    paths:
+    - value: /Applications/KiCad/KiCad.app/Contents/MacOS/kicad
+      role: Mac project manager image reported for a KiCad 10 release build
+      source: https://forum.kicad.info/t/plugins-not-appearing-in-v10-on-macos/71939
+      source_party: third-party
+    - value: /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
+      role: Vendor-documented Mac CLI path; context only because it runs for explicit tasks
+      source: https://docs.kicad.org/10.0/en/cli/cli.html
+      source_party: first-party
+      detect: false
 recent_research:
 - title: KiCad Project Archive File Handling Directory Traversal Remote Code Execution
     Vulnerability
@@ -69,6 +90,8 @@ KiCad is a multi-program electronic design automation suite. The project manager
 - **Linux:** Reviewed Flathub desktop package. [Store source](https://flathub.org/apps/org.kicad.KiCad) (third-party).
 
 ## Endpoint footprint
+
+A [KiCad 10 macOS report](https://forum.kicad.info/t/plugins-not-appearing-in-v10-on-macos/71939) identifies the running project manager at `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad` (third-party product-scoped observation). The [KiCad 10 CLI manual](https://docs.kicad.org/10.0/en/cli/cli.html) places `kicad-cli` beside it (first-party; reviewed 2026-12-06T21:22:09Z). The CLI is task-triggered context, not a baseline process. KiCad is a suite and its PCB and schematic editors may have separate images; verify their current bundle paths before adding them to a Mac detection.
 
 A user-submitted crash reproduction in KiCad’s own issue tracker shows `gdb /app/bin/kicad` inside the `org.kicad.KiCad` Flatpak. Another field report observes a separate `/app/bin/pcbnew` board-editor process; this profile only promotes the directly corroborated project-manager image. Validate the package version because project and plugin parsing behavior changes across releases. The reviewed Linux process is `kicad` and its executable path is `/app/bin/kicad`. [Endpoint evidence](https://gitlab.com/kicad/code/kicad/-/issues/15022) (Third party). No Windows or macOS process or path is inferred from this Linux package.
 

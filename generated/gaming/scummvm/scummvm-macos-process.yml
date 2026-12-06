@@ -1,0 +1,21 @@
+title: ScummVM macOS Process Presence
+id: 255da3a9-9892-5203-8a2b-e050cf87b500
+description: Finds macOS processes associated with ScummVM; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://docs.scummvm.org/en/v2.9.1/advanced_topics/command_line.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /scummvm
+  condition: selection

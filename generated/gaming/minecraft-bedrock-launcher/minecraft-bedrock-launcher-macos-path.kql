@@ -1,0 +1,7 @@
+// Application: Minecraft Bedrock Launcher
+// Category: gaming
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("mcpelauncher-ui-qt", "mcpelauncher-client") and (FolderPath startswith "/Applications/Minecraft Bedrock Launcher.app/Contents/MacOS/mcpelauncher-ui-qt" or FolderPath startswith "/Applications/Minecraft Bedrock Launcher.app/Contents/MacOS/mcpelauncher-client")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

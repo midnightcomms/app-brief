@@ -6,7 +6,7 @@ summary: MSP RMM with classic and modern agents, monitoring, patching, and remot
 vendor: N-able
 website: https://www.n-able.com/products/n-central
 updated: '2026-12-06'
-updated_utc: '2026-12-06T02:12:09Z'
+updated_utc: '2026-12-06T21:15:27Z'
 supported_os:
 - name: Windows
   scope: Installed endpoint agent; feature support varies by edition and release.
@@ -49,6 +49,20 @@ indicators:
     source_party: third-party
   domains: []
   certificates: []
+platform_indicators:
+  macOS:
+    processes: []
+    paths:
+    - value: /Library/MspAgent
+      role: Modern N-central agent executable and support-file directory on macOS; context only because native executable name is unverified
+      source: https://documentation.n-able.com/N-central/userguide/Content/Modern-agent/modern-agent.htm
+      source_party: first-party
+      detect: false
+    - value: /Applications/Mac_agent.app/Contents/Daemon/etc/
+      role: Classic N-central Mac Agent data/configuration directory for agent version 12.1 and later; context only
+      source: https://documentation.n-able.com/N-central/troubleshooting/Content/kb/N-central-Mac-Agent-Exclusions-for-third-party-AV-products.htm
+      source_party: first-party
+      detect: false
 recent_research:
 - title: N-able security advisory (AV26-885) – Update 2
   url: https://www.cyber.gc.ca/en/alerts-advisories/n-able-security-advisory-av26-885
@@ -68,6 +82,8 @@ NVD CPE family: `cpe:2.3:a:n-able:n-central:*:*:*:*:*:*:*:*`. [NVD CPE search](h
 N-central combines monitoring, patch and software deployment, scheduled scripts, and remote control. Vendor documentation distinguishes a classic Windows Agent from the newer MSP Agent; installation and process evidence can therefore differ across migration states. [Product information](https://www.n-able.com/products/n-central).
 
 ## Endpoint footprint
+
+N-able's [Modern Agent guide](https://documentation.n-able.com/N-central/userguide/Content/Modern-agent/modern-agent.htm) places its macOS executable and support files in `/Library/MspAgent` and names the `MspAgent` daemon. It says this agent runs alongside the classic N-central agent on macOS agent 3.10.0 and later. The guide does not name the macOS native executable, so `MspAgent` is retained as a service label in prose rather than turned into a process detection. A separate [classic-agent exclusion guide](https://documentation.n-able.com/N-central/troubleshooting/Content/kb/N-central-Mac-Agent-Exclusions-for-third-party-AV-products.htm) lists `/Applications/Mac_agent.app/Contents/Daemon/etc/` for version 12.1 and later. Both directories are first-party, product-scoped context (reviewed 2026-12-06T21:15:27Z); neither is an asserted executable path. N-sight RMM uses a different Mac Agent and is not interchangeable here.
 
 LOLRMM lists classic AgentMaint.exe and AgentMonitor.exe alongside msp-agent-core.exe and two Windows directories. A generic agent.exe filename is lower confidence and should be corroborated with the N-able path and signature.
 

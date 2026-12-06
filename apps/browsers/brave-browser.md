@@ -7,7 +7,7 @@ summary: Chromium-based browser with privacy controls, extensions, profiles, and
 vendor: Brave Software
 website: https://brave.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T14:24:47Z'
+updated_utc: '2026-12-06T21:13:06Z'
 supported_os:
 - name: Windows
   scope: Desktop browser; feature and version support follow the linked vendor requirements.
@@ -42,6 +42,17 @@ chart_aliases:
   scope_note: The Flathub Brave app ID and vendor release URL identify the Brave Browser
     profiled here.
 platform_indicators:
+  macOS:
+    processes:
+    - value: Brave Browser
+      role: Stable-channel Brave browser executable in the vendor project's macOS instructions
+      source: https://github.com/brave/web-discovery-project/blob/main/README.md
+      source_party: first-party
+    paths:
+    - value: /Applications/Brave Browser.app/Contents/MacOS/Brave Browser
+      role: Stable-channel macOS Brave executable; user-local and preview-channel paths differ
+      source: https://github.com/brave/web-discovery-project/blob/main/README.md
+      source_party: first-party
   Linux:
     processes:
     - value: brave
@@ -68,6 +79,8 @@ NVD CPE family: `cpe:2.3:a:brave:browser:*:*:*:*:*:*:*:*`. [NVD CPE search](http
 ## Endpoint footprint
 
 The community package manifest identifies `brave.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/brave.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, the [Brave project instructions](https://github.com/brave/web-discovery-project/blob/main/README.md) identify `Brave Browser` at `/Applications/Brave Browser.app/Contents/MacOS/Brave Browser`. This is the stable browser in the system Applications directory; Beta, Nightly, and user-local installations may use different executable paths.
 
 On Linux, Brave issue diagnostics show /app/brave/brave for the Flatpak. The community manifest extracts the vendor release into /app/brave and installs the brave launcher. The path is package-specific; corroborate com.brave.Browser and the release version. [Package manifest](https://github.com/flathub/com.brave.Browser/blob/5687b720d7794adc20d783c06a876a6f5ce6d877/com.brave.Browser.yaml) (Third party) and [process observation](https://github.com/brave/brave-browser/issues/42761) (Third party).
 

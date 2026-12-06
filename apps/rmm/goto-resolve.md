@@ -6,15 +6,16 @@ summary: Remote support and RMM suite with unattended access and endpoint action
 vendor: GoTo
 website: https://www.logmein.com/products/resolve
 updated: '2026-12-06'
-updated_utc: '2026-12-06T02:12:09Z'
+updated_utc: '2026-12-06T21:14:28Z'
 supported_os:
 - name: Windows
   scope: Unattended remote access and management scope; feature availability differs by platform.
   source: https://www.logmein.com/products/resolve
   source_party: first-party
 - name: macOS
-  scope: Unattended remote access and management scope; feature availability differs by platform.
-  source: https://www.logmein.com/products/resolve
+  scope: Unattended host applet installed by a macOS PKG; attended and customer-attended
+    applets are separate packages. Intel and Apple Silicon builds are supported.
+  source: https://community.goto.com/discussion/326119/what-went-live-this-week-with-logmein-resolve
   source_party: first-party
 - name: Android
   scope: Unattended remote access and management scope; feature availability differs by platform.
@@ -65,6 +66,16 @@ indicators:
     valid_to: '2027-05-12'
     source: https://lolrmm.io/api/rmm_tools.json
     source_party: third-party
+platform_indicators:
+  macOS:
+    processes: []
+    paths:
+    - value: /Library/Application Support/GoToResolveUnattended/
+      role: Parent directory of versioned unattended-agent bundles observed in a
+        macOS MDM install log; context only because installer layout can change
+      source: https://community.goto.com/discussion/325822/latest-mdm-install-of-unattended-agent-not-connecting-to-console
+      source_party: third-party
+      detect: false
 recent_research:
 - title: 'US-First RMM Phishing Campaign: Malware Analysis'
   url: https://any.run/cybersecurity-blog/us-campaign-malware-analysis/
@@ -85,6 +96,8 @@ LogMeIn Resolve, formerly GoTo Resolve, combines unattended remote support, devi
 ## Endpoint footprint
 
 LOLRMM records the GoToResolveService and Unattended component family plus two install directories. A renamed installer can still produce the normal unattended service names; inspect installer provenance and tenant identity.
+
+For macOS, [GoTo's release note](https://community.goto.com/discussion/326119/what-went-live-this-week-with-logmein-resolve) distinguishes Unattended, Attended, and Customer Attended native applets. A [GoTo staff reply](https://community.goto.com/discussion/299715/macos-unattended-download-pkg-file-bundle-identifier) identifies the historical Unattended bundle ID as `com.goto.resolve-unattended.ui`. A [2026 MDM operator report](https://community.goto.com/discussion/325822/latest-mdm-install-of-unattended-agent-not-connecting-to-console) shows unattended bundles under `/Library/Application Support/GoToResolveUnattended/`, often inside a numeric installation-ID subdirectory; it also shows an unversioned install during troubleshooting. The directory is context only. A current native process image or stable full executable path was not established, so macOS process detections are withheld.
 
 ## Network telemetry
 

@@ -6,14 +6,14 @@ summary: Media aggregation and streaming client with add-ons and local playback 
 vendor: Stremio
 website: https://www.stremio.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T18:55:02Z'
+updated_utc: '2026-12-06T21:25:10Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://www.stremio.com/downloads
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official macOS desktop release; executable observation is scoped to version 5.1.26.
   source: https://www.stremio.com/downloads
   source_party: first-party
 - name: Linux
@@ -26,6 +26,19 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: Stremio
+      role: Observed macOS 5.1.26 GUI image; context only for other versions
+      source: https://github.com/stremio/stremio-bugs/issues/2715
+      source_party: third-party
+      detect: false
+    paths:
+    - value: /Applications/Stremio.app/Contents/MacOS/Stremio
+      role: Observed shipped arm64 binary in macOS 5.1.26; context only
+      source: https://github.com/stremio/stremio-bugs/issues/2715
+      source_party: third-party
+      detect: false
   Linux:
     processes:
     - value: stremio
@@ -58,10 +71,12 @@ Stremio presents media catalogs through add-ons and plays streams through its Li
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://www.stremio.com/downloads) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://www.stremio.com/downloads) (first-party).
+- **macOS:** Official macOS desktop release; executable observation is scoped to version 5.1.26. [Source](https://www.stremio.com/downloads) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/com.stremio.Stremio) (third-party).
 
 ## Endpoint footprint
+
+A [macOS 5.1.26 issue report](https://github.com/stremio/stremio-bugs/issues/2715) identifies the shipped ARM64 binary at `/Applications/Stremio.app/Contents/MacOS/Stremio`. The version-specific reporter observation is context only pending validation against the currently deployed Mac release. It differs in case and layout from the Linux Flatpak image. (Third party).
 
 The reviewed [Flatpak manifest](https://github.com/flathub/com.stremio.Stremio/blob/master/com.stremio.Stremio.json) declares `stremio` as its launch command. The Linux process inventory includes `stremio`, with executable path `/app/libexec/stremio/stremio`. The Flatpak per-app data and configuration root is `~/.var/app/com.stremio.Stremio/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

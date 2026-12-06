@@ -6,7 +6,7 @@ summary: Video meetings, team chat, phone, and collaboration through a desktop c
 vendor: Zoom
 website: https://www.zoom.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T14:24:47Z'
+updated_utc: '2026-12-06T21:15:38Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
@@ -49,6 +49,17 @@ chart_aliases:
   scope_note: Zoom's desktop documentation calls the current client Zoom Workplace,
     and the Flathub Zoom package installs the vendor's desktop archive.
 platform_indicators:
+  macOS:
+    processes:
+    - value: zoom.us
+      role: Zoom Workplace macOS desktop process in Palo Alto Networks application-path guidance
+      source: https://docs.paloaltonetworks.com/prisma-access-agent/user-guide/configure-forwarding-profiles-to-manage-agent-traffic-panorama
+      source_party: third-party
+    paths:
+    - value: /Applications/zoom.us.app/Contents/MacOS/zoom.us
+      role: Zoom Workplace macOS desktop executable; package location may vary
+      source: https://docs.paloaltonetworks.com/prisma-access-agent/user-guide/configure-forwarding-profiles-to-manage-agent-traffic-panorama
+      source_party: third-party
   Linux:
     processes:
     - value: ZoomLauncher
@@ -75,6 +86,8 @@ NVD CPE family: `cpe:2.3:a:zoom:workplace:*:*:*:*:*:*:*:*`, `cpe:2.3:a:zoom:work
 ## Endpoint footprint
 
 The community package manifest identifies `Zoom.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/zoom.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, [Palo Alto Networks application-path guidance](https://docs.paloaltonetworks.com/prisma-access-agent/user-guide/configure-forwarding-profiles-to-manage-agent-traffic-panorama) identifies Zoom's main desktop executable as `zoom.us` at `/Applications/zoom.us.app/Contents/MacOS/zoom.us`. Zoom's [own macOS exclusion guide](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0058758) lists additional helper app bundles and plugin locations, which are not interchangeable with the main process. Confirm the installed package and its path, especially for VDI or managed variants.
 
 On Linux, The Flathub zoom launcher executes /app/extra/zoom/ZoomLauncher, and the manifest installs the Zoom archive under /app/extra/zoom. This is a Flatpak launcher observation, not an inventory of every Zoom subprocess. Corroborate us.zoom.Zoom and the release version. [Package manifest](https://github.com/flathub/us.zoom.Zoom/blob/aa823edec0cec6f9fb2015863ef4b5d087b8843a/us.zoom.Zoom.json) (Third party) and [process observation](https://github.com/flathub/us.zoom.Zoom/blob/aa823edec0cec6f9fb2015863ef4b5d087b8843a/zoom.sh) (Third party).
 

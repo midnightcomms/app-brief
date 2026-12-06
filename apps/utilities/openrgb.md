@@ -7,14 +7,14 @@ summary: Cross-platform RGB lighting controller with hardware access, plugins an
 vendor: Adam Honse / OpenRGB team
 website: https://openrgb.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:28:18Z'
+updated_utc: '2026-12-06T21:29:48Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
   source: https://openrgb.org/releases.html
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
+  scope: Official macOS app; upstream qmake target sets the case-sensitive native executable name.
   source: https://openrgb.org/releases.html
   source_party: first-party
 - name: Linux
@@ -27,6 +27,19 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: "OpenRGB"
+      role: "Official macOS app; upstream qmake target sets the case-sensitive native executable name."
+      source: "https://github.com/CalcProgrammer1/OpenRGB/blob/master/OpenRGB.pro"
+      source_party: "first-party"
+      detect: true
+    paths:
+    - value: "/Applications/OpenRGB.app/Contents/MacOS/OpenRGB"
+      role: "Third-party observed Applications installation; exact path is context only because placement varies"
+      source: "https://github.com/vincent-tvincent/AgentKeyboard-abralia/blob/main/experiments/keychron-v3-8k-openrgb-python/README.md"
+      source_party: "third-party"
+      detect: false
   Linux:
     processes:
     - value: openrgb
@@ -66,10 +79,12 @@ OpenRGB is a C++/Qt controller for RGB LEDs in compatible motherboards, memory, 
 ## Operating system support
 
 - **Windows:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://openrgb.org/releases.html) (first-party).
-- **macOS:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://openrgb.org/releases.html) (first-party).
+- **macOS:** Official macOS app; upstream qmake target sets the case-sensitive native executable name. [Source](https://openrgb.org/releases.html) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.openrgb.OpenRGB) (third-party).
 
 ## Endpoint footprint
+
+**macOS inventory.** Upstream [qmake configuration](https://github.com/CalcProgrammer1/OpenRGB/blob/master/OpenRGB.pro) sets `OpenRGB` as the target for macOS, while its [CI configuration](https://github.com/CalcProgrammer1/OpenRGB/blob/master/.gitlab-ci.yml) produces `OpenRGB.app`. A [third-party integration note](https://github.com/vincent-tvincent/AgentKeyboard-abralia/blob/main/experiments/keychron-v3-8k-openrgb-python/README.md) records `/Applications/OpenRGB.app/Contents/MacOS/OpenRGB`; that install location is context only and should be confirmed locally.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/org.openrgb.OpenRGB/blob/master/org.openrgb.OpenRGB.yaml) declares `openrgb` as its launch command. The Linux process inventory includes `openrgb`, with executable path `/app/bin/openrgb`. The Flatpak per-app data and configuration root is `~/.var/app/org.openrgb.OpenRGB/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -87,7 +102,7 @@ OpenRGB is an open-source project led by Adam Honse and its contributors. Its Gi
 
 ## Analyst notes
 
-Exact chart identity is org.openrgb.OpenRGB. The Flathub manifest builds release_1.1, sets command openrgb, and upstream qmake lowers the Linux target name and installs it under prefix/bin, establishing /app/bin/openrgb. OpenRGB also supports Windows and macOS, but native executable paths for those packages were not verified here. The GitLab project creation date is 2019-01-29, establishing project start, not a legal entity founding. Adam Honse is the named lead; no country or incorporated company was verified. The upstream project installs qt/org.openrgb.OpenRGB.png and uses OpenRGB.icns on macOS. No Flatpak-specific signing subject was established. NVD exact OpenRGB CPE search returned zero, while NVD product-name search found three product-specific CVEs published 2026-08-26. Their research tested older versions up to 1.0rc3, with a later hotfix; the reviewed 1.1 Flatpak must not be described as proven vulnerable. The high-impact report’s root-run systemd example is a distribution service, not evidence of a root-run Flatpak. The generated Defender KQL and Sigma templates use the sourced Linux process and path; they are presence leads, not a maliciousness verdict. LogScale generation depends on a sourced compatible event field mapping and is not inferred from this package name alone.
+Exact chart identity is org.openrgb.OpenRGB. The Flathub manifest builds release_1.1, sets command openrgb, and upstream qmake lowers the Linux target name and installs it under prefix/bin, establishing /app/bin/openrgb. The macOS executable name is sourced from upstream qmake; the observed Applications path is context only. Windows native executable paths remain unreviewed. The GitLab project creation date is 2019-01-29, establishing project start, not a legal entity founding. Adam Honse is the named lead; no country or incorporated company was verified. The upstream project installs qt/org.openrgb.OpenRGB.png and uses OpenRGB.icns on macOS. No Flatpak-specific signing subject was established. NVD exact OpenRGB CPE search returned zero, while NVD product-name search found three product-specific CVEs published 2026-08-26. Their research tested older versions up to 1.0rc3, with a later hotfix; the reviewed 1.1 Flatpak must not be described as proven vulnerable. The high-impact report’s root-run systemd example is a distribution service, not evidence of a root-run Flatpak. The generated Defender KQL and Sigma templates use the sourced Linux process and path; they are presence leads, not a maliciousness verdict. LogScale generation depends on a sourced compatible event field mapping and is not inferred from this package name alone.
 
 ## TPRM intake considerations
 
@@ -111,6 +126,9 @@ Exact chart identity is org.openrgb.OpenRGB. The Flathub manifest builds release
 
 ## Sources
 
+- [Upstream macOS executable target](https://github.com/CalcProgrammer1/OpenRGB/blob/master/OpenRGB.pro) (First party)
+- [Upstream macOS app artifact](https://github.com/CalcProgrammer1/OpenRGB/blob/master/.gitlab-ci.yml) (First party)
+- [Observed macOS app path](https://github.com/vincent-tvincent/AgentKeyboard-abralia/blob/main/experiments/keychron-v3-8k-openrgb-python/README.md) (Third party)
 - [OpenRGB Flathub package and icon](https://flathub.org/apps/org.openrgb.OpenRGB) (Third party)
 - [Flatpak build manifest and launch command](https://github.com/flathub/org.openrgb.OpenRGB/blob/master/org.openrgb.OpenRGB.yaml) (Third party)
 - [Product-specific executable mapping](https://gitlab.com/CalcProgrammer1/OpenRGB/-/raw/release_1.1/OpenRGB.pro) (First Party)

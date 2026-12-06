@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Endpoint security suite managed from Sophos Central.
 vendor: Sophos
 website: https://www.sophos.com/en-us/products/endpoint-antivirus
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T21:15:27Z'
 supported_os:
 - name: Windows
   scope: Endpoint agent; feature and version support follow the linked vendor requirements.
@@ -28,6 +28,34 @@ indicators:
   paths: []
   domains: []
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: SophosScanD
+      role: Sophos Endpoint macOS scan system-extension component named in vendor troubleshooting guidance
+      source: https://support.sophos.com/support/s/article/KBA-000008813?language=en_US
+      source_party: first-party
+    paths:
+    - value: /Applications/Sophos/Sophos Scan.app/Contents/MacOS/
+      role: macOS scan component bundle directory in Sophos Endpoint extension guidance; native executable path not fully established
+      source: https://support.sophos.com/support/s/article/KBA-000008813?language=en_US
+      source_party: first-party
+      detect: false
+    - value: /Applications/Sophos/Sophos Scan.app/Contents/MacOS/SophosScanD.app
+      role: Nested scan system-extension bundle observed in an Endpoint-specific support discussion; context only, not the inner executable
+      source: https://community.sophos.com/sophos-endpoint/f/discussions/131298/uninstalling-sophos-endpoint/489755
+      source_party: third-party
+      detect: false
+    - value: /Applications/Sophos/Sophos Network Extension.app
+      role: Separate Sophos Endpoint macOS network-extension bundle; context only
+      source: https://support.sophos.com/support/s/article/KBA-000008813?language=en_US
+      source_party: first-party
+      detect: false
+    - value: /Library/Sophos Anti-Virus/SophosUpdater.app
+      role: Sophos macOS updater bundle used in vendor full-disk-access guidance; context only
+      source: https://docs.sophos.com/central/Customer/help/en-us/PeopleAndDevices/ProtectDevices/EndpointProtection/MacSecurityPermissions/index.html
+      source_party: first-party
+      detect: false
 recent_research:
 - title: Resolved LPE in Endpoint for macOS (CVE-2026-18367)
   url: https://www.sophos.com/en-us/security-advisories/sophos-sa-20260806-ep-macos-lpe
@@ -47,6 +75,8 @@ NVD CPE family: `cpe:2.3:a:sophos:endpoint_protection:*:*:*:*:*:*:*:*`, `cpe:2.3
 [Sophos Endpoint](https://www.sophos.com/en-us/products/endpoint-antivirus) is endpoint security suite managed from Sophos Central. Its Windows components report health and support live query and response workflows. Features and OS support can vary by package and plan; see the support table below.
 
 ## Endpoint footprint
+
+[Sophos Endpoint's system-extension troubleshooting guide](https://support.sophos.com/support/s/article/KBA-000008813?language=en_US) names `SophosScanD` in `/Applications/Sophos/Sophos Scan.app/Contents/MacOS/` and a separate `/Applications/Sophos/Sophos Network Extension.app` bundle (source party: first-party; scope: Sophos Fusion Mac Endpoint 2024.1.x and later on macOS 14; reviewed 2026-12-06T21:15:27Z). An [Endpoint-specific support discussion](https://community.sophos.com/sophos-endpoint/f/discussions/131298/uninstalling-sophos-endpoint/489755) gives the nested `SophosScanD.app` path (source party: third-party; scope: a Big Sur/Monterey Endpoint installation; reviewed 2026-12-06T21:17:35Z). These sources verify the scan component name and bundle locations, but not the full native executable path inside that nested app. [Sophos macOS security-permission guidance](https://docs.sophos.com/central/Customer/help/en-us/PeopleAndDevices/ProtectDevices/EndpointProtection/MacSecurityPermissions/index.html) also identifies `/Library/Sophos Anti-Virus/SophosUpdater.app` as an updater bundle. The bundle paths are context only; installed modules and extension behavior vary by release. Corroborate the system-extension bundle identifier and observed signer before attribution.
 
 The linked technical source identifies `SophosHealth.exe`, `SophosLiveQueryService.exe` on Windows. [Review the source](https://support.sophos.com/support/s/article/KBA-000048553?language=en_US) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
 

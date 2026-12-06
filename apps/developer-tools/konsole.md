@@ -6,7 +6,7 @@ summary: KDE terminal emulator with tabs, profiles, command shells, and saved ou
 vendor: KDE Community / KDE e.V.
 website: https://apps.kde.org/konsole/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:28:18Z'
+updated_utc: '2026-12-06T21:29:48Z'
 supported_os:
 - name: Linux
   scope: Reviewed Flathub desktop package; process and path are scoped to this build.
@@ -17,7 +17,7 @@ supported_os:
   source: https://apps.kde.org/konsole/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
+  scope: KDE lists macOS nightly builds; upstream source defines the native executable, with no universal Mac install path.
   source: https://apps.kde.org/konsole/
   source_party: first-party
 indicators:
@@ -26,6 +26,19 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: "konsole"
+      role: "KDE lists macOS nightly builds; upstream source defines the native executable, with no universal Mac install path."
+      source: "https://github.com/KDE/konsole/blob/master/src/CMakeLists.txt"
+      source_party: "first-party"
+      detect: true
+    paths:
+    - value: "/Applications/KF6/konsole.app/Contents/MacOS/konsole"
+      role: "Observed KDE KF6/Craft installation in a 2024 bug report; historical and distribution-specific context only"
+      source: "https://mail.kde.org/pipermail/kde-mac/2024-May/009846.html"
+      source_party: "third-party"
+      detect: false
   Linux:
     processes:
     - value: konsole
@@ -65,15 +78,17 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 
 ## Application brief
 
-Konsole is KDE’s Qt terminal emulator. It renders shell output, provides tabs and configurable profiles, lets users run local commands and SSH clients, and supports bookmarks, text search, activity alerts, and output capture. The exact org.kde.konsole Flatpak builds KDE Konsole 26.08.3 from a pinned source archive and launches the native /app/bin/konsole image. The Flatpak explicitly disables libssh during compilation. KDE’s product page lists Linux, Windows, and macOS, but the Windows and macOS links shown there are nightly, unstable builds; process and path evidence here is scoped to the Linux Flatpak. [Official product](https://apps.kde.org/konsole/) (First party); [exact Flathub listing](https://flathub.org/apps/org.kde.konsole) (Third party).
+Konsole is KDE’s Qt terminal emulator. It renders shell output, provides tabs and configurable profiles, lets users run local commands and SSH clients, and supports bookmarks, text search, activity alerts, and output capture. The exact org.kde.konsole Flatpak builds KDE Konsole 26.08.3 from a pinned source archive and launches the native /app/bin/konsole image. The Flatpak explicitly disables libssh during compilation. KDE’s product page lists Linux, Windows, and macOS, but the Windows and macOS links shown there are nightly, unstable builds; the Linux process and path evidence remains scoped to the Flatpak, while the Mac inventory below is scoped to upstream builds and an older KF6 installation. [Official product](https://apps.kde.org/konsole/) (First party); [exact Flathub listing](https://flathub.org/apps/org.kde.konsole) (Third party).
 
 ## Operating system support
 
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.kde.konsole) (third-party).
 - **Windows:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://apps.kde.org/konsole/) (first-party).
-- **macOS:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://apps.kde.org/konsole/) (first-party).
+- **macOS:** KDE lists macOS nightly builds; upstream source defines the native executable, with no universal Mac install path. [Source](https://apps.kde.org/konsole/) (first-party).
 
 ## Endpoint footprint
+
+**macOS inventory.** The KDE [source build](https://github.com/KDE/konsole/blob/master/src/CMakeLists.txt) defines `konsole` as the executable and sets a macOS bundle name. A [2024 KDE bug report](https://mail.kde.org/pipermail/kde-mac/2024-May/009846.html) records `/Applications/KF6/konsole.app/Contents/MacOS/konsole`; this older KF6/Craft layout is context only, not the universal location of current nightly builds.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/org.kde.konsole/blob/master/org.kde.konsole.json) declares `konsole` as its launch command. The Linux process inventory includes `konsole`, with executable path `/app/bin/konsole`. The Flatpak per-app data and configuration root is `~/.var/app/org.kde.konsole/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -114,6 +129,8 @@ The KDE project was announced in 1996, and KDE e.V. was founded in Tübingen, Ge
 
 ## Sources
 
+- [Upstream Mac executable and bundle metadata](https://github.com/KDE/konsole/blob/master/src/CMakeLists.txt) (First party)
+- [Observed historical KF6 Mac install path](https://mail.kde.org/pipermail/kde-mac/2024-May/009846.html) (Third party)
 - [Konsole Flathub package and icon](https://flathub.org/apps/org.kde.konsole) (Third party)
 - [Flatpak build manifest and launch command](https://github.com/flathub/org.kde.konsole/blob/master/org.kde.konsole.json) (Third party)
 - [Product-specific executable mapping](https://github.com/flathub/org.kde.konsole/blob/master/org.kde.konsole.json) (Third Party)

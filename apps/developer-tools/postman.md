@@ -6,7 +6,7 @@ summary: API client for creating requests, collections, environments, and automa
 vendor: Postman
 website: https://www.postman.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T14:18:22Z'
+updated_utc: '2026-12-06T21:15:38Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
@@ -26,6 +26,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: Postman
+      role: Postman macOS desktop executable observed in a version 12.8.4 support issue
+      source: https://github.com/postmanlabs/postman-app-support/issues/14109
+      source_party: third-party
+    paths:
+    - value: /Applications/Postman.app/Contents/MacOS/Postman
+      role: Postman macOS version 12.8.4 executable; confirm installed build and location
+      source: https://github.com/postmanlabs/postman-app-support/issues/14109
+      source_party: third-party
   Linux:
     processes:
     - value: Postman
@@ -53,6 +64,8 @@ NVD CPE family: `cpe:2.3:a:postman:postman:*:*:*:*:*:*:*:*`. [NVD CPE search](ht
 ## Endpoint footprint
 
 The community package manifest identifies `Postman.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/postman.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, a [Postman project support issue](https://github.com/postmanlabs/postman-app-support/issues/14109) records the version 12.8.4 `Postman` executable at `/Applications/Postman.app/Contents/MacOS/Postman`. The [current Homebrew cask](https://formulae.brew.sh/cask/postman) corroborates the `Postman.app` installation destination, but not its internal executable. Verify the installed build and path before attribution.
 
 The [Flathub manifest](https://github.com/flathub/com.getpostman.Postman/blob/b3b7fb5e9fc61e0a9a64d453f9bb9fc4046f949e/com.getpostman.Postman.yaml) (Third party) extracts Postman's vendor archive into `/app/extra/Postman` and installs a wrapper that launches `/app/extra/Postman/Postman`. This gives the `Postman` process and path for `com.getpostman.Postman`; corroborate the package ID and version.
 

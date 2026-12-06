@@ -1,0 +1,21 @@
+title: Brave Browser macOS Process Presence
+id: cb2aa504-eb25-5691-a2cf-436b5882c8a5
+description: Finds macOS processes associated with Brave Browser; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/brave/web-discovery-project/blob/main/README.md
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Brave Browser
+  condition: selection

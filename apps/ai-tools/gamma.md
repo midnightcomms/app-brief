@@ -6,8 +6,8 @@ presence_mode: web
 summary: an AI-assisted presentation, document, and webpage creation service.
 vendor: Gamma
 website: https://gamma.app/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T21:13:15Z'
 supported_os:
 - name: Browser-based access
   scope: Web service; access depends on a supported browser and device. This profile does not assert a native client on any operating system.
@@ -32,6 +32,8 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 ## Application brief
 
 **Gamma** is an AI-assisted presentation, document, and webpage creation service. The reviewed [product site](https://gamma.app/) is the source for its current product positioning. This profile covers browser access to the service; native clients and API integrations need separate evidence before they can be attributed at the endpoint.
+
+Gamma [confirms a Microsoft Store Windows app plugin](https://help.gamma.app/en/articles/11016450-does-gamma-have-a-mobile-app) that opens its web experience; it says this is not an offline native editor. The [ranked Store listing](https://www.microsoft.com/en-us/p/gamma/9mv4lscdrflt) is linked to this product as an in-progress Windows chart identity. Its installed package image, path, and signer have not been verified, so the browser-domain searches below do not assert installation of that plugin.
 
 ## Endpoint footprint
 

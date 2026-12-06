@@ -3,7 +3,7 @@ id: b147d2d2-63e8-58c3-8963-cff279106554
 description: Finds Atera process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://support.atera.com/hc/en-us/articles/215955967-Troubleshoot-Atera-s-Windows-agent
 - https://support.atera.com/hc/en-us/articles/360015461139-Firewall-settings-for-Atera-s-integrations

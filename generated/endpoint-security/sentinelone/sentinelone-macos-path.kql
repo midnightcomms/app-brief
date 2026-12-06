@@ -1,0 +1,7 @@
+// Application: SentinelOne Singularity Endpoint
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("SentinelAgent", "sentineld", "sentineld_helper", "sentineld_shell") and (FolderPath startswith "/Library/Sentinel/sentinel-agent.bundle/Contents/MacOS/sentineld" or FolderPath startswith "/Library/Sentinel/sentinel-agent.bundle/Contents/MacOS/sentineld_helper" or FolderPath startswith "/Library/Sentinel/sentinel-agent.bundle/Contents/MacOS/sentineld_shell")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

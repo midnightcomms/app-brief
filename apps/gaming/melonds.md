@@ -6,14 +6,14 @@ summary: Nintendo DS and DSi emulator that runs local ROM images, firmware dumps
 vendor: Arisotura
 website: https://melonds.kuribo64.net/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T18:55:02Z'
+updated_utc: '2026-12-06T21:22:59Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://melonds.kuribo64.net/downloads.php
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official macOS desktop build; upstream target and user reports identify the executable.
   source: https://melonds.kuribo64.net/downloads.php
   source_party: first-party
 - name: Linux
@@ -42,6 +42,17 @@ platform_indicators:
       source: https://docs.flatpak.org/en/latest/conventions.html
       source_party: third-party
       detect: false
+  macOS:
+    processes:
+    - value: "melonDS"
+      role: "macOS Qt bundle target and output name in upstream CMake configuration"
+      source: https://github.com/melonDS-emu/melonDS/blob/master/src/frontend/qt_sdl/CMakeLists.txt
+      source_party: first-party
+    paths:
+    - value: "/Applications/melonDS.app/Contents/MacOS/melonDS"
+      role: "macOS executable path in an upstream issue report; upstream build declares matching bundle and image name"
+      source: https://github.com/melonDS-emu/melonDS/issues/1525
+      source_party: third-party
 recent_research: []
 ---
 
@@ -58,10 +69,12 @@ melonDS emulates Nintendo DS and DSi hardware, including graphics, audio, save m
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://melonds.kuribo64.net/downloads.php) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://melonds.kuribo64.net/downloads.php) (first-party).
+- **macOS:** Official macOS desktop build; upstream target and user reports identify the executable. [Source](https://melonds.kuribo64.net/downloads.php) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/net.kuribo64.melonDS) (third-party).
 
 ## Endpoint footprint
+
+**macOS inventory:** The upstream [macOS CMake target](https://github.com/melonDS-emu/melonDS/blob/master/src/frontend/qt_sdl/CMakeLists.txt) (first party) builds a `melonDS` executable as a macOS bundle. A user-submitted macOS crash report confirms the `melonDS.app/Contents/MacOS/melonDS` image and `net.kuribo64.melonDS` identifier, although that report used a user-selected location ([issue](https://github.com/melonDS-emu/melonDS/issues/2035), third party). `/Applications/melonDS.app/Contents/MacOS/melonDS` is the standard-location path; use the image name and bundle ID to account for other install directories.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/net.kuribo64.melonDS/blob/master/net.kuribo64.melonDS.yml) declares `melonDS` as its launch command. The Linux process inventory includes `melonDS`, with executable path `/app/bin/melonDS`. The Flatpak per-app data and configuration root is `~/.var/app/net.kuribo64.melonDS/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -97,6 +110,7 @@ No product-specific threat-intelligence, security, or malware research story fro
 
 ## Sources
 
+- [melonDS macOS CMake bundle target](https://github.com/melonDS-emu/melonDS/blob/master/src/frontend/qt_sdl/CMakeLists.txt) (First party)
 - [melonDS Flathub package and icon](https://flathub.org/apps/net.kuribo64.melonDS) (Third party)
 - [Flatpak build manifest and launch command](https://github.com/flathub/net.kuribo64.melonDS/blob/master/net.kuribo64.melonDS.yml) (Third party)
 - [Flatpak per-app directory convention](https://docs.flatpak.org/en/latest/conventions.html) (Third party)

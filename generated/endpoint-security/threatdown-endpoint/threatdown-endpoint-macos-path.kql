@@ -1,0 +1,7 @@
+// Application: ThreatDown Endpoint
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("EndpointAgentDaemon") and (FolderPath startswith "/Library/Application Support/Malwarebytes/Malwarebytes Endpoint Agent/EndpointAgentDaemon.app/Contents/MacOS/EndpointAgentDaemon" or FolderPath startswith "/Library/Application Support/Malwarebytes/NCEP/Engine.bundle/Contents/PlugIns/RTProtectionDaemon.app/Contents/MacOS/RTProtectionDaemon" or FolderPath startswith "/Library/Application Support/Malwarebytes/NCEP/Engine.bundle/Contents/PlugIns/SettingsDaemon.app/Contents/MacOS/SettingsDaemon" or FolderPath startswith "/Library/Application Support/Malwarebytes/Malwarebytes Endpoint Agent/UserAgent.app/Contents/MacOS/UserAgent" or FolderPath startswith "/Library/Application Support/Malwarebytes/NCEP/Engine.bundle/Contents/PlugIns/FrontendAgent.app/Contents/MacOS/FrontendAgent")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

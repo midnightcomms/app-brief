@@ -1,6 +1,36 @@
 cpe:
-  status: not-found
-  identifiers: []
-  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Claude
-  scope_note: No exact NVD CPE was verified for Anthropic's Windows Claude Desktop MSIX; Claude Code and unrelated Claude-named products are excluded.
-cves: []
+  status: matched
+  identifiers:
+  - cpe:2.3:a:anthropic:claude_desktop:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Claude%20Desktop
+  scope_note: NVD CPE search returns versioned a:anthropic:claude_desktop entries. Match
+    affected editions and installed versions; Claude Code-only and unrelated Claude-named
+    products are excluded. The recent Windows product-mentioned CVEs are not both indexed
+    under this CPE family.
+cves:
+- id: CVE-2026-88066
+  published_utc: '2026-11-03'
+  summary: Claude Desktop for Windows before 1.8089.0 could resolve a malicious git.exe
+    in an attacker-controlled project's working directory when opening the repository,
+    executing it with the user's privileges; fixed in 1.8089.0.
+  score: 7.5
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-88066
+  scope_note: Windows-only executable search-path issue in the desktop app; NVD names
+    the product and affected version boundary.
+- id: CVE-2026-86063
+  published_utc: '2026-10-13'
+  summary: Before Claude Code 2.1.179, the shared Claude Code and Claude Desktop plugin
+    installation flow could resolve a SHA-shaped Git branch instead of the pinned commit,
+    allowing a malicious plugin repository to supply different code when a user installed it.
+  score: 7.5
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-86063
+  scope_note: Shared plugin installer; the CNA affected product is Claude Code. NVD explicitly
+    names Claude Desktop's plugin installation flow. The fix is specified as Claude Code
+    2.1.179; no separate Windows Desktop version mapping was verified.
+checked_utc: '2026-12-06T21:38:48Z'
+window_start_utc: '2026-06-06'
+cve_basis: product-mention

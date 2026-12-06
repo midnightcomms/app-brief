@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Atera for application inven
   and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://support.atera.com/hc/en-us/articles/215955967-Troubleshoot-Atera-s-Windows-agent
 - https://support.atera.com/hc/en-us/articles/360015461139-Firewall-settings-for-Atera-s-integrations

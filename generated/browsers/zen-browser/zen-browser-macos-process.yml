@@ -1,0 +1,21 @@
+title: Zen macOS Process Presence
+id: aa199559-9392-57e1-b82b-3043d7748bbc
+description: Finds macOS processes associated with Zen; corroborate with package and
+  path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/zen-browser/desktop/issues/13930
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /zen
+  condition: selection

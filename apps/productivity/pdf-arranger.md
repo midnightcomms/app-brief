@@ -6,15 +6,15 @@ summary: Local PDF page organizer for merging, splitting, cropping and rearrangi
 vendor: The PDF Arranger team
 website: https://github.com/pdfarranger/pdfarranger
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:12:59Z'
+updated_utc: '2026-12-06T21:25:10Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
   source: https://github.com/pdfarranger/pdfarranger/blob/main/README.md
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
-  source: https://github.com/pdfarranger/pdfarranger/blob/main/README.md
+  scope: Upstream documents macOS use through Nix or a Python module after manual dependencies; no reviewed native app bundle.
+  source: https://github.com/pdfarranger/pdfarranger/blob/main/macOS.md
   source_party: first-party
 - name: Linux
   scope: Reviewed Flathub desktop package; process and path are scoped to this build.
@@ -59,10 +59,12 @@ PDF Arranger is a Python/GTK front end for pikepdf. It imports PDF files into a 
 ## Operating system support
 
 - **Windows:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://github.com/pdfarranger/pdfarranger/blob/main/README.md) (first-party).
-- **macOS:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://github.com/pdfarranger/pdfarranger/blob/main/README.md) (first-party).
+- **macOS:** Upstream documents macOS use through Nix or a Python module after manual dependencies; no reviewed native app bundle. [Source](https://github.com/pdfarranger/pdfarranger/blob/main/macOS.md) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/com.github.jeromerobert.pdfarranger) (third-party).
 
 ## Endpoint footprint
+
+The [upstream macOS instructions](https://github.com/pdfarranger/pdfarranger/blob/main/macOS.md) launch PDF Arranger through a Nix-installed command or `python3 -m pdfarranger` after manual dependency setup. Those are wrappers or interpreter invocation, with install-specific paths, so no unique macOS process image or `/Applications` bundle is asserted here. (First party).
 
 The reviewed [Flatpak manifest](https://github.com/flathub/com.github.jeromerobert.pdfarranger/blob/master/com.github.jeromerobert.pdfarranger.yaml) declares `pdfarranger` as its launch command. The Linux process inventory includes `pdfarranger`, with executable path `/app/bin/pdfarranger`. The Flatpak per-app data and configuration root is `~/.var/app/com.github.jeromerobert.pdfarranger/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

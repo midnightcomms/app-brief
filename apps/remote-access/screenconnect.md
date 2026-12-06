@@ -9,7 +9,7 @@ website: https://www.connectwise.com/platform/screenconnect
 first_party_domains:
 - screenconnect.com
 updated: '2026-12-06'
-updated_utc: '2026-12-06T02:20:00Z'
+updated_utc: '2026-12-06T21:11:03Z'
 supported_os:
 - name: Windows
   scope: Access agent and control client; feature and version support follow the linked
@@ -56,6 +56,19 @@ indicators:
     valid_to: '2028-06-22'
     source: https://lolrmm.io/api/rmm_tools.json
     source_party: third-party
+platform_indicators:
+  macOS:
+    processes:
+    - value: ScreenConnect
+      role: Native macOS access-client executable observed in one signed, tenant-specific bundle; corroborate bundle ID and signer before attribution
+      source: https://jamesvincent.co.uk/2026/02/20/how-to-preconfigure-apple-privacy-settings-within-intune-for-macos-devices/
+      source_party: third-party
+    paths:
+    - value: /Applications/connectwisecontrol-6afb10439ee3f2f0.app/Contents/MacOS/ScreenConnect
+      role: One observed macOS access-client path; bundle suffix is instance-specific and this exact value is context only
+      source: https://jamesvincent.co.uk/2026/02/20/how-to-preconfigure-apple-privacy-settings-within-intune-for-macos-devices/
+      source_party: third-party
+      detect: false
 recent_research:
 - title: SCKit abuses ScreenConnect to deploy remote access and target technician
     sessions
@@ -138,6 +151,8 @@ NVD CPE family: `cpe:2.3:a:connectwise:screenconnect:*:*:*:*:*:*:*:*`. [NVD CPE 
 [ScreenConnect](https://www.connectwise.com/platform/screenconnect) is remote support and access platform with persistent access agents and technician clients. The access service can maintain remote reachability while the client supports attended support sessions. Features and OS support can vary by package and plan; see the support table below.
 
 ## Endpoint footprint
+
+On macOS, a [February 2026 deployment write-up](https://jamesvincent.co.uk/2026/02/20/how-to-preconfigure-apple-privacy-settings-within-intune-for-macos-devices/) records `codesign -dr-` output for one access-client bundle: executable `ScreenConnect` at `/Applications/connectwisecontrol-6afb10439ee3f2f0.app/Contents/MacOS/ScreenConnect`, bundle identifier `com.screenconnect.client.access`, and signing Team ID `K8M3XDZV9Y`. This is a third-party observation of one installation, not a fixed path or certificate for every tenant. The bundle suffix varies; corroborate the observed bundle ID, signature, tenant, and complete process path. The specific path is displayed for context but excluded from generated path detections.
 
 The linked technical source identifies `ScreenConnect.ClientService.exe`, `ScreenConnect.WindowsClient.exe` on Windows. [Review the source](https://www.microsoft.com/en-us/security/blog/2026/09/29/phishing-abuses-rmm-tools-persistent-access/) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
 

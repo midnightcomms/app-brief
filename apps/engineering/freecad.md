@@ -6,14 +6,14 @@ summary: Parametric 3D CAD modeler with extensible workbenches, Python automatio
 vendor: The FreeCAD Team
 website: https://www.freecad.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T18:55:02Z'
+updated_utc: '2026-12-06T21:22:09Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://www.freecad.org/download/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official Mac build; the installed app launcher hands off to the running image listed below.
   source: https://www.freecad.org/download/
   source_party: first-party
 - name: Linux
@@ -42,6 +42,22 @@ platform_indicators:
       source: https://docs.flatpak.org/en/latest/conventions.html
       source_party: third-party
       detect: false
+  macOS:
+    processes:
+    - value: freecad
+      role: Running Mac FreeCAD image after app launcher handoff in current bundle layout
+      source: https://github.com/FreeCAD/FreeCAD/issues/32955
+      source_party: third-party
+    paths:
+    - value: /Applications/FreeCAD.app/Contents/Resources/bin/freecad
+      role: Running FreeCAD Mac image in project issue crash report
+      source: https://github.com/FreeCAD/FreeCAD/issues/30836
+      source_party: third-party
+    - value: /Applications/FreeCAD.app/Contents/MacOS/FreeCAD
+      role: Mac application launcher stub installed by FreeCAD bundle script; context only
+      source: https://github.com/FreeCAD/FreeCAD-Bundle/blob/main/conda/osx/create_bundle.sh
+      source_party: first-party
+      detect: false
 recent_research:
 - title: XXE file read and SSRF via external entity injection in Document.xml SAX parser
   url: https://github.com/FreeCAD/FreeCAD/security/advisories/GHSA-cp6c-87x9-xf49
@@ -66,6 +82,8 @@ FreeCAD builds parametric solids and assemblies from editable feature history, s
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.freecad.FreeCAD) (third-party).
 
 ## Endpoint footprint
+
+The [FreeCAD Mac bundle script](https://github.com/FreeCAD/FreeCAD-Bundle/blob/main/conda/osx/create_bundle.sh) places a `FreeCAD` launcher in `FreeCAD.app/Contents/MacOS/` (first-party). A [current project issue](https://github.com/FreeCAD/FreeCAD/issues/32955) explains that the launcher hands off to `Contents/Resources/bin/freecad`, the running process; a [macOS issue report](https://github.com/FreeCAD/FreeCAD/issues/30836) records `/Applications/FreeCAD.app/Contents/Resources/bin/freecad` (third-party reports; reviewed 2026-12-06T21:22:09Z). Detect the lowercase running image; the launcher path is context only. Bundle names and install roots may vary for weekly or user-moved builds.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/org.freecad.FreeCAD/blob/master/org.freecad.FreeCAD.yaml) declares `FreeCAD` as its launch command. The Linux process inventory includes `FreeCAD`, with executable path `/app/freecad/bin/FreeCAD`. The Flatpak per-app data and configuration root is `~/.var/app/org.freecad.FreeCAD/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

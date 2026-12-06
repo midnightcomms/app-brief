@@ -1,0 +1,126 @@
+"""Identity links must not promote pending store charts to completed research."""
+
+from __future__ import annotations
+
+import copy
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import chart_brief_identity  # noqa: E402
+
+
+class ChartBriefIdentityTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.records = json.loads((ROOT / "data" / "rankings" / "desktop.json")
+                                 .read_text(encoding="utf-8"))["applications"]
+        cls.payload = yaml.safe_load(chart_brief_identity.LINKS.read_text(encoding="utf-8"))
+
+    def load_mutated(self, change, reviewed=None, groups=None):
+        payload = copy.deepcopy(self.payload)
+        change(payload)
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "identity.yml"
+            source.write_text(yaml.safe_dump(payload), encoding="utf-8")
+            with patch.object(chart_brief_identity, "LINKS", source):
+                return chart_brief_identity.load_links(self.records, reviewed or {}, groups or {})
+
+    def test_reviewed_links_keep_exact_chart_identity_and_pending_status(self):
+        result = chart_brief_identity.load_links(self.records, {}, {})
+        self.assertEqual(len(result), 8)
+        self.assertNotIn(("macos", "1352778147"), result)
+        self.assertEqual(result[("linux", "org.filezillaproject.Filezilla")]
+                         ["corroboration_party"], "third-party")
+        by_id = {(r["source_type"], r[chart_brief_identity.IDENTITY_KEYS[r["source_type"]]]): r
+                 for r in self.records}
+        for key, link in result.items():
+            self.assertEqual(link["identity_source"], by_id[key]["store_url"])
+            self.assertEqual(link["status"], "in-progress")
+            self.assertTrue(link["reviewed_utc"].endswith("Z"))
+        self.assertEqual(result[("windows", "9MV4LSCDRFLT")]["brief_slug"], "gamma")
+        self.assertEqual(result[("windows", "9P9FXCGV0C9G")]["brief_slug"], "replit")
+
+    def test_wrong_store_url_or_id_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "mismatched store URL"):
+            self.load_mutated(lambda data: data["links"][0]
+                              .update(identity_source="https://apps.microsoft.com/detail/other"))
+        with self.assertRaisesRegex(ValueError, "mismatched store URL"):
+            self.load_mutated(lambda data: data["links"][0]
+                              .update(source_id="9MV4LSCDRFLX"))
+
+    def test_overlaps_with_completed_research_or_group_are_rejected(self):
+        key = ("windows", "9P9XG917PWCJ")
+        with self.assertRaisesRegex(ValueError, "overlaps completed research"):
+            chart_brief_identity.load_links(self.records, {key: {}}, {})
+        with self.assertRaisesRegex(ValueError, "overlaps completed research"):
+            chart_brief_identity.load_links(self.records, {}, {key: {}})
+
+    def test_duplicate_link_and_duplicate_yaml_key_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "duplicate link identity"):
+            self.load_mutated(lambda data: data["links"].append(copy.deepcopy(data["links"][0])))
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "identity.yml"
+            raw = chart_brief_identity.LINKS.read_text(encoding="utf-8")
+            source.write_text(raw.replace("  brief_slug: perplexity\n",
+                                          "  brief_slug: impostor\n  brief_slug: perplexity\n", 1),
+                              encoding="utf-8")
+            with patch.object(chart_brief_identity, "LINKS", source):
+                with self.assertRaisesRegex(ValueError, "duplicate YAML key"):
+                    chart_brief_identity.load_links(self.records, {}, {})
+
+    def test_completed_status_or_missing_brief_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "must remain in-progress"):
+            self.load_mutated(lambda data: data["links"][0].update(status="completed"))
+        with self.assertRaisesRegex(ValueError, "brief must exist exactly once"):
+            self.load_mutated(lambda data: data["links"][0].update(brief_slug="missing-product"))
+
+    def test_evidence_needs_https_vendor_scope(self):
+        with self.assertRaisesRegex(ValueError, "missing corroboration or scope"):
+            self.load_mutated(lambda data: data["links"][0]
+                              .update(corroboration_source="http://www.perplexity.ai/story"))
+        with self.assertRaisesRegex(ValueError, "first-party source"):
+            self.load_mutated(lambda data: data["links"][0]
+                              .update(corroboration_source="https://example.com/story"))
+        with self.assertRaisesRegex(ValueError, "missing corroboration or scope"):
+            self.load_mutated(lambda data: data["links"][0].update(scope_note=""))
+
+    def test_third_party_manifest_must_name_exact_package(self):
+        with self.assertRaisesRegex(ValueError, "identify exact package"):
+            self.load_mutated(lambda data: data["links"][-1]
+                              .update(corroboration_source="https://github.com/flathub/unrelated"))
+        product_id = self.payload["links"][-1]["source_id"]
+        for source in (
+            f"https://unrelated.example/?q={product_id}",
+            f"https://unrelated.example/{product_id}",
+            f"https://github.com/flathub/unrelated?q={product_id}",
+            f"https://github.com/unrelated/{product_id}",
+            f"https://github.com/flathub/{product_id}-other",
+            f"https://github.com/flathub/{product_id}/../unrelated",
+        ):
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, "identify exact package"):
+                self.load_mutated(lambda data: data["links"][-1]
+                                  .update(corroboration_source=source))
+        links = self.load_mutated(lambda data: data["links"][-1]
+                                  .update(corroboration_source=f"https://flathub.org/apps/{product_id}"))
+        self.assertEqual(links[("linux", product_id)]["corroboration_source"],
+                         f"https://flathub.org/apps/{product_id}")
+
+    def test_future_or_malformed_review_timestamp_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "future UTC"):
+            self.load_mutated(lambda data: data.update(reviewed_utc="2099-01-01T00:00:00Z"))
+        with self.assertRaisesRegex(ValueError, "invalid UTC"):
+            self.load_mutated(lambda data: data.update(reviewed_utc="2026-12-06T14:00:00-07:00"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,22 @@
+title: KiCad macOS Process Presence
+id: 2e715378-6fd1-5f57-9fdc-b906076db937
+description: Finds macOS processes associated with KiCad; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://docs.kicad.org/10.0/en/cli/cli.html
+- https://forum.kicad.info/t/plugins-not-appearing-in-v10-on-macos/71939
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /kicad
+  condition: selection

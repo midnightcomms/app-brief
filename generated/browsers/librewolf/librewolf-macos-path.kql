@@ -1,0 +1,7 @@
+// Application: LibreWolf
+// Category: browsers
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("librewolf") and (FolderPath startswith "/Applications/LibreWolf.app/Contents/MacOS/librewolf")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

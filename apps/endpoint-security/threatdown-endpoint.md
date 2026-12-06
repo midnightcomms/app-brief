@@ -5,15 +5,17 @@ category: endpoint-security
 summary: Cloud-managed endpoint protection and detection product from Malwarebytes.
 vendor: Malwarebytes
 website: https://www.threatdown.com/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T21:17:58Z'
 supported_os:
 - name: Windows
   scope: Endpoint agent; feature and version support follow the linked vendor requirements.
   source: https://support.threatdown.com/hc/en-us/articles/4686971340819-System-requirements-for-OneView
 - name: macOS
-  scope: Endpoint agent; feature and version support follow the linked vendor requirements.
+  scope: Endpoint Agent for Nebula or OneView; protection, EDR, DNS filtering, and
+    plugin processes depend on enabled policy features.
   source: https://support.threatdown.com/hc/en-us/articles/4686971340819-System-requirements-for-OneView
+  source_party: first-party
 - name: Linux
   scope: Endpoint agent with feature differences; feature and version support follow the linked vendor requirements.
   source: https://support.threatdown.com/hc/en-us/articles/4686971340819-System-requirements-for-OneView
@@ -28,6 +30,86 @@ indicators:
   paths: []
   domains: []
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: EndpointAgentDaemon
+      role: Native Endpoint Agent daemon and cloud communication component on Mac
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+    - value: RTProtectionDaemon
+      role: NCEP real-time protection daemon; feature-dependent component
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+      detect: false
+    - value: SettingsDaemon
+      role: NCEP settings daemon; generic name, so path context is required
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+      detect: false
+    - value: UserAgent
+      role: Endpoint Agent user-level component; generic name, so path context
+        is required
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+      detect: false
+    - value: FrontendAgent
+      role: NCEP user-level component; generic name, so path context is required
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+      detect: false
+    paths:
+    - value: /Library/Application Support/Malwarebytes/Malwarebytes Endpoint Agent
+      role: Endpoint Agent application and plugin directory; context only
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+      detect: false
+    - value: /Library/Application Support/Malwarebytes/NCEP
+      role: Endpoint Protection SDK directory; context only and shared across
+        enabled protection features
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+      detect: false
+    - value: /Library/Application Support/Malwarebytes/Malwarebytes Endpoint Agent/Plugins
+      role: Policy-dependent Endpoint Agent plugin directory; context only
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+      detect: false
+    - value: /Library/Application Support/Malwarebytes/Malwarebytes Endpoint Agent/EndpointAgentDaemon.app/Contents/MacOS/EndpointAgentDaemon
+      role: Mac Endpoint Agent daemon image documented by ThreatDown
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+    - value: /Library/Application Support/Malwarebytes/NCEP/Engine.bundle/Contents/PlugIns/RTProtectionDaemon.app/Contents/MacOS/RTProtectionDaemon
+      role: Mac real-time protection image when the NCEP component is enabled
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+    - value: /Library/Application Support/Malwarebytes/NCEP/Engine.bundle/Contents/PlugIns/SettingsDaemon.app/Contents/MacOS/SettingsDaemon
+      role: Mac NCEP settings image when protection is enabled
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+    - value: /Library/Application Support/Malwarebytes/Malwarebytes Endpoint Agent/UserAgent.app/Contents/MacOS/UserAgent
+      role: Mac Endpoint Agent user-level image
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+    - value: /Library/Application Support/Malwarebytes/NCEP/Engine.bundle/Contents/PlugIns/FrontendAgent.app/Contents/MacOS/FrontendAgent
+      role: Mac NCEP user-level image when protection is enabled
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+    - value: /Library/Application Support/Malwarebytes/Malwarebytes Endpoint Agent/PlugIns/epa.mac.plugin.assetmanager.plugin/Contents/MacOS/epa.mac.plugin.assetmanager
+      role: Optional asset-management plugin executable; context only
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+      detect: false
+    - value: /Library/Application Support/Malwarebytes/Malwarebytes Endpoint Agent/PlugIns/epa.mac.plugin.epp.plugin/Contents/MacOS/epa.mac.plugin.epp
+      role: Optional Endpoint Protection plugin executable; context only
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+      detect: false
+    - value: /Library/Application Support/Malwarebytes/Malwarebytes Endpoint Agent/PlugIns/epa.mac.plugin.edr.plugin/Contents/MacOS/epa.mac.plugin.edr
+      role: Optional EDR plugin executable; context only
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+      detect: false
 recent_research: []
 ---
 
@@ -44,6 +126,8 @@ NVD CPE family: `cpe:2.3:a:malwarebytes:endpoint_detection_and_response:*:*:*:*:
 ## Endpoint footprint
 
 The linked technical source identifies `MBCloudEA.exe`, `MBAMService.exe` on Windows. [Review the source](https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+For macOS, ThreatDown's [current component inventory](https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components) names the `EndpointAgentDaemon` process and its full image path under `/Library/Application Support/Malwarebytes/Malwarebytes Endpoint Agent/`. The same document lists `RTProtectionDaemon`, `SettingsDaemon`, `UserAgent`, `FrontendAgent`, their exact image paths, and optional plugin executables. The NCEP processes and plugin paths depend on the assigned protection policy; generic process names such as `UserAgent` are not standalone detection terms. System-extension locations contain a system-derived ID and are not represented here as fixed paths.
 
 ## Network telemetry
 

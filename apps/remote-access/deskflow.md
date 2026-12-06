@@ -6,14 +6,14 @@ summary: Cross-platform keyboard, mouse, and clipboard sharing across computers.
 vendor: Deskflow Developers
 website: https://deskflow.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:28:18Z'
+updated_utc: '2026-12-06T21:22:09Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
   source: https://github.com/deskflow/deskflow
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
+  scope: Official Mac desktop app; GUI and client/server core image evidence is listed below.
   source: https://github.com/deskflow/deskflow
   source_party: first-party
 - name: Linux
@@ -53,6 +53,25 @@ platform_indicators:
       source: https://docs.flatpak.org/en/latest/conventions.html
       source_party: third-party
       detect: false
+  macOS:
+    processes:
+    - value: deskflow
+      role: Mac Deskflow graphical application image observed in project issue
+      source: https://github.com/deskflow/deskflow/issues/9271
+      source_party: third-party
+    - value: deskflow-core
+      role: Deskflow client/server core invoked from the Mac app bundle in project CLI guide
+      source: https://github.com/deskflow/deskflow/wiki/Command-Line/1dd9cf1b85b3ce9539f4d16c83189dbc8b0b3266
+      source_party: first-party
+    paths:
+    - value: /Applications/Deskflow.app/Contents/MacOS/deskflow
+      role: Mac graphical application executable observed in a Deskflow 1.25.0 issue
+      source: https://github.com/deskflow/deskflow/issues/9271
+      source_party: third-party
+    - value: /Applications/Deskflow.app/Contents/MacOS/deskflow-core
+      role: Mac core executable in project command-line guide
+      source: https://github.com/deskflow/deskflow/wiki/Command-Line/1dd9cf1b85b3ce9539f4d16c83189dbc8b0b3266
+      source_party: first-party
 recent_research:
 - title: Odd-length DSOP options vector causes out-of-bounds read in Deskflow client
   url: https://github.com/deskflow/deskflow/security/advisories/GHSA-gmvh-3c73-m5gg
@@ -95,6 +114,8 @@ Deskflow is a software KVM for sharing one computer's keyboard and mouse with ot
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.deskflow.deskflow) (third-party).
 
 ## Endpoint footprint
+
+Deskflow's [Mac command-line guide](https://github.com/deskflow/deskflow/wiki/Command-Line/1dd9cf1b85b3ce9539f4d16c83189dbc8b0b3266) places `deskflow-core` under `/Applications/Deskflow.app/Contents/MacOS/` for client or server sessions (first-party). A [version 1.25.0 Mac issue](https://github.com/deskflow/deskflow/issues/9271) shows the GUI executable `deskflow` in the same bundle (third-party product report; reviewed 2026-12-06T21:22:09Z). The project also describes separate client/server binaries; the GUI and core images above are presence leads, while exact active component and listening role should be checked in the local process tree. The project [documents Mac bundle accessibility and firewall setup](https://github.com/deskflow/deskflow/wiki/Running-on-macOS).
 
 The reviewed [Flatpak manifest](https://github.com/flathub/org.deskflow.deskflow/blob/master/org.deskflow.deskflow.yml) declares `deskflow` as its launch command. The Linux process inventory includes `deskflow`, with executable path `/app/bin/deskflow`. The Flatpak per-app data and configuration root is `~/.var/app/org.deskflow.deskflow/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

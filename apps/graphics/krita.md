@@ -7,14 +7,14 @@ summary: Digital painting and illustration studio with layered projects, brushes
 vendor: Krita Foundation
 website: https://krita.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T18:55:02Z'
+updated_utc: '2026-12-06T21:19:34Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://krita.org/en/download/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official macOS GUI executable path; bundle capitalization and install location can vary by distribution.
   source: https://krita.org/en/download/
   source_party: first-party
 - name: Linux
@@ -27,6 +27,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: krita
+      role: Krita macOS GUI executable shown in the official troubleshooting guide
+      source: https://docs.krita.org/en/reference_manual/sharing_krita_logs.html
+      source_party: first-party
+    paths:
+    - value: /Applications/krita.app/Contents/MacOS/krita
+      role: Krita macOS GUI executable shown in the official troubleshooting guide
+      source: https://docs.krita.org/en/reference_manual/sharing_krita_logs.html
+      source_party: first-party
   Linux:
     processes:
     - value: krita
@@ -64,10 +75,12 @@ Krita creates raster paintings and illustrations using layered KRA documents, br
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://krita.org/en/download/) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://krita.org/en/download/) (first-party).
+- **macOS:** Official macOS GUI executable path; bundle capitalization and install location can vary by distribution. [Source](https://docs.krita.org/en/reference_manual/sharing_krita_logs.html) (First party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.kde.krita) (third-party).
 
 ## Endpoint footprint
+
+The [Krita manual](https://docs.krita.org/en/reference_manual/sharing_krita_logs.html) tells macOS users to run `krita` at `/Applications/krita.app/Contents/MacOS/krita` for logs and backtraces. Homebrew currently places the same upstream bundle under `/Applications/Krita.app`; case and installation root should be checked on the host rather than assumed identical in telemetry. [Homebrew cask](https://formulae.brew.sh/cask/krita) (Third party).
 
 The reviewed [Flatpak manifest](https://github.com/flathub/org.kde.krita/blob/master/org.kde.krita.yaml) declares `krita` as its launch command. The Linux process inventory includes `krita`, with executable path `/app/bin/krita`. The Flatpak per-app data and configuration root is `~/.var/app/org.kde.krita/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -85,7 +98,7 @@ Krita Foundation is the entity used for this brief's founding or project history
 
 ## Analyst notes
 
-NVD has recent Krita product mentions but no exact current CPE from the reviewed search. The CVE list is therefore a verified minimum, not a complete count. The generated Defender KQL and Sigma templates use the sourced Linux process and path; they are presence leads, not a maliciousness verdict. LogScale generation depends on a sourced compatible event field mapping and is not inferred from this package name alone.
+NVD has recent Krita product mentions but no exact current CPE from the reviewed search. The CVE list is therefore a verified minimum, not a complete count. The reviewed Linux and macOS executable inventories provide presence leads; confirm package provenance, version, and local context before attribution. LogScale generation depends on a sourced compatible event field mapping and is not inferred from this package name alone.
 
 ## TPRM intake considerations
 

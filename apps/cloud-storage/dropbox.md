@@ -5,8 +5,8 @@ category: cloud-storage
 summary: File sync and sharing platform with desktop integration and mobile access.
 vendor: Dropbox
 website: https://www.dropbox.com/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T21:13:06Z'
 supported_os:
 - name: Windows
   scope: Desktop sync client; feature and version support follow the linked vendor requirements.
@@ -34,6 +34,18 @@ indicators:
   paths: []
   domains: []
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: Dropbox
+      role: Dropbox macOS desktop sync executable observed in a version 250.4.3245 reinstall
+      source: https://community.dropbox.com/en/discussion/860632/getting-a-message-stating-dropboxupdater-will-not-open-in-a-future-release-of-macos
+      source_party: third-party
+    paths:
+    - value: /Applications/Dropbox.app/Contents/MacOS/Dropbox
+      role: Dropbox macOS desktop executable observed in version 250.4.3245; verify installed build
+      source: https://community.dropbox.com/en/discussion/860632/getting-a-message-stating-dropboxupdater-will-not-open-in-a-future-release-of-macos
+      source_party: third-party
 recent_research: []
 ---
 
@@ -50,6 +62,8 @@ NVD CPE family: `cpe:2.3:a:dropbox:dropbox_desktop:*:*:*:*:*:*:*:*`. [NVD CPE se
 ## Endpoint footprint
 
 The linked technical source identifies `Dropbox.exe`, `DropboxUpdate.exe` on Windows. [Review the source](https://help.dropbox.com/installs/configuring-firewall) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, a [Dropbox Community reinstall report](https://community.dropbox.com/en/discussion/860632/getting-a-message-stating-dropboxupdater-will-not-open-in-a-future-release-of-macos) records the version 250.4.3245 `Dropbox` Mach-O executable at `/Applications/Dropbox.app/Contents/MacOS/Dropbox`. This user-submitted evidence is corroborated for the app bundle by a [Dropbox moderator's installation guidance](https://community.dropbox.com/en/discussion/comment/856580). The same report describes an updater copied from an older Mac; that updater is not a reliable current-product presence indicator.
 
 ## Network telemetry
 

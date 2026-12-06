@@ -1,0 +1,7 @@
+// Application: Vivaldi
+// Category: browsers
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Vivaldi") and (FolderPath startswith "/Applications/Vivaldi.app/Contents/MacOS/Vivaldi")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

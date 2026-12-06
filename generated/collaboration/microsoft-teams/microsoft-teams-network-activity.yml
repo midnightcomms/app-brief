@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Micr
   Teams; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-administration/include-exclude-teams-from-antivirus-dlp
 falsepositives:

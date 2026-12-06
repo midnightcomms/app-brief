@@ -37,10 +37,17 @@ class ChartGroupTests(unittest.TestCase):
     def test_exact_groups_preserve_original_chart_records(self):
         groups, by_member = chart_groups.load_groups(self.records, {})
         self.assertEqual([group["slug"] for group in groups],
-                         ["todoist", "keeper-password-manager", "planner-5d", "myfaba-desktop"])
-        self.assertEqual(len(by_member), 8)
+                         ["todoist", "keeper-password-manager", "planner-5d", "myfaba-desktop",
+                          "scratch", "thunderbird-esr", "vpn-super-unlimited"])
+        self.assertEqual(len(by_member), 14)
         self.assertEqual({record["supported_os"][0] for record in groups[0]["members"]},
                          {"Windows", "macOS"})
+        self.assertIs(by_member[("windows", "9PFGJ25JL6X3")], by_member[("macos", "1446785996")])
+        self.assertIs(by_member[("windows", "9PM5VM1S3VMQ")],
+                      by_member[("linux", "org.mozilla.thunderbird_esr")])
+        self.assertIs(by_member[("windows", "9P7D7LLZGVC0")], by_member[("macos", "6444276264")])
+        self.assertNotIn(("windows", "9NBLGGH4RSD8"), by_member)
+        self.assertNotIn(("linux", "cc.arduino.IDE2"), by_member)
         for key, group in by_member.items():
             self.assertIn(group, groups)
             self.assertTrue(any(record is original for record in group["members"]
@@ -59,9 +66,7 @@ class ChartGroupTests(unittest.TestCase):
 
     def test_duplicate_membership_is_rejected(self):
         def duplicate(data):
-            extra = copy.deepcopy(data["groups"][0])
-            extra["slug"] = "todoist-copy"
-            data["groups"].append(extra)
+            data["groups"][1]["members"] = copy.deepcopy(data["groups"][0]["members"])
         with self.assertRaisesRegex(ValueError, "duplicate membership"):
             self.load_mutated(duplicate)
 
@@ -85,6 +90,26 @@ class ChartGroupTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "corroboration or scope"):
             self.load_mutated(lambda data: data["groups"][0]["members"][0]
                               .update(scope_note=""))
+
+    def test_first_party_sources_are_pinned_to_product_hosts(self):
+        with self.assertRaisesRegex(ValueError, "first-party identity source"):
+            self.load_mutated(lambda data: data["groups"][0]
+                              .update(identity_evidence="https://unrelated.example/claim"))
+        with self.assertRaisesRegex(ValueError, "first-party identity source"):
+            self.load_mutated(lambda data: data["groups"][0]
+                              .update(identity_evidence="https://todoist.com.evil.example/downloads"))
+        with self.assertRaisesRegex(ValueError, "first-party corroboration"):
+            self.load_mutated(lambda data: data["groups"][0]["members"][0]
+                              .update(corroboration_source="https://unrelated.example/claim"))
+        with self.assertRaisesRegex(ValueError, "first-party corroboration"):
+            self.load_mutated(lambda data: data["groups"][5]["members"][0]
+                              .update(corroboration_source="https://github.com/thunderbird/unrelated/blob/main/settings.py"))
+        with self.assertRaisesRegex(ValueError, "first-party corroboration"):
+            self.load_mutated(lambda data: data["groups"][5]["members"][0]
+                              .update(corroboration_source="https://github.com/thunderbird/thunderbird-website/../other"))
+        with self.assertRaisesRegex(ValueError, "identity evidence"):
+            self.load_mutated(lambda data: data["groups"][0]
+                              .update(identity_evidence="https://todoist.com:bad/downloads"))
 
     def test_unsafe_slug_or_category_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "unsafe or duplicate"):

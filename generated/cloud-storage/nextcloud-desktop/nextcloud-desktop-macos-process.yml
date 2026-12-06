@@ -1,0 +1,21 @@
+title: Nextcloud Desktop macOS Process Presence
+id: 15b4684f-6e2c-5997-ae8b-4bfe43813b25
+description: Finds macOS processes associated with Nextcloud Desktop; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/nextcloud/desktop/issues/10227
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Nextcloud
+  condition: selection

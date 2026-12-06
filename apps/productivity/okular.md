@@ -6,14 +6,14 @@ summary: KDE document viewer and annotator for PDF, EPUB, comics, images and oth
 vendor: KDE
 website: https://okular.kde.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:28:18Z'
+updated_utc: '2026-12-06T21:25:10Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
   source: https://okular.kde.org/download/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
+  scope: KDE offers untested nightly builds for Apple Silicon and Intel Macs; a stable macOS release is not established.
   source: https://okular.kde.org/download/
   source_party: first-party
 - name: Linux
@@ -70,10 +70,12 @@ Okular is KDE’s multi-format document viewer. It renders PDF, EPUB, DjVu, Mark
 ## Operating system support
 
 - **Windows:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://okular.kde.org/download/) (first-party).
-- **macOS:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://okular.kde.org/download/) (first-party).
+- **macOS:** KDE offers untested nightly builds for Apple Silicon and Intel Macs; a stable macOS release is not established. [Source](https://okular.kde.org/download/) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.kde.okular) (third-party).
 
 ## Endpoint footprint
+
+KDE lists macOS ARM and Intel builds only under **untested nightly builds**. A current, product-specific macOS executable image and installed bundle path were not established, so this page does not use the Linux Flatpak `okular-bin` image for Mac detection. [KDE downloads](https://okular.kde.org/download/) (First party).
 
 The reviewed [Flatpak manifest](https://github.com/flathub/org.kde.okular/blob/master/org.kde.okular.json) declares `okular` as its launch command. The Linux process inventory includes `okular-bin`, with executable path `/app/bin/okular-bin`. The Flatpak per-app data and configuration root is `~/.var/app/org.kde.okular/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

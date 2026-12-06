@@ -6,7 +6,7 @@ summary: Chromium-based web browser with built-in mail, calendar, feeds, and opt
 vendor: Vivaldi Technologies AS
 website: https://vivaldi.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:20:13Z'
+updated_utc: '2026-12-06T21:13:06Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
@@ -26,6 +26,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: Vivaldi
+      role: Vivaldi browser executable observed on macOS in version 8.1
+      source: https://github.com/NixOS/infra/issues/1167
+      source_party: third-party
+    paths:
+    - value: /Applications/Vivaldi.app/Contents/MacOS/Vivaldi
+      role: Vivaldi macOS executable observed for version 8.1; verify newer installed builds
+      source: https://github.com/NixOS/infra/issues/1167
+      source_party: third-party
   Linux:
     processes:
     - value: vivaldi
@@ -83,6 +94,8 @@ Vivaldi is a Chromium-derived desktop browser with custom tab and workspace cont
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/com.vivaldi.Vivaldi) (third-party).
 
 ## Endpoint footprint
+
+On macOS, a [version 8.1 installation report](https://github.com/NixOS/infra/issues/1167) records the `Vivaldi` executable at `/Applications/Vivaldi.app/Contents/MacOS/Vivaldi`. The [current Homebrew cask](https://formulae.brew.sh/cask/vivaldi) confirms `Vivaldi.app` at `/Applications` but does not identify the internal executable. Confirm the observed path for newer versions, other channels, or a relocated app.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/com.vivaldi.Vivaldi/blob/master/com.vivaldi.Vivaldi.yaml) declares `vivaldi` as its launch command. The Linux process inventory includes `vivaldi`, with executable path `/app/vivaldi/vivaldi`. The Flatpak per-app data and configuration root is `~/.var/app/com.vivaldi.Vivaldi/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

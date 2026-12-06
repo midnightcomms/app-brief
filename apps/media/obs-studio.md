@@ -7,7 +7,7 @@ summary: Desktop recording and live-streaming studio with scene composition, enc
 vendor: OBS Project
 website: https://obsproject.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T18:13:40Z'
+updated_utc: '2026-12-06T21:19:34Z'
 supported_os:
 - name: Windows
   scope: Native OBS Studio desktop release; no Windows process is asserted in this
@@ -15,8 +15,7 @@ supported_os:
   source: https://obsproject.com/download
   source_party: first-party
 - name: macOS
-  scope: Native OBS Studio desktop release; no macOS process is asserted in this Flatpak
-    profile.
+  scope: OBS Studio 32.2.1 macOS GUI image reviewed; older builds used a differently cased executable.
   source: https://obsproject.com/download
   source_party: first-party
 - name: Linux
@@ -29,6 +28,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: OBS
+      role: Observed OBS Studio 32.2.1 macOS GUI image
+      source: https://github.com/obsproject/obs-studio/issues/13716
+      source_party: third-party
+    paths:
+    - value: /Applications/OBS.app/Contents/MacOS/OBS
+      role: Observed OBS Studio 32.2.1 macOS GUI image
+      source: https://github.com/obsproject/obs-studio/issues/13716
+      source_party: third-party
   Linux:
     processes:
     - value: obs
@@ -56,12 +66,14 @@ OBS Studio captures displays, windows, cameras, microphones, and media sources i
 ## Operating system support
 
 - **Windows:** Native OBS Studio desktop release; no Windows process is asserted in this Flatpak profile. [Vendor source](https://obsproject.com/download) (first-party).
-- **macOS:** Native OBS Studio desktop release; no macOS process is asserted in this Flatpak profile. [Vendor source](https://obsproject.com/download) (first-party).
+- **macOS:** OBS Studio 32.2.1 macOS GUI image reviewed; older builds used a differently cased executable. [Source](https://github.com/obsproject/obs-studio/issues/13716) (Third party).
 - **Linux:** Flathub desktop package with the reviewed process and path. [Store source](https://flathub.org/apps/com.obsproject.Studio) (third-party).
 
 ## Endpoint footprint
 
-A 2026 crash report in the OBS project issue tracker includes `Executable: /app/bin/obs` and a systemd control group containing `app-flatpak-com.obsproject.Studio`. Those two observations tie the otherwise generic `obs` process to this Linux package. Inspect plugins, browser-source content, and capture inputs separately from the core executable. The reviewed Linux process is `obs` and its executable path is `/app/bin/obs`. [Endpoint evidence](https://github.com/obsproject/obs-studio/issues/13642) (Third party). No Windows or macOS process or path is inferred from this Linux package.
+A [32.2.1 issue report](https://github.com/obsproject/obs-studio/issues/13716) shows the macOS GUI image at `/Applications/OBS.app/Contents/MacOS/OBS`. An [older upstream issue](https://github.com/obsproject/obs-studio/issues/2549) showed lowercase `obs` in the same bundle; that historical image is context only and should not be substituted for current OBS. Browser-source and plugin code can introduce additional processes, so match the main image with bundle identity.
+
+A 2026 crash report in the OBS project issue tracker includes `Executable: /app/bin/obs` and a systemd control group containing `app-flatpak-com.obsproject.Studio`. Those two observations tie the otherwise generic `obs` process to this Linux package. Inspect plugins, browser-source content, and capture inputs separately from the core executable. The reviewed Linux process is `obs` and its executable path is `/app/bin/obs`. [Endpoint evidence](https://github.com/obsproject/obs-studio/issues/13642) (Third party). This Linux Flatpak evidence does not establish a Windows executable.
 
 ## Network telemetry
 
@@ -77,7 +89,7 @@ The official OBS Project website distributes the product across the three deskto
 
 ## Analyst notes
 
-Presence indicates screen, camera, or audio capture capability, not that recording or streaming occurred. Verify capture permission, output directory, plugin inventory, and whether an active stream destination is configured. Generated KQL, Sigma, and LogScale hunts use only the sourced Linux executable identity. They are presence leads and require endpoint context.
+Presence indicates screen, camera, or audio capture capability, not that recording or streaming occurred. Verify capture permission, output directory, plugin inventory, and whether an active stream destination is configured. Detection inputs now include the separately sourced Linux and macOS GUI images. They are presence leads and require endpoint context.
 
 ## TPRM intake considerations
 

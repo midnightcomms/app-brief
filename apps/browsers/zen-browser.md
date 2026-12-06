@@ -6,14 +6,14 @@ summary: Firefox-based browser with vertical tabs, spaces, profiles, and extensi
 vendor: Zen Team
 website: https://zen-browser.app/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:41:30Z'
+updated_utc: '2026-12-06T21:22:09Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://zen-browser.app/download/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official desktop build; version-scoped Mac image evidence is listed below.
   source: https://zen-browser.app/download/
   source_party: first-party
 - name: Linux
@@ -42,6 +42,22 @@ platform_indicators:
       source: https://docs.flatpak.org/en/latest/conventions.html
       source_party: third-party
       detect: false
+  macOS:
+    processes:
+    - value: zen
+      role: Zen Browser Mac native process reported for version 1.20.1b
+      source: https://github.com/zen-browser/desktop/issues/13930
+      source_party: third-party
+    paths:
+    - value: /Applications/Zen.app/Contents/MacOS/zen
+      role: Homebrew-installed Zen Mac executable observed in project issue
+      source: https://github.com/zen-browser/desktop/issues/13930
+      source_party: third-party
+    - value: /Applications/Zen Browser.app/Contents/MacOS/zen
+      role: Alternate older Zen Browser bundle name observed in project issue; context only
+      source: https://github.com/zen-browser/desktop/issues/11201
+      source_party: third-party
+      detect: false
 recent_research:
 - title: 'Zen Browser release notes: security fixes in 1.24.3b'
   url: https://zen-browser.app/release-notes/1.24.3b
@@ -67,6 +83,8 @@ Zen packages a Firefox-derived browser with spaces, vertical tabs, profiles, web
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/app.zen_browser.zen) (third-party).
 
 ## Endpoint footprint
+
+The project [publishes macOS builds](https://zen-browser.app/download/) (first-party). A [Zen Browser issue for version 1.20.1b](https://github.com/zen-browser/desktop/issues/13930) confirms the Homebrew-installed `/Applications/Zen.app/Contents/MacOS/zen` image; another [Mac issue](https://github.com/zen-browser/desktop/issues/11201) reports `/Applications/Zen Browser.app/Contents/MacOS/zen` for a differently named bundle (third-party; reviewed 2026-12-06T21:22:09Z). The latter path is context only because bundle naming varies by release and channel. Check actual bundle ID and installed path when a `zen` process appears.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/app.zen_browser.zen/blob/master/app.zen_browser.zen.yml) declares `launch-script.sh` as its launch command. The Linux process inventory includes `zen`, with executable path `/app/zen/zen`. The Flatpak per-app data and configuration root is `~/.var/app/app.zen_browser.zen/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

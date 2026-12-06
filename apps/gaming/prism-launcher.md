@@ -6,14 +6,14 @@ summary: Minecraft instance, runtime, and modpack manager for desktop systems.
 vendor: Prism Launcher Contributors
 website: https://prismlauncher.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T18:13:40Z'
+updated_utc: '2026-12-06T21:29:48Z'
 supported_os:
 - name: Windows
   scope: Official desktop release; no Windows executable is asserted here.
   source: https://prismlauncher.org/download/
   source_party: first-party
 - name: macOS
-  scope: Official desktop release; no macOS path is asserted here.
+  scope: Official macOS build; upstream CMake specifies native executable and a current upstream issue records the installed app path.
   source: https://prismlauncher.org/download/
   source_party: first-party
 - name: Linux
@@ -26,6 +26,19 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: "prismlauncher"
+      role: "Official macOS build; upstream CMake specifies native executable and a current upstream issue records the installed app path."
+      source: "https://github.com/PrismLauncher/PrismLauncher/blob/develop/CMakeLists.txt"
+      source_party: "first-party"
+      detect: true
+    paths:
+    - value: "/Applications/Prism Launcher.app/Contents/MacOS/prismlauncher"
+      role: "Current issue crash report path for a macOS installation; bundle display name and location can vary by release or packaging"
+      source: "https://github.com/PrismLauncher/PrismLauncher/issues/5757"
+      source_party: "third-party"
+      detect: false
   Linux:
     processes:
     - value: prismrun
@@ -53,10 +66,12 @@ Prism Launcher manages separate Minecraft instances, Java runtimes, accounts, an
 ## Operating system support
 
 - **Windows:** Official desktop release; no Windows executable is asserted here. [Vendor source](https://prismlauncher.org/download/) (first-party).
-- **macOS:** Official desktop release; no macOS path is asserted here. [Vendor source](https://prismlauncher.org/download/) (first-party).
+- **macOS:** Official macOS build; upstream CMake specifies native executable and a current upstream issue records the installed app path. [Vendor source](https://prismlauncher.org/download/) (first-party).
 - **Linux:** Reviewed Flathub package and executable. [Store source](https://flathub.org/apps/org.prismlauncher.PrismLauncher) (third-party).
 
 ## Endpoint footprint
+
+**macOS inventory.** The upstream [CMake layout](https://github.com/PrismLauncher/PrismLauncher/blob/develop/CMakeLists.txt) names the macOS executable `prismlauncher`. A [2026 issue crash report](https://github.com/PrismLauncher/PrismLauncher/issues/5757) records `/Applications/Prism Launcher.app/Contents/MacOS/prismlauncher`. An older report uses `PrismLauncher.app` without the space; the listed path is observed for one release and is context only, while the process name is the broader Mac indicator.
 
 The project-maintained Flatpak manifest renames the compiled `prismlauncher` executable to `/app/bin/prismrun` and installs `/app/bin/prismlauncher` as a wrapper. The wrapper executes `/app/bin/prismrun`. Detection targets the compiled image; Java processes and per-instance directories need separate analysis. The reviewed Linux process is `prismrun` and its executable path is `/app/bin/prismrun`. [Endpoint evidence](https://github.com/PrismLauncher/flatpak/blob/main/org.prismlauncher.PrismLauncher.yml) (First party). No Windows or macOS process or path is inferred from this Linux package.
 
@@ -92,6 +107,8 @@ No product-specific threat-intelligence or security-research story from the revi
 
 ## Sources
 
+- [Upstream macOS build executable and layout](https://github.com/PrismLauncher/PrismLauncher/blob/develop/CMakeLists.txt) (First party)
+- [Observed current macOS app executable path](https://github.com/PrismLauncher/PrismLauncher/issues/5757) (Third party)
 - [Prism Launcher official site](https://prismlauncher.org/) (First party)
 - [Flathub product listing and icon](https://flathub.org/apps/org.prismlauncher.PrismLauncher) (Third party)
 - [Product and executable evidence](https://github.com/PrismLauncher/flatpak/blob/main/org.prismlauncher.PrismLauncher.yml) (First party)

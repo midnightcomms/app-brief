@@ -6,7 +6,7 @@ summary: Open-source office suite for documents, spreadsheets, presentations, an
 vendor: The Document Foundation
 website: https://www.libreoffice.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T13:48:00Z'
+updated_utc: '2026-12-06T21:18:35Z'
 supported_os:
 - name: Windows
   scope: Desktop suite; feature and version support follow the linked vendor requirements.
@@ -26,6 +26,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: soffice
+      role: LibreOffice macOS launcher observed in version 25.8.3.2 support discussion
+      source: https://bugs.documentfoundation.org/show_bug.cgi?id=169711
+      source_party: third-party
+    paths:
+    - value: /Applications/LibreOffice.app/Contents/MacOS/soffice
+      role: macOS LibreOffice executable path in the same support discussion
+      source: https://bugs.documentfoundation.org/show_bug.cgi?id=169711
+      source_party: third-party
   Linux:
     processes:
     - value: soffice.bin
@@ -55,6 +66,8 @@ NVD CPE family: `cpe:2.3:a:libreoffice:libreoffice:*:*:*:*:*:*:*:*`. [NVD CPE se
 The community package manifest identifies `soffice.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/libreoffice.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
 
 On Linux, [LibreOffice help](https://help.libreoffice.org/latest/en-US/text/shared/guide/start_parameters.html) (First party) identifies `soffice.bin` as the running process. A [Flathub build issue](https://github.com/flathub/org.libreoffice.LibreOffice/issues/392) (Third party) records `/app/libreoffice/program/soffice.bin`. The [Flathub manifest](https://github.com/flathub/org.libreoffice.LibreOffice/blob/98ac207c91900d0100ed5679453f64a97863ea6f/org.libreoffice.LibreOffice.json) identifies the `org.libreoffice.LibreOffice` package and `libreoffice` launcher. Correlate the process with the observed path and Flatpak identity; `soffice.bin` alone can be copied or launched from another package.
+
+A [LibreOffice macOS support discussion](https://bugs.documentfoundation.org/show_bug.cgi?id=169711) (Third party, user-submitted) records `soffice` at `/Applications/LibreOffice.app/Contents/MacOS/soffice` for version 25.8.3.2. This is the Mac application image, distinct from the Linux Flatpak `soffice.bin` path. Confirm the installed suite and signature before attribution.
 
 ## Network telemetry
 

@@ -6,7 +6,7 @@ summary: Open-source remote desktop client that can use public or self-hosted re
 vendor: RustDesk
 website: https://rustdesk.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T14:18:22Z'
+updated_utc: '2026-12-06T21:09:48Z'
 supported_os:
 - name: Windows
   scope: Remote client and host; feature and version support follow the linked vendor requirements.
@@ -35,6 +35,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: RustDesk
+      role: RustDesk macOS client and host executable in the vendor deployment guide
+      source: https://rustdesk.com/docs/en/self-host/client-deployment/
+      source_party: first-party
+    paths:
+    - value: /Applications/RustDesk.app/Contents/MacOS/RustDesk
+      role: Vendor deployment example for the macOS client and host executable
+      source: https://rustdesk.com/docs/en/self-host/client-deployment/
+      source_party: first-party
   Linux:
     processes:
     - value: rustdesk
@@ -67,6 +78,8 @@ NVD CPE family: `cpe:2.3:a:rustdesk:rustdesk:*:*:*:*:*:*:*:*`. [NVD CPE search](
 ## Endpoint footprint
 
 The linked technical source identifies `rustdesk.exe` on Windows. [Review the source](https://rustdesk.com/docs/en/client/) alongside the observed file hash and signer. The documented Windows directory is `C:\Program Files\RustDesk\`. A custom or versioned installation may differ. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, the [vendor's client deployment guide](https://rustdesk.com/docs/en/self-host/client-deployment/) launches `RustDesk` from `/Applications/RustDesk.app/Contents/MacOS/RustDesk` and checks for the same process name. This path applies to the documented DMG installation into `/Applications`; customized or relocated apps require path confirmation.
 
 The [Flathub manifest](https://github.com/flathub/com.rustdesk.RustDesk/blob/714a31711f30f234c1702739d731194ef8c97828/com.rustdesk.RustDesk.json) (Third party) installs the RustDesk DEB, places its files under `/app`, and links `/app/bin/rustdesk` to `/app/share/rustdesk/rustdesk`. The Linux process indicator is `rustdesk`; the target path is specific to this Flatpak. Correlate with `com.rustdesk.RustDesk` before attributing a host installation.
 

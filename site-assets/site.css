@@ -81,6 +81,13 @@ input::placeholder { color: #7b8586; }
 .chart-card { border-left: 3px solid #86a4b6; }
 .chart-card[data-status="completed"] { border-left-color: #547b64; }
 .chart-warning { max-width: 80ch; padding: .8rem 1rem; border-left: 4px solid #7897a5; background: #eaf1f4; color: #315165; }
+.coverage-pending { max-width: 80ch; margin: 1rem 0; padding: .8rem 1rem; border-left: 4px solid #b47535; border-radius: .25rem; background: #fbf1df; color: #694621; }
+.group-footprints { margin-top: 2rem; }
+.group-footprint { margin: 1.25rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: .4rem; background: #fff; }
+.group-footprint > h3 { margin-top: 0; }
+.group-full-briefs { margin-top: 2rem; }
+.group-brief { margin: 1rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: .4rem; background: #fff; }
+.group-brief > summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; }
 .card:hover, .card:focus-visible { border-color: var(--accent); box-shadow: 0 9px 24px #25313a17; transform: translateY(-2px); color: var(--ink); }
 .card strong { font-family: Georgia, "Times New Roman", serif; font-size: 1.32rem; line-height: 1.2; }
 .card > span:not(.eyebrow) { color: var(--muted); font-size: .91rem; }

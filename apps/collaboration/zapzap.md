@@ -6,14 +6,14 @@ summary: Unofficial multi-account WhatsApp Web desktop client built with PyQt6 a
 vendor: Rafael Tosta
 website: https://rtosta.com/zapzap/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:00:05Z'
+updated_utc: '2026-12-06T21:25:10Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://github.com/rafatosta/zapzap/releases/tag/7.5.1
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official 7.5.1 Intel and ARM DMGs; PyInstaller spec establishes the GUI executable in ZapZap.app.
   source: https://github.com/rafatosta/zapzap/releases/tag/7.5.1
   source_party: first-party
 - name: Linux
@@ -26,6 +26,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: ZapZap
+      role: Main PyInstaller executable in project macOS bundle
+      source: https://github.com/rafatosta/zapzap/blob/main/.github/packaging/macos/ZapZap.spec
+      source_party: first-party
+    paths:
+    - value: /Applications/ZapZap.app/Contents/MacOS/ZapZap
+      role: Project-built macOS GUI executable when installed in Applications
+      source: https://github.com/rafatosta/zapzap/blob/main/.github/packaging/macos/ZapZap.spec
+      source_party: first-party
   Linux:
     processes:
     - value: zapzap
@@ -59,10 +70,12 @@ ZapZap embeds web.whatsapp.com in QtWebEngine and adds separate account profiles
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://github.com/rafatosta/zapzap/releases/tag/7.5.1) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://github.com/rafatosta/zapzap/releases/tag/7.5.1) (first-party).
+- **macOS:** Official 7.5.1 Intel and ARM DMGs; PyInstaller spec establishes the GUI executable in ZapZap.app. [Source](https://github.com/rafatosta/zapzap/releases/tag/7.5.1) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/com.rtosta.zapzap) (third-party).
 
 ## Endpoint footprint
+
+The [official 7.5.1 release](https://github.com/rafatosta/zapzap/releases/tag/7.5.1) includes Intel and ARM macOS DMGs. The [project PyInstaller spec](https://github.com/rafatosta/zapzap/blob/main/.github/packaging/macos/ZapZap.spec) names both the executable `ZapZap` and bundle `ZapZap.app`; its [build script](https://github.com/rafatosta/zapzap/blob/main/.github/packaging/macos/build.sh) packages that bundle into the DMG. The path assumes installation in `/Applications`; the Linux Flatpak uses a different Python launcher. (First party).
 
 The reviewed [Flatpak manifest](https://github.com/flathub/com.rtosta.zapzap/blob/master/com.rtosta.zapzap.yaml) declares `zapzap` as its launch command. The Linux process inventory includes `zapzap`, with executable path `/app/bin/zapzap`. The Flatpak per-app data and configuration root is `~/.var/app/com.rtosta.zapzap/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -80,7 +93,7 @@ Rafael Tosta’s public ZapZap repository was created in January 2022 and descri
 
 ## Analyst notes
 
-The first-party pyproject.toml defines zapzap = zapzap.__main__:main, and the Flatpak manifest installs that wheel. The launcher may appear as Python in process telemetry; /app/bin/zapzap is the stronger command-line marker. Windows and macOS bundle image names and signer subjects were not inspected. NVD exact ZapZap product-name CPE and six-month CVE searches returned no matches; WhatsApp service CVEs are distinct from ZapZap findings. The generated Defender KQL and Sigma templates use the sourced Linux process and path; they are presence leads, not a maliciousness verdict. LogScale generation depends on a sourced compatible event field mapping and is not inferred from this package name alone.
+The first-party pyproject.toml defines zapzap = zapzap.__main__:main, and the Flatpak manifest installs that wheel. The launcher may appear as Python in process telemetry; /app/bin/zapzap is the stronger command-line marker. The macOS PyInstaller spec establishes the `ZapZap` bundle executable, but no macOS signer subject was verified; the Windows image and signer were not inspected. NVD exact ZapZap product-name CPE and six-month CVE searches returned no matches; WhatsApp service CVEs are distinct from ZapZap findings. The generated Defender KQL and Sigma templates use the sourced Linux process and path; they are presence leads, not a maliciousness verdict. LogScale generation depends on a sourced compatible event field mapping and is not inferred from this package name alone.
 
 ## TPRM intake considerations
 

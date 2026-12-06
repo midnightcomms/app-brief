@@ -4,7 +4,7 @@ description: Finds Acronis Cyber Platform process images in documented installat
   paths.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://care.acronis.com/s/article/47189-Acronis-Cyber-Protect-Cloud-access-ports-and-hostnames?language=en_US
 - https://care.acronis.com/s/article/Acronis-Cyber-Protect-Cloud-Windows-services-and-processes?language=en_US

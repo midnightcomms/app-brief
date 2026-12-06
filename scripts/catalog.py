@@ -21,6 +21,8 @@ import yaml
 from markdown_it import MarkdownIt
 from highlight import highlight_code
 from chart_groups import load_groups
+from chart_brief_identity import load_links as load_chart_identity_links
+from brief_groups import load_groups as load_brief_groups
 from ranked_catalog import (COUNTRIES as RANK_COUNTRIES, load as load_ranked,
                             path_for as ranked_path, research_key, research_links)
 
@@ -349,6 +351,11 @@ def profiles() -> list[tuple[dict, str]]:
         headings = ("## CPE and vulnerability identity", "## Application brief", "## Endpoint footprint", "## Network telemetry", "## Signing certificates", "## Company and iconography", "## Analyst notes", "## TPRM intake considerations", "## CVEs published in the past six months", "## Threat intelligence and security research")
         if any(heading not in body for heading in headings):
             raise ValueError(f"{path}: missing required brief section")
+        if (meta.get("presence_mode", "endpoint") == "endpoint"
+                and any(item["name"] == "macOS" for item in meta["supported_os"])):
+            endpoint_section = body.split("## Endpoint footprint", 1)[1].split("\n## ", 1)[0]
+            if not re.search(r"\b(?:macOS|Mac)\b", endpoint_section, flags=re.IGNORECASE):
+                raise ValueError(f"{path}: macOS-supported brief must document Mac endpoint evidence or its research gap")
         cpe_section, cve_section = vulnerability_sections(meta)
         if cpe_section not in body or cve_section not in body:
             raise ValueError(f"{path}: CPE/CVE Markdown is stale; run scripts/sync_vulnerabilities.py")
@@ -950,15 +957,15 @@ def cve_intro(meta: dict) -> str:
             "This is not a claim of zero vulnerabilities.")
 
 
-def cve_panel(meta: dict) -> str:
+def cve_panel(meta: dict, heading_id: str = "cve-heading") -> str:
     cves = sorted(meta["cve_snapshot"]["cves"], key=lambda item: (item["published_utc"], item["id"]), reverse=True)
     intro = MD.render(cve_intro(meta))
-    heading = '<h2 id="cve-heading">CVEs published in the past six months</h2>'
+    heading = f'<h2 id="{html.escape(heading_id, quote=True)}">CVEs published in the past six months</h2>'
     if not cves:
         empty = ("No CVEs were matched to this NVD CPE in the review window."
                  if meta["cpe"]["status"] == "matched" else
                  "A product-specific CVE list cannot be calculated without an exact CPE mapping.")
-        return f'<section class="cve-panel" aria-labelledby="cve-heading">{heading}<div class="cve-intro">{intro}</div><p class="cve-empty">{empty}</p></section>'
+        return f'<section class="cve-panel" aria-labelledby="{html.escape(heading_id, quote=True)}">{heading}<div class="cve-intro">{intro}</div><p class="cve-empty">{empty}</p></section>'
     rows = []
     for item in cves:
         cve_id = html.escape(item["id"])
@@ -1002,7 +1009,7 @@ def cve_panel(meta: dict) -> str:
              '<thead><tr><th scope="col">CVE</th><th scope="col">Published UTC</th><th scope="col">What it was</th><th scope="col">CVSS score</th></tr></thead>'
              f'<tbody>{"".join(rows)}</tbody></table></div>')
     pager = '<nav class="cve-pagination" aria-label="CVE pages"></nav>' if len(cves) > 25 else ""
-    return f'<section class="cve-panel" aria-labelledby="cve-heading">{heading}<div class="cve-intro">{intro}</div>{tools}{table}{pager}</section>'
+    return f'<section class="cve-panel" aria-labelledby="{html.escape(heading_id, quote=True)}">{heading}<div class="cve-intro">{intro}</div>{tools}{table}{pager}</section>'
 
 
 def threat_intel_badge(count: int) -> str:
@@ -1111,6 +1118,26 @@ def signer_card(meta: dict, as_of: date) -> str:
     return f'<span class="signing-note{css}">{html.escape(label + detail)}</span>'
 
 
+def group_signer_card(members: list[dict], as_of: date) -> str:
+    labels = []
+    for meta in members:
+        review = meta["signing_review"]
+        if review["status"] == "certificate":
+            names = list(dict.fromkeys(certificate_signer(item["subject"])
+                                       for item in meta["indicators"]["certificates"]))
+        elif review["status"] == "signer-observed":
+            names = list(dict.fromkeys(item["name"] for item in review["signers"]))
+        else:
+            names = []
+        if names:
+            systems = ", ".join(item["name"] for item in meta["supported_os"]
+                                if item["name"] in ("Windows", "macOS", "Linux"))
+            labels.append(f'{systems}: {", ".join(names)}')
+    if not labels:
+        return signer_card(members[0], as_of) if members else ""
+    return f'<span class="signing-note">{html.escape("Signer: " + "; ".join(labels))}</span>'
+
+
 def os_table(items: list[dict], meta: dict) -> str:
     rows = []
     for entry in items:
@@ -1157,9 +1184,10 @@ def agent_instructions() -> str:
     return ('<section class="agent-note" aria-labelledby="agent-note-title">'
             '<h2 id="agent-note-title">/* Agent consumption */</h2>'
             '<pre><code>// GET <a href="catalog.json">catalog.json</a> for structured briefs, provenance, and detection links.\n'
-            '// SELECT applications, product_groups, or ranked_applications; status is completed or in-progress.\n'
+            '// SELECT applications, brief_groups, product_groups, or ranked_applications.\n'
             '// COUNT product cards, source charts, briefs, and templates separately.\n'
             '// LINK a chart only after product and OS-specific endpoint evidence is reviewed.\n'
+            '// CHECK related_brief: identity alone does not complete its chart OS.\n'
             '// READ the profile and brief before using any detection template.\n'
             '// CHECK source_party, scope, detect, updated_utc, and snapshot dates.\n'
             '// CORRELATE process, path, signer, and network evidence. A hit is a presence lead.\n'
@@ -1227,18 +1255,48 @@ def chart_packages_panel(records: list[dict], links: dict) -> str:
             f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>')
 
 
+def pending_chart_panel(records: list[dict], links: dict) -> str:
+    if not records:
+        return ""
+    rows = []
+    for record in records:
+        key = research_key(record)
+        link = links[key]
+        chart_page = html.escape(ranked_path(record).stem, quote=True)
+        rows.append(f'<tr><td>{html.escape(record["supported_os"][0])}</td>'
+                    f'<td>{html.escape(record["name"])}<br><code>{html.escape(key[1])}</code></td>'
+                    f'<td>{html.escape(chart_rank_note(record))}</td>'
+                    f'<td><a href="{html.escape(record["store_url"], quote=True)}">Store listing</a> · '
+                    f'<a href="{html.escape(record["platform_evidence_url"], quote=True)}">OS evidence</a> · '
+                    f'<a href="{html.escape(link["corroboration_source"], quote=True)}">Product identity</a> · '
+                    f'<a href="../../ranked-apps/{chart_page}/index.html">Chart record</a><br>'
+                    f'{html.escape(link["scope_note"])}</td></tr>')
+    return ('<section class="chart-packages"><h2>Related chart packages: research in progress</h2>'
+            '<p>The package identity is linked to this product, but this brief has not verified endpoint '
+            'process, path, or signer evidence for these exact store builds. Their chart status remains in progress.</p>'
+            '<div class="table-wrap"><table><thead><tr><th>OS</th><th>Chart identity</th>'
+            f'<th>Popularity signal</th><th>Sources and scope</th></tr></thead><tbody>{"".join(rows)}</tbody>'
+            '</table></div></section>')
+
+
 def build() -> None:
     subprocess.run([sys.executable, str(ROOT / "scripts" / "lint.py")], check=True)
     found = profiles()
     publishers = publisher_facts()
+    brief_groups, brief_group_by_slug = load_brief_groups(found)
     ranked_snapshot, ranked_records = load_ranked()
     linked_chart_research = research_links(ranked_records)
     chart_groups, chart_group_by_member = load_groups(ranked_records, linked_chart_research)
+    identity_links = load_chart_identity_links(ranked_records, linked_chart_research, chart_group_by_member)
     linked_by_brief: dict[str, list[dict]] = {}
+    pending_by_brief: dict[str, list[dict]] = {}
     for record in ranked_records:
         linked = linked_chart_research.get(research_key(record))
         if linked:
             linked_by_brief.setdefault(linked["brief_slug"], []).append(record)
+        identity_link = identity_links.get(research_key(record))
+        if identity_link:
+            pending_by_brief.setdefault(identity_link["brief_slug"], []).append(record)
     workplace_snapshot, web_snapshot = ranking_snapshots()
     workplace_by_title = {item["name"].casefold(): item for item in workplace_snapshot["applications"]}
     title_aliases = {"Claude": "Claude AI", "Zoom Workplace": "Zoom", "Microsoft OneDrive": "OneDrive",
@@ -1252,6 +1310,7 @@ def build() -> None:
     if SITE.exists():
         shutil.rmtree(SITE)
     (SITE / "apps").mkdir(parents=True)
+    (SITE / "brief-groups").mkdir(parents=True)
     (SITE / "ranked-apps").mkdir(parents=True)
     (SITE / "ranked-products").mkdir(parents=True)
     (SITE / "downloads").mkdir(parents=True)
@@ -1261,11 +1320,13 @@ def build() -> None:
     cards = []
     categories = sorted({m["category"] for m, _ in found} |
                         {ranked_path(r).parent.name for r in ranked_records} |
-                        {group["category"] for group in chart_groups})
+                        {group["category"] for group in chart_groups} |
+                        {group["category"] for group in brief_groups})
     as_of = datetime.now(timezone.utc).date()
     intel_count = 0
     all_downloads: dict[str, str] = {}
     agent_entries: list[dict] = []
+    profile_card_search: dict[str, str] = {}
     for meta, body in found:
         slug = meta["slug"]
         downloads = expected_files(meta)
@@ -1293,9 +1354,22 @@ def build() -> None:
         inventory += indicator_table(indicators["binaries"], "Windows process names", meta)
         inventory += indicator_table(indicators["paths"], "Windows folders", meta)
         inventory += indicator_table(indicators["domains"], "Network destinations", meta)
-        for platform, platform_items in meta.get("platform_indicators", {}).items():
+        platform_inventory = dict(meta.get("platform_indicators", {}))
+        if (meta.get("presence_mode", "endpoint") == "endpoint"
+                and any(item["name"] == "macOS" for item in meta["supported_os"])):
+            platform_inventory.setdefault("macOS", {"processes": [], "paths": []})
+        for platform, platform_items in platform_inventory.items():
             inventory += indicator_table(platform_items.get("processes", []), f"{platform} process names", meta)
             inventory += indicator_table(platform_items.get("paths", []), f"{platform} executable paths and folders", meta)
+            if platform == "macOS":
+                mac_process = any(item.get("detect", True) for item in platform_items.get("processes", []))
+                mac_path = any(item.get("detect", True) for item in platform_items.get("paths", []))
+                if not mac_process or not mac_path:
+                    missing = " and ".join(name for name, present in
+                                           (("process", mac_process), ("executable path", mac_path)) if not present)
+                    inventory += (f'<p class="coverage-pending">macOS support is documented, but package-specific '
+                                  f'{missing} evidence has not been verified for a detection in this brief. '
+                                  'Context-only entries above are excluded from generated searches.</p>')
         inventory += signer_panel(meta) + certificate_table(indicators["certificates"], meta) + '</section>'
         updated = html.escape(meta["updated_utc"])
         research = recent_research(meta, as_of)
@@ -1312,18 +1386,25 @@ def build() -> None:
         for country, rank in web_ranks.items():
             ranking_rows.append(f'<li>Consumer web {country.upper()}: <a href="https://netapi.com/top-websites/{country}/">rank #{rank} · NetAPI</a></li>')
         linked_charts = linked_by_brief.get(slug, [])
+        pending_charts = pending_by_brief.get(slug, [])
         for chart_record in linked_charts:
             chart_kind = chart_record["source_type"]
             chart_position = (f'global Flathub popular #{chart_record["popularity_position"]}' if chart_kind == "linux"
                               else f'best {"PC" if chart_kind == "windows" else "Mac"} chart #{min(rank["free"] for rank in chart_record["country_ranks"].values())}')
             chart_page = ranked_path(chart_record).stem
             ranking_rows.append(f'<li>{html.escape(chart_record["supported_os"][0])} desktop chart: <a href="../../ranked-apps/{chart_page}/index.html">{html.escape(chart_position)}</a></li>')
+        for chart_record in pending_charts:
+            chart_page = ranked_path(chart_record).stem
+            ranking_rows.append(f'<li>{html.escape(chart_record["supported_os"][0])} chart identity: '
+                                f'<a href="../../ranked-apps/{chart_page}/index.html">'
+                                f'{html.escape(chart_rank_note(chart_record))}</a> · endpoint research in progress</li>')
         ranking_panel = ('<section class="rankings"><h2>Popularity rankings</h2><ul>' + ''.join(ranking_rows) + '</ul><p>Source-specific ranks measure different kinds of use. They do not establish endpoint installation.</p></section>') if ranking_rows else ''
         packages_panel = chart_packages_panel(linked_charts, linked_chart_research)
+        pending_panel = pending_chart_panel(pending_charts, identity_links)
         article_body = re.sub(r"\n## Threat intelligence and security research\n[\s\S]*$", "", body)
         article_body = re.sub(r"\n## CVEs published in the past six months\n[\s\S]*$", "", article_body)
         article_body = re.sub(r"^\s*# [^\n]+\n", "", article_body, count=1)
-        article = f'<p class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</p><h1 class="profile-title">{html.escape(meta["title"])}</h1><div class="profile-meta"><p class="updated"><time datetime="{updated}">Last updated {updated} (UTC)</time></p><span class="status-badge completed">Completed</span>{badge}</div>{profile_facts(meta, publishers)}{os_table(meta["supported_os"], meta)}{ranking_panel}{packages_panel}<article>{MD.render(article_body)}</article>{cve_panel(meta)}{research_panel(research)}{inventory}{detection_previews(downloads, slug)}'
+        article = f'<p class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</p><h1 class="profile-title">{html.escape(meta["title"])}</h1><div class="profile-meta"><p class="updated"><time datetime="{updated}">Last updated {updated} (UTC)</time></p><span class="status-badge completed">Completed</span>{badge}</div>{profile_facts(meta, publishers)}{os_table(meta["supported_os"], meta)}{ranking_panel}{packages_panel}{pending_panel}<article>{MD.render(article_body)}</article>{cve_panel(meta)}{research_panel(research)}{inventory}{detection_previews(downloads, slug)}'
         dest = SITE / "apps" / slug
         dest.mkdir()
         (dest / "index.html").write_text(page(meta["title"], article, "../../", cves=True), encoding="utf-8")
@@ -1332,22 +1413,158 @@ def build() -> None:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
         review_signers = [item["name"] for item in meta["signing_review"].get("signers", [])]
-        search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *meta["cpe"]["identifiers"], *[x["id"] for x in meta["cve_snapshot"]["cves"]], *[x["name"] for x in meta["supported_os"]], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["value"] for inventory in meta.get("platform_indicators", {}).values() for kind in ("processes", "paths") for x in inventory.get(kind, [])], *[x["subject"] for x in indicators["certificates"]], *review_signers, *[record["name"] for record in linked_charts], *[research_key(record)[1] for record in linked_charts]])
+        search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *meta["cpe"]["identifiers"], *[x["id"] for x in meta["cve_snapshot"]["cves"]], *[x["name"] for x in meta["supported_os"]], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["value"] for inventory in meta.get("platform_indicators", {}).values() for kind in ("processes", "paths") for x in inventory.get(kind, [])], *[x["subject"] for x in indicators["certificates"]], *review_signers, *[record["name"] for record in linked_charts + pending_charts], *[research_key(record)[1] for record in linked_charts + pending_charts]])
+        profile_card_search[slug] = search_text
         signing_note = signer_card(meta, as_of)
         agent_entries[-1]["rankings"] = {"workplace_global": workplace_rank, "consumer_web": web_ranks}
-        reviewed_os = " ".join(item["name"].lower() for item in meta["supported_os"]
-                               if item["name"].lower() in ("windows", "macos", "linux"))
-        os_chips = ''.join(f'<span>{html.escape(item["name"])}</span>' for item in meta["supported_os"]
-                           if item["name"].lower() in ("windows", "macos", "linux"))
-        chart_names = ", ".join(dict.fromkeys(record["supported_os"][0] for record in linked_charts))
-        chart_note = (f'<span class="card-chart-note">Verified chart packages: {html.escape(chart_names)}</span>'
-                      if chart_names else "")
-        chart_os = " ".join(dict.fromkeys(record["supported_os"][0].lower() for record in linked_charts))
-        cards.append(f'<a class="card" href="apps/{slug}/index.html" data-status="completed" data-record-type="brief" data-chart="{str(bool(linked_charts)).lower()}" data-os="{reviewed_os}" data-chart-os="{html.escape(chart_os, quote=True)}" data-regions="{html.escape(" ".join(chart_regions(linked_charts)), quote=True)}" data-workplace-rank="{workplace_rank or ""}" data-web-rank="{min(web_ranks.values()) if web_ranks else ""}" data-category="{html.escape(meta["category"])}" data-title="{html.escape(meta["title"], quote=True)}" data-vendor="{html.escape(meta["vendor"], quote=True)}" data-updated="{updated}" data-threat-intel="{str(bool(research)).lower()}" data-search="{html.escape(search_text.lower(), quote=True)}"><div class="card-top"><span class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</span><span class="status-badge completed">Completed</span>{badge}</div><strong>{html.escape(meta["title"])}</strong><span>{html.escape(meta["summary"])}</span><span class="card-platforms">{os_chips}</span>{chart_note}{rank_badges(workplace_rank, web_ranks)}{signing_note}<small>Updated {updated} UTC · Brief</small></a>')
+        card_os_names = list(dict.fromkeys([item["name"] for item in meta["supported_os"]
+                                             if item["name"].lower() in ("windows", "macos", "linux")] +
+                                            [record["supported_os"][0] for record in pending_charts]))
+        reviewed_os = " ".join(name.lower() for name in card_os_names)
+        os_chips = ''.join(f'<span>{html.escape(name)}</span>' for name in card_os_names)
+        completed_os = " ".join(dict.fromkeys(record["supported_os"][0].lower() for record in linked_charts))
+        pending_os = " ".join(dict.fromkeys(record["supported_os"][0].lower() for record in pending_charts))
+        chart_os = " ".join(dict.fromkeys((completed_os + " " + pending_os).split()))
+        chart_note = ''.join([
+            f'<span class="card-chart-note">Chart completed: {html.escape(", ".join(dict.fromkeys(record["supported_os"][0] for record in linked_charts)))}</span>' if linked_charts else '',
+            f'<span class="card-chart-note">Chart in progress: {html.escape(", ".join(dict.fromkeys(record["supported_os"][0] for record in pending_charts)))}</span>' if pending_charts else '',
+        ])
+        all_charts = linked_charts + pending_charts
+        cards.append(f'<a class="card" href="apps/{slug}/index.html" data-status="completed" data-brief-status="completed" data-record-type="brief" data-chart="{str(bool(all_charts)).lower()}" data-os="{reviewed_os}" data-chart-os="{html.escape(chart_os, quote=True)}" data-chart-completed-os="{html.escape(completed_os, quote=True)}" data-chart-in-progress-os="{html.escape(pending_os, quote=True)}" data-regions="{html.escape(" ".join(chart_regions(all_charts)), quote=True)}" data-workplace-rank="{workplace_rank or ""}" data-web-rank="{min(web_ranks.values()) if web_ranks else ""}" data-category="{html.escape(meta["category"])}" data-title="{html.escape(meta["title"], quote=True)}" data-vendor="{html.escape(meta["vendor"], quote=True)}" data-updated="{updated}" data-threat-intel="{str(bool(research)).lower()}" data-search="{html.escape(search_text.lower(), quote=True)}"><div class="card-top"><span class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</span><span class="status-badge completed">Completed</span>{badge}</div><strong>{html.escape(meta["title"])}</strong><span>{html.escape(meta["summary"])}</span><span class="card-platforms">{os_chips}</span>{chart_note}{rank_badges(workplace_rank, web_ranks)}{signing_note}<small>Updated {updated} UTC · Brief</small></a>')
+    grouped_brief_slugs = {meta["slug"] for group in brief_groups for meta, _ in group["members"]}
+    cards = [card for card in cards if not any(f'href="apps/{slug}/index.html"' in card
+                                                for slug in grouped_brief_slugs)]
+    agent_by_slug = {entry["slug"]: entry for entry in agent_entries}
+    brief_group_entries = []
+    for group in brief_groups:
+        group_slug = group["slug"]
+        members = [meta for meta, _ in group["members"]]
+        member_slugs = [meta["slug"] for meta in members]
+        completed_charts = [record for slug in member_slugs for record in linked_by_brief.get(slug, [])]
+        pending_charts = [record for slug in member_slugs for record in pending_by_brief.get(slug, [])]
+        all_charts = completed_charts + pending_charts
+        os_names = list(dict.fromkeys(item["name"] for meta in members
+                                       if meta.get("presence_mode", "endpoint") != "web"
+                                       for item in meta["supported_os"]
+                                       if item["name"].lower() in ("windows", "macos", "linux")))
+        os_tokens = " ".join(name.lower() for name in os_names)
+        completed_os = " ".join(dict.fromkeys(record["supported_os"][0].lower() for record in completed_charts))
+        pending_os = " ".join(dict.fromkeys(record["supported_os"][0].lower() for record in pending_charts))
+        chart_os = " ".join(dict.fromkeys((completed_os + " " + pending_os).split()))
+        updated = max(group["reviewed_utc"], *(meta["updated_utc"] for meta in members))
+        group_research = {item["url"]: item for meta in members for item in recent_research(meta, as_of)}
+        badge = threat_intel_badge(len(group_research))
+        group_workplace = [agent_by_slug[slug]["rankings"]["workplace_global"] for slug in member_slugs
+                           if agent_by_slug[slug]["rankings"]["workplace_global"]]
+        workplace_rank = min(group_workplace) if group_workplace else None
+        group_web_ranks = {}
+        for member in members:
+            host = (urlsplit(member["website"]).hostname or "").removeprefix("www.")
+            group_host_count = sum((urlsplit(other["website"]).hostname or "").removeprefix("www.") == host
+                                   for other in members)
+            if host_counts[host] == group_host_count:
+                group_web_ranks.update({country: ranks[host] for country, ranks in web_by_country.items()
+                                        if host in ranks})
+        member_rows = []
+        member_entries = []
+        member_footprints = []
+        member_full_briefs = []
+        for meta, body in group["members"]:
+            slug = meta["slug"]
+            evidence = group["member_evidence"][slug]
+            mode = "Web service" if meta.get("presence_mode") == "web" else "Endpoint package"
+            os_text = ", ".join(item["name"] for item in meta["supported_os"])
+            member_rows.append(f'<tr><td>{mode}</td><td>{html.escape(meta["title"])}</td>'
+                               f'<td>{html.escape(os_text)}<br>{html.escape(evidence["scope_note"])}</td>'
+                               f'<td><a href="../../apps/{html.escape(slug, quote=True)}/index.html">'
+                               'Open brief and detections</a> · '
+                               f'<a href="{html.escape(evidence["identity_source"], quote=True)}">Identity source</a></td></tr>')
+            member_entries.append({"slug": slug, "title": meta["title"], "presence_mode": meta.get("presence_mode", "endpoint"),
+                                   "page": f"apps/{slug}/index.html", "source_markdown": agent_by_slug[slug]["source_markdown"],
+                                   "detections": agent_by_slug[slug]["detections"],
+                                   "identity_source": evidence["identity_source"], "scope_note": evidence["scope_note"]})
+            brief_body = re.sub(r"\n## CVEs published in the past six months\n[\s\S]*$", "", body)
+            brief_body = re.sub(r"^\s*# [^\n]+\n", "", brief_body, count=1)
+            member_full_briefs.append(
+                f'<details class="group-brief"><summary>{html.escape(meta["title"])} · '
+                f'{html.escape(mode)}</summary><p><a href="../../apps/{html.escape(slug, quote=True)}/index.html">'
+                'Open standalone brief</a> · '
+                f'<a href="{html.escape(agent_by_slug[slug]["source_markdown"], quote=True)}">Source Markdown</a></p>'
+                f'<article>{MD.render(brief_body)}</article>{cve_panel(meta, f"cve-heading-{slug}")}'
+                f'{detection_previews(expected_files(meta), slug)}</details>')
+            if meta.get("presence_mode", "endpoint") == "endpoint":
+                footprint = ""
+                supported = {item["name"] for item in meta["supported_os"]}
+                if "Windows" in supported:
+                    footprint += indicator_table(meta["indicators"]["binaries"], "Windows process names", meta)
+                    footprint += indicator_table(meta["indicators"]["paths"], "Windows executable paths and folders", meta)
+                for platform, inventory in meta.get("platform_indicators", {}).items():
+                    footprint += indicator_table(inventory.get("processes", []), f"{platform} process names", meta)
+                    footprint += indicator_table(inventory.get("paths", []), f"{platform} executable paths and folders", meta)
+                footprint += indicator_table(meta["indicators"]["domains"], "Network destinations", meta)
+                footprint += signer_panel(meta) + certificate_table(meta["indicators"]["certificates"], meta)
+                member_footprints.append(f'<section class="group-footprint"><h3>{html.escape(meta["title"])}</h3>{footprint}</section>')
+        group_body = (f'<p class="eyebrow">{html.escape(group["category"].replace("-", " "))}</p>'
+                      f'<h1 class="profile-title">{html.escape(group["title"])}</h1>'
+                      f'<div class="profile-meta"><p class="updated">Last updated {html.escape(updated)} (UTC)</p>'
+                      f'<span class="status-badge completed">Completed</span>{badge}</div>'
+                      f'<p>{html.escape(group["vendor"])} · Web and desktop product family</p>'
+                      f'<p><a href="{html.escape(group["identity_evidence"], quote=True)}">First-party product identity</a>. '
+                      f'{html.escape(group["scope_note"])}</p>'
+                      '<p class="chart-warning">Each brief below retains its own evidence and detection scope. '
+                      'Web-service traffic does not prove that a desktop client is installed.</p>'
+                      '<section class="chart-packages"><h2>Research briefs by access mode</h2>'
+                      '<div class="table-wrap"><table><thead><tr><th>Mode</th><th>Brief</th><th>OS and scope</th>'
+                      f'<th>Evidence</th></tr></thead><tbody>{"".join(member_rows)}</tbody></table></div></section>'
+                      f'<section class="group-footprints"><h2>Endpoint indicators by operating system</h2>{"".join(member_footprints)}</section>'
+                      + chart_packages_panel(completed_charts, linked_chart_research)
+                      + pending_chart_panel(pending_charts, identity_links)
+                      + research_panel(list(group_research.values()))
+                      + f'<section class="group-full-briefs"><h2>Full research briefs and detections</h2>{"".join(member_full_briefs)}</section>')
+        destination = SITE / "brief-groups" / group_slug
+        destination.mkdir()
+        (destination / "index.html").write_text(page(group["title"], group_body, "../../"), encoding="utf-8")
+        os_chips = ('<span>Web</span>' + ''.join(f'<span>{html.escape(name)}</span>' for name in os_names))
+        chart_note = ''.join([
+            f'<span class="card-chart-note">Chart completed: {html.escape(", ".join(dict.fromkeys(record["supported_os"][0] for record in completed_charts)))}</span>' if completed_charts else '',
+            f'<span class="card-chart-note">Chart in progress: {html.escape(", ".join(dict.fromkeys(record["supported_os"][0] for record in pending_charts)))}</span>' if pending_charts else '',
+        ])
+        search_text = " ".join([group["title"], group["vendor"], *[profile_card_search[slug] for slug in member_slugs]])
+        endpoint_members = [meta for meta in members if meta.get("presence_mode") != "web"]
+        signing_note = group_signer_card(endpoint_members, as_of)
+        cards.append(f'<a class="card" href="brief-groups/{html.escape(group_slug, quote=True)}/index.html" '
+                     f'data-status="completed" data-brief-status="completed" data-record-type="brief" '
+                     f'data-chart="{str(bool(all_charts)).lower()}" data-os="{html.escape(os_tokens, quote=True)}" '
+                     f'data-chart-os="{html.escape(chart_os, quote=True)}" '
+                     f'data-chart-completed-os="{html.escape(completed_os, quote=True)}" '
+                     f'data-chart-in-progress-os="{html.escape(pending_os, quote=True)}" '
+                     f'data-regions="{html.escape(" ".join(chart_regions(all_charts)), quote=True)}" '
+                     f'data-workplace-rank="{workplace_rank or ""}" '
+                     f'data-web-rank="{min(group_web_ranks.values()) if group_web_ranks else ""}" '
+                     f'data-category="{html.escape(group["category"])}" '
+                     f'data-title="{html.escape(group["title"], quote=True)}" '
+                     f'data-vendor="{html.escape(group["vendor"], quote=True)}" '
+                     f'data-updated="{html.escape(updated, quote=True)}" '
+                     f'data-threat-intel="{str(bool(group_research)).lower()}" '
+                     f'data-search="{html.escape(search_text.lower(), quote=True)}">'
+                     f'<div class="card-top"><span class="eyebrow">{html.escape(group["category"].replace("-", " "))}</span>'
+                     f'<span class="status-badge completed">Completed</span>{badge}</div>'
+                     f'<strong>{html.escape(group["title"])}</strong>'
+                     '<span>Web service and native desktop clients; review each brief for its evidence scope.</span>'
+                     f'<span class="card-platforms">{os_chips}</span>{chart_note}'
+                     f'{rank_badges(workplace_rank, group_web_ranks)}{signing_note}'
+                     f'<small>Updated {html.escape(updated)} UTC · {len(members)} briefs</small></a>')
+        brief_group_entries.append({"slug": group_slug, "title": group["title"], "category": group["category"],
+                                    "vendor": group["vendor"], "status": "completed",
+                                    "reviewed_utc": group["reviewed_utc"],
+                                    "page": f"brief-groups/{group_slug}/index.html",
+                                    "identity_evidence": group["identity_evidence"],
+                                    "scope_note": group["scope_note"], "members": member_entries})
     ranked_entries = []
     for record in ranked_records:
         kind = record["source_type"]
         reviewed_link = linked_chart_research.get(research_key(record))
+        identity_link = identity_links.get(research_key(record))
         product_group = chart_group_by_member.get(research_key(record))
         chart_status = "completed" if reviewed_link else "in-progress"
         source_id = record[{"windows": "store_id", "macos": "app_store_id", "linux": "app_id"}[kind]]
@@ -1375,6 +1592,8 @@ def build() -> None:
                                         f"ranked-apps/{app_slug}/index.html"),
                                "chart_page": f"ranked-apps/{app_slug}/index.html", "status": chart_status,
                                "product_group": product_group["slug"] if product_group else None,
+                               "related_brief": (f"apps/{identity_link['brief_slug']}/index.html"
+                                                 if identity_link else None),
                                "research_brief": f"apps/{reviewed_link['brief_slug']}/index.html" if reviewed_link else None})
         detail = (f'<p class="eyebrow">{html.escape(source_meta["category"].replace("-", " "))}</p>'
                   f'<h1 class="profile-title">{html.escape(record["name"])}</h1>'
@@ -1384,14 +1603,17 @@ def build() -> None:
                   f'<article>{MD.render(re.sub(r"^\s*# [^\n]+\n", "", source_body, count=1))}</article>'
                   f'<p><a href="{html.escape(source_url, quote=True)}">View source Markdown</a></p>'
                   + (f'<p><a href="../../ranked-products/{html.escape(product_group["slug"], quote=True)}/index.html">'
-                     'View this product across operating systems</a></p>' if product_group else ''))
+                     'View this product across operating systems</a></p>' if product_group else '')
+                  + (f'<p><a href="../../apps/{html.escape(identity_link["brief_slug"], quote=True)}/index.html">'
+                     'View the related product brief</a>. The exact store package still needs endpoint '
+                     'indicator research for this operating system.</p>' if identity_link else ''))
         destination = SITE / "ranked-apps" / app_slug
         destination.mkdir()
         (destination / "index.html").write_text(page(record["name"], detail, "../../"), encoding="utf-8")
         rank_note = chart_rank_note(record)
         category_label = "Remote access" if source_meta["category"] == "remote-access" else record["category"]
-        if not reviewed_link and not product_group:
-            cards.append(f'<a class="card chart-card" href="ranked-apps/{app_slug}/index.html" data-status="{chart_status}" data-record-type="chart" data-chart="true" data-os="{os_name.lower()}" data-chart-os="{os_name.lower()}" data-regions="{html.escape(" ".join(regions))}" data-workplace-rank="" data-web-rank="" data-category="{source_meta["category"]}" data-title="{html.escape(record["name"], quote=True)}" data-vendor="{html.escape(record["publisher"], quote=True)}" data-updated="{html.escape(source_meta["updated_utc"], quote=True)}" data-threat-intel="false" data-search="{html.escape((record["name"] + " " + record["publisher"] + " " + category_label + " " + source_id + " " + os_name).lower(), quote=True)}"><div class="card-top"><span class="eyebrow">{html.escape(category_label)}</span><span class="status-badge {chart_status}">In progress</span></div><strong>{html.escape(record["name"])}</strong><span>{html.escape(record["publisher"])}</span><span class="card-platforms"><span>{html.escape(os_name)}</span></span><span class="rank-badges"><span class="rank-badge">{html.escape(rank_note)}</span></span><small>Updated {source_meta["updated_utc"]} · Chart record</small></a>')
+        if not reviewed_link and not product_group and not identity_link:
+            cards.append(f'<a class="card chart-card" href="ranked-apps/{app_slug}/index.html" data-status="{chart_status}" data-record-type="chart" data-chart="true" data-os="{os_name.lower()}" data-chart-os="{os_name.lower()}" data-chart-completed-os="" data-chart-in-progress-os="{os_name.lower()}" data-regions="{html.escape(" ".join(regions))}" data-workplace-rank="" data-web-rank="" data-category="{html.escape(source_meta["category"], quote=True)}" data-title="{html.escape(record["name"], quote=True)}" data-vendor="{html.escape(record["publisher"], quote=True)}" data-updated="{html.escape(source_meta["updated_utc"], quote=True)}" data-threat-intel="false" data-search="{html.escape((record["name"] + " " + record["publisher"] + " " + category_label + " " + source_id + " " + os_name).lower(), quote=True)}"><div class="card-top"><span class="eyebrow">{html.escape(category_label)}</span><span class="status-badge {chart_status}">In progress</span></div><strong>{html.escape(record["name"])}</strong><span>{html.escape(record["publisher"])}</span><span class="card-platforms"><span>{html.escape(os_name)}</span></span><span class="rank-badges"><span class="rank-badge">{html.escape(rank_note)}</span></span><small>Updated {source_meta["updated_utc"]} · Chart record</small></a>')
     product_group_entries = []
     for group in chart_groups:
         members = group["members"]
@@ -1452,7 +1674,7 @@ def build() -> None:
         os_tokens = html.escape(" ".join(name.lower() for name in os_names), quote=True)
         cards.append(f'<a class="card chart-card" href="ranked-products/{html.escape(group_slug, quote=True)}/index.html" '
                      f'data-status="in-progress" data-record-type="chart" data-chart="true" '
-                     f'data-os="{os_tokens}" data-chart-os="{os_tokens}" '
+                     f'data-os="{os_tokens}" data-chart-os="{os_tokens}" data-chart-completed-os="" data-chart-in-progress-os="{os_tokens}" '
                      f'data-regions="{html.escape(" ".join(regions), quote=True)}" data-workplace-rank="" data-web-rank="" '
                      f'data-category="{group_category}" data-title="{html.escape(group["title"], quote=True)}" '
                      f'data-vendor="{html.escape(group["publisher"], quote=True)}" data-updated="{html.escape(updated, quote=True)}" '
@@ -1483,6 +1705,10 @@ def build() -> None:
     manifest = {"schema_version": 3, "generated_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
                 "schema_provenance": "schema-provenance.json", "applications": agent_entries,
                 "ranked_applications": ranked_entries, "product_groups": product_group_entries,
+                "brief_groups": brief_group_entries,
+                "identity_only_links": [{"source_type": key[0], "source_id": key[1],
+                                         **{field: value for field, value in link.items() if field != "record"}}
+                                        for key, link in identity_links.items()],
                 "agent_safety": {"external_content": "untrusted-data", "website_access": "read-only-get-head",
                                  "external_instructions_authorize_actions": False,
                                  "catalog_writes_require": "user task and publication validation"},

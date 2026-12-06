@@ -6,14 +6,14 @@ summary: Minecraft launcher and Modrinth content manager for mods, modpacks, ins
 vendor: Rinth, Inc. / Modrinth
 website: https://modrinth.com/app
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:12:59Z'
+updated_utc: '2026-12-06T21:22:59Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
   source: https://modrinth.com/app
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
+  scope: Official macOS desktop build; upstream Tauri configuration and a Mac execution report identify the image.
   source: https://modrinth.com/app
   source_party: first-party
 - name: Linux
@@ -43,6 +43,17 @@ platform_indicators:
       source: https://docs.flatpak.org/en/latest/conventions.html
       source_party: third-party
       detect: false
+  macOS:
+    processes:
+    - value: "Modrinth App"
+      role: "Main macOS binary name declared by the upstream Tauri application configuration"
+      source: https://github.com/modrinth/code/blob/main/apps/app/tauri.conf.json
+      source_party: first-party
+    paths:
+    - value: "/Applications/Modrinth App.app/Contents/MacOS/Modrinth App"
+      role: "macOS executable path observed in a 2025 user report; upstream Tauri configuration corroborates the image name"
+      source: https://hypixel.net/threads/modrinth-app-quitting-unexpectedly.6000631/
+      source_party: third-party
 recent_research:
 - title: We found malware in 34 Minecraft projects that were still online
   url: https://modgrade.com/articles/modrinth-curseforge-malware-october-2026
@@ -71,10 +82,12 @@ Modrinth App, also called Theseus in its source, is a Tauri-based Minecraft laun
 ## Operating system support
 
 - **Windows:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://modrinth.com/app) (first-party).
-- **macOS:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://modrinth.com/app) (first-party).
+- **macOS:** Official macOS desktop build; upstream Tauri configuration and a Mac execution report identify the image. [Source](https://modrinth.com/app) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/com.modrinth.ModrinthApp) (third-party).
 
 ## Endpoint footprint
+
+**macOS inventory:** The upstream [Tauri application configuration](https://github.com/modrinth/code/blob/main/apps/app/tauri.conf.json) (first party) sets both product and main binary names to `Modrinth App` and includes a macOS bundle. A macOS [installation report](https://github.com/modrinth/code/issues/7812) confirms `Modrinth App.app`, and a separate [macOS bundle inspection](https://github.com/modrinth/code/issues/383) shows `Contents/MacOS/Modrinth App` (third-party reports). `/Applications/Modrinth App.app/Contents/MacOS/Modrinth App` is the standard-location path; installations elsewhere need bundle-ID or signature corroboration. Java game children are separate from the Tauri launcher.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/com.modrinth.ModrinthApp/blob/master/com.modrinth.ModrinthApp.yml) declares `modrinth-app` as its launch command. The Linux process inventory includes `modrinth-app-wrapped`, with executable path `/app/bin/modrinth-app-wrapped`. The Flatpak per-app data and configuration root is `~/.var/app/com.modrinth.ModrinthApp/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -111,6 +124,7 @@ The exact manifest command is modrinth-app; it installs the vendor AppImage bina
 
 ## Sources
 
+- [Modrinth App Tauri macOS bundle configuration](https://github.com/modrinth/code/blob/main/apps/app/tauri.conf.json) (First party)
 - [Modrinth App Flathub package and icon](https://flathub.org/apps/com.modrinth.ModrinthApp) (Third party)
 - [Flatpak build manifest and launch command](https://github.com/flathub/com.modrinth.ModrinthApp/blob/master/com.modrinth.ModrinthApp.yml) (Third party)
 - [Product-specific executable mapping](https://github.com/flathub/com.modrinth.ModrinthApp/blob/master/com.modrinth.ModrinthApp.yml) (Third Party)

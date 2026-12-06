@@ -1,0 +1,24 @@
+title: SentinelOne Singularity Endpoint macOS Process Presence
+id: 210092fc-efd8-5b88-9eaf-7c23746119a9
+description: Finds macOS processes associated with SentinelOne Singularity Endpoint;
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://community.fortinet.com/fortidlp-66/technical-tip-common-security-and-it-tool-exclusions-200902
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /SentinelAgent
+    - /sentineld
+    - /sentineld_helper
+    - /sentineld_shell
+  condition: selection

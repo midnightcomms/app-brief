@@ -7,14 +7,14 @@ summary: Self-hosted GameStream-compatible host for remote desktop and game stre
 vendor: LizardByte / SunshineStream
 website: https://app.lizardbyte.dev/Sunshine/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:05:38Z'
+updated_utc: '2026-12-06T21:22:09Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://app.lizardbyte.dev/Sunshine/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Experimental Mac desktop package; a DMG app image is documented below.
   source: https://app.lizardbyte.dev/Sunshine/
   source_party: first-party
 - name: Linux
@@ -43,6 +43,17 @@ platform_indicators:
       source: https://docs.flatpak.org/en/latest/conventions.html
       source_party: third-party
       detect: false
+  macOS:
+    processes:
+    - value: Sunshine
+      role: Mac streaming-host executable observed in a project issue for DMG package
+      source: https://github.com/LizardByte/Sunshine/issues/5259
+      source_party: third-party
+    paths:
+    - value: /Applications/Sunshine.app/Contents/MacOS/Sunshine
+      role: Mac streaming-host app executable in project-specific issue report
+      source: https://github.com/LizardByte/Sunshine/issues/5259
+      source_party: third-party
 recent_research:
 - title: Untrusted GUI modules can execute with Sunshine's Linux capabilities
   url: https://github.com/SunshineStream/Sunshine/security/advisories/GHSA-fp6g-27w5-489j
@@ -93,6 +104,8 @@ Sunshine runs on the host computer and streams the host display, audio and launc
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/dev.lizardbyte.app.Sunshine) (third-party).
 
 ## Endpoint footprint
+
+The [Sunshine project installation guide](https://github.com/LizardByte/Sunshine/blob/master/docs/getting_started.md) describes a macOS `Sunshine.app` package under Applications (first-party). A [DMG issue report](https://github.com/LizardByte/Sunshine/issues/5259) records the executable `/Applications/Sunshine.app/Contents/MacOS/Sunshine` on an Apple Silicon Mac (third-party product report; reviewed 2026-12-06T21:22:09Z). The Mac package and app image are separate from the Linux Flatpak's lowercase `/app/bin/sunshine`; macOS features and package paths vary by release.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/dev.lizardbyte.app.Sunshine/blob/master/dev.lizardbyte.app.Sunshine.yml) declares `sunshine` as its launch command. The Linux process inventory includes `sunshine`, with executable path `/app/bin/sunshine`. The Flatpak per-app data and configuration root is `~/.var/app/dev.lizardbyte.app.Sunshine/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

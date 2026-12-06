@@ -7,14 +7,14 @@ summary: Open-source web browser and application platform with extensions, profi
 vendor: The Chromium Authors
 website: https://www.chromium.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T19:18:02Z'
+updated_utc: '2026-12-06T21:22:09Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://www.chromium.org/getting-involved/download-chromium/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official desktop build; the Mac process and Applications-path evidence is listed below.
   source: https://www.chromium.org/getting-involved/download-chromium/
   source_party: first-party
 - name: Linux
@@ -43,6 +43,17 @@ platform_indicators:
       source: https://docs.flatpak.org/en/latest/conventions.html
       source_party: third-party
       detect: false
+  macOS:
+    processes:
+    - value: Chromium
+      role: Chromium project macOS desktop browser process
+      source: https://www.chromium.org/developers/how-tos/run-chromium-with-flags/
+      source_party: first-party
+    paths:
+    - value: /Applications/Chromium.app/Contents/MacOS/Chromium
+      role: Mac application executable at the project-documented Applications location
+      source: https://www.chromium.org/developers/how-tos/run-chromium-with-flags/
+      source_party: first-party
 recent_research:
 - title: Google warns of new Chrome zero-day bug exploited in attacks
   url: https://www.bleepingcomputer.com/news/security/google-patches-seventh-chrome-zero-day-exploited-in-attacks-this-year/
@@ -68,6 +79,8 @@ Chromium renders web content in a multiprocess browser architecture and supports
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.chromium.Chromium) (third-party).
 
 ## Endpoint footprint
+
+The [Chromium project's macOS launch example](https://www.chromium.org/developers/how-tos/run-chromium-with-flags/) identifies `/Applications/Chromium.app/Contents/MacOS/Chromium`. This is first-party evidence for the macOS browser image at that installation location (reviewed 2026-12-06T21:22:09Z). Other build, user, or package locations can differ; check the bundle identifier and observed full path before attribution.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/org.chromium.Chromium/blob/master/org.chromium.Chromium.yaml) declares `chromium` as its launch command. The Linux process inventory includes `chrome`, with executable path `/app/chromium/chrome`. The Flatpak per-app data and configuration root is `~/.var/app/org.chromium.Chromium/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

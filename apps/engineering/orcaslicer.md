@@ -6,14 +6,14 @@ summary: FDM 3D-print slicer for preparing, previewing, and sending printer jobs
 vendor: OrcaSlicer Contributors
 website: https://www.orcaslicer.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T19:54:41Z'
+updated_utc: '2026-12-06T21:22:09Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://www.orcaslicer.com/download/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official Mac build; app executable and observed Applications path are listed below.
   source: https://www.orcaslicer.com/download/
   source_party: first-party
 - name: Linux
@@ -42,6 +42,17 @@ platform_indicators:
       source: https://docs.flatpak.org/en/latest/conventions.html
       source_party: third-party
       detect: false
+  macOS:
+    processes:
+    - value: OrcaSlicer
+      role: OrcaSlicer Mac application executable built by the project
+      source: https://github.com/OrcaSlicer/OrcaSlicer/blob/main/build_release_macos.sh
+      source_party: first-party
+    paths:
+    - value: /Applications/OrcaSlicer.app/Contents/MacOS/OrcaSlicer
+      role: Mac slicer image observed in a project-specific crash report
+      source: https://github.com/OrcaSlicer/OrcaSlicer/issues/12276
+      source_party: third-party
 recent_research:
 - title: V2.5.1 - OrcaSlicer Wiki
   url: https://www.orcaslicer.com/wiki/releases/release_2_5_1
@@ -68,6 +79,8 @@ OrcaSlicer imports model and project files, creates printer and filament profile
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/com.orcaslicer.OrcaSlicer) (third-party).
 
 ## Endpoint footprint
+
+The [OrcaSlicer macOS release script](https://github.com/OrcaSlicer/OrcaSlicer/blob/main/build_release_macos.sh) builds `OrcaSlicer.app/Contents/MacOS/OrcaSlicer` (first-party). A [project issue crash report](https://github.com/OrcaSlicer/OrcaSlicer/issues/12276) records that image at `/Applications/OrcaSlicer.app/Contents/MacOS/OrcaSlicer` (third-party product observation; reviewed 2026-12-06T21:22:09Z). This is the official Mac app bundle, separate from the Linux Flatpak executable; user-moved bundles require a different full path.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/com.orcaslicer.OrcaSlicer/blob/master/com.orcaslicer.OrcaSlicer.yml) declares `entrypoint` as its launch command. The Linux process inventory includes `orca-slicer`, with executable path `/app/bin/orca-slicer`. The Flatpak per-app data and configuration root is `~/.var/app/com.orcaslicer.OrcaSlicer/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

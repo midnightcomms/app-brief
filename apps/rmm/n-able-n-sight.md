@@ -6,7 +6,7 @@ summary: Cloud RMM with Windows, Mac, and Linux monitoring agents and remote tas
 vendor: N-able
 website: https://www.n-able.com/products/n-sight-rmm
 updated: '2026-12-06'
-updated_utc: '2026-12-06T02:20:00Z'
+updated_utc: '2026-12-06T21:15:27Z'
 supported_os:
 - name: Windows
   scope: Installed endpoint agent; feature support varies by edition and release.
@@ -45,6 +45,23 @@ indicators:
     valid_to: '2027-04-13'
     source: https://lolrmm.io/api/rmm_tools.json
     source_party: third-party
+platform_indicators:
+  macOS:
+    processes:
+    - value: rmmagentd
+      role: N-sight macOS monitoring agent daemon documented by N-able
+      source: https://documentation.n-able.com/remote-management/userguide/Content/manual_installation_mac_agent.htm
+      source_party: first-party
+    paths:
+    - value: /usr/local/rmmagent/rmmagentd
+      role: N-sight macOS monitoring agent executable used in vendor registration instructions
+      source: https://documentation.n-able.com/remote-management/userguide/Content/manual_installation_mac_agent.htm
+      source_party: first-party
+    - value: /usr/local/rmmagent/
+      role: N-sight Mac Agent installation directory; context only
+      source: https://documentation.n-able.com/remote-management/userguide/Content/install_mac_agent_access.htm
+      source_party: first-party
+      detect: false
 recent_research: []
 ---
 
@@ -59,6 +76,8 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 N-sight agents send device details, hardware and software assets, check results, and scheduled task results to the cloud service. The product combines monitoring with patch, automation, and Take Control integration; Take Control binaries are a separate component. [Product information](https://www.n-able.com/products/n-sight-rmm).
 
 ## Endpoint footprint
+
+N-able's [N-sight Mac Agent installation instructions](https://documentation.n-able.com/remote-management/userguide/Content/manual_installation_mac_agent.htm) explicitly run `/usr/local/rmmagent/rmmagentd` for registration. Its [macOS privacy-permission guide](https://documentation.n-able.com/remote-management/userguide/Content/install_mac_agent_access.htm) selects the same daemon from `/usr/local/rmmagent/`. The filename and full path are first-party evidence scoped to the N-sight Mac Agent (reviewed 2026-12-06T21:15:27Z); do not confuse this agent with the separate N-central Mac Agent or optional Take Control component.
 
 N-able documents winagent.exe and both Program Files installation variants in its Windows Agent FAQ. A winagent.exe hit should be paired with service ImagePath, tenant configuration, and code-signing evidence.
 

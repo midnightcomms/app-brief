@@ -1,0 +1,21 @@
+title: Rufin macOS Process Presence
+id: 2b7d7c9d-be1c-5116-bc6e-8e07b8b9e1c1
+description: Finds macOS processes associated with Rufin; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/rufin-app/rufin/blob/master/packaging/macos/Info.plist.in
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /rufin
+  condition: selection

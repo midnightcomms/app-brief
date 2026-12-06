@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Sent
   Singularity Endpoint; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/sentinel-one/
 falsepositives:

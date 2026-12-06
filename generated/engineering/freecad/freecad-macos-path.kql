@@ -1,0 +1,7 @@
+// Application: FreeCAD
+// Category: engineering
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("freecad") and (FolderPath startswith "/Applications/FreeCAD.app/Contents/Resources/bin/freecad")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

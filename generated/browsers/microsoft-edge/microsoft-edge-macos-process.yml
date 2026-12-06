@@ -1,0 +1,21 @@
+title: Microsoft Edge macOS Process Presence
+id: c495716c-e5aa-57c6-9b7c-d1a3529a743a
+description: Finds macOS processes associated with Microsoft Edge; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://learn.microsoft.com/en-us/microsoft-edge/devtools/overview
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Microsoft Edge
+  condition: selection

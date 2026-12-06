@@ -6,7 +6,7 @@ summary: End-to-end encrypted messaging client linked to a Signal mobile account
 vendor: Signal
 website: https://signal.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T14:18:22Z'
+updated_utc: '2026-12-06T21:09:48Z'
 supported_os:
 - name: Windows
   scope: Linked desktop client; feature and version support follow the linked vendor requirements.
@@ -32,6 +32,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: Signal
+      role: Signal Desktop macOS executable observed in the project's 8.31.0 issue
+      source: https://github.com/signalapp/Signal-Desktop/issues/8064
+      source_party: third-party
+    paths:
+    - value: /Applications/Signal.app/Contents/MacOS/Signal
+      role: Signal Desktop macOS executable observed in version 8.31.0; user-local installs may differ
+      source: https://github.com/signalapp/Signal-Desktop/issues/8064
+      source_party: third-party
   Linux:
     processes:
     - value: signal-desktop
@@ -59,6 +70,8 @@ NVD CPE family: `cpe:2.3:a:signal:signal-desktop:*:*:*:*:*:*:*:*`. [NVD CPE sear
 ## Endpoint footprint
 
 The community package manifest identifies `Signal.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/signal.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, a [Signal Desktop project issue](https://github.com/signalapp/Signal-Desktop/issues/8064) records version 8.31.0's `Signal` executable at `/Applications/Signal.app/Contents/MacOS/Signal`. This is user-submitted evidence in the project tracker; corroborate against the installed package, especially if Signal was installed outside `/Applications`.
 
 The [Flathub manifest](https://github.com/flathub/org.signal.Signal/blob/d3b3181c914ae1c23612ddb85af1f3c93fe8acc8/org.signal.Signal.yaml) (Third party) installs Signal Desktop's DEB and a wrapper. The [wrapper](https://github.com/flathub/org.signal.Signal/blob/d3b3181c914ae1c23612ddb85af1f3c93fe8acc8/signal-desktop.sh) invokes `signal-desktop` at `/app/Signal/signal-desktop` through Zypak. This is an in-sandbox path for `org.signal.Signal`; correlate it with the Flatpak app ID.
 

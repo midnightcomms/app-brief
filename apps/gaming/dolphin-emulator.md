@@ -6,14 +6,14 @@ summary: Nintendo GameCube, Wii, and Triforce emulator with game-file parsing an
 vendor: Dolphin Emulator Project
 website: https://dolphin-emu.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T19:18:02Z'
+updated_utc: '2026-12-06T21:22:59Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://dolphin-emu.org/download/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official macOS desktop build; observed executable path is scoped to the standard Applications install.
   source: https://dolphin-emu.org/download/
   source_party: first-party
 - name: Linux
@@ -42,6 +42,18 @@ platform_indicators:
       source: https://docs.flatpak.org/en/latest/conventions.html
       source_party: third-party
       detect: false
+  macOS:
+    processes:
+    - value: "Dolphin"
+      role: "macOS emulator image named by a third-party command-line integration; generic name, context only"
+      source: https://github.com/vladfi1/phillip/blob/master/Readme.md
+      source_party: third-party
+      detect: false
+    paths:
+    - value: "/Applications/Dolphin.app/Contents/MacOS/Dolphin"
+      role: "Observed macOS command-line executable for Dolphin Emulator; installation location may vary"
+      source: https://github.com/vladfi1/phillip/blob/master/Readme.md
+      source_party: third-party
 recent_research:
 - title: 'Dolphin Progress Report: Release 2609'
   url: https://dolphin-emu.org/blog/2026/09/24/dolphin-progress-report-release-2609/
@@ -63,10 +75,12 @@ Dolphin loads game images, emulates console hardware, maps controllers, and supp
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://dolphin-emu.org/download/) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://dolphin-emu.org/download/) (first-party).
+- **macOS:** Official macOS desktop build; observed executable path is scoped to the standard Applications install. [Source](https://dolphin-emu.org/download/) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.DolphinEmu.dolphin-emu) (third-party).
 
 ## Endpoint footprint
+
+**macOS inventory:** The project [ships a `Dolphin.app` macOS bundle](https://github.com/dolphin-emu/dolphin/blob/master/Readme.md) (first party). An independent Dolphin integration documents `/Applications/Dolphin.app/Contents/MacOS/Dolphin` as the executable ([integration README](https://github.com/vladfi1/phillip/blob/master/Readme.md), third party). The bare `Dolphin` process name is context only because it is shared with unrelated software; prefer the exact path plus the app bundle identifier when available. The bundle can be installed outside `/Applications`.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/org.DolphinEmu.dolphin-emu/blob/master/org.DolphinEmu.dolphin-emu.yml) declares `dolphin-emu-wrapper` as its launch command. The Linux process inventory includes `dolphin-emu`, with executable path `/app/bin/dolphin-emu`. The Flatpak per-app data and configuration root is `~/.var/app/org.DolphinEmu.dolphin-emu/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -102,6 +116,7 @@ The default command is dolphin-emu-wrapper, but the wrapper executes dolphin-emu
 
 ## Sources
 
+- [Dolphin macOS executable path in integration documentation](https://github.com/vladfi1/phillip/blob/master/Readme.md) (Third party)
 - [Dolphin Emulator Flathub package and icon](https://flathub.org/apps/org.DolphinEmu.dolphin-emu) (Third party)
 - [Flatpak build manifest and launch command](https://github.com/flathub/org.DolphinEmu.dolphin-emu/blob/master/org.DolphinEmu.dolphin-emu.yml) (Third party)
 - [Product-specific executable mapping](https://github.com/flathub/org.DolphinEmu.dolphin-emu/blob/master/org.DolphinEmu.dolphin-emu.yml) (Third party)

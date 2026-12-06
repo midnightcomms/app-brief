@@ -6,7 +6,7 @@ summary: MSP RMM and PSA with endpoint agents, scripting, monitoring, and ticket
 vendor: Syncro
 website: https://syncromsp.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T02:12:09Z'
+updated_utc: '2026-12-06T21:15:27Z'
 supported_os:
 - name: Windows
   scope: Installed endpoint agent; feature support varies by edition and release.
@@ -52,6 +52,25 @@ indicators:
     valid_to: '2027-05-05'
     source: https://lolrmm.io/api/rmm_tools.json
     source_party: third-party
+platform_indicators:
+  macOS:
+    processes:
+    - value: syncro
+      role: Mac agent management CLI used for restart and uninstall; not a verified persistent agent process
+      source: https://docs.syncrosecure.com/agents-alerts-automations/mac-agent
+      source_party: first-party
+      detect: false
+    paths:
+    - value: /usr/local/bin/syncro
+      role: Vendor-documented Mac service control CLI; context only, not the resident agent image
+      source: https://docs.syncrosecure.com/agents-alerts-automations/mac-agent
+      source_party: first-party
+      detect: false
+    - value: /Library/Application Support/SyncroMSP/SyncroMSP
+      role: Vendor-documented Full Disk Access selection location for SyncroMSP; object type and native executable not established
+      source: https://docs.syncrosecure.com/agents-alerts-automations/mac-agent
+      source_party: first-party
+      detect: false
 recent_research: []
 ---
 
@@ -66,6 +85,8 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 Syncro combines RMM with PSA ticketing and billing. Its endpoint agents support monitoring, scripting and remote access; the May 2026 release added a Linux agent for Ubuntu LTS, so Linux capabilities and Windows process detections must be evaluated separately. [Product information](https://syncromsp.com/).
 
 ## Endpoint footprint
+
+Syncro's [Mac Agent guide](https://docs.syncrosecure.com/agents-alerts-automations/mac-agent) shows `/usr/local/bin/syncro` as a service-control CLI and directs administrators to `Macintosh HD > Library > Application Support > SyncroMSP > SyncroMSP` for macOS Screen Recording permission. These are first-party, product-scoped locations (reviewed 2026-12-06T21:15:27Z), but the guide does not establish the resident agent's native process name or the selected object's type. They are context only and do not create a macOS process detection. The CLI may run transiently during restart or uninstall; do not treat it as the background agent.
 
 LOLRMM records current Syncro and legacy Kabuto component names. These names are third-party observations and can coexist during migrations; no stable executable directory was established from the reviewed sources.
 

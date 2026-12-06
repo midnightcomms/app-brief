@@ -1,0 +1,21 @@
+title: ZapZap macOS Process Presence
+id: 70ff6584-e637-5501-97f8-ce559d60b7a9
+description: Finds macOS processes associated with ZapZap; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/rafatosta/zapzap/blob/main/.github/packaging/macos/ZapZap.spec
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /ZapZap
+  condition: selection

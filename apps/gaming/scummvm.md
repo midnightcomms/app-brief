@@ -6,14 +6,14 @@ summary: Game-engine interpreter for classic adventure and role-playing game dat
 vendor: The ScummVM Team
 website: https://www.scummvm.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T19:54:41Z'
+updated_utc: '2026-12-06T21:29:48Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://www.scummvm.org/en/downloads/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official macOS app; project CLI documentation names the native executable and default Applications path.
   source: https://www.scummvm.org/en/downloads/
   source_party: first-party
 - name: Linux
@@ -26,6 +26,19 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: "scummvm"
+      role: "Official macOS app; project CLI documentation names the native executable and default Applications path."
+      source: "https://docs.scummvm.org/en/v2.9.1/advanced_topics/command_line.html"
+      source_party: "first-party"
+      detect: true
+    paths:
+    - value: "/Applications/ScummVM.app/Contents/MacOS/scummvm"
+      role: "Upstream documented example path; the app may be installed elsewhere"
+      source: "https://docs.scummvm.org/en/v2.9.1/advanced_topics/command_line.html"
+      source_party: "first-party"
+      detect: true
   Linux:
     processes:
     - value: scummvm
@@ -58,10 +71,12 @@ ScummVM replaces the original engine executables for supported adventure and rol
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://www.scummvm.org/en/downloads/) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://www.scummvm.org/en/downloads/) (first-party).
+- **macOS:** Official macOS app; project CLI documentation names the native executable and default Applications path. [Source](https://www.scummvm.org/en/downloads/) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.scummvm.ScummVM) (third-party).
 
 ## Endpoint footprint
+
+**macOS inventory.** The [ScummVM command-line guide](https://docs.scummvm.org/en/v2.9.1/advanced_topics/command_line.html) explicitly runs `/Applications/ScummVM.app/Contents/MacOS/scummvm` on macOS and cautions that users may place the app elsewhere. The process name is `scummvm`; this full path applies only when the app is in Applications.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/org.scummvm.ScummVM/blob/master/org.scummvm.ScummVM.yml) declares `scummvm_wrapper` as its launch command. The Linux process inventory includes `scummvm`, with executable path `/app/bin/scummvm`. The Flatpak per-app data and configuration root is `~/.var/app/org.scummvm.ScummVM/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -97,6 +112,7 @@ No product-specific threat-intelligence, security, or malware research story fro
 
 ## Sources
 
+- [Upstream macOS command-line executable path](https://docs.scummvm.org/en/v2.9.1/advanced_topics/command_line.html) (First party)
 - [ScummVM Flathub package and icon](https://flathub.org/apps/org.scummvm.ScummVM) (Third party)
 - [Flatpak build manifest and launch command](https://github.com/flathub/org.scummvm.ScummVM/blob/master/org.scummvm.ScummVM.yml) (Third party)
 - [Product-specific executable mapping](https://github.com/flathub/org.scummvm.ScummVM/blob/master/scummvm_wrapper/scummvm_wrapper.py) (Third Party)

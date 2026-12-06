@@ -6,7 +6,7 @@ summary: Local-network file and text transfer application using peer discovery a
 vendor: LocalSend project
 website: https://localsend.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T19:18:02Z'
+updated_utc: '2026-12-06T21:22:43Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
@@ -26,6 +26,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: LocalSend
+      role: Mac App Store client image observed in an upstream user report
+      source: https://github.com/localsend/localsend/issues/2387
+      source_party: third-party
+    paths:
+    - value: /Applications/LocalSend.app/Contents/MacOS/LocalSend
+      role: Mac App Store client executable path in the same report
+      source: https://github.com/localsend/localsend/issues/2387
+      source_party: third-party
   Linux:
     processes:
     - value: localsend_app
@@ -58,12 +69,14 @@ LocalSend discovers nearby peers and transfers files, text, and links without a 
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://localsend.org/download) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://localsend.org/download) (first-party).
+- **macOS:** Official desktop availability; the Mac App Store process and path below come from a user-submitted report. [Source](https://localsend.org/download) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.localsend.localsend_app) (third-party).
 
 ## Endpoint footprint
 
 The reviewed [Flatpak manifest](https://github.com/flathub/org.localsend.localsend_app/blob/master/org.localsend.localsend_app.yml) declares `localsend` as its launch command. The Linux process inventory includes `localsend_app`, with executable path `/app/localsend_app`. The Flatpak per-app data and configuration root is `~/.var/app/org.localsend.localsend_app/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
+
+A [user-submitted upstream macOS report](https://github.com/localsend/localsend/issues/2387) (Third party) records the Mac App Store `LocalSend` executable at `/Applications/LocalSend.app/Contents/MacOS/LocalSend`. The Mac image differs from the `localsend_app` Linux Flatpak image. Confirm bundle identity, signing, and version before attribution.
 
 ## Network telemetry
 

@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 import yaml
 
@@ -20,6 +20,21 @@ GROUPS = ROOT / "data" / "chart_product_groups.yml"
 IDENTITY_KEYS = {"windows": "store_id", "macos": "app_store_id", "linux": "app_id"}
 OS_NAMES = {"windows": "Windows", "macos": "macOS", "linux": "Linux"}
 SAFE_SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*\Z")
+# A first-party label needs an independently reviewed publisher host. A URL
+# supplied by the group file cannot establish its own first-party status.
+# New groups must add their vendor host here as part of identity review.
+FIRST_PARTY_HOSTS = {
+    "todoist": ("todoist.com",),
+    "keeper-password-manager": ("keepersecurity.com",),
+    "planner-5d": ("planner5d.com",),
+    "myfaba-desktop": ("myfaba.it", "myfaba.com"),
+    "scratch": ("scratchfoundation.org",),
+    "thunderbird-esr": ("support.mozilla.org",),
+    "vpn-super-unlimited": ("vpnproxymaster.app",),
+}
+# Thunderbird also publishes its website configuration in this exact GitHub
+# repository. Do not treat every repository on github.com as first-party.
+FIRST_PARTY_REPOS = {"thunderbird-esr": ("github.com", "thunderbird", "thunderbird-website")}
 
 
 class _UniqueKeyLoader(yaml.SafeLoader):
@@ -44,11 +59,30 @@ def _https_url(value: object) -> bool:
         return False
     try:
         parsed = urlsplit(value)
+        port = parsed.port
     except ValueError:
         return False
     return (parsed.scheme == "https" and bool(parsed.hostname) and
             parsed.username is None and parsed.password is None and
-            parsed.fragment == "" and not any(c.isspace() for c in value))
+            port in (None, 443) and parsed.fragment == "" and
+            "\\" not in value and not any(c.isspace() for c in value))
+
+
+def _first_party_url(value: object, group_slug: str) -> bool:
+    if not _https_url(value):
+        return False
+    parsed = urlsplit(value)
+    host = parsed.hostname.lower()
+    if any(host == allowed or host.endswith("." + allowed)
+           for allowed in FIRST_PARTY_HOSTS.get(group_slug, ())):
+        return True
+    repo = FIRST_PARTY_REPOS.get(group_slug)
+    if not repo or host != repo[0]:
+        return False
+    parts = [unquote(part) for part in parsed.path.split("/") if part]
+    return (len(parts) >= 3 and parts[:2] == list(repo[1:])
+            and all(part not in {".", ".."} and "/" not in part and "\\" not in part
+                    for part in parts))
 
 
 def _nonempty(value: object) -> bool:
@@ -108,6 +142,8 @@ def load_groups(records: list[dict], linked_chart_research: dict[tuple[str, str]
                 or not _https_url(item.get("identity_evidence"))
                 or item.get("identity_party") != "first-party"):
             raise ValueError("chart groups: missing product identity evidence or scope")
+        if not _first_party_url(item["identity_evidence"], group_slug):
+            raise ValueError("chart groups: first-party identity source outside reviewed product hosts")
         declared_members = item.get("members")
         if not isinstance(declared_members, list) or len(declared_members) < 2:
             raise ValueError("chart groups: at least two distinct OS members required")
@@ -137,6 +173,9 @@ def load_groups(records: list[dict], linked_chart_research: dict[tuple[str, str]
                     or member.get("corroboration_party") not in {"first-party", "third-party"}
                     or not _nonempty(member.get("scope_note"))):
                 raise ValueError("chart groups: missing member corroboration or scope")
+            if (member["corroboration_party"] == "first-party"
+                    and not _first_party_url(member["corroboration_source"], group_slug)):
+                raise ValueError("chart groups: first-party corroboration outside reviewed product hosts")
             seen_os.add(kind)
             keys.append(key)
             members.append(record)

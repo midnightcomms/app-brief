@@ -1,0 +1,21 @@
+title: Obsidian macOS Process Presence
+id: 8ad48801-356f-55d0-a739-26237cd8f059
+description: Finds macOS processes associated with Obsidian; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ob/obsidian/package.nix
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Obsidian
+  condition: selection

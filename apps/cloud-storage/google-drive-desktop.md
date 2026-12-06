@@ -5,8 +5,8 @@ category: cloud-storage
 summary: Google file streaming and synchronization client for Drive and shared drives.
 vendor: Google
 website: https://workspace.google.com/products/drive/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T21:15:38Z'
 supported_os:
 - name: Windows
   scope: Desktop sync client; feature and version support follow the linked vendor requirements.
@@ -22,6 +22,18 @@ indicators:
   paths: []
   domains: []
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: Google Drive
+      role: Google Drive for desktop macOS sync client executable
+      source: https://learn.microsoft.com/en-us/purview/endpoint-dlp-create-policy-auto-quarantine-for-onedrive
+      source_party: third-party
+    paths:
+    - value: /Applications/Google Drive.app/Contents/MacOS/Google Drive
+      role: Google Drive for desktop macOS executable in the standard app bundle
+      source: https://learn.microsoft.com/en-us/purview/endpoint-dlp-create-policy-auto-quarantine-for-onedrive
+      source_party: third-party
 recent_research: []
 ---
 
@@ -38,6 +50,8 @@ NVD CPE family: `cpe:2.3:a:google:drive:*:*:*:*:*:*:*:*`. [NVD CPE search](https
 ## Endpoint footprint
 
 The linked technical source identifies `GoogleDriveFS.exe` on Windows. [Review the source](https://support.google.com/drive/thread/402032011/google-drive-error-message-on-windows-following-update-and-unable-to-uninstall-or-reinstall?hl=en) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, [Microsoft's endpoint DLP guidance](https://learn.microsoft.com/en-us/purview/endpoint-dlp-create-policy-auto-quarantine-for-onedrive) identifies the Google Drive for desktop executable as `Google Drive` at `/Applications/Google Drive.app/Contents/MacOS/Google Drive`. [Google's own diagnostic guide](https://knowledge.workspace.google.com/admin/drive/capture-google-drive-for-desktop-logs-for-support) confirms the app's `Contents/MacOS` directory, although it names the separate `diagnostic_tool` there rather than the main sync process. Confirm the installed package path and account configuration before attribution.
 
 ## Network telemetry
 

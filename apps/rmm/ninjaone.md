@@ -6,7 +6,7 @@ summary: Endpoint management and remote support platform with a Windows RMM agen
 vendor: NinjaOne
 website: https://www.ninjaone.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T02:20:00Z'
+updated_utc: '2026-12-06T21:09:49Z'
 supported_os:
 - name: Windows
   scope: Endpoint Management agent for supported Windows workstations and servers;
@@ -65,6 +65,28 @@ indicators:
     valid_to: '2027-06-15'
     source: https://lolrmm.io/api/rmm_tools.json
     source_party: third-party
+platform_indicators:
+  macOS:
+    processes:
+    - value: ninjarmm-macagent
+      role: NinjaOne macOS Endpoint Management agent executable
+      source: https://www.ninjaone.com/docs/mdm/apple-macos-enrollment-and-policies/macos-agent-permissions-third-party-mdm/
+      source_party: first-party
+    - value: lockhart
+      role: Optional NinjaOne Backup component; context only, not the core RMM agent
+      source: https://www.ninjaone.com/docs/mdm/apple-macos-enrollment-and-policies/macos-agent-permissions-third-party-mdm/
+      source_party: first-party
+      detect: false
+    paths:
+    - value: /Applications/NinjaRMMAgent/programfiles/ninjarmm-macagent
+      role: Exact agent executable path in NinjaOne's macOS MDM permission profile
+      source: https://www.ninjaone.com/docs/mdm/apple-macos-enrollment-and-policies/macos-agent-permissions-third-party-mdm/
+      source_party: first-party
+    - value: /Applications/NinjaRMMAgent/programfiles/lockhart/bin/lockhart
+      role: Optional Backup executable path in the same profile; context only
+      source: https://www.ninjaone.com/docs/mdm/apple-macos-enrollment-and-policies/macos-agent-permissions-third-party-mdm/
+      source_party: first-party
+      detect: false
 recent_research: []
 ---
 
@@ -82,6 +104,8 @@ NinjaOne manages endpoint inventory, patching, monitoring, software deployment, 
 
 The [vendor's patch caching guidance](https://www.ninjaone.com/docs/patch-management/patch-caching-software-deployment/) documents `NinjaRMMAgent.exe`, `NinjaRMMAgentPatcher.exe`, and a Windows installation under `C:\Program Files (x86)\NinjaOne\`. `C:\ProgramData\NinjaRMMAgent\` holds agent data and is listed separately as context. The generated path hunt focuses on the documented executable directory.
 
+NinjaOne's [macOS MDM permission profile](https://www.ninjaone.com/docs/mdm/apple-macos-enrollment-and-policies/macos-agent-permissions-third-party-mdm/) names `ninjarmm-macagent` at `/Applications/NinjaRMMAgent/programfiles/ninjarmm-macagent`. It separately identifies `lockhart` under the agent directory for optional NinjaOne Backup; that component is context only and is excluded from the core agent detections. The profile uses `com.ninjarmm.ncstreamer` as a NinjaOne Remote bundle identifier, not as a verified process image name. Confirm which modules are deployed before attributing related activity.
+
 ## Network telemetry
 
 The [console documentation](https://www.ninjaone.com/docs/getting-started/users-and-permissions/ninjaone-platform-connecting-to-endpoints-as-an-end-user/) lists `app.ninjarmm.com` and regional console hosts. These are **console addresses**; they are excluded from automatic agent network detections until endpoint communication is independently documented. Search DNS, proxy, and `DeviceNetworkEvents` manually when investigating a specific tenant.
@@ -91,6 +115,8 @@ The [console documentation](https://www.ninjaone.com/docs/getting-started/users-
 LOLRMM supplies a DER-encoded signing certificate for an observed Windows agent; the subject and fingerprint below are point-in-time evidence. Confirm the installed binary and tenant before trusting a signer or fingerprint.
 
 A stable signer subject or certificate thumbprint was not established from the cited vendor material. The signing KQL download joins agent process SHA1 to `DeviceFileCertificateInfo` and returns signer, issuer, trust, and serial for review. Treat a signer value found in your tenant as an observed value, not a global constant.
+
+For macOS, the [vendor MDM profile](https://www.ninjaone.com/docs/mdm/apple-macos-enrollment-and-policies/macos-agent-permissions-third-party-mdm/) gives Apple Team ID `EBNT3ZX97E` in code requirements for the agent and optional Backup executable. This is not a current certificate serial or fingerprint; verify the installed files' signing identities.
 
 ## Company and iconography
 

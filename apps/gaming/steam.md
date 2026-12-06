@@ -6,14 +6,14 @@ summary: Game storefront, launcher, updater, social platform, and runtime for do
 vendor: Valve Corporation
 website: https://store.steampowered.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T19:18:02Z'
+updated_utc: '2026-12-06T21:15:19Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://store.steampowered.com/about/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official desktop availability; the separate macOS image evidence below is scoped to an observed client build.
   source: https://store.steampowered.com/about/
   source_party: first-party
 - name: Linux
@@ -26,6 +26,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: steam_osx
+      role: macOS client executable observed in a Steam community crash report; verify installed client build
+      source: https://steamcommunity.com/discussions/forum/2/601914904286492058/
+      source_party: third-party
+    paths:
+    - value: /Applications/Steam.app/Contents/MacOS/steam_osx
+      role: macOS client path in the same crash report; package updates may alter internal layout
+      source: https://steamcommunity.com/discussions/forum/2/601914904286492058/
+      source_party: third-party
   Linux:
     processes:
     - value: steam
@@ -64,12 +75,12 @@ Steam authenticates users, manages game purchases and downloads, launches native
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://store.steampowered.com/about/) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://store.steampowered.com/about/) (first-party).
+- **macOS:** Official desktop availability. A separately observed client image and path are listed below; their source is version scoped. [Source](https://store.steampowered.com/about/) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/com.valvesoftware.Steam) (third-party).
 
 ## Endpoint footprint
 
-The reviewed [Flatpak manifest](https://github.com/flathub/com.valvesoftware.Steam/blob/beta/com.valvesoftware.Steam.yml) declares `steam` as its launch command. The Linux process inventory includes `steam`, with executable path `/app/bin/steam`. The Flatpak per-app data and configuration root is `~/.var/app/com.valvesoftware.Steam/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
+The reviewed [Flatpak manifest](https://github.com/flathub/com.valvesoftware.Steam/blob/beta/com.valvesoftware.Steam.yml) declares `steam` as its launch command. The Linux process inventory includes `steam`, with executable path `/app/bin/steam`. The Flatpak per-app data and configuration root is `~/.var/app/com.valvesoftware.Steam/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths. A [macOS Steam community crash report](https://steamcommunity.com/discussions/forum/2/601914904286492058/) (Third party) identifies `steam_osx` at `/Applications/Steam.app/Contents/MacOS/steam_osx` in the reported client build. The Mac path is distinct from the Linux Flatpak wrapper; verify the installed client and signer before attribution.
 
 ## Network telemetry
 

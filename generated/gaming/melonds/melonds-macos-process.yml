@@ -1,0 +1,21 @@
+title: melonDS macOS Process Presence
+id: b08fb434-a910-5e78-be97-09a08a2474b0
+description: Finds macOS processes associated with melonDS; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/melonDS-emu/melonDS/blob/master/src/frontend/qt_sdl/CMakeLists.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /melonDS
+  condition: selection

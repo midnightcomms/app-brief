@@ -6,14 +6,14 @@ summary: Local video transcoder with codec presets, queueing, and container conv
 vendor: HandBrake Team
 website: https://handbrake.fr/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T18:55:02Z'
+updated_utc: '2026-12-06T21:19:34Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://handbrake.fr/docs/en/latest/get-handbrake/download-and-install.html
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official macOS GUI release; historical 1.7 executable is context only.
   source: https://handbrake.fr/docs/en/latest/get-handbrake/download-and-install.html
   source_party: first-party
 - name: Linux
@@ -26,6 +26,19 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: HandBrake
+      role: Observed HandBrake 1.7 macOS GUI image; context only pending current image verification
+      source: https://github.com/HandBrake/HandBrake/issues/5546
+      source_party: third-party
+      detect: false
+    paths:
+    - value: /Applications/HandBrake.app/Contents/MacOS/HandBrake
+      role: Observed HandBrake 1.7 macOS GUI image; context only pending current image verification
+      source: https://github.com/HandBrake/HandBrake/issues/5546
+      source_party: third-party
+      detect: false
   Linux:
     processes:
     - value: ghb
@@ -58,10 +71,12 @@ HandBrake reads local video sources, decodes media, applies filters, and re-enco
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://handbrake.fr/docs/en/latest/get-handbrake/download-and-install.html) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://handbrake.fr/docs/en/latest/get-handbrake/download-and-install.html) (first-party).
+- **macOS:** Official macOS GUI release; historical 1.7 executable is context only. [Source](https://github.com/HandBrake/HandBrake/issues/5546) (Third party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/fr.handbrake.ghb) (third-party).
 
 ## Endpoint footprint
+
+A [HandBrake 1.7 crash report](https://github.com/HandBrake/HandBrake/issues/5546) records the GUI process `HandBrake` inside `HandBrake.app/Contents/MacOS/HandBrake`; that user had installed the bundle on the Desktop. The [current 1.11.2 Homebrew cask](https://formulae.brew.sh/cask/handbrake-app) places `HandBrake.app` in `/Applications`, but does not establish the current inner executable. `/Applications/HandBrake.app/Contents/MacOS/HandBrake` is therefore context only. `HandBrakeCLI` is a separate command-line build, and the current vendor guide also documents macOS encoding process isolation without naming the child image. [Vendor build guide](https://handbrake.fr/docs/en/1.11.0/developer/build-mac.html) (First party); [process isolation](https://handbrake.fr/docs/en/1.11.0/technical/process-isolation.html) (First party).
 
 The reviewed [Flatpak manifest](https://github.com/flathub/fr.handbrake.ghb/blob/master/fr.handbrake.ghb.json) declares `ghb` as its launch command. The Linux process inventory includes `ghb`, with executable path `/app/bin/ghb`. The Flatpak per-app data and configuration root is `~/.var/app/fr.handbrake.ghb/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -79,7 +94,7 @@ HandBrake Team is the entity used for this brief's founding or project history. 
 
 ## Analyst notes
 
-HandBrake is volunteer-maintained without a central company; its own project information says contributors across the EU, US, and UK do not establish one country of origin. The generated Defender KQL and Sigma templates use the sourced Linux process and path; they are presence leads, not a maliciousness verdict. LogScale generation depends on a sourced compatible event field mapping and is not inferred from this package name alone.
+HandBrake is volunteer-maintained without a central company; its own project information says contributors across the EU, US, and UK do not establish one country of origin. The Linux executable inventory is detection eligible. The macOS image observation is context only until the current release image is verified. LogScale generation depends on a sourced compatible event field mapping and is not inferred from this package name alone.
 
 ## TPRM intake considerations
 

@@ -6,7 +6,7 @@ summary: Workspace messaging, channels, huddles, files, and integrations.
 vendor: Salesforce
 website: https://slack.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T14:37:00Z'
+updated_utc: '2026-12-06T21:13:06Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
@@ -31,6 +31,18 @@ indicators:
   paths: []
   domains: []
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: Slack
+      role: Slack desktop main executable observed for macOS version 4.53.292
+      source: https://slack.green/en/blog/slack-desktop-command-line-arguments
+      source_party: third-party
+    paths:
+    - value: /Applications/Slack.app/Contents/MacOS/Slack
+      role: Slack desktop macOS version 4.53.292 executable; other installations may differ
+      source: https://slack.green/en/blog/slack-desktop-command-line-arguments
+      source_party: third-party
 recent_research: []
 ---
 
@@ -47,6 +59,8 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 ## Endpoint footprint
 
 The community package manifest identifies `slack.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/slack.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, an [independent examination of Slack 4.53.292](https://slack.green/en/blog/slack-desktop-command-line-arguments) identifies `Slack` at `/Applications/Slack.app/Contents/MacOS/Slack`. The [Homebrew cask for that release](https://formulae.brew.sh/cask/slack) corroborates the `Slack.app` installation target, but does not itself identify the binary inside the bundle. Confirm the actual executable path for Mac App Store, Beta, or relocated installations.
 
 Slack's [desktop update instructions](https://slack.com/help/articles/360048367814-Update-the-Slack-desktop-app) (First party) identify the Microsoft Store product `9WZDNCRDK3WP` and direct analysts to check for `Slack.exe` and `Update.exe` in Task Manager. `Update.exe` is an updater and is not included as a standalone product detection because that basename is shared by many applications. The instructions show a package-local data folder under `91750D7E.Slack_8she8kybcnzg4`; it is not a verified executable directory. Check the installed Store package ID when attributing a process hit.
 

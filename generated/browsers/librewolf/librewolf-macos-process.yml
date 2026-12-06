@@ -1,0 +1,21 @@
+title: LibreWolf macOS Process Presence
+id: aa0421db-25eb-50b9-b2b8-84c6ad1a7c71
+description: Finds macOS processes associated with LibreWolf; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://gist.github.com/jackylamhk/c730a8408d430d6ff49316302302c21a
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /librewolf
+  condition: selection

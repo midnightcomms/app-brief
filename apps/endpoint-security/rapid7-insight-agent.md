@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Cloud-connected agent for Rapid7 vulnerability, detection, and automation products.
 vendor: Rapid7
 website: https://www.rapid7.com/products/insight-agent/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T21:09:48Z'
 supported_os:
 - name: Windows
   scope: Endpoint agent; feature and version support follow the linked vendor requirements.
@@ -31,6 +31,18 @@ indicators:
     source: https://docs.rapid7.com/insight-agent/agent-controls/
   domains: []
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: ir_agent
+      role: Rapid7 Insight Agent macOS executable used for Full Disk Access policy
+      source: https://docs.rapid7.com/insight-agent/mac-installation/
+      source_party: first-party
+    paths:
+    - value: /opt/rapid7/ir_agent/ir_agent
+      role: Vendor-documented macOS agent executable for MDM Full Disk Access configuration
+      source: https://docs.rapid7.com/insight-agent/mac-installation/
+      source_party: first-party
 recent_research: []
 ---
 
@@ -47,6 +59,8 @@ NVD CPE family: `cpe:2.3:a:rapid7:insight_agent:*:*:*:*:*:*:*:*`. [NVD CPE searc
 ## Endpoint footprint
 
 The linked technical source identifies `ir_agent.exe`, `rapid7_agent_core.exe` on Windows. [Review the source](https://docs.rapid7.com/insight-agent/data-collected/) alongside the observed file hash and signer. The documented Windows directory is `C:\Program Files\Rapid7\Insight Agent\`. A custom or versioned installation may differ. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, Rapid7's [agent installation guide](https://docs.rapid7.com/insight-agent/mac-installation/) names `ir_agent` and gives `/opt/rapid7/ir_agent/ir_agent` as the executable path for an MDM Full Disk Access rule. This is the documented package installation path; confirm an alternate location when the deployment differs. The same guide identifies `ESService` as a separate process for endpoint event monitoring, but its executable path was not established here and is not used as an indicator.
 
 ## Network telemetry
 

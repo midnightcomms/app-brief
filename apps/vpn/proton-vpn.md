@@ -7,15 +7,16 @@ summary: VPN client that establishes encrypted tunnels and manages server, proto
 vendor: Proton AG
 website: https://protonvpn.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:41:30Z'
+updated_utc: '2026-12-06T21:17:58Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://protonvpn.com/support/download-protonvpn
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
-  source: https://protonvpn.com/support/download-protonvpn
+  scope: Current macOS app supports version 14 or later; older app releases exist for
+    macOS 11 through 13 but are outside the current release channel.
+  source: https://protonvpn.com/support/protonvpn-mac-vpn-application
   source_party: first-party
 - name: Linux
   scope: Reviewed Flathub desktop package; process and path are scoped to this build.
@@ -27,6 +28,33 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: ProtonVPN
+      role: Native Mac GUI executable observed in a 2022 technical analysis;
+        context only until the current binary image is verified
+      source: https://markuta.com/protonvpn-macos-certificate-pinning-bypass/
+      source_party: third-party
+      detect: false
+    - value: ch.protonvpn.mac.WireGuard-Extension
+      role: WireGuard Network Extension process observed by a user on 2026 Mac
+        builds; present only when the corresponding tunnel component runs
+      source: https://github.com/ProtonVPN/ios-mac-app/issues/35
+      source_party: third-party
+      detect: false
+    paths:
+    - value: /Applications/ProtonVPN.app
+      role: Current Homebrew cask application bundle for the Proton macOS app;
+        context only because users can install it elsewhere
+      source: https://formulae.brew.sh/cask/protonvpn
+      source_party: third-party
+      detect: false
+    - value: /Applications/ProtonVPN.app/Contents/MacOS/ProtonVPN
+      role: Native GUI image path observed in a 2022 analysis; historical context
+        only pending current package verification
+      source: https://markuta.com/protonvpn-macos-certificate-pinning-bypass/
+      source_party: third-party
+      detect: false
   Linux:
     processes:
     - value: protonvpn-app
@@ -68,12 +96,14 @@ The Linux GUI authenticates a Proton account, selects VPN servers, configures Ne
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://protonvpn.com/support/download-protonvpn) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://protonvpn.com/support/download-protonvpn) (first-party).
+- **macOS:** Current app supports macOS 14 or later; older releases exist for macOS 11 through 13. [Source](https://protonvpn.com/support/protonvpn-mac-vpn-application) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/com.protonvpn.www) (third-party).
 
 ## Endpoint footprint
 
 The reviewed [Flatpak manifest](https://github.com/flathub/com.protonvpn.www/blob/master/com.protonvpn.www.yml) declares `protonvpn-app` as its launch command. The Linux process inventory includes `protonvpn-app`, with executable path `/app/bin/protonvpn-app`. The manifest also installs the compiled `nm-protun-service` helper at `/app/libexec/nm-protun-service`. The Flatpak per-app data and configuration root is `~/.var/app/com.protonvpn.www/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
+
+For macOS, the [vendor's current guide](https://protonvpn.com/support/protonvpn-mac-vpn-application) confirms a separate native app, and the [Homebrew cask](https://formulae.brew.sh/cask/protonvpn) currently records the `ProtonVPN.app` bundle. A [2022 technical analysis](https://markuta.com/protonvpn-macos-certificate-pinning-bypass/) observed the GUI executable at `/Applications/ProtonVPN.app/Contents/MacOS/ProtonVPN`; a [2026 issue in Proton's official repository](https://github.com/ProtonVPN/ios-mac-app/issues/35) observed the `ch.protonvpn.mac.WireGuard-Extension` process on active tunnels. These image observations are third-party context, not verified current package paths. An installed GUI or extension does not by itself prove that a VPN tunnel is active.
 
 ## Network telemetry
 

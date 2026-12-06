@@ -6,14 +6,14 @@ summary: Unofficial launcher for a purchased Android Minecraft Bedrock build on 
 vendor: minecraft-linux community
 website: https://minecraft-linux.github.io/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:05:38Z'
+updated_utc: '2026-12-06T21:22:59Z'
 supported_os:
 - name: Linux
   scope: Reviewed Flathub desktop package; process and path are scoped to this build.
   source: https://flathub.org/apps/io.mrarm.mcpelauncher
   source_party: third-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Unofficial project macOS bundle; project builder and troubleshooting guide identify two distinct executables.
   source: https://minecraft-linux.github.io/getting_started/index.html
   source_party: first-party
 indicators:
@@ -49,6 +49,25 @@ platform_indicators:
       source: https://docs.flatpak.org/en/latest/conventions.html
       source_party: third-party
       detect: false
+  macOS:
+    processes:
+    - value: "mcpelauncher-ui-qt"
+      role: "Main Qt launcher executable named by the project macOS bundle builder"
+      source: https://github.com/minecraft-linux/macos-builder/blob/main/__main__.py
+      source_party: first-party
+    - value: "mcpelauncher-client"
+      role: "Separate native game-client compatibility executable documented for the macOS bundle"
+      source: https://mcpelauncher.readthedocs.io/en/latest/troubleshooting/
+      source_party: first-party
+    paths:
+    - value: "/Applications/Minecraft Bedrock Launcher.app/Contents/MacOS/mcpelauncher-ui-qt"
+      role: "Main macOS bundle executable path observed in a project issue; upstream builder fixes CFBundleExecutable to this name"
+      source: https://github.com/minecraft-linux/mcpelauncher-manifest/issues/1347
+      source_party: third-party
+    - value: "/Applications/Minecraft Bedrock Launcher.app/Contents/MacOS/mcpelauncher-client"
+      role: "Separate game-client executable in project macOS troubleshooting instructions"
+      source: https://mcpelauncher.readthedocs.io/en/latest/troubleshooting/
+      source_party: first-party
 recent_research: []
 ---
 
@@ -65,9 +84,11 @@ This is the minecraft-linux community launcher for the Android edition of Minecr
 ## Operating system support
 
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/io.mrarm.mcpelauncher) (third-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://minecraft-linux.github.io/getting_started/index.html) (first-party).
+- **macOS:** Unofficial project macOS bundle; project builder and troubleshooting guide identify two distinct executables. [Source](https://minecraft-linux.github.io/getting_started/index.html) (first-party).
 
 ## Endpoint footprint
+
+**macOS inventory:** The [project macOS builder](https://github.com/minecraft-linux/macos-builder/blob/main/__main__.py) (first party) names `Minecraft Bedrock Launcher.app` and sets `mcpelauncher-ui-qt` as its bundle executable. The project [troubleshooting guide](https://mcpelauncher.readthedocs.io/en/latest/troubleshooting/) (first party) documents `/Applications/Minecraft Bedrock Launcher.app/Contents/MacOS/mcpelauncher-client` as a separate game-client executable. These are launcher components for the unofficial Android compatibility layer, not the official Minecraft Launcher or a Minecraft game binary. The bundle may be placed outside `/Applications`.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/io.mrarm.mcpelauncher/blob/master/io.mrarm.mcpelauncher.json) declares `mcpelauncher-ui-qt` as its launch command. The Linux process inventory includes `mcpelauncher-ui-qt`, with executable path `/app/bin/mcpelauncher-ui-qt`. The Flatpak per-app data and configuration root is `~/.var/app/io.mrarm.mcpelauncher/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -107,6 +128,7 @@ No product-specific threat-intelligence, security, or malware research story fro
 
 ## Sources
 
+- [Minecraft Bedrock Launcher macOS bundle builder](https://github.com/minecraft-linux/macos-builder/blob/main/__main__.py) (First party)
 - [Minecraft Bedrock Launcher Flathub package and icon](https://flathub.org/apps/io.mrarm.mcpelauncher) (Third party)
 - [Flatpak build manifest and launch command](https://github.com/flathub/io.mrarm.mcpelauncher/blob/master/io.mrarm.mcpelauncher.json) (Third party)
 - [Product-specific executable mapping](https://raw.githubusercontent.com/minecraft-linux/mcpelauncher-ui-qt/024618fd554c9aedea3ad4ea1635cd60c9199df7/CMakeLists.txt) (First Party)

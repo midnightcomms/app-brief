@@ -1,0 +1,21 @@
+title: Prism Launcher macOS Process Presence
+id: 09466b0a-0666-5312-a2b3-54bf31867812
+description: Finds macOS processes associated with Prism Launcher; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/PrismLauncher/PrismLauncher/blob/develop/CMakeLists.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /prismlauncher
+  condition: selection

@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Endpoint detection and response platform for telemetry, investigation, and automated response.
 vendor: Microsoft
 website: https://www.microsoft.com/security/business/endpoint-security/microsoft-defender-endpoint
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T21:09:49Z'
 supported_os:
 - name: Windows
   scope: Endpoint sensor; feature and version support follow the linked vendor requirements.
@@ -31,6 +31,53 @@ indicators:
   paths: []
   domains: []
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: wdavdaemon_enterprise
+      role: macOS Defender for Endpoint EDR engine
+      source: https://learn.microsoft.com/en-us/defender-endpoint/streamlined-device-connectivity-urls-commercial
+      source_party: first-party
+    - value: wdavdaemon_unprivileged
+      role: macOS Defender antivirus engine
+      source: https://learn.microsoft.com/en-us/defender-endpoint/streamlined-device-connectivity-urls-commercial
+      source_party: first-party
+    - value: telemetryd_v1
+      role: macOS Defender for Endpoint EDR telemetry daemon
+      source: https://learn.microsoft.com/en-us/defender-endpoint/streamlined-device-connectivity-urls-commercial
+      source_party: first-party
+    - value: Netext
+      role: macOS Defender network system extension; context only because its image
+        resides in a versioned system-extension directory
+      source: https://learn.microsoft.com/en-us/defender-endpoint/streamlined-device-connectivity-urls-commercial
+      source_party: first-party
+      detect: false
+    - value: Epsext
+      role: macOS Defender endpoint-security system extension; context only because
+        its image resides in a versioned system-extension directory
+      source: https://learn.microsoft.com/en-us/defender-endpoint/streamlined-device-connectivity-urls-commercial
+      source_party: first-party
+      detect: false
+    - value: mdatp
+      role: macOS management CLI, not proof that the daemon is running; context only
+      source: https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-macos-configure
+      source_party: first-party
+      detect: false
+    paths:
+    - value: /Library/Application Support/Microsoft/Defender/
+      role: Microsoft-documented directory for the three detected macOS Defender daemons
+      source: https://learn.microsoft.com/en-us/defender-endpoint/streamlined-device-connectivity-urls-commercial
+      source_party: first-party
+    - value: /usr/local/bin/mdatp
+      role: macOS management CLI path; context only, not a daemon image
+      source: https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-macos-configure
+      source_party: first-party
+      detect: false
+    - value: /Applications/Microsoft Defender.app/
+      role: User-facing app bundle; context only, separate from daemon image directory
+      source: https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-macos-configure
+      source_party: first-party
+      detect: false
 recent_research: []
 ---
 
@@ -48,6 +95,8 @@ NVD CPE family: `cpe:2.3:a:microsoft:defender_for_endpoint:*:*:*:*:*:*:*:*`, `cp
 
 The linked technical source identifies `MsSense.exe` on Windows. [Review the source](https://learn.microsoft.com/en-us/defender-endpoint/streamlined-device-connectivity-urls-gov?tabs=Windows) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
 
+Microsoft's [macOS client process table](https://learn.microsoft.com/en-us/defender-endpoint/streamlined-device-connectivity-urls-commercial) names `wdavdaemon_enterprise` (EDR), `wdavdaemon_unprivileged` (antivirus), and `telemetryd_v1` (EDR telemetry) under `/Library/Application Support/Microsoft/Defender/`. It separately lists `Netext` and `Epsext` in versioned macOS system-extension directories; their wildcard paths are not promoted to exact indicators here. The [`mdatp` CLI](https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-macos-configure) at `/usr/local/bin/mdatp` and the `/Applications/Microsoft Defender.app/` bundle are context only: a CLI execution is not proof that the EDR daemons are running.
+
 ## Network telemetry
 
 No stable, process-specific service destination was established in the reviewed sources for this profile. The catalog does not turn a homepage or broad vendor domain into an endpoint network indicator. For an investigation, correlate `DeviceNetworkEvents` with the observed process, tenant configuration, proxy logs, and the vendor's current network requirements.
@@ -55,6 +104,8 @@ No stable, process-specific service destination was established in the reviewed 
 ## Signing certificates
 
 No current certificate subject, serial, and fingerprint were verified for the Windows binary from the selected sources. The signing KQL joins observed process hashes to Defender's certificate table; validate the actual signature and trust chain before using it for policy.
+
+The reviewed macOS sources do not establish a certificate serial or fingerprint for the three daemon processes. Check the installed app and daemon signatures separately.
 
 ## Company and iconography
 

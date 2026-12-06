@@ -6,14 +6,14 @@ summary: Local encrypted password-vault manager with browser, SSH-agent, and com
 vendor: KeePassXC Team
 website: https://keepassxc.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T19:54:41Z'
+updated_utc: '2026-12-06T21:17:38Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://keepassxc.org/download/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official desktop availability; macOS executable observations below include version 2.8.0.
   source: https://keepassxc.org/download/
   source_party: first-party
 - name: Linux
@@ -26,6 +26,35 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: KeePassXC
+      role: Main macOS vault process in a version 2.8.0 crash report
+      source: https://github.com/keepassxreboot/keepassxc/issues/13822
+      source_party: third-party
+    - value: keepassxc-proxy
+      role: Optional browser-integration native messaging helper in project troubleshooting guidance
+      source: https://github.com/keepassxreboot/keepassxc-browser/wiki/Troubleshooting-guide
+      source_party: first-party
+    - value: keepassxc-cli
+      role: Optional macOS CLI binary; context only until a current package is verified
+      source: https://github.com/keepassxreboot/keepassxc/issues/12129
+      source_party: third-party
+      detect: false
+    paths:
+    - value: /Applications/KeePassXC.app/Contents/MacOS/KeePassXC
+      role: Main macOS executable path in the version 2.8.0 crash report
+      source: https://github.com/keepassxreboot/keepassxc/issues/13822
+      source_party: third-party
+    - value: /Applications/KeePassXC.app/Contents/MacOS/keepassxc-proxy
+      role: Optional browser integration helper path in project troubleshooting guidance
+      source: https://github.com/keepassxreboot/keepassxc-browser/wiki/Troubleshooting-guide
+      source_party: first-party
+    - value: /Applications/KeePassXC.app/Contents/MacOS/keepassxc-cli
+      role: Optional CLI path in a maintainer-reviewed request; context only
+      source: https://github.com/keepassxreboot/keepassxc/issues/12129
+      source_party: third-party
+      detect: false
   Linux:
     processes:
     - value: keepassxc
@@ -90,12 +119,14 @@ KeePassXC opens and writes local KDBX vaults and supports credential generation,
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://keepassxc.org/download/) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://keepassxc.org/download/) (first-party).
+- **macOS:** Official desktop availability; the main process and path below are observed in version 2.8.0. [Source](https://keepassxc.org/download/) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.keepassxc.KeePassXC) (third-party).
 
 ## Endpoint footprint
 
 The reviewed [Flatpak manifest](https://github.com/flathub/org.keepassxc.KeePassXC/blob/master/org.keepassxc.KeePassXC.yml) declares `keepassxc-wrapper` as its launch command. The Linux process inventory includes `keepassxc`, with executable path `/app/bin/keepassxc`. The Flatpak per-app data and configuration root is `~/.var/app/org.keepassxc.KeePassXC/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
+
+A [user-submitted macOS 2.8.0 crash report](https://github.com/keepassxreboot/keepassxc/issues/13822) (Third party) identifies the `KeePassXC` main image at `/Applications/KeePassXC.app/Contents/MacOS/KeePassXC`. The project’s [browser troubleshooting guide](https://github.com/keepassxreboot/keepassxc-browser/wiki/Troubleshooting-guide) (First party) identifies an optional `keepassxc-proxy` image in the same bundle. A [maintainer-reviewed CLI request](https://github.com/keepassxreboot/keepassxc/issues/12129) lists `keepassxc-cli` there; it remains context only because the observed installed package and version were not established.
 
 ## Network telemetry
 

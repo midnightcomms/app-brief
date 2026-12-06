@@ -1,0 +1,7 @@
+// Application: Signal Desktop
+// Category: collaboration
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Signal") and (FolderPath startswith "/Applications/Signal.app/Contents/MacOS/Signal")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

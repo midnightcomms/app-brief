@@ -6,7 +6,7 @@ summary: Extensible code editor with integrated terminal, debugging, source cont
 vendor: Microsoft
 website: https://code.visualstudio.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T14:08:39Z'
+updated_utc: '2026-12-06T21:15:38Z'
 supported_os:
 - name: Windows
   scope: Desktop editor; feature and version support follow the linked vendor requirements.
@@ -26,6 +26,27 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: Code
+      role: Visual Studio Code stable macOS main executable from version 1.110 onward
+      source: https://github.com/microsoft/vscode-test/blob/main/lib/util.ts
+      source_party: first-party
+    - value: Electron
+      role: Historical Visual Studio Code macOS main executable before version 1.110; context only
+      source: https://github.com/microsoft/vscode-test/blob/main/lib/util.ts
+      source_party: first-party
+      detect: false
+    paths:
+    - value: /Applications/Visual Studio Code.app/Contents/MacOS/Code
+      role: Current stable macOS executable from version 1.110 onward
+      source: https://github.com/microsoft/shell-intune-samples/blob/master/macOS/Apps/Visual%20Studio%20Code/installVSCode.sh
+      source_party: first-party
+    - value: /Applications/Visual Studio Code.app/Contents/MacOS/Electron
+      role: Historical pre-1.110 executable; generic name, context only
+      source: https://github.com/microsoft/shell-intune-samples/blob/master/macOS/Apps/Visual%20Studio%20Code/installVSCode.sh
+      source_party: first-party
+      detect: false
   Linux:
     processes:
     - value: code
@@ -53,6 +74,8 @@ NVD CPE family: `cpe:2.3:a:microsoft:visual_studio_code:*:*:*:*:*:*:*:*`. [NVD C
 ## Endpoint footprint
 
 The community package manifest identifies `Code.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/vscode.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, [Microsoft's VS Code test utility](https://github.com/microsoft/vscode-test/blob/main/lib/util.ts) documents the main stable executable rename from `Electron` to `Code` in version 1.110. A [Microsoft deployment script](https://github.com/microsoft/shell-intune-samples/blob/master/macOS/Apps/Visual%20Studio%20Code/installVSCode.sh) checks `/Applications/Visual Studio Code.app/Contents/MacOS/Code` and the historical `Electron` path. The `Code` image and path are the current detection; `Electron` is retained only as legacy context because its basename is generic. The `code` shell command under the app's `Resources/app/bin` directory is a CLI wrapper, not the main macOS process image. Insiders builds use another executable name.
 
 The [Flathub manifest](https://github.com/flathub/com.visualstudio.code/blob/a4eed917606b3a410f100be715d96dfef1b7657e/com.visualstudio.code.yaml) (Third party) builds an unofficial Flatpak from Microsoft's DEB. Its [launcher script](https://github.com/flathub/com.visualstudio.code/blob/a4eed917606b3a410f100be715d96dfef1b7657e/code.sh) runs `code` from `/app/extra/vscode/code`. These are scoped to `com.visualstudio.code`; other Linux packages may use different paths. Correlate process evidence with the Flatpak app ID and package version.
 

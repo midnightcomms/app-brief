@@ -6,7 +6,7 @@ summary: Chromium-based browser with managed profiles, extensions, synchronizati
 vendor: Google
 website: https://www.google.com/chrome/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T14:08:39Z'
+updated_utc: '2026-12-06T21:09:48Z'
 supported_os:
 - name: Windows
   scope: Desktop browser; feature and version support follow the linked vendor requirements.
@@ -32,6 +32,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: Google Chrome
+      role: Chrome browser executable at the documented default macOS location
+      source: https://support.google.com/chrome/a/answer/6271282
+      source_party: first-party
+    paths:
+    - value: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+      role: Default macOS Chrome browser executable; managed or custom installs may differ
+      source: https://support.google.com/chrome/a/answer/6271282
+      source_party: first-party
   Linux:
     processes:
     - value: chrome
@@ -64,6 +75,8 @@ NVD CPE family: `cpe:2.3:a:google:chrome:*:*:*:*:*:*:*:*`. [NVD CPE search](http
 ## Endpoint footprint
 
 The linked technical source identifies `chrome.exe` on Windows. [Review the source](https://support.google.com/chrome/answer/142063?hl=en) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, Google's [Chrome Enterprise debug guide](https://support.google.com/chrome/a/answer/6271282) identifies the browser executable as `Google Chrome` at `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`. This is the documented default installation location; managed, user-local, and channel-specific installs may use other paths.
 
 On Linux, a [Flathub package crash report](https://github.com/flathub/com.google.Chrome/issues/497) (Third party, user-submitted evidence) records the `chrome` executable at `/app/extra/chrome` for `com.google.Chrome`. The [Flathub manifest](https://github.com/flathub/com.google.Chrome/blob/1c000a594914b2b6e99bf9ffdcde4155fca4c4db/com.google.Chrome.yaml) identifies the `chrome` launch command and the package's bundled Chrome DEB. This path is Flatpak-specific; correlate it with the Flatpak app ID and package version before attribution.
 

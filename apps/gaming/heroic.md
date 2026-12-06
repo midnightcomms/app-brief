@@ -6,14 +6,14 @@ summary: Game launcher for Epic, GOG, and Amazon libraries, with compatibility r
 vendor: Heroic Games Launcher
 website: https://heroicgameslauncher.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T18:13:40Z'
+updated_utc: '2026-12-06T21:22:59Z'
 supported_os:
 - name: Windows
   scope: Vendor desktop build; this profile has no Windows executable claim.
   source: https://www.heroicgameslauncher.com/downloads
   source_party: first-party
 - name: macOS
-  scope: Vendor desktop build; this profile has no macOS executable claim.
+  scope: Official macOS desktop build; project troubleshooting guide identifies the executable path.
   source: https://www.heroicgameslauncher.com/downloads
   source_party: first-party
 - name: Linux
@@ -37,6 +37,18 @@ platform_indicators:
       role: Main Linux Flatpak executable image
       source: https://github.com/flathub/com.heroicgameslauncher.hgl/blob/master/com.heroicgameslauncher.hgl.yml
       source_party: third-party
+  macOS:
+    processes:
+    - value: "Heroic"
+      role: "macOS desktop image in the project troubleshooting guide"
+      source: https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/Troubleshooting
+      source_party: first-party
+      detect: false
+    paths:
+    - value: "/Applications/Heroic.app/Contents/MacOS/Heroic"
+      role: "Exact macOS executable in the project troubleshooting guide"
+      source: https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/Troubleshooting
+      source_party: first-party
 recent_research: []
 ---
 
@@ -53,10 +65,12 @@ Heroic manages game libraries and downloads from Epic Games, GOG, and Amazon Pri
 ## Operating system support
 
 - **Windows:** Vendor desktop build; this profile has no Windows executable claim. [Vendor source](https://www.heroicgameslauncher.com/downloads) (first-party).
-- **macOS:** Vendor desktop build; this profile has no macOS executable claim. [Vendor source](https://www.heroicgameslauncher.com/downloads) (first-party).
+- **macOS:** Official macOS desktop build; project troubleshooting guide identifies the executable path. [Vendor source](https://www.heroicgameslauncher.com/downloads) (first-party).
 - **Linux:** Reviewed Flathub build and executable path. [Store source](https://flathub.org/apps/com.heroicgameslauncher.hgl) (third-party).
 
 ## Endpoint footprint
+
+**macOS inventory:** The [Heroic project troubleshooting guide](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/Troubleshooting) (first party) names the macOS executable `/Applications/Heroic.app/Contents/MacOS/Heroic` and separate cache and account-data locations under `~/Library/Application Support/heroic`, `~/.config/heroic`, and `~/.config/legendary`. The bare `Heroic` process name is context only because it is too broad alone; the exact bundle path is the stronger presence indicator. Game and runner children are separate from the launcher.
 
 The Flathub manifest extracts the upstream AppImage to `/app/bin/heroic` and runs `zypak-wrapper /app/bin/heroic/heroic` through `/app/bin/heroic-run`. The generated presence hunt targets the real Electron image `heroic`, not the wrapper script. Helper tools such as Legendary and gogdl, plus downloaded games, should be investigated as separate components. The reviewed Linux process is `heroic` and its executable path is `/app/bin/heroic/heroic`. [Endpoint evidence](https://github.com/flathub/com.heroicgameslauncher.hgl/blob/master/com.heroicgameslauncher.hgl.yml) (Third party). No Windows or macOS process or path is inferred from this Linux package.
 
@@ -92,6 +106,7 @@ No product-specific threat-intelligence or security-research story from the revi
 
 ## Sources
 
+- [Heroic macOS troubleshooting and executable path](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/Troubleshooting) (First party)
 - [Heroic official site](https://heroicgameslauncher.com/) (First party)
 - [Flathub product listing and icon](https://flathub.org/apps/com.heroicgameslauncher.hgl) (Third party)
 - [Product and executable evidence](https://github.com/flathub/com.heroicgameslauncher.hgl/blob/master/com.heroicgameslauncher.hgl.yml) (Third party)

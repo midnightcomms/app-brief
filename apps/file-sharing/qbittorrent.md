@@ -6,14 +6,14 @@ summary: BitTorrent client with magnet links, trackers, and optional remote Web 
 vendor: The qBittorrent Project
 website: https://www.qbittorrent.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T18:13:40Z'
+updated_utc: '2026-12-06T21:19:22Z'
 supported_os:
 - name: Windows
   scope: Official desktop client; no Windows process path is inferred here.
   source: https://www.qbittorrent.org/download
   source_party: first-party
 - name: macOS
-  scope: Official desktop client; no macOS path is inferred here.
+  scope: Official desktop client; the macOS path below is observed in a user-submitted crash report.
   source: https://www.qbittorrent.org/download
   source_party: first-party
 - name: Linux
@@ -26,6 +26,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: qbittorrent
+      role: macOS desktop client process in a recent upstream crash report
+      source: https://github.com/qbittorrent/qBittorrent/issues/25268
+      source_party: third-party
+    paths:
+    - value: /Applications/qbittorrent.app/Contents/MacOS/qbittorrent
+      role: macOS executable path in the same crash report; verify package placement
+      source: https://github.com/qbittorrent/qBittorrent/issues/25268
+      source_party: third-party
   Linux:
     processes:
     - value: qbittorrent
@@ -53,12 +64,12 @@ qBittorrent downloads and uploads files over the BitTorrent protocol using track
 ## Operating system support
 
 - **Windows:** Official desktop client; no Windows process path is inferred here. [Vendor source](https://www.qbittorrent.org/download) (first-party).
-- **macOS:** Official desktop client; no macOS path is inferred here. [Vendor source](https://www.qbittorrent.org/download) (first-party).
+- **macOS:** Official desktop client; the process and path below are observed in a user-submitted crash report. [Vendor source](https://www.qbittorrent.org/download) (first-party).
 - **Linux:** Reviewed Flathub package. [Store source](https://flathub.org/apps/org.qbittorrent.qBittorrent) (third-party).
 
 ## Endpoint footprint
 
-A Flathub support issue identifies both `org.qbittorrent.qBittorrent` and `/app/bin/qbittorrent`; it also shows a package-specific configuration location under `~/.var/app/org.qbittorrent.qBittorrent/config/qBittorrent/`. The latter is a per-user data path and not a process-image detector. Native package installations may use `/usr/bin/qbittorrent`, outside this Flatpak-specific profile. The reviewed Linux process is `qbittorrent` and its executable path is `/app/bin/qbittorrent`. [Endpoint evidence](https://github.com/flathub/org.qbittorrent.qBittorrent/issues/223) (Third party). No Windows or macOS process or path is inferred from this Linux package.
+A Flathub support issue identifies both `org.qbittorrent.qBittorrent` and `/app/bin/qbittorrent`; it also shows a package-specific configuration location under `~/.var/app/org.qbittorrent.qBittorrent/config/qBittorrent/`. The latter is a per-user data path and not a process-image detector. Native package installations may use `/usr/bin/qbittorrent`, outside this Flatpak-specific profile. The reviewed Linux process is `qbittorrent` and its executable path is `/app/bin/qbittorrent`. [Endpoint evidence](https://github.com/flathub/org.qbittorrent.qBittorrent/issues/223) (Third party). The Linux package does not establish Windows or macOS images. A separate [upstream macOS crash report](https://github.com/qbittorrent/qBittorrent/issues/25268) (Third party, user submitted) identifies `qbittorrent` at `/Applications/qbittorrent.app/Contents/MacOS/qbittorrent`; confirm installed build, path, and signature before attribution.
 
 ## Network telemetry
 

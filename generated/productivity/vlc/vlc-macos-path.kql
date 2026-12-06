@@ -1,0 +1,7 @@
+// Application: VLC media player
+// Category: productivity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("VLC") and (FolderPath startswith "/Applications/VLC.app/Contents/MacOS/VLC")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

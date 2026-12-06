@@ -1,0 +1,84 @@
+reviewed_utc: '2026-12-06T21:36:45Z'
+# Product-family views only. The original briefs and detection files remain distinct.
+groups:
+- slug: chatgpt
+  title: ChatGPT
+  category: ai-tools
+  vendor: OpenAI
+  identity_evidence: https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app
+  identity_party: first-party
+  scope_note: >-
+    OpenAI describes ChatGPT as a shared product across web and current
+    Windows and macOS desktop clients. The web brief documents service access;
+    each desktop brief documents its own reviewed package and executable.
+    A web visit is not installation evidence. ChatGPT Classic is a separate
+    desktop edition and is not part of this group.
+  members:
+  - slug: chatgpt
+    title: ChatGPT
+    vendor: OpenAI
+    category: ai-tools
+    website: https://chatgpt.com/
+    presence_mode: web
+    identity_source: https://chatgpt.com/
+    identity_party: first-party
+    scope_note: Browser-service brief; its domain hunts do not establish a native desktop installation.
+  - slug: chatgpt-windows
+    title: ChatGPT for Windows
+    vendor: OpenAI
+    category: ai-tools
+    website: https://chatgpt.com/
+    presence_mode: endpoint
+    identity_source: https://learn.chatgpt.com/docs/enterprise/windows-deployment
+    identity_party: first-party
+    scope_note: Windows package brief with process and MSIX path evidence for the current Store product; separate from ChatGPT Classic.
+  - slug: chatgpt-macos
+    title: ChatGPT for macOS
+    vendor: OpenAI
+    category: ai-tools
+    website: https://chatgpt.com/
+    presence_mode: endpoint
+    identity_source: https://help.openai.com/en/articles/9275200-downloading-the-chatgpt-macos-app
+    identity_party: first-party
+    scope_note: Current macOS bundle with a sourced process, installed path, and OpenAI Team ID; ChatGPT Classic remains a separate app.
+- slug: claude
+  title: Claude
+  category: ai-tools
+  vendor: Anthropic
+  identity_evidence: https://claude.com/download
+  identity_party: first-party
+  scope_note: >-
+    Anthropic presents Claude through browser access and separately installed
+    Windows and macOS desktop clients. The web brief's service domain is
+    shared by access modes and cannot prove desktop installation. Each
+    endpoint brief retains its package-specific executable, path, signer,
+    and detection scope; Claude Code CLI remains a distinct product. Anthropic
+    also offers a Linux beta, whose endpoint footprint is not reviewed here.
+  members:
+  - slug: claude
+    title: Claude
+    vendor: Anthropic
+    category: ai-tools
+    website: https://claude.ai/
+    presence_mode: web
+    identity_source: https://claude.ai/
+    identity_party: first-party
+    scope_note: Browser-service brief; Claude web traffic does not establish a desktop client.
+  - slug: claude-desktop-windows
+    title: Claude Desktop for Windows
+    vendor: Anthropic
+    category: ai-tools
+    website: https://claude.com/download
+    presence_mode: endpoint
+    identity_source: https://claude.com/download
+    identity_party: first-party
+    scope_note: Windows MSIX brief with process, package-path, and signer review; Claude Code CLI is excluded.
+  - slug: claude-desktop-macos
+    title: Claude Desktop for macOS
+    vendor: Anthropic
+    category: ai-tools
+    website: https://claude.com/download
+    presence_mode: endpoint
+    identity_source: https://support.claude.com/en/articles/10065433-install-claude-desktop
+    identity_party: first-party
+    scope_note: Native Mac PKG and DMG client with a sourced executable, installed path, and observed Team ID; Claude Code CLI is excluded.

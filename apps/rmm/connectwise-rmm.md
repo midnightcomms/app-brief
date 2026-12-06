@@ -6,7 +6,7 @@ summary: Cloud-native Asio RMM for endpoint monitoring, patching, automation, an
 vendor: ConnectWise
 website: https://www.connectwise.com/platform/rmm
 updated: '2026-12-06'
-updated_utc: '2026-12-06T02:12:09Z'
+updated_utc: '2026-12-06T21:27:45Z'
 supported_os:
 - name: Windows
   scope: Installed endpoint agent; feature support varies by edition and release.
@@ -53,6 +53,8 @@ ConnectWise RMM is the cloud-native Asio platform product. Its packages advertis
 ## Endpoint footprint
 
 A third-party uninstall script documents platform-agent-core.exe and platform-agent-manager.exe in the ITSPlatform directory. The script is operational evidence, not a vendor file manifest; verify process metadata and deployment records before attributing a hit.
+
+ConnectWise's [RMM product page](https://www.connectwise.com/platform/rmm) confirms a macOS agent (source party: first-party; scope: ConnectWise RMM/Asio endpoint support; reviewed 2026-12-06T21:27:45Z). A [2025 MSP deployment note](https://content.provaltech.com/docs/5e0d8f5a-0a7c-4b71-879c-f24d616af32e/) independently describes deploying the Asio Platform agent to Mac endpoints (source party: third-party; scope: deployment, not installed file inventory; reviewed 2026-12-06T21:27:45Z). Neither source establishes the Mac agent's native process name, executable path, or installation directory. The Windows ITSPlatform names above and the separate Automate and ScreenConnect agents must not be reused as macOS RMM indicators. Obtain a Mac package manifest or a verified endpoint inventory before building a macOS presence rule.
 
 ## Network telemetry
 

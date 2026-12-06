@@ -1,0 +1,21 @@
+title: Kdenlive macOS Process Presence
+id: 975f2602-3462-504f-a6fa-622d2946d1e1
+description: Finds macOS processes associated with Kdenlive; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://discuss.kde.org/t/kdenlive-new-install-crashes-exiting-quick-setup-macos/49923
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /kdenlive
+  condition: selection

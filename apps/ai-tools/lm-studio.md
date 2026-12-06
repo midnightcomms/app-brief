@@ -7,7 +7,7 @@ summary: Desktop environment for downloading and running local language models a
 vendor: Element Labs Inc.
 website: https://lmstudio.ai/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:41:30Z'
+updated_utc: '2026-12-06T21:15:19Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
@@ -27,6 +27,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: LM Studio
+      role: Main macOS application image in an observed 0.4.17-beta+2 crash report; confirm version and bundle identity
+      source: https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/2062
+      source_party: third-party
+    paths:
+    - value: /Applications/LM Studio.app/Contents/MacOS/LM Studio
+      role: Main application executable path in the same 0.4.17-beta+2 Apple Silicon report
+      source: https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/2062
+      source_party: third-party
   Linux:
     processes:
     - value: lm-studio
@@ -116,7 +127,7 @@ LM Studio is a desktop environment for discovering, downloading, and running loc
 
 ## Endpoint footprint
 
-The reviewed [Flatpak manifest](https://github.com/flathub/ai.lmstudio.lm-studio/blob/master/ai.lmstudio.lm-studio.yaml) declares `lmstudio` as its launch command. The Linux process inventory includes `lm-studio`, with executable path `/app/extra/lmstudio/lm-studio`. The Flatpak per-app data and configuration root is `~/.var/app/ai.lmstudio.lm-studio/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
+The reviewed [Flatpak manifest](https://github.com/flathub/ai.lmstudio.lm-studio/blob/master/ai.lmstudio.lm-studio.yaml) declares `lmstudio` as its launch command. The Linux process inventory includes `lm-studio`, with executable path `/app/extra/lmstudio/lm-studio`. The Flatpak per-app data and configuration root is `~/.var/app/ai.lmstudio.lm-studio/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths. A [macOS crash report for 0.4.17-beta+2](https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/2062) (Third party) identifies the `LM Studio` process at `/Applications/LM Studio.app/Contents/MacOS/LM Studio` with bundle identifier `ai.elementlabs.lmstudio`. This version-scoped observation is separate from the Linux Flatpak image and should be checked against the installed Mac build.
 
 ## Network telemetry
 

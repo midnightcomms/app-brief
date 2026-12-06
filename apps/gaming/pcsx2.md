@@ -6,14 +6,14 @@ summary: PlayStation 2 emulator that runs user-supplied disc images and console 
 vendor: PCSX2 Team
 website: https://pcsx2.net/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:05:38Z'
+updated_utc: '2026-12-06T21:29:48Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://pcsx2.net/docs/setup/running/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official macOS build; native process observed in an upstream issue. The /Applications bundle is scoped to Homebrew Cask installs.
   source: https://pcsx2.net/docs/setup/running/
   source_party: first-party
 - name: Linux
@@ -26,6 +26,19 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: "PCSX2"
+      role: "Official macOS build; native process observed in an upstream issue. The /Applications bundle is scoped to Homebrew Cask installs."
+      source: "https://github.com/PCSX2/pcsx2/issues/10987"
+      source_party: "third-party"
+      detect: true
+    paths:
+    - value: "/Applications/PCSX2.app"
+      role: "Homebrew Cask installed bundle directory; other vendor downloads may retain versioned bundle names"
+      source: "https://formulae.brew.sh/cask/pcsx2"
+      source_party: "third-party"
+      detect: false
   Linux:
     processes:
     - value: pcsx2-qt
@@ -65,10 +78,12 @@ PCSX2 emulates PlayStation 2 CPU, memory, graphics, audio, storage, and peripher
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://pcsx2.net/docs/setup/running/) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://pcsx2.net/docs/setup/running/) (first-party).
+- **macOS:** Official macOS build; native process observed in an upstream issue. The /Applications bundle is scoped to Homebrew Cask installs. [Source](https://pcsx2.net/docs/setup/running/) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/net.pcsx2.PCSX2) (third-party).
 
 ## Endpoint footprint
+
+**macOS inventory.** The upstream issue tracker contains a macOS crash report naming native process `PCSX2` and a versioned `.app` bundle. [Homebrew Cask](https://formulae.brew.sh/cask/pcsx2) maps its current versioned artifact to `/Applications/PCSX2.app`; this bundle path applies only to that installation route. The executable name is supported by the crash report, but a universal unversioned full executable path is not asserted.
 
 The reviewed [Flatpak manifest](https://github.com/PCSX2/pcsx2/blob/master/.github/workflows/scripts/linux/flatpak/net.pcsx2.PCSX2.json) declares `pcsx2-qt` as its launch command. The Linux process inventory includes `pcsx2-qt`, with executable path `/app/bin/pcsx2-qt`. The Flatpak per-app data and configuration root is `~/.var/app/net.pcsx2.PCSX2/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -108,6 +123,8 @@ PCSX2 is a community project whose own README says development began in 2001; no
 
 ## Sources
 
+- [macOS process and crash path](https://github.com/PCSX2/pcsx2/issues/10987) (Third party)
+- [Homebrew Cask macOS bundle mapping](https://formulae.brew.sh/cask/pcsx2) (Third party)
 - [PCSX2 Flathub package and icon](https://flathub.org/apps/net.pcsx2.PCSX2) (Third party)
 - [Flatpak build manifest and launch command](https://github.com/PCSX2/pcsx2/blob/master/.github/workflows/scripts/linux/flatpak/net.pcsx2.PCSX2.json) (Third party)
 - [Product-specific executable mapping](https://github.com/PCSX2/pcsx2/blob/master/.github/workflows/scripts/linux/flatpak/net.pcsx2.PCSX2.json) (First Party)

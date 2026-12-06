@@ -1,0 +1,21 @@
+title: FreeCAD macOS Process Presence
+id: 6aa214a6-50db-5553-b5f0-b2a7338cf765
+description: Finds macOS processes associated with FreeCAD; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/FreeCAD/FreeCAD/issues/32955
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /freecad
+  condition: selection

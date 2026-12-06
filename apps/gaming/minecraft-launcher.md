@@ -6,14 +6,14 @@ summary: Official Minecraft PC launcher for account sign-in, game versions, down
 vendor: Mojang Studios (Microsoft)
 website: https://www.minecraft.net/en-us/download
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:05:38Z'
+updated_utc: '2026-12-06T21:22:59Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://www.minecraft.net/en-us/download
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official macOS desktop build; the bootstrap image name is generic and the bundle path is product scoped.
   source: https://www.minecraft.net/en-us/download
   source_party: first-party
 - name: Linux
@@ -43,6 +43,18 @@ platform_indicators:
       source: https://docs.flatpak.org/en/latest/conventions.html
       source_party: third-party
       detect: false
+  macOS:
+    processes:
+    - value: "launcher"
+      role: "macOS bootstrap process for official Minecraft Launcher; generic image name, context only"
+      source: https://minecraft.wiki/w/Minecraft_Launcher
+      source_party: third-party
+      detect: false
+    paths:
+    - value: "/Applications/Minecraft.app/Contents/MacOS/launcher"
+      role: "Documented official macOS launcher bootstrap path; installed app can be relocated"
+      source: https://minecraft.wiki/w/Minecraft_Launcher
+      source_party: third-party
 recent_research:
 - title: 'Minecraft2Shell: Security Flaw in Server Resource Packs'
   url: https://craftcontrol.org/news/minecraft2shell-resource-pack-vulnerability/
@@ -66,10 +78,12 @@ The Minecraft Launcher signs the user into a Microsoft/Minecraft account, manage
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://www.minecraft.net/en-us/download) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://www.minecraft.net/en-us/download) (first-party).
+- **macOS:** Official macOS desktop build; the bootstrap image name is generic and the bundle path is product scoped. [Source](https://www.minecraft.net/en-us/download) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/com.mojang.Minecraft) (third-party).
 
 ## Endpoint footprint
+
+**macOS inventory:** The official Minecraft download page includes macOS. The [Minecraft Wiki launcher guide](https://minecraft.wiki/w/Minecraft_Launcher) (third party) documents `/Applications/Minecraft.app/Contents/MacOS/launcher`; a [Mojang issue report](https://bugs.mojang.com/browse/MCL-26895) also identifies the `Minecraft.app/Contents/MacOS/launcher` bootstrap on Mac. The bare `launcher` image name is generic and context only. The launcher may load a versioned UI component under user application support and start Java game processes; do not treat those as the bootstrap image without separate evidence.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/com.mojang.Minecraft/blob/master/com.mojang.Minecraft.yml) declares `minecraft` as its launch command. The Linux process inventory includes `minecraft-launcher`, with executable path `/app/extra/minecraft-launcher/minecraft-launcher`. The Flatpak per-app data and configuration root is `~/.var/app/com.mojang.Minecraft/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -105,6 +119,7 @@ The exact Flathub shell wrapper execs /app/extra/minecraft-launcher/minecraft-la
 
 ## Sources
 
+- [Minecraft Launcher macOS executable path](https://minecraft.wiki/w/Minecraft_Launcher) (Third party)
 - [Minecraft Launcher Flathub package and icon](https://flathub.org/apps/com.mojang.Minecraft) (Third party)
 - [Flatpak build manifest and launch command](https://github.com/flathub/com.mojang.Minecraft/blob/master/com.mojang.Minecraft.yml) (Third party)
 - [Product-specific executable mapping](https://github.com/flathub/com.mojang.Minecraft/blob/master/minecraft) (Third Party)

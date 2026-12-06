@@ -6,14 +6,14 @@ summary: 3D-print slicer and printer-management client for Bambu and compatible 
 vendor: Bambu Lab
 website: https://bambulab.com/en/download/studio
 updated: '2026-12-06'
-updated_utc: '2026-12-06T19:54:41Z'
+updated_utc: '2026-12-06T21:22:09Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://bambulab.com/en/download/studio
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official desktop build; Mac app executable and observed Applications path are listed below.
   source: https://bambulab.com/en/download/studio
   source_party: first-party
 - name: Linux
@@ -42,6 +42,17 @@ platform_indicators:
       source: https://docs.flatpak.org/en/latest/conventions.html
       source_party: third-party
       detect: false
+  macOS:
+    processes:
+    - value: BambuStudio
+      role: Mac desktop slicer executable in Bambu Lab build script
+      source: https://github.com/bambulab/BambuStudio/blob/master/BuildMac.sh
+      source_party: first-party
+    paths:
+    - value: /Applications/BambuStudio.app/Contents/MacOS/BambuStudio
+      role: Installed Mac desktop slicer image observed in project crash report
+      source: https://github.com/bambulab/BambuStudio/issues/11136
+      source_party: third-party
 recent_research:
 - title: Fake download sites for MobaXterm, OrcaSlicer, Bambu Studio and Anycubic Slicer are handing
     out a new Go infostealer
@@ -73,6 +84,8 @@ Bambu Studio imports 3D models, arranges and slices parts into printer instructi
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/com.bambulab.BambuStudio) (third-party).
 
 ## Endpoint footprint
+
+The [Bambu Lab Mac build script](https://github.com/bambulab/BambuStudio/blob/master/BuildMac.sh) names `BambuStudio.app/Contents/MacOS/BambuStudio` (first-party). A [macOS crash report on its product issue tracker](https://github.com/bambulab/BambuStudio/issues/11136) records the installed image at `/Applications/BambuStudio.app/Contents/MacOS/BambuStudio` with bundle ID `com.bambulab.bambu-studio` (third-party report; reviewed 2026-12-06T21:22:09Z). This Mac executable differs from the Linux Flatpak image; use bundle ID and signing evidence to confirm a hit.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/com.bambulab.BambuStudio/blob/master/com.bambulab.BambuStudio.yml) declares `entrypoint` as its launch command. The Linux process inventory includes `bambu-studio`, with executable path `/app/bin/bambu-studio`. The Flatpak per-app data and configuration root is `~/.var/app/com.bambulab.BambuStudio/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

@@ -7,14 +7,14 @@ summary: Cross-platform screenshot capture and annotation utility with a command
 vendor: Flameshot contributors
 website: https://flameshot.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:37:50Z'
+updated_utc: '2026-12-06T21:19:34Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
   source: https://flameshot.org/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
+  scope: Official macOS release; the v14 image is recorded as version-specific context only.
   source: https://flameshot.org/
   source_party: first-party
 - name: Linux
@@ -27,6 +27,19 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: flameshot
+      role: Observed Flameshot v14 macOS GUI image; context only pending v15 image verification
+      source: https://github.com/flameshot-org/flameshot/issues/4964
+      source_party: third-party
+      detect: false
+    paths:
+    - value: /Applications/Flameshot.app/Contents/MacOS/flameshot
+      role: Observed Flameshot v14 macOS GUI image; context only pending v15 image verification
+      source: https://github.com/flameshot-org/flameshot/issues/4964
+      source_party: third-party
+      detect: false
   Linux:
     processes:
     - value: flameshot
@@ -74,10 +87,12 @@ Flameshot captures a selected screen region or display and lets the user add tex
 ## Operating system support
 
 - **Windows:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://flameshot.org/) (first-party).
-- **macOS:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://flameshot.org/) (first-party).
+- **macOS:** Official macOS release; the v14 image is recorded as version-specific context only. [Source](https://github.com/flameshot-org/flameshot/issues/4964) (Third party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.flameshot.Flameshot) (third-party).
 
 ## Endpoint footprint
+
+A [v14.0.0 report](https://github.com/flameshot-org/flameshot/issues/4964) from an upstream user gives the process `flameshot` and path `/Applications/Flameshot.app/Contents/MacOS/flameshot`. The [v15 Homebrew cask](https://github.com/Homebrew/homebrew-cask/blob/main/Casks/f/flameshot.rb) confirms the `Flameshot.app` bundle name, but the v15 inner executable was not independently checked. The v14 image is retained as context only and excluded from generated detections.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/org.flameshot.Flameshot/blob/master/org.flameshot.Flameshot.yml) declares `flameshot` as its launch command. The Linux process inventory includes `flameshot`, with executable path `/app/bin/flameshot`. The Flatpak per-app data and configuration root is `~/.var/app/org.flameshot.Flameshot/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -95,7 +110,7 @@ Flameshot is an open-source project maintained by its contributors rather than a
 
 ## Analyst notes
 
-Exact chart identity is org.flameshot.Flameshot, a Linux desktop Flatpak. The Flathub manifest currently points at upstream v15.0.0 (commit f4f2e4e879f0e9b4cb7efb59f6b3f44ed05b1843) and names command flameshot; upstream src/CMakeLists.txt installs its flameshot executable into bindir, yielding /app/bin/flameshot. Search-engine Flathub app text still shows 14.0.0, so the user’s installed revision and the deployed store listing must be checked rather than inferred from master manifest alone. Flameshot offers Windows, macOS and Linux downloads; no exact Windows/macOS image paths or cryptographic signer subjects were verified here. The official site has copyright from 2017 and third-party repository history dates creation to 2017-05-10; 2017 is project-start context, not incorporation. No product-origin country or separate legal entity was established. The logo and app icon are in upstream data/img/app. Network-feature evidence is the first-party https://github.com/flameshot-org/flameshot/blob/master/CMakeLists.txt; the historical upload URL is documented at first-party https://flameshot.org/docs/guide/imgur-help/. NVD CPE keyword search found no exact Flameshot CPE, yet NVD CVE product-name search found CVE-2026-62294; CPE absence must not suppress product CVEs. NVD/GitHub CNA reports CVSS v4 5.1 Medium for that CVE, while the repository advisory currently displays CVSS v4 2.4 Low; both are recorded as a source disagreement. The Windows-only GHSA-6qcf-hw42-mx5x has no CVE ID and is listed as research, not in CVES. The generated Defender KQL and Sigma templates use the sourced Linux process and path; they are presence leads, not a maliciousness verdict. LogScale generation depends on a sourced compatible event field mapping and is not inferred from this package name alone.
+Exact chart identity is org.flameshot.Flameshot, a Linux desktop Flatpak. The Flathub manifest currently points at upstream v15.0.0 (commit f4f2e4e879f0e9b4cb7efb59f6b3f44ed05b1843) and names command flameshot; upstream src/CMakeLists.txt installs its flameshot executable into bindir, yielding /app/bin/flameshot. Search-engine Flathub app text still shows 14.0.0, so the user’s installed revision and the deployed store listing must be checked rather than inferred from master manifest alone. Flameshot offers Windows, macOS and Linux downloads; a v14 macOS image path was observed as context only, while no exact Windows image path or cryptographic signer subject was verified here. The official site has copyright from 2017 and third-party repository history dates creation to 2017-05-10; 2017 is project-start context, not incorporation. No product-origin country or separate legal entity was established. The logo and app icon are in upstream data/img/app. Network-feature evidence is the first-party https://github.com/flameshot-org/flameshot/blob/master/CMakeLists.txt; the historical upload URL is documented at first-party https://flameshot.org/docs/guide/imgur-help/. NVD CPE keyword search found no exact Flameshot CPE, yet NVD CVE product-name search found CVE-2026-62294; CPE absence must not suppress product CVEs. NVD/GitHub CNA reports CVSS v4 5.1 Medium for that CVE, while the repository advisory currently displays CVSS v4 2.4 Low; both are recorded as a source disagreement. The Windows-only GHSA-6qcf-hw42-mx5x has no CVE ID and is listed as research, not in CVES. The Linux executable inventory is detection eligible. The macOS image observation is context only until the current release image is verified. LogScale generation depends on a sourced compatible event field mapping and is not inferred from this package name alone.
 
 ## TPRM intake considerations
 

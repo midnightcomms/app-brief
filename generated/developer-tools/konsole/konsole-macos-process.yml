@@ -1,0 +1,21 @@
+title: Konsole macOS Process Presence
+id: d17bba59-74c7-5a9b-9cc2-5ba32af9c057
+description: Finds macOS processes associated with Konsole; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/KDE/konsole/blob/master/src/CMakeLists.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /konsole
+  condition: selection

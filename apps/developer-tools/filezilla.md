@@ -5,8 +5,8 @@ category: developer-tools
 summary: FTP, FTPS, and SFTP client used to browse and transfer remote files.
 vendor: FileZilla
 website: https://filezilla-project.org/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T21:19:22Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
@@ -25,6 +25,18 @@ indicators:
   paths: []
   domains: []
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: filezilla
+      role: FileZilla Client macOS executable in a Hexnode-managed installation report
+      source: https://www.hexnode.com/forums/topic/filezilla-from-hexnode-repository-installs-on-macos-but-wont-open-due-to-missing-executable-permission/
+      source_party: third-party
+    paths:
+    - value: /Applications/FileZilla.app/Contents/MacOS/filezilla
+      role: FileZilla Client macOS executable path in the same deployment report
+      source: https://www.hexnode.com/forums/topic/filezilla-from-hexnode-repository-installs-on-macos-but-wont-open-due-to-missing-executable-permission/
+      source_party: third-party
 recent_research: []
 ---
 
@@ -41,6 +53,8 @@ NVD CPE family: `cpe:2.3:a:filezilla-project:filezilla_client:*:*:*:*:*:*:*:*`. 
 ## Endpoint footprint
 
 The community package manifest identifies `filezilla.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/filezilla.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+A [Hexnode-managed macOS deployment report](https://www.hexnode.com/forums/topic/filezilla-from-hexnode-repository-installs-on-macos-but-wont-open-due-to-missing-executable-permission/) (Third party) identifies `filezilla` at `/Applications/FileZilla.app/Contents/MacOS/filezilla`; a separate [Check Point endpoint guide](https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/CP_Check_Point_Endpoint_Security_Admin_Guide.pdf) (Third party) uses the same path as its macOS trusted-executable example. This covers the standard Mac bundle; verify the observed path, FileZilla package, and signature.
 
 ## Network telemetry
 

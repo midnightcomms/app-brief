@@ -416,6 +416,15 @@ products:
     scope: OpenAI publishes the Store-signed MSIX, but a certificate subject and fingerprint
       for the installed ChatGPT.exe were not independently verified; a research report
       observes OpenAI-signed Setup.exe in a separate sideloading campaign.
+  chatgpt-macos:
+    status: signer-observed
+    reviewed_utc: '2026-12-06T21:34:32Z'
+    signers:
+    - name: OpenAI OpCo, LLC
+      source: https://help.openai.com/en/articles/20001159-how-to-add-openai-apps-to-your-macos-application-allowlist
+      source_party: first-party
+      scope: Current macOS Developer ID organization and Team ID 2DC432GLL2 for OpenAI apps;
+        certificate SHA-256 is published, but issuer, serial, and expiry remain unverified.
   claude-desktop-windows:
     status: signer-observed
     signers:
@@ -424,6 +433,15 @@ products:
       source_party: third-party
       scope: User-submitted 2026-11-02 report of official Windows MSIX and bootstrapper
         signing; current Store build and installed Claude.exe require local validation.
+  claude-desktop-macos:
+    status: signer-observed
+    reviewed_utc: '2026-12-06T21:35:16Z'
+    signers:
+    - name: Anthropic PBC
+      source: https://github.com/anthropics/claude-code/issues/54908
+      source_party: third-party
+      scope: User-submitted Mac Desktop report of Developer ID Application signing with
+        Team ID Q6L2SF6YDW; current PKG, DMG, and helpers require local validation.
   digidoc4-windows:
     status: signer-observed
     signers:

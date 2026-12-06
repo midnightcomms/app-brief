@@ -7,7 +7,7 @@ summary: Remote access and endpoint management platform with a persistent Window
 vendor: TeamViewer
 website: https://www.teamviewer.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T02:20:00Z'
+updated_utc: '2026-12-06T21:14:28Z'
 supported_os:
 - name: Windows
   scope: TeamViewer Remote and Tensor on supported Windows client and Server releases;
@@ -68,6 +68,44 @@ indicators:
     valid_to: '2020-12-23'
     source: https://lolrmm.io/api/rmm_tools.json
     source_party: third-party
+platform_indicators:
+  macOS:
+    processes:
+    - value: TeamViewer
+      role: Full-client GUI process shown in TeamViewer's macOS Activity Monitor guide;
+        distinguish the full client from Host and QuickSupport editions
+      source: https://static.teamviewer.com/resources/2022/05/Remote-Management-User-Guide_v11-01-2205.pdf
+      source_party: first-party
+    - value: TeamViewer_Service
+      role: Full-client background service shown in the vendor's macOS guide and
+        independently observed in a 2026 user report
+      source: https://static.teamviewer.com/resources/2022/05/Remote-Management-User-Guide_v11-01-2205.pdf
+      source_party: first-party
+    - value: TeamViewer_Desktop
+      role: Additional full-client desktop component in the vendor's 2022 Activity
+        Monitor example; installation and version scope vary
+      source: https://static.teamviewer.com/resources/2022/05/Remote-Management-User-Guide_v11-01-2205.pdf
+      source_party: first-party
+      detect: false
+    paths:
+    - value: /Applications/TeamViewer.app/Contents/MacOS/TeamViewer
+      role: Full-client GUI executable observed in a historical macOS crash report;
+        context only because package placement and edition can differ
+      source: https://community.teamviewer.com/English/discussion/comment/31830
+      source_party: third-party
+      detect: false
+    - value: /Applications/TeamViewer.app/Contents/MacOS/TeamViewer_Service
+      role: Full-client service executable observed in historical process and crash
+        output; context only pending current package verification
+      source: https://community.teamviewer.com/English/discussion/31917/teamviewer-13-1-wont-start-on-my-mac/
+      source_party: third-party
+      detect: false
+    - value: /Applications/TeamViewer.app/Contents/Helpers/TeamViewer_Desktop
+      role: Full-client desktop helper observed in historical macOS process output;
+        context only pending current package verification
+      source: https://community.teamviewer.com/German/discussion/70357/keine-verbindung-obwohl-teamviewer-dienste-laufen/p1
+      source_party: third-party
+      detect: false
 recent_research:
 - title: TeamViewer security advisory (AV26-977)
   url: https://www.cyber.gc.ca/en/alerts-advisories/teamviewer-security-advisory-av26-977
@@ -90,6 +128,8 @@ TeamViewer provides attended and unattended remote access, support, and managed 
 ## Endpoint footprint
 
 The [official setup guide](https://dl.teamviewer.com/docs/en/TeamViewer_Tensor_SetupGuide_ScriptSolution.pdf) names `TeamViewer.exe`, `TeamViewer_Service.exe`, and optional `TeamViewer_Desktop.exe`. A [remote management guide](https://static.teamviewer.com/resources/2022/05/Remote-Management-User-Guide_v11-01-2205.pdf) shows the Windows service under `C:\Program Files (x86)\TeamViewer\`. The desktop component is listed as context because it is not present in every deployment. Paths vary by architecture and installation type.
+
+For macOS, the same [first-party remote management guide](https://static.teamviewer.com/resources/2022/05/Remote-Management-User-Guide_v11-01-2205.pdf) shows `TeamViewer`, `TeamViewer_Service`, and `TeamViewer_Desktop` in Activity Monitor. A [2026 user report](https://community.teamviewer.com/English/discussion/109259/teamviewer-cant-open-on-osx) independently describes the GUI and service on a current full-client build. Historical [crash output](https://community.teamviewer.com/English/discussion/comment/31830) and [process output](https://community.teamviewer.com/German/discussion/70357/keine-verbindung-obwohl-teamviewer-dienste-laufen/p1) provide the listed bundle-relative executable paths. Those paths are context only; verify edition and current package location before using them as exact detections.
 
 ## Network telemetry
 

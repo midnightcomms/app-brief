@@ -6,15 +6,15 @@ summary: Unofficial Electron desktop wrapper for the YouTube Leanback television
 vendor: shy / VacuumTube project
 website: https://github.com/shy1132/VacuumTube
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:20:13Z'
+updated_utc: '2026-12-06T21:25:10Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
   source: https://github.com/shy1132/VacuumTube/blob/main/README.md
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
-  source: https://github.com/shy1132/VacuumTube/blob/main/README.md
+  scope: Project ships a macOS DMG; exact installed GUI executable is not independently established.
+  source: https://github.com/shy1132/VacuumTube/releases
   source_party: first-party
 - name: Linux
   scope: Reviewed Flathub desktop package; process and path are scoped to this build.
@@ -58,10 +58,12 @@ VacuumTube loads the official YouTube Leanback web interface inside an Electron 
 ## Operating system support
 
 - **Windows:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://github.com/shy1132/VacuumTube/blob/main/README.md) (first-party).
-- **macOS:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://github.com/shy1132/VacuumTube/blob/main/README.md) (first-party).
+- **macOS:** Project ships a macOS DMG; exact installed GUI executable is not independently established. [Source](https://github.com/shy1132/VacuumTube/releases) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/rocks.shy.VacuumTube) (third-party).
 
 ## Endpoint footprint
+
+The [project releases](https://github.com/shy1132/VacuumTube/releases) include an ARM64 macOS DMG, and its [README](https://github.com/shy1132/VacuumTube/blob/main/README.md) documents `~/Library/Application Support/VacuumTube/` as macOS user data. No installed GUI executable path was verified; the test-suite mock of a `/Applications/VacuumTube.app` path is not build-output evidence. (First party).
 
 The reviewed [Flatpak manifest](https://github.com/flathub/rocks.shy.VacuumTube/blob/master/rocks.shy.VacuumTube.yml) declares `startvacuumtube` as its launch command. The Linux process inventory includes `vacuumtube`, with executable path `/app/bin/vacuumtube/vacuumtube`. The Flatpak per-app data and configuration root is `~/.var/app/rocks.shy.VacuumTube/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

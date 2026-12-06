@@ -1,0 +1,21 @@
+title: GNU Image Manipulation Program macOS Process Presence
+id: d3fbc326-b1ef-5f46-a239-2b1441520978
+description: Finds macOS processes associated with GNU Image Manipulation Program;
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://developer.gimp.org/core/debug/debugging-tips/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /gimp
+  condition: selection

@@ -6,14 +6,14 @@ summary: Custom Electron Discord client with Vencord features and screen-sharing
 vendor: Vencord Contributors
 website: https://vesktop.dev/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T19:30:42Z'
+updated_utc: '2026-12-06T21:25:10Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://vesktop.dev/install/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official macOS desktop release; recorded executable observation is limited to older version 1.5.3.
   source: https://vesktop.dev/install/
   source_party: first-party
 - name: Linux
@@ -26,6 +26,19 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: Vesktop
+      role: Observed macOS version 1.5.3 main image; context only
+      source: https://github.com/Vencord/Vesktop/issues/727
+      source_party: third-party
+      detect: false
+    paths:
+    - value: /Applications/Vesktop.app/Contents/MacOS/Vesktop
+      role: Observed macOS version 1.5.3 binary; context only
+      source: https://github.com/Vencord/Vesktop/issues/727
+      source_party: third-party
+      detect: false
   Linux:
     processes:
     - value: vesktop.bin
@@ -58,10 +71,12 @@ Vesktop wraps Discord web functionality in Electron and adds Vencord customizati
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://vesktop.dev/install/) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://vesktop.dev/install/) (first-party).
+- **macOS:** Official macOS desktop release; recorded executable observation is limited to older version 1.5.3. [Source](https://vesktop.dev/install/) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/dev.vencord.Vesktop) (third-party).
 
 ## Endpoint footprint
+
+A [project issue report](https://github.com/Vencord/Vesktop/issues/727) shows version 1.5.3 launched from `/Applications/Vesktop.app/Contents/MacOS/Vesktop`. This older observation is context only; the [current Homebrew cask](https://formulae.brew.sh/cask/vesktop) uses lowercase `vesktop.app`, and its inner executable was not verified. (Third-party observation and package catalog).
 
 The reviewed [Flatpak manifest](https://github.com/flathub/dev.vencord.Vesktop/blob/master/dev.vencord.Vesktop.yml) declares `startvesktop` as its launch command. The Linux process inventory includes `vesktop.bin`, with executable path `/app/bin/vesktop/vesktop.bin`. The Flatpak per-app data and configuration root is `~/.var/app/dev.vencord.Vesktop/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

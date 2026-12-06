@@ -6,14 +6,14 @@ summary: Open-source media center for local, network, and internet video, music,
 vendor: Kodi Foundation / Team Kodi
 website: https://kodi.tv/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:12:59Z'
+updated_utc: '2026-12-06T21:19:34Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
   source: https://kodi.tv/download/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
+  scope: Kodi macOS GUI image reviewed in v21 and subsequent project issue updates.
   source: https://kodi.tv/download/
   source_party: first-party
 - name: Linux
@@ -42,6 +42,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: Kodi
+      role: Observed Kodi v21 and later macOS GUI image
+      source: https://github.com/xbmc/xbmc/issues/25268
+      source_party: third-party
+    paths:
+    - value: /Applications/Kodi.app/Contents/MacOS/Kodi
+      role: Observed Kodi v21 and later macOS GUI image
+      source: https://github.com/xbmc/xbmc/issues/25268
+      source_party: third-party
   Linux:
     processes:
     - value: kodi.bin
@@ -85,7 +96,7 @@ Kodi is a 10-foot-interface media center that indexes and plays user-supplied vi
 ## Operating system support
 
 - **Windows:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://kodi.tv/download/) (first-party).
-- **macOS:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://kodi.tv/download/) (first-party).
+- **macOS:** Kodi macOS GUI image reviewed in v21 and subsequent project issue updates. [Source](https://github.com/xbmc/xbmc/issues/25268) (Third party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/tv.kodi.Kodi) (third-party).
 - **Android:** Official platform availability; endpoint indicators for this OS were not reviewed here. [Source](https://kodi.tv/download/) (first-party).
 - **iOS:** Official platform availability; endpoint indicators for this OS were not reviewed here. [Source](https://kodi.tv/download/) (first-party).
@@ -93,6 +104,8 @@ Kodi is a 10-foot-interface media center that indexes and plays user-supplied vi
 - **webOS:** Official platform availability; endpoint indicators for this OS were not reviewed here. [Source](https://kodi.tv/download/) (first-party).
 
 ## Endpoint footprint
+
+A [Kodi macOS issue with v21 and later nightly observations](https://github.com/xbmc/xbmc/issues/25268) invokes `/Applications/Kodi.app/Contents/MacOS/Kodi`; a [v21.1 crash report](https://github.com/xbmc/xbmc/issues/25761) records `Kodi` as the process at that path. The macOS GUI image is distinct from the Linux Flatpak `kodi.bin` image. Add-ons and user-selected media locations should be assessed separately.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/tv.kodi.Kodi/blob/master/tv.kodi.Kodi.yml) declares `kodi` as its launch command. The Linux process inventory includes `kodi.bin`, with executable path `/app/lib/kodi/kodi.bin`. The Flatpak per-app data and configuration root is `~/.var/app/tv.kodi.Kodi/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -114,7 +127,7 @@ Kodi is developed by the volunteer Team Kodi and overseen by the Kodi Foundation
 
 ## Analyst notes
 
-The Kodi/XBMC project traces to 2002, while the governing XBMC Foundation was established on 2009-01-16 as a US nonprofit; the top-level year and country describe the legal organization. The Foundation oversees trademarks, finances, and governance, while volunteer Team Kodi develops the code. The charted Flatpak is a Linux package at version 21.3-Omega; other platform binaries and paths differ. Kodi 22 Piers RC 2 release notes from 2026-11-12 mention SMB discovery and closed-caption buffer-overflow fixes, but do not assign CVEs or establish whether this stable 21.3 Flatpak is affected. NVD lists the exact cpe:2.3:a:kodi:kodi family and six older product CVEs, with none published in the six-month window. The recent keyword match CVE-2026-138914 is a Linux-kernel decoder issue, not a Kodi product CVE. A verified code-signing certificate for the reviewed Linux Flatpak was not established. The generated Defender KQL and Sigma templates use the sourced Linux process and path; they are presence leads, not a maliciousness verdict. LogScale generation depends on a sourced compatible event field mapping and is not inferred from this package name alone.
+The Kodi/XBMC project traces to 2002, while the governing XBMC Foundation was established on 2009-01-16 as a US nonprofit; the top-level year and country describe the legal organization. The Foundation oversees trademarks, finances, and governance, while volunteer Team Kodi develops the code. The charted Flatpak is a Linux package at version 21.3-Omega; other platform binaries and paths differ. Kodi 22 Piers RC 2 release notes from 2026-11-12 mention SMB discovery and closed-caption buffer-overflow fixes, but do not assign CVEs or establish whether this stable 21.3 Flatpak is affected. NVD lists the exact cpe:2.3:a:kodi:kodi family and six older product CVEs, with none published in the six-month window. The recent keyword match CVE-2026-138914 is a Linux-kernel decoder issue, not a Kodi product CVE. A verified code-signing certificate for the reviewed Linux Flatpak was not established. The reviewed Linux and macOS executable inventories provide presence leads; confirm package provenance, version, and local context before attribution. LogScale generation depends on a sourced compatible event field mapping and is not inferred from this package name alone.
 
 ## TPRM intake considerations
 

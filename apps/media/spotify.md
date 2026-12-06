@@ -6,7 +6,7 @@ summary: Music, podcast, and audiobook streaming client with account-based playb
 vendor: Spotify AB
 website: https://www.spotify.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T14:49:15Z'
+updated_utc: '2026-12-06T21:15:19Z'
 chart_aliases:
 - source_type: windows
   source_id: 9NCBCSZSJRSB
@@ -20,7 +20,7 @@ supported_os:
   source: https://support.spotify.com/us/article/supported-devices-for-spotify/
   source_party: first-party
 - name: macOS
-  scope: macOS 13 or later desktop client; a macOS executable path was not verified for this review.
+  scope: macOS 13 or later desktop client; process and path observation below is scoped to a reported build.
   source: https://support.spotify.com/us/article/supported-devices-for-spotify/
   source_party: first-party
 - name: Linux
@@ -49,6 +49,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: Spotify
+      role: macOS desktop client executable observed in a Spotify Community crash report
+      source: https://community.spotify.com/forum/en/discussion/7097869/macos-application-segmentation-fault
+      source_party: third-party
+    paths:
+    - value: /Applications/Spotify.app/Contents/MacOS/Spotify
+      role: macOS desktop executable path reported for version 1.2.70; verify the local package
+      source: https://community.spotify.com/forum/en/discussion/7097869/macos-application-segmentation-fault
+      source_party: third-party
   Linux:
     processes:
     - value: spotify
@@ -85,7 +96,7 @@ NVD CPE: **No current product CPE mapped**. [NVD CPE search](https://services.nv
 
 A [Windows sample record](https://www.freefixer.com/library/file/Spotify.exe-323637/) (Third party) identifies `Spotify.exe` version `1.3.6.1921`, signed by Spotify AB, with a standalone per-user install under `AppData\Roaming\Spotify`. A [Sysmon configuration](https://github.com/Intrinsec/WEF-handbook-appendix/blob/master/sysmon/sysmon-config.xml) (Third party) documents the Store package prefix `C:\Program Files\WindowsApps\SpotifyAB.SpotifyMusic_`; the full directory changes with package version and architecture. Validate the observed path and Store package identity before attributing `Spotify.exe`.
 
-The [pinned Flathub manifest](https://github.com/flathub/com.spotify.Client/blob/a3afae117b3403923846053fac2bdfbc43a20a7d/com.spotify.Client.json) (Third party) installs a launcher at `/app/bin/spotify`. Its [launcher script](https://github.com/flathub/com.spotify.Client/blob/a3afae117b3403923846053fac2bdfbc43a20a7d/spotify-bin) invokes the actual client at `/app/extra/bin/spotify`. These paths describe this Flatpak packaging, not Spotify's Snap or Debian packages. The package grants network and audio access and read-only access to the user's music and pictures directories, which matters for Linux intake. A stable macOS executable name and path were not verified here.
+The [pinned Flathub manifest](https://github.com/flathub/com.spotify.Client/blob/a3afae117b3403923846053fac2bdfbc43a20a7d/com.spotify.Client.json) (Third party) installs a launcher at `/app/bin/spotify`. Its [launcher script](https://github.com/flathub/com.spotify.Client/blob/a3afae117b3403923846053fac2bdfbc43a20a7d/spotify-bin) invokes the actual client at `/app/extra/bin/spotify`. These paths describe this Flatpak packaging, not Spotify's Snap or Debian packages. The package grants network and audio access and read-only access to the user's music and pictures directories, which matters for Linux intake. A [macOS crash report for Spotify 1.2.70](https://community.spotify.com/forum/en/discussion/7097869/macos-application-segmentation-fault) (Third party) identifies the `Spotify` image at `/Applications/Spotify.app/Contents/MacOS/Spotify`. Confirm the installed build and code signature before applying the Mac image or path searches.
 
 ## Operating system support
 

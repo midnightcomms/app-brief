@@ -1,0 +1,21 @@
+title: FileZilla Client macOS Process Presence
+id: 3e6639f6-661d-5325-94bc-7ce3c31c7b75
+description: Finds macOS processes associated with FileZilla Client; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://www.hexnode.com/forums/topic/filezilla-from-hexnode-repository-installs-on-macos-but-wont-open-due-to-missing-executable-permission/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /filezilla
+  condition: selection

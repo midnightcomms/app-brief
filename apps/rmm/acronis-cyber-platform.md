@@ -5,8 +5,8 @@ category: rmm
 summary: Cloud cyber protection and endpoint management platform with Acronis Windows agents.
 vendor: Acronis
 website: https://www.acronis.com/en-us/products/cloud/cyber-protect/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T21:17:58Z'
 supported_os:
   - name: Windows
     scope: "Cyber Protection agent for supported Windows client and Server releases; Windows on ARM has a separate agent with feature limits."
@@ -14,6 +14,7 @@ supported_os:
   - name: macOS
     scope: "Agent for Mac on macOS 13, 14, 15, 26, and 27; protection capabilities vary by version."
     source: https://www.acronis.com/en/support/documentation/CyberProtectionService/supported-operating-systems-and-environments.html
+    source_party: first-party
   - name: Linux
     scope: "Agent for Linux on supported distributions and kernels; backup and security feature matrices differ."
     source: https://www.acronis.com/en/support/documentation/CyberProtectionService/supported-operating-systems-and-environments.html
@@ -69,6 +70,52 @@ indicators:
       detect: false
       source: https://care.acronis.com/s/article/47189-Acronis-Cyber-Protect-Cloud-access-ports-and-hostnames?language=en_US
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: RegisterAgent
+      role: Manual registration utility invoked by the vendor's macOS command;
+        not the persistent protection agent, so context only
+      source: https://www.acronis.com/en/support/documentation/CyberProtectionService/passwords-special-characters-blank-spaces.html
+      source_party: first-party
+      detect: false
+    - value: aakore
+      role: Agent core executable identified by a third-party Intune permission
+        profile; its launchd service is named by Acronis, but current image scope
+        was not independently checked
+      source: https://www.reddit.com/r/Intune/comments/1g623s1/help_with_macos_system_extension_pppc_failing/
+      source_party: third-party
+      detect: false
+    - value: cyber-protect-service
+      role: Protection service observed in a third-party macOS permission profile;
+        module and version scope vary, so context only
+      source: https://www.reddit.com/r/Intune/comments/1g623s1/help_with_macos_system_extension_pppc_failing/
+      source_party: third-party
+      detect: false
+    paths:
+    - value: /Library/Application Support/BackupClient/Acronis/RegisterAgentTool/RegisterAgent
+      role: Mac manual-registration executable; utility context only
+      source: https://www.acronis.com/en/support/documentation/CyberProtectionService/passwords-special-characters-blank-spaces.html
+      source_party: first-party
+      detect: false
+    - value: /Library/Application Support/Acronis/Agent/etc/aakore.yaml
+      role: Cloud agent core configuration file documented for macOS; data context
+        only, not an executable
+      source: https://www.acronis.com/en/support/documentation/CyberProtectionService/proxy-server-settings.html
+      source_party: first-party
+      detect: false
+    - value: /Library/Application Support/Acronis/Agent/aakore
+      role: Agent core executable path in a third-party Intune permission profile;
+        historical context pending current package verification
+      source: https://www.reddit.com/r/Intune/comments/1g623s1/help_with_macos_system_extension_pppc_failing/
+      source_party: third-party
+      detect: false
+    - value: /Library/Application Support/Acronis/CyberProtectionService/cyber-protect-service
+      role: Protection module executable path in the same Intune profile; context
+        only because the module may be disabled or absent
+      source: https://www.reddit.com/r/Intune/comments/1g623s1/help_with_macos_system_extension_pppc_failing/
+      source_party: third-party
+      detect: false
 recent_research: []
 ---
 
@@ -85,6 +132,8 @@ Acronis Cyber Platform combines backup and recovery, endpoint protection, vulner
 ## Endpoint footprint
 
 The documented core components include `aakore.exe` and `adp-agent.exe`; the inventory below lists additional module processes. The [user guide](https://dl.acronis.com/u/pdf/CyberProtectionService_userguide_en-US.pdf) gives `C:\Program Files\BackupClient\` as a default installation directory; administrators can change it. `mms.exe` is shared with other Acronis products, and optional RMM executables are excluded from the baseline process hunt to reduce ambiguous attribution.
+
+For macOS, [Acronis's current guide](https://www.acronis.com/en/support/documentation/CyberProtectionService/proxy-server-settings.html) names the agent-core configuration file under `/Library/Application Support/Acronis/Agent/` and the `aakore` and `acronis_mms` **launchd service labels**; a service label is not proof of the process image name. The [manual-registration reference](https://www.acronis.com/en/support/documentation/CyberProtectionService/passwords-special-characters-blank-spaces.html) gives the exact `RegisterAgent` utility path. A [third-party Intune permission profile](https://www.reddit.com/r/Intune/comments/1g623s1/help_with_macos_system_extension_pppc_failing/) supplies the `aakore` and optional `cyber-protect-service` executable paths. These latter paths have not been checked against a current installation and remain context only; they are not promoted to Mac detections.
 
 ## Network telemetry
 

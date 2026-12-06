@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Asset and vulnerability assessment agent that reports endpoint state to Qualys.
 vendor: Qualys
 website: https://www.qualys.com/cloud-agent/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T21:09:49Z'
 supported_os:
 - name: Windows
   scope: Cloud agent; feature and version support follow the linked vendor requirements.
@@ -28,6 +28,30 @@ indicators:
   paths: []
   domains: []
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: qualys-cloud-agent
+      role: Qualys Cloud Agent macOS daemon named in the vendor's agent 1.7+ guide
+      source: https://docs.qualys.com/en/ca/latest/mergedProjects/macos-install-guide/anti-virus_and_hips/anti-virus_and_hips.htm
+      source_party: first-party
+    paths:
+    - value: /Applications/QualysCloudAgent.app/Contents/MacOS/
+      role: Installed macOS agent program directory; exact daemon image path is not
+        specified by this source, so this directory is context only
+      source: https://docs.qualys.com/en/ca/latest/mergedProjects/macos-install-guide/anti-virus_and_hips/anti-virus_and_hips.htm
+      source_party: first-party
+      detect: false
+    - value: /Applications/QualysCloudAgent.app/Contents/MacOS/qualys-cloud-agent.sh
+      role: Configuration and activation script, not the long-running daemon
+      source: https://docs.qualys.com/en/ca/install-guide/macos/installation/installation_steps.htm
+      source_party: first-party
+      detect: false
+    - value: /Library/Application Support/QualysCloudAgent/Data/
+      role: Agent data and manifest directory in macOS agent 1.7+; context only
+      source: https://docs.qualys.com/en/ca/latest/mergedProjects/macos-install-guide/anti-virus_and_hips/anti-virus_and_hips.htm
+      source_party: first-party
+      detect: false
 recent_research: []
 ---
 
@@ -45,6 +69,8 @@ NVD CPE family: `cpe:2.3:a:qualys:cloud_agent:*:*:*:*:*:*:*:*`, `cpe:2.3:a:qualy
 
 The linked technical source identifies `QualysAgent.exe` on Windows. [Review the source](https://docs.qualys.com/en/ca/install-guide/windows/configuration/configure_exclusions.htm) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
 
+For macOS agent 1.7 and later, the [vendor exclusion guide](https://docs.qualys.com/en/ca/latest/mergedProjects/macos-install-guide/anti-virus_and_hips/anti-virus_and_hips.htm) names the daemon `qualys-cloud-agent` and lists the `/Applications/QualysCloudAgent.app/Contents/MacOS/` program directory and `/Library/Application Support/QualysCloudAgent/Data/` data directory. The [installation guide](https://docs.qualys.com/en/ca/install-guide/macos/installation/installation_steps.htm) names `qualys-cloud-agent.sh` as an activation script. None of these sources gives an exact full path for the daemon image, so the generated macOS hunt uses the daemon name; the directories and script remain context only. Older 1.5 and 1.6 agents place Data and Config inside the app bundle.
+
 ## Network telemetry
 
 No stable, process-specific service destination was established in the reviewed sources for this profile. The catalog does not turn a homepage or broad vendor domain into an endpoint network indicator. For an investigation, correlate `DeviceNetworkEvents` with the observed process, tenant configuration, proxy logs, and the vendor's current network requirements.
@@ -52,6 +78,8 @@ No stable, process-specific service destination was established in the reviewed 
 ## Signing certificates
 
 No current certificate subject, serial, and fingerprint were verified for the Windows binary from the selected sources. The signing KQL joins observed process hashes to Defender's certificate table; validate the actual signature and trust chain before using it for policy.
+
+No macOS agent signer or complete certificate identity was established from the reviewed sources.
 
 ## Company and iconography
 

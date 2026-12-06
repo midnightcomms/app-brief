@@ -4,7 +4,7 @@ description: Finds Windows processes associated with CrowdStrike Falcon Sensor f
   application inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://www.crowdstrike.com/wp-content/uploads/2024/07/Repairing-Falcon-Windows-Sensors-1.pdf
 falsepositives:

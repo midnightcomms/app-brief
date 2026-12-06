@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-06T20:31:01.382553+00:00",
+  "checked_at": "2026-12-06T21:39:56.560443+00:00",
   "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables",
   "pages": {
     "index": {
       "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables",
-      "sha256": "043097f2d160c51c6a635a7f1b05ea76b304bb81beff0c7dd810f140a6727714"
+      "sha256": "f45d70e532c1e0c7453e6d2d1d551ec323831858c5e21d3ac845ffcac6e5310a"
     },
     "DeviceProcessEvents": {
       "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
-      "sha256": "573679a42ca7ba529b1cf3931478b950f8a171f3d2803dedc63643051486933c"
+      "sha256": "5ea38b5594499ef73c0f79309fd52757ebdf78408d9b407a7473ea282b84d23d"
     },
     "DeviceNetworkEvents": {
       "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table",
-      "sha256": "7c5b3f5bb080a770a4de7c86091f2a69278fe585ffbfb2c1e29b84149700ba26"
+      "sha256": "7a5d97582a69a501d48dee4f2e6d64c93686f3055a7c2717e95f34d9940f3047"
     },
     "DeviceFileCertificateInfo": {
       "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefilecertificateinfo-table",
-      "sha256": "31fafd9cb3b96532d70ef7fbe7981ac4306dff4c8e9d2449986cf25e49c1819c"
+      "sha256": "3cbe09a3d9a26f3899e800014593d8e315a76b69aa6822e7a5a61834fba9a7af"
     }
   },
   "columns": {

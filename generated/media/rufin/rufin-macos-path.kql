@@ -1,0 +1,7 @@
+// Application: Rufin
+// Category: media
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("rufin") and (FolderPath startswith "/Applications/Rufin.app/Contents/MacOS/rufin")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

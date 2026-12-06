@@ -465,6 +465,14 @@ links:
   reviewed_utc: '2026-12-06T19:30:42Z'
   scope_note: The process and executable path are scoped to the reviewed Flathub package com.bitwarden.desktop;
     verify the installed revision and Flatpak app ID.
+- source_type: macos
+  source_id: '1352778147'
+  brief_slug: bitwarden-password-manager
+  identity_source: https://apps.apple.com/us/app/bitwarden/id1352778147
+  reviewed_utc: '2026-12-06T21:17:38Z'
+  scope_note: A user-submitted crash report for Mac App Store item 1352778147 identifies
+    the Bitwarden process and exact executable path in version 2026.10.4; verify
+    the installed bundle, version, and signature before attribution.
 - source_type: linux
   source_id: com.github.Matoking.protontricks
   brief_slug: protontricks

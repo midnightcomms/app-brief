@@ -5,8 +5,8 @@ category: developer-tools
 summary: Local container development environment with a background backend and container networking.
 vendor: Docker
 website: https://www.docker.com/products/docker-desktop/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T21:15:38Z'
 supported_os:
 - name: Windows
   scope: Desktop containers; feature and version support follow the linked vendor requirements.
@@ -28,6 +28,28 @@ indicators:
     source: https://docs.docker.com/desktop/setup/install/windows-install/
   domains: []
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: com.docker.backend
+      role: Docker Desktop macOS backend process; location observed in version 4.93.0
+      source: https://github.com/docker/desktop-feedback/issues/725
+      source_party: third-party
+    - value: com.docker.vmnetd
+      role: Optional privileged Docker Desktop network helper; context only, may remain after app removal
+      source: https://docs.docker.com/desktop/setup/install/mac-permission-requirements/
+      source_party: first-party
+      detect: false
+    paths:
+    - value: /Applications/Docker.app/Contents/MacOS/com.docker.backend
+      role: Docker Desktop macOS backend executable observed in version 4.93.0; user-local installs differ
+      source: https://github.com/docker/desktop-feedback/issues/725
+      source_party: third-party
+    - value: /Library/PrivilegedHelperTools/com.docker.vmnetd
+      role: Optional vendor-documented privileged helper executable; context only
+      source: https://docs.docker.com/desktop/setup/install/mac-permission-requirements/
+      source_party: first-party
+      detect: false
 recent_research: []
 ---
 
@@ -44,6 +66,8 @@ NVD CPE family: `cpe:2.3:a:docker:desktop:*:*:*:*:*:*:*:*`, `cpe:2.3:a:docker:do
 ## Endpoint footprint
 
 The linked technical source identifies `com.docker.backend.exe` on Windows. [Review the source](https://docs.docker.com/desktop/features/networking/) alongside the observed file hash and signer. The documented Windows directory is `C:\Program Files\Docker\Docker\`. A custom or versioned installation may differ. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, [Docker's permissions guide](https://docs.docker.com/desktop/setup/install/mac-permission-requirements/) names `com.docker.backend` as the Desktop backend process. A [Docker project report for version 4.93.0](https://github.com/docker/desktop-feedback/issues/725) records that executable at `/Applications/Docker.app/Contents/MacOS/com.docker.backend`. Docker also documents the optional privileged network helper `com.docker.vmnetd` at `/Library/PrivilegedHelperTools/com.docker.vmnetd`; it is context only because helper presence alone does not establish an active Desktop installation. User-local app installs can change the backend path.
 
 ## Network telemetry
 

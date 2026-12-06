@@ -6,15 +6,15 @@ summary: MSP360 cloud RMM agent for monitoring, patching, scripting, and remote 
 vendor: MSP360
 website: https://www.msp360.com/rmm/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T02:12:09Z'
+updated_utc: '2026-12-06T21:27:45Z'
 supported_os:
 - name: Windows
   scope: Installed endpoint agent; feature support varies by edition and release.
   source: https://www.msp360.com/resources/blog/getting-started-with-msp360-remote-monitoring-and-management/
   source_party: first-party
 - name: macOS
-  scope: Installed endpoint agent; feature support varies by edition and release.
-  source: https://www.msp360.com/resources/blog/getting-started-with-msp360-remote-monitoring-and-management/
+  scope: RMM Agent for macOS 13, 14, 15, and 26; features depend on agent release and license.
+  source: https://help.mspbackups.com/remote-management/rmm-service/deployment/rmm-macos-installation
   source_party: first-party
 - name: Linux
   scope: Installed endpoint agent; feature support varies by edition and release.
@@ -64,6 +64,8 @@ MSP360 RMM provides agent-based monitoring, alerts, patch policy, PowerShell scr
 ## Endpoint footprint
 
 LOLRMM lists RMM.Agent.exe among many MSP360 backup and remote desktop binaries. This profile detects only the RMM agent and leaves sibling product files as investigation context.
+
+The [MSP360 Mac installation guide](https://help.mspbackups.com/remote-management/rmm-service/deployment/rmm-macos-installation), last modified 2026-11-26, says the RMM Agent is installed as an Applications item and starts collecting monitoring data when installed (source party: first-party; scope: MSP360 RMM Agent for macOS 13, 14, 15, and 26; reviewed 2026-12-06T21:27:45Z). It does not give the actual `.app` bundle filename or native service process/path. This is an explicit unresolved inventory gap: an Applications UI label is insufficient to derive an executable path, and no macOS detection is generated. Obtain a versioned RMM installer manifest or endpoint file inventory; do not substitute names from the MSP360 Backup or Connect products.
 
 ## Network telemetry
 

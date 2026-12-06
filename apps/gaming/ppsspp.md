@@ -7,7 +7,7 @@ summary: PlayStation Portable emulator that runs user-supplied game images on de
 vendor: Henrik Rydgård
 website: https://www.ppsspp.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T18:13:40Z'
+updated_utc: '2026-12-06T21:29:48Z'
 supported_os:
 - name: Windows
   scope: Official desktop distribution; this profile does not claim Windows binary
@@ -15,7 +15,7 @@ supported_os:
   source: https://www.ppsspp.org/downloads
   source_party: first-party
 - name: macOS
-  scope: Official desktop distribution; this profile does not claim macOS paths.
+  scope: Official macOS SDL build; upstream owner and build instructions identify PPSSPPSDL as the native executable.
   source: https://www.ppsspp.org/downloads
   source_party: first-party
 - name: Linux
@@ -28,6 +28,19 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: "PPSSPPSDL"
+      role: "Official macOS SDL build; upstream owner and build instructions identify PPSSPPSDL as the native executable."
+      source: "https://github.com/hrydgard/ppsspp/wiki/Build-instructions/a1ae48416a372e0b99d653630c987fa4cb784401"
+      source_party: "first-party"
+      detect: true
+    paths:
+    - value: "/Applications/PPSSPPSDL.app/Contents/MacOS/PPSSPPSDL"
+      role: "Upstream owner gives this as an example path, not a verified universal installed location; context only"
+      source: "https://github.com/hrydgard/ppsspp/issues/20481"
+      source_party: "first-party"
+      detect: false
   Linux:
     processes:
     - value: PPSSPPSDL
@@ -55,10 +68,12 @@ PPSSPP emulates a Sony PlayStation Portable and loads game images supplied by th
 ## Operating system support
 
 - **Windows:** Official desktop distribution; this profile does not claim Windows binary paths. [Vendor source](https://www.ppsspp.org/downloads) (first-party).
-- **macOS:** Official desktop distribution; this profile does not claim macOS paths. [Vendor source](https://www.ppsspp.org/downloads) (first-party).
+- **macOS:** Official macOS SDL build; upstream owner and build instructions identify PPSSPPSDL as the native executable. [Vendor source](https://www.ppsspp.org/downloads) (first-party).
 - **Linux:** Reviewed Flathub package. [Store source](https://flathub.org/apps/org.ppsspp.PPSSPP) (third-party).
 
 ## Endpoint footprint
+
+**macOS inventory.** Upstream [macOS build instructions](https://github.com/hrydgard/ppsspp/wiki/Build-instructions/a1ae48416a372e0b99d653630c987fa4cb784401) identify the SDL app executable as `PPSSPPSDL`. The project owner gives `/Applications/PPSSPPSDL.app/Contents/MacOS/PPSSPPSDL` as a qualified example in an [issue discussion](https://github.com/hrydgard/ppsspp/issues/20481), so that path is context only; check the installed bundle before using a path match.
 
 The Flathub manifest sets `PPSSPPSDL` as its command. A field crash report in the upstream issue tracker shows `/app/bin/PPSSPPSDL` and the `org.ppsspp.PPSSPP` Flatpak service identity together. No game image filename is promoted to an application indicator because content files are not the executable. The reviewed Linux process is `PPSSPPSDL` and its executable path is `/app/bin/PPSSPPSDL`. [Endpoint evidence](https://github.com/hrydgard/ppsspp/issues/20475) (Third party). No Windows or macOS process or path is inferred from this Linux package.
 
@@ -94,6 +109,8 @@ No product-specific threat-intelligence or security-research story from the revi
 
 ## Sources
 
+- [Upstream macOS SDL build instructions](https://github.com/hrydgard/ppsspp/wiki/Build-instructions/a1ae48416a372e0b99d653630c987fa4cb784401) (First party)
+- [Maintainer macOS executable-path example](https://github.com/hrydgard/ppsspp/issues/20481) (First party)
 - [PPSSPP official site](https://www.ppsspp.org/) (First party)
 - [Flathub product listing and icon](https://flathub.org/apps/org.ppsspp.PPSSPP) (Third party)
 - [Product and executable evidence](https://github.com/hrydgard/ppsspp/issues/20475) (Third party)

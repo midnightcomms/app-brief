@@ -6,7 +6,7 @@ summary: Media player that opens local files, discs, and network streams across 
 vendor: VideoLAN
 website: https://www.videolan.org/vlc/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T14:14:29Z'
+updated_utc: '2026-12-06T21:15:19Z'
 chart_aliases:
 - source_type: linux
   source_id: org.videolan.VLC
@@ -39,6 +39,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: VLC
+      role: macOS player image observed in third-party macOS application verification research
+      source: https://objectivebythesea.org/v2/talks/OBTS_v2_Wardle.pdf
+      source_party: third-party
+    paths:
+    - value: /Applications/VLC.app/Contents/MacOS/VLC
+      role: macOS player executable path observed in the same research; verify installed build
+      source: https://objectivebythesea.org/v2/talks/OBTS_v2_Wardle.pdf
+      source_party: third-party
   Linux:
     processes:
     - value: vlc.bin
@@ -72,7 +83,7 @@ NVD CPE family: `cpe:2.3:a:videolan:vlc_media_player:*:*:*:*:*:*:*:*`, `cpe:2.3:
 
 The community package manifest identifies `vlc.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/vlc.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
 
-The [Flathub manifest](https://github.com/flathub/org.videolan.VLC/blob/a0f425f6a9a8f2d11735cf6abf10c64821a50ea2/org.videolan.VLC.yaml) (Third party) builds the `org.videolan.VLC` package and renames the compiled `/app/bin/vlc` to `/app/bin/vlc.bin`. Its [launch script](https://github.com/flathub/org.videolan.VLC/blob/a0f425f6a9a8f2d11735cf6abf10c64821a50ea2/vlc.sh) invokes `vlc.bin`. This path is inside the Flatpak sandbox; confirm the app ID and package version on the endpoint.
+The [Flathub manifest](https://github.com/flathub/org.videolan.VLC/blob/a0f425f6a9a8f2d11735cf6abf10c64821a50ea2/org.videolan.VLC.yaml) (Third party) builds the `org.videolan.VLC` package and renames the compiled `/app/bin/vlc` to `/app/bin/vlc.bin`. Its [launch script](https://github.com/flathub/org.videolan.VLC/blob/a0f425f6a9a8f2d11735cf6abf10c64821a50ea2/vlc.sh) invokes `vlc.bin`. This path is inside the Flatpak sandbox; confirm the app ID and package version on the endpoint. [macOS application verification research](https://objectivebythesea.org/v2/talks/OBTS_v2_Wardle.pdf) (Third party) separately observes the `VLC` image at `/Applications/VLC.app/Contents/MacOS/VLC`; this is a Mac bundle path, not a Flathub path. Verify the installed app version and signature.
 
 ## Network telemetry
 

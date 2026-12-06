@@ -1,0 +1,7 @@
+// Application: Chromium Web Browser
+// Category: browsers
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Chromium") and (FolderPath startswith "/Applications/Chromium.app/Contents/MacOS/Chromium")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Webex App for application i
   and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://github.com/ScoopInstaller/Extras/blob/master/bucket/webex.json
 falsepositives:

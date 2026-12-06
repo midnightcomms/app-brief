@@ -5,8 +5,8 @@ category: rmm
 summary: Cloud remote monitoring and management platform with CentraStage Windows agent components.
 vendor: Datto, a Kaseya company
 website: https://www.datto.com/products/rmm/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T21:11:03Z'
 supported_os:
   - name: Windows
     scope: "Datto RMM agent on Windows 10/11 and Windows Server 2016/2019/2022/2025; Home and IoT editions are excluded."
@@ -44,6 +44,34 @@ indicators:
       role: RMM service domain
       source: https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AllowListRequirements.htm
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: AEMAgent
+      role: macOS per-user menu-bar agent process documented by Datto
+      source: https://rmm.datto.com/help/en/Content/5AGENT/Deployment/DeployAgent.htm
+      source_party: first-party
+    - value: RMM.WebRemote
+      role: Optional macOS Web Remote component; context only because it runs only when the module is present
+      source: https://rmm.datto.com/help/en/Content/5AGENT/Deployment/DeployAgent.htm
+      source_party: first-party
+      detect: false
+    paths:
+    - value: /usr/local/share/CentraStage/AEMAgent
+      role: Documented location of the macOS AEMAgent session component; directory or executable boundary not established
+      source: https://rmm.datto.com/help/en/Content/5AGENT/Deployment/DeployAgent.htm
+      source_party: first-party
+      detect: false
+    - value: /Applications/RMM Agent.app
+      role: Application bundle after the Datto RMM 15.2.0 agent rollout; not an executable path
+      source: https://rmm.datto.com/help/en/Content/0HOME/ReleaseNotes/2026/ReleaseNotesDattoRMMv15.2.0.htm
+      source_party: first-party
+      detect: false
+    - value: /Applications/AEM Agent.app
+      role: Application bundle before the Datto RMM 15.2.0 agent rollout; not an executable path
+      source: https://rmm.datto.com/help/en/Content/0HOME/ReleaseNotes/2026/ReleaseNotesDattoRMMv15.2.0.htm
+      source_party: first-party
+      detect: false
 recent_research:
 - title: Fake Adobe Update Emails Are Handing Threat Actors Remote Control of Victims’ Computers
   url: https://cofense.com/blog/fake-adobe-update-emails-are-handing-threat-actors-remote-control-of-victims-computers
@@ -63,6 +91,8 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 Datto RMM uses an installed agent and cloud console to collect endpoint health and inventory, deploy patches and policies, schedule jobs and scripts, and support remote takeover. The [agent documentation](https://rmm.datto.com/help/en/Content/5AGENT/AGENTANDAGENTBROWSER.htm?Highlight=Agent+Browser) distinguishes the background agent from the Agent Browser used for interactive support. A technician with job or remote-control rights can change endpoint state; review those permissions separately. The original CentraStage name remains visible in Windows components.
 
 ## Endpoint footprint
+
+[Datto's agent deployment guide](https://rmm.datto.com/help/en/Content/5AGENT/Deployment/DeployAgent.htm) names the macOS `AEMAgent` menu-bar process at `/usr/local/share/CentraStage/AEMAgent` and an optional versioned `RMM.WebRemote` component. The guide also names a `CagService` service, which is not treated here as a verified process filename. [Datto RMM 15.2.0 release notes](https://rmm.datto.com/help/en/Content/0HOME/ReleaseNotes/2026/ReleaseNotesDattoRMMv15.2.0.htm) resolve the two documented bundle names: `/Applications/AEM Agent.app` precedes rollout and `/Applications/RMM Agent.app` follows the agent update. Both bundles remain context only because the release notes do not identify the executable within them. Check the installed agent version and actual process path before attribution.
 
 The [Datto allowlist requirements](https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AllowListRequirements.htm) identify `CagService.exe` under `C:\Program Files (x86)\CentraStage\` and `AEMAgent.exe` under `C:\ProgramData\CentraStage\AEMAgent\`. A [2026 release note](https://rmm.datto.com/help/en/Content/0HOME/ReleaseNotes/2026/ReleaseNotesDattoRMMv15.1.4.htm) also names the optional, versioned `RMM.WebRemote.exe`. It is listed for analyst context and excluded from the generated presence query because it is tied to a remote-support component. Versioned components and tenant installations may add more files.
 

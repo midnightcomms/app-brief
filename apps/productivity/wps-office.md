@@ -6,15 +6,15 @@ summary: Office suite for documents, spreadsheets, presentations, and PDF work.
 vendor: Kingsoft Office Software Inc.
 website: https://www.wps.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:20:13Z'
+updated_utc: '2026-12-06T21:25:10Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
   source: https://www.wps.com/download/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
-  source: https://www.wps.com/download/
+  scope: Vendor macOS desktop edition; the observed wpsoffice image below is specific to a regional build.
+  source: https://www.wps.com/office/mac/
   source_party: first-party
 - name: Linux
   scope: Reviewed Flathub desktop package; process and path are scoped to this build.
@@ -26,6 +26,19 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: wpsoffice
+      role: Observed regional macOS build 12.1.25201; context only, global edition unverified
+      source: https://bbs.wps.cn/topic/82203
+      source_party: third-party
+      detect: false
+    paths:
+    - value: /Applications/wpsoffice.app/Contents/MacOS/wpsoffice
+      role: Observed regional macOS build 12.1.25201; context only
+      source: https://bbs.wps.cn/topic/82203
+      source_party: third-party
+      detect: false
   Linux:
     processes:
     - value: wps
@@ -96,10 +109,12 @@ WPS Office provides Writer, Spreadsheets, Presentation, and PDF applications tha
 ## Operating system support
 
 - **Windows:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://www.wps.com/download/) (first-party).
-- **macOS:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://www.wps.com/download/) (first-party).
+- **macOS:** Vendor macOS desktop edition; the observed wpsoffice image below is specific to a regional build. [Source](https://www.wps.com/office/mac/) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/com.wps.Office) (third-party).
 
 ## Endpoint footprint
+
+The [global vendor page](https://www.wps.com/office/mac/) confirms a macOS edition. A [WPS community crash report](https://bbs.wps.cn/topic/82203) records `wpsoffice` at `/Applications/wpsoffice.app/Contents/MacOS/wpsoffice` for regional build 12.1.25201. That observation is context only; it does not establish the image or bundle spelling for every WPS Mac release. (First-party availability; third-party endpoint observation).
 
 The reviewed [Flatpak manifest](https://github.com/flathub/com.wps.Office/blob/master/com.wps.Office.yml) declares `wps` as its launch command. The Linux process inventory includes `wps`, with executable path `/app/extra/wps-office/office6/wps`. The Flatpak per-app data and configuration root is `~/.var/app/com.wps.Office/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

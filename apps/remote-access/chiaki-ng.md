@@ -6,15 +6,15 @@ summary: PlayStation 4 and 5 Remote Play client for local and internet game stre
 vendor: Street Pea and chiaki-ng contributors
 website: https://chiaki-ng.github.io/chiaki-ng/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:00:05Z'
+updated_utc: '2026-12-06T21:22:09Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://github.com/chiaki-ng/chiaki-ng/releases/tag/v1.10.1
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
-  source: https://github.com/chiaki-ng/chiaki-ng/releases/tag/v1.10.1
+  scope: Current release packages target Apple Silicon macOS 15 or later; no current Intel package.
+  source: https://github.com/chiaki-ng/chiaki-ng/blob/main/docs/setup/installation.md
   source_party: first-party
 - name: Linux
   scope: Reviewed Flathub desktop package; process and path are scoped to this build.
@@ -42,6 +42,20 @@ platform_indicators:
       source: https://docs.flatpak.org/en/latest/conventions.html
       source_party: third-party
       detect: false
+  macOS:
+    processes:
+    - value: chiaki
+      role: chiaki-ng macOS desktop image guarded by its product-specific app-bundle path
+      source: https://github.com/chiaki-ng/chiaki-ng/blob/main/docs/setup/installation.md
+      source_party: first-party
+      command_line_marker: /Applications/chiaki-ng.app/Contents/MacOS/chiaki
+      require_marker: true
+    paths:
+    - value: /Applications/chiaki-ng.app/Contents/MacOS/chiaki
+      role: Project-documented Mac executable used to start chiaki-ng with OpenGL; context for guarded process query
+      source: https://github.com/chiaki-ng/chiaki-ng/blob/main/docs/setup/installation.md
+      source_party: first-party
+      detect: false
 recent_research:
 - title: Release v1.10.1
   url: https://github.com/chiaki-ng/chiaki-ng/releases/tag/v1.10.1
@@ -68,6 +82,8 @@ chiaki-ng is a Qt/C++ client derived from Chiaki for pairing with a PlayStation 
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/io.github.streetpea.Chiaki4deck) (third-party).
 
 ## Endpoint footprint
+
+The [chiaki-ng installation guide](https://github.com/chiaki-ng/chiaki-ng/blob/main/docs/setup/installation.md) identifies `/Applications/chiaki-ng.app/Contents/MacOS/chiaki` as the Mac executable (first-party; scope: Apple Silicon macOS 15 or later release packages; reviewed 2026-12-06T21:22:09Z). The process is `chiaki`, a name shared with older forks, so the Mac hunt requires the product-specific launch path in the command line. The project says current Intel macOS packages are no longer built. A moved app bundle may require analyst adjustment of the marker.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/io.github.streetpea.Chiaki4deck/blob/master/io.github.streetpea.Chiaki4deck.yaml) declares `chiaki` as its launch command. The Linux process inventory includes `chiaki`, with executable path `/app/bin/chiaki`. The Flatpak per-app data and configuration root is `~/.var/app/io.github.streetpea.Chiaki4deck/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

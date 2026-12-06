@@ -9,16 +9,17 @@ website: https://www.logmeinrescue.com/
 first_party_domains:
 - logmein.com
 updated: '2026-12-06'
-updated_utc: '2026-12-06T02:20:00Z'
+updated_utc: '2026-12-06T21:14:28Z'
 supported_os:
 - name: Windows
   scope: Attended support applet; feature and version support follow the linked vendor
     requirements.
   source: https://www.logmein.com/products/rescue
 - name: macOS
-  scope: Attended support applet; feature and version support follow the linked vendor
-    requirements.
-  source: https://www.logmein.com/products/rescue
+  scope: Session-scoped attended customer applet, downloaded by the user and normally
+    removed after the session; separate from the installed technician console.
+  source: https://secure.logmeinrescue.com/welcome/Documents/Pdfs/LogMeInRescue_ConnectionGuide.pdf
+  source_party: first-party
 - name: Android
   scope: Mobile support with feature limits; feature and version support follow the
     linked vendor requirements.
@@ -52,6 +53,16 @@ indicators:
     valid_to: '2027-05-11'
     source: https://lolrmm.io/api/rmm_tools.json
     source_party: third-party
+platform_indicators:
+  macOS:
+    processes:
+    - value: Support-LogMeInRescue
+      role: Customer applet executable observed inside a macOS app bundle; session
+        download name and placement can vary, so context only
+      source: https://community.goto.com/discussion/289499/unable-to-open-logmein-rescue-applet
+      source_party: third-party
+      detect: false
+    paths: []
 recent_research: []
 ---
 
@@ -68,6 +79,8 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 ## Endpoint footprint
 
 The linked technical source identifies `Support-LogMeInRescue.exe` on Windows. [Review the source](https://secure.logmeinrescue.com/Common/Pdfs/LogMeInRescue_ConnectionGuide.pdf) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+For macOS, the [vendor's connection guide](https://secure.logmeinrescue.com/welcome/Documents/Pdfs/LogMeInRescue_ConnectionGuide.pdf) describes a customer applet launched from Downloads and automatically removed when the session ends. A [third-party support guide](https://its.uiowa.edu/services/installing-logmein-rescue-support-personal-devices) identifies the downloaded item as `Support-LogMeInRescue`, and a [customer's applet report](https://community.goto.com/discussion/289499/unable-to-open-logmein-rescue-applet) identifies a same-named Unix executable inside the bundle. The latter is a historical version observation. Download location and app bundle suffix can vary by session and browser, so no fixed path is asserted. The installed macOS technician console is a separate product role and is excluded from this applet inventory.
 
 ## Network telemetry
 

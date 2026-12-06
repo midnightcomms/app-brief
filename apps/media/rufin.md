@@ -6,14 +6,14 @@ summary: Native music player for local libraries, shares, and media servers.
 vendor: screwy and Rufin contributors
 website: https://rufin.app/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:28:18Z'
+updated_utc: '2026-12-06T21:25:10Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
   source: https://github.com/rufin-app/rufin/blob/v0.21.0/README.md
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
+  scope: Official macOS app bundle; project Info.plist identifies the executable name.
   source: https://github.com/rufin-app/rufin/blob/v0.21.0/README.md
   source_party: first-party
 - name: Linux
@@ -26,6 +26,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: rufin
+      role: Main macOS executable named by project CFBundleExecutable
+      source: https://github.com/rufin-app/rufin/blob/master/packaging/macos/Info.plist.in
+      source_party: first-party
+    paths:
+    - value: /Applications/Rufin.app/Contents/MacOS/rufin
+      role: Official bundle executable when installed in Applications
+      source: https://github.com/rufin-app/rufin/blob/master/packaging/macos/Info.plist.in
+      source_party: first-party
   Linux:
     processes:
     - value: rufin
@@ -59,10 +70,12 @@ Rufin is a GTK4/libadwaita music player with a Rust core and GStreamer playback.
 ## Operating system support
 
 - **Windows:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://github.com/rufin-app/rufin/blob/v0.21.0/README.md) (first-party).
-- **macOS:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://github.com/rufin-app/rufin/blob/v0.21.0/README.md) (first-party).
+- **macOS:** Official macOS app bundle; project Info.plist identifies the executable name. [Source](https://github.com/rufin-app/rufin/blob/v0.21.0/README.md) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/app.rufin.rufin) (third-party).
 
 ## Endpoint footprint
+
+The current [project macOS Info.plist template](https://github.com/rufin-app/rufin/blob/master/packaging/macos/Info.plist.in) sets `CFBundleExecutable` to `rufin`. Its [installation instructions](https://github.com/rufin-app/rufin/blob/v0.21.0/README.md) identify `Rufin.app` under `/Applications` for the DMG route, yielding `/Applications/Rufin.app/Contents/MacOS/rufin`. This refers to the current rufin-app project, not the former screwys Flatpak identity. (First party).
 
 The reviewed [Flatpak manifest](https://github.com/flathub/app.rufin.rufin/blob/master/app.rufin.rufin.json) declares `rufin` as its launch command. The Linux process inventory includes `rufin`, with executable path `/app/bin/rufin`. The Flatpak per-app data and configuration root is `~/.var/app/app.rufin.rufin/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

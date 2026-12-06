@@ -5,8 +5,8 @@ category: rmm
 summary: RMM and IT service platform with a Windows AteraAgent and documented agent API hosts.
 vendor: Atera
 website: https://www.atera.com/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T21:11:03Z'
 supported_os:
   - name: Windows
     scope: "Atera agent on Windows 11 and Windows Server 2019, 2022, and 2025; older releases are unsupported."
@@ -66,6 +66,30 @@ indicators:
       sha256: F166BF0CC1FB75EA35DB8FB76143A4946A63FF5B1720F787B99014D4777D81D7
       valid_to: '2025-03-18'
       source: https://support.atera.com/hc/article_attachments/21961996265116
+platform_indicators:
+  macOS:
+    processes: []
+    paths:
+    - value: /Applications/AteraAgent.app
+      role: macOS agent application bundle documented by Atera; context only because the native executable name is unverified
+      source: https://support.atera.com/hc/en-us/articles/18093055354524-Whitelist-Atera-in-your-antivirus-and-other-security-programs
+      source_party: first-party
+      detect: false
+    - value: /Library/Application Support/com.atera.ateraagent
+      role: macOS agent support-data directory; not a process image
+      source: https://support.atera.com/hc/en-us/articles/18093055354524-Whitelist-Atera-in-your-antivirus-and-other-security-programs
+      source_party: first-party
+      detect: false
+    - value: /Library/LaunchDaemons/com.atera.agent.plist
+      role: macOS launch daemon property list; context only
+      source: https://support.atera.com/hc/en-us/articles/18093055354524-Whitelist-Atera-in-your-antivirus-and-other-security-programs
+      source_party: first-party
+      detect: false
+    - value: /Library/LaunchDaemons/com.atera.ateraagent.plist
+      role: Alternate macOS launch daemon property list; context only
+      source: https://support.atera.com/hc/en-us/articles/18093055354524-Whitelist-Atera-in-your-antivirus-and-other-security-programs
+      source_party: first-party
+      detect: false
 recent_research:
 - title: Tenant Spray - Wider SaaS Supply Chain Targeting Beyond ConnectWise
   url: https://www.obsidiansecurity.com/incident-watch/wider-saas-supply-chain-targeting-beyond-connectwise
@@ -85,6 +109,8 @@ NVD CPE family: `cpe:2.3:a:atera:atera:*:*:*:*:*:*:*:*`. [NVD CPE search](https:
 Atera is a cloud RMM and service desk platform. Its [agent FAQ](https://support.atera.com/hc/en-us/articles/10799709643804-Atera-agent-FAQ) says the agent monitors availability, performance, and health; supports patching, automation, and reporting; requires administrative privileges; and runs as `SYSTEM` on Windows. Technicians can use remote registry, service, task, and command-line tools. Depending on configuration, the agent may install Splashtop or AnyDesk for remote access. These are meaningful endpoint control capabilities to review during vendor intake.
 
 ## Endpoint footprint
+
+The [first-party allowlisting guide](https://support.atera.com/hc/en-us/articles/18093055354524-Whitelist-Atera-in-your-antivirus-and-other-security-programs) documents the macOS `AteraAgent.app` bundle, support-data directory, and launch daemon property lists. These are installation context only: the source does not identify the bundle's native executable or a process name, so this brief does not generate a macOS process detection from them. The install location and available components can vary by agent release.
 
 [Atera's Windows troubleshooting guide](https://support.atera.com/hc/en-us/articles/215955967-Troubleshoot-Atera-s-Windows-agent) identifies `AteraAgent.exe`. Its [allowlisting guidance](https://support.atera.com/hc/en-us/articles/18093055354524-Whitelist-Atera-in-your-antivirus-and-other-security-programs) lists the 64-bit and x86 agent directories and a Windows temporary upgrade directory. The generated path hunt uses the principal installation directory; the other paths are shown in the inventory for context.
 

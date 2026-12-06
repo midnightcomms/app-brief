@@ -1,0 +1,21 @@
+title: Datto RMM macOS Process Presence
+id: f54098e1-17ef-57fd-8f84-ec6d43f393ec
+description: Finds macOS processes associated with Datto RMM; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://rmm.datto.com/help/en/Content/5AGENT/Deployment/DeployAgent.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /AEMAgent
+  condition: selection

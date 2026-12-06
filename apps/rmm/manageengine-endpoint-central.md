@@ -6,7 +6,7 @@ summary: Cross-platform endpoint management for patching, software deployment, a
 vendor: ManageEngine
 website: https://www.manageengine.com/products/desktop-central/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T02:12:09Z'
+updated_utc: '2026-12-06T21:15:27Z'
 supported_os:
 - name: Windows
   scope: Installed endpoint agent; feature support varies by edition and release.
@@ -51,6 +51,51 @@ indicators:
     valid_to: '2026-10-09'
     source: https://lolrmm.io/api/rmm_tools.json
     source_party: third-party
+platform_indicators:
+  macOS:
+    processes:
+    - value: dcagentservice
+      role: Core Endpoint Central Mac agent service listed as normally running
+      source: https://www.manageengine.com/products/desktop-central/help/device-onboarding/agent-footprint.html
+      source_party: first-party
+    - value: dcnotifyservice
+      role: Endpoint Central Mac notification service listed as normally running
+      source: https://www.manageengine.com/products/desktop-central/help/device-onboarding/agent-footprint.html
+      source_party: first-party
+    - value: dcondemand
+      role: Endpoint Central Mac on-demand service listed as normally running
+      source: https://www.manageengine.com/products/desktop-central/help/device-onboarding/agent-footprint.html
+      source_party: first-party
+    - value: dcagenttrayicon
+      role: Endpoint Central per-user Mac menu-bar agent listed as normally running
+      source: https://www.manageengine.com/products/desktop-central/help/device-onboarding/agent-footprint.html
+      source_party: first-party
+    - value: dcconfig
+      role: Periodic configuration and refresh component; context only because it is task-triggered
+      source: https://www.manageengine.com/products/desktop-central/help/device-onboarding/agent-footprint.html
+      source_party: first-party
+      detect: false
+    - value: dcinventory
+      role: Scheduled inventory scanner; context only
+      source: https://www.manageengine.com/products/desktop-central/help/device-onboarding/agent-footprint.html
+      source_party: first-party
+      detect: false
+    - value: dcpatchscan
+      role: Patch scanner when patch tasks run; context only
+      source: https://www.manageengine.com/products/desktop-central/help/device-onboarding/agent-footprint.html
+      source_party: first-party
+      detect: false
+    paths:
+    - value: /Library/ManageEngine/UEMS_Agent/bin/troubleshoot
+      role: Endpoint Central macOS diagnostic CLI in agent version 11.4.2544.01.M and later; context only
+      source: https://www.manageengine.com/products/desktop-central/help/device-onboarding/mac-agent-troubleshooting-tool.html
+      source_party: first-party
+      detect: false
+    - value: /Library/ManageEngine/UEMS_Agent/bin/dcagenttrayicon.app
+      role: Vendor-documented macOS tray application bundle; native executable path not established
+      source: https://www.manageengine.com/products/desktop-central/help/device-onboarding/mac-agent-troubleshooting-tool.html
+      source_party: first-party
+      detect: false
 recent_research: []
 ---
 
@@ -65,6 +110,8 @@ NVD CPE family: `cpe:2.3:a:zohocorp:manageengine_endpoint_central:*:*:*:*:*:*:*:
 Endpoint Central can deploy OS and third-party patches, software packages, configurations, inventory, and remote desktop actions. The vendor OS matrix shows different feature coverage on Windows, Mac, and Linux, so a Windows process hunt is not a cross-platform installation census. [Product information](https://www.manageengine.com/products/desktop-central/).
 
 ## Endpoint footprint
+
+ManageEngine's [Mac Agent footprint table](https://www.manageengine.com/products/desktop-central/help/device-onboarding/agent-footprint.html) names the normally running `dcagentservice`, `dcnotifyservice`, `dcondemand`, and per-user `dcagenttrayicon` processes. It also lists `dcconfig`, `dcinventory`, and `dcpatchscan` during scheduled operations; those are context only rather than baseline presence detections. The [macOS troubleshooting guide](https://www.manageengine.com/products/desktop-central/help/device-onboarding/mac-agent-troubleshooting-tool.html) documents `/Library/ManageEngine/UEMS_Agent/bin/troubleshoot` from agent 11.4.2544.01.M and `/Library/ManageEngine/UEMS_Agent/bin/dcagenttrayicon.app`. These are first-party Endpoint Central Mac Agent references (reviewed 2026-12-06T21:15:27Z). The paths are shown for context because the diagnostic is optional and the native executable inside the app bundle was not established.
 
 The vendor KB identifies dcagentservice.exe, while LOLRMM records dcagentregister.exe and the DesktopCentral_Agent binary tree. Confirm cloud versus on-premises edition and version when comparing paths.
 

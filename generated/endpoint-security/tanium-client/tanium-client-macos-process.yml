@@ -1,0 +1,22 @@
+title: Tanium Client macOS Process Presence
+id: b9101e28-e8f9-5934-a6d2-6fa6cc6fa17a
+description: Finds macOS processes associated with Tanium Client; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://help.tanium.com/bundle/ug_client_cloud/page/client/requirements.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /TaniumClient
+    - /TaniumCX
+  condition: selection

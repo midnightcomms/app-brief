@@ -7,7 +7,7 @@ summary: Desktop and mobile browser with profiles, extensions, synchronization, 
 vendor: Opera
 website: https://www.opera.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T14:24:47Z'
+updated_utc: '2026-12-06T21:13:06Z'
 supported_os:
 - name: Windows
   scope: Desktop browser; feature and version support follow the linked vendor requirements.
@@ -42,6 +42,17 @@ chart_aliases:
   scope_note: The Flathub Opera app ID, Opera DEB source, and vendor Linux browser
     download identify the Opera Browser profiled here.
 platform_indicators:
+  macOS:
+    processes:
+    - value: Opera
+      role: Opera browser executable reported for the macOS stable app
+      source: https://forums.opera.com/topic/86291/broken-text-encoding-after-routine-os-update/3
+      source_party: third-party
+    paths:
+    - value: /Applications/Opera.app/Contents/MacOS/Opera
+      role: Opera macOS executable reported for version 122; confirm newer installed builds
+      source: https://forums.opera.com/topic/86291/broken-text-encoding-after-routine-os-update/3
+      source_party: third-party
   Linux:
     processes:
     - value: opera
@@ -68,6 +79,8 @@ NVD CPE family: `cpe:2.3:a:opera:opera_browser:*:*:*:*:*:*:*:*`. [NVD CPE search
 ## Endpoint footprint
 
 The community package manifest identifies `opera.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/opera.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, an [Opera community troubleshooting post](https://forums.opera.com/topic/86291/broken-text-encoding-after-routine-os-update/3) gives `Opera` at `/Applications/Opera.app/Contents/MacOS/Opera` for a version 122 installation. The [current Homebrew cask](https://formulae.brew.sh/cask/opera) independently identifies the `Opera.app` bundle at `/Applications`, but does not name its internal executable. Verify the installed version and path, particularly for customized installs.
 
 On Linux, An Opera community crash report identifies the /app/opera/opera process in a Flatpak installation. The Flathub manifest extracts opera-stable to /app/opera and configures the opera launch command. Confirm com.opera.Opera and package version; native DEB and RPM paths differ. [Package manifest](https://github.com/flathub/com.opera.Opera/blob/727ddc02a5c1636d025a681979756a068f4d08b1/com.opera.Opera.yaml) (Third party) and [process observation](https://forums.opera.com/topic/89264/opera-crashes-when-trying-to-set-itself-as-the-default-browser-on-fedora-44-kde-flatpak/1?lang=en-GB) (Third party).
 

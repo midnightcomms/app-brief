@@ -6,14 +6,14 @@ summary: Encrypted password-vault desktop client with account, organization, and
 vendor: Bitwarden Inc.
 website: https://bitwarden.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T19:30:42Z'
+updated_utc: '2026-12-06T21:17:38Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://bitwarden.com/help/desktop-app-feature-support/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official desktop availability; the Mac App Store build observed below is version 2026.10.4.
   source: https://bitwarden.com/help/desktop-app-feature-support/
   source_party: first-party
 - name: Linux
@@ -25,7 +25,26 @@ indicators:
   paths: []
   domains: []
   certificates: []
+chart_aliases:
+- source_type: macos
+  source_id: '1352778147'
+  name: Bitwarden
+  identity_source: https://apps.apple.com/us/app/bitwarden/id1352778147
+  corroboration_source: https://community.bitwarden.com/t/bitwarden-2026-10-4-on-macos-14/103998
+  scope_note: A user-submitted macOS crash report identifies this exact Mac App Store item ID,
+    bundle com.bitwarden.desktop, process, and path for version 2026.10.4; verify the installed build.
 platform_indicators:
+  macOS:
+    processes:
+    - value: Bitwarden
+      role: Mac App Store desktop client process in a version 2026.10.4 crash report
+      source: https://community.bitwarden.com/t/bitwarden-2026-10-4-on-macos-14/103998
+      source_party: third-party
+    paths:
+    - value: /Applications/Bitwarden.app/Contents/MacOS/Bitwarden
+      role: Executable path of the same Mac App Store build, item ID 1352778147
+      source: https://community.bitwarden.com/t/bitwarden-2026-10-4-on-macos-14/103998
+      source_party: third-party
   Linux:
     processes:
     - value: bitwarden-app
@@ -73,12 +92,12 @@ The desktop client unlocks encrypted vault data, manages credentials, supports o
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://bitwarden.com/help/desktop-app-feature-support/) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://bitwarden.com/help/desktop-app-feature-support/) (first-party).
+- **macOS:** Official desktop availability; the process and path below are observed in Mac App Store build 2026.10.4. [Source](https://bitwarden.com/help/desktop-app-feature-support/) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/com.bitwarden.desktop) (third-party).
 
 ## Endpoint footprint
 
-The reviewed [Flatpak manifest](https://github.com/flathub/com.bitwarden.desktop/blob/master/com.bitwarden.desktop.yaml) declares `bitwarden.sh` as its launch command. The Linux process inventory includes `bitwarden-app`, with executable path `/app/Bitwarden/bitwarden-app`. The x86-64 manifest also installs the `bw` CLI at `/app/bin/bw`; it is a separate process from the desktop client. The generic two-letter CLI name is inventory context only and is excluded from generated hunts. The Flatpak per-app data and configuration root is `~/.var/app/com.bitwarden.desktop/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
+The reviewed [Flatpak manifest](https://github.com/flathub/com.bitwarden.desktop/blob/master/com.bitwarden.desktop.yaml) declares `bitwarden.sh` as its launch command. The Linux process inventory includes `bitwarden-app`, with executable path `/app/Bitwarden/bitwarden-app`. The x86-64 manifest also installs the `bw` CLI at `/app/bin/bw`; it is a separate process from the desktop client. The generic two-letter CLI name is inventory context only and is excluded from generated hunts. The Flatpak per-app data and configuration root is `~/.var/app/com.bitwarden.desktop/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths. A [Bitwarden Community crash report](https://community.bitwarden.com/t/bitwarden-2026-10-4-on-macos-14/103998) (Third party, user submitted) identifies Mac App Store item `1352778147`, bundle `com.bitwarden.desktop`, and `Bitwarden` at `/Applications/Bitwarden.app/Contents/MacOS/Bitwarden` for version 2026.10.4. This supports a Mac process and path hunt for the exact chart identity, but a hit still needs package ID, installed version, and signature verification.
 
 ## Network telemetry
 

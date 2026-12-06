@@ -1,0 +1,21 @@
+title: Krita macOS Process Presence
+id: a83382c9-3934-578e-9cf1-f998f65a47a2
+description: Finds macOS processes associated with Krita; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://docs.krita.org/en/reference_manual/sharing_krita_logs.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /krita
+  condition: selection

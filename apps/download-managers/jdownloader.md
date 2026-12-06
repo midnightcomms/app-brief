@@ -6,14 +6,14 @@ summary: Java download manager that resolves links, schedules transfers, and ext
 vendor: AppWork GmbH
 website: https://jdownloader.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:28:18Z'
+updated_utc: '2026-12-06T21:25:10Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
   source: https://jdownloader.org/download/index
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
+  scope: Official macOS installer; installed product image and path are not established by the installer artifact.
   source: https://jdownloader.org/download/index
   source_party: first-party
 - name: Linux
@@ -82,10 +82,12 @@ JDownloader 2 is a Java-based download manager for HTTP and file-hosting links. 
 ## Operating system support
 
 - **Windows:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://jdownloader.org/download/index) (first-party).
-- **macOS:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://jdownloader.org/download/index) (first-party).
+- **macOS:** Official macOS installer; installed product image and path are not established by the installer artifact. [Source](https://jdownloader.org/download/index) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.jdownloader.JDownloader) (third-party).
 
 ## Endpoint footprint
+
+The [official download page](https://jdownloader.org/download/index) offers macOS installers. The [Homebrew cask](https://formulae.brew.sh/cask/jdownloader) names `JDownloader 2 Installer.app/Contents/MacOS/JavaApplicationStub`, which belongs to the installer, not an installed JDownloader product process. JDownloader is Java based and may use a separate runtime or user install directory; no unique Mac product image/path is asserted. (First-party availability; third-party installer packaging).
 
 The reviewed [Flatpak manifest](https://github.com/flathub/org.jdownloader.JDownloader/blob/master/org.jdownloader.JDownloader.yaml) declares `jd-wrapper` as its launch command. The Linux process inventory includes `java`, with executable path `/app/jre/bin/java`. The Flatpak per-app data and configuration root is `~/.var/app/org.jdownloader.JDownloader/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

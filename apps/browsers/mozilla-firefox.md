@@ -9,7 +9,7 @@ website: https://www.firefox.com/
 first_party_domains:
 - mozilla.org
 updated: '2026-12-06'
-updated_utc: '2026-12-06T14:37:00Z'
+updated_utc: '2026-12-06T21:09:48Z'
 chart_aliases:
 - source_type: linux
   source_id: org.mozilla.firefox
@@ -48,6 +48,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: firefox
+      role: Firefox macOS browser executable documented in Mozilla's project issue
+      source: https://bugzilla.mozilla.org/show_bug.cgi?id=1871447
+      source_party: third-party
+    paths:
+    - value: /Applications/Firefox.app/Contents/MacOS/firefox
+      role: Documented Firefox macOS executable; custom installs and preview channels may differ
+      source: https://bugzilla.mozilla.org/show_bug.cgi?id=1871447
+      source_party: third-party
   Linux:
     processes:
     - value: firefox
@@ -80,6 +91,8 @@ NVD CPE family: `cpe:2.3:a:mozilla:firefox:*:*:*:*:*:*:*:*`, `cpe:2.3:a:mozilla:
 ## Endpoint footprint
 
 The community package manifest identifies `firefox.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/firefox.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, a [Mozilla project issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1871447) identifies the regular Firefox executable as `firefox` at `/Applications/Firefox.app/Contents/MacOS/firefox` and distinguishes it from `firefox-bin`, which failed in the documented Firefox 121 scenario. This user-submitted issue is product-scoped evidence for the standard app bundle; verify the installed version and path before attribution.
 
 Mozilla's [Linux installation guide](https://support.mozilla.org/en-US/kb/install-firefox-linux) (First party) identifies its `org.mozilla.firefox` Flathub package. The [Flatpak launcher source](https://github.com/mozilla-firefox/firefox/blob/3e9b55ee9bf86e8de3b35bab1770b9474f9cf6dc/browser/installer/linux/app/flatpak/files/bin/firefox.in) (Third party source mirror) invokes `firefox` at `/app/lib/firefox/firefox`. This is a path inside the Flatpak sandbox, not a universal host path; confirm the app ID and installed version.
 

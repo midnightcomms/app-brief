@@ -6,15 +6,16 @@ summary: Unified MSP PSA and RMM with endpoint automation and remote support.
 vendor: SuperOps
 website: https://superops.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T02:12:09Z'
+updated_utc: '2026-12-06T21:27:45Z'
 supported_os:
 - name: Windows
   scope: Installed endpoint agent; feature support varies by edition and release.
   source: https://support.superops.com/en/articles/12068179-defining-support-for-operating-systems-nearing-end-of-life
   source_party: first-party
 - name: macOS
-  scope: Installed endpoint agent; feature support varies by edition and release.
-  source: https://support.superops.com/en/articles/12068179-defining-support-for-operating-systems-nearing-end-of-life
+  scope: Installed endpoint agent; version 202610153777 or later runs natively on
+    both Apple silicon and Intel Macs, superseding older Rosetta requirements.
+  source: https://support.superops.com/en/articles/17744748-superops-mac-agent-now-runs-natively-on-apple-silicon-and-intel-macs
   source_party: first-party
 indicators:
   binaries:
@@ -36,6 +37,15 @@ indicators:
     valid_to: '2026-07-13'
     source: https://lolrmm.io/api/rmm_tools.json
     source_party: third-party
+platform_indicators:
+  macOS:
+    processes: []
+    paths:
+    - value: /Library/superops/bin
+      role: Vendor-documented Mac agent location for permission grants; exact executable basename and package version unverified
+      source: https://support.superops.com/en/articles/6700715-troubleshooting-issues-with-splashtop
+      source_party: first-party
+      detect: false
 recent_research: []
 ---
 
@@ -51,7 +61,9 @@ SuperOps combines endpoint monitoring, patching, automation, and remote support 
 
 ## Endpoint footprint
 
-LOLRMM lists superops.exe and superopsticket.exe. These are third-party observations; an installation directory was not established from the reviewed sources.
+LOLRMM lists superops.exe and superopsticket.exe. These are third-party Windows observations; a Windows installation directory was not established from the reviewed sources.
+
+For macOS, [SuperOps's current agent notice](https://support.superops.com/en/articles/17744748-superops-mac-agent-now-runs-natively-on-apple-silicon-and-intel-macs) confirms a native Apple silicon and Intel agent from version `202610153777`. Its [deployment guide](https://support.superops.com/en/articles/6632028-how-to-download-and-deploy-the-agent) identifies a site-specific PKG and names `superops` and `updmgr` as Full Disk Access entries. A [vendor troubleshooting article](https://support.superops.com/en/articles/6700715-troubleshooting-issues-with-splashtop) locates the SuperOps Mac agent under `/Library/superops/bin` (source party: first-party; scope: agent location for permission grants, not an executable manifest; reviewed 2026-12-06T21:27:45Z). Those UI labels and the directory do not establish exact process image names. The [branding guide](https://support.superops.com/en/articles/6951521-managing-your-system-tray-and-agent-branding) allows Mac agent and daemon names to be customized. The directory is context only, and no Mac detection is generated until a specific deployment's executable and path are verified.
 
 ## Network telemetry
 

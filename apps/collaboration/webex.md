@@ -5,8 +5,8 @@ category: collaboration
 summary: Cisco collaboration client for meetings, messaging, and calling.
 vendor: Cisco
 website: https://www.webex.com/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T21:15:38Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
@@ -31,6 +31,18 @@ indicators:
   paths: []
   domains: []
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: Webex
+      role: Webex App macOS main executable shown in an Apple training codesign example
+      source: https://static1.squarespace.com/static/6411c838a6d97e22f974d3c4/t/66e57ec36648381e69d4bd5d/1726316251156/Apple_Device_Support_Activity_Guide_Mac_2024.pdf#page=125
+      source_party: third-party
+    paths:
+    - value: /Applications/Webex.app/Contents/MacOS/Webex
+      role: Webex App macOS executable in the 2024 training example; verify current package
+      source: https://static1.squarespace.com/static/6411c838a6d97e22f974d3c4/t/66e57ec36648381e69d4bd5d/1726316251156/Apple_Device_Support_Activity_Guide_Mac_2024.pdf#page=125
+      source_party: third-party
 recent_research: []
 ---
 
@@ -47,6 +59,8 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 ## Endpoint footprint
 
 The community package manifest identifies `CiscoCollabHost.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/webex.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, an [Apple device-support training example](https://static1.squarespace.com/static/6411c838a6d97e22f974d3c4/t/66e57ec36648381e69d4bd5d/1726316251156/Apple_Device_Support_Activity_Guide_Mac_2024.pdf#page=125) shows the Webex App executable as `Webex` at `/Applications/Webex.app/Contents/MacOS/Webex`, with identifier `Cisco-Systems.Spark`. The [current Webex Homebrew cask](https://formulae.brew.sh/cask/webex) confirms the `Webex.app` destination but does not identify its inner executable. Verify the installed build; the separate Webex Meetings client and older Webex Teams builds can have different images.
 
 ## Network telemetry
 

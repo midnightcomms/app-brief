@@ -6,14 +6,14 @@ summary: Privacy-focused Firefox-derived desktop browser with modified defaults.
 vendor: LibreWolf Community
 website: https://librewolf.net/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T18:13:40Z'
+updated_utc: '2026-12-06T21:22:09Z'
 supported_os:
 - name: Windows
   scope: Project-supported desktop build; no Windows indicator is asserted here.
   source: https://librewolf.net/docs/installation/
   source_party: first-party
 - name: macOS
-  scope: Project-supported desktop build; no macOS indicator is asserted here.
+  scope: Project DMG desktop build; product-scoped third-party Mac image evidence is listed below.
   source: https://librewolf.net/docs/installation/
   source_party: first-party
 - name: Linux
@@ -37,6 +37,17 @@ platform_indicators:
       role: Main Linux Flatpak executable image
       source: https://github.com/flathub/io.gitlab.librewolf-community/blob/master/io.gitlab.librewolf-community.json
       source_party: third-party
+  macOS:
+    processes:
+    - value: librewolf
+      role: LibreWolf Mac browser image observed in product-specific installation and update guidance
+      source: https://gist.github.com/jackylamhk/c730a8408d430d6ff49316302302c21a
+      source_party: third-party
+    paths:
+    - value: /Applications/LibreWolf.app/Contents/MacOS/librewolf
+      role: Mac browser image at the Applications location used by a LibreWolf update workflow
+      source: https://gist.github.com/jackylamhk/c730a8408d430d6ff49316302302c21a
+      source_party: third-party
 recent_research: []
 ---
 
@@ -57,6 +68,8 @@ LibreWolf is a Firefox-derived browser with privacy-oriented defaults and an ind
 - **Linux:** Reviewed Flathub package and browser executable. [Store source](https://flathub.org/apps/io.gitlab.librewolf-community) (third-party).
 
 ## Endpoint footprint
+
+LibreWolf [publishes macOS DMG builds](https://librewolf.net/installation/macos/) (first-party). A [product-specific third-party update workflow](https://gist.github.com/jackylamhk/c730a8408d430d6ff49316302302c21a) checks `/Applications/LibreWolf.app/Contents/MacOS/librewolf` for a running installation, and [Homebrew's current cask](https://formulae.brew.sh/cask/librewolf) installs the app bundle at `/Applications/LibreWolf.app` (third-party; reviewed 2026-12-06T21:22:09Z). This is a Mac package lead, not a claim that every DMG has the same install root or executable capitalization; check the actual bundle and process path on the endpoint.
 
 The Flathub manifest installs `/app/bin/librewolf` as a script that executes `/app/lib/librewolf/librewolf`. The latter is the browser image used for presence detection. The package may have content, GPU, and extension child processes; do not treat a shared Mozilla component as product-specific without the Flatpak ID. The reviewed Linux process is `librewolf` and its executable path is `/app/lib/librewolf/librewolf`. [Endpoint evidence](https://github.com/flathub/io.gitlab.librewolf-community/blob/master/io.gitlab.librewolf-community.json) (Third party). No Windows or macOS process or path is inferred from this Linux package.
 

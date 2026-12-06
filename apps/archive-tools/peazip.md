@@ -7,7 +7,7 @@ summary: Cross-platform archive manager that creates, extracts, encrypts, previe
 vendor: Giorgio Tani
 website: https://peazip.github.io/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T19:54:41Z'
+updated_utc: '2026-12-06T21:22:43Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
@@ -27,6 +27,24 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: zstd
+      role: Bundled archive backend invoked by PeaZip; generic helper, context only
+      source: https://sourceforge.net/p/peazip/tickets/875/
+      source_party: third-party
+      detect: false
+    paths:
+    - value: /Applications/peazip.app
+      role: PeaZip macOS application bundle in the author's 9.2.0 manual; not an executable image
+      source: https://ftp.iij.ad.jp/pub/sourceforge.jp/peazip/78691/peazip_help.pdf
+      source_party: first-party
+      detect: false
+    - value: /Applications/peazip.app/Contents/MacOS/bin/zstd/zstd
+      role: Bundled zstd helper path in a macOS support report; context only
+      source: https://sourceforge.net/p/peazip/tickets/875/
+      source_party: third-party
+      detect: false
   Linux:
     processes:
     - value: peazip
@@ -80,12 +98,14 @@ PeaZip is a Lazarus/Free Pascal file and archive manager that opens many archive
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://peazip.github.io/) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://peazip.github.io/) (first-party).
+- **macOS:** Official desktop availability; the bundle and optional archive helper below are context only. [Source](https://peazip.github.io/) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/io.github.peazip.PeaZip) (third-party).
 
 ## Endpoint footprint
 
 The reviewed [Flatpak manifest](https://github.com/flathub/io.github.peazip.PeaZip/blob/master/io.github.peazip.PeaZip.yml) declares `peazip` as its launch command. The Linux process inventory includes `peazip`, with executable path `/app/peazip/peazip`. The Flatpak per-app data and configuration root is `~/.var/app/io.github.peazip.PeaZip/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
+
+The author’s [PeaZip 9.2.0 manual](https://ftp.iij.ad.jp/pub/sourceforge.jp/peazip/78691/peazip_help.pdf) (First party) gives `/Applications/peazip.app` as the usual Mac bundle. A [macOS support report](https://sourceforge.net/p/peazip/tickets/875/) (Third party) records a bundled `zstd` helper under `/Applications/peazip.app/Contents/MacOS/bin/zstd/zstd`. That generic backend process is context only; no current main PeaZip Mac executable path has been verified for a detector.
 
 ## Network telemetry
 

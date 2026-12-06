@@ -1,0 +1,21 @@
+title: Postman macOS Process Presence
+id: cce4265d-916e-57a1-b7ec-c859a15ca22c
+description: Finds macOS processes associated with Postman; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/postmanlabs/postman-app-support/issues/14109
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Postman
+  condition: selection

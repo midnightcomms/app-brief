@@ -5,8 +5,8 @@ category: cloud-storage
 summary: Desktop file system integration for cloud content stored in Box.
 vendor: Box
 website: https://www.box.com/drive
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T21:13:06Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
@@ -25,6 +25,25 @@ indicators:
     source: https://support.box.com/hc/en-us/articles/360043695894-Technical-Information-for-Box-Drive-Administrators
   domains: []
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: Box
+      role: Historical Box Drive macOS process shown in a 2021 diagnostic log; context only
+      source: https://community.box.com/support-forum-47/box-drive-hangs-on-startup-detecting-device-id-on-macos-monterey-8766
+      source_party: third-party
+      detect: false
+    paths:
+    - value: /Applications/Box.app/
+      role: Current vendor-documented Box Drive macOS app bundle root; context only, not an executable
+      source: https://support.box.com/hc/en-us/articles/360043695894-Technical-Information-for-Box-Drive-Administrators
+      source_party: first-party
+      detect: false
+    - value: /Applications/Box.app/Contents/MacOS/Box
+      role: Historical Box Drive executable shown in a 2021 diagnostic log; context only
+      source: https://community.box.com/support-forum-47/box-drive-hangs-on-startup-detecting-device-id-on-macos-monterey-8766
+      source_party: third-party
+      detect: false
 recent_research:
 - title: Box Drive v2.55.145 - Critical Update
   url: https://support.box.com/hc/en-us/articles/56737045787795-Box-Drive-v2-55-145-Critical-Update
@@ -46,6 +65,8 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 ## Endpoint footprint
 
 The linked technical source identifies `Box.exe` on Windows. [Review the source](https://support.box.com/hc/en-us/articles/360043695894-Technical-Information-for-Box-Drive-Administrators) alongside the observed file hash and signer. The documented Windows directory is `C:\Program Files\Box\Box\`. A custom or versioned installation may differ. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, [Box's administrator guide](https://support.box.com/hc/en-us/articles/360043695894-Technical-Information-for-Box-Drive-Administrators) identifies `/Applications/Box.app` as the Box Drive bundle, but does not name its executable. A [Box Community diagnostic post](https://community.box.com/support-forum-47/box-drive-hangs-on-startup-detecting-device-id-on-macos-monterey-8766) shows `Box` at `/Applications/Box.app/Contents/MacOS/Box` in a 2021 process listing. Both entries are retained as context only; a current Box Drive package or process observation is needed before publishing a macOS executable hunt. This is Box Drive, not the separate Box Sync product.
 
 ## Network telemetry
 

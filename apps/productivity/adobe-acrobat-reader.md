@@ -5,8 +5,8 @@ category: productivity
 summary: PDF viewer and annotator with optional cloud, signing, and sharing features.
 vendor: Adobe
 website: https://www.adobe.com/acrobat/pdf-reader.html
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T21:18:35Z'
 supported_os:
 - name: Windows
   scope: Desktop app; feature and version support follow the linked vendor requirements.
@@ -31,6 +31,23 @@ indicators:
     source: https://helpx.adobe.com/acrobat/kb/cant-view-pdf-web.html
   domains: []
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: AdobeReader
+      role: Acrobat Reader macOS process observed for build 24.002.21005 in third-party endpoint reporting
+      source: https://www.lightroomqueen.com/community/threads/still-trying-to-remove-rosetta-versions-from-mac.55175/
+      source_party: third-party
+    paths:
+    - value: /Applications/Adobe Acrobat Reader.app/Contents/MacOS/AdobeReader
+      role: Reader executable path in the same report; verify current installation track
+      source: https://www.lightroomqueen.com/community/threads/still-trying-to-remove-rosetta-versions-from-mac.55175/
+      source_party: third-party
+    - value: /Applications/Adobe Acrobat Reader.app
+      role: Adobe documented Continuous-track Reader bundle; context only, not an executable image
+      source: https://www.adobe.com/devnet-docs/acrobatetk/tools/AdminGuide_Mac/macintosh_deployment.html
+      source_party: first-party
+      detect: false
 recent_research:
 - title: Security update available for Adobe Acrobat Reader | APSB26-141
   url: https://helpx.adobe.com/uk/security/products/acrobat/apsb26-141.html
@@ -52,6 +69,8 @@ NVD CPE family: `cpe:2.3:a:adobe:acrobat_reader:*:*:*:*:*:*:*:*`, `cpe:2.3:a:ado
 ## Endpoint footprint
 
 The linked technical source identifies `AcroRd32.exe` on Windows. [Review the source](https://helpx.adobe.com/acrobat/kb/cant-view-pdf-web.html) alongside the observed file hash and signer. The documented Windows directory is `C:\Program Files (x86)\Adobe\Acrobat Reader\Reader\`. A custom or versioned installation may differ. The generated searches are presence leads; a filename can be copied or renamed.
+
+[Adobe’s macOS deployment guide](https://www.adobe.com/devnet-docs/acrobatetk/tools/AdminGuide_Mac/macintosh_deployment.html) (First party) gives `/Applications/Adobe Acrobat Reader.app` as the Continuous-track bundle. A [third-party endpoint report](https://www.lightroomqueen.com/community/threads/still-trying-to-remove-rosetta-versions-from-mac.55175/) identifies `AdobeReader` at `/Applications/Adobe Acrobat Reader.app/Contents/MacOS/AdobeReader` for build 24.002.21005. This path may change with installation track or relocation; verify the observed executable, bundle ID, and Adobe signature.
 
 ## Network telemetry
 

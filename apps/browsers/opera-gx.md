@@ -6,14 +6,14 @@ summary: Gaming-focused Chromium browser with resource controls, GX Mods, and in
 vendor: Opera Limited
 website: https://www.opera.com/gx/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:20:13Z'
+updated_utc: '2026-12-06T21:22:09Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
   source: https://www.opera.com/download
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
+  scope: Official desktop availability; a current native executable name remains unverified.
   source: https://www.opera.com/download
   source_party: first-party
 - name: Linux
@@ -53,6 +53,19 @@ platform_indicators:
     - value: ~/.var/app/com.opera.opera-gx/
       role: Flatpak per-app user data and configuration root; context only
       source: https://docs.flatpak.org/en/latest/conventions.html
+      source_party: third-party
+      detect: false
+  macOS:
+    processes:
+    - value: Opera
+      role: Generic native executable name in an older Opera GX bundle metadata sample; context only
+      source: https://doesitarm.com/app/opera-web-browser
+      source_party: third-party
+      detect: false
+    paths:
+    - value: /Applications/Opera GX.app
+      role: Current Homebrew cask Mac app bundle location; native image path not established
+      source: https://formulae.brew.sh/cask/opera-gx
       source_party: third-party
       detect: false
 recent_research:
@@ -97,6 +110,8 @@ Opera GX is Opera’s gaming-focused browser with CPU/RAM/network resource contr
 - **iOS:** Official platform availability; endpoint indicators for this OS were not reviewed here. [Source](https://www.opera.com/download) (first-party).
 
 ## Endpoint footprint
+
+Opera [offers Opera GX for macOS](https://www.opera.com/download) (first-party). The [Homebrew cask](https://formulae.brew.sh/cask/opera-gx) installs `Opera GX.app` under `/Applications`, while an [older bundle metadata sample](https://doesitarm.com/app/opera-web-browser) identifies bundle ID `com.operasoftware.OperaGX` and a generic `Opera` executable (third-party; reviewed 2026-12-06T21:22:09Z). A [macOS user report](https://www.reddit.com/r/OperaGX/comments/1p9uih0/opera_gx_showing_a_blank_screen_on_startup/) says a proposed `Opera GX` executable path did not exist on their build. Because a current product-scoped native executable is unverified, these names and the app bundle are context only; no Mac process rule is generated. Verify `CFBundleExecutable`, bundle ID, and the observed image on an installed current build.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/com.opera.opera-gx/blob/master/com.opera.opera-gx.yaml) declares `opera-gx` as its launch command. The Linux process inventory includes `opera-gx`, with executable path `/app/opera-gx/opera-gx`. The Flatpak per-app data and configuration root is `~/.var/app/com.opera.opera-gx/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

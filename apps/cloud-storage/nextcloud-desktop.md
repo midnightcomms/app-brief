@@ -6,7 +6,7 @@ summary: File synchronization client for a selected Nextcloud server deployment.
 vendor: Nextcloud
 website: https://nextcloud.com/install/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T14:30:10Z'
+updated_utc: '2026-12-06T21:13:06Z'
 supported_os:
 - name: Windows
   scope: Desktop sync client; feature and version support follow the linked vendor
@@ -41,6 +41,17 @@ chart_aliases:
   scope_note: The official Nextcloud desktop repository and Flathub app ID identify
     the same sync client; this is distinct from Nextcloud Server and Talk.
 platform_indicators:
+  macOS:
+    processes:
+    - value: Nextcloud
+      role: Nextcloud Desktop macOS process observed in stable client 33.0.6
+      source: https://github.com/nextcloud/desktop/issues/10227
+      source_party: third-party
+    paths:
+    - value: /Applications/Nextcloud.app/Contents/MacOS/Nextcloud
+      role: Nextcloud Desktop stable client 33.0.6 executable observed on macOS
+      source: https://github.com/nextcloud/desktop/issues/10227
+      source_party: third-party
   Linux:
     processes:
     - value: nextcloud
@@ -68,6 +79,8 @@ NVD CPE family: `cpe:2.3:a:nextcloud:desktop:*:*:*:*:*:*:*:*`. [NVD CPE search](
 ## Endpoint footprint
 
 The linked technical source identifies `nextcloud.exe` on Windows. [Review the source](https://docs.nextcloud.com/server/stable/admin_manual/desktop/troubleshooting.html) alongside the observed file hash and signer. The documented Windows directory is `C:\Program Files\Nextcloud\`. A custom or versioned installation may differ. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, a [Nextcloud Desktop project issue](https://github.com/nextcloud/desktop/issues/10227) records the stable version 33.0.6 `Nextcloud` process at `/Applications/Nextcloud.app/Contents/MacOS/Nextcloud`. Current [project guidance](https://github.com/nextcloud/desktop/blob/master/AGENTS.md) also shows that executable name inside `Nextcloud.app`. The [vendor troubleshooting page](https://docs.nextcloud.com/server/stable/admin_manual/desktop/troubleshooting.html) uses lowercase `nextcloud` in an example; preserve the case from the observed installation and verify the local executable before attribution.
 
 On Linux, the [Flathub manifest](https://github.com/flathub/com.nextcloud.desktopclient.nextcloud/blob/6b546e63f16730896ef2bdfe1e1612bd2c32dec6/com.nextcloud.desktopclient.nextcloud.yml) (Third party) sets `nextcloud` as the Flatpak launch command for `com.nextcloud.desktopclient.nextcloud`. A [Nextcloud community autostart report](https://help.nextcloud.com/t/autostart-of-the-flatpak-desktop-client-does-not-work/158281) (Third party) records `/app/bin/nextcloud` inside the sandbox; the report explains that this path is not directly callable from the host autostart file. Treat it as a Flatpak-specific process path and corroborate the installed app ID and sync-client version. The sync server hostname is tenant-specific and should not be inferred from the publisher domain.
 

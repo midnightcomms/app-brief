@@ -161,11 +161,19 @@
     const selectedRanking = ranking.value;
     const selectedOs = osFilter.value;
     const selectedRegion = region.value;
+    const statusMatches = (card) => {
+      if (!selectedStatus) return true;
+      if (selectedRanking !== "chart") return card.dataset.status === selectedStatus;
+      const chartOs = selectedStatus === "completed"
+        ? card.dataset.chartCompletedOs : card.dataset.chartInProgressOs;
+      const oses = (chartOs || "").split(" ").filter(Boolean);
+      return selectedOs ? oses.includes(selectedOs) : oses.length > 0;
+    };
     const ranked = cards.map((card) => ({ card, rank: score(card, term) }))
       .filter(({ card, rank }) => rank && (!selected || card.dataset.category === selected)
         && (!selectedRegion || (card.dataset.regions || "").split(" ").includes(selectedRegion))
         && (!selectedOs || ((selectedRanking === "chart" ? card.dataset.chartOs : card.dataset.os) || "").split(" ").includes(selectedOs))
-        && (!selectedStatus || card.dataset.status === selectedStatus)
+        && statusMatches(card)
         && (!selectedRanking || (selectedRanking === "chart" && card.dataset.chart === "true")
           || (selectedRanking === "workplace" && !!card.dataset.workplaceRank)
           || (selectedRanking === "web" && !!card.dataset.webRank))

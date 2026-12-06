@@ -85,6 +85,16 @@ class LintGateTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("brief lacks product and OS-specific endpoint evidence", result.stderr)
 
+    def test_macos_supported_brief_requires_endpoint_disposition(self):
+        path = self.root / "apps" / "remote-access" / "anydesk.md"
+        content = path.read_text(encoding="utf-8")
+        content = re.sub(r"(?<=## Endpoint footprint\n\n).*?(?=\n## Network telemetry)",
+                         "Windows process evidence is recorded here.\n", content, flags=re.S)
+        path.write_text(content, encoding="utf-8")
+        result = self.run_lint("--allow-fixture")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("macOS-supported brief must document Mac endpoint evidence or its research gap", result.stderr)
+
     def test_research_link_rejects_wrong_store_identity(self):
         path = self.root / "data" / "chart_research.yml"
         path.write_text(path.read_text(encoding="utf-8").replace("source_id: '462054704'", "source_id: '123456789'"), encoding="utf-8")
@@ -331,6 +341,35 @@ assert '/usr/lib/7zip/' in seven_zip and '7zz.exe' in seven_zip
 assert 'First Party' in seven_zip and 'Third Party' in seven_zip
 assert 'Project started' in seven_zip and 'Russia' in seven_zip
 assert 'CVE-2026-' in seven_zip
+anydesk = (ROOT / '_site/apps/anydesk/index.html').read_text(encoding='utf-8')
+assert 'macOS process names' in anydesk and '/Applications/AnyDesk.app/Contents/MacOS/AnyDesk' in anydesk
+assert 'macOS support is documented, but package-specific' not in anydesk
+atera = (ROOT / '_site/apps/atera/index.html').read_text(encoding='utf-8')
+assert 'macOS process names' in atera and 'coverage-pending' in atera
+assert (ROOT / 'generated/remote-access/anydesk/anydesk-macos-process.kql').exists()
+assert (ROOT / 'generated/remote-access/anydesk/anydesk-macos-process.yml').exists()
+assert (ROOT / 'generated/remote-access/anydesk/anydesk-macos-process.logscale').exists()
+for group_slug, mac_path, windows_process in (
+        ('chatgpt', '/Applications/ChatGPT.app/Contents/MacOS/ChatGPT', 'ChatGPT.exe'),
+        ('claude', '/Applications/Claude.app/Contents/MacOS/Claude', 'Claude.exe')):
+    grouped = (ROOT / '_site/brief-groups' / group_slug / 'index.html').read_text(encoding='utf-8')
+    assert 'Endpoint indicators by operating system' in grouped
+    assert 'macOS process names' in grouped and 'Windows process names' in grouped
+    assert mac_path in grouped and windows_process in grouped
+    assert 'Signer identity review' in grouped
+    assert 'Full research briefs and detections' in grouped
+    assert 'TPRM intake considerations' in grouped and 'Threat intelligence and security research' in grouped
+    assert ('ChatGPT Lockdown Mode Bypass' if group_slug == 'chatgpt'
+            else 'Fake Claude for Mac Malvertising') in grouped
+for meta, _ in profiles():
+    if (meta.get('presence_mode', 'endpoint') == 'endpoint'
+            and any(item['name'] == 'macOS' for item in meta['supported_os'])):
+        rendered = (ROOT / '_site/apps' / meta['slug'] / 'index.html').read_text(encoding='utf-8')
+        assert 'macOS process names' in rendered and 'macOS executable paths and folders' in rendered
+        mac = meta.get('platform_indicators', {}).get('macOS', {})
+        missing_detector = (not any(item.get('detect', True) for item in mac.get('processes', []))
+                            or not any(item.get('detect', True) for item in mac.get('paths', [])))
+        assert ('coverage-pending' in rendered) == missing_detector
 index = (ROOT / '_site/index.html').read_text(encoding='utf-8')
 assert 'id="suggestions"' in index and 'id="pagination"' in index
 assert 'id="intel-only"' in index
@@ -357,8 +396,16 @@ class CardParser(HTMLParser):
 parsed = CardParser()
 parsed.feed(index)
 cards = parsed.cards
+card_identities = [(card['data-title'].casefold(), card['data-vendor'].casefold()) for card in cards]
+assert len(card_identities) == len(set(card_identities)), 'duplicate application card identity'
+for title in ('ChatGPT', 'Claude'):
+    card = next(card for card in cards if card['data-title'] == title)
+    assert set(card['data-os'].split()) == {'windows', 'macos'}
 group_savings = sum(len(group['chart_records']) - 1 for group in manifest['product_groups'])
-assert len(cards) == len(manifest['applications']) + 1000 - len(yaml.safe_load((ROOT / 'data/chart_research.yml').read_text(encoding='utf-8'))['links']) - group_savings
+brief_savings = sum(len(group['members']) - 1 for group in manifest['brief_groups'])
+assert len(cards) == (len(manifest['applications']) + 1000
+                      - len(yaml.safe_load((ROOT / 'data/chart_research.yml').read_text(encoding='utf-8'))['links'])
+                      - group_savings - brief_savings - len(manifest['identity_only_links']))
 assert len(list((ROOT / '_site/ranked-apps').glob('*/index.html'))) == 1000
 for brief in ('mozilla-firefox', 'spotify'):
     href = f'apps/{brief}/index.html'
@@ -378,6 +425,21 @@ for group in manifest['product_groups']:
     assert card['data-chart-os'] == card['data-os']
     assert all(str(row['source_id']).lower() in card['data-search'] for row in group['chart_records'])
     assert (ROOT / '_site' / href).exists()
+for group in manifest['brief_groups']:
+    assert sum(card['href'] == group['page'] for card in cards) == 1
+    assert all(not any(card['href'] == member['page'] for card in cards) for member in group['members'])
+    assert all((ROOT / '_site' / member['page']).exists() for member in group['members'])
+for link in manifest['identity_only_links']:
+    row = next(row for row in manifest['ranked_applications']
+               if row['source_type'] == link['source_type'] and str(row['source_id']) == str(link['source_id']))
+    assert row['status'] == 'in-progress' and row['research_brief'] is None
+    assert row['related_brief'] == f"apps/{link['brief_slug']}/index.html"
+    assert not any(card['href'] == row['chart_page'] for card in cards)
+    related_card = next(card for card in cards if card['href'] == row['related_brief'] or
+                        any(card['href'] == group['page'] and link['brief_slug'] in [m['slug'] for m in group['members']]
+                            for group in manifest['brief_groups']))
+    assert str(row['source_id']).lower() in related_card['data-search']
+    assert row['supported_os'][0].lower() in related_card['data-chart-in-progress-os'].split()
 assert all('coverage' not in item for item in manifest['ranked_applications'])
 assert 'id="status"' in index and 'value="completed"' in index and 'value="in-progress"' in index
 assert 'id="ranking"' in index and 'value="chart"' in index
@@ -409,7 +471,12 @@ for kind, suffix in (("kql", ".kql"), ("logscale", ".logscale"), ("sigma", ".yml
         assert archive.namelist() == app_expected
     assert f'downloads/bundles/{kind}-all.zip' in index
     assert f'downloads/bundles/atera-{kind}.zip' in page
-expected_intel = sum(bool(recent_research(meta, datetime.now(timezone.utc).date())) for meta, _ in profiles())
+reviewed_profiles = {meta['slug']: meta for meta, _ in profiles()}
+grouped_slugs = {member['slug'] for group in manifest['brief_groups'] for member in group['members']}
+expected_intel = sum(bool(recent_research(meta, datetime.now(timezone.utc).date()))
+                     for slug, meta in reviewed_profiles.items() if slug not in grouped_slugs)
+expected_intel += sum(any(recent_research(reviewed_profiles[member['slug']], datetime.now(timezone.utc).date())
+                          for member in group['members']) for group in manifest['brief_groups'])
 assert index.count('data-threat-intel="true"') == expected_intel
 assert index.count('class="intel-badge"') == expected_intel
 assert 'data-threat-intel="false"' in index

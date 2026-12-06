@@ -6,7 +6,7 @@ summary: Microsoft browser with managed profiles, extensions, synchronization, a
 vendor: Microsoft
 website: https://www.microsoft.com/edge
 updated: '2026-12-06'
-updated_utc: '2026-12-06T14:18:22Z'
+updated_utc: '2026-12-06T21:09:48Z'
 supported_os:
 - name: Windows
   scope: Desktop browser; feature and version support follow the linked vendor requirements.
@@ -35,6 +35,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: Microsoft Edge
+      role: Stable-channel Edge browser executable on macOS
+      source: https://learn.microsoft.com/en-us/microsoft-edge/devtools/overview
+      source_party: first-party
+    paths:
+    - value: /Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge
+      role: Documented stable-channel macOS executable; Beta, Dev, and Canary use different names
+      source: https://learn.microsoft.com/en-us/microsoft-edge/devtools/overview
+      source_party: first-party
   Linux:
     processes:
     - value: msedge
@@ -66,6 +77,8 @@ NVD CPE family: `cpe:2.3:a:microsoft:edge_chromium:*:*:*:*:*:*:*:*`. [NVD CPE se
 ## Endpoint footprint
 
 The linked technical source identifies `msedge.exe` on Windows. [Review the source](https://learn.microsoft.com/en-us/troubleshoot/microsoft-edge/performance/edge-crashes-fails-to-launch) alongside the observed file hash and signer. The documented Windows directory is `C:\Program Files (x86)\Microsoft\Edge\Application\`. A custom or versioned installation may differ. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, [Microsoft's Edge DevTools guide](https://learn.microsoft.com/en-us/microsoft-edge/devtools/overview) launches the stable browser at `/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge`, so the scoped process image is `Microsoft Edge`. Preview channels have separate app and executable names; do not attribute them from the stable-channel path.
 
 The [stable Flathub manifest](https://github.com/flathub/com.microsoft.Edge/blob/dac189abaa355c99b7acb6d81574b529933dfad0/com.microsoft.Edge.yaml) (Third party) identifies the `com.microsoft.Edge` package and `edge` launcher; its [extra-data script](https://github.com/flathub/com.microsoft.Edge/blob/dac189abaa355c99b7acb6d81574b529933dfad0/apply_extra.sh) extracts the Edge DEB into the sandbox. A [Flatpak user report](https://github.com/flatpak/flatpak/issues/5443) observes `msedge` at `/app/extra/msedge`. Distinguish the launcher from the executable and confirm the app ID and version.
 

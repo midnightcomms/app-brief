@@ -6,15 +6,16 @@ summary: Mobile-first RMM for device monitoring, patching, and remote administra
 vendor: Pulseway
 website: https://www.pulseway.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T02:12:09Z'
+updated_utc: '2026-12-06T21:14:28Z'
 supported_os:
 - name: Windows
   scope: Installed endpoint agent; feature support varies by edition and release.
   source: https://www.pulseway.com/downloads
   source_party: first-party
 - name: macOS
-  scope: Installed endpoint agent; feature support varies by edition and release.
-  source: https://www.pulseway.com/downloads
+  scope: Installed endpoint agent on macOS 13 or later for current supported releases;
+    remote-control components and permissions vary by edition.
+  source: https://intercom.help/pulseway/en/articles/12929316-minimum-system-requirements-for-pulseway-agents
   source_party: first-party
 - name: Linux
   scope: Installed endpoint agent; feature support varies by edition and release.
@@ -40,6 +41,34 @@ indicators:
     valid_to: '2026-01-25'
     source: https://lolrmm.io/api/rmm_tools.json
     source_party: third-party
+platform_indicators:
+  macOS:
+    processes:
+    - value: com.pulseway.PulsewayHelper
+      role: Privileged helper reported as a macOS process by a user in 2022;
+        historical context only because current agent packaging was not verified
+      source: https://forum.pulseway.com/topic/4695-compulsewaypulsewayhelper-on-mac-using-100-cpu-all-the-time-drains-entire-mac-m1-battery-in-less-than-1h-how-to-uninstall-it/
+      source_party: third-party
+      detect: false
+    paths:
+    - value: /Library/LaunchDaemons/com.pulseway.PulsewayHelper.plist
+      role: Historical macOS helper launch daemon path given by Pulseway staff;
+        context only pending current package verification
+      source: https://forum.pulseway.com/topic/4695-compulsewaypulsewayhelper-on-mac-using-100-cpu-all-the-time-drains-entire-mac-m1-battery-in-less-than-1h-how-to-uninstall-it/
+      source_party: first-party
+      detect: false
+    - value: /Library/PrivilegedHelperTools/com.pulseway.PulsewayHelper
+      role: Historical privileged helper path given by Pulseway staff; context only
+        pending current package verification
+      source: https://forum.pulseway.com/topic/4695-compulsewaypulsewayhelper-on-mac-using-100-cpu-all-the-time-drains-entire-mac-m1-battery-in-less-than-1h-how-to-uninstall-it/
+      source_party: first-party
+      detect: false
+    - value: /Library/PrivilegedHelperTools/com.pulseway.PulsewayCommandHelper
+      role: Historical command helper path given by Pulseway staff; context only
+        pending current package verification
+      source: https://forum.pulseway.com/topic/4695-compulsewaypulsewayhelper-on-mac-using-100-cpu-all-the-time-drains-entire-mac-m1-battery-in-less-than-1h-how-to-uninstall-it/
+      source_party: first-party
+      detect: false
 recent_research: []
 ---
 
@@ -56,6 +85,8 @@ Pulseway uses local agents to monitor Windows, Mac, and Linux devices and allows
 ## Endpoint footprint
 
 LOLRMM records pcmonitorsrv.exe and PCMonitorManager.exe. The reviewed sources did not establish one stable executable folder across Pulseway releases, so path detections are withheld.
+
+For macOS, the [current vendor requirements](https://intercom.help/pulseway/en/articles/12929316-minimum-system-requirements-for-pulseway-agents) specify macOS 13 or later, and the [installation guide](https://intercom.help/pulseway/en/articles/1508405-how-to-install-the-pulseway-agent-on-mac-os) describes a customized DMG copied into Applications. A [Pulseway staff response](https://forum.pulseway.com/topic/4695-compulsewaypulsewayhelper-on-mac-using-100-cpu-all-the-time-drains-entire-mac-m1-battery-in-less-than-1h-how-to-uninstall-it/) gives exact helper and launch-daemon paths for a 2022 agent; the same thread includes a user observation of the `com.pulseway.PulsewayHelper` process. They are historical context only. A current agent process image and bundle-relative executable path remain unverified, so no macOS detection is generated from them.
 
 ## Network telemetry
 

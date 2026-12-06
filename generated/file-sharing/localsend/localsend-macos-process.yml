@@ -1,0 +1,21 @@
+title: LocalSend macOS Process Presence
+id: 6388301e-3755-545c-8bd7-ba20774a3d5e
+description: Finds macOS processes associated with LocalSend; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/localsend/localsend/issues/2387
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /LocalSend
+  condition: selection

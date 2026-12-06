@@ -6,14 +6,14 @@ summary: GameStream-compatible client for streaming applications from a paired h
 vendor: Moonlight Game Streaming Team
 website: https://moonlight-stream.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T19:54:41Z'
+updated_utc: '2026-12-06T21:09:48Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://moonlight-stream.org/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official desktop availability; the reviewed executable path is scoped to the Homebrew cask installation.
   source: https://moonlight-stream.org/
   source_party: first-party
 - name: Linux
@@ -26,6 +26,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: Moonlight
+      role: Moonlight Qt macOS app executable named by the upstream build script
+      source: https://github.com/moonlight-stream/moonlight-qt/blob/master/scripts/generate-dmg.sh
+      source_party: first-party
+    paths:
+    - value: /Applications/Moonlight.app/Contents/MacOS/Moonlight
+      role: Homebrew cask's default macOS app destination and declared executable; custom app directories may differ
+      source: https://formulae.brew.sh/cask/moonlight
+      source_party: third-party
   Linux:
     processes:
     - value: moonlight
@@ -67,6 +78,8 @@ Moonlight Qt discovers and pairs with a Sunshine or GameStream-compatible host, 
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/com.moonlight_stream.Moonlight) (third-party).
 
 ## Endpoint footprint
+
+On macOS, the [upstream DMG build script](https://github.com/moonlight-stream/moonlight-qt/blob/master/scripts/generate-dmg.sh) names the `Moonlight` executable inside `Moonlight.app`. The [Homebrew cask](https://formulae.brew.sh/cask/moonlight) places that app at `/Applications/Moonlight.app` by default and points its command-line link to `Moonlight.app/Contents/MacOS/Moonlight`. The resulting path is `/Applications/Moonlight.app/Contents/MacOS/Moonlight` for that installation; a custom cask app directory or manual installation may differ.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/com.moonlight_stream.Moonlight/blob/master/com.moonlight_stream.Moonlight.json) declares `moonlight` as its launch command. The Linux process inventory includes `moonlight`, with executable path `/app/bin/moonlight`. The Flatpak per-app data and configuration root is `~/.var/app/com.moonlight_stream.Moonlight/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

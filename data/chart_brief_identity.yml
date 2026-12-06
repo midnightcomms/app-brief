@@ -1,0 +1,96 @@
+reviewed_utc: '2026-12-06T21:13:15Z'
+# Identity-only links. The chart records remain in progress; these links do not
+# attribute a brief's endpoint indicators to an exact store package.
+links:
+- source_type: windows
+  source_id: 9MV4LSCDRFLT
+  brief_slug: gamma
+  identity_source: https://www.microsoft.com/en-us/p/gamma/9mv4lscdrflt
+  corroboration_source: https://help.gamma.app/en/articles/11016450-does-gamma-have-a-mobile-app
+  corroboration_party: first-party
+  scope_note: >-
+    Gamma confirms an official Microsoft Store Windows app plugin for the web
+    product; the exact chart record names Gamma as its publisher. The vendor
+    says this is not a native offline desktop editor. This web brief has no
+    package-specific process, path, or signer evidence for the Store package.
+  status: in-progress
+- source_type: windows
+  source_id: 9P9FXCGV0C9G
+  brief_slug: replit
+  identity_source: https://www.microsoft.com/en-us/p/replit/9p9fxcgv0c9g
+  corroboration_source: https://replit.com/desktop
+  corroboration_party: first-party
+  scope_note: >-
+    Replit describes its Windows desktop app and the exact chart record names
+    Replit as publisher. Its desktop app can work with selected local folders;
+    the existing brief covers browser service access only. The Store package's
+    process, path, and signer evidence remains unreviewed.
+  status: in-progress
+- source_type: windows
+  source_id: 9P9XG917PWCJ
+  brief_slug: perplexity
+  identity_source: https://www.microsoft.com/en-us/p/perplexity/9p9xg917pwcj
+  corroboration_source: https://www.perplexity.ai/lv/hub/blog/perplexity-comes-to-more-windows-pcs-with-hp
+  corroboration_party: first-party
+  scope_note: >-
+    Perplexity's Windows-app article links this exact Microsoft Store ID. The
+    existing brief covers browser access, not the native Windows package; its
+    process, path, and signer evidence still need separate review.
+  status: in-progress
+- source_type: windows
+  source_id: 9NK4T08DHQ80
+  brief_slug: dropbox
+  identity_source: https://www.microsoft.com/en-us/p/dropbox/9nk4t08dhq80
+  corroboration_source: https://help.dropbox.com/installs/dropbox-microsoft-app
+  corroboration_party: first-party
+  scope_note: >-
+    Dropbox links this exact Store ID for its Windows desktop sync client and
+    distinguishes it from Dropbox Lite. The existing brief's Windows process
+    names cover the desktop product generally; Store MSIX layout and signer
+    evidence have not been verified for this package.
+  status: in-progress
+- source_type: windows
+  source_id: 9P114TW5SBRG
+  brief_slug: lovable
+  identity_source: https://www.microsoft.com/en-us/p/lovable/9p114tw5sbrg
+  corroboration_source: https://lovable.dev/download
+  corroboration_party: first-party
+  scope_note: >-
+    Lovable's Windows download link opens this exact Microsoft Store ID. The
+    existing brief is scoped to web access; the native desktop package has no
+    reviewed process, path, or signer indicators here.
+  status: in-progress
+- source_type: macos
+  source_id: '803453959'
+  brief_slug: slack
+  identity_source: https://apps.apple.com/us/app/slack-for-desktop/id803453959
+  corroboration_source: https://slack.com/downloads/mac
+  corroboration_party: first-party
+  scope_note: >-
+    Slack's macOS download page links this exact Mac App Store ID. The brief's
+    general macOS footprint must not be assumed to describe this exact App Store
+    build until package-specific endpoint evidence is reviewed.
+  status: in-progress
+- source_type: windows
+  source_id: 9NSD9LW1GRK2
+  brief_slug: quillbot
+  identity_source: https://www.microsoft.com/en-us/p/quillbot-ai-writing-and-grammar-checker-tool/9nsd9lw1grk2
+  corroboration_source: https://quillbot.com/app/windows
+  corroboration_party: first-party
+  scope_note: >-
+    QuillBot's Windows app page links this exact Microsoft Store ID for its
+    desktop writing widget. It is distinct from the browser extension and
+    Office add-in; no package-specific endpoint indicators are reviewed here.
+  status: in-progress
+- source_type: linux
+  source_id: org.filezillaproject.Filezilla
+  brief_slug: filezilla
+  identity_source: https://flathub.org/apps/org.filezillaproject.Filezilla
+  corroboration_source: https://github.com/flathub/org.filezillaproject.Filezilla/blob/master/org.filezillaproject.Filezilla.json
+  corroboration_party: third-party
+  scope_note: >-
+    The Flathub manifest builds the standard FileZilla client from its source
+    archive, together with dependencies and Flatpak patches; it is not
+    FileZilla Pro. This community package is not verified as vendor-published,
+    and its installed process, paths, and signer remain unreviewed.
+  status: in-progress

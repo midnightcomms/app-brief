@@ -6,7 +6,7 @@ summary: Anthropic's Windows desktop client for Claude chat and local workflow i
 vendor: Anthropic
 website: https://claude.com/download
 updated: '2026-12-06'
-updated_utc: '2026-12-06T15:07:41Z'
+updated_utc: '2026-12-06T21:39:16Z'
 chart_aliases:
 - source_type: windows
   source_id: 9P6K58THS811
@@ -52,7 +52,7 @@ recent_research:
 
 ## CPE and vulnerability identity
 
-NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Claude). No exact NVD CPE was verified for Anthropic's Windows Claude Desktop MSIX; Claude Code and unrelated Claude-named products are excluded.
+NVD CPE family: `cpe:2.3:a:anthropic:claude_desktop:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Claude%20Desktop). NVD CPE search returns versioned a:anthropic:claude_desktop entries. Match affected editions and installed versions; Claude Code-only and unrelated Claude-named products are excluded. The recent Windows product-mentioned CVEs are not both indexed under this CPE family.
 
 ## Application brief
 
@@ -95,7 +95,12 @@ Claude.exe is a short, copyable filename. Require package identity, path, hash, 
 
 ## CVEs published in the past six months
 
-**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-05 through 2026-12-05 UTC; checked 2026-12-05T22:59:43Z. This is not a claim of zero vulnerabilities.
+**Verified NVD product mentions: at least 2.** These CVEs were published from 2026-06-06 through 2026-12-06 UTC and mention this product explicitly; checked 2026-12-06T21:38:48Z. The reviewed CPE family did not link these CVEs, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+
+| CVE | Published UTC | What it was | CVSS score |
+| --- | --- | --- | --- |
+| [CVE-2026-88066](https://nvd.nist.gov/vuln/detail/CVE-2026-88066) | 2026-11-03 | Claude Desktop for Windows before 1.8089.0 could resolve a malicious git.exe in an attacker-controlled project's working directory when opening the repository, executing it with the user's privileges; fixed in 1.8089.0. | 7.5 (v4.0, HIGH) |
+| [CVE-2026-86063](https://nvd.nist.gov/vuln/detail/CVE-2026-86063) | 2026-10-13 | Before Claude Code 2.1.179, the shared Claude Code and Claude Desktop plugin installation flow could resolve a SHA-shaped Git branch instead of the pinned commit, allowing a malicious plugin repository to supply different code when a user installed it. | 7.5 (v4.0, HIGH) |
 
 ## Threat intelligence and security research
 

@@ -6,14 +6,14 @@ summary: Retro-game matchmaking client with bundled emulators and rollback peer-
 vendor: Fightcade Team
 website: https://www.fightcade.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:00:05Z'
+updated_utc: '2026-12-06T21:22:59Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://www.fightcade.com/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official macOS desktop build; bundled emulator and parent process are context, not a verified main UI image.
   source: https://www.fightcade.com/
   source_party: first-party
 - name: Linux
@@ -43,6 +43,29 @@ platform_indicators:
       source: https://docs.flatpak.org/en/latest/conventions.html
       source_party: third-party
       detect: false
+  macOS:
+    processes:
+    - value: "fcade"
+      role: "Parent process observed in a February 2026 Fightcade macOS Flycast crash report; image path not established, context only"
+      source: https://github.com/blueminder/flycast-dojo/issues/66
+      source_party: third-party
+      detect: false
+    - value: "flycast.osx"
+      role: "Bundled Flycast Dojo emulator child process in the same crash report; not Fightcade main UI, context only"
+      source: https://github.com/blueminder/flycast-dojo/issues/66
+      source_party: third-party
+      detect: false
+    paths:
+    - value: "/Applications/FightCade2.app"
+      role: "Observed macOS Fightcade 2 bundle directory; bundle capitalization and user install location vary, context only"
+      source: https://github.com/blueminder/flycast-dojo/issues/66
+      source_party: third-party
+      detect: false
+    - value: "/Applications/FightCade2.app/Contents/MacOS/emulator/flycast/flycast.osx"
+      role: "Bundled Flycast Dojo child emulator in February 2026 crash report; context only"
+      source: https://github.com/blueminder/flycast-dojo/issues/66
+      source_party: third-party
+      detect: false
 recent_research: []
 ---
 
@@ -59,10 +82,12 @@ Fightcade combines a Vue/Electron desktop frontend, a Node.js matchmaking servic
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://www.fightcade.com/) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://www.fightcade.com/) (first-party).
+- **macOS:** Official macOS desktop build; bundled emulator and parent process are context, not a verified main UI image. [Source](https://www.fightcade.com/) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/com.fightcade.Fightcade) (third-party).
 
 ## Endpoint footprint
+
+**macOS inventory:** Fightcade [offers a macOS build](https://www.fightcade.com/) (first party). A February 2026 macOS crash report places the bundled `flycast.osx` emulator at `/Applications/FightCade2.app/Contents/MacOS/emulator/flycast/flycast.osx` and names parent process `fcade` ([Flycast Dojo issue](https://github.com/blueminder/flycast-dojo/issues/66), third party). These are child and parent context, respectively; the exact main UI image path remains unverified. The [Homebrew cask record](https://formulae.brew.sh/cask/fightcade) also names `Fightcade2.app` but is currently disabled, so it does not establish a current install path or signer.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/com.fightcade.Fightcade/blob/master/com.fightcade.Fightcade.yml) declares `fightcade` as its launch command. The Linux process inventory includes `fc2-electron`, with executable path `/app/fightcade/Fightcade/fc2-electron/fc2-electron`. The Flatpak per-app data and configuration root is `~/.var/app/com.fightcade.Fightcade/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -98,6 +123,7 @@ No product-specific threat-intelligence, security, or malware research story fro
 
 ## Sources
 
+- [Fightcade macOS bundled Flycast process and path](https://github.com/blueminder/flycast-dojo/issues/66) (Third party)
 - [Fightcade Flathub package and icon](https://flathub.org/apps/com.fightcade.Fightcade) (Third party)
 - [Flatpak build manifest and launch command](https://github.com/flathub/com.fightcade.Fightcade/blob/master/com.fightcade.Fightcade.yml) (Third party)
 - [Product-specific executable mapping](https://github.com/flathub/com.fightcade.Fightcade/blob/master/scripts/fightcade-launcher.sh) (Third Party)

@@ -7,14 +7,14 @@ summary: Desktop mod and modpack manager for supported games, including Minecraf
 vendor: Overwolf Ltd.
 website: https://download.curseforge.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:12:59Z'
+updated_utc: '2026-12-06T21:22:59Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
   source: https://download.curseforge.com/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
+  scope: Official macOS desktop build; the recorded process and path are historical context only.
   source: https://download.curseforge.com/
   source_party: first-party
 - name: Linux
@@ -49,6 +49,19 @@ platform_indicators:
       source: https://docs.flatpak.org/en/latest/conventions.html
       source_party: third-party
       detect: false
+  macOS:
+    processes:
+    - value: "CurseForge"
+      role: "macOS process in a 2022 crash report for bundle ID com.overwolf.curseforge; historical image evidence, context only"
+      source: https://forums.minecraftforge.net/topic/108082-immediate-crash-upon-opening-curseforge-launcher-on-most-recent-macos/
+      source_party: third-party
+      detect: false
+    paths:
+    - value: "/Applications/CurseForge.app/Contents/MacOS/CurseForge"
+      role: "Exact executable path in a 2022 macOS crash report; verify on current installed builds, context only"
+      source: https://forums.minecraftforge.net/topic/108082-immediate-crash-upon-opening-curseforge-launcher-on-most-recent-macos/
+      source_party: third-party
+      detect: false
 recent_research:
 - title: We found malware in 34 Minecraft projects that were still online
   url: https://modgrade.com/articles/modrinth-curseforge-malware-october-2026
@@ -71,10 +84,12 @@ CurseForge searches, downloads, installs, updates, imports, and exports game mod
 ## Operating system support
 
 - **Windows:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://download.curseforge.com/) (first-party).
-- **macOS:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://download.curseforge.com/) (first-party).
+- **macOS:** Official macOS desktop build; the recorded process and path are historical context only. [Source](https://download.curseforge.com/) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/com.overwolf.curseforge) (third-party).
 
 ## Endpoint footprint
+
+**macOS inventory:** CurseForge [currently supports macOS 12 and later](https://support.curseforge.com/support/solutions/articles/9000193488-getting-started/1000) (first party). A 2022 user-submitted crash report identifies `CurseForge` at `/Applications/CurseForge.app/Contents/MacOS/CurseForge` with bundle ID `com.overwolf.curseforge` ([report](https://forums.minecraftforge.net/topic/108082-immediate-crash-upon-opening-curseforge-launcher-on-most-recent-macos/), third party). This is historical image evidence and is context only until a current installed Mac build is checked. Vendor [uninstall guidance](https://support.curseforge.com/support/solutions/articles/9000240272-uninstalling-the-curseforge-app) also identifies macOS application-support and log folders as data, not executable paths.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/com.overwolf.curseforge/blob/master/com.overwolf.curseforge.yml) declares `curseforge` as its launch command. The Linux process inventory includes `curseforge`, with executable path `/app/curseforge/curseforge`. The Flatpak per-app data and configuration root is `~/.var/app/com.overwolf.curseforge/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -110,6 +125,7 @@ Overwolf says it started in 2010; that is the publisher founding year, not the C
 
 ## Sources
 
+- [CurseForge macOS support and minimum version](https://support.curseforge.com/support/solutions/articles/9000193488-getting-started/1000) (First party)
 - [CurseForge Flathub package and icon](https://flathub.org/apps/com.overwolf.curseforge) (Third party)
 - [Flatpak build manifest and launch command](https://github.com/flathub/com.overwolf.curseforge/blob/master/com.overwolf.curseforge.yml) (Third party)
 - [Product-specific executable mapping](https://github.com/flathub/com.overwolf.curseforge/blob/master/curseforge.sh) (Third Party)

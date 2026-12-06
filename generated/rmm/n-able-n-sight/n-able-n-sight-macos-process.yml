@@ -1,0 +1,21 @@
+title: N-able N-sight RMM macOS Process Presence
+id: 3c6ceed5-fcdc-5e52-b806-cc52df1f6481
+description: Finds macOS processes associated with N-able N-sight RMM; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://documentation.n-able.com/remote-management/userguide/Content/manual_installation_mac_agent.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /rmmagentd
+  condition: selection

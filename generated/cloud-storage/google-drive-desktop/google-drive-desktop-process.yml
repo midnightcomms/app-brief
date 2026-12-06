@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Google Drive for desktop fo
   application inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://support.google.com/drive/thread/402032011/google-drive-error-message-on-windows-following-update-and-unable-to-uninstall-or-reinstall?hl=en
 falsepositives:

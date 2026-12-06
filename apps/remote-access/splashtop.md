@@ -7,15 +7,15 @@ summary: Remote access platform using a streamer on controlled devices and opera
 vendor: Splashtop
 website: https://www.splashtop.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T02:20:00Z'
+updated_utc: '2026-12-06T21:14:28Z'
 supported_os:
 - name: Windows
   scope: Business client and streamer; feature and version support follow the linked
     vendor requirements.
   source: https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/212729003-System-Requirements
 - name: macOS
-  scope: Business client and streamer; feature and version support follow the linked
-    vendor requirements.
+  scope: Business operator client, persistent Streamer host, and attended SOS app;
+    these are distinct packages. The vendor lists macOS 10.10 or later for each.
   source: https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/212729003-System-Requirements
 - name: Linux
   scope: Business client with feature limits; feature and version support follow the
@@ -44,6 +44,40 @@ indicators:
     valid_to: '2028-05-19'
     source: https://lolrmm.io/api/rmm_tools.json
     source_party: third-party
+platform_indicators:
+  macOS:
+    processes:
+    - value: Splashtop Streamer
+      role: Streamer host process observed in a macOS diagnostic report for version
+        3.5.2.0; context only pending current package verification
+      source: https://community.graphisoft.com/gowhw84577/attachments/gowhw84577/forum_design/161774/5/ArchicadHangLog.pdf
+      source_party: third-party
+      detect: false
+    - value: SRStreamerDaemon
+      role: Streamer host daemon observed in the same version 3.5.2.0 macOS
+        diagnostic report; context only pending current package verification
+      source: https://community.graphisoft.com/gowhw84577/attachments/gowhw84577/forum_design/161774/5/ArchicadHangLog.pdf
+      source_party: third-party
+      detect: false
+    paths:
+    - value: /Applications/Splashtop Streamer.app
+      role: Streamer host application bundle documented by Atera support; context
+        only because deployment and product edition can vary
+      source: https://support.atera.com/hc/en-us/articles/21633037144604-Troubleshoot-Splashtop-Remote-connection-to-Mac-agents
+      source_party: third-party
+      detect: false
+    - value: /Applications/Splashtop Streamer.app/Contents/MacOS/Splashtop Streamer
+      role: Streamer host executable path observed in a macOS version 3.5.2.0
+        diagnostic report; historical context only
+      source: https://community.graphisoft.com/gowhw84577/attachments/gowhw84577/forum_design/161774/5/ArchicadHangLog.pdf
+      source_party: third-party
+      detect: false
+    - value: /Applications/Splashtop Streamer.app/Contents/MacOS/SRStreamerDaemon
+      role: Streamer host daemon path observed in the same version 3.5.2.0 report;
+        historical context only
+      source: https://community.graphisoft.com/gowhw84577/attachments/gowhw84577/forum_design/161774/5/ArchicadHangLog.pdf
+      source_party: third-party
+      detect: false
 recent_research:
 - title: The Addressed CVEs in Splashtop Version 3.8.6.0
   url: https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/55401318953883-The-Addressed-CVEs-in-Splashtop-Version-3-8-6-0
@@ -71,6 +105,8 @@ NVD CPE family: `cpe:2.3:a:splashtop:splashtop:*:*:*:*:*:*:*:*`, `cpe:2.3:a:spla
 ## Endpoint footprint
 
 The linked technical source identifies `SRManager.exe` on Windows. [Review the source](https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/212724303-How-to-fix-Unable-to-reach-Splashtop-servers-error-on-Splashtop) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, [Splashtop's requirements](https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/212729003-System-Requirements) distinguish the operator Business app, persistent Streamer host, and attended SOS app. The Mac inventory here applies only to the Streamer. A [third-party macOS diagnostic report](https://community.graphisoft.com/gowhw84577/attachments/gowhw84577/forum_design/161774/5/ArchicadHangLog.pdf) records `Splashtop Streamer` and `SRStreamerDaemon` with exact bundle-relative paths for Streamer 3.5.2.0; [Atera support](https://support.atera.com/hc/en-us/articles/21633037144604-Troubleshoot-Splashtop-Remote-connection-to-Mac-agents) separately names the Streamer bundle under `/Applications`. The full paths and processes are historical context until checked against a current package, and they do not identify the operator or SOS apps.
 
 ## Network telemetry
 

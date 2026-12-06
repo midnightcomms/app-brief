@@ -3,7 +3,7 @@ id: 12b52c2a-15af-534c-a1b8-ea479db12c1b
 description: Finds Box Drive process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://support.box.com/hc/en-us/articles/360043695894-Technical-Information-for-Box-Drive-Administrators
 falsepositives:

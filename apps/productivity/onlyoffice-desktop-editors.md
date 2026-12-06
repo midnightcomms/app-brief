@@ -6,15 +6,15 @@ summary: Desktop office suite for documents, spreadsheets, presentations, and PD
 vendor: ONLYOFFICE
 website: https://www.onlyoffice.com/desktop
 updated: '2026-12-06'
-updated_utc: '2026-12-06T18:13:40Z'
+updated_utc: '2026-12-06T21:25:10Z'
 supported_os:
 - name: Windows
   scope: Vendor desktop package; no Windows process is inferred from the Linux Flatpak.
   source: https://helpcenter.onlyoffice.com/desktop/installation
   source_party: first-party
 - name: macOS
-  scope: Vendor desktop package; no macOS path is inferred from the Linux Flatpak.
-  source: https://helpcenter.onlyoffice.com/desktop/installation
+  scope: Vendor macOS desktop package; the vendor documents the installed GUI executable path.
+  source: https://helpcenter.onlyoffice.com/desktop/configuration/desktop-flags
   source_party: first-party
 - name: Linux
   scope: Reviewed Flathub desktop package.
@@ -26,6 +26,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: ONLYOFFICE
+      role: Main macOS Desktop Editors GUI image
+      source: https://helpcenter.onlyoffice.com/desktop/configuration/desktop-flags
+      source_party: first-party
+    paths:
+    - value: /Applications/ONLYOFFICE.app/Contents/MacOS/ONLYOFFICE
+      role: Vendor-documented macOS Desktop Editors GUI executable
+      source: https://helpcenter.onlyoffice.com/desktop/configuration/desktop-flags
+      source_party: first-party
   Linux:
     processes:
     - value: DesktopEditors
@@ -53,12 +64,14 @@ ONLYOFFICE Desktop Editors opens and edits text documents, spreadsheets, present
 ## Operating system support
 
 - **Windows:** Vendor desktop package; no Windows process is inferred from the Linux Flatpak. [Vendor source](https://helpcenter.onlyoffice.com/desktop/installation) (first-party).
-- **macOS:** Vendor desktop package; no macOS path is inferred from the Linux Flatpak. [Vendor source](https://helpcenter.onlyoffice.com/desktop/installation) (first-party).
+- **macOS:** Vendor macOS desktop package; the vendor documents the installed GUI executable path. [Source](https://helpcenter.onlyoffice.com/desktop/configuration/desktop-flags) (first-party).
 - **Linux:** Reviewed Flathub desktop package. [Store source](https://flathub.org/apps/org.onlyoffice.desktopeditors) (third-party).
 
 ## Endpoint footprint
 
-The Flathub manifest installs a `desktopeditors` launch wrapper and moves the bundled application under `/app/bin/opt/onlyoffice/desktopeditors`. A crash report in the upstream DesktopEditors tracker records the actual Linux executable as `/app/bin/opt/onlyoffice/desktopeditors/DesktopEditors` in the `org.onlyoffice.desktopeditors` Flatpak control group. The hunt uses `DesktopEditors` rather than the wrapper name. The reviewed Linux process is `DesktopEditors` and its executable path is `/app/bin/opt/onlyoffice/desktopeditors/DesktopEditors`. [Endpoint evidence](https://github.com/ONLYOFFICE/DesktopEditors/issues/2145) (Third party). No Windows or macOS process or path is inferred from this Linux package.
+On macOS, the [vendor command-line guide](https://helpcenter.onlyoffice.com/desktop/configuration/desktop-flags) gives `/Applications/ONLYOFFICE.app/Contents/MacOS/ONLYOFFICE` as the Desktop Editors GUI executable. Its process name is `ONLYOFFICE`; the Linux Flatpak image `DesktopEditors` is a separate build. (First party).
+
+The Flathub manifest installs a `desktopeditors` launch wrapper and moves the bundled application under `/app/bin/opt/onlyoffice/desktopeditors`. A crash report in the upstream DesktopEditors tracker records the actual Linux executable as `/app/bin/opt/onlyoffice/desktopeditors/DesktopEditors` in the `org.onlyoffice.desktopeditors` Flatpak control group. The hunt uses `DesktopEditors` rather than the wrapper name. The reviewed Linux process is `DesktopEditors` and its executable path is `/app/bin/opt/onlyoffice/desktopeditors/DesktopEditors`. [Endpoint evidence](https://github.com/ONLYOFFICE/DesktopEditors/issues/2145) (Third party). The Windows image is not inferred from this Linux package; the macOS image is independently documented by the vendor.
 
 ## Network telemetry
 

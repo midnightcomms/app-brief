@@ -6,11 +6,15 @@ summary: Configurable RMM with LabTech agent services, scripting, monitoring, an
 vendor: ConnectWise
 website: https://www.connectwise.com/platform/automate
 updated: '2026-12-06'
-updated_utc: '2026-12-06T02:12:09Z'
+updated_utc: '2026-12-06T21:27:45Z'
 supported_os:
 - name: Windows
-  scope: Primary currently advertised Automate endpoint; older Mac and Linux agent claims need version-specific confirmation.
+  scope: Primary currently advertised Automate endpoint; historical Mac agent support is recorded separately below.
   source: https://www.connectwise.com/platform/automate
+  source_party: first-party
+- name: macOS
+  scope: Historical ConnectWise Automate Mac Agent documented for OS X 10.9, 10.10.5, 10.11, and macOS Sierra in a 2018 vendor guide; current release and macOS-version compatibility remain unverified.
+  source: https://www.connectwise.com/globalassets/media/documents/connectwiseautomateevaluationguide.pdf
   source_party: first-party
 indicators:
   binaries:
@@ -43,6 +47,30 @@ indicators:
     valid_to: '2028-06-09'
     source: https://lolrmm.io/api/rmm_tools.json
     source_party: third-party
+platform_indicators:
+  macOS:
+    processes:
+    - value: ltupdate
+      role: Historical Automate Mac update helper invoked by a third-party repair script; not the core agent and not validated for current builds
+      source: https://www.powershellgallery.com/packages/AutomateAPI/1.1.4/Content/Public%5CRepair-AutomateAgent.ps1
+      source_party: third-party
+      detect: false
+    paths:
+    - value: /usr/local/ltechagent/ltupdate
+      role: Historical Mac updater file checked by a third-party Automate repair script; context only
+      source: https://www.powershellgallery.com/packages/AutomateAPI/1.1.4/Content/Public%5CRepair-AutomateAgent.ps1
+      source_party: third-party
+      detect: false
+    - value: /Library/LaunchDaemons/com.labtechsoftware.LTSvc.plist
+      role: Historical Mac launchd service definition, not an executable; context only
+      source: https://www.powershellgallery.com/packages/AutomateAPI/1.1.4/Content/Public%5CRepair-AutomateAgent.ps1
+      source_party: third-party
+      detect: false
+    - value: /Library/LaunchAgents/com.labtechsoftware.LTTray.plist
+      role: Historical Mac launchd tray definition, not an executable; context only
+      source: https://www.powershellgallery.com/packages/AutomateAPI/1.1.4/Content/Public%5CRepair-AutomateAgent.ps1
+      source_party: third-party
+      detect: false
 recent_research: []
 ---
 
@@ -54,9 +82,13 @@ NVD CPE family: `cpe:2.3:a:connectwise:automate:*:*:*:*:*:*:*:*`, `cpe:2.3:a:con
 
 ## Application brief
 
+A [ConnectWise Automate evaluation guide from 2018](https://www.connectwise.com/globalassets/media/documents/connectwiseautomateevaluationguide.pdf) explicitly lists a Mac Agent for OS X 10.9, 10.10.5, 10.11, and macOS Sierra. The [current product page](https://www.connectwise.com/platform/automate) emphasizes Windows endpoints; the reviewed evidence does not establish current Automate Mac Agent compatibility. Verify the supported build and macOS versions with ConnectWise before planning a new deployment. This historical support is not evidence for ConnectWise RMM or ScreenConnect agent files.
+
 ConnectWise Automate is the configurable, on-premises-or-cloud RMM in the ConnectWise portfolio. It performs monitoring, patching, scripting, and remote support. ConnectWise distinguishes it from the newer cloud-native ConnectWise RMM; their agent files and tenancy should not be conflated. [Product information](https://www.connectwise.com/platform/automate).
 
 ## Endpoint footprint
+
+Historical Automate Mac material gives some version-scoped context. A [2023 MSP deployment guide](https://www.provaltech.com/blog/mac-agent-functionality-within-connectwise-automate/) names the `LTSvc.mpkg` installer and launchd labels `LTUpdate`, `LTSvc`, and `LTTray`; launchd labels are not process image names. A [third-party Automate repair script](https://www.powershellgallery.com/packages/AutomateAPI/1.1.4/Content/Public%5CRepair-AutomateAgent.ps1) checks and invokes `/usr/local/ltechagent/ltupdate` on OS X and loads the LabTech launchd definitions listed above (source party: third-party; scope: historical Automate Mac agent; reviewed 2026-12-06T21:27:45Z). The updater and plist paths are context only because the current Mac package and core service executable were not verified. The Windows filenames below must not be reused as macOS process indicators.
 
 The third-party LOLRMM entry associates ltsvc.exe, ltsvcmon.exe, and lttray.exe with the historical LabTech agent. Install directories can be tenant and version dependent, so this profile does not turn an unverified folder into a path detection.
 

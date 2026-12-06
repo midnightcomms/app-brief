@@ -6,14 +6,14 @@ summary: Cross-platform frontend for libretro emulator cores, game engines, and 
 vendor: libretro
 website: https://www.retroarch.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T18:55:02Z'
+updated_utc: '2026-12-06T21:29:48Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://www.retroarch.com/platforms.html
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official macOS DMG build; upstream install and CLI guides identify the executable.
   source: https://www.retroarch.com/platforms.html
   source_party: first-party
 - name: Linux
@@ -26,6 +26,19 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: "RetroArch"
+      role: "Official macOS DMG build; upstream install and CLI guides identify the executable."
+      source: "https://github.com/libretro/docs/blob/master/docs/guides/cli-intro.md"
+      source_party: "first-party"
+      detect: true
+    paths:
+    - value: "/Applications/RetroArch.app/Contents/MacOS/RetroArch"
+      role: "Upstream documented CLI path after copying the DMG app into Applications"
+      source: "https://github.com/libretro/docs/blob/master/docs/guides/cli-intro.md"
+      source_party: "first-party"
+      detect: true
   Linux:
     processes:
     - value: retroarch
@@ -58,10 +71,12 @@ RetroArch loads separately packaged libretro cores to emulate consoles, run game
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://www.retroarch.com/platforms.html) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://www.retroarch.com/platforms.html) (first-party).
+- **macOS:** Official macOS DMG build; upstream install and CLI guides identify the executable. [Source](https://www.retroarch.com/platforms.html) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.libretro.RetroArch) (third-party).
 
 ## Endpoint footprint
+
+**macOS inventory.** The upstream [macOS installation guide](https://github.com/libretro/docs/blob/master/docs/guides/install-macos.md) directs users to copy `RetroArch.app` into Applications, and its [CLI guide](https://github.com/libretro/docs/blob/master/docs/guides/cli-intro.md) explicitly names `/Applications/RetroArch.app/Contents/MacOS/RetroArch`. The native process and path apply to that official DMG layout; other distribution methods need separate checks.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/org.libretro.RetroArch/blob/master/org.libretro.RetroArch.json) declares `retroarch` as its launch command. The Linux process inventory includes `retroarch`, with executable path `/app/bin/retroarch`. The Flatpak per-app data and configuration root is `~/.var/app/org.libretro.RetroArch/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -97,6 +112,8 @@ No product-specific threat-intelligence, security, or malware research story fro
 
 ## Sources
 
+- [Upstream macOS installation guide](https://github.com/libretro/docs/blob/master/docs/guides/install-macos.md) (First party)
+- [Upstream macOS CLI executable path](https://github.com/libretro/docs/blob/master/docs/guides/cli-intro.md) (First party)
 - [RetroArch Flathub package and icon](https://flathub.org/apps/org.libretro.RetroArch) (Third party)
 - [Flatpak build manifest and launch command](https://github.com/flathub/org.libretro.RetroArch/blob/master/org.libretro.RetroArch.json) (Third party)
 - [Flatpak per-app directory convention](https://docs.flatpak.org/en/latest/conventions.html) (Third party)

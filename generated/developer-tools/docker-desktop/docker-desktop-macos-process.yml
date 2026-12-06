@@ -1,0 +1,22 @@
+title: Docker Desktop macOS Process Presence
+id: 5f6b649b-6175-5b9f-8151-55d5ed4b7195
+description: Finds macOS processes associated with Docker Desktop; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://docs.docker.com/desktop/setup/install/mac-permission-requirements/
+- https://github.com/docker/desktop-feedback/issues/725
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /com.docker.backend
+  condition: selection

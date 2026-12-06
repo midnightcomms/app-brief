@@ -1,0 +1,21 @@
+title: Audacity macOS Process Presence
+id: 31232316-2866-525b-93ec-d5330f38a786
+description: Finds macOS processes associated with Audacity; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://forum.audacityteam.org/t/audacity-dont-start-after-installation-macos-26-7/154221
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /audacity
+  condition: selection

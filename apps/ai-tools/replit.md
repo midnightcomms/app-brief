@@ -6,8 +6,8 @@ presence_mode: web
 summary: a cloud development environment with AI-assisted coding and deployment.
 vendor: Replit
 website: https://replit.com/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T21:13:15Z'
 supported_os:
 - name: Browser-based access
   scope: Web service; access depends on a supported browser and device. This profile does not assert a native client on any operating system.
@@ -32,6 +32,8 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 ## Application brief
 
 **Replit** is a cloud development environment with AI-assisted coding and deployment. The reviewed [product site](https://replit.com/) is the source for its current product positioning. This profile covers browser access to the service; native clients and API integrations need separate evidence before they can be attributed at the endpoint.
+
+Replit now [documents a Windows and macOS desktop app](https://replit.com/desktop) that can work with selected local folders and run builds in local sandboxes. The [ranked Windows Store listing](https://www.microsoft.com/en-us/p/replit/9p9fxcgv0c9g) is linked here as an in-progress chart identity. This web brief does not claim to know the installed desktop image, path, or signer; the generated service-domain searches cannot prove a desktop client is installed.
 
 ## Endpoint footprint
 

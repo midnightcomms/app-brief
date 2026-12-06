@@ -6,15 +6,15 @@ summary: Native desktop frontend for yt-dlp that downloads web video and audio.
 vendor: Nickvision
 website: https://nickvision.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:20:13Z'
+updated_utc: '2026-12-06T21:25:10Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
   source: https://github.com/NickvisionApps/Parabolic/blob/2026.5.0/README.md
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
-  source: https://github.com/NickvisionApps/Parabolic/blob/2026.5.0/README.md
+  scope: Official macOS app bundle; project packaging script and Info.plist identify its executable.
+  source: https://github.com/NickvisionApps/Parabolic/releases
   source_party: first-party
 - name: Linux
   scope: Reviewed Flathub desktop package; process and path are scoped to this build.
@@ -26,6 +26,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: Nickvision.Parabolic.GNOME
+      role: Main executable in project-produced macOS app bundle
+      source: https://github.com/NickvisionApps/Parabolic/blob/main/resources/macos/publish-and-package.sh
+      source_party: first-party
+    paths:
+    - value: /Applications/Parabolic.app/Contents/MacOS/Nickvision.Parabolic.GNOME
+      role: Project macOS app bundle executable when copied to Applications
+      source: https://github.com/NickvisionApps/Parabolic/blob/main/resources/macos/publish-and-package.sh
+      source_party: first-party
   Linux:
     processes:
     - value: Nickvision.Parabolic.GNOME
@@ -71,10 +82,12 @@ Parabolic is a C#/GTK desktop frontend to yt-dlp. It discovers and downloads vid
 ## Operating system support
 
 - **Windows:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://github.com/NickvisionApps/Parabolic/blob/2026.5.0/README.md) (first-party).
-- **macOS:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://github.com/NickvisionApps/Parabolic/blob/2026.5.0/README.md) (first-party).
+- **macOS:** Official macOS app bundle; project packaging script and Info.plist identify its executable. [Source](https://github.com/NickvisionApps/Parabolic/releases) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.nickvision.tubeconverter) (third-party).
 
 ## Endpoint footprint
+
+The [project macOS packaging script](https://github.com/NickvisionApps/Parabolic/blob/main/resources/macos/publish-and-package.sh) names the bundle `Parabolic.app`, publishes `Nickvision.Parabolic.GNOME` into `Contents/MacOS`, and substitutes that name into [CFBundleExecutable](https://github.com/NickvisionApps/Parabolic/blob/main/resources/macos/Info.plist). The detection path assumes the user copies the official bundle into `/Applications`; alternate install locations differ. (First party).
 
 The reviewed [Flatpak manifest](https://github.com/flathub/org.nickvision.tubeconverter/blob/master/org.nickvision.tubeconverter.json) declares `org.nickvision.tubeconverter` as its launch command. The Linux process inventory includes `Nickvision.Parabolic.GNOME`, with executable path `/app/lib/org.nickvision.tubeconverter/Nickvision.Parabolic.GNOME`. The Flatpak per-app data and configuration root is `~/.var/app/org.nickvision.tubeconverter/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

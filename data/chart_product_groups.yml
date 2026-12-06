@@ -1,4 +1,4 @@
-reviewed_utc: '2026-12-06T20:40:00Z'
+reviewed_utc: '2026-12-06T21:28:34Z'
 # Curated cross-OS product families. Each member keeps its original chart record.
 # These links establish product identity only; endpoint indicators are in progress.
 groups:
@@ -100,3 +100,80 @@ groups:
     corroboration_source: https://www.myfaba.it/content/da.html
     corroboration_party: first-party
     scope_note: The vendor download page links this exact Mac App Store ID, whose publisher display name is FABA S.R.L.
+- slug: scratch
+  title: Scratch
+  category: education
+  publisher: Scratch Foundation
+  identity_evidence: https://scratchfoundation.org/tools
+  identity_party: first-party
+  scope_note: >-
+    The Scratch Foundation offers the same offline Scratch App for Windows and
+    macOS. The Windows Store calls it Scratch 3 while the Mac App Store calls it
+    Scratch; both exact listings name the Scratch Foundation as publisher.
+    Storefront and operating-system provenance remain separate, and neither
+    listing establishes an endpoint process or installation path.
+  members:
+  - source_type: windows
+    source_id: 9PFGJ25JL6X3
+    identity_source: https://www.microsoft.com/bg-bg/p/scratch-3/9pfgj25jl6x3
+    corroboration_source: https://scratchfoundation.org/tools
+    corroboration_party: first-party
+    scope_note: The exact Microsoft Store listing is Scratch 3 by Scratch Foundation; the vendor offers its offline app for Windows 10 or later without exposing this store ID on the rendered tools page.
+  - source_type: macos
+    source_id: '1446785996'
+    identity_source: https://apps.apple.com/hr/app/scratch/id1446785996
+    corroboration_source: https://scratchfoundation.org/tools
+    corroboration_party: first-party
+    scope_note: The exact Mac App Store listing is Scratch by Scratch Foundation, Inc.; the vendor offers the same offline app for macOS 10.13 or later.
+- slug: thunderbird-esr
+  title: Thunderbird ESR
+  category: productivity
+  publisher: MZLA Technologies / Thunderbird
+  identity_evidence: https://support.mozilla.org/en-US/kb/choosing-thunderbird-release-channel
+  identity_party: first-party
+  scope_note: >-
+    Thunderbird documents its Extended Support Release as a distinct desktop
+    release channel. Thunderbird's website configuration links the exact
+    Microsoft Store ID, and Thunderbird support documents the exact current
+    ESR Flathub ID. These are Windows and Linux distribution routes for the
+    ESR product, with separate package identities and no implied endpoint indicators.
+  members:
+  - source_type: windows
+    source_id: 9PM5VM1S3VMQ
+    identity_source: https://www.microsoft.com/en-us/p/mozilla-thunderbird-esr/9pm5vm1s3vmq
+    corroboration_source: https://github.com/thunderbird/thunderbird-website/blob/master/settings.py
+    corroboration_party: first-party
+    scope_note: The official Thunderbird website settings link this exact Microsoft Store ID; the store listing names Mozilla Thunderbird ESR.
+  - source_type: linux
+    source_id: org.mozilla.thunderbird_esr
+    identity_source: https://flathub.org/apps/org.mozilla.thunderbird_esr
+    corroboration_source: https://support.mozilla.org/en-US/kb/channel-choices-thunderbird-snap-and-flatpak
+    corroboration_party: first-party
+    scope_note: Official Thunderbird support names this exact lower-case ESR Flatpak ID after the May 2026 channel migration; the older org.mozilla.Thunderbird ID is distinct historical context.
+- slug: vpn-super-unlimited
+  title: VPN Super Unlimited
+  category: vpn
+  publisher: GREEN DYGITAL CONSULTING LLP
+  identity_evidence: https://vpnproxymaster.app/
+  identity_party: first-party
+  scope_note: >-
+    GREEN DYGITAL CONSULTING LLP publishes both storefront listings under the
+    VPN Super Unlimited naming while its vendor site brands the service VPNFast.
+    The vendor Windows page links the exact Microsoft Store ID; the exact Mac
+    listing names the same publisher and points to vpnproxymaster.app support
+    and legal pages. The vendor site's Mac badge points to a different Apple
+    ID, so it does not independently endorse this exact Mac listing. This
+    group does not refer to the unrelated vpnsuper.com service.
+  members:
+  - source_type: windows
+    source_id: 9P7D7LLZGVC0
+    identity_source: https://www.microsoft.com/en-us/p/vpn-super-unlimited-fast-vpn-wifi-proxy/9p7d7llzgvc0
+    corroboration_source: https://vpnproxymaster.app/vpn-for-windows/
+    corroboration_party: first-party
+    scope_note: The vendor Windows page links this exact Microsoft Store ID; the listing publisher is GREEN DYGITAL CONSULTING LLP.
+  - source_type: macos
+    source_id: '6444276264'
+    identity_source: https://apps.apple.com/us/app/vpn-super-unlimited-fast-vpn/id6444276264
+    corroboration_source: https://apps.apple.com/us/app/vpn-super-unlimited-fast-vpn/id6444276264
+    corroboration_party: third-party
+    scope_note: The exact Mac-only Apple listing names GREEN DYGITAL CONSULTING LLP and uses vpnproxymaster.app for support and legal links; it is not the vendor homepage badge's different Apple ID.

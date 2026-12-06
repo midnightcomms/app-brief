@@ -7,7 +7,7 @@ summary: Cloud messaging client with chats, channels, file transfer, and multi-d
 vendor: Telegram
 website: https://telegram.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T14:37:00Z'
+updated_utc: '2026-12-06T21:15:38Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
@@ -36,6 +36,25 @@ indicators:
     source_party: third-party
   domains: []
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: Telegram
+      role: Telegram Desktop 6.9.1 executable observed from the official website build; shared name, context only
+      source: https://github.com/telegramdesktop/tdesktop/issues/30795
+      source_party: third-party
+      detect: false
+    paths:
+    - value: /Applications/Telegram.app/Contents/MacOS/Telegram
+      role: Telegram Desktop 6.9.1 website build path; can overlap the separate Telegram for macOS app
+      source: https://github.com/telegramdesktop/tdesktop/issues/30795
+      source_party: third-party
+      detect: false
+    - value: /Applications/Telegram Desktop.app/
+      role: Homebrew telegram-desktop cask app destination; bundle context, internal executable unverified
+      source: https://formulae.brew.sh/cask/telegram-desktop
+      source_party: third-party
+      detect: false
 recent_research: []
 ---
 
@@ -52,6 +71,8 @@ NVD CPE family: `cpe:2.3:a:telegram:telegram_desktop:*:*:*:*:*:*:*:*`. [NVD CPE 
 ## Endpoint footprint
 
 The community package manifest identifies `Telegram.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/telegram.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, a [Telegram Desktop 6.9.1 report](https://github.com/telegramdesktop/tdesktop/issues/30795) from an official website build logs `Telegram` at `/Applications/Telegram.app/Contents/MacOS/Telegram`. The [Homebrew telegram-desktop cask](https://formulae.brew.sh/cask/telegram-desktop) instead places its app at `/Applications/Telegram Desktop.app`; its package record does not prove the inner executable path. The separate [Telegram for macOS cask](https://formulae.brew.sh/cask/telegram) also installs `Telegram.app`. Because process and default path can overlap between these two products, the macOS entries are context only until bundle identity or signing evidence can distinguish Telegram Desktop.
 
 Telegram's [stable release channel](https://telegram.me/s/tgstable?after=668) (First party) links the Microsoft Store product ID. A [Telegram Desktop issue log](https://github.com/telegramdesktop/tdesktop/issues/30953) (Third party, user-submitted) records `Telegram.exe` in `C:\Program Files\WindowsApps\TelegramMessengerLLP.TelegramDesktop_6.8.2.0_x64__t4vj0pshhgkwm\`. The generated path filter uses the version-independent package-family prefix; verify the installed AppX identity and binary hash before attribution.
 

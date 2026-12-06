@@ -7,14 +7,14 @@ summary: Open-source raster image editor with layered documents, plug-ins, scrip
 vendor: The GIMP team
 website: https://www.gimp.org/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T18:55:02Z'
+updated_utc: '2026-12-06T21:19:34Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://www.gimp.org/downloads/
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: GIMP macOS GUI image; app bundle may be installed outside /Applications.
   source: https://www.gimp.org/downloads/
   source_party: first-party
 - name: Linux
@@ -27,6 +27,17 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: gimp
+      role: GIMP macOS GUI executable in the standard Applications installation
+      source: https://developer.gimp.org/core/debug/debugging-tips/
+      source_party: first-party
+    paths:
+    - value: /Applications/GIMP.app/Contents/MacOS/gimp
+      role: GIMP macOS GUI executable in the standard Applications installation
+      source: https://developer.gimp.org/core/debug/debugging-tips/
+      source_party: first-party
   Linux:
     processes:
     - value: gimp
@@ -64,10 +75,12 @@ GIMP creates and edits layered raster graphics, XCF projects, masks, filters, co
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://www.gimp.org/downloads/) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://www.gimp.org/downloads/) (first-party).
+- **macOS:** GIMP macOS GUI image; app bundle may be installed outside /Applications. [Source](https://developer.gimp.org/core/debug/debugging-tips/) (First party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.gimp.GIMP) (third-party).
 
 ## Endpoint footprint
+
+The [GIMP developer debugging guide](https://developer.gimp.org/core/debug/debugging-tips/) names `gimp` at `/Applications/GIMP.app/Contents/MacOS/gimp` for a standard macOS installation. The official macOS build guide separately names `gimp` inside the packaged `GIMP.app`; the Homebrew cask places that bundle in `/Applications`. Match this full GUI image path with package provenance, because older GIMP builds and alternate install locations can use different names. [Build guide](https://gimp-web-devel-f10491.pages.gitlab.gnome.org/core/setup/build/macos/) (First party); [Homebrew cask](https://formulae.brew.sh/cask/gimp) (Third party).
 
 The reviewed [Flatpak manifest](https://github.com/flathub/org.gimp.GIMP/blob/master/org.gimp.GIMP.json) declares `gimp` as its launch command. The Linux process inventory includes `gimp`, with executable path `/app/bin/gimp`. The Flatpak per-app data and configuration root is `~/.var/app/org.gimp.GIMP/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -85,7 +98,7 @@ The GIMP team is the entity used for this brief's founding or project history. T
 
 ## Analyst notes
 
-The manifest launches gimp; versioned internal binaries or plug-in subprocesses can differ by release. Hunt on the sourced launch path and corroborate the Flatpak app ID. The generated Defender KQL and Sigma templates use the sourced Linux process and path; they are presence leads, not a maliciousness verdict. LogScale generation depends on a sourced compatible event field mapping and is not inferred from this package name alone.
+The manifest launches gimp; versioned internal binaries or plug-in subprocesses can differ by release. Hunt on the sourced launch path and corroborate the Flatpak app ID. The reviewed Linux and macOS executable inventories provide presence leads; confirm package provenance, version, and local context before attribution. LogScale generation depends on a sourced compatible event field mapping and is not inferred from this package name alone.
 
 ## TPRM intake considerations
 

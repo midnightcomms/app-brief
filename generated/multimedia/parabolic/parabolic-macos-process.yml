@@ -1,0 +1,21 @@
+title: Parabolic macOS Process Presence
+id: 20375f96-73f4-5034-a032-3733136ef26a
+description: Finds macOS processes associated with Parabolic; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/NickvisionApps/Parabolic/blob/main/resources/macos/publish-and-package.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Nickvision.Parabolic.GNOME
+  condition: selection

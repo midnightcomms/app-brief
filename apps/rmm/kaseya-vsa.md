@@ -6,11 +6,15 @@ summary: Established VSA agent family for monitoring, scripting, patching, and L
 vendor: Kaseya
 website: https://www.kaseya.com/products/vsa/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T02:12:09Z'
+updated_utc: '2026-12-06T21:27:45Z'
 supported_os:
 - name: Windows
   scope: Windows VSA 9 agent evidence in this profile; VSA 10 has a separate support matrix and agent lifecycle.
   source: https://helpdesk.kaseya.com/hc/en-gb/articles/229009708-Live-Connect-Log-File-Locations
+  source_party: first-party
+- name: macOS
+  scope: VSA 9 Agent Minimum Requirements list macOS 13 Ventura, 14 Sonoma, and 15 Sequoia; newer versions are not established by this source and VSA 10 is a separate product generation.
+  source: https://help.vsa9.kaseya.com/help/Content/VSA/reqs/home.htm
   source_party: first-party
 indicators:
   binaries:
@@ -38,6 +42,25 @@ indicators:
     detect: false
   domains: []
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: AgentMon
+      role: Historical Kaseya Mac agent process observed in a 2018 diagnostic report; VSA 9 package version unverified
+      source: https://learn.microsoft.com/en-us/answers/questions/4534931/slow-outlook-for-mac-2016
+      source_party: third-party
+      detect: false
+    paths:
+    - value: /Library/Kaseya/AgentMon
+      role: Historical Kaseya Mac agent executable observed in 2018; VSA 9 package version unverified
+      source: https://learn.microsoft.com/en-us/answers/questions/4534931/slow-outlook-for-mac-2016
+      source_party: third-party
+      detect: false
+    - value: /Library/Kaseya/kworking
+      role: VSA 9 Standard Solution Package Mac agent working directory, not an executable; context only
+      source: https://help.vsa9.kaseya.com/help/Content/Modules/standard-solution-package/11576.htm
+      source_party: first-party
+      detect: false
 recent_research: []
 ---
 
@@ -49,9 +72,13 @@ NVD CPE family: `cpe:2.3:a:kaseya:vsa:*:*:*:*:*:*:*:*`, `cpe:2.3:a:kaseya:vsa_ag
 
 ## Application brief
 
+The [VSA 9 Agent Minimum Requirements](https://help.vsa9.kaseya.com/help/Content/VSA/reqs/home.htm) explicitly list macOS 13 through 15 for the VSA 9 agent. Check the current vendor matrix for later macOS versions; VSA 10 has a separate agent lifecycle.
+
 Kaseya VSA is a remote monitoring and management platform with endpoint agents, patching, automation, and Live Connect remote administration. This brief scopes its Windows indicators to the VSA 9 era; VSA 10 documentation and binaries should not be folded into the same detection without validation. [Product information](https://www.kaseya.com/products/vsa/).
 
 ## Endpoint footprint
+
+The [VSA 9 Standard Solution Package](https://help.vsa9.kaseya.com/help/Content/Modules/standard-solution-package/11576.htm) sets the Mac agent working directory to `/Library/Kaseya/kworking` (source party: first-party; scope: a policy-configured working directory, not the executable; reviewed 2026-12-06T21:27:45Z). A [2018 Mac diagnostic report](https://learn.microsoft.com/en-us/answers/questions/4534931/slow-outlook-for-mac-2016) observes process `AgentMon`, executable `/Library/Kaseya/AgentMon`, and its launchd definition `/Library/LaunchDaemons/com.kaseya.agentmon.plist` (source party: third-party; scope: historical Kaseya Mac agent, precise VSA 9 package version unverified; reviewed 2026-12-06T21:27:45Z). These entries are context only and do not generate Mac detections until a current VSA 9 package or managed endpoint corroborates them. The Windows filenames below must not be projected onto macOS or combined with VSA 10 observations.
 
 LOLRMM identifies agentmon.exe, KaUpdHlp.exe, KaUsrTsk.exe, and Kaseya folders. ProgramData is context for logs and data, not a confirmed executable location. Tenant deployment can change directory layouts.
 

@@ -5,8 +5,8 @@ category: collaboration
 summary: Work chat, meetings, calling, and file collaboration within Microsoft 365.
 vendor: Microsoft
 website: https://www.microsoft.com/microsoft-teams/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T21:15:38Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
@@ -31,6 +31,18 @@ indicators:
   paths: []
   domains: []
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: MSTeams
+      role: New Microsoft Teams macOS executable observed in a version 26004 crash report
+      source: https://learn.microsoft.com/en-us/answers/questions/5764251/teams-app-not-working-on-my-mac-studio
+      source_party: third-party
+    paths:
+    - value: /Applications/Microsoft Teams.app/Contents/MacOS/MSTeams
+      role: New Teams macOS executable for bundle ID com.microsoft.teams2; legacy Teams differs
+      source: https://learn.microsoft.com/en-us/answers/questions/5764251/teams-app-not-working-on-my-mac-studio
+      source_party: third-party
 recent_research:
 - title: 'Impersonating IT support: how threat actors turn a remote session into enterprise-wide access'
   url: https://www.microsoft.com/en-us/security/blog/2026/09/02/impersonating-it-support-threat-actors-turn-remote-session-into-enterprise-wide-access/
@@ -52,6 +64,8 @@ NVD CPE family: `cpe:2.3:a:microsoft:teams:*:*:*:*:*:*:*:*`. [NVD CPE search](ht
 ## Endpoint footprint
 
 The linked technical source identifies `ms-teams.exe` on Windows. [Review the source](https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-administration/include-exclude-teams-from-antivirus-dlp) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On macOS, a [Microsoft Q&A crash report](https://learn.microsoft.com/en-us/answers/questions/5764251/teams-app-not-working-on-my-mac-studio) identifies the new Teams process `MSTeams` at `/Applications/Microsoft Teams.app/Contents/MacOS/MSTeams` with bundle ID `com.microsoft.teams2` and version `26004.403.4267.4118`. This is user-submitted endpoint evidence; legacy Teams uses a different image. Verify the bundle ID and installed version alongside the path.
 
 ## Network telemetry
 

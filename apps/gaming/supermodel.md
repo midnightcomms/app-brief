@@ -6,14 +6,14 @@ summary: Open-source emulator for Sega Model 3 arcade hardware and legally obtai
 vendor: The Supermodel Team
 website: https://www.supermodel3.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:00:05Z'
+updated_utc: '2026-12-06T21:29:48Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
   source: https://github.com/trzy/Supermodel
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; no executable path for this OS was reviewed here.
+  scope: Official macOS build; upstream build rules name the native command-line executable, with no fixed system installation directory.
   source: https://github.com/trzy/Supermodel
   source_party: first-party
 - name: Linux
@@ -26,6 +26,14 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: "supermodel"
+      role: "Official macOS build; upstream build rules name the native command-line executable, with no fixed system installation directory."
+      source: "https://github.com/trzy/Supermodel/blob/master/Makefiles/Rules.inc"
+      source_party: "first-party"
+      detect: true
+    paths: []
   Linux:
     processes:
     - value: supermodel
@@ -73,10 +81,12 @@ Supermodel emulates the Sega Model 3 arcade board, including PowerPC CPU, graphi
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://github.com/trzy/Supermodel) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://github.com/trzy/Supermodel) (first-party).
+- **macOS:** Official macOS build; upstream build rules name the native command-line executable, with no fixed system installation directory. [Source](https://github.com/trzy/Supermodel) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/com.supermodel3.Supermodel) (third-party).
 
 ## Endpoint footprint
+
+**macOS inventory.** The current upstream [build rules](https://github.com/trzy/Supermodel/blob/master/Makefiles/Rules.inc) name the native executable `supermodel`; the [project README](https://github.com/trzy/Supermodel/blob/master/README.md) confirms macOS releases. Supermodel is distributed as an extracted command-line package, so no fixed absolute installed path or `.app` bundle is asserted. Resolve the executable location and hash on each endpoint.
 
 The reviewed [Flatpak manifest](https://github.com/flathub/com.supermodel3.Supermodel/blob/master/com.supermodel3.Supermodel.yaml) declares `supermodel` as its launch command. The Linux process inventory includes `supermodel`, with executable path `/app/bin/supermodel`. The Flatpak per-app data and configuration root is `~/.var/app/com.supermodel3.Supermodel/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 
@@ -112,6 +122,8 @@ No product-specific threat-intelligence, security, or malware research story fro
 
 ## Sources
 
+- [Upstream executable build rules](https://github.com/trzy/Supermodel/blob/master/Makefiles/Rules.inc) (First party)
+- [Upstream macOS availability and releases](https://github.com/trzy/Supermodel/blob/master/README.md) (First party)
 - [Supermodel Flathub package and icon](https://flathub.org/apps/com.supermodel3.Supermodel) (Third party)
 - [Flatpak build manifest and launch command](https://github.com/flathub/com.supermodel3.Supermodel/blob/master/com.supermodel3.Supermodel.yaml) (Third party)
 - [Product-specific executable mapping](https://github.com/flathub/com.supermodel3.Supermodel/blob/master/com.supermodel3.Supermodel.yaml) (Third Party)

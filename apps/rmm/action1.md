@@ -6,7 +6,7 @@ summary: Cloud endpoint management, patching, vulnerability remediation, and rem
 vendor: Action1
 website: https://www.action1.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T02:12:09Z'
+updated_utc: '2026-12-06T21:09:49Z'
 supported_os:
 - name: Windows
   scope: Installed endpoint agent; feature support varies by edition and release.
@@ -52,6 +52,28 @@ indicators:
     valid_to: '2026-12-24'
     source: https://lolrmm.io/api/rmm_tools.json
     source_party: third-party
+platform_indicators:
+  macOS:
+    processes:
+    - value: action1_agent
+      role: Action1 macOS agent daemon executable
+      source: https://www.action1.com/documentation/getting-started-with-action1/
+      source_party: first-party
+    paths:
+    - value: /usr/local/action1/action1_agent
+      role: Exact macOS agent executable path in Action1's installation guide
+      source: https://www.action1.com/documentation/getting-started-with-action1/
+      source_party: first-party
+    - value: /var/local/action1/
+      role: macOS agent data directory; context only, not a process image
+      source: https://www.action1.com/documentation/system-requirements/
+      source_party: first-party
+      detect: false
+    - value: /var/log/action1/
+      role: macOS agent log directory; context only, not a process image
+      source: https://www.action1.com/documentation/system-requirements/
+      source_party: first-party
+      detect: false
 recent_research:
 - title: More RMM Tools In the Wild
   url: https://isc.sans.edu/diary/More+RMM+Tools+In+the+Wild/33400/
@@ -74,6 +96,8 @@ Action1 uses an endpoint agent to inventory devices, assess vulnerabilities, dep
 
 LOLRMM records the four Windows components and the Action1 directory. Its file observations are third-party evidence; confirm the exact installed version and signed path before making an allowlist.
 
+The [Action1 macOS deployment guide](https://www.action1.com/documentation/getting-started-with-action1/) names the `action1_agent` executable at `/usr/local/action1/action1_agent` and says it runs as a daemon after installation. The [system requirements and allowlist page](https://www.action1.com/documentation/system-requirements/) also lists `/var/local/action1/` and `/var/log/action1/` as macOS agent data and log locations. Those directories are context only; the generated macOS process and path hunts use the documented executable.
+
 ## Network telemetry
 
 The platform uses cloud management traffic, but a universal exact agent destination was not established from the reviewed sources. The generated network hunt follows the documented agent process names and exposes observed destinations rather than asserting a vendor domain.
@@ -81,6 +105,8 @@ The platform uses cloud management traffic, but a universal exact agent destinat
 ## Signing certificates
 
 LOLRMM provides a DER-encoded Action1 Corporation certificate, decoded here to show its serial, issuer, SHA-256 fingerprint, and expiry. Automate trust decisions only after matching the certificate on the local binary.
+
+That certificate is a Windows sample. No macOS agent certificate subject, serial, or fingerprint was established from the reviewed sources; check the installed `action1_agent` signature separately.
 
 ## Company and iconography
 

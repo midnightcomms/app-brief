@@ -3,7 +3,7 @@ id: 4856d791-edd6-50b3-bb87-23efff3129a0
 description: Finds Docker Desktop process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://docs.docker.com/desktop/features/networking/
 falsepositives:

@@ -7,7 +7,7 @@ summary: Fedora live-USB creator that downloads images, writes them to removable
 vendor: Fedora Project
 website: https://github.com/FedoraQt/MediaWriter
 updated: '2026-12-06'
-updated_utc: '2026-12-06T19:54:41Z'
+updated_utc: '2026-12-06T21:22:43Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
@@ -27,6 +27,27 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    processes:
+    - value: Fedora Media Writer
+      role: Main macOS image in the project's standalone bundle build script
+      source: https://github.com/FedoraQt/MediaWriter/blob/main/dist/mac/build.sh
+      source_party: first-party
+    - value: helper
+      role: Bundled helper also signed by the project; generic name, context only
+      source: https://github.com/FedoraQt/MediaWriter/blob/main/dist/mac/build.sh
+      source_party: first-party
+      detect: false
+    paths:
+    - value: /Applications/Fedora Media Writer.app/Contents/MacOS/Fedora Media Writer
+      role: Installed macOS executable observed for version 4.1.5; verify current installation location
+      source: https://github.com/FedoraQt/MediaWriter/issues/258
+      source_party: third-party
+    - value: /Applications/Fedora Media Writer.app/Contents/MacOS/helper
+      role: Helper image in the project bundle build script; install location and generic name are context only
+      source: https://github.com/FedoraQt/MediaWriter/blob/main/dist/mac/build.sh
+      source_party: first-party
+      detect: false
   Linux:
     processes:
     - value: mediawriter
@@ -69,12 +90,14 @@ Fedora Media Writer downloads a selected Fedora ISO or uses a local image, write
 ## Operating system support
 
 - **Windows:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://github.com/FedoraQt/MediaWriter) (first-party).
-- **macOS:** Official desktop availability; no executable path for this OS was reviewed here. [Source](https://github.com/FedoraQt/MediaWriter) (first-party).
+- **macOS:** Official desktop availability; the project’s macOS build names the main image and helper below. [Source](https://github.com/FedoraQt/MediaWriter) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.fedoraproject.MediaWriter) (third-party).
 
 ## Endpoint footprint
 
 The reviewed [Flatpak manifest](https://github.com/flathub/org.fedoraproject.MediaWriter/blob/master/org.fedoraproject.MediaWriter.json) declares `mediawriter` as its launch command. The Linux process inventory includes `mediawriter`, with executable path `/app/bin/mediawriter`. The Flatpak per-app data and configuration root is `~/.var/app/org.fedoraproject.MediaWriter/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
+
+The project’s [macOS build script](https://github.com/FedoraQt/MediaWriter/blob/main/dist/mac/build.sh) (First party) packages and signs `Fedora Media Writer` and a generic `helper` inside `Fedora Media Writer.app`. A [version 4.1.5 macOS crash report](https://github.com/FedoraQt/MediaWriter/issues/258) (Third party) confirms the installed main image at `/Applications/Fedora Media Writer.app/Contents/MacOS/Fedora Media Writer`. Treat `helper` as context only and verify the installed bundle version, path, and signature before acting on a hunt result.
 
 ## Network telemetry
 

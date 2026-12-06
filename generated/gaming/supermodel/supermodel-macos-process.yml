@@ -1,0 +1,21 @@
+title: Supermodel macOS Process Presence
+id: c0e1b3bb-935c-57a0-aee4-8b3a88a16b25
+description: Finds macOS processes associated with Supermodel; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/trzy/Supermodel/blob/master/Makefiles/Rules.inc
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /supermodel
+  condition: selection

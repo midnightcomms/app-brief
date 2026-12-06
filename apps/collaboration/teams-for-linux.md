@@ -6,14 +6,14 @@ summary: Unofficial Electron desktop wrapper for the Microsoft Teams web app.
 vendor: Ismael Martinez and Teams for Linux contributors
 website: https://github.com/IsmaelMartinez/teams-for-linux
 updated: '2026-12-06'
-updated_utc: '2026-12-06T20:20:13Z'
+updated_utc: '2026-12-06T21:25:10Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
   source: https://github.com/IsmaelMartinez/teams-for-linux/releases
   source_party: first-party
 - name: macOS
-  scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
+  scope: Project ships macOS Intel and ARM DMGs; executable inside the bundle remains unverified.
   source: https://github.com/IsmaelMartinez/teams-for-linux/releases
   source_party: first-party
 - name: Linux
@@ -26,6 +26,13 @@ indicators:
   domains: []
   certificates: []
 platform_indicators:
+  macOS:
+    paths:
+    - value: /Applications/teams-for-linux.app/
+      role: Project-documented macOS app bundle; inner executable not established, context only
+      source: https://github.com/IsmaelMartinez/teams-for-linux/blob/main/docs-site/docs/troubleshooting.md
+      source_party: first-party
+      detect: false
   Linux:
     processes:
     - value: teams-for-linux
@@ -71,10 +78,12 @@ Teams for Linux is an independent Electron client that embeds the Microsoft Team
 ## Operating system support
 
 - **Windows:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://github.com/IsmaelMartinez/teams-for-linux/releases) (first-party).
-- **macOS:** Official desktop availability; executable evidence for this OS, if any, is stated separately. [Source](https://github.com/IsmaelMartinez/teams-for-linux/releases) (first-party).
+- **macOS:** Project ships macOS Intel and ARM DMGs; executable inside the bundle remains unverified. [Source](https://github.com/IsmaelMartinez/teams-for-linux/releases) (first-party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/com.github.IsmaelMartinez.teams_for_linux) (third-party).
 
 ## Endpoint footprint
+
+The independent project ships Mac Intel and ARM DMGs and [documents](https://github.com/IsmaelMartinez/teams-for-linux/blob/main/docs-site/docs/troubleshooting.md) `/Applications/teams-for-linux.app/` as a possible bundle location. Its documentation says these builds are ad-hoc signed and not notarized. The bundle directory is context only; no exact `Contents/MacOS` process was verified, and this app must not be conflated with the official Microsoft Teams client. (First party).
 
 The reviewed [Flatpak manifest](https://github.com/flathub/com.github.IsmaelMartinez.teams_for_linux/blob/master/com.github.IsmaelMartinez.teams_for_linux.yml) declares `teams-for-linux` as its launch command. The Linux process inventory includes `teams-for-linux`, with executable path `/app/teams-for-linux/teams-for-linux`. The Flatpak per-app data and configuration root is `~/.var/app/com.github.IsmaelMartinez.teams_for_linux/` under the [documented Flatpak convention](https://docs.flatpak.org/en/latest/conventions.html); this data directory is context only and is excluded from process-path detections. Other installation formats and versions can have different executable paths.
 

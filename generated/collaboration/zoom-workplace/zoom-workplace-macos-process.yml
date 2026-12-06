@@ -1,0 +1,21 @@
+title: Zoom Workplace macOS Process Presence
+id: 0abfc199-d8b5-5b2c-86e2-f128d6b001cb
+description: Finds macOS processes associated with Zoom Workplace; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://docs.paloaltonetworks.com/prisma-access-agent/user-guide/configure-forwarding-profiles-to-manage-agent-traffic-panorama
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /zoom.us
+  condition: selection

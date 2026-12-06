@@ -1,0 +1,17 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ChatGPT
+  scope_note: No exact NVD CPE was verified for OpenAI's current unified macOS desktop app (bundle com.openai.codex). ChatGPT Classic, web access, wrappers, and plugins are excluded. A first-party macOS security update names a product-specific CVE separately from CPE matching.
+cves:
+- id: CVE-2026-100754
+  published_utc: '2026-09-25'
+  summary: OpenAI's macOS security update 26.924 fixed this CVE in desktop app version 26.924.20706; the reviewed notice does not describe the mechanism or affected-version range.
+  score: null
+  score_version: null
+  severity: null
+  evidence_url: https://learn.chatgpt.com/docs/changelog
+  scope_note: First-party macOS desktop app release notice dated 2026-09-25. The row date is the publisher notice date; an NVD publication date and CVSS score were not established. Verify the installed build before inferring exposure.
+checked_utc: '2026-12-06T21:34:32Z'
+window_start_utc: '2026-06-06'
+cve_basis: vendor-advisory

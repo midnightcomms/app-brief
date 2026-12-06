@@ -3,7 +3,7 @@ id: 81d5a874-17ab-52d3-8e6f-bcccd9215dfd
 description: Finds Tanium Client process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://help.tanium.com/bundle/ug_client_cloud/page/client/requirements.html
 falsepositives:
