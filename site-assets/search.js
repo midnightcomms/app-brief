@@ -3,13 +3,14 @@
   const search = document.getElementById("search");
   const category = document.getElementById("category");
   const coverage = document.getElementById("coverage");
+  const osFilter = document.getElementById("os");
   const region = document.getElementById("region");
   const intelOnly = document.getElementById("intel-only");
   const grid = document.getElementById("cards");
   const count = document.getElementById("count");
   const pagination = document.getElementById("pagination");
   const suggestions = document.getElementById("suggestions");
-  if (!search || !category || !coverage || !region || !intelOnly || !grid || !count || !pagination || !suggestions) return;
+  if (!search || !category || !coverage || !osFilter || !region || !intelOnly || !grid || !count || !pagination || !suggestions) return;
 
   const cards = [...grid.querySelectorAll(".card")];
   const pageSize = 18;
@@ -153,10 +154,12 @@
     const term = normalize(search.value);
     const selected = category.value;
     const selectedCoverage = coverage.value;
+    const selectedOs = osFilter.value;
     const selectedRegion = region.value;
     const ranked = cards.map((card) => ({ card, rank: score(card, term) }))
       .filter(({ card, rank }) => rank && (!selected || card.dataset.category === selected)
         && (!selectedRegion || (card.dataset.regions || "").split(" ").includes(selectedRegion))
+        && (!selectedOs || (card.dataset.os || "").split(" ").includes(selectedOs))
         && (!selectedCoverage || card.dataset.coverage === selectedCoverage
           || (selectedCoverage === "workplace" && !!card.dataset.workplaceRank)
           || (selectedCoverage === "web" && !!card.dataset.webRank))
@@ -187,6 +190,7 @@
   });
   category.addEventListener("change", update);
   coverage.addEventListener("change", update);
+  osFilter.addEventListener("change", update);
   region.addEventListener("change", update);
   intelOnly.addEventListener("change", update);
   document.addEventListener("pointerdown", (event) => {

@@ -46,7 +46,7 @@ main { max-width: 1160px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
 .bundle-button small { color: var(--muted); font-size: .72rem; font-weight: 550; }
 .eyebrow { color: var(--olive); text-transform: uppercase; letter-spacing: .12em; font-weight: 800; font-size: .72rem; }
 .updated, .card small { color: var(--muted); font-size: .82rem; }
-.controls { display: grid; grid-template-columns: minmax(245px, 2fr) repeat(4, minmax(140px, 1fr)); gap: 1rem; align-items: start; margin: 0 0 1.4rem; }
+.controls { display: grid; grid-template-columns: minmax(245px, 2fr) repeat(5, minmax(130px, 1fr)); gap: 1rem; align-items: start; margin: 0 0 1.4rem; }
 .controls label { display: block; margin-bottom: .4rem; font-size: .86rem; font-weight: 750; }
 .search-shell { position: relative; }
 input, select { width: 100%; min-height: 3rem; border: 1px solid #b8b8af; border-radius: .7rem; padding: .72rem .9rem; background: var(--paper); color: var(--ink); font: inherit; }

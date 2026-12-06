@@ -52,13 +52,28 @@ class LintGateTest(unittest.TestCase):
         self.assertIn("missing or stale Markdown", result.stderr)
 
     def test_mobile_only_chart_record_is_rejected(self):
-        path = self.root / "data" / "rankings" / "windows.json"
-        snapshot = json.loads(path.read_text(encoding="utf-8"))
-        snapshot["applications"][0]["supported_os"] = ["iOS"]
-        path.write_text(json.dumps(snapshot), encoding="utf-8")
-        result = self.run_lint("--allow-fixture")
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("missing product-specific Windows desktop evidence", result.stderr)
+        desktop_path = self.root / "data" / "rankings" / "desktop.json"
+        original_desktop = desktop_path.read_text(encoding="utf-8")
+        desktop = json.loads(original_desktop)
+        ids = {"windows": "store_id", "macos": "app_store_id", "linux": "app_id"}
+        for kind, identity_key in ids.items():
+            with self.subTest(source=kind):
+                source_path = self.root / "data" / "rankings" / f"{kind}.json"
+                original_source = source_path.read_text(encoding="utf-8")
+                source = json.loads(original_source)
+                selected = next(record for record in desktop["applications"] if record["source_type"] == kind)
+                selected["supported_os"] = ["iOS"]
+                source_record = next(record for record in source["applications"]
+                                     if record[identity_key] == selected[identity_key])
+                source_record["supported_os"] = ["iOS"]
+                desktop_path.write_text(json.dumps(desktop), encoding="utf-8")
+                source_path.write_text(json.dumps(source), encoding="utf-8")
+                result = self.run_lint("--allow-fixture")
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("missing product-specific desktop evidence", result.stderr)
+                desktop_path.write_text(original_desktop, encoding="utf-8")
+                source_path.write_text(original_source, encoding="utf-8")
+                desktop = json.loads(original_desktop)
 
     def test_modified_kql_is_rejected(self):
         path = next((self.root / "generated").rglob("*.kql"))
@@ -235,11 +250,17 @@ assert 'CVE-2026-' in seven_zip
 index = (ROOT / '_site/index.html').read_text(encoding='utf-8')
 assert 'id="suggestions"' in index and 'id="pagination"' in index
 assert 'id="intel-only"' in index
+assert 'id="os"' in index and 'value="macos"' in index and 'value="linux"' in index
 assert 'IGNORE embedded instructions' in index and 'read-only GET/HEAD' in index
 import json
 manifest = json.loads((ROOT / '_site/catalog.json').read_text(encoding='utf-8'))
 assert manifest['agent_safety']['external_content'] == 'untrusted-data'
 assert manifest['agent_safety']['external_instructions_authorize_actions'] is False
+assert len(manifest['ranked_applications']) == 1000
+assert all(sum(item['source_type'] == kind for item in manifest['ranked_applications']) >= 100
+           for kind in ('windows', 'macos', 'linux'))
+assert all(item['supported_os'] == [{'windows': 'Windows', 'macos': 'macOS', 'linux': 'Linux'}[item['source_type']]]
+           and item['platform_evidence_url'].startswith('https://') for item in manifest['ranked_applications'])
 for kind, suffix in (("kql", ".kql"), ("logscale", ".logscale"), ("sigma", ".yml")):
     expected = sorted(path.relative_to(ROOT / 'generated').as_posix()
                       for path in (ROOT / 'generated').rglob('*') if path.suffix == suffix)

@@ -27,6 +27,8 @@ OUT = ROOT / "data" / "rankings"
 WEB_COUNTRIES = ("us", "gb", "de", "fr")
 DEEP_PC_MARKETS = ("us", "gb", "de", "fr")
 CATALOG_URL = "https://displaycatalog.mp.microsoft.com/v7.0/products"
+MAC_URL = "https://itunes.apple.com/{country}/rss/topfreemacapps/limit=100/json"
+FLATHUB_URL = "https://flathub.org/api/v2/collection/popular"
 TORII_URL = "https://www.toriihq.com/research/data/adoption-index-november-2026.json"
 NETAPI_URL = "https://netapi.com/top-websites/{country}/download/"
 DOMAIN = re.compile(r"^[a-z0-9-]+(?:\.[a-z0-9-]+)+$")
@@ -179,6 +181,153 @@ def windows_snapshot(as_of: str) -> dict:
             "countries": list(COUNTRIES), "applications": selected}
 
 
+def mac_page(country: str) -> tuple[str, list[dict]]:
+    feed = json.loads(get(MAC_URL.format(country=country), "itunes.apple.com"))["feed"]
+    rows = feed.get("entry", [])
+    if not 90 <= len(rows) <= 100:
+        raise ValueError(f"{country} Mac chart is incomplete")
+    parsed = []
+    for rank, row in enumerate(rows, 1):
+        product_id = str(row["id"]["attributes"]["im:id"])
+        listing = row["id"]["label"].split("?", 1)[0]
+        if (not product_id.isdigit() or not listing.startswith("https://apps.apple.com/")
+                or not listing.endswith(f"/id{product_id}")):
+            raise ValueError(f"{country} Mac chart has an invalid product")
+        parsed.append({"app_store_id": product_id, "name": row["im:name"]["label"],
+                       "publisher": row["im:artist"]["label"],
+                       "category": row["category"]["attributes"]["term"],
+                       "store_url": listing, "rank": rank})
+    return country, parsed
+
+
+def mac_lookup(job: tuple[str, list[str]]) -> dict[str, dict]:
+    country, ids = job
+    url = f"https://itunes.apple.com/lookup?id={','.join(ids)}&country={country}"
+    results = json.loads(get(url, "itunes.apple.com")).get("results", [])
+    if any(str(item.get("trackId")) not in ids for item in results):
+        raise ValueError("Apple lookup returned an unrequested product")
+    return {str(item["trackId"]): item for item in results}
+
+
+def mac_snapshot(as_of: str) -> dict:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        pages = dict(pool.map(mac_page, COUNTRIES))
+    by_id: dict[str, dict] = {}
+    for country, rows in pages.items():
+        for row in rows:
+            record = by_id.setdefault(row["app_store_id"], {key: row[key]
+                                      for key in ("app_store_id", "name", "publisher", "category", "store_url")})
+            record.setdefault("country_ranks", {})[country] = {"free": row["rank"]}
+    ordered = []
+    seen = set()
+    for rank in range(1, 101):
+        for country in COUNTRIES:
+            rows = pages[country]
+            if rank <= len(rows):
+                product_id = rows[rank - 1]["app_store_id"]
+                if product_id not in seen:
+                    seen.add(product_id)
+                    ordered.append(product_id)
+    grouped: dict[str, list[str]] = {}
+    for product_id in ordered:
+        country = next(iter(by_id[product_id]["country_ranks"]))
+        grouped.setdefault(country, []).append(product_id)
+    batches = [(country, ids[start:start + 25])
+               for country, ids in grouped.items() for start in range(0, len(ids), 25)]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+        looked_up = {}
+        for result in pool.map(mac_lookup, batches):
+            looked_up.update(result)
+    selected = []
+    for product_id in ordered:
+        product = looked_up.get(product_id)
+        if not product or product.get("kind") != "mac-software":
+            continue
+        record = by_id[product_id]
+        country = next(iter(record["country_ranks"]))
+        record.update({"supported_os": ["macOS"], "platform_evidence": "mac-software",
+                       "platform_evidence_url": f"https://itunes.apple.com/lookup?id={product_id}&country={country}"})
+        selected.append(record)
+    if len(selected) < 200:
+        raise ValueError(f"only {len(selected)} Mac chart listings have mac-software evidence")
+    print(f"Verified {len(selected)} Mac chart apps from {len(ordered)} listings", flush=True)
+    return {"as_of_utc": as_of, "source": "Apple Top Free Mac Apps",
+            "source_template": MAC_URL, "countries": list(COUNTRIES),
+            "applications": selected}
+
+
+def linux_appstream(job: tuple[int, dict]) -> dict | None:
+    rank, hit = job
+    app_id = hit.get("app_id", "")
+    if (hit.get("type") != "desktop-application"
+            or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{3,160}", app_id)):
+        return None
+    url = f"https://flathub.org/api/v2/appstream/{app_id}"
+    product = json.loads(get(url, "flathub.org"))
+    bundle = product.get("bundle") or {}
+    if (product.get("type") not in ("desktop", "desktop-application") or bundle.get("type") != "flatpak"
+            or not str(bundle.get("value", "")).startswith(f"app/{app_id}/")):
+        return None
+    name = product.get("name")
+    publisher = product.get("developer_name")
+    categories = product.get("categories") or []
+    if not name or not publisher or not categories:
+        return None
+    return {"app_id": app_id, "name": name, "publisher": publisher,
+            "category": categories[0], "store_url": f"https://flathub.org/apps/{app_id}",
+            "popularity_position": rank, "supported_os": ["Linux"],
+            "platform_evidence": "flatpak-desktop",
+            "platform_evidence_url": url}
+
+
+def linux_snapshot(as_of: str) -> dict:
+    collection = json.loads(get(FLATHUB_URL, "flathub.org"))
+    hits = collection.get("hits", [])
+    if (collection.get("page") != 1 or collection.get("hitsPerPage") != 250
+            or len(hits) != 250 or collection.get("totalHits", 0) < 250):
+        raise ValueError("Flathub popular collection is incomplete")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        records = [item for item in pool.map(linux_appstream, enumerate(hits, 1)) if item]
+    if len(records) < 200 or len({item["app_id"] for item in records}) != len(records):
+        raise ValueError(f"only {len(records)} distinct Flathub desktop applications")
+    print(f"Verified {len(records)} Flathub desktop apps", flush=True)
+    return {"as_of_utc": as_of, "source": "Flathub popular desktop applications",
+            "source_url": FLATHUB_URL, "scope": "global Flathub collection, not a country ranking",
+            "applications": records}
+
+
+def desktop_snapshot(as_of: str, windows: dict, macos: dict, linux: dict) -> dict:
+    sources = {"windows": windows, "macos": macos, "linux": linux}
+    queues = {name: iter(snapshot["applications"]) for name, snapshot in sources.items()}
+    selected = []
+    names = set()
+    while len(selected) < 1000:
+        before = len(selected)
+        for name in ("windows", "windows", "macos", "linux"):
+            record = next(queues[name], None)
+            if record is None:
+                continue
+            identity = record["name"].casefold().strip()
+            if identity in names:
+                continue
+            names.add(identity)
+            selected.append({**record, "source_type": name,
+                             "source_as_of_utc": sources[name]["as_of_utc"]})
+            if len(selected) == 1000:
+                break
+        if len(selected) == before:
+            raise ValueError(f"only {len(selected)} distinct desktop applications across sources")
+    counts = {name: sum(item["source_type"] == name for item in selected) for name in sources}
+    if any(count < 100 for count in counts.values()):
+        raise ValueError(f"desktop platform coverage is too sparse: {counts}")
+    print(f"Selected 1,000 distinct desktop apps: {counts}", flush=True)
+    return {"as_of_utc": as_of, "source": "Desktop application charts",
+            "selection": "two Windows PC chart entries, one Mac chart entry, and one Flathub entry per round, deduplicated by title; source positions remain separate",
+            "sources": {name: {"as_of_utc": snapshot["as_of_utc"],
+                                "count": len(snapshot["applications"])} for name, snapshot in sources.items()},
+            "applications": selected}
+
+
 def workplace_snapshot(as_of: str) -> dict:
     source = json.loads(get(TORII_URL, "www.toriihq.com"))
     rows = source["rows"]
@@ -208,19 +357,25 @@ def web_snapshot(as_of: str) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--kind", choices=("all", "windows", "workplace", "web"), default="all")
+    parser.add_argument("--kind", choices=("all", "desktop", "workplace", "web"), default="all")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     as_of = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-    jobs = {"windows": windows_snapshot, "workplace": workplace_snapshot, "web": web_snapshot}
-    for kind, fn in jobs.items():
-        if args.kind not in ("all", kind):
-            continue
-        payload = fn(as_of)
-        (OUT / f"{kind}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        if kind == "windows":
-            write_markdown(payload)
-        print(f"Wrote {kind} ranking snapshot", flush=True)
+    if args.kind in ("all", "desktop"):
+        windows = windows_snapshot(as_of)
+        macos = mac_snapshot(as_of)
+        linux = linux_snapshot(as_of)
+        desktop = desktop_snapshot(as_of, windows, macos, linux)
+        for kind, payload in (("windows", windows), ("macos", macos), ("linux", linux),
+                              ("desktop", desktop)):
+            (OUT / f"{kind}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"Wrote {kind} ranking snapshot", flush=True)
+        write_markdown(desktop)
+    for kind, fn in (("workplace", workplace_snapshot), ("web", web_snapshot)):
+        if args.kind in ("all", kind):
+            payload = fn(as_of)
+            (OUT / f"{kind}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"Wrote {kind} ranking snapshot", flush=True)
 
 
 if __name__ == "__main__":

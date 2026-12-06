@@ -18,6 +18,7 @@ ALLOWED_HOSTS = frozenset({
     "services.nvd.nist.gov",
     "www.microsoft.com",
     "displaycatalog.mp.microsoft.com",
+    "flathub.org",
 })
 
 
