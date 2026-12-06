@@ -610,3 +610,7 @@ whatsapp:
   status: not-found
   families: []
   scope_note: Historical desktop version entries exist, but no current Store package family was verified; mobile and Business CPEs are excluded.
+bottles:
+  status: not-found
+  families: []
+  scope_note: NVD has historical versions 50 through 51.6; no current 67.x CPE was verified for the Flathub release, and Wine and hosted software are excluded.

@@ -145,6 +145,13 @@ links:
   scope_note: The Windows process and package path are scoped to the Store product;
     corroborate the AppX identity, version, hash, and current signer.
 - source_type: linux
+  source_id: com.usebottles.bottles
+  brief_slug: bottles
+  identity_source: https://flathub.org/apps/com.usebottles.bottles
+  reviewed_utc: '2026-12-06T14:52:18Z'
+  scope_note: The process and paths are scoped to the reviewed Flathub package;
+    corroborate its app ID and installed revision before attributing Wine activity.
+- source_type: linux
   source_id: com.nextcloud.desktopclient.nextcloud
   brief_slug: nextcloud-desktop
   identity_source: https://flathub.org/apps/com.nextcloud.desktopclient.nextcloud

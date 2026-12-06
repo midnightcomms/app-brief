@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  historical_only: true
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=usebottles
+  scope_note: NVD returns usebottles:bottles versions 50 through 51.6, but no maintained CPE mapping for the current 67.x Flathub release was verified; Wine and hosted programs are separate products.
+cves: []

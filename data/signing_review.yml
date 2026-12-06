@@ -396,3 +396,6 @@ products:
       source: https://www.freefixer.com/library/file/WhatsApp.exe-253006/
       source_party: third-party
       scope: Historical Windows standalone WhatsApp.exe 0.2.2245 sample; current Store package signer requires independent validation.
+  bottles:
+    status: not-established
+    scope: Linux Flatpak executable; no product-specific code-signing certificate subject and fingerprint were verified.
