@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=heroic
+  scope_note: An exact current NVD CPE for the Heroic Linux Flatpak build was not
+    established in this review; do not match unrelated products or bundled components.
+cves: []

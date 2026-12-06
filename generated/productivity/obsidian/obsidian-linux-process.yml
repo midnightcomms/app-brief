@@ -1,0 +1,21 @@
+title: Obsidian Linux Process Presence
+id: 49dc937a-9fe5-578e-9b63-382b40bbaf6c
+description: Finds Linux processes associated with Obsidian; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://forum.obsidian.md/t/font-picker-crashes-obsidian/119627
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /obsidian
+  condition: selection

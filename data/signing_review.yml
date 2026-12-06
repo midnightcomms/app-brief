@@ -1,4 +1,4 @@
-reviewed_utc: '2026-12-06T02:20:00Z'
+reviewed_utc: '2026-12-06T18:13:37Z'
 products:
   adot:
     status: not-applicable
@@ -381,45 +381,94 @@ products:
     status: certificate
   sober:
     status: not-established
-    scope: Linux Flatpak executable; no product-specific code-signing certificate subject and fingerprint were verified.
+    scope: Linux Flatpak executable; no product-specific code-signing certificate
+      subject and fingerprint were verified.
   spotify:
     status: signer-observed
     signers:
     - name: Spotify AB
       source: https://www.freefixer.com/library/file/Spotify.exe-323637/
       source_party: third-party
-      scope: Windows standalone Spotify.exe version 1.3.6.1921 sample; Store and later builds require independent validation.
+      scope: Windows standalone Spotify.exe version 1.3.6.1921 sample; Store and later
+        builds require independent validation.
   whatsapp:
     status: signer-observed
     signers:
     - name: WhatsApp, Inc.
       source: https://www.freefixer.com/library/file/WhatsApp.exe-253006/
       source_party: third-party
-      scope: Historical Windows standalone WhatsApp.exe 0.2.2245 sample; current Store package signer requires independent validation.
+      scope: Historical Windows standalone WhatsApp.exe 0.2.2245 sample; current Store
+        package signer requires independent validation.
   bottles:
     status: not-established
-    scope: Linux Flatpak executable; no product-specific code-signing certificate subject and fingerprint were verified.
+    scope: Linux Flatpak executable; no product-specific code-signing certificate
+      subject and fingerprint were verified.
   power-bi-desktop:
     status: signer-observed
     signers:
     - name: Microsoft Corporation
       source: https://addremoveprograms.com/application/power-bi-desktop/
       source_party: third-party
-      scope: Direct-download Power BI Desktop 2.157.1354.0 Windows installer only; the installed PBIDesktop.exe and Store package need separate signature validation.
+      scope: Direct-download Power BI Desktop 2.157.1354.0 Windows installer only;
+        the installed PBIDesktop.exe and Store package need separate signature validation.
   chatgpt-windows:
     status: not-established
-    scope: OpenAI publishes the Store-signed MSIX, but a certificate subject and fingerprint for the installed ChatGPT.exe were not independently verified; a research report observes OpenAI-signed Setup.exe in a separate sideloading campaign.
+    scope: OpenAI publishes the Store-signed MSIX, but a certificate subject and fingerprint
+      for the installed ChatGPT.exe were not independently verified; a research report
+      observes OpenAI-signed Setup.exe in a separate sideloading campaign.
   claude-desktop-windows:
     status: signer-observed
     signers:
     - name: Anthropic, PBC
       source: https://github.com/anthropics/claude-code/issues/106712
       source_party: third-party
-      scope: User-submitted 2026-11-02 report of official Windows MSIX and bootstrapper signing; current Store build and installed Claude.exe require local validation.
+      scope: User-submitted 2026-11-02 report of official Windows MSIX and bootstrapper
+        signing; current Store build and installed Claude.exe require local validation.
   digidoc4-windows:
     status: signer-observed
     signers:
     - name: Riigi Infosüsteemi Amet
       source: https://addremoveprograms.com/application/eidsoftware/
       source_party: third-party
-      scope: RIA ID software 26.8.27 Windows installer sample only; installed DigiDoc4 executable and current Store package require separate verification.
+      scope: RIA ID software 26.8.27 Windows installer sample only; installed DigiDoc4
+        executable and current Store package require separate verification.
+  minder:
+    status: not-established
+    scope: Reviewed Linux Flatpak package io.github.phase1geo.minder; no product-specific
+      signing certificate subject or fingerprint was verified.
+  obs-studio:
+    status: not-established
+    scope: Reviewed Linux Flatpak package com.obsproject.Studio; no product-specific
+      signing certificate subject or fingerprint was verified.
+  heroic:
+    status: not-established
+    scope: Reviewed Linux Flatpak package com.heroicgameslauncher.hgl; no product-specific
+      signing certificate subject or fingerprint was verified.
+  onlyoffice-desktop-editors:
+    status: not-established
+    scope: Reviewed Linux Flatpak package org.onlyoffice.desktopeditors; no product-specific
+      signing certificate subject or fingerprint was verified.
+  kicad:
+    status: not-established
+    scope: Reviewed Linux Flatpak package org.kicad.KiCad; no product-specific signing
+      certificate subject or fingerprint was verified.
+  prism-launcher:
+    status: not-established
+    scope: Reviewed Linux Flatpak package org.prismlauncher.PrismLauncher; no product-specific
+      signing certificate subject or fingerprint was verified.
+  obsidian:
+    status: not-established
+    scope: Reviewed Linux Flatpak package md.obsidian.Obsidian; no product-specific
+      signing certificate subject or fingerprint was verified.
+  ppsspp:
+    status: not-established
+    scope: Reviewed Linux Flatpak package org.ppsspp.PPSSPP; no product-specific signing
+      certificate subject or fingerprint was verified.
+  qbittorrent:
+    status: not-established
+    scope: Reviewed Linux Flatpak package org.qbittorrent.qBittorrent; no product-specific
+      signing certificate subject or fingerprint was verified.
+  librewolf:
+    status: not-established
+    scope: Reviewed Linux Flatpak package io.gitlab.librewolf-community; no product-specific
+      signing certificate subject or fingerprint was verified.

@@ -1,0 +1,21 @@
+title: ONLYOFFICE Desktop Editors Linux Process Presence
+id: 57405789-73b2-5e04-a7b0-496647caee54
+description: Finds Linux processes associated with ONLYOFFICE Desktop Editors; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/ONLYOFFICE/DesktopEditors/issues/2145
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /DesktopEditors
+  condition: selection

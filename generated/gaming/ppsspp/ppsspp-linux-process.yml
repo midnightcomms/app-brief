@@ -1,0 +1,21 @@
+title: PPSSPP Linux Process Presence
+id: 01475588-d9e4-588b-b909-7789b9007d7d
+description: Finds Linux processes associated with PPSSPP; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/hrydgard/ppsspp/issues/20475
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /PPSSPPSDL
+  condition: selection

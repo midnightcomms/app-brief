@@ -1,207 +1,213 @@
 adot:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Adot web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Adot web service was established from the reviewed
+    search; similarly named products are excluded.
 arena:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Arena web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Arena web service was established from the
+    reviewed search; similarly named products are excluded.
 base44:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Base44 web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Base44 web service was established from the
+    reviewed search; similarly named products are excluded.
 canva-ai:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Canva AI web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Canva AI web service was established from the
+    reviewed search; similarly named products are excluded.
 capcut:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the CapCut web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the CapCut web service was established from the
+    reviewed search; similarly named products are excluded.
 character-ai:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Character.AI web service was established from the reviewed search; similarly named
-    products are excluded.
+  scope_note: No exact NVD CPE for the Character.AI web service was established from
+    the reviewed search; similarly named products are excluded.
 chatgpt:
   status: not-found
   families: []
-  scope_note: NVD results refer to third-party ChatGPT plugins and wrappers, not OpenAI’s ChatGPT web service.
+  scope_note: NVD results refer to third-party ChatGPT plugins and wrappers, not OpenAI’s
+    ChatGPT web service.
 claude:
   status: not-found
   families: []
-  scope_note: NVD results refer to Claude Code components or unrelated products, not the Claude web service.
+  scope_note: NVD results refer to Claude Code components or unrelated products, not
+    the Claude web service.
 cursor:
   status: not-found
   families: []
-  scope_note: NVD lists the separate Cursor desktop IDE; this brief tracks browser access only, so desktop vulnerabilities
-    are outside this page’s scope.
+  scope_note: NVD lists the separate Cursor desktop IDE; this brief tracks browser
+    access only, so desktop vulnerabilities are outside this page’s scope.
 deepseek:
   status: not-found
   families: []
-  scope_note: NVD lists a versioned DeepSeek model, not the DeepSeek web service covered here.
+  scope_note: NVD lists a versioned DeepSeek model, not the DeepSeek web service covered
+    here.
 doubao:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Doubao web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Doubao web service was established from the
+    reviewed search; similarly named products are excluded.
 duck-ai:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Duck.ai web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Duck.ai web service was established from the
+    reviewed search; similarly named products are excluded.
 elevenlabs:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the ElevenLabs web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the ElevenLabs web service was established from
+    the reviewed search; similarly named products are excluded.
 emochi:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Emochi web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Emochi web service was established from the
+    reviewed search; similarly named products are excluded.
 figma-ai:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Figma AI web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Figma AI web service was established from the
+    reviewed search; similarly named products are excluded.
 freepik-ai:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Freepik AI web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Freepik AI web service was established from
+    the reviewed search; similarly named products are excluded.
 gamma:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Gamma web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Gamma web service was established from the
+    reviewed search; similarly named products are excluded.
 gemini:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Gemini web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Gemini web service was established from the
+    reviewed search; similarly named products are excluded.
 genspark:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Genspark web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Genspark web service was established from the
+    reviewed search; similarly named products are excluded.
 google-ai-studio:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Google AI Studio web service was established from the reviewed search; similarly named
-    products are excluded.
+  scope_note: No exact NVD CPE for the Google AI Studio web service was established
+    from the reviewed search; similarly named products are excluded.
 google-antigravity:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Google Antigravity web service was established from the reviewed search; similarly
-    named products are excluded.
+  scope_note: No exact NVD CPE for the Google Antigravity web service was established
+    from the reviewed search; similarly named products are excluded.
 google-labs:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Google Labs web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Google Labs web service was established from
+    the reviewed search; similarly named products are excluded.
 grok:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Grok web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Grok web service was established from the reviewed
+    search; similarly named products are excluded.
 higgsfield:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Higgsfield web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Higgsfield web service was established from
+    the reviewed search; similarly named products are excluded.
 hugging-face:
   status: not-found
   families: []
-  scope_note: NVD lists Hugging Face libraries such as Transformers and Datasets, not the Hugging Face Hub web service.
+  scope_note: NVD lists Hugging Face libraries such as Transformers and Datasets,
+    not the Hugging Face Hub web service.
 kimi:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Kimi web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Kimi web service was established from the reviewed
+    search; similarly named products are excluded.
 kling-ai:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Kling AI web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Kling AI web service was established from the
+    reviewed search; similarly named products are excluded.
 lovable:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Lovable web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Lovable web service was established from the
+    reviewed search; similarly named products are excluded.
 manus:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Manus web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Manus web service was established from the
+    reviewed search; similarly named products are excluded.
 meta-ai:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Meta AI web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Meta AI web service was established from the
+    reviewed search; similarly named products are excluded.
 microsoft-copilot:
   status: not-found
   families: []
-  scope_note: NVD lists GitHub Copilot and Microsoft 365 Copilot; this brief covers the separate consumer Copilot web service.
+  scope_note: NVD lists GitHub Copilot and Microsoft 365 Copilot; this brief covers
+    the separate consumer Copilot web service.
 notebooklm:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the NotebookLM web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the NotebookLM web service was established from
+    the reviewed search; similarly named products are excluded.
 notion-ai:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Notion AI web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Notion AI web service was established from
+    the reviewed search; similarly named products are excluded.
 openevidence:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the OpenEvidence web service was established from the reviewed search; similarly named
-    products are excluded.
+  scope_note: No exact NVD CPE for the OpenEvidence web service was established from
+    the reviewed search; similarly named products are excluded.
 openrouter:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the OpenRouter web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the OpenRouter web service was established from
+    the reviewed search; similarly named products are excluded.
 perplexity:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Perplexity web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Perplexity web service was established from
+    the reviewed search; similarly named products are excluded.
 photoroom:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Photoroom web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Photoroom web service was established from
+    the reviewed search; similarly named products are excluded.
 picsart:
   status: not-found
   families: []
-  scope_note: NVD lists an Android photo-studio app; this brief covers Picsart’s AI web service.
+  scope_note: NVD lists an Android photo-studio app; this brief covers Picsart’s AI
+    web service.
 quark:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Quark web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Quark web service was established from the
+    reviewed search; similarly named products are excluded.
 quillbot:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the QuillBot web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the QuillBot web service was established from the
+    reviewed search; similarly named products are excluded.
 qwen:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Qwen web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Qwen web service was established from the reviewed
+    search; similarly named products are excluded.
 remove-bg:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the remove.bg web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the remove.bg web service was established from
+    the reviewed search; similarly named products are excluded.
 replit:
   status: not-found
   families: []
@@ -209,68 +215,69 @@ replit:
 seaart:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the SeaArt web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the SeaArt web service was established from the
+    reviewed search; similarly named products are excluded.
 suno:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Suno web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Suno web service was established from the reviewed
+    search; similarly named products are excluded.
 superhuman-ai:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Superhuman web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Superhuman web service was established from
+    the reviewed search; similarly named products are excluded.
 turboscribe:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the TurboScribe web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the TurboScribe web service was established from
+    the reviewed search; similarly named products are excluded.
 venice-ai:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Venice AI web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Venice AI web service was established from
+    the reviewed search; similarly named products are excluded.
 z-ai:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Z.ai web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the Z.ai web service was established from the reviewed
+    search; similarly named products are excluded.
 zerogpt:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the ZeroGPT web service was established from the reviewed search; similarly named products
-    are excluded.
+  scope_note: No exact NVD CPE for the ZeroGPT web service was established from the
+    reviewed search; similarly named products are excluded.
 brave-browser:
   status: matched
   families:
   - a:brave:browser
-  scope_note: The reviewed NVD application family identifies Brave Browser; unrelated plugins, extensions, and sibling products
-    are excluded.
+  scope_note: The reviewed NVD application family identifies Brave Browser; unrelated
+    plugins, extensions, and sibling products are excluded.
 google-chrome:
   status: matched
   families:
   - a:google:chrome
-  scope_note: The reviewed NVD application family identifies Google Chrome; unrelated plugins, extensions, and sibling products
-    are excluded.
+  scope_note: The reviewed NVD application family identifies Google Chrome; unrelated
+    plugins, extensions, and sibling products are excluded.
 microsoft-edge:
   status: matched
   families:
   - a:microsoft:edge_chromium
-  scope_note: The Edge Chromium family reflects the current browser; legacy Edge and Edge Update are excluded.
+  scope_note: The Edge Chromium family reflects the current browser; legacy Edge and
+    Edge Update are excluded.
 mozilla-firefox:
   status: matched
   families:
   - a:mozilla:firefox
   - a:mozilla:firefox_mobile
-  scope_note: Firefox and Firefox Mobile have active NVD CPE families; the historical Firefox ESR CPE family is deprecated
-    and excluded.
+  scope_note: Firefox and Firefox Mobile have active NVD CPE families; the historical
+    Firefox ESR CPE family is deprecated and excluded.
 opera-browser:
   status: matched
   families:
   - a:opera:opera_browser
-  scope_note: The reviewed NVD application family identifies Opera Browser; unrelated plugins, extensions, and sibling products
-    are excluded.
+  scope_note: The reviewed NVD application family identifies Opera Browser; unrelated
+    plugins, extensions, and sibling products are excluded.
 box-drive:
   status: not-found
   families: []
@@ -279,112 +286,119 @@ dropbox:
   status: matched
   families:
   - a:dropbox:dropbox_desktop
-  scope_note: The reviewed NVD application family identifies Dropbox; unrelated plugins, extensions, and sibling products
-    are excluded.
+  scope_note: The reviewed NVD application family identifies Dropbox; unrelated plugins,
+    extensions, and sibling products are excluded.
 google-drive-desktop:
   status: matched
   families:
   - a:google:drive
-  scope_note: NVD calls the desktop sync product Google Drive; this family covers the Drive for desktop client.
+  scope_note: NVD calls the desktop sync product Google Drive; this family covers
+    the Drive for desktop client.
   search_term: Google Drive
 microsoft-onedrive:
   status: matched
   families:
   - a:microsoft:onedrive
-  scope_note: The reviewed NVD application family identifies Microsoft OneDrive; unrelated plugins, extensions, and sibling
-    products are excluded.
+  scope_note: The reviewed NVD application family identifies Microsoft OneDrive; unrelated
+    plugins, extensions, and sibling products are excluded.
 nextcloud-desktop:
   status: matched
   families:
   - a:nextcloud:desktop
-  scope_note: The reviewed NVD application family identifies Nextcloud Desktop; unrelated plugins, extensions, and sibling
-    products are excluded.
+  scope_note: The reviewed NVD application family identifies Nextcloud Desktop; unrelated
+    plugins, extensions, and sibling products are excluded.
 discord:
   status: matched
   families:
   - a:discord:discord
-  scope_note: The reviewed NVD application family identifies Discord; unrelated plugins, extensions, and sibling products
-    are excluded.
+  scope_note: The reviewed NVD application family identifies Discord; unrelated plugins,
+    extensions, and sibling products are excluded.
 microsoft-teams:
   status: matched
   families:
   - a:microsoft:teams
-  scope_note: The reviewed NVD application family identifies Microsoft Teams; unrelated plugins, extensions, and sibling products
-    are excluded.
+  scope_note: The reviewed NVD application family identifies Microsoft Teams; unrelated
+    plugins, extensions, and sibling products are excluded.
 signal-desktop:
   status: matched
   families:
   - a:signal:signal-desktop
-  scope_note: NVD identifies the Signal desktop client under signal-desktop; mobile Messenger is excluded.
+  scope_note: NVD identifies the Signal desktop client under signal-desktop; mobile
+    Messenger is excluded.
   search_term: Signal
 slack:
   status: not-found
   families: []
-  scope_note: NVD results refer to Slack integrations and the separate Nebula project, not the Slack collaboration client.
+  scope_note: NVD results refer to Slack integrations and the separate Nebula project,
+    not the Slack collaboration client.
 telegram-desktop:
   status: matched
   families:
   - a:telegram:telegram_desktop
-  scope_note: The reviewed NVD application family identifies Telegram Desktop; unrelated plugins, extensions, and sibling
-    products are excluded.
+  scope_note: The reviewed NVD application family identifies Telegram Desktop; unrelated
+    plugins, extensions, and sibling products are excluded.
 webex:
   status: not-found
   families: []
-  scope_note: NVD search returned only an old iOS WebEx CPE and CPEs for the Webex web app; no exact current desktop Webex
-    App CPE was established.
+  scope_note: NVD search returned only an old iOS WebEx CPE and CPEs for the Webex
+    web app; no exact current desktop Webex App CPE was established.
 zoom-workplace:
   status: matched
   families:
   - a:zoom:workplace
   - a:zoom:workplace_desktop
-  scope_note: Workplace and Workplace Desktop cover the collaboration client; the separate VDI component is excluded.
+  scope_note: Workplace and Workplace Desktop cover the collaboration client; the
+    separate VDI component is excluded.
 docker-desktop:
   status: matched
   families:
   - a:docker:desktop
   - a:docker:docker_desktop
-  scope_note: Two NVD product spellings refer to Docker Desktop; Docker Engine and extensions are excluded.
+  scope_note: Two NVD product spellings refer to Docker Desktop; Docker Engine and
+    extensions are excluded.
 filezilla:
   status: matched
   families:
   - a:filezilla-project:filezilla_client
-  scope_note: The reviewed NVD application family identifies FileZilla Client; unrelated plugins, extensions, and sibling
-    products are excluded.
+  scope_note: The reviewed NVD application family identifies FileZilla Client; unrelated
+    plugins, extensions, and sibling products are excluded.
 git-for-windows:
   status: matched
   families:
   - a:git_for_windows_project:git_for_windows
   - a:gitforwindows:git
-  scope_note: The reviewed NVD application family identifies Git for Windows; unrelated plugins, extensions, and sibling products
-    are excluded.
+  scope_note: The reviewed NVD application family identifies Git for Windows; unrelated
+    plugins, extensions, and sibling products are excluded.
 postman:
   status: matched
   families:
   - a:postman:postman
-  scope_note: The active Postman CPE family covers the API client; deprecated getpostman names are excluded.
+  scope_note: The active Postman CPE family covers the API client; deprecated getpostman
+    names are excluded.
 putty:
   status: matched
   families:
   - a:putty:putty
-  scope_note: The active PuTTY CPE family covers the SSH client; deprecated author-name CPEs are excluded.
+  scope_note: The active PuTTY CPE family covers the SSH client; deprecated author-name
+    CPEs are excluded.
 visual-studio-code:
   status: matched
   families:
   - a:microsoft:visual_studio_code
-  scope_note: The reviewed NVD application family identifies Visual Studio Code; unrelated plugins, extensions, and sibling
-    products are excluded.
+  scope_note: The reviewed NVD application family identifies Visual Studio Code; unrelated
+    plugins, extensions, and sibling products are excluded.
 winscp:
   status: matched
   families:
   - a:winscp:winscp
-  scope_note: The reviewed NVD application family identifies WinSCP; unrelated plugins, extensions, and sibling products are
-    excluded.
+  scope_note: The reviewed NVD application family identifies WinSCP; unrelated plugins,
+    extensions, and sibling products are excluded.
 crowdstrike-falcon:
   status: matched
   families:
   - a:crowdstrike:falcon
-  scope_note: NVD identifies the Falcon endpoint sensor under the Falcon application family; container-only components are
-    excluded.
+  scope_note: NVD identifies the Falcon endpoint sensor under the Falcon application
+    family; container-only components are excluded.
   search_term: Falcon
 microsoft-defender-endpoint:
   status: matched
@@ -392,42 +406,46 @@ microsoft-defender-endpoint:
   - a:microsoft:defender_for_endpoint
   - a:microsoft:defender_for_endpoint_edr_sensor
   - a:microsoft:windows_defender_for_endpoint
-  scope_note: The reviewed NVD application family identifies Microsoft Defender for Endpoint; unrelated plugins, extensions,
-    and sibling products are excluded.
+  scope_note: The reviewed NVD application family identifies Microsoft Defender for
+    Endpoint; unrelated plugins, extensions, and sibling products are excluded.
 qualys-cloud-agent:
   status: matched
   families:
   - a:qualys:cloud_agent
   - a:qualys:cloud_agent_for_linux
-  scope_note: The reviewed NVD application family identifies Qualys Cloud Agent; unrelated plugins, extensions, and sibling
-    products are excluded.
+  scope_note: The reviewed NVD application family identifies Qualys Cloud Agent; unrelated
+    plugins, extensions, and sibling products are excluded.
 rapid7-insight-agent:
   status: matched
   families:
   - a:rapid7:insight_agent
-  scope_note: The reviewed family is Rapid7 Insight Agent; other Insight platform products are excluded.
+  scope_note: The reviewed family is Rapid7 Insight Agent; other Insight platform
+    products are excluded.
 sentinelone:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Singularity Endpoint agent was established from the reviewed product searches.
+  scope_note: No exact NVD CPE for the Singularity Endpoint agent was established
+    from the reviewed product searches.
 sophos-endpoint:
   status: matched
   families:
   - a:sophos:endpoint_protection
   - a:sophos:intercept_x_endpoint
-  scope_note: Endpoint Protection and Intercept X Endpoint cover the endpoint suite; the distinct Taegis agent is excluded.
+  scope_note: Endpoint Protection and Intercept X Endpoint cover the endpoint suite;
+    the distinct Taegis agent is excluded.
 tanium-client:
   status: matched
   families:
   - a:tanium:tanium
-  scope_note: The reviewed NVD application family identifies Tanium Client; unrelated plugins, extensions, and sibling products
-    are excluded.
+  scope_note: The reviewed NVD application family identifies Tanium Client; unrelated
+    plugins, extensions, and sibling products are excluded.
 threatdown-endpoint:
   status: matched
   families:
   - a:malwarebytes:endpoint_detection_and_response
-  scope_note: The legacy Malwarebytes EDR CPE identifies a Linux component of the ThreatDown endpoint suite; this mapping
-    does not cover every plan or operating system.
+  scope_note: The legacy Malwarebytes EDR CPE identifies a Linux component of the
+    ThreatDown endpoint suite; this mapping does not cover every plan or operating
+    system.
   search_term: Malwarebytes Endpoint
 adobe-acrobat-reader:
   status: matched
@@ -436,197 +454,285 @@ adobe-acrobat-reader:
   - a:adobe:acrobat_reader_dc
   - a:adobe:acrobat_reader_2017
   - a:adobe:reader
-  scope_note: Reader and Reader DC product families are included; paid Acrobat is excluded.
+  scope_note: Reader and Reader DC product families are included; paid Acrobat is
+    excluded.
 libreoffice:
   status: matched
   families:
   - a:libreoffice:libreoffice
-  scope_note: The reviewed NVD application family identifies LibreOffice; unrelated plugins, extensions, and sibling products
-    are excluded.
+  scope_note: The reviewed NVD application family identifies LibreOffice; unrelated
+    plugins, extensions, and sibling products are excluded.
 microsoft-excel:
   status: matched
   families:
   - a:microsoft:excel
   - a:microsoft:excel_for_mac
-  scope_note: The reviewed NVD application family identifies Microsoft Excel; unrelated plugins, extensions, and sibling products
-    are excluded.
+  scope_note: The reviewed NVD application family identifies Microsoft Excel; unrelated
+    plugins, extensions, and sibling products are excluded.
 microsoft-powerpoint:
   status: matched
   families:
   - a:microsoft:powerpoint
   - a:microsoft:powerpoint_for_mac
-  scope_note: The reviewed NVD application family identifies Microsoft PowerPoint; unrelated plugins, extensions, and sibling
-    products are excluded.
+  scope_note: The reviewed NVD application family identifies Microsoft PowerPoint;
+    unrelated plugins, extensions, and sibling products are excluded.
 microsoft-word:
   status: matched
   families:
   - a:microsoft:word
   - a:microsoft:word_for_mac
-  scope_note: The reviewed NVD application family identifies Microsoft Word; unrelated plugins, extensions, and sibling products
-    are excluded.
+  scope_note: The reviewed NVD application family identifies Microsoft Word; unrelated
+    plugins, extensions, and sibling products are excluded.
 notepad-plus-plus:
   status: matched
   families:
   - a:notepad-plus-plus:notepad\+\+
   - a:don_ho:notepad\+\+
   - a:notepad_plus_plus:notepad\+\+
-  scope_note: Three NVD vendor spellings refer to the Notepad++ editor; duplicate CVEs are counted once.
+  scope_note: Three NVD vendor spellings refer to the Notepad++ editor; duplicate
+    CVEs are counted once.
 seven-zip:
   status: matched
   families:
   - a:7-zip:7-zip
-  scope_note: The 7-Zip family excludes the separate p7zip port and third-party archive extensions.
+  scope_note: The 7-Zip family excludes the separate p7zip port and third-party archive
+    extensions.
 vlc:
   status: matched
   families:
   - a:videolan:vlc_media_player
   - a:videolan:vlc
-  scope_note: The reviewed NVD application family identifies VLC media player; unrelated plugins, extensions, and sibling
-    products are excluded.
+  scope_note: The reviewed NVD application family identifies VLC media player; unrelated
+    plugins, extensions, and sibling products are excluded.
 anydesk:
   status: matched
   families:
   - a:anydesk:anydesk
-  scope_note: The reviewed NVD application family identifies AnyDesk; unrelated plugins, extensions, and sibling products
-    are excluded.
+  scope_note: The reviewed NVD application family identifies AnyDesk; unrelated plugins,
+    extensions, and sibling products are excluded.
 logmein-rescue:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the LogMeIn Rescue remote-support client was established from the reviewed product searches.
+  scope_note: No exact NVD CPE for the LogMeIn Rescue remote-support client was established
+    from the reviewed product searches.
 rustdesk:
   status: matched
   families:
   - a:rustdesk:rustdesk
-  scope_note: The reviewed NVD application family identifies RustDesk; unrelated plugins, extensions, and sibling products
-    are excluded.
+  scope_note: The reviewed NVD application family identifies RustDesk; unrelated plugins,
+    extensions, and sibling products are excluded.
 screenconnect:
   status: matched
   families:
   - a:connectwise:screenconnect
-  scope_note: The reviewed NVD application family identifies ScreenConnect; unrelated plugins, extensions, and sibling products
-    are excluded.
+  scope_note: The reviewed NVD application family identifies ScreenConnect; unrelated
+    plugins, extensions, and sibling products are excluded.
 splashtop:
   status: matched
   families:
   - a:splashtop:splashtop
   - a:splashtop:streamer
-  scope_note: The Splashtop and Streamer families cover the access client and managed host; separate RMM integrations are
-    excluded.
+  scope_note: The Splashtop and Streamer families cover the access client and managed
+    host; separate RMM integrations are excluded.
 acronis-cyber-platform:
   status: matched
   families:
   - a:acronis:cyber_protect_cloud_agent
-  scope_note: NVD names the managed endpoint component Cyber Protect Cloud Agent; standalone Cyber Protect and Home Office
-    products are excluded.
+  scope_note: NVD names the managed endpoint component Cyber Protect Cloud Agent;
+    standalone Cyber Protect and Home Office products are excluded.
   search_term: Acronis Cyber Protect
 atera:
   status: matched
   families:
   - a:atera:atera
-  scope_note: The reviewed NVD application family identifies Atera; unrelated plugins, extensions, and sibling products are
-    excluded.
+  scope_note: The reviewed NVD application family identifies Atera; unrelated plugins,
+    extensions, and sibling products are excluded.
 datto-rmm:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Datto RMM endpoint agent was established from the reviewed product searches.
+  scope_note: No exact NVD CPE for the Datto RMM endpoint agent was established from
+    the reviewed product searches.
 ninjaone:
   status: matched
   families:
   - a:ninjarmm:ninjarmm
-  scope_note: NVD retains a sparse historical NinjaRMM family from before the NinjaOne rebrand; this is not comprehensive
-    coverage of current NinjaOne agents.
+  scope_note: NVD retains a sparse historical NinjaRMM family from before the NinjaOne
+    rebrand; this is not comprehensive coverage of current NinjaOne agents.
   search_term: Ninja
 teamviewer:
   status: matched
   families:
   - a:teamviewer:teamviewer
   - a:teamviewer:remote
-  scope_note: TeamViewer and TeamViewer Remote reflect the classic and current remote-access clients.
+  scope_note: TeamViewer and TeamViewer Remote reflect the classic and current remote-access
+    clients.
 action1:
   status: matched
-  families: [a:action1:agent]
-  scope_note: NVD's Action1 Agent family covers the managed endpoint component, not unrelated products using the Action1 name.
+  families:
+  - a:action1:agent
+  scope_note: NVD's Action1 Agent family covers the managed endpoint component, not
+    unrelated products using the Action1 name.
 connectwise-automate:
   status: matched
-  families: [a:connectwise:automate, a:connectwise:connectwise_automate]
-  scope_note: Both reviewed NVD families name ConnectWise Automate; the separate Automate API and ConnectWise RMM products are excluded.
+  families:
+  - a:connectwise:automate
+  - a:connectwise:connectwise_automate
+  scope_note: Both reviewed NVD families name ConnectWise Automate; the separate Automate
+    API and ConnectWise RMM products are excluded.
 connectwise-rmm:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the cloud-native ConnectWise RMM Asio agent was returned by the reviewed product search; Automate is a separate product.
+  scope_note: No exact NVD CPE for the cloud-native ConnectWise RMM Asio agent was
+    returned by the reviewed product search; Automate is a separate product.
 n-able-n-central:
   status: matched
-  families: [a:n-able:n-central]
-  scope_note: NVD's N-central family covers the management platform; a server CVE is not automatically an agent vulnerability.
+  families:
+  - a:n-able:n-central
+  scope_note: NVD's N-central family covers the management platform; a server CVE
+    is not automatically an agent vulnerability.
 n-able-n-sight:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the N-sight RMM agent was returned; N-central is a separate N-able product.
+  scope_note: No exact NVD CPE for the N-sight RMM agent was returned; N-central is
+    a separate N-able product.
 syncro:
   status: not-found
   families: []
-  scope_note: The Syncro search returned similarly named Syncro Soft products, not the Servably RMM agent.
+  scope_note: The Syncro search returned similarly named Syncro Soft products, not
+    the Servably RMM agent.
 pulseway:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Pulseway RMM agent was returned by the reviewed search.
+  scope_note: No exact NVD CPE for the Pulseway RMM agent was returned by the reviewed
+    search.
 kaseya-vsa:
   status: matched
-  families: [a:kaseya:vsa, a:kaseya:vsa_agent]
-  scope_note: The VSA and VSA Agent families cover the VSA platform and endpoint agent; verify CVE affected versions against the VSA 9 scope of this brief.
+  families:
+  - a:kaseya:vsa
+  - a:kaseya:vsa_agent
+  scope_note: The VSA and VSA Agent families cover the VSA platform and endpoint agent;
+    verify CVE affected versions against the VSA 9 scope of this brief.
 superops:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the SuperOps endpoint agent was returned by the reviewed search.
+  scope_note: No exact NVD CPE for the SuperOps endpoint agent was returned by the
+    reviewed search.
 msp360-rmm:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for MSP360 RMM was returned; backup and remote desktop siblings are excluded.
+  scope_note: No exact NVD CPE for MSP360 RMM was returned; backup and remote desktop
+    siblings are excluded.
 goto-resolve:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for LogMeIn Resolve or its former GoTo Resolve name was returned by the reviewed search.
+  scope_note: No exact NVD CPE for LogMeIn Resolve or its former GoTo Resolve name
+    was returned by the reviewed search.
 automox:
   status: matched
-  families: [a:automox:automox]
-  scope_note: NVD's Automox family describes the endpoint management product; check component and version before applying a platform CVE to an agent.
+  families:
+  - a:automox:automox
+  scope_note: NVD's Automox family describes the endpoint management product; check
+    component and version before applying a platform CVE to an agent.
 manageengine-endpoint-central:
   status: matched
-  families: [a:zohocorp:manageengine_endpoint_central]
-  scope_note: This is the exact Zoho/ManageEngine Endpoint Central application family; other ManageEngine products are excluded.
+  families:
+  - a:zohocorp:manageengine_endpoint_central
+  scope_note: This is the exact Zoho/ManageEngine Endpoint Central application family;
+    other ManageEngine products are excluded.
 level-rmm:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for the Level RMM agent was returned by the reviewed search.
+  scope_note: No exact NVD CPE for the Level RMM agent was returned by the reviewed
+    search.
 sober:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE was returned for the VinegarHQ Sober Linux runtime; Roblox client and unrelated sober-named products are excluded.
+  scope_note: No exact NVD CPE was returned for the VinegarHQ Sober Linux runtime;
+    Roblox client and unrelated sober-named products are excluded.
 spotify:
   status: not-found
   families: []
-  scope_note: NVD returned a historic version-specific desktop entry but no maintained current-client CPE family; the Spotify Luigi project is excluded.
+  scope_note: NVD returned a historic version-specific desktop entry but no maintained
+    current-client CPE family; the Spotify Luigi project is excluded.
 whatsapp:
   status: not-found
   families: []
-  scope_note: Historical desktop version entries exist, but no current Store package family was verified; mobile and Business CPEs are excluded.
+  scope_note: Historical desktop version entries exist, but no current Store package
+    family was verified; mobile and Business CPEs are excluded.
 bottles:
   status: not-found
   families: []
-  scope_note: NVD has historical versions 50 through 51.6; no current 67.x CPE was verified for the Flathub release, and Wine and hosted software are excluded.
+  scope_note: NVD has historical versions 50 through 51.6; no current 67.x CPE was
+    verified for the Flathub release, and Wine and hosted software are excluded.
 power-bi-desktop:
   status: not-found
   families: []
-  scope_note: No Desktop-specific NVD CPE was verified; Power BI mobile, service, and Report Server entries are separate products and excluded.
+  scope_note: No Desktop-specific NVD CPE was verified; Power BI mobile, service,
+    and Report Server entries are separate products and excluded.
 chatgpt-windows:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for OpenAI's current Windows Store desktop app was verified; third-party ChatGPT wrappers and plugins are excluded.
+  scope_note: No exact NVD CPE for OpenAI's current Windows Store desktop app was
+    verified; third-party ChatGPT wrappers and plugins are excluded.
 claude-desktop-windows:
   status: not-found
   families: []
-  scope_note: No exact NVD CPE for Anthropic's Windows Claude Desktop MSIX was verified; Claude Code and unrelated Claude-named products are excluded.
+  scope_note: No exact NVD CPE for Anthropic's Windows Claude Desktop MSIX was verified;
+    Claude Code and unrelated Claude-named products are excluded.
 digidoc4-windows:
   status: not-found
   families: []
-  scope_note: No exact current DigiDoc4 desktop CPE was verified; product-specific CVE mentions are tracked separately.
+  scope_note: No exact current DigiDoc4 desktop CPE was verified; product-specific
+    CVE mentions are tracked separately.
+minder:
+  status: not-found
+  families: []
+  scope_note: An exact current NVD CPE for the Minder Linux Flatpak build was not
+    established in this review; do not match unrelated products or bundled components.
+obs-studio:
+  status: not-found
+  families: []
+  scope_note: An exact current NVD CPE for the OBS Studio Linux Flatpak build was
+    not established in this review; do not match unrelated products or bundled components.
+heroic:
+  status: not-found
+  families: []
+  scope_note: An exact current NVD CPE for the Heroic Linux Flatpak build was not
+    established in this review; do not match unrelated products or bundled components.
+onlyoffice-desktop-editors:
+  status: not-found
+  families: []
+  scope_note: An exact current NVD CPE for the ONLYOFFICE Desktop Editors Linux Flatpak
+    build was not established in this review; do not match unrelated products or bundled
+    components.
+kicad:
+  status: not-found
+  families: []
+  scope_note: An exact current NVD CPE for the KiCad Linux Flatpak build was not established
+    in this review; do not match unrelated products or bundled components.
+prism-launcher:
+  status: not-found
+  families: []
+  scope_note: An exact current NVD CPE for the Prism Launcher Linux Flatpak build
+    was not established in this review; do not match unrelated products or bundled
+    components.
+obsidian:
+  status: not-found
+  families: []
+  scope_note: An exact current NVD CPE for the Obsidian Linux Flatpak build was not
+    established in this review; do not match unrelated products or bundled components.
+ppsspp:
+  status: not-found
+  families: []
+  scope_note: An exact current NVD CPE for the PPSSPP Linux Flatpak build was not
+    established in this review; do not match unrelated products or bundled components.
+qbittorrent:
+  status: not-found
+  families: []
+  scope_note: An exact current NVD CPE for the qBittorrent Linux Flatpak build was
+    not established in this review; do not match unrelated products or bundled components.
+librewolf:
+  status: not-found
+  families: []
+  scope_note: An exact current NVD CPE for the LibreWolf Linux Flatpak build was not
+    established in this review; do not match unrelated products or bundled components.

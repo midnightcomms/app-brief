@@ -12,8 +12,8 @@ links:
   brief_slug: claude-desktop-windows
   identity_source: https://www.microsoft.com/en-us/p/claude/9p6k58ths811
   reviewed_utc: '2026-12-06T15:06:30Z'
-  scope_note: The Store listing is Claude by Anthropic; the observed Claude.exe MSIX path
-    is versioned, and the Claude Code CLI and web service have separate footprints.
+  scope_note: The Store listing is Claude by Anthropic; the observed Claude.exe MSIX
+    path is versioned, and the Claude Code CLI and web service have separate footprints.
 - source_type: macos
   source_id: '462054704'
   brief_slug: microsoft-word
@@ -142,8 +142,8 @@ links:
   brief_slug: spotify
   identity_source: https://www.microsoft.com/en-us/p/spotify-music-and-podcasts/9ncbcszsjrsb
   reviewed_utc: '2026-12-06T14:42:21Z'
-  scope_note: Store package identity and installation path are version-dependent; confirm
-    the installed package and signer before classifying a matching process.
+  scope_note: Store package identity and installation path are version-dependent;
+    confirm the installed package and signer before classifying a matching process.
 - source_type: linux
   source_id: com.spotify.Client
   brief_slug: spotify
@@ -163,15 +163,16 @@ links:
   brief_slug: power-bi-desktop
   identity_source: https://www.microsoft.com/en-us/p/power-bi-desktop/9ntxr16hnw1t
   reviewed_utc: '2026-12-06T14:58:00Z'
-  scope_note: The Windows Store package and direct-download installer are separate channels;
-    verify the installed package identity, version, path, and signer before attribution.
+  scope_note: The Windows Store package and direct-download installer are separate
+    channels; verify the installed package identity, version, path, and signer before
+    attribution.
 - source_type: linux
   source_id: com.usebottles.bottles
   brief_slug: bottles
   identity_source: https://flathub.org/apps/com.usebottles.bottles
   reviewed_utc: '2026-12-06T14:52:18Z'
-  scope_note: The process and paths are scoped to the reviewed Flathub package;
-    corroborate its app ID and installed revision before attributing Wine activity.
+  scope_note: The process and paths are scoped to the reviewed Flathub package; corroborate
+    its app ID and installed revision before attributing Wine activity.
 - source_type: linux
   source_id: com.nextcloud.desktopclient.nextcloud
   brief_slug: nextcloud-desktop
@@ -212,4 +213,80 @@ links:
   brief_slug: digidoc4-windows
   identity_source: https://www.microsoft.com/et-ee/p/digidoc4/9pfpfk4dj1s6
   reviewed_utc: '2026-12-06T17:22:27Z'
-  scope_note: RIA administrator guide maps this exact Store ID to DigiDoc4; process qdigidoc4.exe is first-party documented, while the folder and signer observations are MSI/installer scoped.
+  scope_note: RIA administrator guide maps this exact Store ID to DigiDoc4; process
+    qdigidoc4.exe is first-party documented, while the folder and signer observations
+    are MSI/installer scoped.
+- source_type: linux
+  source_id: io.github.phase1geo.minder
+  brief_slug: minder
+  identity_source: https://flathub.org/apps/io.github.phase1geo.minder
+  reviewed_utc: '2026-12-06T18:13:37Z'
+  scope_note: Minder Flathub package io.github.phase1geo.minder has a sourced Linux
+    executable and process; other OS distributions require their own indicator review.
+- source_type: linux
+  source_id: com.obsproject.Studio
+  brief_slug: obs-studio
+  identity_source: https://flathub.org/apps/com.obsproject.Studio
+  reviewed_utc: '2026-12-06T18:13:37Z'
+  scope_note: OBS Studio Flathub package com.obsproject.Studio has a sourced Linux
+    executable and process; other OS distributions require their own indicator review.
+- source_type: linux
+  source_id: com.heroicgameslauncher.hgl
+  brief_slug: heroic
+  identity_source: https://flathub.org/apps/com.heroicgameslauncher.hgl
+  reviewed_utc: '2026-12-06T18:13:37Z'
+  scope_note: Heroic Flathub package com.heroicgameslauncher.hgl has a sourced Linux
+    executable and process; other OS distributions require their own indicator review.
+- source_type: linux
+  source_id: org.onlyoffice.desktopeditors
+  brief_slug: onlyoffice-desktop-editors
+  identity_source: https://flathub.org/apps/org.onlyoffice.desktopeditors
+  reviewed_utc: '2026-12-06T18:13:37Z'
+  scope_note: ONLYOFFICE Desktop Editors Flathub package org.onlyoffice.desktopeditors
+    has a sourced Linux executable and process; other OS distributions require their
+    own indicator review.
+- source_type: linux
+  source_id: org.kicad.KiCad
+  brief_slug: kicad
+  identity_source: https://flathub.org/apps/org.kicad.KiCad
+  reviewed_utc: '2026-12-06T18:13:37Z'
+  scope_note: KiCad Flathub package org.kicad.KiCad has a sourced Linux executable
+    and process; other OS distributions require their own indicator review.
+- source_type: linux
+  source_id: org.prismlauncher.PrismLauncher
+  brief_slug: prism-launcher
+  identity_source: https://flathub.org/apps/org.prismlauncher.PrismLauncher
+  reviewed_utc: '2026-12-06T18:13:37Z'
+  scope_note: Prism Launcher Flathub package org.prismlauncher.PrismLauncher has a
+    sourced Linux executable and process; other OS distributions require their own
+    indicator review.
+- source_type: linux
+  source_id: md.obsidian.Obsidian
+  brief_slug: obsidian
+  identity_source: https://flathub.org/apps/md.obsidian.Obsidian
+  reviewed_utc: '2026-12-06T18:13:37Z'
+  scope_note: Obsidian Flathub package md.obsidian.Obsidian has a sourced Linux executable
+    and process; other OS distributions require their own indicator review.
+- source_type: linux
+  source_id: org.ppsspp.PPSSPP
+  brief_slug: ppsspp
+  identity_source: https://flathub.org/apps/org.ppsspp.PPSSPP
+  reviewed_utc: '2026-12-06T18:13:37Z'
+  scope_note: PPSSPP Flathub package org.ppsspp.PPSSPP has a sourced Linux executable
+    and process; other OS distributions require their own indicator review.
+- source_type: linux
+  source_id: org.qbittorrent.qBittorrent
+  brief_slug: qbittorrent
+  identity_source: https://flathub.org/apps/org.qbittorrent.qBittorrent
+  reviewed_utc: '2026-12-06T18:13:37Z'
+  scope_note: qBittorrent Flathub package org.qbittorrent.qBittorrent has a sourced
+    Linux executable and process; other OS distributions require their own indicator
+    review.
+- source_type: linux
+  source_id: io.gitlab.librewolf-community
+  brief_slug: librewolf
+  identity_source: https://flathub.org/apps/io.gitlab.librewolf-community
+  reviewed_utc: '2026-12-06T18:13:37Z'
+  scope_note: LibreWolf Flathub package io.gitlab.librewolf-community has a sourced
+    Linux executable and process; other OS distributions require their own indicator
+    review.

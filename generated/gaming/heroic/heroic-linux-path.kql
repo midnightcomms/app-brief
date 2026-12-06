@@ -1,0 +1,7 @@
+// Application: Heroic
+// Category: gaming
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("heroic") and (FolderPath startswith "/app/bin/heroic/heroic")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

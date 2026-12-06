@@ -1,0 +1,21 @@
+title: Heroic Linux Process Presence
+id: 990b5471-7383-593e-b3a2-291889323e0f
+description: Finds Linux processes associated with Heroic; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.heroicgameslauncher.hgl/blob/master/com.heroicgameslauncher.hgl.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /heroic
+  condition: selection

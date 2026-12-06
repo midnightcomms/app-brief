@@ -1,0 +1,24 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=obsidian
+  scope_note: An exact current NVD CPE for the Obsidian Linux Flatpak build was not
+    established in this review; do not match unrelated products or bundled components.
+cves:
+- id: CVE-2026-104077
+  published_utc: '2026-10-08'
+  summary: Obsidian Desktop before 1.14.0 can execute code from crafted Markdown through
+    Slides background iframe handling when a presentation is started.
+  score: 8.5
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-104077
+- id: CVE-2026-104078
+  published_utc: '2026-10-08'
+  summary: Obsidian Desktop before 1.14.0 can execute code through a MathJax Safe
+    URL filter bypass when a user clicks a crafted equation link.
+  score: 8.4
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-104078
+cve_basis: product-mention

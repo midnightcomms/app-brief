@@ -1,0 +1,21 @@
+title: LibreWolf Linux Process Presence
+id: 5408aaa1-b12d-52ef-80d9-36077920883b
+description: Finds Linux processes associated with LibreWolf; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/io.gitlab.librewolf-community/blob/master/io.gitlab.librewolf-community.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /librewolf
+  condition: selection

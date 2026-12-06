@@ -1,0 +1,21 @@
+title: Prism Launcher Linux Process Presence
+id: 38bdb313-80dc-51b4-9d8e-399c901c56e7
+description: Finds Linux processes associated with Prism Launcher; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/PrismLauncher/flatpak/blob/main/org.prismlauncher.PrismLauncher.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /prismrun
+  condition: selection

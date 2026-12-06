@@ -1,0 +1,21 @@
+title: qBittorrent Linux Process Presence
+id: 226416c8-20a7-55c0-99f6-86576495e692
+description: Finds Linux processes associated with qBittorrent; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.qbittorrent.qBittorrent/issues/223
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /qbittorrent
+  condition: selection

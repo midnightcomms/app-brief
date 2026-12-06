@@ -1,0 +1,24 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=kicad
+  scope_note: An exact current NVD CPE for the KiCad Linux Flatpak build was not established
+    in this review; do not match unrelated products or bundled components.
+cves:
+- id: CVE-2026-126971
+  published_utc: '2026-11-18'
+  summary: KiCad project archive path traversal can execute code when a user opens
+    a crafted archive.
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+  evidence_url: https://ubuntu.com/security/CVE-2026-126971
+- id: CVE-2026-126972
+  published_utc: '2026-11-18'
+  summary: KiCad plugin package path traversal can execute code after user interaction
+    with a malicious package.
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+  evidence_url: https://ubuntu.com/security/CVE-2026-126972
+cve_basis: product-mention

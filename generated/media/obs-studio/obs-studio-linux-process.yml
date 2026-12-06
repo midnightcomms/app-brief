@@ -1,0 +1,21 @@
+title: OBS Studio Linux Process Presence
+id: ba1c0886-b9a9-553d-b2a2-12ae20f47ec7
+description: Finds Linux processes associated with OBS Studio; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/obsproject/obs-studio/issues/13642
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /obs
+  condition: selection

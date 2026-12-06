@@ -1,0 +1,7 @@
+// Application: ONLYOFFICE Desktop Editors
+// Category: productivity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("DesktopEditors") and (FolderPath startswith "/app/bin/opt/onlyoffice/desktopeditors/DesktopEditors")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

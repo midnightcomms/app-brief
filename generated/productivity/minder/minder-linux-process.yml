@@ -1,0 +1,21 @@
+title: Minder Linux Process Presence
+id: bc749a67-8892-598a-8c12-dd04f0efaf55
+description: Finds Linux processes associated with Minder; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/phase1geo/Minder/blob/master/app
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /io.github.phase1geo.minder
+  condition: selection
