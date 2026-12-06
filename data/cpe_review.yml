@@ -802,3 +802,67 @@ gnome-calculator:
   scope_note: No exact current NVD CPE was returned for the reviewed Calculator product search;
     similar names and dependencies are excluded.
   search_term: Calculator
+bazaar:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Bazaar product search; similar
+    names and dependencies are excluded.
+  search_term: Bazaar Flatpak
+steam:
+  status: matched
+  families:
+  - a:valvesoftware:steam_client
+  scope_note: NVD has the product family a:valvesoftware:steam_client; match affected versions
+    to the installed Flathub build.
+  search_term: Steam
+flatseal:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Flatseal product search;
+    similar names and dependencies are excluded.
+  search_term: Flatseal
+gear-lever:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Gear Lever product search;
+    similar names and dependencies are excluded.
+  search_term: Gear Lever
+localsend:
+  status: matched
+  families:
+  - a:localsend:localsend
+  scope_note: NVD has the product family a:localsend:localsend; match affected versions to the
+    installed Flathub build.
+  search_term: LocalSend
+extension-manager:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Extension Manager product
+    search; similar names and dependencies are excluded.
+  search_term: Extension Manager GNOME
+protonup-qt:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed ProtonUp-Qt product search;
+    similar names and dependencies are excluded.
+  search_term: ProtonUp-Qt
+lutris:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Lutris product search; similar
+    names and dependencies are excluded.
+  search_term: Lutris
+dolphin-emulator:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Dolphin Emulator product
+    search; similar names and dependencies are excluded.
+  search_term: Dolphin Emulator
+chromium-web-browser:
+  status: matched
+  families:
+  - a:chromium:chromium
+  scope_note: NVD has the product family a:chromium:chromium; match affected versions to the installed
+    Flathub build. The NVD Chromium CPE family is not an exhaustive inventory of vulnerabilities
+    in Chromium-derived browser-engine code.
+  search_term: Chromium

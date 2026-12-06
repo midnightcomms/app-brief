@@ -1,0 +1,10 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:valvesoftware:steam_client:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Steam
+  scope_note: NVD has the product family a:valvesoftware:steam_client; match affected versions
+    to the installed Flathub build.
+cves: []
+checked_utc: '2026-12-06T19:18:02Z'
+window_start_utc: '2026-06-06'

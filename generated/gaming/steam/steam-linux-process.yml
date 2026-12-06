@@ -1,0 +1,24 @@
+title: Steam Linux Process Presence
+id: 1e967445-deac-52af-bcd2-1fc66f0499b7
+description: Finds Linux processes associated with Steam; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.valvesoftware.Steam/blob/beta/com.valvesoftware.Steam.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /steam
+  selection_launcher:
+    CommandLine|contains:
+    - /app/bin/steam
+  condition: selection or selection_launcher

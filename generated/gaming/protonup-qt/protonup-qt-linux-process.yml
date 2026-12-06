@@ -1,0 +1,24 @@
+title: ProtonUp-Qt Linux Process Presence
+id: ec5c06ea-dad6-50e5-afe3-81e4cb9952f0
+description: Finds Linux processes associated with ProtonUp-Qt; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/net.davidotek.pupgui2/blob/master/net.davidotek.pupgui2.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /net.davidotek.pupgui2
+  selection_launcher:
+    CommandLine|contains:
+    - /app/bin/net.davidotek.pupgui2
+  condition: selection or selection_launcher

@@ -1,0 +1,24 @@
+title: Lutris Linux Process Presence
+id: 9cf044b7-cc12-5f7e-8461-481a314b474f
+description: Finds Linux processes associated with Lutris; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/net.lutris.Lutris/blob/beta/net.lutris.Lutris.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /lutris
+  selection_launcher:
+    CommandLine|contains:
+    - /app/bin/lutris
+  condition: selection or selection_launcher

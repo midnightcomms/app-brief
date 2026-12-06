@@ -184,3 +184,65 @@ GNOME Foundation:
   fact_scope: organization
   country_source: https://teams.pages.gitlab.gnome.org/Websites/handbook.gnome.org/foundation.html
   country_source_party: first-party
+The Bazaar Contributors:
+  year: 2025
+  country: Not established
+  source: https://discourse.flathub.org/t/bazaar-as-a-flathub-store/10276
+  source_party: third-party
+  fact_scope: project
+Valve Corporation:
+  year: 1996
+  country: United States
+  source: https://www.valvesoftware.com/en/press
+  source_party: first-party
+  fact_scope: organization
+Martin Abente Lahaye:
+  year: 2020
+  country: Not established
+  source: https://api.github.com/repos/tchx84/Flatseal
+  source_party: third-party
+  fact_scope: project
+Lorenzo Paderi:
+  year: 2023
+  country: Not established
+  source: https://api.github.com/repos/mijorus/gearlever
+  source_party: third-party
+  fact_scope: project
+LocalSend project:
+  year: 2022
+  country: Not established
+  source: https://api.github.com/repos/localsend/localsend
+  source_party: third-party
+  fact_scope: project
+Matthew Jakeman:
+  year: 2022
+  country: Not established
+  source: https://api.github.com/repos/mjakeman/extension-manager
+  source_party: third-party
+  fact_scope: project
+DavidoTek:
+  year: 2021
+  country: Not established
+  source: https://api.github.com/repos/DavidoTek/ProtonUp-Qt
+  source_party: third-party
+  fact_scope: project
+Lutris Team:
+  year: 2009
+  country: Not established
+  source: https://events.canonical.com/event/2/contributions/119/
+  source_party: third-party
+  fact_scope: project
+Dolphin Emulator Project:
+  year: 2003
+  country: Not established
+  source: https://dolphin-emu.org/docs/faq/
+  source_party: first-party
+  fact_scope: project
+The Chromium Authors:
+  year: 2008
+  country: United States
+  source: https://blog.chromium.org/2008/09/
+  source_party: first-party
+  fact_scope: project
+  country_source: https://googlepress.blogspot.com/2008/09/google-chrome-new-take-on-browser_02.html
+  country_source_party: first-party

@@ -43,14 +43,19 @@ def logscale_errors(name: str, content: str) -> list[str]:
         errors.append(f"{name}: invalid LogScale platform filter")
     filter_line = lines[1] if kind == "dns" else lines[2]
     field = "DomainName" if kind == "dns" else "ImageFileName"
-    match = re.fullmatch(rf"\| {field}=/((?:\\.|[^/\\])*)/i", filter_line)
-    if not match or not match[1]:
+    simple = re.fullmatch(rf"\| {field}=/((?:\\.|[^/\\])*)/i", filter_line)
+    launcher = (re.fullmatch(
+        rf"\| \({field}=/((?:\\.|[^/\\])*)/i or CommandLine=/((?:\\.|[^/\\])*)/i\)",
+        filter_line) if kind != "dns" else None)
+    patterns = simple.groups() if simple else launcher.groups() if launcher else ()
+    if not patterns or not all(patterns):
         errors.append(f"{name}: invalid LogScale regex filter")
     else:
-        try:
-            re.compile(match[1], re.IGNORECASE)
-        except re.error as exc:
-            errors.append(f"{name}: invalid LogScale regex: {exc}")
+        for pattern in patterns:
+            try:
+                re.compile(pattern, re.IGNORECASE)
+            except re.error as exc:
+                errors.append(f"{name}: invalid LogScale regex: {exc}")
     if not content.endswith("\n"):
         errors.append(f"{name}: missing final newline")
     return errors

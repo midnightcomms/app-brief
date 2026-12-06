@@ -1,0 +1,21 @@
+title: LocalSend Linux Process Presence
+id: 9320e6e1-8fd5-564b-9fc0-1982f9e58486
+description: Finds Linux processes associated with LocalSend; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.localsend.localsend_app/blob/master/org.localsend.localsend_app.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /localsend_app
+  condition: selection

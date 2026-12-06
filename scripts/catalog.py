@@ -268,6 +268,11 @@ def validate_profile(path: Path, meta: dict) -> None:
                 seen_values.add(value.lower())
                 if kind == "processes" and (value != value.strip() or not re.fullmatch(r"[A-Za-z0-9._+ -]+", value)):
                     raise ValueError(f"{path}: invalid {platform} process name")
+                marker = item.get("command_line_marker")
+                if marker is not None and (kind != "processes" or not isinstance(marker, str)
+                                           or not re.fullmatch(r"/[A-Za-z0-9/._+-]+", marker)
+                                           or "//" in marker):
+                    raise ValueError(f"{path}: invalid {platform} command-line marker")
                 absolute_path = value.startswith("/") and re.fullmatch(r"/[A-Za-z0-9/._+ -]+", value)
                 flatpak_data_path = (item.get("detect") is False and
                                      re.fullmatch(r"~/\.var/app/[A-Za-z0-9._-]+/", value))
@@ -461,20 +466,30 @@ def kql(meta: dict) -> dict[str, str]:
         )
         out[f"{slug}-network.kql"] = prefix + "DeviceNetworkEvents\n| where Timestamp > ago(30d)\n" + f"| where InitiatingProcessFileName in~ ({name_list})\n" + "| extend RemoteHost = iff(RemoteUrl contains \"://\", tostring(parse_url(RemoteUrl).Host), RemoteUrl)\n" + f"| where {clauses}\n" + "| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol\n"
     for platform, inventory in meta.get("platform_indicators", {}).items():
-        posix_names = [x["value"] for x in inventory.get("processes", []) if x.get("detect", True)]
+        process_items = [x for x in inventory.get("processes", []) if x.get("detect", True)]
+        posix_names = [x["value"] for x in process_items]
         if not posix_names:
             continue
         os_slug = platform.lower()
         posix_list = ", ".join(map(q, posix_names))
+        launch_markers = list(dict.fromkeys(x["command_line_marker"] for x in process_items
+                                                if x.get("command_line_marker")))
+        marker_clause = " or ".join(f"ProcessCommandLine contains {q(marker)}" for marker in launch_markers)
+        process_clause = f"FileName in~ ({posix_list})"
+        if marker_clause:
+            process_clause = f"({process_clause} or {marker_clause})"
         out[f"{slug}-{os_slug}-process.kql"] = (prefix + "DeviceProcessEvents\n| where Timestamp > ago(30d)\n"
-            f"| where FileName in~ ({posix_list})\n"
+            f"| where {process_clause}\n"
             "| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine\n")
         posix_paths = [x["value"] for x in inventory.get("paths", []) if x.get("detect", True)]
         if posix_paths:
             path_clauses = " or ".join(f"FolderPath startswith {q(p)}" for p in posix_paths)
+            path_clause = f"(FileName in~ ({posix_list}) and ({path_clauses}))"
+            if marker_clause:
+                path_clause = f"({path_clause} or {marker_clause})"
             out[f"{slug}-{os_slug}-path.kql"] = (prefix + "DeviceProcessEvents\n| where Timestamp > ago(30d)\n"
-                f"| where FileName in~ ({posix_list}) and ({path_clauses})\n"
-                "| project Timestamp, DeviceName, FileName, FolderPath, SHA1\n")
+                f"| where {path_clause}\n"
+                "| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine\n")
     return out
 
 
@@ -544,10 +559,17 @@ def sigma(meta: dict) -> dict[str, str]:
         }
         out[f"{slug}-dns.yml"] = yaml.safe_dump(rule, sort_keys=False, allow_unicode=True)
     for platform, inventory in meta.get("platform_indicators", {}).items():
-        posix_names = [x["value"] for x in inventory.get("processes", []) if x.get("detect", True)]
+        process_items = [x for x in inventory.get("processes", []) if x.get("detect", True)]
+        posix_names = [x["value"] for x in process_items]
         if not posix_names:
             continue
         os_slug = platform.lower()
+        launch_markers = list(dict.fromkeys(x["command_line_marker"] for x in process_items
+                                                if x.get("command_line_marker")))
+        detection = {"selection": {"Image|endswith": ["/" + name for name in posix_names]}}
+        if launch_markers:
+            detection["selection_launcher"] = {"CommandLine|contains": launch_markers}
+        detection["condition"] = "selection or selection_launcher" if launch_markers else "selection"
         posix_rule = {
             "title": f"{meta['title']} {platform} Process Presence",
             "id": str(uuid.uuid5(NAMESPACE, f"{slug}:{os_slug}:process")),
@@ -555,7 +577,7 @@ def sigma(meta: dict) -> dict[str, str]:
             **common,
             "references": sorted({x["source"] for x in inventory.get("processes", [])}),
             "logsource": {"category": "process_creation", "product": "linux" if platform == "Linux" else "macos"},
-            "detection": {"selection": {"Image|endswith": ["/" + name for name in posix_names]}, "condition": "selection"},
+            "detection": detection,
         }
         out[f"{slug}-{os_slug}-process.yml"] = yaml.safe_dump(posix_rule, sort_keys=False, allow_unicode=True)
     return out
@@ -595,22 +617,32 @@ def logscale(meta: dict) -> dict[str, str]:
             f"| DomainName=/^(?:{'|'.join(patterns)})$/i\n"
             "| table([@timestamp, aid, event_platform, DomainName, ContextProcessId], limit=1000)\n")
     for platform, inventory in meta.get("platform_indicators", {}).items():
-        posix_names = [x["value"] for x in inventory.get("processes", []) if x.get("detect", True)]
+        process_items = [x for x in inventory.get("processes", []) if x.get("detect", True)]
+        posix_names = [x["value"] for x in process_items]
         if not posix_names:
             continue
         os_slug = platform.lower()
         event_platform = "Lin" if platform == "Linux" else "Mac"
         posix_pattern = "|".join(re.escape(name).replace(r"\ ", " ") for name in posix_names)
+        launch_markers = list(dict.fromkeys(x["command_line_marker"] for x in process_items
+                                                if x.get("command_line_marker")))
+        image_clause = f"ImageFileName=/\\/(?:{posix_pattern})$/i"
+        if launch_markers:
+            marker_pattern = "|".join(re.escape(marker).replace("/", r"\/") for marker in launch_markers)
+            image_clause = f"({image_clause} or CommandLine=/(?:{marker_pattern})/i)"
         out[f"{slug}-{os_slug}-process.logscale"] = (prefix +
             f"#event_simpleName=ProcessRollup2\n| event_platform={event_platform}\n"
-            f"| ImageFileName=/\\/(?:{posix_pattern})$/i\n"
+            f"| {image_clause}\n"
             "| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)\n")
         posix_paths = [x["value"] for x in inventory.get("paths", []) if x.get("detect", True)]
         if posix_paths:
             path_pattern = "|".join("^" + re.escape(path).replace("/", r"\/").replace(r"\ ", " ") + ("" if path.endswith("/") else "$") for path in posix_paths)
+            path_clause = f"ImageFileName=/(?:{path_pattern})/i"
+            if launch_markers:
+                path_clause = f"({path_clause} or CommandLine=/(?:{marker_pattern})/i)"
             out[f"{slug}-{os_slug}-path.logscale"] = (prefix +
                 f"#event_simpleName=ProcessRollup2\n| event_platform={event_platform}\n"
-                f"| ImageFileName=/(?:{path_pattern})/i\n"
+                f"| {path_clause}\n"
                 "| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)\n")
     return out
 

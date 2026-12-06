@@ -138,6 +138,22 @@ class LintGateTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("stale or modified", result.stderr)
 
+    def test_script_launcher_has_command_line_fallback(self):
+        kql = (self.root / "generated/gaming/steam/steam-linux-process.kql").read_text()
+        sigma = (self.root / "generated/gaming/steam/steam-linux-process.yml").read_text()
+        logscale = (self.root / "generated/gaming/steam/steam-linux-process.logscale").read_text()
+        self.assertIn('ProcessCommandLine contains "/app/bin/steam"', kql)
+        self.assertIn("CommandLine|contains:", sigma)
+        self.assertIn("CommandLine=/", logscale)
+
+    def test_unsafe_launcher_marker_is_rejected(self):
+        path = self.root / "apps/gaming/steam.md"
+        path.write_text(path.read_text().replace("command_line_marker: /app/bin/steam",
+                                                  "command_line_marker: /app/bin/steam;echo", 1))
+        result = self.run_lint("--allow-fixture")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("invalid Linux command-line marker", result.stderr)
+
     def test_every_application_has_logscale_download(self):
         profiles = list((self.root / "apps").rglob("*.md"))
         logscale = list((self.root / "generated").rglob("*.logscale"))

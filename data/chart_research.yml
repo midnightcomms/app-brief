@@ -360,3 +360,73 @@ links:
   reviewed_utc: '2026-12-06T18:55:02Z'
   scope_note: The process and executable path are scoped to the reviewed Flathub package org.gnome.Calculator;
     verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: io.github.kolunmi.Bazaar
+  brief_slug: bazaar
+  identity_source: https://flathub.org/apps/io.github.kolunmi.Bazaar
+  reviewed_utc: '2026-12-06T19:18:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package io.github.kolunmi.Bazaar;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.valvesoftware.Steam
+  brief_slug: steam
+  identity_source: https://flathub.org/apps/com.valvesoftware.Steam
+  reviewed_utc: '2026-12-06T19:18:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.valvesoftware.Steam;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.github.tchx84.Flatseal
+  brief_slug: flatseal
+  identity_source: https://flathub.org/apps/com.github.tchx84.Flatseal
+  reviewed_utc: '2026-12-06T19:18:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.github.tchx84.Flatseal;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: it.mijorus.gearlever
+  brief_slug: gear-lever
+  identity_source: https://flathub.org/apps/it.mijorus.gearlever
+  reviewed_utc: '2026-12-06T19:18:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package it.mijorus.gearlever;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.localsend.localsend_app
+  brief_slug: localsend
+  identity_source: https://flathub.org/apps/org.localsend.localsend_app
+  reviewed_utc: '2026-12-06T19:18:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.localsend.localsend_app;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.mattjakeman.ExtensionManager
+  brief_slug: extension-manager
+  identity_source: https://flathub.org/apps/com.mattjakeman.ExtensionManager
+  reviewed_utc: '2026-12-06T19:18:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.mattjakeman.ExtensionManager;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: net.davidotek.pupgui2
+  brief_slug: protonup-qt
+  identity_source: https://flathub.org/apps/net.davidotek.pupgui2
+  reviewed_utc: '2026-12-06T19:18:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package net.davidotek.pupgui2;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: net.lutris.Lutris
+  brief_slug: lutris
+  identity_source: https://flathub.org/apps/net.lutris.Lutris
+  reviewed_utc: '2026-12-06T19:18:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package net.lutris.Lutris;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.DolphinEmu.dolphin-emu
+  brief_slug: dolphin-emulator
+  identity_source: https://flathub.org/apps/org.DolphinEmu.dolphin-emu
+  reviewed_utc: '2026-12-06T19:18:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.DolphinEmu.dolphin-emu;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.chromium.Chromium
+  brief_slug: chromium-web-browser
+  identity_source: https://flathub.org/apps/org.chromium.Chromium
+  reviewed_utc: '2026-12-06T19:18:02Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.chromium.Chromium;
+    verify the installed revision and Flatpak app ID.

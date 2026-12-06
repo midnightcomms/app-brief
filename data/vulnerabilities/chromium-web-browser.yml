@@ -1,0 +1,39 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:chromium:chromium:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Chromium
+  scope_note: NVD has the product family a:chromium:chromium; match affected versions to the installed
+    Flathub build. The NVD Chromium CPE family is not an exhaustive inventory of vulnerabilities
+    in Chromium-derived browser-engine code.
+cves:
+- id: CVE-2026-78947
+  published_utc: '2026-08-25'
+  summary: 'Incomplete cleanup in Chromium in Google Chrome prior to 152.0.7977.65 allowed a remote
+    attacker leveraging social engineering to bypass web origin policy via a crafted Chrome extension.
+    (Chromium security severity: Low)'
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-78947
+- id: CVE-2026-79223
+  published_utc: '2026-08-25'
+  summary: 'Integer overflow in Chromium in Google Chrome prior to 152.0.7977.65 allowed a remote
+    attacker to read memory inside the sandbox via a crafted file. (Chromium security severity:
+    Low)'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-79223
+- id: CVE-2026-87568
+  published_utc: '2026-09-09'
+  summary: 'Improper input validation in Chromium in Google Chrome prior to 153.0.8010.36 allowed
+    a remote attacker who had compromised the renderer process to spoof UI elements via crafted
+    network traffic. (Chromium security severity: Low)'
+  score: 4.3
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-87568
+checked_utc: '2026-12-06T19:18:02Z'
+window_start_utc: '2026-06-06'
+cve_basis: product-mention

@@ -1,0 +1,7 @@
+// Application: Bazaar
+// Category: utilities
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where (FileName in~ ("bazaar-daemon") and (FolderPath startswith "/app/bin/bazaar-daemon"))
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

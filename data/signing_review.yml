@@ -522,3 +522,53 @@ products:
     reviewed_utc: '2026-12-06T18:55:02Z'
     scope: Reviewed Linux Flatpak org.gnome.Calculator; no product-specific certificate subject
       or fingerprint was verified.
+  bazaar:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:18:02Z'
+    scope: Reviewed Linux Flatpak io.github.kolunmi.Bazaar; no product-specific certificate subject
+      or fingerprint was verified.
+  steam:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:18:02Z'
+    scope: Reviewed Linux Flatpak com.valvesoftware.Steam; no product-specific certificate subject
+      or fingerprint was verified.
+  flatseal:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:18:02Z'
+    scope: Reviewed Linux Flatpak com.github.tchx84.Flatseal; no product-specific certificate subject
+      or fingerprint was verified.
+  gear-lever:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:18:02Z'
+    scope: Reviewed Linux Flatpak it.mijorus.gearlever; no product-specific certificate subject
+      or fingerprint was verified.
+  localsend:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:18:02Z'
+    scope: Reviewed Linux Flatpak org.localsend.localsend_app; no product-specific certificate subject
+      or fingerprint was verified.
+  extension-manager:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:18:02Z'
+    scope: Reviewed Linux Flatpak com.mattjakeman.ExtensionManager; no product-specific certificate
+      subject or fingerprint was verified.
+  protonup-qt:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:18:02Z'
+    scope: Reviewed Linux Flatpak net.davidotek.pupgui2; no product-specific certificate subject
+      or fingerprint was verified.
+  lutris:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:18:02Z'
+    scope: Reviewed Linux Flatpak net.lutris.Lutris; no product-specific certificate subject or
+      fingerprint was verified.
+  dolphin-emulator:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:18:02Z'
+    scope: Reviewed Linux Flatpak org.DolphinEmu.dolphin-emu; no product-specific certificate subject
+      or fingerprint was verified.
+  chromium-web-browser:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:18:02Z'
+    scope: Reviewed Linux Flatpak org.chromium.Chromium; no product-specific certificate subject
+      or fingerprint was verified.

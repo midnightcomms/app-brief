@@ -1,0 +1,21 @@
+title: Dolphin Emulator Linux Process Presence
+id: 35b8a1bf-d6ef-5838-85bd-e83d932dcadf
+description: Finds Linux processes associated with Dolphin Emulator; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.DolphinEmu.dolphin-emu/blob/master/org.DolphinEmu.dolphin-emu.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /dolphin-emu
+  condition: selection

@@ -1,0 +1,21 @@
+title: Flatseal Linux Process Presence
+id: 627219f1-8aca-5c7e-8bc4-a488d2fef76e
+description: Finds Linux processes associated with Flatseal; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.github.tchx84.Flatseal/blob/master/com.github.tchx84.Flatseal.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /com.github.tchx84.Flatseal
+  condition: selection
