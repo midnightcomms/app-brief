@@ -8,8 +8,9 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9PFPFK4DJ1S6?market=EE&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
-coverage: chart-only
+updated_utc: '2026-12-06T17:22:27Z'
+coverage: research-linked
+research_brief: digidoc4-windows
 store_id: 9PFPFK4DJ1S6
 ---
 
@@ -33,4 +34,4 @@ Lithuania | 38 | [Microsoft Store PC chart](https://www.microsoft.com/lt-lt/stor
 
 ## Research and detection status
 
-This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.
+A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/digidoc4-windows/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. RIA administrator guide maps this exact Store ID to DigiDoc4; process qdigidoc4.exe is first-party documented, while the folder and signer observations are MSI/installer scoped. The chart position is a popularity signal, not evidence of use on a particular endpoint.

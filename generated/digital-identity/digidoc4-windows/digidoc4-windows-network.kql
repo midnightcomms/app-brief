@@ -1,0 +1,9 @@
+// Application: DigiDoc4 for Windows
+// Category: digital-identity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("qdigidoc4.exe")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "id.eesti.ee" or RemoteHost endswith ".id.eesti.ee") or (RemoteHost =~ "eid-dd.ria.ee" or RemoteHost endswith ".eid-dd.ria.ee") or (RemoteHost =~ "siva.eesti.ee" or RemoteHost endswith ".siva.eesti.ee")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

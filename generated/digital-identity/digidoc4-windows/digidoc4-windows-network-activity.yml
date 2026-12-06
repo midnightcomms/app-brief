@@ -1,0 +1,22 @@
+title: DigiDoc4 for Windows Process Network Activity
+id: cf5d4da3-e10d-5f7d-bc24-5339beacc810
+description: Finds network connections by Windows processes associated with DigiDoc4
+  for Windows; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://www.id.ee/en/article/list-of-urls-contacted-internally-by-the-id-card-software/
+- https://www.id.ee/en/developer-and-administrator/developers/id-software-architecture
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \qdigidoc4.exe
+  condition: selection

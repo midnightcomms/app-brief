@@ -1,0 +1,24 @@
+title: DigiDoc4 for Windows DNS Presence
+id: 0a3fa786-8c7c-5f83-9d32-3cc6e8874802
+description: Finds DNS lookups for documented DigiDoc4 for Windows destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://www.id.ee/en/article/list-of-urls-contacted-internally-by-the-id-card-software/
+- https://www.id.ee/en/developer-and-administrator/developers/id-software-architecture
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - id.eesti.ee
+    - eid-dd.ria.ee
+    - siva.eesti.ee
+  condition: selection_exact

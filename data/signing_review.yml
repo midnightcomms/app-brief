@@ -416,3 +416,10 @@ products:
       source: https://github.com/anthropics/claude-code/issues/106712
       source_party: third-party
       scope: User-submitted 2026-11-02 report of official Windows MSIX and bootstrapper signing; current Store build and installed Claude.exe require local validation.
+  digidoc4-windows:
+    status: signer-observed
+    signers:
+    - name: Riigi Infosüsteemi Amet
+      source: https://addremoveprograms.com/application/eidsoftware/
+      source_party: third-party
+      scope: RIA ID software 26.8.27 Windows installer sample only; installed DigiDoc4 executable and current Store package require separate verification.

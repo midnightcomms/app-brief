@@ -1,0 +1,32 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=DigiDoc4
+  scope_note: No exact current DigiDoc4 desktop CPE was verified; the three listed CVEs name DigiDoc4 directly and
+    their affected version ranges are checked individually.
+cve_basis: product-mention
+cves:
+- id: CVE-2026-103902
+  published_utc: '2026-10-12'
+  summary: DigiDoc4 4.6.0 to before 4.11.0 may display forged digital signatures as valid because signature verification
+    is incomplete.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://app.opencve.io/cve/CVE-2026-103902
+- id: CVE-2026-128978
+  published_utc: '2026-11-17'
+  summary: DigiDoc4 through 4.11.1 may accept a signed ASiC-E container whose document content is not referenced
+    by the cryptographic signature; fixed in 4.11.2.
+  score: 6.0
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://github.com/open-eid/libdigidocpp/security/advisories/GHSA-q2rc-qw4c-8gv5
+- id: CVE-2026-128979
+  published_utc: '2026-11-17'
+  summary: DigiDoc4 through 4.11.1 may accept a forged OCSP response because responder certificate EKU is insufficiently
+    validated; fixed in 4.11.2.
+  score: 6.0
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://github.com/open-eid/libdigidocpp/security/advisories/GHSA-vm5m-pv9w-mvm7

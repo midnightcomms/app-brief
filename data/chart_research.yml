@@ -207,3 +207,9 @@ links:
   reviewed_utc: '2026-12-06T14:37:00Z'
   scope_note: The macOS executable path is from Microsoft guidance; corroborate the
     Mac App Store product ID and installed bundle.
+- source_type: windows
+  source_id: 9PFPFK4DJ1S6
+  brief_slug: digidoc4-windows
+  identity_source: https://www.microsoft.com/et-ee/p/digidoc4/9pfpfk4dj1s6
+  reviewed_utc: '2026-12-06T17:22:27Z'
+  scope_note: RIA administrator guide maps this exact Store ID to DigiDoc4; process qdigidoc4.exe is first-party documented, while the folder and signer observations are MSI/installer scoped.

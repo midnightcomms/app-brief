@@ -626,3 +626,7 @@ claude-desktop-windows:
   status: not-found
   families: []
   scope_note: No exact NVD CPE for Anthropic's Windows Claude Desktop MSIX was verified; Claude Code and unrelated Claude-named products are excluded.
+digidoc4-windows:
+  status: not-found
+  families: []
+  scope_note: No exact current DigiDoc4 desktop CPE was verified; product-specific CVE mentions are tracked separately.
