@@ -1,0 +1,15 @@
+cpe:
+  status: not-found
+  historical_only: true
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=WhatsApp
+  scope_note: Historical desktop version CPEs exist under whatsapp:whatsapp, but no current Store-package family was verified; mobile and Business editions are excluded.
+cve_basis: product-mention
+cves:
+- id: CVE-2026-44908
+  published_utc: '2026-11-20'
+  summary: WhatsApp for Mac Desktop before 2.26.23.72 incorrectly followed a remote-attestation certificate chain for Meta AI confidential computing; an attacker positioned inside Meta infrastructure could bypass the expected hardware root of trust.
+  score: 4.8
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://www.whatsapp.com/security/advisories/2026/

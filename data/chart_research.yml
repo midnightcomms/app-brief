@@ -137,6 +137,13 @@ links:
   reviewed_utc: '2026-12-06T14:42:21Z'
   scope_note: The process and paths are specific to the reviewed community Flatpak;
     confirm com.spotify.Client and the installed package release.
+- source_type: windows
+  source_id: 9NKSQGP7F2NH
+  brief_slug: whatsapp
+  identity_source: https://www.microsoft.com/en-us/p/whatsapp/9nksqgp7f2nh
+  reviewed_utc: '2026-12-06T14:47:51Z'
+  scope_note: The Windows process and package path are scoped to the Store product;
+    corroborate the AppX identity, version, hash, and current signer.
 - source_type: linux
   source_id: com.nextcloud.desktopclient.nextcloud
   brief_slug: nextcloud-desktop

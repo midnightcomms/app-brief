@@ -8,8 +8,9 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NKSQGP7F2NH?market=US&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
-coverage: chart-only
+updated_utc: '2026-12-06T14:47:51Z'
+coverage: research-linked
+research_brief: whatsapp
 store_id: 9NKSQGP7F2NH
 ---
 
@@ -60,4 +61,4 @@ Sweden | 8 | [Microsoft Store PC chart](https://www.microsoft.com/sv-se/store/to
 
 ## Research and detection status
 
-This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.
+A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/whatsapp/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The Windows process and package path are scoped to the Store product; corroborate the AppX identity, version, hash, and current signer. The chart position is a popularity signal, not evidence of use on a particular endpoint.

@@ -606,3 +606,7 @@ spotify:
   status: not-found
   families: []
   scope_note: NVD returned a historic version-specific desktop entry but no maintained current-client CPE family; the Spotify Luigi project is excluded.
+whatsapp:
+  status: not-found
+  families: []
+  scope_note: Historical desktop version entries exist, but no current Store package family was verified; mobile and Business CPEs are excluded.

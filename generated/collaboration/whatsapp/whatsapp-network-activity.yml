@@ -1,0 +1,21 @@
+title: WhatsApp Process Network Activity
+id: 1eddc852-bb7f-5ddd-8a01-57c9bba695a4
+description: Finds network connections by Windows processes associated with WhatsApp;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://www.freefixer.com/library/file/WhatsApp.exe-253006/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \WhatsApp.exe
+  condition: selection

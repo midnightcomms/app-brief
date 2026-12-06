@@ -6,7 +6,7 @@ summary: Music, podcast, and audiobook streaming client with account-based playb
 vendor: Spotify AB
 website: https://www.spotify.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T14:43:27Z'
+updated_utc: '2026-12-06T14:49:15Z'
 chart_aliases:
 - source_type: windows
   source_id: 9NCBCSZSJRSB
@@ -75,7 +75,7 @@ recent_research:
 
 ## CPE and vulnerability identity
 
-NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Spotify). NVD returned only historical desktop CPE cpe:2.3:a:spotify:spotify:1.0.69.336:*:*:*:*:*:*:*, not a maintained family for current clients; Spotify Luigi is unrelated.
+NVD CPE: **No current product CPE mapped**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Spotify). NVD returned only historical desktop CPE cpe:2.3:a:spotify:spotify:1.0.69.336:*:*:*:*:*:*:*, not a maintained family for current clients; Spotify Luigi is unrelated.
 
 ## Application brief
 
@@ -120,7 +120,7 @@ Spotify use can be benign on a personal or approved endpoint. Check package iden
 
 ## CVEs published in the past six months
 
-**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-05 through 2026-12-05 UTC; checked 2026-12-05T22:59:43Z. This is not a claim of zero vulnerabilities.
+**NVD count: not established.** No current product CPE was mapped for a reliable product-specific count. The review window was 2026-06-05 through 2026-12-05 UTC; checked 2026-12-05T22:59:43Z. This is not a claim of zero vulnerabilities.
 
 ## Threat intelligence and security research
 

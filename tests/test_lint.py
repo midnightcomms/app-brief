@@ -155,6 +155,15 @@ class LintGateTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("duplicate or invalid product vulnerability record", result.stderr)
 
+    def test_cve_without_cpe_requires_product_specific_evidence(self):
+        path = self.root / "data" / "vulnerabilities" / "whatsapp.yml"
+        product = yaml.safe_load(path.read_text(encoding="utf-8"))
+        del product["cves"][0]["evidence_url"]
+        path.write_text(yaml.safe_dump(product), encoding="utf-8")
+        result = self.run_lint("--allow-fixture")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("product-mentioned CVE needs a product-specific evidence URL", result.stderr)
+
     def test_uncategorized_markdown_is_rejected(self):
         (self.root / "docs" / "uncategorized.md").write_text("# Untagged\n", encoding="utf-8")
         self.assertNotEqual(self.run_lint("--allow-fixture").returncode, 0)

@@ -25,6 +25,7 @@ def main() -> None:
             "window_start_utc": snapshot["window_start_utc"],
             "source": snapshot["source"],
             "cves": product["cves"],
+            "cve_basis": product.get("cve_basis", "cpe"),
         }
         cpe_section, cve_section = vulnerability_sections(meta)
         top_pattern = r"## CPE and vulnerability identity\n[\s\S]*?(?=\n## Application brief\n)"

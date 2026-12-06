@@ -1,0 +1,21 @@
+title: WhatsApp Application Process Presence
+id: a28e163c-5927-54cb-a919-3481960d0100
+description: Finds Windows processes associated with WhatsApp for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://www.freefixer.com/library/file/WhatsApp.exe-253006/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \WhatsApp.exe
+  condition: selection

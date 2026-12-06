@@ -93,6 +93,8 @@ def validate_profile(path: Path, meta: dict) -> None:
         raise ValueError(f"{path}: cpe needs an NVD CPE source")
     if not isinstance(cpe.get("scope_note"), str) or not cpe["scope_note"].strip():
         raise ValueError(f"{path}: cpe needs a scope note")
+    if cpe.get("historical_only", False) not in (True, False) or (cpe.get("historical_only") and cpe["status"] != "not-found"):
+        raise ValueError(f"{path}: historical-only CPE requires an unmapped current product")
     snapshot = meta.get("cve_snapshot")
     if not isinstance(snapshot, dict) or not isinstance(snapshot.get("cves"), list):
         raise ValueError(f"{path}: cve_snapshot with a CVE list is required")
@@ -109,8 +111,13 @@ def validate_profile(path: Path, meta: dict) -> None:
         raise ValueError(f"{path}: CVE snapshot window must cover six calendar months")
     if snapshot.get("source") != "https://services.nvd.nist.gov/rest/json/cves/2.0":
         raise ValueError(f"{path}: CVE snapshot needs NVD API provenance")
-    if cpe["status"] == "not-found" and snapshot["cves"]:
-        raise ValueError(f"{path}: CVEs need a matched product CPE")
+    cve_basis = snapshot.get("cve_basis", "cpe")
+    if cve_basis not in ("cpe", "product-mention"):
+        raise ValueError(f"{path}: invalid CVE evidence basis")
+    if cpe["status"] == "not-found" and snapshot["cves"] and cve_basis != "product-mention":
+        raise ValueError(f"{path}: CVEs need a matched product CPE or verified product mentions")
+    if cve_basis == "product-mention" and (cpe["status"] != "not-found" or not snapshot["cves"]):
+        raise ValueError(f"{path}: product-mention basis needs a CVE and no current CPE")
     seen_cves: set[str] = set()
     for item in snapshot["cves"]:
         if not isinstance(item, dict) or not CVSS_ID.fullmatch(str(item.get("id", ""))):
@@ -118,6 +125,9 @@ def validate_profile(path: Path, meta: dict) -> None:
         if item["id"] in seen_cves:
             raise ValueError(f"{path}: duplicate CVE ID")
         seen_cves.add(item["id"])
+        if cve_basis == "product-mention" and (not isinstance(item.get("evidence_url"), str)
+                                                or not item["evidence_url"].startswith("https://")):
+            raise ValueError(f"{path}: product-mentioned CVE needs a product-specific evidence URL")
         try:
             published = date.fromisoformat(item["published_utc"])
         except (KeyError, TypeError, ValueError) as exc:
@@ -270,7 +280,9 @@ def vulnerability_snapshot() -> dict:
     for path in sorted(VULNERABILITY_PROFILES.glob("*.yml")):
         slug = path.stem
         product = yaml.safe_load(path.read_text(encoding="utf-8"))
-        if slug in vulnerability_data["products"] or not isinstance(product, dict) or set(product) != {"cpe", "cves"}:
+        if (slug in vulnerability_data["products"] or not isinstance(product, dict)
+                or not {"cpe", "cves"} <= set(product)
+                or set(product) - {"cpe", "cves", "cve_basis"}):
             raise ValueError(f"{path}: duplicate or invalid product vulnerability record")
         vulnerability_data["products"][slug] = product
     return vulnerability_data
@@ -291,6 +303,7 @@ def profiles() -> list[tuple[dict, str]]:
             "window_start_utc": vulnerability_data.get("window_start_utc"),
             "source": vulnerability_data.get("source"),
             "cves": product_vulns.get("cves"),
+            "cve_basis": product_vulns.get("cve_basis", "cpe"),
         }
         validate_profile(path, meta)
         if meta["slug"] in seen_slugs:
@@ -717,7 +730,9 @@ def vulnerability_sections(meta: dict) -> tuple[str, str]:
         identifiers = ", ".join(f"`{item}`" for item in cpe["identifiers"])
         cpe_text = f"NVD CPE family: {identifiers}. [NVD CPE search]({source}). {cpe['scope_note']}"
     else:
-        cpe_text = f"NVD CPE: **No exact product CPE found**. [NVD CPE search]({source}). {cpe['scope_note']}"
+        disposition = ("No current product CPE mapped" if cpe.get("historical_only")
+                       else "No exact product CPE found")
+        cpe_text = f"NVD CPE: **{disposition}**. [NVD CPE search]({source}). {cpe['scope_note']}"
     cpe_section = f"## CPE and vulnerability identity\n\n{cpe_text}\n"
     cves = sorted(snapshot["cves"], key=lambda item: (item["published_utc"], item["id"]), reverse=True)
     cve_section = f"## CVEs published in the past six months\n\n{cve_intro(meta)}\n"
@@ -740,12 +755,20 @@ def cve_intro(meta: dict) -> str:
     snapshot = meta["cve_snapshot"]
     start = snapshot["window_start_utc"]
     checked = snapshot["checked_utc"]
+    if snapshot.get("cve_basis") == "product-mention":
+        return (f"**Verified NVD product mentions: at least {len(snapshot['cves'])}.** "
+                f"These CVEs were published from {start} through {checked[:10]} UTC and mention this product explicitly; "
+                f"checked {checked}. No current product CPE is mapped, so this is a minimum observed list, "
+                "not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.")
     if cpe["status"] == "matched":
         return (f"**NVD count for mapped CPE: {len(snapshot['cves'])}.** CVEs published from {start} through {checked[:10]} UTC "
                  f"and associated with the mapped CPE family; checked {checked}. "
                  "Check the CPE scope note above before applying this count to a specific product edition or endpoint. "
                  "The count can change as NVD records are enriched.")
-    return (f"**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. "
+    reason = ("No current product CPE was mapped for a reliable product-specific count."
+              if cpe.get("historical_only") else
+              "No exact product CPE was found for a reliable product-specific count.")
+    return (f"**NVD count: not established.** {reason} "
             f"The review window was {start} through {checked[:10]} UTC; checked {checked}. "
             "This is not a claim of zero vulnerabilities.")
 
@@ -784,7 +807,9 @@ def cve_panel(meta: dict) -> str:
                  'placeholder="CVE ID or description" autocomplete="off"></label>'
                  f'<label>Severity<select class="cve-filter"><option value="">All severities</option>{options}</select></label></div>'
                  '<p class="cve-result" role="status" aria-live="polite"></p>')
-    table = ('<div class="cve-table-wrap"><table class="cve-table"><caption class="visually-hidden">NVD CVEs for the mapped product CPE</caption>'
+    caption = ("Verified NVD CVEs mentioning this product" if meta["cve_snapshot"].get("cve_basis") == "product-mention"
+               else "NVD CVEs for the mapped product CPE")
+    table = (f'<div class="cve-table-wrap"><table class="cve-table"><caption class="visually-hidden">{caption}</caption>'
              '<colgroup><col class="cve-col-id"><col class="cve-col-date"><col><col class="cve-col-score"></colgroup>'
              '<thead><tr><th scope="col">CVE</th><th scope="col">Published UTC</th><th scope="col">What it was</th><th scope="col">CVSS score</th></tr></thead>'
              f'<tbody>{"".join(rows)}</tbody></table></div>')
