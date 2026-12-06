@@ -4,7 +4,7 @@ description: Finds Windows processes associated with RustDesk for application in
   and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://rustdesk.com/docs/en/client/
 falsepositives:

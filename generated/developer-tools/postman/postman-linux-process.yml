@@ -1,0 +1,21 @@
+title: Postman Linux Process Presence
+id: b28e5109-3f64-59eb-b2ad-215b7cb663ce
+description: Finds Linux processes associated with Postman; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.getpostman.Postman/blob/b3b7fb5e9fc61e0a9a64d453f9bb9fc4046f949e/com.getpostman.Postman.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /Postman
+  condition: selection

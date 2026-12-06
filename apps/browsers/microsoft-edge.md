@@ -5,8 +5,8 @@ category: browsers
 summary: Microsoft browser with managed profiles, extensions, synchronization, and enterprise policy controls.
 vendor: Microsoft
 website: https://www.microsoft.com/edge
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T14:18:22Z'
 supported_os:
 - name: Windows
   scope: Desktop browser; feature and version support follow the linked vendor requirements.
@@ -34,6 +34,18 @@ indicators:
     source: https://learn.microsoft.com/en-us/troubleshoot/microsoft-edge/performance/edge-crashes-fails-to-launch
   domains: []
   certificates: []
+platform_indicators:
+  Linux:
+    processes:
+    - value: msedge
+      role: Edge executable observed in the Flathub package
+      source: https://github.com/flatpak/flatpak/issues/5443
+      source_party: third-party
+    paths:
+    - value: /app/extra/msedge
+      role: Edge executable path observed for the Flathub package
+      source: https://github.com/flatpak/flatpak/issues/5443
+      source_party: third-party
 recent_research:
 - title: 'Chromium CVE-2026-113271: Use after free'
   url: https://msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2026-113271
@@ -54,6 +66,8 @@ NVD CPE family: `cpe:2.3:a:microsoft:edge_chromium:*:*:*:*:*:*:*:*`. [NVD CPE se
 ## Endpoint footprint
 
 The linked technical source identifies `msedge.exe` on Windows. [Review the source](https://learn.microsoft.com/en-us/troubleshoot/microsoft-edge/performance/edge-crashes-fails-to-launch) alongside the observed file hash and signer. The documented Windows directory is `C:\Program Files (x86)\Microsoft\Edge\Application\`. A custom or versioned installation may differ. The generated searches are presence leads; a filename can be copied or renamed.
+
+The [stable Flathub manifest](https://github.com/flathub/com.microsoft.Edge/blob/dac189abaa355c99b7acb6d81574b529933dfad0/com.microsoft.Edge.yaml) (Third party) identifies the `com.microsoft.Edge` package and `edge` launcher; its [extra-data script](https://github.com/flathub/com.microsoft.Edge/blob/dac189abaa355c99b7acb6d81574b529933dfad0/apply_extra.sh) extracts the Edge DEB into the sandbox. A [Flatpak user report](https://github.com/flatpak/flatpak/issues/5443) observes `msedge` at `/app/extra/msedge`. Distinguish the launcher from the executable and confirm the app ID and version.
 
 ## Network telemetry
 

@@ -1,0 +1,21 @@
+title: AnyDesk Linux Process Presence
+id: 23679f3e-3614-59cb-9445-4ac3e5ff2f0d
+description: Finds Linux processes associated with AnyDesk; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.anydesk.Anydesk/blob/5a33f9af9dc39142c1975d54b258dd77f31b0b05/com.anydesk.Anydesk.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /anydesk
+  condition: selection

@@ -49,3 +49,33 @@ links:
     identity_source: https://flathub.org/apps/org.videolan.VLC
     reviewed_utc: '2026-12-06T14:14:29Z'
     scope_note: Flathub lists this product as VLC while the existing brief uses VLC media player; the Linux executable path is package-specific, so corroborate the Flatpak app ID.
+  - source_type: linux
+    source_id: com.rustdesk.RustDesk
+    brief_slug: rustdesk
+    identity_source: https://flathub.org/apps/com.rustdesk.RustDesk
+    reviewed_utc: '2026-12-06T14:18:22Z'
+    scope_note: The process and path are from the RustDesk Flathub package; corroborate the Flatpak app ID and installation scope.
+  - source_type: linux
+    source_id: com.microsoft.Edge
+    brief_slug: microsoft-edge
+    identity_source: https://flathub.org/apps/com.microsoft.Edge
+    reviewed_utc: '2026-12-06T14:18:22Z'
+    scope_note: The Linux executable path is specific to the stable Flathub Edge package; corroborate the Flatpak app ID and version.
+  - source_type: linux
+    source_id: org.signal.Signal
+    brief_slug: signal-desktop
+    identity_source: https://flathub.org/apps/org.signal.Signal
+    reviewed_utc: '2026-12-06T14:18:22Z'
+    scope_note: The process and path are from the Signal Desktop Flathub launcher; corroborate the Flatpak app ID and version.
+  - source_type: linux
+    source_id: com.anydesk.Anydesk
+    brief_slug: anydesk
+    identity_source: https://flathub.org/apps/com.anydesk.Anydesk
+    reviewed_utc: '2026-12-06T14:18:22Z'
+    scope_note: The process and path are from the AnyDesk Flathub package; corroborate the Flatpak app ID and deployment role.
+  - source_type: linux
+    source_id: com.getpostman.Postman
+    brief_slug: postman
+    identity_source: https://flathub.org/apps/com.getpostman.Postman
+    reviewed_utc: '2026-12-06T14:18:22Z'
+    scope_note: The process and path are from the Postman Flathub launcher; corroborate the Flatpak app ID and version.

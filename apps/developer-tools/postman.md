@@ -5,8 +5,8 @@ category: developer-tools
 summary: API client for creating requests, collections, environments, and automated tests.
 vendor: Postman
 website: https://www.postman.com/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T14:18:22Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
@@ -25,6 +25,18 @@ indicators:
   paths: []
   domains: []
   certificates: []
+platform_indicators:
+  Linux:
+    processes:
+    - value: Postman
+      role: Postman executable invoked by the Flathub launcher
+      source: https://github.com/flathub/com.getpostman.Postman/blob/b3b7fb5e9fc61e0a9a64d453f9bb9fc4046f949e/com.getpostman.Postman.yaml
+      source_party: third-party
+    paths:
+    - value: /app/extra/Postman/Postman
+      role: Postman executable path invoked by the Flathub launcher
+      source: https://github.com/flathub/com.getpostman.Postman/blob/b3b7fb5e9fc61e0a9a64d453f9bb9fc4046f949e/com.getpostman.Postman.yaml
+      source_party: third-party
 recent_research: []
 ---
 
@@ -41,6 +53,8 @@ NVD CPE family: `cpe:2.3:a:postman:postman:*:*:*:*:*:*:*:*`. [NVD CPE search](ht
 ## Endpoint footprint
 
 The community package manifest identifies `Postman.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/postman.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+The [Flathub manifest](https://github.com/flathub/com.getpostman.Postman/blob/b3b7fb5e9fc61e0a9a64d453f9bb9fc4046f949e/com.getpostman.Postman.yaml) (Third party) extracts Postman's vendor archive into `/app/extra/Postman` and installs a wrapper that launches `/app/extra/Postman/Postman`. This gives the `Postman` process and path for `com.getpostman.Postman`; corroborate the package ID and version.
 
 ## Network telemetry
 

@@ -5,8 +5,8 @@ category: remote-access
 summary: Open-source remote desktop client that can use public or self-hosted rendezvous and relay servers.
 vendor: RustDesk
 website: https://rustdesk.com/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T14:18:22Z'
 supported_os:
 - name: Windows
   scope: Remote client and host; feature and version support follow the linked vendor requirements.
@@ -34,6 +34,18 @@ indicators:
     source: https://rustdesk.com/docs/en/client/
   domains: []
   certificates: []
+platform_indicators:
+  Linux:
+    processes:
+    - value: rustdesk
+      role: RustDesk process installed by the Flathub manifest
+      source: https://github.com/flathub/com.rustdesk.RustDesk/blob/714a31711f30f234c1702739d731194ef8c97828/com.rustdesk.RustDesk.json
+      source_party: third-party
+    paths:
+    - value: /app/share/rustdesk/rustdesk
+      role: RustDesk executable target of the Flathub launcher symlink
+      source: https://github.com/flathub/com.rustdesk.RustDesk/blob/714a31711f30f234c1702739d731194ef8c97828/com.rustdesk.RustDesk.json
+      source_party: third-party
 recent_research:
 - title: RustDesk - FileTransfer Session Authorization Scope Bypass
   url: https://www.vulncheck.com/advisories/rustdesk-filetransfer-session-authorization-scope-bypass
@@ -55,6 +67,8 @@ NVD CPE family: `cpe:2.3:a:rustdesk:rustdesk:*:*:*:*:*:*:*:*`. [NVD CPE search](
 ## Endpoint footprint
 
 The linked technical source identifies `rustdesk.exe` on Windows. [Review the source](https://rustdesk.com/docs/en/client/) alongside the observed file hash and signer. The documented Windows directory is `C:\Program Files\RustDesk\`. A custom or versioned installation may differ. The generated searches are presence leads; a filename can be copied or renamed.
+
+The [Flathub manifest](https://github.com/flathub/com.rustdesk.RustDesk/blob/714a31711f30f234c1702739d731194ef8c97828/com.rustdesk.RustDesk.json) (Third party) installs the RustDesk DEB, places its files under `/app`, and links `/app/bin/rustdesk` to `/app/share/rustdesk/rustdesk`. The Linux process indicator is `rustdesk`; the target path is specific to this Flatpak. Correlate with `com.rustdesk.RustDesk` before attributing a host installation.
 
 ## Network telemetry
 

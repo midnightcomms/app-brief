@@ -3,7 +3,7 @@ id: d3a2b0fe-ebfc-5a48-a673-81d4f2f9be68
 description: Finds RustDesk process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://rustdesk.com/docs/en/client/
 falsepositives:

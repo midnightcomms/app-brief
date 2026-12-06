@@ -1,0 +1,21 @@
+title: Signal Desktop Linux Process Presence
+id: dc9a66c7-b9f4-5b14-aa62-4f93cbbdfc99
+description: Finds Linux processes associated with Signal Desktop; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.signal.Signal/blob/d3b3181c914ae1c23612ddb85af1f3c93fe8acc8/signal-desktop.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /signal-desktop
+  condition: selection

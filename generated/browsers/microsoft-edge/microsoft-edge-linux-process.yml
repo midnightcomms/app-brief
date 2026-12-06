@@ -1,0 +1,21 @@
+title: Microsoft Edge Linux Process Presence
+id: 10ebea23-4816-568d-9f8b-e7e82a51a6b2
+description: Finds Linux processes associated with Microsoft Edge; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flatpak/flatpak/issues/5443
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /msedge
+  condition: selection

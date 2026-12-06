@@ -1,0 +1,21 @@
+title: RustDesk Linux Process Presence
+id: bfbaa000-031e-51b6-b5a2-54dd294cafee
+description: Finds Linux processes associated with RustDesk; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.rustdesk.RustDesk/blob/714a31711f30f234c1702739d731194ef8c97828/com.rustdesk.RustDesk.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /rustdesk
+  condition: selection

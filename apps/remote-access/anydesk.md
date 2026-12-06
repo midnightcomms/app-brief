@@ -7,7 +7,7 @@ summary: Remote desktop and support software for interactive sessions and unatte
 vendor: AnyDesk
 website: https://anydesk.com/
 updated: '2026-12-06'
-updated_utc: '2026-12-06T02:20:00Z'
+updated_utc: '2026-12-06T14:18:22Z'
 supported_os:
 - name: Windows
   scope: Remote-access client and host; feature and version support follow the linked
@@ -49,6 +49,18 @@ indicators:
     valid_to: '2026-02-12'
     source: https://lolrmm.io/api/rmm_tools.json
     source_party: third-party
+platform_indicators:
+  Linux:
+    processes:
+    - value: anydesk
+      role: AnyDesk executable invoked by the Flathub launcher
+      source: https://github.com/flathub/com.anydesk.Anydesk/blob/5a33f9af9dc39142c1975d54b258dd77f31b0b05/com.anydesk.Anydesk.json
+      source_party: third-party
+    paths:
+    - value: /app/extra/anydesk
+      role: AnyDesk executable path invoked by the Flathub launcher
+      source: https://github.com/flathub/com.anydesk.Anydesk/blob/5a33f9af9dc39142c1975d54b258dd77f31b0b05/com.anydesk.Anydesk.json
+      source_party: third-party
 recent_research:
 - title: 'AnyDesk Security Advisory: Remote Code Execution in AnyDesk Linux Client'
   url: https://trust.anydesk.com/faq
@@ -76,6 +88,8 @@ NVD CPE family: `cpe:2.3:a:anydesk:anydesk:*:*:*:*:*:*:*:*`. [NVD CPE search](ht
 ## Endpoint footprint
 
 The community package manifest identifies `AnyDesk.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/anydesk.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+The [Flathub manifest](https://github.com/flathub/com.anydesk.Anydesk/blob/5a33f9af9dc39142c1975d54b258dd77f31b0b05/com.anydesk.Anydesk.json) (Third party) creates `/app/bin/anydesk` as a wrapper that executes `/app/extra/anydesk` from the vendor archive. This identifies the in-sandbox `anydesk` process path for `com.anydesk.Anydesk`; check the app ID and deployment role before attribution.
 
 ## Network telemetry
 

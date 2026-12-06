@@ -3,7 +3,7 @@ id: 44079717-7ae9-5e1b-ad14-849702822e32
 description: Finds Microsoft Edge process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://learn.microsoft.com/en-us/troubleshoot/microsoft-edge/performance/edge-crashes-fails-to-launch
 falsepositives:

@@ -5,8 +5,8 @@ category: collaboration
 summary: End-to-end encrypted messaging client linked to a Signal mobile account.
 vendor: Signal
 website: https://signal.org/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T14:18:22Z'
 supported_os:
 - name: Windows
   scope: Linked desktop client; feature and version support follow the linked vendor requirements.
@@ -31,6 +31,18 @@ indicators:
   paths: []
   domains: []
   certificates: []
+platform_indicators:
+  Linux:
+    processes:
+    - value: signal-desktop
+      role: Signal executable invoked by the Flathub launcher
+      source: https://github.com/flathub/org.signal.Signal/blob/d3b3181c914ae1c23612ddb85af1f3c93fe8acc8/signal-desktop.sh
+      source_party: third-party
+    paths:
+    - value: /app/Signal/signal-desktop
+      role: Signal executable path invoked by the Flathub launcher
+      source: https://github.com/flathub/org.signal.Signal/blob/d3b3181c914ae1c23612ddb85af1f3c93fe8acc8/signal-desktop.sh
+      source_party: third-party
 recent_research: []
 ---
 
@@ -47,6 +59,8 @@ NVD CPE family: `cpe:2.3:a:signal:signal-desktop:*:*:*:*:*:*:*:*`. [NVD CPE sear
 ## Endpoint footprint
 
 The community package manifest identifies `Signal.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/signal.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+The [Flathub manifest](https://github.com/flathub/org.signal.Signal/blob/d3b3181c914ae1c23612ddb85af1f3c93fe8acc8/org.signal.Signal.yaml) (Third party) installs Signal Desktop's DEB and a wrapper. The [wrapper](https://github.com/flathub/org.signal.Signal/blob/d3b3181c914ae1c23612ddb85af1f3c93fe8acc8/signal-desktop.sh) invokes `signal-desktop` at `/app/Signal/signal-desktop` through Zypak. This is an in-sandbox path for `org.signal.Signal`; correlate it with the Flatpak app ID.
 
 ## Network telemetry
 
