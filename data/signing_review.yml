@@ -622,3 +622,53 @@ products:
     reviewed_utc: '2026-12-06T19:30:42Z'
     scope: Reviewed Linux Flatpak app.xemu.xemu; no product-specific certificate subject or fingerprint
       was verified.
+  fedora-media-writer:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:54:41Z'
+    scope: Reviewed Linux Flatpak org.fedoraproject.MediaWriter; no product-specific certificate
+      subject or fingerprint was verified.
+  bambu-studio:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:54:41Z'
+    scope: Reviewed Linux Flatpak com.bambulab.BambuStudio; no product-specific certificate subject
+      or fingerprint was verified.
+  whatsie:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:54:41Z'
+    scope: Reviewed Linux Flatpak com.ktechpit.whatsie; no product-specific certificate subject
+      or fingerprint was verified.
+  keepassxc:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:54:41Z'
+    scope: Reviewed Linux Flatpak org.keepassxc.KeePassXC; no product-specific certificate subject
+      or fingerprint was verified.
+  tor-browser-launcher:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:54:41Z'
+    scope: Reviewed Linux Flatpak org.torproject.torbrowser-launcher; no product-specific certificate
+      subject or fingerprint was verified.
+  peazip:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:54:41Z'
+    scope: Reviewed Linux Flatpak io.github.peazip.PeaZip; no product-specific certificate subject
+      or fingerprint was verified.
+  primehack:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:54:41Z'
+    scope: Reviewed Linux Flatpak io.github.shiiion.primehack; no product-specific certificate subject
+      or fingerprint was verified.
+  scummvm:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:54:41Z'
+    scope: Reviewed Linux Flatpak org.scummvm.ScummVM; no product-specific certificate subject or
+      fingerprint was verified.
+  orcaslicer:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:54:41Z'
+    scope: Reviewed Linux Flatpak com.orcaslicer.OrcaSlicer; no product-specific certificate subject
+      or fingerprint was verified.
+  moonlight:
+    status: not-established
+    reviewed_utc: '2026-12-06T19:54:41Z'
+    scope: Reviewed Linux Flatpak com.moonlight_stream.Moonlight; no product-specific certificate
+      subject or fingerprint was verified.

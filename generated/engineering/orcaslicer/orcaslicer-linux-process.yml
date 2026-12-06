@@ -1,0 +1,21 @@
+title: OrcaSlicer Linux Process Presence
+id: b28728d9-e9b5-55c8-acd0-9919be1de005
+description: Finds Linux processes associated with OrcaSlicer; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/OrcaSlicer/OrcaSlicer/blob/40c05129f566f3aef354ef4f9a6b3761fc678365/scripts/flatpak/entrypoint
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /orca-slicer
+  condition: selection

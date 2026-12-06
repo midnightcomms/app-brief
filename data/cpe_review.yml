@@ -651,16 +651,19 @@ sober:
     Roblox client and unrelated sober-named products are excluded.
 spotify:
   status: not-found
+  historical_only: true
   families: []
   scope_note: NVD returned a historic version-specific desktop entry but no maintained
     current-client CPE family; the Spotify Luigi project is excluded.
 whatsapp:
   status: not-found
+  historical_only: true
   families: []
   scope_note: Historical desktop version entries exist, but no current Store package
     family was verified; mobile and Business CPEs are excluded.
 bottles:
   status: not-found
+  historical_only: true
   families: []
   scope_note: NVD has historical versions 50 through 51.6; no current 67.x CPE was
     verified for the Flathub release, and Wine and hosted software are excluded.
@@ -929,3 +932,76 @@ xemu:
   scope_note: No exact current NVD CPE was returned for the reviewed xemu product search; similar
     names and dependencies are excluded.
   search_term: xemu
+fedora-media-writer:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Fedora Media Writer product
+    search; similar names and dependencies are excluded.
+  search_term: Fedora Media Writer
+bambu-studio:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Bambu Studio product search;
+    similar names and dependencies are excluded.
+  search_term: Bambu Studio
+whatsie:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Whatsie product search; similar
+    names and dependencies are excluded.
+  search_term: Whatsie
+keepassxc:
+  status: matched
+  families:
+  - a:keepassxc:keepassxc
+  scope_note: NVD has the product family a:keepassxc:keepassxc; match affected versions to the
+    installed Flathub build. Use a:keepassxc:keepassxc for the desktop product, excluding the
+    separate keepassxc-browser extension family. NVD CPE mappings omit recent product-mentioned
+    CVEs; use exact product and version scope.
+  search_term: KeePassXC
+tor-browser-launcher:
+  status: matched
+  families:
+  - a:tor_browser_launcher_project:tor_browser_launcher
+  scope_note: NVD has the product family a:tor_browser_launcher_project:tor_browser_launcher;
+    match affected versions to the installed Flathub build. Use a:tor_browser_launcher_project:tor_browser_launcher
+    only. Tor Browser and Tor itself are different products.
+  search_term: Tor Browser Launcher
+peazip:
+  status: matched
+  families:
+  - a:peazip_project:peazip
+  - a:peazip:peazip
+  scope_note: NVD has the product family a:peazip_project:peazip, a:peazip:peazip; match affected
+    versions to the installed Flathub build. NVD lists a:peazip_project:peazip and a:peazip:peazip.
+    Recent records name PeaZip directly but lack these CPE links; maintain OS and version scope
+    on each row.
+  search_term: PeaZip
+primehack:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed PrimeHack product search;
+    similar names and dependencies are excluded.
+  search_term: PrimeHack
+scummvm:
+  status: matched
+  families:
+  - a:scummvm:scummvm
+  scope_note: NVD has the product family a:scummvm:scummvm; match affected versions to the installed
+    Flathub build.
+  search_term: ScummVM
+orcaslicer:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed OrcaSlicer product search;
+    similar names and dependencies are excluded.
+  search_term: OrcaSlicer
+moonlight:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Moonlight product search;
+    similar names and dependencies are excluded. NVD returned only historical cpe:2.3:a:moonlight-stream:moonlight_qt\/pc:5.0.0:*:*:*:*:*:*:*;
+    no current 6.x CPE family was established. The current client CVE is separately verified by
+    product-name match and first-party advisory.
+  search_term: Moonlight Qt
+  historical_only: true

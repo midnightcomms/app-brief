@@ -1,0 +1,75 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:peazip_project:peazip:*:*:*:*:*:*:*:*
+  - cpe:2.3:a:peazip:peazip:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=PeaZip
+  scope_note: NVD has the product family a:peazip_project:peazip, a:peazip:peazip; match affected
+    versions to the installed Flathub build. NVD lists a:peazip_project:peazip and a:peazip:peazip.
+    Recent records name PeaZip directly but lack these CPE links; maintain OS and version scope
+    on each row.
+cves:
+- id: CVE-2026-140025
+  published_utc: '2026-11-30'
+  summary: 'Windows PeaZip 10.5.0 before 11.3.0: an archive entry with a trailing dot or space
+    can bypass active-content confirmation; not applicable to the reviewed Linux 11.5.0 Flatpak.'
+  score: 4.6
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-140025
+  basis: NVD API direct CVE ID; PeaZip named in description and affected data, not mapped by current
+    CPE query.
+  scope_note: Windows only; PeaZip 10.5.0 before 11.3.0. Not applicable to reviewed Linux Flatpak
+    11.5.0.
+- id: CVE-2026-104024
+  published_utc: '2026-10-15'
+  summary: 'Windows PeaZip 10.5.0 through 11.2.0: an incomplete dangerous-extension list lets
+    archive entries open executable content without the expected prompt; not applicable to the
+    reviewed Linux 11.5.0 Flatpak.'
+  score: 4.6
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-104024
+  basis: NVD API direct CVE ID; PeaZip named in description and affected data, not mapped by current
+    CPE query.
+  scope_note: Windows only; PeaZip 10.5.0 through 11.2.0. Not applicable to reviewed Linux Flatpak
+    11.5.0.
+- id: CVE-2026-104025
+  published_utc: '2026-10-15'
+  summary: 'Windows PeaZip through 11.2.0: archive preview path traversal can launch an existing
+    local program without warning; not applicable to the reviewed Linux 11.5.0 Flatpak.'
+  score: 8.4
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-104025
+  basis: NVD API direct CVE ID; PeaZip named in description and affected data, not mapped by current
+    CPE query.
+  scope_note: Windows only; PeaZip 11.2.0 and earlier. Not applicable to reviewed Linux Flatpak
+    11.5.0.
+- id: CVE-2026-102514
+  published_utc: '2026-10-01'
+  summary: 'Cross-platform PeaZip through 11.2.0: first-party PEA extractor can write beyond fixed
+    buffers while opening a crafted .pea archive; reviewed Linux Flatpak is 11.5.0.'
+  score: 8.4
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-102514
+  basis: NVD API direct CVE ID and CNA research; PeaZip and bundled pea helper named, not mapped
+    by current CPE query.
+  scope_note: Cross-platform, including Linux; PeaZip 11.2.0 and earlier. Reviewed Flatpak packages
+    11.5.0.
+- id: CVE-2026-105050
+  published_utc: '2026-10-02'
+  summary: 'PeaZip before 11.3.0 with a non-default setting: a crafted archive filename can cause
+    OS command injection; OS scope is unconfirmed and reviewed Flatpak is 11.5.0.'
+  score: 7.1
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-105050
+  basis: NVD API direct CVE ID; PeaZip named in description and affected data, not mapped by current
+    CPE query.
+  scope_note: PeaZip before 11.3.0; non-default configuration required. OS scope not established
+    by the NVD record. Reviewed Flatpak packages 11.5.0.
+checked_utc: '2026-12-06T19:54:41Z'
+window_start_utc: '2026-06-06'
+cve_basis: product-mention

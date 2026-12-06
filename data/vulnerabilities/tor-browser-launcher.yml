@@ -1,0 +1,11 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:tor_browser_launcher_project:tor_browser_launcher:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Tor+Browser+Launcher
+  scope_note: NVD has the product family a:tor_browser_launcher_project:tor_browser_launcher;
+    match affected versions to the installed Flathub build. Use a:tor_browser_launcher_project:tor_browser_launcher
+    only. Tor Browser and Tor itself are different products.
+cves: []
+checked_utc: '2026-12-06T19:54:41Z'
+window_start_utc: '2026-06-06'

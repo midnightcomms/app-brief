@@ -1,0 +1,21 @@
+title: Moonlight Linux Process Presence
+id: 83408528-d4d1-50fe-98b4-a0aece976325
+description: Finds Linux processes associated with Moonlight; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.moonlight_stream.Moonlight/blob/master/com.moonlight_stream.Moonlight.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /moonlight
+  condition: selection

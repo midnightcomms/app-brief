@@ -1,0 +1,21 @@
+title: Whatsie Linux Process Presence
+id: 2a5d6c34-5641-5692-947f-c048d7fceb8d
+description: Finds Linux processes associated with Whatsie; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.ktechpit.whatsie/blob/master/com.ktechpit.whatsie.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /whatsie
+  condition: selection

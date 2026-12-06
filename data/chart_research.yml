@@ -500,3 +500,73 @@ links:
   reviewed_utc: '2026-12-06T19:30:42Z'
   scope_note: The process and executable path are scoped to the reviewed Flathub package app.xemu.xemu;
     verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.fedoraproject.MediaWriter
+  brief_slug: fedora-media-writer
+  identity_source: https://flathub.org/apps/org.fedoraproject.MediaWriter
+  reviewed_utc: '2026-12-06T19:54:41Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.fedoraproject.MediaWriter;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.bambulab.BambuStudio
+  brief_slug: bambu-studio
+  identity_source: https://flathub.org/apps/com.bambulab.BambuStudio
+  reviewed_utc: '2026-12-06T19:54:41Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.bambulab.BambuStudio;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.ktechpit.whatsie
+  brief_slug: whatsie
+  identity_source: https://flathub.org/apps/com.ktechpit.whatsie
+  reviewed_utc: '2026-12-06T19:54:41Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.ktechpit.whatsie;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.keepassxc.KeePassXC
+  brief_slug: keepassxc
+  identity_source: https://flathub.org/apps/org.keepassxc.KeePassXC
+  reviewed_utc: '2026-12-06T19:54:41Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.keepassxc.KeePassXC;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.torproject.torbrowser-launcher
+  brief_slug: tor-browser-launcher
+  identity_source: https://flathub.org/apps/org.torproject.torbrowser-launcher
+  reviewed_utc: '2026-12-06T19:54:41Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.torproject.torbrowser-launcher;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: io.github.peazip.PeaZip
+  brief_slug: peazip
+  identity_source: https://flathub.org/apps/io.github.peazip.PeaZip
+  reviewed_utc: '2026-12-06T19:54:41Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package io.github.peazip.PeaZip;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: io.github.shiiion.primehack
+  brief_slug: primehack
+  identity_source: https://flathub.org/apps/io.github.shiiion.primehack
+  reviewed_utc: '2026-12-06T19:54:41Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package io.github.shiiion.primehack;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.scummvm.ScummVM
+  brief_slug: scummvm
+  identity_source: https://flathub.org/apps/org.scummvm.ScummVM
+  reviewed_utc: '2026-12-06T19:54:41Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.scummvm.ScummVM;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.orcaslicer.OrcaSlicer
+  brief_slug: orcaslicer
+  identity_source: https://flathub.org/apps/com.orcaslicer.OrcaSlicer
+  reviewed_utc: '2026-12-06T19:54:41Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.orcaslicer.OrcaSlicer;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.moonlight_stream.Moonlight
+  brief_slug: moonlight
+  identity_source: https://flathub.org/apps/com.moonlight_stream.Moonlight
+  reviewed_utc: '2026-12-06T19:54:41Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.moonlight_stream.Moonlight;
+    verify the installed revision and Flatpak app ID.

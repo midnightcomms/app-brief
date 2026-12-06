@@ -1,0 +1,24 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Moonlight+Qt
+  scope_note: No exact current NVD CPE was returned for the reviewed Moonlight product search;
+    similar names and dependencies are excluded. NVD returned only historical cpe:2.3:a:moonlight-stream:moonlight_qt\/pc:5.0.0:*:*:*:*:*:*:*;
+    no current 6.x CPE family was established. The current client CVE is separately verified by
+    product-name match and first-party advisory.
+  historical_only: true
+cves:
+- id: CVE-2026-41210
+  published_utc: '2026-10-12'
+  summary: Moonlight Qt 6.1.0 and earlier can suffer an out-of-bounds heap write when a malicious
+    streaming host sends crafted H.264 SPS data during a victim-initiated session; a reliable
+    client crash is demonstrated, but code execution is not established. Fixed in 6.2.0.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41210
+  scope_note: Product-name match and first-party GHSA-5rvh-v25g-vrgv; NVD legacy Moonlight Qt/PC
+    5.0.0 CPE is not the basis for this current-version finding.
+checked_utc: '2026-12-06T19:54:41Z'
+window_start_utc: '2026-06-06'
+cve_basis: product-mention

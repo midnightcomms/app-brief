@@ -1,0 +1,34 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:keepassxc:keepassxc:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=KeePassXC
+  scope_note: NVD has the product family a:keepassxc:keepassxc; match affected versions to the
+    installed Flathub build. Use a:keepassxc:keepassxc for the desktop product, excluding the
+    separate keepassxc-browser extension family. NVD CPE mappings omit recent product-mentioned
+    CVEs; use exact product and version scope.
+cves:
+- id: CVE-2026-69150
+  published_utc: '2026-10-13'
+  summary: 'KeePassXC before 2.8.0-beta1: crafted legacy KDB import can cause a use-after-free
+    and controlled write; fixed in the reviewed 2.8.0 Flatpak.'
+  score: 4.3
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-69150
+  basis: NVD API direct CVE ID; KeePassXC product named in description and affected data.
+  scope_note: Earlier KeePassXC versions; fixed in 2.8.0-beta1 and in reviewed 2.8.0 Flatpak.
+- id: CVE-2026-118673
+  published_utc: '2026-10-29'
+  summary: 'KeePassXC 2.3.0 before 2.8.0: browser integration can write beyond a fixed encryption
+    buffer for a large authorized response; fixed in the reviewed 2.8.0 Flatpak.'
+  score: 4.1
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-118673
+  basis: NVD API direct CVE ID; KeePassXC product named in description and affected data.
+  scope_note: Versions 2.3.0 before 2.8.0; requires a browser-protocol client with a valid database
+    association and unlocked database. Fixed in reviewed 2.8.0 Flatpak.
+checked_utc: '2026-12-06T19:54:41Z'
+window_start_utc: '2026-06-06'
+cve_basis: product-mention

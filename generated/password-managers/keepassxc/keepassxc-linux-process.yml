@@ -1,0 +1,25 @@
+title: KeePassXC Linux Process Presence
+id: 048e4d7f-5f7e-578f-80a1-a44f440a7a5d
+description: Finds Linux processes associated with KeePassXC; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://raw.githubusercontent.com/keepassxreboot/keepassxc/1c2f23ef5914c0f442a00533def1689857afb5a7/src/CMakeLists.txt
+- https://raw.githubusercontent.com/keepassxreboot/keepassxc/1c2f23ef5914c0f442a00533def1689857afb5a7/src/cli/CMakeLists.txt
+- https://raw.githubusercontent.com/keepassxreboot/keepassxc/1c2f23ef5914c0f442a00533def1689857afb5a7/src/proxy/CMakeLists.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /keepassxc
+    - /keepassxc-cli
+    - /keepassxc-proxy
+  condition: selection

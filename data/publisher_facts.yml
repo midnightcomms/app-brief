@@ -306,3 +306,69 @@ xemu project:
   source: https://api.github.com/repos/xemu-project/xemu
   source_party: third-party
   fact_scope: project
+Fedora Project:
+  year: 2003
+  country: United States
+  source: https://www.redhat.com/en/open-source/articles/fedora-project-open-source-evolved
+  source_party: first-party
+  fact_scope: project
+  country_source: https://www.redhat.com/en/about/press-releases/press-fedora
+  country_source_party: first-party
+Bambu Lab:
+  year: 2020
+  country: China
+  source: https://cdn1.bambulab.com/trust-center/file/Security-White-Paper%28en%29.pdf
+  source_party: first-party
+  fact_scope: organization
+Keshav Bhatt:
+  year: 2021
+  country: India
+  source: https://api.github.com/repos/keshavbhatt/whatsie
+  source_party: third-party
+  fact_scope: project
+  country_source: https://www.ktechpit.com/USS/public/terms.php
+  country_source_party: first-party
+KeePassXC Team:
+  year: 2016
+  country: Not established
+  source: https://api.github.com/repos/keepassxreboot/keepassxc
+  source_party: third-party
+  fact_scope: project
+The Tor Project, Inc.:
+  year: 2006
+  country: United States
+  source: https://www.torproject.org/about/cy-pres/
+  source_party: first-party
+  fact_scope: organization
+Giorgio Tani:
+  year: 2006
+  country: Italy
+  source: https://giorgio-tani-software.medium.com/peazips-git-sources-repository-72269bf56234
+  source_party: first-party
+  fact_scope: project
+  country_source: https://peazip.github.io/peazip-tos-privacy.html
+  country_source_party: first-party
+PrimeHack Contributors:
+  year: 2017
+  country: Not established
+  source: https://api.github.com/repos/shiiion/dolphin
+  source_party: third-party
+  fact_scope: project
+The ScummVM Team:
+  year: 2001
+  country: Not established
+  source: https://www.scummvm.org/news/archive/
+  source_party: first-party
+  fact_scope: project
+OrcaSlicer Contributors:
+  year: 2022
+  country: Not established
+  source: https://api.github.com/repos/OrcaSlicer/OrcaSlicer
+  source_party: third-party
+  fact_scope: project
+Moonlight Game Streaming Team:
+  year: 2013
+  country: United States
+  source: https://moonlight-stream.org/
+  source_party: first-party
+  fact_scope: project

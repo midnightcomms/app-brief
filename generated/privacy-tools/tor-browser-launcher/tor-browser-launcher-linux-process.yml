@@ -1,0 +1,24 @@
+title: Tor Browser Launcher Linux Process Presence
+id: ea49a434-127c-5c50-a9bf-693b158b88a7
+description: Finds Linux processes associated with Tor Browser Launcher; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.torproject.torbrowser-launcher/blob/master/org.torproject.torbrowser-launcher.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /torbrowser-launcher
+  selection_launcher:
+    CommandLine|contains:
+    - /app/bin/torbrowser-launcher
+  condition: selection or selection_launcher

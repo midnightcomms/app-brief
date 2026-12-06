@@ -96,6 +96,8 @@ def main() -> None:
             raise ValueError(f"{slug}: selected CPE family not verified in NVD search")
         if review["status"] == "not-found" and selected:
             raise ValueError(f"{slug}: no-match review cannot have CPE families")
+        if review.get("historical_only", False) not in (True, False) or (review.get("historical_only") and review["status"] != "not-found"):
+            raise ValueError(f"{slug}: historical-only review requires no current CPE family")
         if not review.get("scope_note"):
             raise ValueError(f"{slug}: scope note is required")
         identifiers = ["cpe:2.3:" + name + ":*:*:*:*:*:*:*:*" for name in selected]
@@ -103,6 +105,8 @@ def main() -> None:
         source = "https://services.nvd.nist.gov/rest/json/cpes/2.0?" + urlencode({"keywordSearch": search_term})
         results[slug] = {"cpe": {"status": review["status"], "identifiers": identifiers,
                                  "source": source, "scope_note": review["scope_note"]}, "cves": []}
+        if review.get("historical_only"):
+            results[slug]["cpe"]["historical_only"] = True
         for name in selected:
             by_family.setdefault(name, set()).add(slug)
     cve_files = sorted((args.snapshot_dir / "cves").glob("*.json"))

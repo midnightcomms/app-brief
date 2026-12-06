@@ -1,0 +1,21 @@
+title: Bambu Studio Linux Process Presence
+id: 45a904b4-d4b2-5376-8c28-bf51693c5d30
+description: Finds Linux processes associated with Bambu Studio; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.bambulab.BambuStudio/blob/master/entrypoint
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /bambu-studio
+  condition: selection

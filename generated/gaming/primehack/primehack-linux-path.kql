@@ -1,0 +1,7 @@
+// Application: PrimeHack
+// Category: gaming
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where ((FileName in~ ("primehack-wrapper") and (FolderPath startswith "/app/bin/primehack-wrapper")) or ProcessCommandLine contains "/app/bin/primehack-wrapper")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

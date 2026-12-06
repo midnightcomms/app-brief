@@ -1,0 +1,21 @@
+title: Fedora Media Writer Linux Process Presence
+id: 32e1af99-f284-544c-904d-f99cbf5351b6
+description: Finds Linux processes associated with Fedora Media Writer; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/FedoraQt/MediaWriter
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /mediawriter
+  condition: selection

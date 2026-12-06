@@ -1,0 +1,7 @@
+// Application: PeaZip
+// Category: archive-tools
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("peazip") and (FolderPath startswith "/app/peazip/peazip" or FolderPath startswith "/app/peazip/pea")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

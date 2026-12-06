@@ -1,0 +1,10 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:scummvm:scummvm:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ScummVM
+  scope_note: NVD has the product family a:scummvm:scummvm; match affected versions to the installed
+    Flathub build.
+cves: []
+checked_utc: '2026-12-06T19:54:41Z'
+window_start_utc: '2026-06-06'
