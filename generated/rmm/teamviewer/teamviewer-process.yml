@@ -4,7 +4,7 @@ description: Finds Windows processes associated with TeamViewer for application 
   and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://dl.teamviewer.com/docs/en/TeamViewer_Tensor_SetupGuide_ScriptSolution.pdf
 - https://static.teamviewer.com/resources/2022/05/Remote-Management-User-Guide_v11-01-2205.pdf

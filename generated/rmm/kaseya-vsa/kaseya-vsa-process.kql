@@ -1,0 +1,7 @@
+// Application: Kaseya VSA 9
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("agentmon.exe", "KaUpdHlp.exe", "KaUsrTsk.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

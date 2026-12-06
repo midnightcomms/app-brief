@@ -3,7 +3,7 @@ id: dc831120-3404-52e4-8d97-16f893971d4e
 description: Finds NinjaOne process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://www.ninjaone.com/docs/getting-started/users-and-permissions/ninjaone-platform-connecting-to-endpoints-as-an-end-user/
 - https://www.ninjaone.com/docs/patch-management/patch-caching-software-deployment/

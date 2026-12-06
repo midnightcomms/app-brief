@@ -1,0 +1,26 @@
+title: Action1 Application Path Presence
+id: 5774376e-ec66-56c4-9176-a139f550025e
+description: Finds Action1 process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://lolrmm.io/api/rmm_tools.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \action1_agent.exe
+    - \action1_connector.exe
+    - \action1_remote.exe
+    - \action1_update.exe
+  selection_path:
+    Image|startswith:
+    - C:\Windows\Action1\
+  condition: selection_name and selection_path

@@ -1,0 +1,26 @@
+title: ManageEngine Endpoint Central Application Path Presence
+id: 30728113-d471-5362-9f51-dbf9db7f5a49
+description: Finds ManageEngine Endpoint Central process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://lolrmm.io/api/rmm_tools.json
+- https://www.manageengine.com/products/desktop-central/agent-installation-knowledge-base.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \dcagentservice.exe
+    - \dcagentregister.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\DesktopCentral_Agent\bin\
+  condition: selection_name and selection_path

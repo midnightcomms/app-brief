@@ -1,0 +1,8 @@
+// Application: AnyDesk
+// Category: remote-access
+// Purpose: presence hunting, not a maliciousness verdict
+// Historical certificates may still appear on timestamped files. Match the file and product separately.
+DeviceFileCertificateInfo
+| where Timestamp > ago(30d)
+| where CertificateSerialNumber in~ ("300319D7627DE429659A08315D579B5")
+| project Timestamp, DeviceName, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

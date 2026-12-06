@@ -1,0 +1,24 @@
+title: Action1 Application Process Presence
+id: b35f42a7-7621-5eb7-bd2b-161fdfc62ef1
+description: Finds Windows processes associated with Action1 for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://lolrmm.io/api/rmm_tools.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \action1_agent.exe
+    - \action1_connector.exe
+    - \action1_remote.exe
+    - \action1_update.exe
+  condition: selection

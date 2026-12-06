@@ -542,3 +542,59 @@ teamviewer:
   - a:teamviewer:teamviewer
   - a:teamviewer:remote
   scope_note: TeamViewer and TeamViewer Remote reflect the classic and current remote-access clients.
+action1:
+  status: matched
+  families: [a:action1:agent]
+  scope_note: NVD's Action1 Agent family covers the managed endpoint component, not unrelated products using the Action1 name.
+connectwise-automate:
+  status: matched
+  families: [a:connectwise:automate, a:connectwise:connectwise_automate]
+  scope_note: Both reviewed NVD families name ConnectWise Automate; the separate Automate API and ConnectWise RMM products are excluded.
+connectwise-rmm:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE for the cloud-native ConnectWise RMM Asio agent was returned by the reviewed product search; Automate is a separate product.
+n-able-n-central:
+  status: matched
+  families: [a:n-able:n-central]
+  scope_note: NVD's N-central family covers the management platform; a server CVE is not automatically an agent vulnerability.
+n-able-n-sight:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE for the N-sight RMM agent was returned; N-central is a separate N-able product.
+syncro:
+  status: not-found
+  families: []
+  scope_note: The Syncro search returned similarly named Syncro Soft products, not the Servably RMM agent.
+pulseway:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE for the Pulseway RMM agent was returned by the reviewed search.
+kaseya-vsa:
+  status: matched
+  families: [a:kaseya:vsa, a:kaseya:vsa_agent]
+  scope_note: The VSA and VSA Agent families cover the VSA platform and endpoint agent; verify CVE affected versions against the VSA 9 scope of this brief.
+superops:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE for the SuperOps endpoint agent was returned by the reviewed search.
+msp360-rmm:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE for MSP360 RMM was returned; backup and remote desktop siblings are excluded.
+goto-resolve:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE for LogMeIn Resolve or its former GoTo Resolve name was returned by the reviewed search.
+automox:
+  status: matched
+  families: [a:automox:automox]
+  scope_note: NVD's Automox family describes the endpoint management product; check component and version before applying a platform CVE to an agent.
+manageengine-endpoint-central:
+  status: matched
+  families: [a:zohocorp:manageengine_endpoint_central]
+  scope_note: This is the exact Zoho/ManageEngine Endpoint Central application family; other ManageEngine products are excluded.
+level-rmm:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE for the Level RMM agent was returned by the reviewed search.

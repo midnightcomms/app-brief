@@ -1,0 +1,22 @@
+title: Level Process Network Activity
+id: 878dee2f-77cc-5443-b5be-63aef2638ed6
+description: Finds network connections by Windows processes associated with Level;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://docs.level.io/en/articles/10697896-offline-troubleshooting
+- https://docs.level.io/en/articles/9927398-av-edr-false-detections
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \level.exe
+  condition: selection

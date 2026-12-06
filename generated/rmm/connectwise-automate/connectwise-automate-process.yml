@@ -1,0 +1,23 @@
+title: ConnectWise Automate Application Process Presence
+id: ce9b04f0-4526-587d-9917-8f307f2192bc
+description: Finds Windows processes associated with ConnectWise Automate for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://lolrmm.io/api/rmm_tools.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ltsvc.exe
+    - \ltsvcmon.exe
+    - \lttray.exe
+  condition: selection

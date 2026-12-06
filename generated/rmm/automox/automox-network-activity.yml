@@ -1,0 +1,22 @@
+title: Automox Process Network Activity
+id: cde96184-2aa9-509e-a8fd-2f589a3422a9
+description: Finds network connections by Windows processes associated with Automox;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://docs.automox.com/product/Product_Documentation/Agents/Agent_Requirements/Location_of_Files_Required_By_Automox.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \amagent.exe
+    - \amagent-watchdog.exe
+  condition: selection

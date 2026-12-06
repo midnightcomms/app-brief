@@ -27,6 +27,7 @@ GENERATED = ROOT / "generated"
 SITE = ROOT / "_site"
 PUBLISHERS = ROOT / "data" / "publisher_facts.yml"
 VULNERABILITIES = ROOT / "data" / "vulnerabilities.yml"
+SIGNING_REVIEW = ROOT / "data" / "signing_review.yml"
 NAMESPACE = uuid.UUID("4e2a4e2d-2efb-48ea-b6ab-f4cfb3f9d36d")
 SLUG = re.compile(r"^[a-z][a-z0-9-]*$")
 DOMAIN = re.compile(r"^(?:\*\.)?[a-z0-9.-]+\.[a-z]{2,}$")
@@ -281,7 +282,58 @@ def profiles() -> list[tuple[dict, str]]:
         found.append((meta, body))
     if set(vulnerability_data["products"]) != seen_slugs:
         raise ValueError("data/vulnerabilities.yml: product set must match application briefs")
+    reviewed, reviews = signing_reviews(found)
+    for meta, _ in found:
+        meta["signing_review"] = reviews[meta["slug"]]
+        meta["signing_reviewed_utc"] = reviewed
     return found
+
+
+def signing_reviews(found: list[tuple[dict, str]]) -> tuple[str, dict]:
+    """Validate one source-scoped signing disposition for every catalog profile."""
+    data = yaml.safe_load(SIGNING_REVIEW.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not isinstance(data.get("products"), dict):
+        raise ValueError("data/signing_review.yml: products mapping is required")
+    reviewed = data.get("reviewed_utc")
+    try:
+        checked = datetime.fromisoformat(reviewed.replace("Z", "+00:00"))
+    except (AttributeError, ValueError) as exc:
+        raise ValueError("data/signing_review.yml: invalid reviewed_utc") from exc
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", reviewed) or checked > datetime.now(timezone.utc):
+        raise ValueError("data/signing_review.yml: reviewed_utc must be a past UTC timestamp")
+    products = data["products"]
+    if set(products) != {m["slug"] for m, _ in found}:
+        raise ValueError("data/signing_review.yml: product set must match application briefs")
+    for meta, _ in found:
+        slug = meta["slug"]
+        entry = products[slug]
+        if not isinstance(entry, dict):
+            raise ValueError(f"signing review: {slug}: entry must be a mapping")
+        status = entry.get("status")
+        certs = meta["indicators"]["certificates"]
+        web_only = meta.get("presence_mode", "endpoint") == "web"
+        if status not in ("certificate", "signer-observed", "unsigned-observed", "not-established", "not-applicable"):
+            raise ValueError(f"signing review: {slug}: invalid status")
+        if status == "certificate" and not certs or status != "certificate" and certs:
+            raise ValueError(f"signing review: {slug}: certificate status must match certificate inventory")
+        if (status == "not-applicable") != web_only:
+            raise ValueError(f"signing review: {slug}: browser-only status mismatch")
+        if status == "signer-observed":
+            signers = entry.get("signers")
+            if not isinstance(signers, list) or not signers:
+                raise ValueError(f"signing review: {slug}: sourced signers required")
+            for signer in signers:
+                if not isinstance(signer, dict) or any(not isinstance(signer.get(k), str) or not signer[k].strip()
+                                                        for k in ("name", "source", "scope")):
+                    raise ValueError(f"signing review: {slug}: signer needs name, source, and scope")
+                if not signer["source"].startswith("https://") or signer.get("source_party") not in ("first-party", "third-party"):
+                    raise ValueError(f"signing review: {slug}: signer needs HTTPS evidence and provenance")
+        if status == "unsigned-observed":
+            if any(not isinstance(entry.get(k), str) or not entry[k].strip() for k in ("version", "source", "scope")) or not entry["source"].startswith("https://") or entry.get("source_party") not in ("first-party", "third-party"):
+                raise ValueError(f"signing review: {slug}: unsigned observation needs version, scope, and provenance")
+        if status == "not-established" and (not isinstance(entry.get("scope"), str) or not entry["scope"].strip()):
+            raise ValueError(f"signing review: {slug}: scope is required")
+    return reviewed, products
 
 
 def detected(meta: dict, kind: str) -> list[dict]:
@@ -325,6 +377,32 @@ def kql(meta: dict) -> dict[str, str]:
         f"| where InitiatingProcessFileName in~ ({name_list})\n"
         "| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType\n",
     }
+    certificate_serials = [cert["serial"] for cert in meta["indicators"]["certificates"]]
+    review = meta["signing_review"]
+    if review["status"] == "certificate":
+        signer_names = list(dict.fromkeys(certificate_signer(cert["subject"]) for cert in meta["indicators"]["certificates"]))
+    elif review["status"] == "signer-observed":
+        signer_names = list(dict.fromkeys(item["name"] for item in review["signers"]))
+    else:
+        signer_names = []
+    if signer_names:
+        signer_list = ", ".join(map(q, signer_names))
+        out[f"{slug}-signer-presence.kql"] = (prefix +
+            "// Product-scoped process and observed signer. Signer names can span products and rotate.\n"
+            "DeviceProcessEvents\n| where Timestamp > ago(30d)\n"
+            f"| where FileName in~ ({name_list}) and isnotempty(SHA1)\n"
+            "| join kind=inner (DeviceFileCertificateInfo\n"
+            f"    | where Signer in~ ({signer_list})\n"
+            "    | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber\n"
+            ") on SHA1\n"
+            "| project Timestamp, DeviceName, FileName, FolderPath, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber\n")
+    if certificate_serials:
+        serial_list = ", ".join(map(q, certificate_serials))
+        out[f"{slug}-certificate-presence.kql"] = (prefix +
+            "// Historical certificates may still appear on timestamped files. Match the file and product separately.\n"
+            "DeviceFileCertificateInfo\n| where Timestamp > ago(30d)\n"
+            f"| where CertificateSerialNumber in~ ({serial_list})\n"
+            "| project Timestamp, DeviceName, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber\n")
     if paths:
         clauses = " or ".join(f"FolderPath startswith {q(p)}" for p in paths)
         out[f"{slug}-path.kql"] = prefix + "DeviceProcessEvents\n| where Timestamp > ago(30d)\n" + f"| where FileName in~ ({name_list}) and ({clauses})\n" + "| project Timestamp, DeviceName, FileName, FolderPath, SHA1\n"
@@ -734,6 +812,62 @@ def certificate_table(items: list[dict], meta: dict, has_binary: bool = True) ->
     return '<section><h3>Code-signing certificates</h3><p>These are documented certificate files, not a claim that a current installed binary uses them. Check validity dates and the observed file signature before trust decisions.</p><div class="table-wrap"><table><thead><tr><th>Subject</th><th>Issuer</th><th>Serial</th><th>Valid through (UTC)</th><th>SHA-256 fingerprint</th><th>Evidence</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div></section>'
 
 
+def certificate_signer(subject: str) -> str:
+    match = re.search(r"(?:^|(?<!\\),\s*)CN=((?:\\.|[^,])*)", subject)
+    return match.group(1).replace("\\,", ",") if match else subject
+
+
+def signer_panel(meta: dict) -> str:
+    review = meta["signing_review"]
+    status = review["status"]
+    reviewed = html.escape(meta["signing_reviewed_utc"])
+    if status == "certificate":
+        certs = meta["indicators"]["certificates"]
+        names = list(dict.fromkeys(certificate_signer(cert["subject"]) for cert in certs))
+        content = '<p>Documented signer name' + ('s' if len(names) != 1 else '') + ': <strong>' + ', '.join(html.escape(name) for name in names) + '</strong>. See the certificate records and their sources below. Names and certificates are point-in-time observations.</p>'
+    elif status == "signer-observed":
+        content = '<ul class="signer-list">' + ''.join(
+            '<li><strong>' + html.escape(item["name"]) + '</strong> · ' + html.escape(item["scope"]) +
+            ' · <a href="' + html.escape(item["source"], quote=True) + '">' + html.escape(item["source_party"]) + ' evidence</a></li>'
+            for item in review["signers"]) + '</ul><p>A signer name is documented, but a complete certificate fingerprint and serial were not established for this profile.</p>'
+    elif status == "unsigned-observed":
+        content = '<p><strong>Unsigned in reviewed ' + html.escape(review["version"]) + '.</strong> ' + html.escape(review["scope"]) + ' <a href="' + html.escape(review["source"], quote=True) + '">' + html.escape(review["source_party"]) + ' evidence</a>. Other builds may differ.</p>'
+    elif status == "not-applicable":
+        content = '<p>Browser-only service: this profile has no service-specific local executable to attribute to a code signer.</p>'
+    else:
+        content = '<p>Signer name not established from product-scoped evidence. ' + html.escape(review["scope"]) + '</p>'
+    return '<section class="signer-panel"><h3>Signer identity review</h3><p class="reviewed">Reviewed ' + reviewed + ' (UTC). Verify the signature on installed files before using a signer in an allowlist.</p>' + content + '</section>'
+
+
+def signer_card(meta: dict, as_of: date) -> str:
+    review = meta["signing_review"]
+    status = review["status"]
+    if status == "certificate":
+        certs = meta["indicators"]["certificates"]
+        current = [cert for cert in certs if date.fromisoformat(cert["valid_to"]) >= as_of]
+        shown = current[0] if current else certs[0]
+        label = "Signer: " + certificate_signer(shown["subject"])
+        detail = f" · {len(current)} current certificate record{'s' if len(current) != 1 else ''}" if current else " · historical certificate"
+        css = "" if current else " historical"
+    elif status == "signer-observed":
+        label = "Signer: " + ", ".join(dict.fromkeys(item["name"] for item in review["signers"]))
+        detail = " · sourced name"
+        css = ""
+    elif status == "unsigned-observed":
+        label = "Unsigned in reviewed " + review["version"]
+        detail = ""
+        css = " historical"
+    elif status == "not-applicable":
+        label = "Browser service · no local signer"
+        detail = ""
+        css = " historical"
+    else:
+        label = "Signer name not established"
+        detail = ""
+        css = " historical"
+    return f'<span class="signing-note{css}">{html.escape(label + detail)}</span>'
+
+
 def os_table(items: list[dict], meta: dict) -> str:
     rows = []
     for entry in items:
@@ -807,7 +941,7 @@ def build() -> None:
         for platform, platform_items in meta.get("platform_indicators", {}).items():
             inventory += indicator_table(platform_items.get("processes", []), f"{platform} process names", meta)
             inventory += indicator_table(platform_items.get("paths", []), f"{platform} executable paths and folders", meta)
-        inventory += certificate_table(indicators["certificates"], meta, bool(indicators["binaries"])) + '</section>'
+        inventory += signer_panel(meta) + certificate_table(indicators["certificates"], meta, bool(indicators["binaries"])) + '</section>'
         updated = html.escape(meta["updated_utc"])
         research = recent_research(meta, as_of)
         intel_count += bool(research)
@@ -823,8 +957,10 @@ def build() -> None:
             path = SITE / "downloads" / Path(name).parts[-2] / Path(name).name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
-        search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *meta["cpe"]["identifiers"], *[x["id"] for x in meta["cve_snapshot"]["cves"]], *[x["name"] for x in meta["supported_os"]], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["value"] for inventory in meta.get("platform_indicators", {}).values() for kind in ("processes", "paths") for x in inventory.get(kind, [])], *[x["subject"] for x in indicators["certificates"]]])
-        cards.append(f'<a class="card" href="apps/{slug}/index.html" data-category="{html.escape(meta["category"])}" data-title="{html.escape(meta["title"], quote=True)}" data-vendor="{html.escape(meta["vendor"], quote=True)}" data-threat-intel="{str(bool(research)).lower()}" data-search="{html.escape(search_text.lower(), quote=True)}"><div class="card-top"><span class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</span>{badge}</div><strong>{html.escape(meta["title"])}</strong><span>{html.escape(meta["summary"])}</span><small>Updated {updated} UTC</small></a>')
+        review_signers = [item["name"] for item in meta["signing_review"].get("signers", [])]
+        search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *meta["cpe"]["identifiers"], *[x["id"] for x in meta["cve_snapshot"]["cves"]], *[x["name"] for x in meta["supported_os"]], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["value"] for inventory in meta.get("platform_indicators", {}).values() for kind in ("processes", "paths") for x in inventory.get(kind, [])], *[x["subject"] for x in indicators["certificates"]], *review_signers])
+        signing_note = signer_card(meta, as_of)
+        cards.append(f'<a class="card" href="apps/{slug}/index.html" data-category="{html.escape(meta["category"])}" data-title="{html.escape(meta["title"], quote=True)}" data-vendor="{html.escape(meta["vendor"], quote=True)}" data-threat-intel="{str(bool(research)).lower()}" data-search="{html.escape(search_text.lower(), quote=True)}"><div class="card-top"><span class="eyebrow">{html.escape(meta["category"].replace("-", " "))}</span>{badge}</div><strong>{html.escape(meta["title"])}</strong><span>{html.escape(meta["summary"])}</span>{signing_note}<small>Updated {updated} UTC</small></a>')
     options = "".join(f'<option value="{html.escape(c)}">{html.escape(c.upper())}</option>' for c in categories)
     for _, suffix, key in BUNDLE_TYPES:
         write_bundle(bundle_dir / f"{key}-all.zip", {name: content for name, content in all_downloads.items() if name.endswith(suffix)})

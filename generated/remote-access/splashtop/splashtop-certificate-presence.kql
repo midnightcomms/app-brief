@@ -1,0 +1,8 @@
+// Application: Splashtop
+// Category: remote-access
+// Purpose: presence hunting, not a maliciousness verdict
+// Historical certificates may still appear on timestamped files. Match the file and product separately.
+DeviceFileCertificateInfo
+| where Timestamp > ago(30d)
+| where CertificateSerialNumber in~ ("6D23A706AB85C32490837954B9E41A3")
+| project Timestamp, DeviceName, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

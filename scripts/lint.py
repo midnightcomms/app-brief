@@ -16,7 +16,7 @@ import yaml
 from catalog import GENERATED, ROOT, expected_files, profiles, publisher_facts, read_markdown
 from schema_check import REQUIRED
 
-KQL_WORDS = {"where", "ago", "in", "and", "or", "join", "kind", "leftouter", "on",
+KQL_WORDS = {"where", "ago", "in", "and", "or", "join", "kind", "leftouter", "inner", "on",
              "project", "extend", "startswith", "endswith", "contains", "iff",
              "tostring", "parse_url", "isnotempty", "Host"}
 LOGSCALE_TABLES = {
@@ -129,7 +129,7 @@ def lint(schema_path: Path, allow_fixture: bool = False) -> list[str]:
             elif name.endswith(".kql"):
                 if not content.endswith("\n") or "| where Timestamp > ago(30d)" not in content:
                     errors.append(f"{name}: missing bounded time window")
-                if "DeviceProcessEvents" not in content and "DeviceNetworkEvents" not in content:
+                if not any(table in content for table in ("DeviceProcessEvents", "DeviceNetworkEvents", "DeviceFileCertificateInfo")):
                     errors.append(f"{name}: unexpected KQL table")
                 if "columns" in schema:
                     errors.extend(kql_field_errors(name, content, schema))

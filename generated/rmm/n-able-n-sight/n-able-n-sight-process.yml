@@ -1,0 +1,21 @@
+title: N-able N-sight RMM Application Process Presence
+id: f6c4b9c7-af5c-5bd6-af7c-dd5e124a1aa9
+description: Finds Windows processes associated with N-able N-sight RMM for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://documentation.n-able.com/remote-management/userguide/Content/faqs2.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \winagent.exe
+  condition: selection

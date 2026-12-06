@@ -1,0 +1,21 @@
+title: Automox macOS Process Presence
+id: be3eb713-d3f9-56fa-a471-3964d147e6e4
+description: Finds macOS processes associated with Automox; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://docs.automox.com/product/Product_Documentation/Agents/Agent_Requirements/Location_of_Files_Required_By_Automox.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /amagent
+  condition: selection

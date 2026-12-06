@@ -1,0 +1,23 @@
+title: ConnectWise Automate Process Network Activity
+id: f8f8f7bd-49fa-5334-ae8b-79384bd67b2b
+description: Finds network connections by Windows processes associated with ConnectWise
+  Automate; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://lolrmm.io/api/rmm_tools.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ltsvc.exe
+    - \ltsvcmon.exe
+    - \lttray.exe
+  condition: selection

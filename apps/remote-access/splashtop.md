@@ -2,20 +2,24 @@
 title: Splashtop
 slug: splashtop
 category: remote-access
-summary: Remote access platform using a streamer on controlled devices and operator clients for sessions.
+summary: Remote access platform using a streamer on controlled devices and operator
+  clients for sessions.
 vendor: Splashtop
 website: https://www.splashtop.com/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T02:20:00Z'
 supported_os:
 - name: Windows
-  scope: Business client and streamer; feature and version support follow the linked vendor requirements.
+  scope: Business client and streamer; feature and version support follow the linked
+    vendor requirements.
   source: https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/212729003-System-Requirements
 - name: macOS
-  scope: Business client and streamer; feature and version support follow the linked vendor requirements.
+  scope: Business client and streamer; feature and version support follow the linked
+    vendor requirements.
   source: https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/212729003-System-Requirements
 - name: Linux
-  scope: Business client with feature limits; feature and version support follow the linked vendor requirements.
+  scope: Business client with feature limits; feature and version support follow the
+    linked vendor requirements.
   source: https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/212729003-System-Requirements
 - name: Android
   scope: Mobile client; feature and version support follow the linked vendor requirements.
@@ -30,18 +34,28 @@ indicators:
     source: https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/212724303-How-to-fix-Unable-to-reach-Splashtop-servers-error-on-Splashtop
   paths: []
   domains: []
-  certificates: []
+  certificates:
+  - subject: CN=Splashtop Inc.,O=Splashtop Inc.,L=Cupertino,ST=California,C=US,2.5.4.5=4169881,2.5.4.15=Private
+      Organization,1.3.6.1.4.1.311.60.2.1.2=Delaware,1.3.6.1.4.1.311.60.2.1.3=US
+    issuer: CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1,O=DigiCert\,
+      Inc.,C=US
+    serial: 6D23A706AB85C32490837954B9E41A3
+    sha256: C97F2E7E5E57D4EF1ED446D0F5D3A041DB9F87370B403AE617C9B9FFD1A6AD18
+    valid_to: '2028-05-19'
+    source: https://lolrmm.io/api/rmm_tools.json
+    source_party: third-party
 recent_research:
 - title: The Addressed CVEs in Splashtop Version 3.8.6.0
   url: https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/55401318953883-The-Addressed-CVEs-in-Splashtop-Version-3-8-6-0
   published_utc: '2026-09-04'
-  scope_note: Splashtop documents OpenSSL dependency CVEs addressed by updating the bundled library in version 3.8.6.0; these
-    are dependency fixes, not claimed exploitation.
-- title: Fake Adobe Update Emails Are Handing Threat Actors Remote Control of Victims’ Computers
+  scope_note: Splashtop documents OpenSSL dependency CVEs addressed by updating the
+    bundled library in version 3.8.6.0; these are dependency fixes, not claimed exploitation.
+- title: Fake Adobe Update Emails Are Handing Threat Actors Remote Control of Victims’
+    Computers
   url: https://cofense.com/blog/fake-adobe-update-emails-are-handing-threat-actors-remote-control-of-victims-computers
   published_utc: '2026-12-02'
-  scope_note: Cofense lists Splashtop in 4% of its observed software-update lure campaigns; this is attacker abuse of legitimate
-    remote access software.
+  scope_note: Cofense lists Splashtop in 4% of its observed software-update lure campaigns;
+    this is attacker abuse of legitimate remote access software.
 ---
 
 # Splashtop
@@ -64,7 +78,7 @@ No stable, process-specific service destination was established in the reviewed 
 
 ## Signing certificates
 
-No current certificate subject, serial, and fingerprint were verified for the Windows binary from the selected sources. The signing KQL joins observed process hashes to Defender's certificate table; validate the actual signature and trust chain before using it for policy.
+[LOLRMM's third-party signing observations](https://lolrmm.io/api/rmm_tools.json) include DER-encoded certificates associated with Splashtop. Their subjects, issuers, serials, SHA-256 fingerprints, and expiration dates are shown below. These are sampled file observations, not a permanent allowlist; compare the certificate on the observed binary and its tenant context.
 
 ## Company and iconography
 

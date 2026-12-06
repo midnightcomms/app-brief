@@ -1,0 +1,7 @@
+// Application: LogMeIn Resolve (GoTo Resolve)
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("GoToResolveService.exe", "GoToResolveUnattended.exe", "GoToResolveRemoteControl.exe", "GoToResolveTerminal.exe") and (FolderPath startswith "C:\\Program Files\\GoTo Resolve Unattended\\" or FolderPath startswith "C:\\Program Files (x86)\\GoTo Resolve Unattended\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

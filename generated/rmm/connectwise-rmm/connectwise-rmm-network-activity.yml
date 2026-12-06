@@ -1,0 +1,22 @@
+title: ConnectWise RMM Process Network Activity
+id: d0046744-0e4c-55eb-aa08-9a864cd46f04
+description: Finds network connections by Windows processes associated with ConnectWise
+  RMM; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://gist.github.com/kamronbatman/466215e5d1324ade8abef925d1003905
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \platform-agent-core.exe
+    - \platform-agent-manager.exe
+  condition: selection

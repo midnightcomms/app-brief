@@ -1,0 +1,12 @@
+// Application: Syncro
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+// Product-scoped process and observed signer. Signer names can span products and rotate.
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Syncro.Service.exe", "Syncro.App.Runner.exe", "Syncro.Overmind.Service.exe", "SyncroLive.Service.exe", "Kabuto.Service.Runner.exe") and isnotempty(SHA1)
+| join kind=inner (DeviceFileCertificateInfo
+    | where Signer in~ ("Servably Inc.")
+    | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber
+) on SHA1
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

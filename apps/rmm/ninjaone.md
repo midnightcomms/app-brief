@@ -5,52 +5,66 @@ category: rmm
 summary: Endpoint management and remote support platform with a Windows RMM agent.
 vendor: NinjaOne
 website: https://www.ninjaone.com/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T02:20:00Z'
 supported_os:
-  - name: Windows
-    scope: "Endpoint Management agent for supported Windows workstations and servers; feature support varies by release."
-    source: https://www.ninjaone.com/docs/endpoint-management/ninjaone-endpoint-management-system-requirements-and-compatibility/
-  - name: macOS
-    scope: "Endpoint Management agent; available features differ from Windows."
-    source: https://www.ninjaone.com/docs/getting-started/platform-getting-started/os-feature-and-application/
-  - name: Linux
-    scope: "Endpoint Management agent on supported distributions; available features differ from Windows."
-    source: https://www.ninjaone.com/docs/getting-started/platform-getting-started/os-feature-and-application/
-  - name: iOS
-    scope: "Mobile Device Management enrollment from iOS 10; Remote and Quick Connect from iOS 16. Separate from the desktop agent."
-    source: https://www.ninjaone.com/docs/mdm/device-and-os-compatibility/
-  - name: iPadOS
-    scope: "Mobile Device Management enrollment; separate from the desktop agent."
-    source: https://www.ninjaone.com/docs/mdm/device-and-os-compatibility/
-  - name: Android
-    scope: "Mobile Device Management enrollment from Android 8; separate from the desktop agent."
-    source: https://www.ninjaone.com/docs/mdm/device-and-os-compatibility/
-  - name: ChromeOS
-    scope: "Device inventory and support through Google Workspace integration in NinjaOne 16.0; no NinjaOne endpoint agent."
-    source: https://www.ninjaone.com/blog/chromeos-support-generally-available/
+- name: Windows
+  scope: Endpoint Management agent for supported Windows workstations and servers;
+    feature support varies by release.
+  source: https://www.ninjaone.com/docs/endpoint-management/ninjaone-endpoint-management-system-requirements-and-compatibility/
+- name: macOS
+  scope: Endpoint Management agent; available features differ from Windows.
+  source: https://www.ninjaone.com/docs/getting-started/platform-getting-started/os-feature-and-application/
+- name: Linux
+  scope: Endpoint Management agent on supported distributions; available features
+    differ from Windows.
+  source: https://www.ninjaone.com/docs/getting-started/platform-getting-started/os-feature-and-application/
+- name: iOS
+  scope: Mobile Device Management enrollment from iOS 10; Remote and Quick Connect
+    from iOS 16. Separate from the desktop agent.
+  source: https://www.ninjaone.com/docs/mdm/device-and-os-compatibility/
+- name: iPadOS
+  scope: Mobile Device Management enrollment; separate from the desktop agent.
+  source: https://www.ninjaone.com/docs/mdm/device-and-os-compatibility/
+- name: Android
+  scope: Mobile Device Management enrollment from Android 8; separate from the desktop
+    agent.
+  source: https://www.ninjaone.com/docs/mdm/device-and-os-compatibility/
+- name: ChromeOS
+  scope: Device inventory and support through Google Workspace integration in NinjaOne
+    16.0; no NinjaOne endpoint agent.
+  source: https://www.ninjaone.com/blog/chromeos-support-generally-available/
 indicators:
   binaries:
-    - value: NinjaRMMAgent.exe
-      role: Windows endpoint agent
-      source: https://www.ninjaone.com/docs/patch-management/patch-caching-software-deployment/
-    - value: NinjaRMMAgentPatcher.exe
-      role: Agent patching component
-      source: https://www.ninjaone.com/docs/patch-management/patch-caching-software-deployment/
+  - value: NinjaRMMAgent.exe
+    role: Windows endpoint agent
+    source: https://www.ninjaone.com/docs/patch-management/patch-caching-software-deployment/
+  - value: NinjaRMMAgentPatcher.exe
+    role: Agent patching component
+    source: https://www.ninjaone.com/docs/patch-management/patch-caching-software-deployment/
   paths:
-    - value: C:\Program Files (x86)\NinjaOne\
-      role: Documented Windows install directory
-      source: https://www.ninjaone.com/docs/patch-management/patch-caching-software-deployment/
-    - value: C:\ProgramData\NinjaRMMAgent\
-      role: Agent data directory, not a confirmed process image path
-      detect: false
-      source: https://www.ninjaone.com/docs/patch-management/patch-caching-software-deployment/
+  - value: C:\Program Files (x86)\NinjaOne\
+    role: Documented Windows install directory
+    source: https://www.ninjaone.com/docs/patch-management/patch-caching-software-deployment/
+  - value: C:\ProgramData\NinjaRMMAgent\
+    role: Agent data directory, not a confirmed process image path
+    detect: false
+    source: https://www.ninjaone.com/docs/patch-management/patch-caching-software-deployment/
   domains:
-    - value: app.ninjarmm.com
-      role: Administrative console, not verified agent traffic
-      detect: false
-      source: https://www.ninjaone.com/docs/getting-started/users-and-permissions/ninjaone-platform-connecting-to-endpoints-as-an-end-user/
-  certificates: []
+  - value: app.ninjarmm.com
+    role: Administrative console, not verified agent traffic
+    detect: false
+    source: https://www.ninjaone.com/docs/getting-started/users-and-permissions/ninjaone-platform-connecting-to-endpoints-as-an-end-user/
+  certificates:
+  - subject: CN=NinjaOne LLC,O=NinjaOne LLC,L=Oldsmar,ST=Florida,C=US,2.5.4.5=6821849,2.5.4.15=Private
+      Organization,1.3.6.1.4.1.311.60.2.1.2=Delaware,1.3.6.1.4.1.311.60.2.1.3=US
+    issuer: CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1,O=DigiCert\,
+      Inc.,C=US
+    serial: 26DD617C073C0A5512E29A52BE83A6D
+    sha256: F62CBD79E3507457327F39D0E89BFBE5B347CFF8EB7744660915B7E7F74AECC6
+    valid_to: '2027-06-15'
+    source: https://lolrmm.io/api/rmm_tools.json
+    source_party: third-party
 recent_research: []
 ---
 
@@ -73,6 +87,8 @@ The [vendor's patch caching guidance](https://www.ninjaone.com/docs/patch-manage
 The [console documentation](https://www.ninjaone.com/docs/getting-started/users-and-permissions/ninjaone-platform-connecting-to-endpoints-as-an-end-user/) lists `app.ninjarmm.com` and regional console hosts. These are **console addresses**; they are excluded from automatic agent network detections until endpoint communication is independently documented. Search DNS, proxy, and `DeviceNetworkEvents` manually when investigating a specific tenant.
 
 ## Signing certificates
+
+LOLRMM supplies a DER-encoded signing certificate for an observed Windows agent; the subject and fingerprint below are point-in-time evidence. Confirm the installed binary and tenant before trusting a signer or fingerprint.
 
 A stable signer subject or certificate thumbprint was not established from the cited vendor material. The signing KQL download joins agent process SHA1 to `DeviceFileCertificateInfo` and returns signer, issuer, trust, and serial for review. Treat a signer value found in your tenant as an observed value, not a global constant.
 

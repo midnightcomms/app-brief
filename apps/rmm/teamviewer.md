@@ -2,57 +2,79 @@
 title: TeamViewer
 slug: teamviewer
 category: rmm
-summary: Remote access and endpoint management platform with a persistent Windows service.
+summary: Remote access and endpoint management platform with a persistent Windows
+  service.
 vendor: TeamViewer
 website: https://www.teamviewer.com/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T02:20:00Z'
 supported_os:
-  - name: Windows
-    scope: "TeamViewer Remote and Tensor on supported Windows client and Server releases; versions and features vary by OS."
-    source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/download-and-installation/supported-operating-systems-for-teamviewer-remote/
-  - name: macOS
-    scope: "TeamViewer Remote and Tensor on supported macOS releases; current matrix includes macOS 14, 15, 26, and 27."
-    source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/download-and-installation/supported-operating-systems-for-teamviewer-remote/
-  - name: Linux
-    scope: "TeamViewer Classic on listed distributions; Wayland support has limitations."
-    source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/download-and-installation/supported-operating-systems-for-teamviewer-remote/
-  - name: Android
-    scope: "Remote Control, QuickSupport, and Host apps on Android 8 or later; control capability depends on device."
-    source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/download-and-installation/supported-operating-systems-for-teamviewer-remote/
-  - name: iOS / iPadOS
-    scope: "Remote Control and QuickSupport apps on iOS or iPadOS 17 or later."
-    source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/download-and-installation/supported-operating-systems-for-teamviewer-remote/
-  - name: ChromeOS
-    scope: "Remote Control, QuickSupport, and Host apps; QuickSupport and Host provide screen sharing rather than full remote control."
-    source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/download-and-installation/supported-operating-systems-for-teamviewer-remote/
+- name: Windows
+  scope: TeamViewer Remote and Tensor on supported Windows client and Server releases;
+    versions and features vary by OS.
+  source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/download-and-installation/supported-operating-systems-for-teamviewer-remote/
+- name: macOS
+  scope: TeamViewer Remote and Tensor on supported macOS releases; current matrix
+    includes macOS 14, 15, 26, and 27.
+  source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/download-and-installation/supported-operating-systems-for-teamviewer-remote/
+- name: Linux
+  scope: TeamViewer Classic on listed distributions; Wayland support has limitations.
+  source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/download-and-installation/supported-operating-systems-for-teamviewer-remote/
+- name: Android
+  scope: Remote Control, QuickSupport, and Host apps on Android 8 or later; control
+    capability depends on device.
+  source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/download-and-installation/supported-operating-systems-for-teamviewer-remote/
+- name: iOS / iPadOS
+  scope: Remote Control and QuickSupport apps on iOS or iPadOS 17 or later.
+  source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/download-and-installation/supported-operating-systems-for-teamviewer-remote/
+- name: ChromeOS
+  scope: Remote Control, QuickSupport, and Host apps; QuickSupport and Host provide
+    screen sharing rather than full remote control.
+  source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/download-and-installation/supported-operating-systems-for-teamviewer-remote/
 indicators:
   binaries:
-    - value: TeamViewer.exe
-      role: Windows client
-      source: https://dl.teamviewer.com/docs/en/TeamViewer_Tensor_SetupGuide_ScriptSolution.pdf
-    - value: TeamViewer_Service.exe
-      role: Windows service
-      source: https://static.teamviewer.com/resources/2022/05/Remote-Management-User-Guide_v11-01-2205.pdf
-    - value: TeamViewer_Desktop.exe
-      role: Optional desktop component in managed deployments
-      detect: false
-      source: https://dl.teamviewer.com/docs/en/TeamViewer_Tensor_SetupGuide_ScriptSolution.pdf
+  - value: TeamViewer.exe
+    role: Windows client
+    source: https://dl.teamviewer.com/docs/en/TeamViewer_Tensor_SetupGuide_ScriptSolution.pdf
+  - value: TeamViewer_Service.exe
+    role: Windows service
+    source: https://static.teamviewer.com/resources/2022/05/Remote-Management-User-Guide_v11-01-2205.pdf
+  - value: TeamViewer_Desktop.exe
+    role: Optional desktop component in managed deployments
+    detect: false
+    source: https://dl.teamviewer.com/docs/en/TeamViewer_Tensor_SetupGuide_ScriptSolution.pdf
   paths:
-    - value: C:\Program Files (x86)\TeamViewer\
-      role: Documented Windows service installation directory
-      source: https://static.teamviewer.com/resources/2022/05/Remote-Management-User-Guide_v11-01-2205.pdf
+  - value: C:\Program Files (x86)\TeamViewer\
+    role: Documented Windows service installation directory
+    source: https://static.teamviewer.com/resources/2022/05/Remote-Management-User-Guide_v11-01-2205.pdf
   domains:
-    - value: '*.teamviewer.com'
-      role: TeamViewer network infrastructure; broad vendor domain
-      source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/troubleshooting/ports-used-by-teamviewer/
-  certificates: []
+  - value: '*.teamviewer.com'
+    role: TeamViewer network infrastructure; broad vendor domain
+    source: https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/troubleshooting/ports-used-by-teamviewer/
+  certificates:
+  - subject: CN=TeamViewer Germany GmbH,O=TeamViewer Germany GmbH,L=Göppingen,ST=Baden-Württemberg,C=DE
+    issuer: CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1,O=DigiCert\,
+      Inc.,C=US
+    serial: 62EE3FD7CDC52097C1DA6AFA87C745E
+    sha256: 3A0A9BD3CBF08E350DACBFCB54C53F00113D929DAD01AF4C9D5BFE37ACF9F352
+    valid_to: '2026-05-06'
+    source: https://lolrmm.io/api/rmm_tools.json
+    source_party: third-party
+  - subject: CN=TeamViewer Germany GmbH,O=TeamViewer Germany GmbH,L=Göppingen,ST=Baden-Württemberg,C=DE
+    issuer: CN=DigiCert Assured ID Code Signing CA-1,OU=www.digicert.com,O=DigiCert
+      Inc,C=US
+    serial: B446546C36525BF5F084F6BBBBA7097
+    sha256: 61C15147A45994BF2AEDD5FA9818DB317CB470E6A9BBFCDE3CDA239BA8364A19
+    valid_to: '2020-12-23'
+    source: https://lolrmm.io/api/rmm_tools.json
+    source_party: third-party
 recent_research:
 - title: TeamViewer security advisory (AV26-977)
   url: https://www.cyber.gc.ca/en/alerts-advisories/teamviewer-security-advisory-av26-977
   published_utc: '2026-09-29'
-  scope_note: The Canadian Cyber Centre lists affected TeamViewer Full Client and Host versions on Windows, macOS, and Linux
-    and directs administrators to vendor fixes.
+  scope_note: The Canadian Cyber Centre lists affected TeamViewer Full Client and
+    Host versions on Windows, macOS, and Linux and directs administrators to vendor
+    fixes.
 ---
 
 # TeamViewer
@@ -75,7 +97,7 @@ TeamViewer's [port guidance](https://www.teamviewer.com/en-us/global/support/kno
 
 ## Signing certificates
 
-TeamViewer's [security statement](https://www.teamviewer.com/apac/global/support/knowledge-base/teamviewer-remote/security/security-statement/) describes DigiCert code signing, but does not establish a durable certificate subject, serial, and fingerprint for the current Windows binaries. The downloadable signing KQL joins process SHA1 with Defender's certificate table to show the observed signer and trust details.
+[LOLRMM's third-party signing observations](https://lolrmm.io/api/rmm_tools.json) include DER-encoded certificates associated with TeamViewer. Their subjects, issuers, serials, SHA-256 fingerprints, and expiration dates are shown below. These are sampled file observations, not a permanent allowlist; compare the certificate on the observed binary and its tenant context.
 
 ## Company and iconography
 

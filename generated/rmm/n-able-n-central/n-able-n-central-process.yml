@@ -1,0 +1,24 @@
+title: N-able N-central Application Process Presence
+id: d1161d87-7cee-5de1-8192-3173b6d342f9
+description: Finds Windows processes associated with N-able N-central for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://lolrmm.io/api/rmm_tools.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \agent.exe
+    - \AgentMaint.exe
+    - \AgentMonitor.exe
+    - \msp-agent-core.exe
+  condition: selection

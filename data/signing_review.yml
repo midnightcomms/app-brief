@@ -1,0 +1,381 @@
+reviewed_utc: '2026-12-06T02:20:00Z'
+products:
+  adot:
+    status: not-applicable
+  arena:
+    status: not-applicable
+  base44:
+    status: not-applicable
+  canva-ai:
+    status: not-applicable
+  capcut:
+    status: not-applicable
+  character-ai:
+    status: not-applicable
+  chatgpt:
+    status: not-applicable
+  claude:
+    status: not-applicable
+  cursor:
+    status: not-applicable
+  deepseek:
+    status: not-applicable
+  doubao:
+    status: not-applicable
+  duck-ai:
+    status: not-applicable
+  elevenlabs:
+    status: not-applicable
+  emochi:
+    status: not-applicable
+  figma-ai:
+    status: not-applicable
+  freepik-ai:
+    status: not-applicable
+  gamma:
+    status: not-applicable
+  gemini:
+    status: not-applicable
+  genspark:
+    status: not-applicable
+  google-ai-studio:
+    status: not-applicable
+  google-antigravity:
+    status: not-applicable
+  google-labs:
+    status: not-applicable
+  grok:
+    status: not-applicable
+  higgsfield:
+    status: not-applicable
+  hugging-face:
+    status: not-applicable
+  kimi:
+    status: not-applicable
+  kling-ai:
+    status: not-applicable
+  lovable:
+    status: not-applicable
+  manus:
+    status: not-applicable
+  meta-ai:
+    status: not-applicable
+  microsoft-copilot:
+    status: not-applicable
+  notebooklm:
+    status: not-applicable
+  notion-ai:
+    status: not-applicable
+  openevidence:
+    status: not-applicable
+  openrouter:
+    status: not-applicable
+  perplexity:
+    status: not-applicable
+  photoroom:
+    status: not-applicable
+  picsart:
+    status: not-applicable
+  quark:
+    status: not-applicable
+  quillbot:
+    status: not-applicable
+  qwen:
+    status: not-applicable
+  remove-bg:
+    status: not-applicable
+  replit:
+    status: not-applicable
+  seaart:
+    status: not-applicable
+  suno:
+    status: not-applicable
+  superhuman-ai:
+    status: not-applicable
+  turboscribe:
+    status: not-applicable
+  venice-ai:
+    status: not-applicable
+  z-ai:
+    status: not-applicable
+  zerogpt:
+    status: not-applicable
+  brave-browser:
+    status: signer-observed
+    signers:
+    - name: Brave Software, Inc.
+      source: https://threatinfo.net/files/brave.exe.987DB0A285640FA84E75DAD7B017E113-1bc6d843e59aad0a102248c8f9673e4d
+      source_party: third-party
+      scope: Windows brave.exe sample; confirm the installed release.
+  google-chrome:
+    status: signer-observed
+    signers:
+    - name: Google LLC
+      source: https://echotrail.io/insights/chrome.exe/
+      source_party: third-party
+      scope: Windows chrome.exe observed in a 2026 lab installation.
+  microsoft-edge:
+    status: signer-observed
+    signers:
+    - name: Microsoft Corporation
+      source: https://www.freefixer.com/library/file/msedge.exe-323419/
+      source_party: third-party
+      scope: Windows msedge.exe sample; confirm the installed release.
+  mozilla-firefox:
+    status: signer-observed
+    signers:
+    - name: Mozilla Corporation
+      source: https://www.freefixer.com/library/file/firefox.exe-323675/
+      source_party: third-party
+      scope: Windows firefox.exe sample; confirm the installed release.
+  opera-browser:
+    status: signer-observed
+    signers:
+    - name: Opera Norway AS
+      source: https://threatinfo.net/files/opera.exe-e7d498cad1cdf8460344f924d908c361
+      source_party: third-party
+      scope: Windows opera.exe sample; earlier releases used Opera Software AS.
+  box-drive:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  dropbox:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  google-drive-desktop:
+    status: signer-observed
+    signers:
+    - name: Google LLC
+      source: https://www.freefixer.com/library/file/GoogleDriveFS.exe-294290/
+      source_party: third-party
+      scope: Windows GoogleDriveFS.exe File Stream sample; historical version 31.0.19.0.
+  microsoft-onedrive:
+    status: signer-observed
+    signers:
+    - name: Microsoft Corporation
+      source: https://www.freefixer.com/library/file/OneDrive.exe-321412/
+      source_party: third-party
+      scope: Windows OneDrive.exe version 25.085.0504.0002 sample.
+  nextcloud-desktop:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  discord:
+    status: signer-observed
+    signers:
+    - name: Discord Inc.
+      source: https://www.freefixer.com/library/file/Discord.exe-323487/
+      source_party: third-party
+      scope: Windows Discord.exe version 1.0.9257 sample.
+  microsoft-teams:
+    status: signer-observed
+    signers:
+    - name: Microsoft Corporation
+      source: https://techcommunity.microsoft.com/discussions/microsoft-intune/new-teams-and-outlook-not-working-for-my-organization-/4043148
+      source_party: third-party
+      scope: Windows ms-teams.exe MSIX publisher reported as CN=Microsoft Corporation;
+        confirm installed build.
+  signal-desktop:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  slack:
+    status: signer-observed
+    signers:
+    - name: Slack Technologies, Inc.
+      source: https://www.freefixer.com/library/file/slack.exe-311068/
+      source_party: third-party
+      scope: Windows slack.exe sample; verify installed package signer.
+  telegram-desktop:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  webex:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  zoom-workplace:
+    status: signer-observed
+    signers:
+    - name: Zoom Video Communications, Inc.
+      source: https://strontic.github.io/xcyclopedia/library/Zoom.exe-EF568D198B3DEDB38FCC19FA94950B06.html
+      source_party: third-party
+      scope: Windows Zoom.exe sample; verify installed release.
+  docker-desktop:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  filezilla:
+    status: signer-observed
+    signers:
+    - name: Open Source Developer, Tim Kosse
+      source: https://www.herdprotect.com/filezilla.exe-1309f7cb55d0b61adce4767cedaf54945cdbb7d3.aspx
+      source_party: third-party
+      scope: Historical Windows filezilla.exe version 3.15.0.1 sample; signer may
+        have changed.
+  git-for-windows:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  postman:
+    status: signer-observed
+    signers:
+    - name: Postdot Technologies, Inc.
+      source: https://www.freefixer.com/library/file/Postman.exe-262627/
+      source_party: third-party
+      scope: Historical Windows Postman.exe version 4.10.3 sample; signer may have
+        changed.
+  putty:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  visual-studio-code:
+    status: signer-observed
+    signers:
+    - name: Microsoft Corporation
+      source: https://echotrail.io/insights/package/microsoft-visual-studio-code/
+      source_party: third-party
+      scope: Windows Visual Studio Code installation observed in a 2026 lab.
+  winscp:
+    status: signer-observed
+    signers:
+    - name: Martin Prikryl
+      source: https://strontic.github.io/xcyclopedia/library/WinSCP.exe-B4C10246F5915CA18F7CF78A38A43EBD.html
+      source_party: third-party
+      scope: Windows WinSCP.exe sample; confirm installed release.
+  crowdstrike-falcon:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  microsoft-defender-endpoint:
+    status: signer-observed
+    signers:
+    - name: Microsoft Windows Publisher
+      source: https://learn.microsoft.com/en-us/answers/questions/6065560/unicode-homoglyph-characters-in-the-filedescriptio
+      source_party: third-party
+      scope: Windows MsSense.exe sample from a 2026 Microsoft Q&A report; broad Windows
+        platform signer.
+  qualys-cloud-agent:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  rapid7-insight-agent:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  sentinelone:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  sophos-endpoint:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  tanium-client:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  threatdown-endpoint:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  adobe-acrobat-reader:
+    status: signer-observed
+    signers:
+    - name: Adobe Inc.
+      source: https://www.joesandbox.com/analysis/513518/0/pdf
+      source_party: third-party
+      scope: Windows AcroRd32.exe sample in a sandbox report.
+  libreoffice:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  microsoft-excel:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  microsoft-powerpoint:
+    status: signer-observed
+    signers:
+    - name: Microsoft Corporation
+      source: https://strontic.github.io/xcyclopedia/library/POWERPNT.EXE-CF80E1F9CA40B53C3F1BEB961290F630.html
+      source_party: third-party
+      scope: Windows POWERPNT.EXE sample; signer spans Microsoft products.
+  microsoft-word:
+    status: signer-observed
+    signers:
+    - name: Microsoft Corporation
+      source: https://strontic.github.io/xcyclopedia/library/WINWORD.EXE-10B777CD1CC2D94C60707FB53B29BB7D.html
+      source_party: third-party
+      scope: Windows WINWORD.EXE sample; signer spans Microsoft products.
+  notepad-plus-plus:
+    status: signer-observed
+    signers:
+    - name: NOTEPAD++
+      source: https://echotrail.io/insights/notepad%2B%2B.exe/
+      source_party: third-party
+      scope: Windows notepad++.exe and installer signer noted in a lab analysis.
+  seven-zip:
+    status: not-established
+    scope: A community report found unsigned 7-Zip 26.02 installers, but that does
+      not establish the signing status of 7zFM.exe or 7zG.exe. Inspect the installed
+      binaries.
+  vlc:
+    status: signer-observed
+    signers:
+    - name: VideoLAN
+      source: https://www.freefixer.com/library/file/vlc.exe-280803/
+      source_party: third-party
+      scope: Windows vlc.exe version 3.0.0 sample; verify current release.
+  anydesk:
+    status: certificate
+  logmein-rescue:
+    status: certificate
+  rustdesk:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  screenconnect:
+    status: certificate
+  splashtop:
+    status: certificate
+  acronis-cyber-platform:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  action1:
+    status: certificate
+  atera:
+    status: certificate
+  automox:
+    status: signer-observed
+    signers:
+    - name: Automox, Inc.
+      source: https://help.automox.com/hc/en-us/articles/51758532269716-Automox-Agent-Code-Signing-Certificate-Verifying-the-Thumbprint-and-Renewal-Cadence-Windows
+      source_party: first-party
+      scope: Windows amagent.exe; vendor says the certificate rotates.
+  connectwise-automate:
+    status: certificate
+  connectwise-rmm:
+    status: not-established
+    scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
+  datto-rmm:
+    status: signer-observed
+    signers:
+    - name: Datto, LLC
+      source: https://tria.ge/260223-sm5aasht6f/static1
+      source_party: third-party
+      scope: Windows CagService.exe sample with Datto, LLC certificate subject.
+  goto-resolve:
+    status: certificate
+  kaseya-vsa:
+    status: signer-observed
+    signers:
+    - name: Kaseya Development, LLC
+      source: https://www.herdprotect.com/agentmon.exe-748111f373a88888343368ac85a9b6ecf6ba7eb8.aspx
+      source_party: third-party
+      scope: Historical Windows AgentMon.exe version 6.5.0.1 sample; signer may have
+        changed.
+  level-rmm:
+    status: certificate
+  manageengine-endpoint-central:
+    status: certificate
+  msp360-rmm:
+    status: certificate
+  n-able-n-central:
+    status: not-established
+    scope: The N-sight signer record is not attributable to the N-central classic
+      or MSP Agent packages without a matching sample.
+  n-able-n-sight:
+    status: certificate
+  ninjaone:
+    status: certificate
+  pulseway:
+    status: certificate
+  superops:
+    status: certificate
+  syncro:
+    status: certificate
+  teamviewer:
+    status: certificate

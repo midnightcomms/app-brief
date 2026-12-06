@@ -1,0 +1,8 @@
+// Application: LogMeIn Resolve (GoTo Resolve)
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+// Historical certificates may still appear on timestamped files. Match the file and product separately.
+DeviceFileCertificateInfo
+| where Timestamp > ago(30d)
+| where CertificateSerialNumber in~ ("EAD3A3FFA70C0A20AE2368189935153", "E0C8767BB2D4FEFC2D617DF11CE1B89")
+| project Timestamp, DeviceName, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

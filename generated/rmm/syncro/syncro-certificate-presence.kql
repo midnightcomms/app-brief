@@ -1,0 +1,8 @@
+// Application: Syncro
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+// Historical certificates may still appear on timestamped files. Match the file and product separately.
+DeviceFileCertificateInfo
+| where Timestamp > ago(30d)
+| where CertificateSerialNumber in~ ("DFAD4CA18767F45B3C9FC7565395709")
+| project Timestamp, DeviceName, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

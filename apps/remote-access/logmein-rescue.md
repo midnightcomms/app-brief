@@ -2,24 +2,30 @@
 title: LogMeIn Rescue
 slug: logmein-rescue
 category: remote-access
-summary: Attended remote support service that launches a temporary applet on a customer device.
+summary: Attended remote support service that launches a temporary applet on a customer
+  device.
 vendor: GoTo
 website: https://www.logmeinrescue.com/
-first_party_domains: [logmein.com]
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+first_party_domains:
+- logmein.com
+updated: '2026-12-06'
+updated_utc: '2026-12-06T02:20:00Z'
 supported_os:
 - name: Windows
-  scope: Attended support applet; feature and version support follow the linked vendor requirements.
+  scope: Attended support applet; feature and version support follow the linked vendor
+    requirements.
   source: https://www.logmein.com/products/rescue
 - name: macOS
-  scope: Attended support applet; feature and version support follow the linked vendor requirements.
+  scope: Attended support applet; feature and version support follow the linked vendor
+    requirements.
   source: https://www.logmein.com/products/rescue
 - name: Android
-  scope: Mobile support with feature limits; feature and version support follow the linked vendor requirements.
+  scope: Mobile support with feature limits; feature and version support follow the
+    linked vendor requirements.
   source: https://www.logmein.com/products/rescue
 - name: iOS
-  scope: Mobile support with feature limits; feature and version support follow the linked vendor requirements.
+  scope: Mobile support with feature limits; feature and version support follow the
+    linked vendor requirements.
   source: https://www.logmein.com/products/rescue
 indicators:
   binaries:
@@ -28,7 +34,24 @@ indicators:
     source: https://secure.logmeinrescue.com/Common/Pdfs/LogMeInRescue_ConnectionGuide.pdf
   paths: []
   domains: []
-  certificates: []
+  certificates:
+  - subject: CN=GoTo Technologies USA\, LLC,O=GoTo Technologies USA\, LLC,L=Boston,ST=Massachusetts,C=US,2.5.4.5=5984112,2.5.4.15=Private
+      Organization,1.3.6.1.4.1.311.60.2.1.2=Delaware,1.3.6.1.4.1.311.60.2.1.3=US
+    issuer: CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1,O=DigiCert\,
+      Inc.,C=US
+    serial: EAD3A3FFA70C0A20AE2368189935153
+    sha256: E1CE3E36056006F8B8CDB33AF5380A4F7A3058ADBDB2BDD69648B07079DFB700
+    valid_to: '2028-08-22'
+    source: https://lolrmm.io/api/rmm_tools.json
+    source_party: third-party
+  - subject: CN=GoTo Technologies USA\, LLC,O=GoTo Technologies USA\, LLC,L=Boston,ST=Massachusetts,C=US
+    issuer: CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1,O=DigiCert\,
+      Inc.,C=US
+    serial: C0BD374FB1DDA0EF717161A651929D1
+    sha256: 461FBF15504005C560B524C48BDE4352359F9F6F119188C129F7078D240185E9
+    valid_to: '2027-05-11'
+    source: https://lolrmm.io/api/rmm_tools.json
+    source_party: third-party
 recent_research: []
 ---
 
@@ -52,7 +75,7 @@ No stable, process-specific service destination was established in the reviewed 
 
 ## Signing certificates
 
-No current certificate subject, serial, and fingerprint were verified for the Windows binary from the selected sources. The signing KQL joins observed process hashes to Defender's certificate table; validate the actual signature and trust chain before using it for policy.
+[LOLRMM's third-party signing observations](https://lolrmm.io/api/rmm_tools.json) include DER-encoded certificates associated with LogMeIn Rescue. Their subjects, issuers, serials, SHA-256 fingerprints, and expiration dates are shown below. These are sampled file observations, not a permanent allowlist; compare the certificate on the observed binary and its tenant context.
 
 ## Company and iconography
 

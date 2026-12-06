@@ -1,0 +1,24 @@
+title: Automox Application Path Presence
+id: 1bcdbefa-95ee-5cbc-9249-37d0f384ae4e
+description: Finds Automox process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://docs.automox.com/product/Product_Documentation/Agents/Agent_Requirements/Location_of_Files_Required_By_Automox.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \amagent.exe
+    - \amagent-watchdog.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Automox\
+  condition: selection_name and selection_path

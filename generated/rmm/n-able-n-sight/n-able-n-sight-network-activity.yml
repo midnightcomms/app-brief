@@ -1,0 +1,21 @@
+title: N-able N-sight RMM Process Network Activity
+id: 68d5e03e-7a70-5cc7-956d-0835cdb0c5d1
+description: Finds network connections by Windows processes associated with N-able
+  N-sight RMM; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://documentation.n-able.com/remote-management/userguide/Content/faqs2.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \winagent.exe
+  condition: selection

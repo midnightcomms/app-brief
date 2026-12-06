@@ -1,0 +1,7 @@
+// Application: Level
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("level") and (FolderPath startswith "/usr/local/bin/level")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

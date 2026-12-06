@@ -22,7 +22,7 @@ PAGES = {
 REQUIRED = {
     "DeviceProcessEvents": {"Timestamp", "DeviceName", "FileName", "FolderPath", "SHA1", "ProcessCommandLine"},
     "DeviceNetworkEvents": {"Timestamp", "DeviceName", "InitiatingProcessFileName", "InitiatingProcessFolderPath", "RemoteUrl", "RemoteIP", "RemotePort", "Protocol"},
-    "DeviceFileCertificateInfo": {"SHA1", "IsSigned", "IsTrusted", "Signer", "Issuer", "CertificateSerialNumber"},
+    "DeviceFileCertificateInfo": {"Timestamp", "DeviceName", "SHA1", "IsSigned", "IsTrusted", "Signer", "Issuer", "CertificateSerialNumber"},
 }
 
 

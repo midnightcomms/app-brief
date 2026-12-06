@@ -1,0 +1,23 @@
+title: ManageEngine Endpoint Central Application Process Presence
+id: 55f4e109-5b0d-5d3a-8553-c8b00c232dc6
+description: Finds Windows processes associated with ManageEngine Endpoint Central
+  for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://lolrmm.io/api/rmm_tools.json
+- https://www.manageengine.com/products/desktop-central/agent-installation-knowledge-base.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \dcagentservice.exe
+    - \dcagentregister.exe
+  condition: selection

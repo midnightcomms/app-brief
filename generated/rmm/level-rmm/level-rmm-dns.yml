@@ -1,0 +1,23 @@
+title: Level DNS Presence
+id: 7835195c-3ccc-54f9-bc20-092604b72fd3
+description: Finds DNS lookups for documented Level destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://docs.level.io/en/articles/10697896-offline-troubleshooting
+- https://docs.level.io/en/articles/9927398-av-edr-false-detections
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - agents.level.io
+    - builds.level.io
+  condition: selection_exact

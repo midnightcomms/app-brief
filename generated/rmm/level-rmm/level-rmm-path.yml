@@ -1,0 +1,24 @@
+title: Level Application Path Presence
+id: 52c489df-36bf-5201-b1c4-7eadf6302763
+description: Finds Level process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://docs.level.io/en/articles/10697896-offline-troubleshooting
+- https://docs.level.io/en/articles/9927398-av-edr-false-detections
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \level.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Level\
+  condition: selection_name and selection_path

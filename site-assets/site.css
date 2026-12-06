@@ -26,7 +26,7 @@ a:hover, a:focus-visible { color: var(--accent); }
 .header-links a:hover { border-color: var(--accent); color: var(--accent-dark); }
 .header-tagline { color: var(--muted); font-size: .86rem; }
 main { max-width: 1160px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
-.hero { padding: 3rem 0 2.2rem; }
+.hero { margin: .7rem 0 2rem; padding: 2.1rem 2.35rem; border: 1px solid #d6d0c3; border-radius: 1rem; background: linear-gradient(130deg, #fffefa 0%, #ece8de 100%); box-shadow: 0 8px 26px #25313a0c, inset 0 1px #fff; }
 .hero h1, .profile-title, article h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: -.045em; line-height: 1.1; }
 .hero h1 { display: flex; align-items: center; gap: .16em; font-size: clamp(2rem, 5vw, 4.5rem); margin: .4rem 0 .8rem; white-space: nowrap; }
 .hero .milk-carton { display: block; flex: none; width: auto; height: clamp(4rem, 7vw, 6rem); }
@@ -68,6 +68,8 @@ input::placeholder { color: #7b8586; }
 .card:hover, .card:focus-visible { border-color: var(--accent); box-shadow: 0 9px 24px #25313a17; transform: translateY(-2px); color: var(--ink); }
 .card strong { font-family: Georgia, "Times New Roman", serif; font-size: 1.32rem; line-height: 1.2; }
 .card > span:not(.eyebrow) { color: var(--muted); font-size: .91rem; }
+.card .signing-note { display: block; border-top: 1px solid var(--line); padding-top: .55rem; font-size: .76rem !important; font-weight: 650; color: var(--olive) !important; }
+.card .signing-note.historical { color: var(--muted) !important; }
 .card small { margin-top: auto; }
 .pagination { display: flex; justify-content: center; align-items: center; gap: .4rem; flex-wrap: wrap; margin: 2rem 0; }
 .pagination button { min-width: 2.4rem; padding: .47rem .7rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; }
@@ -166,5 +168,5 @@ footer { border-top: 1px solid var(--line); padding: 1.5rem; text-align: center;
   .cve-table td::before { content: attr(data-label); display: block; margin-bottom: .12rem; color: var(--muted); font-size: .68rem; font-weight: 750; text-transform: uppercase; letter-spacing: .055em; }
   .cve-version { display: inline; margin-left: .45rem; }
 }
-@media (max-width: 470px) { .header-inner { align-items: flex-start; } .brand-group { display: grid; gap: .4rem; } .profile-facts { grid-template-columns: 1fr 1fr; } .hero { padding-top: 1.3rem; } }
+@media (max-width: 470px) { .header-inner { align-items: flex-start; } .brand-group { display: grid; gap: .4rem; } .profile-facts { grid-template-columns: 1fr 1fr; } .hero { padding: 1.3rem 1.2rem; } }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }

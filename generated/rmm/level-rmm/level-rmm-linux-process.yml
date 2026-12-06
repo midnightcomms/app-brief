@@ -1,0 +1,21 @@
+title: Level Linux Process Presence
+id: 81f681fe-c677-5925-97f1-f77e13980566
+description: Finds Linux processes associated with Level; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://docs.level.io/en/articles/10697896-offline-troubleshooting
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /level
+  condition: selection

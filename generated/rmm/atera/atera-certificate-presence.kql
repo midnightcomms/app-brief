@@ -1,0 +1,8 @@
+// Application: Atera
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+// Historical certificates may still appear on timestamped files. Match the file and product separately.
+DeviceFileCertificateInfo
+| where Timestamp > ago(30d)
+| where CertificateSerialNumber in~ ("09D3CBF84332886FF689B04BAF7F768C", "067F6047956624A7159961743D819493", "0B7330A1FF4D39BDAED6A4EC574163B9", "0A28499978E5898DF40A238EB8A552E8")
+| project Timestamp, DeviceName, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

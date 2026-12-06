@@ -1,0 +1,23 @@
+title: Kaseya VSA 9 Application Process Presence
+id: 87d539f0-9602-5eb5-a5ac-0ccac2af1214
+description: Finds Windows processes associated with Kaseya VSA 9 for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://lolrmm.io/api/rmm_tools.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \agentmon.exe
+    - \KaUpdHlp.exe
+    - \KaUsrTsk.exe
+  condition: selection

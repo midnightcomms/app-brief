@@ -2,29 +2,36 @@
 title: AnyDesk
 slug: anydesk
 category: remote-access
-summary: Remote desktop and support software for interactive sessions and unattended access.
+summary: Remote desktop and support software for interactive sessions and unattended
+  access.
 vendor: AnyDesk
 website: https://anydesk.com/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T02:20:00Z'
 supported_os:
 - name: Windows
-  scope: Remote-access client and host; feature and version support follow the linked vendor requirements.
+  scope: Remote-access client and host; feature and version support follow the linked
+    vendor requirements.
   source: https://support.anydesk.com/supported-operating-systems
 - name: macOS
-  scope: Remote-access client and host; feature and version support follow the linked vendor requirements.
+  scope: Remote-access client and host; feature and version support follow the linked
+    vendor requirements.
   source: https://support.anydesk.com/supported-operating-systems
 - name: Linux
-  scope: Remote-access client and host; feature and version support follow the linked vendor requirements.
+  scope: Remote-access client and host; feature and version support follow the linked
+    vendor requirements.
   source: https://support.anydesk.com/supported-operating-systems
 - name: Android
-  scope: Mobile client and host with limitations; feature and version support follow the linked vendor requirements.
+  scope: Mobile client and host with limitations; feature and version support follow
+    the linked vendor requirements.
   source: https://support.anydesk.com/supported-operating-systems
 - name: iOS
-  scope: Mobile client with limitations; feature and version support follow the linked vendor requirements.
+  scope: Mobile client with limitations; feature and version support follow the linked
+    vendor requirements.
   source: https://support.anydesk.com/supported-operating-systems
 - name: ChromeOS
-  scope: Client with limitations; feature and version support follow the linked vendor requirements.
+  scope: Client with limitations; feature and version support follow the linked vendor
+    requirements.
   source: https://support.anydesk.com/supported-operating-systems
 indicators:
   binaries:
@@ -33,18 +40,27 @@ indicators:
     source: https://github.com/ScoopInstaller/Extras/blob/master/bucket/anydesk.json
   paths: []
   domains: []
-  certificates: []
+  certificates:
+  - subject: CN=AnyDesk Software GmbH,O=AnyDesk Software GmbH,L=Stuttgart,ST=Baden-Württemberg,C=DE
+    issuer: CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1,O=DigiCert\,
+      Inc.,C=US
+    serial: 300319D7627DE429659A08315D579B5
+    sha256: A3789D1D854D7F8E1155C3B08BE5EB6AF1AAA9C5C992939B0F98F9881DDD3577
+    valid_to: '2026-02-12'
+    source: https://lolrmm.io/api/rmm_tools.json
+    source_party: third-party
 recent_research:
 - title: 'AnyDesk Security Advisory: Remote Code Execution in AnyDesk Linux Client'
   url: https://trust.anydesk.com/faq
   published_utc: '2026-10-14'
-  scope_note: AnyDesk describes CVE-2026-109390, a pre-authentication flaw exploitable on Linux 8.0.2 over a direct connection;
-    8.0.3 fixes it, and the vendor reports no known customer exploitation.
+  scope_note: AnyDesk describes CVE-2026-109390, a pre-authentication flaw exploitable
+    on Linux 8.0.2 over a direct connection; 8.0.3 fixes it, and the vendor reports
+    no known customer exploitation.
 - title: Ransomware incidents in Japan in the first half of 2026
   url: https://blog.talosintelligence.com/ransomware-incidents-in-japan-in-the-first-half-of-2026/
   published_utc: '2026-09-17'
-  scope_note: Cisco Talos identified AnyDesk among tools in infrastructure associated with The Gentlemen ransomware; this
-    is adversary use of legitimate software.
+  scope_note: Cisco Talos identified AnyDesk among tools in infrastructure associated
+    with The Gentlemen ransomware; this is adversary use of legitimate software.
 ---
 
 # AnyDesk
@@ -67,7 +83,7 @@ No stable, process-specific service destination was established in the reviewed 
 
 ## Signing certificates
 
-No current certificate subject, serial, and fingerprint were verified for the Windows binary from the selected sources. The signing KQL joins observed process hashes to Defender's certificate table; validate the actual signature and trust chain before using it for policy.
+[LOLRMM's third-party signing observations](https://lolrmm.io/api/rmm_tools.json) include DER-encoded certificates associated with AnyDesk. Their subjects, issuers, serials, SHA-256 fingerprints, and expiration dates are shown below. These are sampled file observations, not a permanent allowlist; compare the certificate on the observed binary and its tenant context.
 
 ## Company and iconography
 

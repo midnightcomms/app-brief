@@ -1,0 +1,28 @@
+title: LogMeIn Resolve (GoTo Resolve) Application Path Presence
+id: 337d5425-4f9c-542e-9358-3b2cddadadc6
+description: Finds LogMeIn Resolve (GoTo Resolve) process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://lolrmm.io/api/rmm_tools.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \GoToResolveService.exe
+    - \GoToResolveUnattended.exe
+    - \GoToResolveRemoteControl.exe
+    - \GoToResolveTerminal.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\GoTo Resolve Unattended\
+    - C:\Program Files (x86)\GoTo Resolve Unattended\
+  condition: selection_name and selection_path

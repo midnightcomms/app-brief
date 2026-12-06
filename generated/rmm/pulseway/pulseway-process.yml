@@ -1,0 +1,22 @@
+title: Pulseway Application Process Presence
+id: 62d79aed-1e79-5e02-99a1-4a3b15971b68
+description: Finds Windows processes associated with Pulseway for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://lolrmm.io/api/rmm_tools.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \pcmonitorsrv.exe
+    - \PCMonitorManager.exe
+  condition: selection

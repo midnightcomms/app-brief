@@ -1,0 +1,8 @@
+// Application: ConnectWise Automate
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+// Historical certificates may still appear on timestamped files. Match the file and product separately.
+DeviceFileCertificateInfo
+| where Timestamp > ago(30d)
+| where CertificateSerialNumber in~ ("69646F75A1A32E4C286F5515AD70E20", "4D91EE032DD1A1A4B20E48E75EB2987")
+| project Timestamp, DeviceName, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

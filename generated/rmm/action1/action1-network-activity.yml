@@ -1,0 +1,24 @@
+title: Action1 Process Network Activity
+id: 19c5fb41-3e55-5281-ab7d-fde722ee4dfb
+description: Finds network connections by Windows processes associated with Action1;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://lolrmm.io/api/rmm_tools.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \action1_agent.exe
+    - \action1_connector.exe
+    - \action1_remote.exe
+    - \action1_update.exe
+  condition: selection

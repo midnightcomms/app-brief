@@ -1,0 +1,22 @@
+title: Level Application Process Presence
+id: f91dc331-23e6-5d4d-8574-509e164ee1a6
+description: Finds Windows processes associated with Level for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://docs.level.io/en/articles/10697896-offline-troubleshooting
+- https://docs.level.io/en/articles/9927398-av-edr-false-detections
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \level.exe
+  condition: selection

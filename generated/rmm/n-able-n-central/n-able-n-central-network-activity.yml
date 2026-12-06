@@ -1,0 +1,24 @@
+title: N-able N-central Process Network Activity
+id: 0279a058-9580-5285-857b-36d1cb3327c3
+description: Finds network connections by Windows processes associated with N-able
+  N-central; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://lolrmm.io/api/rmm_tools.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \agent.exe
+    - \AgentMaint.exe
+    - \AgentMonitor.exe
+    - \msp-agent-core.exe
+  condition: selection

@@ -1,0 +1,21 @@
+title: MSP360 RMM Application Process Presence
+id: 3f89a68a-8457-5301-a731-43b9326eb13d
+description: Finds Windows processes associated with MSP360 RMM for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://lolrmm.io/api/rmm_tools.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \RMM.Agent.exe
+  condition: selection

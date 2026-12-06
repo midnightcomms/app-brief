@@ -1,0 +1,25 @@
+title: Syncro Application Process Presence
+id: fc1258a5-e2d9-50a0-89cd-62fd58ff1892
+description: Finds Windows processes associated with Syncro for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://lolrmm.io/api/rmm_tools.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Syncro.Service.exe
+    - \Syncro.App.Runner.exe
+    - \Syncro.Overmind.Service.exe
+    - \SyncroLive.Service.exe
+    - \Kabuto.Service.Runner.exe
+  condition: selection

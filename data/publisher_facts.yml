@@ -3,12 +3,14 @@
 # Country of origin is the founding location, not necessarily the current HQ.
 # All values have linked evidence. Separate country_source is used when needed.
 7-Zip: {year: 1999, country: 'Russia', source: 'https://www.loc.gov/preservation/digital/formats/fdd/fdd000539.shtml', source_party: 'third-party', country_source: 'https://www.crunchbase.com/organization/7-zip', country_source_party: 'third-party', fact_scope: 'project', entity: '7-Zip project (Igor Pavlov)'}
+Action1: {year: 2018, country: 'United States', source: 'https://www.prnewswire.com/news-releases/action1-new-cybersecurity-startup-founded-by-netwrix-veterans-300688035.html', source_party: 'first-party'}
 Acronis: {year: 2003, country: 'Singapore', source: 'https://www.acronis.com/en/pr/2017/acronis-celebrates-three-years-of-returning-the-international-hq-to-singapore-and-the-global-success-of-newly-released-products/', source_party: 'first-party'}
 Adobe: {year: 1982, country: 'United States', source: 'https://www.wikidata.org/wiki/Q11463', source_party: 'third-party'}
 Alibaba: {year: 1999, country: 'China', source: 'https://www.alibabagroup.com/en-US/about-alibaba', source_party: 'first-party'}
 Alibaba Cloud: {year: 2009, country: 'China', source: 'https://www.wikidata.org/wiki/Q17062154', source_party: 'third-party'}
 Anthropic: {year: 2021, country: 'United States', source: 'https://www.wikidata.org/wiki/Q116758847', source_party: 'third-party'}
 AnyDesk: {year: 2014, country: 'Germany', source: 'https://anydesk.com/en/career', source_party: 'first-party'}
+Automox: {year: 2015, country: 'United States', source: 'https://www.sec.gov/Archives/edgar/data/1674892/000167489218000001/xslFormDX01/primary_doc.xml', source_party: 'third-party'}
 Arena: {year: 2025, country: 'United States', source: 'https://research.contrary.com/company/lmarena', source_party: 'third-party', entity: 'LMArena'}
 Atera: {year: 2011, country: 'Israel', source: 'https://en.wikipedia.org/wiki/Atera_Networks', source_party: 'third-party'}
 Base44: {year: 2025, country: 'Israel', source: 'https://www.timesofisrael.com/six-month-old-israeli-startup-is-bought-up-by-website-builder-wix-for-80-million/', source_party: 'third-party'}
@@ -87,3 +89,11 @@ xAI: {year: 2023, country: 'United States', source: 'https://business.cch.com/ip
 Z.ai: {year: 2019, country: 'China', source: 'https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf#page=122', source_party: 'third-party', entity: 'Zhipu AI'}
 ZeroGPT: {year: 2023, country: 'United States', source: 'https://www.cbinsights.com/company/zerogpt', source_party: 'third-party', country_source: 'https://www.zerogpt.com/terms-of-use', country_source_party: 'first-party', fact_scope: 'product', entity: 'ZeroGPT (Olive Works LLC)'}
 Zoom: {year: 2011, country: 'United States', source: 'https://en.wikipedia.org/wiki/Zoom_Communications', source_party: 'third-party'}
+Kaseya: {year: 2000, country: 'United States', source: 'https://www.kaseya.com/company/', source_party: 'first-party'}
+Level: {year: 2019, country: 'United States', source: 'https://level.io/about', source_party: 'first-party', country_source: 'https://github.com/levelrmm/', country_source_party: 'first-party'}
+ManageEngine: {year: 2002, country: 'India', source: 'https://www.manageengine.com/in/makeinindia/', source_party: 'first-party', fact_scope: 'product', entity: 'ManageEngine division of Zoho Corporation'}
+MSP360: {year: 2011, country: 'United States', source: 'https://www.msp360.com/download/msp360-at-a-glance-2023.pdf#page=1', source_party: 'first-party'}
+N-able: {year: 2000, country: 'Canada', source: 'https://www.n-able.com/it/blog/happy-anniversary-to-me', source_party: 'first-party'}
+Pulseway: {year: 2011, country: 'Ireland', source: 'https://en.wikipedia.org/wiki/Pulseway', source_party: 'third-party'}
+SuperOps: {year: 2020, country: 'India', source: 'https://superops.com/press-room', source_party: 'first-party', country_source: 'https://economictimes.indiatimes.com/articleshow/117741246.cms', country_source_party: 'third-party'}
+Syncro: {year: 2011, country: 'United States', source: 'https://cdn.hl.com/pdf/2024/business-management-software-for-it-services-september-2024.pdf#page=16', source_party: 'third-party'}

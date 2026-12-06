@@ -1,0 +1,24 @@
+title: LogMeIn Resolve (GoTo Resolve) Process Network Activity
+id: c6ca090d-7339-52aa-9888-caa18dc6a32c
+description: Finds network connections by Windows processes associated with LogMeIn
+  Resolve (GoTo Resolve); review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://lolrmm.io/api/rmm_tools.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \GoToResolveService.exe
+    - \GoToResolveUnattended.exe
+    - \GoToResolveRemoteControl.exe
+    - \GoToResolveTerminal.exe
+  condition: selection

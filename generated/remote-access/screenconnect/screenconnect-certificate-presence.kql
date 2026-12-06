@@ -1,0 +1,8 @@
+// Application: ScreenConnect
+// Category: remote-access
+// Purpose: presence hunting, not a maliciousness verdict
+// Historical certificates may still appear on timestamped files. Match the file and product separately.
+DeviceFileCertificateInfo
+| where Timestamp > ago(30d)
+| where CertificateSerialNumber in~ ("32284F74D49F7434AD2E4CCB9290158", "FCD7F003C9A632C408699F8FAFAE36E")
+| project Timestamp, DeviceName, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

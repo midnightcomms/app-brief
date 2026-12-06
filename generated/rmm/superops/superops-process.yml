@@ -1,0 +1,22 @@
+title: SuperOps Application Process Presence
+id: 5b71306b-54c9-52f8-856d-7187ab90103e
+description: Finds Windows processes associated with SuperOps for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://lolrmm.io/api/rmm_tools.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \superops.exe
+    - \superopsticket.exe
+  condition: selection

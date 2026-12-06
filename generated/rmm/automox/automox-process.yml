@@ -1,0 +1,22 @@
+title: Automox Application Process Presence
+id: 7f16b59a-118a-5dbf-ad6a-1e69e8ae8e8b
+description: Finds Windows processes associated with Automox for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://docs.automox.com/product/Product_Documentation/Agents/Agent_Requirements/Location_of_Files_Required_By_Automox.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \amagent.exe
+    - \amagent-watchdog.exe
+  condition: selection

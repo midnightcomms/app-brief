@@ -76,7 +76,7 @@ class LintGateTest(unittest.TestCase):
     def test_every_application_has_logscale_download(self):
         profiles = list((self.root / "apps").rglob("*.md"))
         logscale = list((self.root / "generated").rglob("*.logscale"))
-        self.assertEqual(len(profiles), 100)
+        self.assertEqual(len(profiles), 114)
         self.assertGreaterEqual(len(logscale), len(profiles))
         self.assertTrue((self.root / "generated/productivity/seven-zip/seven-zip-macos-process.logscale").exists())
         self.assertTrue((self.root / "generated/productivity/seven-zip/seven-zip-linux-process.logscale").exists())
@@ -91,15 +91,33 @@ class LintGateTest(unittest.TestCase):
     def test_missing_certificate_inventory_or_tprm_section_is_rejected(self):
         path = self.root / "apps" / "rmm" / "ninjaone.md"
         original = path.read_text(encoding="utf-8")
-        path.write_text(original.replace("  certificates: []\n", ""), encoding="utf-8")
+        path.write_text(original.replace("  certificates:\n", "  wrong_key:\n", 1), encoding="utf-8")
         self.assertIn("certificates", self.run_lint("--allow-fixture").stderr)
         path.write_text(original.replace("## TPRM intake considerations", "## Intake notes"), encoding="utf-8")
         self.assertIn("required brief section", self.run_lint("--allow-fixture").stderr)
 
+    def test_signer_review_requires_product_scope_and_source(self):
+        path = self.root / "data" / "signing_review.yml"
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        del data["products"]["automox"]["signers"][0]["source"]
+        path.write_text(yaml.safe_dump(data), encoding="utf-8")
+        result = self.run_lint("--allow-fixture")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("signing review: automox", result.stderr)
+
+    def test_signer_review_must_cover_every_profile(self):
+        path = self.root / "data" / "signing_review.yml"
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        del data["products"]["ninjaone"]
+        path.write_text(yaml.safe_dump(data), encoding="utf-8")
+        result = self.run_lint("--allow-fixture")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("product set must match", result.stderr)
+
     def test_unsourced_os_support_is_rejected(self):
         path = self.root / "apps" / "rmm" / "ninjaone.md"
         original = path.read_text(encoding="utf-8")
-        path.write_text(original.replace("    source: https://www.ninjaone.com/docs/mdm/device-and-os-compatibility/\n", "    source: http://invalid.example/\n", 1), encoding="utf-8")
+        path.write_text(original.replace("  source: https://www.ninjaone.com/docs/mdm/device-and-os-compatibility/\n", "  source: http://invalid.example/\n", 1), encoding="utf-8")
         self.assertIn("non-HTTPS OS source", self.run_lint("--allow-fixture").stderr)
 
     def test_profile_in_wrong_category_folder_is_rejected(self):

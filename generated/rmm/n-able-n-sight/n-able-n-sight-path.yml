@@ -1,0 +1,24 @@
+title: N-able N-sight RMM Application Path Presence
+id: 242a7c9c-b80b-55e4-9c37-b6d439320b05
+description: Finds N-able N-sight RMM process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://documentation.n-able.com/remote-management/userguide/Content/faqs2.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \winagent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Advanced Monitoring Agent\
+    - C:\Program Files (x86)\Advanced Monitoring Agent\
+  condition: selection_name and selection_path

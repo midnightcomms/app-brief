@@ -29782,6 +29782,15 @@ products:
       scope_note: NVD names the managed endpoint component Cyber Protect Cloud Agent; standalone Cyber Protect and Home Office
         products are excluded.
     cves: []
+  action1:
+    cpe:
+      status: matched
+      identifiers:
+      - cpe:2.3:a:action1:agent:*:*:*:*:*:*:*:*
+      source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Action1
+      scope_note: NVD's Action1 Agent family covers the managed endpoint component, not unrelated products using the Action1
+        name.
+    cves: []
   atera:
     cpe:
       status: matched
@@ -29791,12 +29800,114 @@ products:
       scope_note: The reviewed NVD application family identifies Atera; unrelated plugins, extensions, and sibling products
         are excluded.
     cves: []
+  automox:
+    cpe:
+      status: matched
+      identifiers:
+      - cpe:2.3:a:automox:automox:*:*:*:*:*:*:*:*
+      source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Automox
+      scope_note: NVD's Automox family describes the endpoint management product; check component and version before applying
+        a platform CVE to an agent.
+    cves: []
+  connectwise-automate:
+    cpe:
+      status: matched
+      identifiers:
+      - cpe:2.3:a:connectwise:automate:*:*:*:*:*:*:*:*
+      - cpe:2.3:a:connectwise:connectwise_automate:*:*:*:*:*:*:*:*
+      source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ConnectWise+Automate
+      scope_note: Both reviewed NVD families name ConnectWise Automate; the separate Automate API and ConnectWise RMM products
+        are excluded.
+    cves: []
+  connectwise-rmm:
+    cpe:
+      status: not-found
+      identifiers: []
+      source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ConnectWise+RMM
+      scope_note: No exact NVD CPE for the cloud-native ConnectWise RMM Asio agent was returned by the reviewed product search;
+        Automate is a separate product.
+    cves: []
   datto-rmm:
     cpe:
       status: not-found
       identifiers: []
       source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Datto+RMM
       scope_note: No exact NVD CPE for the Datto RMM endpoint agent was established from the reviewed product searches.
+    cves: []
+  goto-resolve:
+    cpe:
+      status: not-found
+      identifiers: []
+      source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=LogMeIn+Resolve+%28GoTo+Resolve%29
+      scope_note: No exact NVD CPE for LogMeIn Resolve or its former GoTo Resolve name was returned by the reviewed search.
+    cves: []
+  kaseya-vsa:
+    cpe:
+      status: matched
+      identifiers:
+      - cpe:2.3:a:kaseya:vsa:*:*:*:*:*:*:*:*
+      - cpe:2.3:a:kaseya:vsa_agent:*:*:*:*:*:*:*:*
+      source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Kaseya+VSA+9
+      scope_note: The VSA and VSA Agent families cover the VSA platform and endpoint agent; verify CVE affected versions against
+        the VSA 9 scope of this brief.
+    cves: []
+  level-rmm:
+    cpe:
+      status: not-found
+      identifiers: []
+      source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Level
+      scope_note: No exact NVD CPE for the Level RMM agent was returned by the reviewed search.
+    cves: []
+  manageengine-endpoint-central:
+    cpe:
+      status: matched
+      identifiers:
+      - cpe:2.3:a:zohocorp:manageengine_endpoint_central:*:*:*:*:*:*:*:*
+      source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ManageEngine+Endpoint+Central
+      scope_note: This is the exact Zoho/ManageEngine Endpoint Central application family; other ManageEngine products are
+        excluded.
+    cves: []
+  msp360-rmm:
+    cpe:
+      status: not-found
+      identifiers: []
+      source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=MSP360+RMM
+      scope_note: No exact NVD CPE for MSP360 RMM was returned; backup and remote desktop siblings are excluded.
+    cves: []
+  n-able-n-central:
+    cpe:
+      status: matched
+      identifiers:
+      - cpe:2.3:a:n-able:n-central:*:*:*:*:*:*:*:*
+      source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=N-able+N-central
+      scope_note: NVD's N-central family covers the management platform; a server CVE is not automatically an agent vulnerability.
+    cves:
+    - id: CVE-2026-86218
+      published_utc: '2026-09-06'
+      summary: 'N-central is vulnerable to a pre-auth remote code execution This issue affects N-central: before 2026.3.1.14.'
+      score: 10.0
+      score_version: '4.0'
+      severity: CRITICAL
+    - id: CVE-2026-18577
+      published_utc: '2026-08-02'
+      summary: An incomplete patch for CVE-2026-18556 allows for authentication bypass and account takeover in N-central Versions
+        through 2026.3.1
+      score: 8.2
+      score_version: '4.0'
+      severity: HIGH
+    - id: CVE-2026-18556
+      published_utc: '2026-08-01'
+      summary: 'Authentication bypass using an alternate path or channel vulnerability in N-able N-central allows Authentication
+        Bypass. This issue affects N-central: through 2026.1.'
+      score: 8.2
+      score_version: '4.0'
+      severity: HIGH
+  n-able-n-sight:
+    cpe:
+      status: not-found
+      identifiers: []
+      source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=N-able+N-sight+RMM
+      scope_note: No exact NVD CPE for the N-sight RMM agent was returned; N-central is a separate N-able product.
     cves: []
   ninjaone:
     cpe:
@@ -29806,6 +29917,27 @@ products:
       source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Ninja
       scope_note: NVD retains a sparse historical NinjaRMM family from before the NinjaOne rebrand; this is not comprehensive
         coverage of current NinjaOne agents.
+    cves: []
+  pulseway:
+    cpe:
+      status: not-found
+      identifiers: []
+      source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Pulseway
+      scope_note: No exact NVD CPE for the Pulseway RMM agent was returned by the reviewed search.
+    cves: []
+  superops:
+    cpe:
+      status: not-found
+      identifiers: []
+      source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=SuperOps
+      scope_note: No exact NVD CPE for the SuperOps endpoint agent was returned by the reviewed search.
+    cves: []
+  syncro:
+    cpe:
+      status: not-found
+      identifiers: []
+      source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Syncro
+      scope_note: The Syncro search returned similarly named Syncro Soft products, not the Servably RMM agent.
     cves: []
   teamviewer:
     cpe:

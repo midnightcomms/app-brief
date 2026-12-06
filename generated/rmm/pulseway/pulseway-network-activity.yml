@@ -1,0 +1,22 @@
+title: Pulseway Process Network Activity
+id: 72556efb-e9fb-506e-82cd-2e92b4721035
+description: Finds network connections by Windows processes associated with Pulseway;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://lolrmm.io/api/rmm_tools.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \pcmonitorsrv.exe
+    - \PCMonitorManager.exe
+  condition: selection

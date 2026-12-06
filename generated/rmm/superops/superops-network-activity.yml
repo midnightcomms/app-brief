@@ -1,0 +1,22 @@
+title: SuperOps Process Network Activity
+id: 5e381414-fe9a-5383-be0f-df298beba382
+description: Finds network connections by Windows processes associated with SuperOps;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://lolrmm.io/api/rmm_tools.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \superops.exe
+    - \superopsticket.exe
+  condition: selection
