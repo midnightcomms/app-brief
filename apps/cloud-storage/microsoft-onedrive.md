@@ -5,14 +5,17 @@ category: cloud-storage
 summary: Microsoft file synchronization client for OneDrive and SharePoint libraries.
 vendor: Microsoft
 website: https://www.microsoft.com/microsoft-365/onedrive/online-cloud-storage
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+first_party_domains: [microsoft.com]
+updated: '2026-12-06'
+updated_utc: '2026-12-06T14:37:00Z'
 supported_os:
 - name: Windows
-  scope: Desktop sync client; feature and version support follow the linked vendor requirements.
+  scope: Desktop sync client; feature and version support follow the linked vendor
+    requirements.
   source: https://support.microsoft.com/en-us/onedrive/onedrive-system-requirements
 - name: macOS
-  scope: Desktop sync client; feature and version support follow the linked vendor requirements.
+  scope: Desktop sync client; feature and version support follow the linked vendor
+    requirements.
   source: https://support.microsoft.com/en-us/onedrive/onedrive-system-requirements
 - name: Android
   scope: Mobile app; feature and version support follow the linked vendor requirements.
@@ -29,6 +32,26 @@ indicators:
   domains: []
   certificates: []
 recent_research: []
+chart_aliases:
+- source_type: macos
+  source_id: '823766827'
+  name: OneDrive
+  identity_source: https://apps.apple.com/us/app/onedrive/id823766827
+  corroboration_source: https://learn.microsoft.com/en-us/purview/endpoint-dlp-create-policy-auto-quarantine-for-onedrive
+  scope_note: The Mac App Store OneDrive listing and Microsoft executable guidance
+    identify the same sync client as the Microsoft OneDrive brief.
+platform_indicators:
+  macOS:
+    processes:
+    - value: OneDrive
+      role: OneDrive macOS sync process
+      source: https://learn.microsoft.com/en-us/purview/endpoint-dlp-create-policy-auto-quarantine-for-onedrive
+      source_party: first-party
+    paths:
+    - value: /Applications/OneDrive.app/Contents/MacOS/OneDrive
+      role: macOS OneDrive sync executable in the application bundle
+      source: https://learn.microsoft.com/en-us/purview/endpoint-dlp-create-policy-auto-quarantine-for-onedrive
+      source_party: first-party
 ---
 
 # Microsoft OneDrive
@@ -44,6 +67,8 @@ NVD CPE family: `cpe:2.3:a:microsoft:onedrive:*:*:*:*:*:*:*:*`. [NVD CPE search]
 ## Endpoint footprint
 
 The linked technical source identifies `OneDrive.exe` on Windows. [Review the source](https://learn.microsoft.com/en-us/sharepoint/use-group-policy) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+Microsoft's [Endpoint DLP guidance](https://learn.microsoft.com/en-us/purview/endpoint-dlp-create-policy-auto-quarantine-for-onedrive) (First party) gives `/Applications/OneDrive.app/Contents/MacOS/OneDrive` as the macOS executable for the OneDrive sync app. The [Mac App Store listing](https://apps.apple.com/us/app/onedrive/id823766827) identifies the OneDrive product and Microsoft publisher. This path describes the standard application bundle, while a user may install or rename the bundle elsewhere; verify the app bundle ID, code signature, and account context.
 
 ## Network telemetry
 

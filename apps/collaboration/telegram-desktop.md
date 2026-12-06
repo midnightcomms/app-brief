@@ -2,11 +2,12 @@
 title: Telegram Desktop
 slug: telegram-desktop
 category: collaboration
-summary: Cloud messaging client with chats, channels, file transfer, and multi-device access.
+summary: Cloud messaging client with chats, channels, file transfer, and multi-device
+  access.
 vendor: Telegram
 website: https://telegram.org/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T14:37:00Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
@@ -28,7 +29,11 @@ indicators:
   - value: Telegram.exe
     role: Windows application process
     source: https://github.com/ScoopInstaller/Extras/blob/master/bucket/telegram.json
-  paths: []
+  paths:
+  - value: C:\Program Files\WindowsApps\TelegramMessengerLLP.TelegramDesktop_
+    role: Microsoft Store AppX package root prefix for Telegram Desktop
+    source: https://github.com/telegramdesktop/tdesktop/issues/30953
+    source_party: third-party
   domains: []
   certificates: []
 recent_research: []
@@ -47,6 +52,8 @@ NVD CPE family: `cpe:2.3:a:telegram:telegram_desktop:*:*:*:*:*:*:*:*`. [NVD CPE 
 ## Endpoint footprint
 
 The community package manifest identifies `Telegram.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/telegram.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+Telegram's [stable release channel](https://telegram.me/s/tgstable?after=668) (First party) links the Microsoft Store product ID. A [Telegram Desktop issue log](https://github.com/telegramdesktop/tdesktop/issues/30953) (Third party, user-submitted) records `Telegram.exe` in `C:\Program Files\WindowsApps\TelegramMessengerLLP.TelegramDesktop_6.8.2.0_x64__t4vj0pshhgkwm\`. The generated path filter uses the version-independent package-family prefix; verify the installed AppX identity and binary hash before attribution.
 
 ## Network telemetry
 

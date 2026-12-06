@@ -1,0 +1,23 @@
+title: Mozilla Firefox Application Path Presence
+id: 61679631-1a3d-55f8-a313-9c76758f694e
+description: Finds Mozilla Firefox process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/ScoopInstaller/Extras/blob/master/bucket/firefox.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \firefox.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Mozilla.Firefox_
+  condition: selection_name and selection_path

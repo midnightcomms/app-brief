@@ -2,19 +2,22 @@
 title: Mozilla Firefox
 slug: mozilla-firefox
 category: browsers
-summary: Mozilla browser with extensions, profiles, enterprise policies, and optional account synchronization.
+summary: Mozilla browser with extensions, profiles, enterprise policies, and optional
+  account synchronization.
 vendor: Mozilla
 website: https://www.firefox.com/
-first_party_domains: [mozilla.org]
+first_party_domains:
+- mozilla.org
 updated: '2026-12-06'
-updated_utc: '2026-12-06T14:14:29Z'
+updated_utc: '2026-12-06T14:37:00Z'
 chart_aliases:
 - source_type: linux
   source_id: org.mozilla.firefox
   name: Firefox
   identity_source: https://flathub.org/apps/org.mozilla.firefox
   corroboration_source: https://support.mozilla.org/en-US/kb/install-firefox-linux
-  scope_note: Mozilla's installation guide names Firefox and the org.mozilla.firefox Flathub package; this is the same browser as the Mozilla Firefox brief.
+  scope_note: Mozilla's installation guide names Firefox and the org.mozilla.firefox
+    Flathub package; this is the same browser as the Mozilla Firefox brief.
 supported_os:
 - name: Windows
   scope: Desktop browser; feature and version support follow the linked vendor requirements.
@@ -36,7 +39,12 @@ indicators:
   - value: firefox.exe
     role: Windows application process
     source: https://github.com/ScoopInstaller/Extras/blob/master/bucket/firefox.json
-  paths: []
+  paths:
+  - value: C:\Program Files\WindowsApps\Mozilla.Firefox_
+    role: Microsoft Store MSIX package root prefix; executable resides beneath the
+      package VFS tree
+    source: https://github.com/cypress-io/cypress/issues/32256
+    source_party: third-party
   domains: []
   certificates: []
 platform_indicators:
@@ -55,8 +63,8 @@ recent_research:
 - title: Security Vulnerabilities fixed in Firefox 161
   url: https://www.mozilla.org/en-US/security/advisories/mfsa2026-131/
   published_utc: '2026-11-24'
-  scope_note: Mozilla lists vulnerabilities fixed in Firefox 161; this advisory applies to the browser and should be checked
-    against installed versions.
+  scope_note: Mozilla lists vulnerabilities fixed in Firefox 161; this advisory applies
+    to the browser and should be checked against installed versions.
 ---
 
 # Mozilla Firefox
@@ -74,6 +82,8 @@ NVD CPE family: `cpe:2.3:a:mozilla:firefox:*:*:*:*:*:*:*:*`, `cpe:2.3:a:mozilla:
 The community package manifest identifies `firefox.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/firefox.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
 
 Mozilla's [Linux installation guide](https://support.mozilla.org/en-US/kb/install-firefox-linux) (First party) identifies its `org.mozilla.firefox` Flathub package. The [Flatpak launcher source](https://github.com/mozilla-firefox/firefox/blob/3e9b55ee9bf86e8de3b35bab1770b9474f9cf6dc/browser/installer/linux/app/flatpak/files/bin/firefox.in) (Third party source mirror) invokes `firefox` at `/app/lib/firefox/firefox`. This is a path inside the Flatpak sandbox, not a universal host path; confirm the app ID and installed version.
+
+The [Mozilla Store installation guide](https://support.mozilla.org/en-US/kb/download-firefox-windows-microsoft-store) (First party) identifies the Windows Store distribution. A [Store-install troubleshooting report](https://github.com/cypress-io/cypress/issues/32256) (Third party, user-submitted) records `firefox.exe` under `C:\Program Files\WindowsApps\Mozilla.Firefox_...\VFS\ProgramFiles\Firefox Package Root\`. The version and architecture change the full path, so the generated path hunt uses only the package-family prefix and requires filename corroboration. Do not use this prefix to identify the traditional Mozilla installer.
 
 ## Network telemetry
 

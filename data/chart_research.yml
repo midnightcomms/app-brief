@@ -130,3 +130,31 @@ links:
   reviewed_utc: '2026-12-06T14:30:10Z'
   scope_note: The Linux process and path are scoped to the Flathub Nextcloud Desktop
     Client package; corroborate the Flatpak app ID and installed version.
+- source_type: windows
+  source_id: 9NZVDKPMR9RD
+  brief_slug: mozilla-firefox
+  identity_source: https://www.microsoft.com/en-us/p/mozilla-firefox/9nzvdkpmr9rd
+  reviewed_utc: '2026-12-06T14:37:00Z'
+  scope_note: The Windows process is scoped to the Microsoft Store product; corroborate
+    the installed package identity, version, path, and signer.
+- source_type: windows
+  source_id: 9NZTWSQNTD0S
+  brief_slug: telegram-desktop
+  identity_source: https://www.microsoft.com/en-us/p/telegram-desktop/9nztwsqntd0s
+  reviewed_utc: '2026-12-06T14:37:00Z'
+  scope_note: The Windows process is scoped to the Microsoft Store product; corroborate
+    the installed package identity, version, path, and signer.
+- source_type: windows
+  source_id: 9WZDNCRDK3WP
+  brief_slug: slack
+  identity_source: https://www.microsoft.com/en-us/p/slack/9wzdncrdk3wp
+  reviewed_utc: '2026-12-06T14:37:00Z'
+  scope_note: The Windows process is scoped to the Microsoft Store product; corroborate
+    the installed package identity, version, path, and signer.
+- source_type: macos
+  source_id: '823766827'
+  brief_slug: microsoft-onedrive
+  identity_source: https://apps.apple.com/us/app/onedrive/id823766827
+  reviewed_utc: '2026-12-06T14:37:00Z'
+  scope_note: The macOS executable path is from Microsoft guidance; corroborate the
+    Mac App Store product ID and installed bundle.

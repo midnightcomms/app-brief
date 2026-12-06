@@ -5,8 +5,8 @@ category: collaboration
 summary: Workspace messaging, channels, huddles, files, and integrations.
 vendor: Salesforce
 website: https://slack.com/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T14:37:00Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
@@ -47,6 +47,8 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 ## Endpoint footprint
 
 The community package manifest identifies `slack.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/slack.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+Slack's [desktop update instructions](https://slack.com/help/articles/360048367814-Update-the-Slack-desktop-app) (First party) identify the Microsoft Store product `9WZDNCRDK3WP` and direct analysts to check for `Slack.exe` and `Update.exe` in Task Manager. `Update.exe` is an updater and is not included as a standalone product detection because that basename is shared by many applications. The instructions show a package-local data folder under `91750D7E.Slack_8she8kybcnzg4`; it is not a verified executable directory. Check the installed Store package ID when attributing a process hit.
 
 ## Network telemetry
 
