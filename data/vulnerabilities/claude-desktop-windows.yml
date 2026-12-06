@@ -1,0 +1,6 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Claude
+  scope_note: No exact NVD CPE was verified for Anthropic's Windows Claude Desktop MSIX; Claude Code and unrelated Claude-named products are excluded.
+cves: []

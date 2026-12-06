@@ -409,3 +409,10 @@ products:
   chatgpt-windows:
     status: not-established
     scope: OpenAI publishes the Store-signed MSIX, but a certificate subject and fingerprint for the installed ChatGPT.exe were not independently verified; a research report observes OpenAI-signed Setup.exe in a separate sideloading campaign.
+  claude-desktop-windows:
+    status: signer-observed
+    signers:
+    - name: Anthropic, PBC
+      source: https://github.com/anthropics/claude-code/issues/106712
+      source_party: third-party
+      scope: User-submitted 2026-11-02 report of official Windows MSIX and bootstrapper signing; current Store build and installed Claude.exe require local validation.

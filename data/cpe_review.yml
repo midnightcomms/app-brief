@@ -622,3 +622,7 @@ chatgpt-windows:
   status: not-found
   families: []
   scope_note: No exact NVD CPE for OpenAI's current Windows Store desktop app was verified; third-party ChatGPT wrappers and plugins are excluded.
+claude-desktop-windows:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE for Anthropic's Windows Claude Desktop MSIX was verified; Claude Code and unrelated Claude-named products are excluded.

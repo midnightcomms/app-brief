@@ -7,6 +7,13 @@ links:
   reviewed_utc: '2026-12-06T15:01:00Z'
   scope_note: OpenAI maps this Store ID to the current Windows app package OpenAI.Codex;
     ChatGPT Classic uses a separate Store listing and must not be conflated.
+- source_type: windows
+  source_id: 9P6K58THS811
+  brief_slug: claude-desktop-windows
+  identity_source: https://www.microsoft.com/en-us/p/claude/9p6k58ths811
+  reviewed_utc: '2026-12-06T15:06:30Z'
+  scope_note: The Store listing is Claude by Anthropic; the observed Claude.exe MSIX path
+    is versioned, and the Claude Code CLI and web service have separate footprints.
 - source_type: macos
   source_id: '462054704'
   brief_slug: microsoft-word

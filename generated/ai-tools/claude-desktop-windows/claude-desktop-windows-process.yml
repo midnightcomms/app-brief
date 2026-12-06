@@ -1,0 +1,22 @@
+title: Claude Desktop for Windows Application Process Presence
+id: 23dc86c5-0a4a-5b0c-9650-0b46a6aa9874
+description: Finds Windows processes associated with Claude Desktop for Windows for
+  application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://claude.ai/
+- https://github.com/anthropics/claude-code/issues/59692
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Claude.exe
+  condition: selection

@@ -1,0 +1,22 @@
+title: Claude Desktop for Windows Process Network Activity
+id: 54d36450-7b7e-5e9d-b292-a17f23509752
+description: Finds network connections by Windows processes associated with Claude
+  Desktop for Windows; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://claude.ai/
+- https://github.com/anthropics/claude-code/issues/59692
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Claude.exe
+  condition: selection
