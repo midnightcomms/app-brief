@@ -3,7 +3,7 @@ id: 83f10b1f-7950-51d9-9e65-c8bae585fc7b
 description: Finds Nextcloud Desktop process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://docs.nextcloud.com/server/stable/admin_manual/desktop/troubleshooting.html
 falsepositives:

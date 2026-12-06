@@ -598,3 +598,7 @@ level-rmm:
   status: not-found
   families: []
   scope_note: No exact NVD CPE for the Level RMM agent was returned by the reviewed search.
+sober:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE was returned for the VinegarHQ Sober Linux runtime; Roblox client and unrelated sober-named products are excluded.

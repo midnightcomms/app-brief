@@ -1,0 +1,21 @@
+title: Nextcloud Desktop Linux Process Presence
+id: 9019729d-8027-5602-892c-a84d98bc9020
+description: Finds Linux processes associated with Nextcloud Desktop; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.nextcloud.desktopclient.nextcloud/blob/6b546e63f16730896ef2bdfe1e1612bd2c32dec6/com.nextcloud.desktopclient.nextcloud.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /nextcloud
+  condition: selection

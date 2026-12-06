@@ -116,3 +116,17 @@ links:
   reviewed_utc: '2026-12-06T14:24:47Z'
   scope_note: The Linux process and path are specific to the Flathub package; corroborate
     the Flatpak app ID and installed version.
+- source_type: linux
+  source_id: org.vinegarhq.Sober
+  brief_slug: sober
+  identity_source: https://flathub.org/apps/org.vinegarhq.Sober
+  reviewed_utc: '2026-12-06T14:29:40Z'
+  scope_note: The Linux executable names and paths are from the pinned Flathub package
+    manifest; corroborate the Flatpak app ID and release on the endpoint.
+- source_type: linux
+  source_id: com.nextcloud.desktopclient.nextcloud
+  brief_slug: nextcloud-desktop
+  identity_source: https://flathub.org/apps/com.nextcloud.desktopclient.nextcloud
+  reviewed_utc: '2026-12-06T14:30:10Z'
+  scope_note: The Linux process and path are scoped to the Flathub Nextcloud Desktop
+    Client package; corroborate the Flatpak app ID and installed version.

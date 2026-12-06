@@ -141,10 +141,19 @@ class LintGateTest(unittest.TestCase):
     def test_every_application_has_logscale_download(self):
         profiles = list((self.root / "apps").rglob("*.md"))
         logscale = list((self.root / "generated").rglob("*.logscale"))
-        self.assertEqual(len(profiles), 114)
+        self.assertGreaterEqual(len(profiles), 115)
         self.assertGreaterEqual(len(logscale), len(profiles))
         self.assertTrue((self.root / "generated/productivity/seven-zip/seven-zip-macos-process.logscale").exists())
         self.assertTrue((self.root / "generated/productivity/seven-zip/seven-zip-linux-process.logscale").exists())
+        self.assertTrue((self.root / "generated/gaming/sober/sober-linux-process.logscale").exists())
+        self.assertFalse((self.root / "generated/gaming/sober/sober-web-presence.kql").exists())
+
+    def test_duplicate_product_vulnerability_record_is_rejected(self):
+        path = self.root / "data" / "vulnerabilities" / "google-chrome.yml"
+        path.write_text("cpe: {}\ncves: []\n", encoding="utf-8")
+        result = self.run_lint("--allow-fixture")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("duplicate or invalid product vulnerability record", result.stderr)
 
     def test_uncategorized_markdown_is_rejected(self):
         (self.root / "docs" / "uncategorized.md").write_text("# Untagged\n", encoding="utf-8")

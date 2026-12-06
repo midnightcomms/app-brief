@@ -379,3 +379,6 @@ products:
     status: certificate
   teamviewer:
     status: certificate
+  sober:
+    status: not-established
+    scope: Linux Flatpak executable; no product-specific code-signing certificate subject and fingerprint were verified.

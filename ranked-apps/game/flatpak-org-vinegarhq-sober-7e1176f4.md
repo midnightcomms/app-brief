@@ -8,8 +8,9 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/org.vinegarhq.Sober
-updated_utc: '2026-12-06T13:37:22Z'
-coverage: chart-only
+updated_utc: '2026-12-06T14:29:40Z'
+coverage: research-linked
+research_brief: sober
 app_id: org.vinegarhq.Sober
 ---
 
@@ -30,4 +31,4 @@ Position 2 in the global [Flathub popular collection](https://flathub.org/api/v2
 
 ## Research and detection status
 
-This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.
+A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/sober/index.html) contains sourced Linux process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The Linux executable names and paths are from the pinned Flathub package manifest; corroborate the Flatpak app ID and release on the endpoint. The chart position is a popularity signal, not evidence of use on a particular endpoint.

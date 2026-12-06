@@ -29,6 +29,7 @@ GENERATED = ROOT / "generated"
 SITE = ROOT / "_site"
 PUBLISHERS = ROOT / "data" / "publisher_facts.yml"
 VULNERABILITIES = ROOT / "data" / "vulnerabilities.yml"
+VULNERABILITY_PROFILES = ROOT / "data" / "vulnerabilities"
 SIGNING_REVIEW = ROOT / "data" / "signing_review.yml"
 NAMESPACE = uuid.UUID("4e2a4e2d-2efb-48ea-b6ab-f4cfb3f9d36d")
 SLUG = re.compile(r"^[a-z][a-z0-9-]*$")
@@ -173,8 +174,16 @@ def validate_profile(path: Path, meta: dict) -> None:
     mode = meta.get("presence_mode", "endpoint")
     if mode not in ("endpoint", "web"):
         raise ValueError(f"{path}: presence_mode must be endpoint or web")
-    if mode == "endpoint" and not indicators.get("binaries"):
+    platform_inventory = meta.get("platform_indicators", {})
+    has_platform_process = isinstance(platform_inventory, dict) and any(
+        isinstance(inventory, dict) and isinstance(inventory.get("processes"), list)
+        and any(isinstance(item, dict) and item.get("detect", True) for item in inventory["processes"])
+        for inventory in platform_inventory.values()
+    )
+    if mode == "endpoint" and not indicators.get("binaries") and not has_platform_process:
         raise ValueError(f"{path}: endpoint profile requires a sourced executable")
+    if mode == "web" and platform_inventory:
+        raise ValueError(f"{path}: web profile cannot claim a local platform executable")
     if mode == "web" and (indicators.get("binaries") or indicators.get("paths") or not indicators.get("domains")):
         raise ValueError(f"{path}: web profile requires domains and no Windows binaries or paths")
     if mode == "web" and (not isinstance(indicators["domains"], list)
@@ -253,12 +262,24 @@ def validate_profile(path: Path, meta: dict) -> None:
                     raise ValueError(f"{path}: invalid {platform} path")
 
 
-def profiles() -> list[tuple[dict, str]]:
-    found = []
-    seen_slugs: set[str] = set()
+def vulnerability_snapshot() -> dict:
+    """Load the reviewed NVD snapshot and small per-product research records."""
     vulnerability_data = yaml.safe_load(VULNERABILITIES.read_text(encoding="utf-8"))
     if not isinstance(vulnerability_data, dict) or not isinstance(vulnerability_data.get("products"), dict):
         raise ValueError("data/vulnerabilities.yml: products mapping is required")
+    for path in sorted(VULNERABILITY_PROFILES.glob("*.yml")):
+        slug = path.stem
+        product = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if slug in vulnerability_data["products"] or not isinstance(product, dict) or set(product) != {"cpe", "cves"}:
+            raise ValueError(f"{path}: duplicate or invalid product vulnerability record")
+        vulnerability_data["products"][slug] = product
+    return vulnerability_data
+
+
+def profiles() -> list[tuple[dict, str]]:
+    found = []
+    seen_slugs: set[str] = set()
+    vulnerability_data = vulnerability_snapshot()
     for path in sorted(APPS.rglob("*.md")):
         meta, body = read_markdown(path)
         product_vulns = vulnerability_data["products"].get(meta.get("slug"))
@@ -352,7 +373,7 @@ def kql(meta: dict) -> dict[str, str]:
     paths = [x["value"] for x in detected(meta, "paths")]
     domains = [x["value"] for x in detected(meta, "domains")]
     prefix = f"// Application: {meta['title']}\n// Category: {meta['category']}\n// Purpose: presence hunting, not a maliciousness verdict\n"
-    if not names:
+    if not names and meta.get("presence_mode", "endpoint") == "web":
         host_list = ", ".join(map(q, domains))
         return {f"{slug}-web-presence.kql": prefix +
             "// Browser destination lead; shared browsers do not prove an installed application.\n"
@@ -378,7 +399,7 @@ def kql(meta: dict) -> dict[str, str]:
         "DeviceNetworkEvents\n| where Timestamp > ago(30d)\n"
         f"| where InitiatingProcessFileName in~ ({name_list})\n"
         "| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType\n",
-    }
+    } if names else {}
     certificate_serials = [cert["serial"] for cert in meta["indicators"]["certificates"]]
     review = meta["signing_review"]
     if review["status"] == "certificate":
@@ -387,7 +408,7 @@ def kql(meta: dict) -> dict[str, str]:
         signer_names = list(dict.fromkeys(item["name"] for item in review["signers"]))
     else:
         signer_names = []
-    if signer_names:
+    if signer_names and names:
         signer_list = ", ".join(map(q, signer_names))
         out[f"{slug}-signer-presence.kql"] = (prefix +
             "// Product-scoped process and observed signer. Signer names can span products and rotate.\n"
@@ -405,10 +426,10 @@ def kql(meta: dict) -> dict[str, str]:
             "DeviceFileCertificateInfo\n| where Timestamp > ago(30d)\n"
             f"| where CertificateSerialNumber in~ ({serial_list})\n"
             "| project Timestamp, DeviceName, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber\n")
-    if paths:
+    if paths and names:
         clauses = " or ".join(f"FolderPath startswith {q(p)}" for p in paths)
         out[f"{slug}-path.kql"] = prefix + "DeviceProcessEvents\n| where Timestamp > ago(30d)\n" + f"| where FileName in~ ({name_list}) and ({clauses})\n" + "| project Timestamp, DeviceName, FileName, FolderPath, SHA1\n"
-    if domains:
+    if domains and names:
         clauses = " or ".join(
             f"RemoteHost endswith {q(d[1:])}" if d.startswith("*.")
             else f"(RemoteHost =~ {q(d)} or RemoteHost endswith {q('.' + d)})"
@@ -649,7 +670,9 @@ def profile_facts(meta: dict, publishers: dict) -> str:
         country_source = html.escape(company.get("country_source", company["source"]), quote=True)
         country_party = company.get("country_source_party", company["source_party"])
         country_badge = f' <span class="source-party {country_party}">{country_party.replace("-", " ").title()}</span>'
-        origin = f'<a href="{country_source}">{html.escape(company["country"])}</a>{country_badge}'
+        origin = (f'<span class="unverified">{html.escape(company["country"])}</span>'
+                  if company["country"] == "Not established"
+                  else f'<a href="{country_source}">{html.escape(company["country"])}</a>{country_badge}')
         founded_label = {"organization": "Publisher founded", "project": "Project started", "product": "Product launched"}[company.get("fact_scope", "organization")]
         entity = company.get("entity", meta["vendor"])
     else:
@@ -803,9 +826,14 @@ def indicator_table(items: list[dict], heading: str, meta: dict) -> str:
     return f'<section><h3>{heading}</h3><div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Role</th><th>Detection</th><th>Evidence</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>'
 
 
-def certificate_table(items: list[dict], meta: dict, has_binary: bool = True) -> str:
+def certificate_table(items: list[dict], meta: dict) -> str:
     if not items:
-        note = 'Run the signing KQL to inspect observed binaries.' if has_binary else 'Browser-only access has no service-specific local signing certificate in this profile.'
+        if meta.get("presence_mode") == "web":
+            note = 'Browser-only access has no service-specific local signing certificate in this profile.'
+        elif meta["indicators"]["binaries"]:
+            note = 'Run the signing KQL to inspect observed Windows binaries.'
+        else:
+            note = 'This profile has no Windows binary or certificate inventory; verify the package source and installed Linux or macOS executable separately.'
         return f'<section><h3>Code-signing certificates</h3><p>No verified certificate subject, serial, and fingerprint are recorded for this profile. {note}</p></section>'
     rows = []
     for cert in items:
@@ -1010,7 +1038,7 @@ def build() -> None:
         for platform, platform_items in meta.get("platform_indicators", {}).items():
             inventory += indicator_table(platform_items.get("processes", []), f"{platform} process names", meta)
             inventory += indicator_table(platform_items.get("paths", []), f"{platform} executable paths and folders", meta)
-        inventory += signer_panel(meta) + certificate_table(indicators["certificates"], meta, bool(indicators["binaries"])) + '</section>'
+        inventory += signer_panel(meta) + certificate_table(indicators["certificates"], meta) + '</section>'
         updated = html.escape(meta["updated_utc"])
         research = recent_research(meta, as_of)
         intel_count += bool(research)

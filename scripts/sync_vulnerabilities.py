@@ -7,13 +7,11 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-import yaml
-
-from catalog import APPS, VULNERABILITIES, read_markdown, vulnerability_sections
+from catalog import APPS, read_markdown, vulnerability_sections, vulnerability_snapshot
 
 
 def main() -> None:
-    snapshot = yaml.safe_load(VULNERABILITIES.read_text(encoding="utf-8"))
+    snapshot = vulnerability_snapshot()
     checked = snapshot["checked_utc"]
     date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

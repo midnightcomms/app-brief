@@ -1,0 +1,6 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=VinegarHQ+Sober
+  scope_note: No exact NVD CPE for the VinegarHQ Sober Linux runtime was returned by the reviewed search; the Roblox Android client is a separate product.
+cves: []

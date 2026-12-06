@@ -1,0 +1,22 @@
+title: Sober Linux Process Presence
+id: 9ef4ccaa-0793-5757-b679-6e131dc47620
+description: Finds Linux processes associated with Sober; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.vinegarhq.Sober/blob/24a0e0c4d7bfb0696f93af71ce075b32717b26f1/org.vinegarhq.Sober.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /sober
+    - /sober_services
+  condition: selection

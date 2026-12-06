@@ -97,3 +97,4 @@ N-able: {year: 2000, country: 'Canada', source: 'https://www.n-able.com/it/blog/
 Pulseway: {year: 2011, country: 'Ireland', source: 'https://en.wikipedia.org/wiki/Pulseway', source_party: 'third-party'}
 SuperOps: {year: 2020, country: 'India', source: 'https://superops.com/press-room', source_party: 'first-party', country_source: 'https://economictimes.indiatimes.com/articleshow/117741246.cms', country_source_party: 'third-party'}
 Syncro: {year: 2011, country: 'United States', source: 'https://cdn.hl.com/pdf/2024/business-management-software-for-it-services-september-2024.pdf#page=16', source_party: 'third-party'}
+Sober project: {year: 2024, country: 'Not established', source: 'https://github.com/vinegarhq/sober', source_party: 'first-party', fact_scope: 'product', entity: 'Sober community project (VinegarHQ)'}
