@@ -1,0 +1,23 @@
+title: Power BI Desktop Process Network Activity
+id: 4a6a2690-f226-59bf-8215-23fdc0e1ba1c
+description: Finds network connections by Windows processes associated with Power
+  BI Desktop; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://addremoveprograms.com/application/power-bi-desktop/
+- https://github.com/microsoft/skills-for-fabric/issues/128
+- https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-troubleshooting-sign-in
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \PBIDesktop.exe
+  condition: selection

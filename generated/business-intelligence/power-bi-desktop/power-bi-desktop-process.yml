@@ -1,0 +1,23 @@
+title: Power BI Desktop Application Process Presence
+id: 1dff87e1-6e83-5b55-a8fc-752c45075d49
+description: Finds Windows processes associated with Power BI Desktop for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://addremoveprograms.com/application/power-bi-desktop/
+- https://github.com/microsoft/skills-for-fabric/issues/128
+- https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-troubleshooting-sign-in
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \PBIDesktop.exe
+  condition: selection

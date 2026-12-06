@@ -144,6 +144,13 @@ links:
   reviewed_utc: '2026-12-06T14:47:51Z'
   scope_note: The Windows process and package path are scoped to the Store product;
     corroborate the AppX identity, version, hash, and current signer.
+- source_type: windows
+  source_id: 9NTXR16HNW1T
+  brief_slug: power-bi-desktop
+  identity_source: https://www.microsoft.com/en-us/p/power-bi-desktop/9ntxr16hnw1t
+  reviewed_utc: '2026-12-06T14:58:00Z'
+  scope_note: The Windows Store package and direct-download installer are separate channels;
+    verify the installed package identity, version, path, and signer before attribution.
 - source_type: linux
   source_id: com.usebottles.bottles
   brief_slug: bottles

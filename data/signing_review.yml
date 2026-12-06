@@ -399,3 +399,10 @@ products:
   bottles:
     status: not-established
     scope: Linux Flatpak executable; no product-specific code-signing certificate subject and fingerprint were verified.
+  power-bi-desktop:
+    status: signer-observed
+    signers:
+    - name: Microsoft Corporation
+      source: https://addremoveprograms.com/application/power-bi-desktop/
+      source_party: third-party
+      scope: Direct-download Power BI Desktop 2.157.1354.0 Windows installer only; the installed PBIDesktop.exe and Store package need separate signature validation.

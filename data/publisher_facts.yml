@@ -46,7 +46,7 @@ Lovable: {year: 2023, country: 'Sweden', source: 'https://www.wikidata.org/wiki/
 Malwarebytes: {year: 2008, country: 'United States', source: 'https://www.wikidata.org/wiki/Q19831929', source_party: 'third-party'}
 Manus: {year: 2022, country: 'China', source: 'https://en.wikipedia.org/wiki/Manus_(AI_agent)', source_party: 'third-party', entity: 'Butterfly Effect (original developer)'}
 Meta: {year: 2004, country: 'United States', source: 'https://en.wikipedia.org/wiki/Meta_Platforms', source_party: 'third-party', entity: 'Meta Platforms'}
-Microsoft: {year: 1975, country: 'United States', source: 'https://www.wikidata.org/wiki/Q2283', source_party: 'third-party'}
+Microsoft: {year: 1975, country: 'United States', source: 'https://news.microsoft.com/facts-about-microsoft/', source_party: 'first-party'}
 Moonshot AI: {year: 2023, country: 'China', source: 'https://www.wikidata.org/wiki/Q130270266', source_party: 'third-party'}
 Mozilla: {year: 2003, country: 'United States', source: 'https://blog.mozilla.org/press/2003/07/mozilla-org-announces-launch-of-the-mozilla-foundation-to-lead-open-source-browser-efforts/', source_party: 'first-party', entity: 'Mozilla Foundation'}
 Nextcloud: {year: 2016, country: 'Germany', source: 'https://vendorcompliance.surf.nl/wp-content/uploads/2026/07/260716-Technical-appendix-Nextcloud-1.0-public-version-clean.pdf#page=9', source_party: 'third-party', entity: 'Nextcloud GmbH'}

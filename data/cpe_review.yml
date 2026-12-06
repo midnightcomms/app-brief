@@ -614,3 +614,7 @@ bottles:
   status: not-found
   families: []
   scope_note: NVD has historical versions 50 through 51.6; no current 67.x CPE was verified for the Flathub release, and Wine and hosted software are excluded.
+power-bi-desktop:
+  status: not-found
+  families: []
+  scope_note: No Desktop-specific NVD CPE was verified; Power BI mobile, service, and Report Server entries are separate products and excluded.

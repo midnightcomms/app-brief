@@ -1,0 +1,6 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Power%20BI%20Desktop
+  scope_note: No Desktop-specific CPE was verified. Do not apply mobile Power BI, Power BI service, or Power BI Report Server CPEs to this Windows application.
+cves: []
