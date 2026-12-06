@@ -3,5 +3,5 @@
 // Purpose: presence hunting, not a maliciousness verdict
 DeviceProcessEvents
 | where Timestamp > ago(30d)
-| where (FileName in~ ("dolphin-emu") and (FolderPath startswith "/app/bin/dolphin-emu"))
-| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine
+| where FileName in~ ("dolphin-emu") and (FolderPath startswith "/app/bin/dolphin-emu")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1
