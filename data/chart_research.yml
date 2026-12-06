@@ -1,81 +1,118 @@
 reviewed_utc: '2026-12-06T13:48:00Z'
 links:
-  - source_type: macos
-    source_id: '462054704'
-    brief_slug: microsoft-word
-    identity_source: https://apps.apple.com/us/app/microsoft-word/id462054704
-    scope_note: The reviewed brief has sourced macOS process and path observations; verify the installed Mac App Store package version on the endpoint.
-  - source_type: macos
-    source_id: '462058435'
-    brief_slug: microsoft-excel
-    identity_source: https://apps.apple.com/us/app/microsoft-excel/id462058435
-    scope_note: The reviewed brief has sourced macOS process and path observations; verify the installed Mac App Store package version on the endpoint.
-  - source_type: macos
-    source_id: '462062816'
-    brief_slug: microsoft-powerpoint
-    identity_source: https://apps.apple.com/us/app/microsoft-powerpoint/id462062816
-    scope_note: The reviewed brief has sourced macOS process and path observations; verify the installed Mac App Store package version on the endpoint.
-  - source_type: linux
-    source_id: org.libreoffice.LibreOffice
-    brief_slug: libreoffice
-    identity_source: https://flathub.org/apps/org.libreoffice.LibreOffice
-    scope_note: The reviewed brief has sourced Linux process and path observations for the Flathub package; corroborate a hit with the Flatpak app ID.
-  - source_type: linux
-    source_id: com.discordapp.Discord
-    brief_slug: discord
-    identity_source: https://flathub.org/apps/com.discordapp.Discord
-    scope_note: The reviewed brief has sourced Linux process and path observations for the Flathub package; corroborate a hit with the Flatpak app ID.
-  - source_type: linux
-    source_id: com.google.Chrome
-    brief_slug: google-chrome
-    identity_source: https://flathub.org/apps/com.google.Chrome
-    reviewed_utc: '2026-12-06T14:08:39Z'
-    scope_note: The Linux process and path are observations for the Flathub package, not every Google Chrome Linux installation; corroborate the Flatpak app ID.
-  - source_type: linux
-    source_id: com.visualstudio.code
-    brief_slug: visual-studio-code
-    identity_source: https://flathub.org/apps/com.visualstudio.code
-    reviewed_utc: '2026-12-06T14:08:39Z'
-    scope_note: The Linux process and path are specific to the unofficial Flathub package built from Microsoft's DEB; corroborate the Flatpak app ID and package version.
-  - source_type: linux
-    source_id: org.mozilla.firefox
-    brief_slug: mozilla-firefox
-    identity_source: https://flathub.org/apps/org.mozilla.firefox
-    reviewed_utc: '2026-12-06T14:14:29Z'
-    scope_note: Flathub lists this product as Firefox while the existing brief uses Mozilla Firefox; the Linux executable path is package-specific, so corroborate the Flatpak app ID.
-  - source_type: linux
-    source_id: org.videolan.VLC
-    brief_slug: vlc
-    identity_source: https://flathub.org/apps/org.videolan.VLC
-    reviewed_utc: '2026-12-06T14:14:29Z'
-    scope_note: Flathub lists this product as VLC while the existing brief uses VLC media player; the Linux executable path is package-specific, so corroborate the Flatpak app ID.
-  - source_type: linux
-    source_id: com.rustdesk.RustDesk
-    brief_slug: rustdesk
-    identity_source: https://flathub.org/apps/com.rustdesk.RustDesk
-    reviewed_utc: '2026-12-06T14:18:22Z'
-    scope_note: The process and path are from the RustDesk Flathub package; corroborate the Flatpak app ID and installation scope.
-  - source_type: linux
-    source_id: com.microsoft.Edge
-    brief_slug: microsoft-edge
-    identity_source: https://flathub.org/apps/com.microsoft.Edge
-    reviewed_utc: '2026-12-06T14:18:22Z'
-    scope_note: The Linux executable path is specific to the stable Flathub Edge package; corroborate the Flatpak app ID and version.
-  - source_type: linux
-    source_id: org.signal.Signal
-    brief_slug: signal-desktop
-    identity_source: https://flathub.org/apps/org.signal.Signal
-    reviewed_utc: '2026-12-06T14:18:22Z'
-    scope_note: The process and path are from the Signal Desktop Flathub launcher; corroborate the Flatpak app ID and version.
-  - source_type: linux
-    source_id: com.anydesk.Anydesk
-    brief_slug: anydesk
-    identity_source: https://flathub.org/apps/com.anydesk.Anydesk
-    reviewed_utc: '2026-12-06T14:18:22Z'
-    scope_note: The process and path are from the AnyDesk Flathub package; corroborate the Flatpak app ID and deployment role.
-  - source_type: linux
-    source_id: com.getpostman.Postman
-    brief_slug: postman
-    identity_source: https://flathub.org/apps/com.getpostman.Postman
-    reviewed_utc: '2026-12-06T14:18:22Z'
-    scope_note: The process and path are from the Postman Flathub launcher; corroborate the Flatpak app ID and version.
+- source_type: macos
+  source_id: '462054704'
+  brief_slug: microsoft-word
+  identity_source: https://apps.apple.com/us/app/microsoft-word/id462054704
+  scope_note: The reviewed brief has sourced macOS process and path observations;
+    verify the installed Mac App Store package version on the endpoint.
+- source_type: macos
+  source_id: '462058435'
+  brief_slug: microsoft-excel
+  identity_source: https://apps.apple.com/us/app/microsoft-excel/id462058435
+  scope_note: The reviewed brief has sourced macOS process and path observations;
+    verify the installed Mac App Store package version on the endpoint.
+- source_type: macos
+  source_id: '462062816'
+  brief_slug: microsoft-powerpoint
+  identity_source: https://apps.apple.com/us/app/microsoft-powerpoint/id462062816
+  scope_note: The reviewed brief has sourced macOS process and path observations;
+    verify the installed Mac App Store package version on the endpoint.
+- source_type: linux
+  source_id: org.libreoffice.LibreOffice
+  brief_slug: libreoffice
+  identity_source: https://flathub.org/apps/org.libreoffice.LibreOffice
+  scope_note: The reviewed brief has sourced Linux process and path observations for
+    the Flathub package; corroborate a hit with the Flatpak app ID.
+- source_type: linux
+  source_id: com.discordapp.Discord
+  brief_slug: discord
+  identity_source: https://flathub.org/apps/com.discordapp.Discord
+  scope_note: The reviewed brief has sourced Linux process and path observations for
+    the Flathub package; corroborate a hit with the Flatpak app ID.
+- source_type: linux
+  source_id: com.google.Chrome
+  brief_slug: google-chrome
+  identity_source: https://flathub.org/apps/com.google.Chrome
+  reviewed_utc: '2026-12-06T14:08:39Z'
+  scope_note: The Linux process and path are observations for the Flathub package,
+    not every Google Chrome Linux installation; corroborate the Flatpak app ID.
+- source_type: linux
+  source_id: com.visualstudio.code
+  brief_slug: visual-studio-code
+  identity_source: https://flathub.org/apps/com.visualstudio.code
+  reviewed_utc: '2026-12-06T14:08:39Z'
+  scope_note: The Linux process and path are specific to the unofficial Flathub package
+    built from Microsoft's DEB; corroborate the Flatpak app ID and package version.
+- source_type: linux
+  source_id: org.mozilla.firefox
+  brief_slug: mozilla-firefox
+  identity_source: https://flathub.org/apps/org.mozilla.firefox
+  reviewed_utc: '2026-12-06T14:14:29Z'
+  scope_note: Flathub lists this product as Firefox while the existing brief uses
+    Mozilla Firefox; the Linux executable path is package-specific, so corroborate
+    the Flatpak app ID.
+- source_type: linux
+  source_id: org.videolan.VLC
+  brief_slug: vlc
+  identity_source: https://flathub.org/apps/org.videolan.VLC
+  reviewed_utc: '2026-12-06T14:14:29Z'
+  scope_note: Flathub lists this product as VLC while the existing brief uses VLC
+    media player; the Linux executable path is package-specific, so corroborate the
+    Flatpak app ID.
+- source_type: linux
+  source_id: com.rustdesk.RustDesk
+  brief_slug: rustdesk
+  identity_source: https://flathub.org/apps/com.rustdesk.RustDesk
+  reviewed_utc: '2026-12-06T14:18:22Z'
+  scope_note: The process and path are from the RustDesk Flathub package; corroborate
+    the Flatpak app ID and installation scope.
+- source_type: linux
+  source_id: com.microsoft.Edge
+  brief_slug: microsoft-edge
+  identity_source: https://flathub.org/apps/com.microsoft.Edge
+  reviewed_utc: '2026-12-06T14:18:22Z'
+  scope_note: The Linux executable path is specific to the stable Flathub Edge package;
+    corroborate the Flatpak app ID and version.
+- source_type: linux
+  source_id: org.signal.Signal
+  brief_slug: signal-desktop
+  identity_source: https://flathub.org/apps/org.signal.Signal
+  reviewed_utc: '2026-12-06T14:18:22Z'
+  scope_note: The process and path are from the Signal Desktop Flathub launcher; corroborate
+    the Flatpak app ID and version.
+- source_type: linux
+  source_id: com.anydesk.Anydesk
+  brief_slug: anydesk
+  identity_source: https://flathub.org/apps/com.anydesk.Anydesk
+  reviewed_utc: '2026-12-06T14:18:22Z'
+  scope_note: The process and path are from the AnyDesk Flathub package; corroborate
+    the Flatpak app ID and deployment role.
+- source_type: linux
+  source_id: com.getpostman.Postman
+  brief_slug: postman
+  identity_source: https://flathub.org/apps/com.getpostman.Postman
+  reviewed_utc: '2026-12-06T14:18:22Z'
+  scope_note: The process and path are from the Postman Flathub launcher; corroborate
+    the Flatpak app ID and version.
+- source_type: linux
+  source_id: com.brave.Browser
+  brief_slug: brave-browser
+  identity_source: https://flathub.org/apps/com.brave.Browser
+  reviewed_utc: '2026-12-06T14:24:47Z'
+  scope_note: The Linux process and path are specific to the Flathub package; corroborate
+    the Flatpak app ID and installed version.
+- source_type: linux
+  source_id: us.zoom.Zoom
+  brief_slug: zoom-workplace
+  identity_source: https://flathub.org/apps/us.zoom.Zoom
+  reviewed_utc: '2026-12-06T14:24:47Z'
+  scope_note: The Linux process and path are specific to the Flathub package; corroborate
+    the Flatpak app ID and installed version.
+- source_type: linux
+  source_id: com.opera.Opera
+  brief_slug: opera-browser
+  identity_source: https://flathub.org/apps/com.opera.Opera
+  reviewed_utc: '2026-12-06T14:24:47Z'
+  scope_note: The Linux process and path are specific to the Flathub package; corroborate
+    the Flatpak app ID and installed version.

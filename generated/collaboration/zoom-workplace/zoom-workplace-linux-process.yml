@@ -1,0 +1,21 @@
+title: Zoom Workplace Linux Process Presence
+id: 00197111-83c4-5ba6-bcc4-28e6ecd88294
+description: Finds Linux processes associated with Zoom Workplace; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/us.zoom.Zoom/blob/aa823edec0cec6f9fb2015863ef4b5d087b8843a/zoom.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /ZoomLauncher
+  condition: selection

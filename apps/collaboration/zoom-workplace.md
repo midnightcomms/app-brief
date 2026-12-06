@@ -5,8 +5,8 @@ category: collaboration
 summary: Video meetings, team chat, phone, and collaboration through a desktop client.
 vendor: Zoom
 website: https://www.zoom.com/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T14:24:47Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
@@ -38,8 +38,28 @@ recent_research:
 - title: Zoom Clients - Improper Certificate Validation
   url: https://www.zoom.com/en/trust/security-bulletin/zsb-26022/
   published_utc: '2026-10-13'
-  scope_note: Zoom reports CVE-2026-108185 in the My Notes feature of certain Workplace clients; affected versions span Windows,
-    macOS, Linux, Android, and iOS.
+  scope_note: Zoom reports CVE-2026-108185 in the My Notes feature of certain Workplace
+    clients; affected versions span Windows, macOS, Linux, Android, and iOS.
+chart_aliases:
+- source_type: linux
+  source_id: us.zoom.Zoom
+  name: Zoom
+  identity_source: https://flathub.org/apps/us.zoom.Zoom
+  corroboration_source: https://github.com/flathub/us.zoom.Zoom/blob/aa823edec0cec6f9fb2015863ef4b5d087b8843a/us.zoom.Zoom.json
+  scope_note: Zoom's desktop documentation calls the current client Zoom Workplace,
+    and the Flathub Zoom package installs the vendor's desktop archive.
+platform_indicators:
+  Linux:
+    processes:
+    - value: ZoomLauncher
+      role: Main Linux Flatpak executable or launcher for Zoom
+      source: https://github.com/flathub/us.zoom.Zoom/blob/aa823edec0cec6f9fb2015863ef4b5d087b8843a/zoom.sh
+      source_party: third-party
+    paths:
+    - value: /app/extra/zoom/ZoomLauncher
+      role: Linux Flatpak executable or launcher path for Zoom
+      source: https://github.com/flathub/us.zoom.Zoom/blob/aa823edec0cec6f9fb2015863ef4b5d087b8843a/zoom.sh
+      source_party: third-party
 ---
 
 # Zoom Workplace
@@ -55,6 +75,8 @@ NVD CPE family: `cpe:2.3:a:zoom:workplace:*:*:*:*:*:*:*:*`, `cpe:2.3:a:zoom:work
 ## Endpoint footprint
 
 The community package manifest identifies `Zoom.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/zoom.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On Linux, The Flathub zoom launcher executes /app/extra/zoom/ZoomLauncher, and the manifest installs the Zoom archive under /app/extra/zoom. This is a Flatpak launcher observation, not an inventory of every Zoom subprocess. Corroborate us.zoom.Zoom and the release version. [Package manifest](https://github.com/flathub/us.zoom.Zoom/blob/aa823edec0cec6f9fb2015863ef4b5d087b8843a/us.zoom.Zoom.json) (Third party) and [process observation](https://github.com/flathub/us.zoom.Zoom/blob/aa823edec0cec6f9fb2015863ef4b5d087b8843a/zoom.sh) (Third party).
 
 ## Network telemetry
 

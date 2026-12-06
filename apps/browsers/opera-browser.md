@@ -2,11 +2,12 @@
 title: Opera Browser
 slug: opera-browser
 category: browsers
-summary: Desktop and mobile browser with profiles, extensions, synchronization, and built-in web features.
+summary: Desktop and mobile browser with profiles, extensions, synchronization, and
+  built-in web features.
 vendor: Opera
 website: https://www.opera.com/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T14:24:47Z'
 supported_os:
 - name: Windows
   scope: Desktop browser; feature and version support follow the linked vendor requirements.
@@ -32,6 +33,26 @@ indicators:
   domains: []
   certificates: []
 recent_research: []
+chart_aliases:
+- source_type: linux
+  source_id: com.opera.Opera
+  name: Opera
+  identity_source: https://flathub.org/apps/com.opera.Opera
+  corroboration_source: https://github.com/flathub/com.opera.Opera/blob/727ddc02a5c1636d025a681979756a068f4d08b1/com.opera.Opera.yaml
+  scope_note: The Flathub Opera app ID, Opera DEB source, and vendor Linux browser
+    download identify the Opera Browser profiled here.
+platform_indicators:
+  Linux:
+    processes:
+    - value: opera
+      role: Main Linux Flatpak executable or launcher for Opera
+      source: https://forums.opera.com/topic/89264/opera-crashes-when-trying-to-set-itself-as-the-default-browser-on-fedora-44-kde-flatpak/1?lang=en-GB
+      source_party: third-party
+    paths:
+    - value: /app/opera/opera
+      role: Linux Flatpak executable or launcher path for Opera
+      source: https://forums.opera.com/topic/89264/opera-crashes-when-trying-to-set-itself-as-the-default-browser-on-fedora-44-kde-flatpak/1?lang=en-GB
+      source_party: third-party
 ---
 
 # Opera Browser
@@ -47,6 +68,8 @@ NVD CPE family: `cpe:2.3:a:opera:opera_browser:*:*:*:*:*:*:*:*`. [NVD CPE search
 ## Endpoint footprint
 
 The community package manifest identifies `opera.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/opera.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On Linux, An Opera community crash report identifies the /app/opera/opera process in a Flatpak installation. The Flathub manifest extracts opera-stable to /app/opera and configures the opera launch command. Confirm com.opera.Opera and package version; native DEB and RPM paths differ. [Package manifest](https://github.com/flathub/com.opera.Opera/blob/727ddc02a5c1636d025a681979756a068f4d08b1/com.opera.Opera.yaml) (Third party) and [process observation](https://forums.opera.com/topic/89264/opera-crashes-when-trying-to-set-itself-as-the-default-browser-on-fedora-44-kde-flatpak/1?lang=en-GB) (Third party).
 
 ## Network telemetry
 

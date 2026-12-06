@@ -1,0 +1,21 @@
+title: Opera Browser Linux Process Presence
+id: acf36f10-02a7-521f-810d-d8b1d32c39a3
+description: Finds Linux processes associated with Opera Browser; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://forums.opera.com/topic/89264/opera-crashes-when-trying-to-set-itself-as-the-default-browser-on-fedora-44-kde-flatpak/1?lang=en-GB
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /opera
+  condition: selection

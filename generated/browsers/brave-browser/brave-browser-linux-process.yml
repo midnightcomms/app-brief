@@ -1,0 +1,21 @@
+title: Brave Browser Linux Process Presence
+id: edce6347-e03a-5064-96a2-13bccb3c221c
+description: Finds Linux processes associated with Brave Browser; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/brave/brave-browser/issues/42761
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /brave
+  condition: selection

@@ -2,11 +2,12 @@
 title: Brave Browser
 slug: brave-browser
 category: browsers
-summary: Chromium-based browser with privacy controls, extensions, profiles, and optional synchronization.
+summary: Chromium-based browser with privacy controls, extensions, profiles, and optional
+  synchronization.
 vendor: Brave Software
 website: https://brave.com/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T14:24:47Z'
 supported_os:
 - name: Windows
   scope: Desktop browser; feature and version support follow the linked vendor requirements.
@@ -32,6 +33,26 @@ indicators:
   domains: []
   certificates: []
 recent_research: []
+chart_aliases:
+- source_type: linux
+  source_id: com.brave.Browser
+  name: Brave
+  identity_source: https://flathub.org/apps/com.brave.Browser
+  corroboration_source: https://github.com/flathub/com.brave.Browser/blob/5687b720d7794adc20d783c06a876a6f5ce6d877/com.brave.Browser.yaml
+  scope_note: The Flathub Brave app ID and vendor release URL identify the Brave Browser
+    profiled here.
+platform_indicators:
+  Linux:
+    processes:
+    - value: brave
+      role: Main Linux Flatpak executable or launcher for Brave
+      source: https://github.com/brave/brave-browser/issues/42761
+      source_party: third-party
+    paths:
+    - value: /app/brave/brave
+      role: Linux Flatpak executable or launcher path for Brave
+      source: https://github.com/brave/brave-browser/issues/42761
+      source_party: third-party
 ---
 
 # Brave Browser
@@ -47,6 +68,8 @@ NVD CPE family: `cpe:2.3:a:brave:browser:*:*:*:*:*:*:*:*`. [NVD CPE search](http
 ## Endpoint footprint
 
 The community package manifest identifies `brave.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/brave.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On Linux, Brave issue diagnostics show /app/brave/brave for the Flatpak. The community manifest extracts the vendor release into /app/brave and installs the brave launcher. The path is package-specific; corroborate com.brave.Browser and the release version. [Package manifest](https://github.com/flathub/com.brave.Browser/blob/5687b720d7794adc20d783c06a876a6f5ce6d877/com.brave.Browser.yaml) (Third party) and [process observation](https://github.com/brave/brave-browser/issues/42761) (Third party).
 
 ## Network telemetry
 
