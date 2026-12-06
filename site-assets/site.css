@@ -73,6 +73,8 @@ input::placeholder { color: #7b8586; }
 .rank-badges { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .15rem; }
 .rank-badge { display: inline-flex; padding: .2rem .45rem; border: 1px solid #d6d9ce; border-radius: .35rem; background: #f4f4ee; color: #4d5a52; font-size: .7rem; font-weight: 750; }
 .chart-card { border-left: 3px solid #86a4b6; }
+.chart-card[data-coverage="research-linked"] { border-left-color: #547b64; }
+.chart-card[data-coverage="research-linked"] .chart-badge { border-color: #97b39d; background: #e8f1e7; color: #345a3d; }
 .chart-warning { max-width: 80ch; padding: .8rem 1rem; border-left: 4px solid #7897a5; background: #eaf1f4; color: #315165; }
 .card:hover, .card:focus-visible { border-color: var(--accent); box-shadow: 0 9px 24px #25313a17; transform: translateY(-2px); color: var(--ink); }
 .card strong { font-family: Georgia, "Times New Roman", serif; font-size: 1.32rem; line-height: 1.2; }

@@ -3,5 +3,6 @@ schema/current.json
 __pycache__/
 *.pyc
 .venv/
+.tools/
 tools/KqlLint/bin/
 tools/KqlLint/obj/

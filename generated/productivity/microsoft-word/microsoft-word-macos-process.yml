@@ -1,0 +1,21 @@
+title: Microsoft Word macOS Process Presence
+id: 72c83215-0019-5121-8e8b-c2bd4d90a978
+description: Finds macOS processes associated with Microsoft Word; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://learn.microsoft.com/en-us/answers/questions/5733355/just-installed-microsoft-365-on-mac-ms-word-excel
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Microsoft Word
+  condition: selection

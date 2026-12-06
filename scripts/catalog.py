@@ -20,7 +20,8 @@ from urllib.parse import urlsplit
 import yaml
 from markdown_it import MarkdownIt
 from highlight import highlight_code
-from ranked_catalog import COUNTRIES as RANK_COUNTRIES, load as load_ranked, path_for as ranked_path
+from ranked_catalog import (COUNTRIES as RANK_COUNTRIES, load as load_ranked,
+                            path_for as ranked_path, research_key, research_links)
 
 ROOT = Path(__file__).resolve().parents[1]
 APPS = ROOT / "apps"
@@ -246,9 +247,9 @@ def validate_profile(path: Path, meta: dict) -> None:
                 if value.lower() in seen_values or any(c in value for c in "\r\n\x00"):
                     raise ValueError(f"{path}: duplicate or unsafe {platform} indicator")
                 seen_values.add(value.lower())
-                if kind == "processes" and not re.fullmatch(r"[A-Za-z0-9._+-]+", value):
+                if kind == "processes" and (value != value.strip() or not re.fullmatch(r"[A-Za-z0-9._+ -]+", value)):
                     raise ValueError(f"{path}: invalid {platform} process name")
-                if kind == "paths" and (not value.startswith("/") or not re.fullmatch(r"/[A-Za-z0-9/._+-]+", value)):
+                if kind == "paths" and (value != value.strip() or not value.startswith("/") or not re.fullmatch(r"/[A-Za-z0-9/._+ -]+", value)):
                     raise ValueError(f"{path}: invalid {platform} path")
 
 
@@ -554,14 +555,14 @@ def logscale(meta: dict) -> dict[str, str]:
             continue
         os_slug = platform.lower()
         event_platform = "Lin" if platform == "Linux" else "Mac"
-        posix_pattern = "|".join(re.escape(name) for name in posix_names)
+        posix_pattern = "|".join(re.escape(name).replace(r"\ ", " ") for name in posix_names)
         out[f"{slug}-{os_slug}-process.logscale"] = (prefix +
             f"#event_simpleName=ProcessRollup2\n| event_platform={event_platform}\n"
             f"| ImageFileName=/\\/(?:{posix_pattern})$/i\n"
             "| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)\n")
         posix_paths = [x["value"] for x in inventory.get("paths", []) if x.get("detect", True)]
         if posix_paths:
-            path_pattern = "|".join("^" + re.escape(path).replace("/", r"\/") + ("" if path.endswith("/") else "$") for path in posix_paths)
+            path_pattern = "|".join("^" + re.escape(path).replace("/", r"\/").replace(r"\ ", " ") + ("" if path.endswith("/") else "$") for path in posix_paths)
             out[f"{slug}-{os_slug}-path.logscale"] = (prefix +
                 f"#event_simpleName=ProcessRollup2\n| event_platform={event_platform}\n"
                 f"| ImageFileName=/(?:{path_pattern})/i\n"
@@ -950,6 +951,12 @@ def build() -> None:
     found = profiles()
     publishers = publisher_facts()
     ranked_snapshot, ranked_records = load_ranked()
+    linked_chart_research = research_links(ranked_records)
+    linked_by_brief: dict[str, list[dict]] = {}
+    for record in ranked_records:
+        linked = linked_chart_research.get(research_key(record))
+        if linked:
+            linked_by_brief.setdefault(linked["brief_slug"], []).append(record)
     workplace_snapshot, web_snapshot = ranking_snapshots()
     workplace_by_title = {item["name"].casefold(): item for item in workplace_snapshot["applications"]}
     title_aliases = {"Claude": "Claude AI", "Zoom Workplace": "Zoom", "Microsoft OneDrive": "OneDrive",
@@ -1018,6 +1025,12 @@ def build() -> None:
             ranking_rows.append(f'<li>Workplace adoption: <a href="{html.escape(workplace_snapshot["source_url"], quote=True)}">global rank #{workplace_rank} · Torii November 2026</a></li>')
         for country, rank in web_ranks.items():
             ranking_rows.append(f'<li>Consumer web {country.upper()}: <a href="https://netapi.com/top-websites/{country}/">rank #{rank} · NetAPI</a></li>')
+        for chart_record in linked_by_brief.get(slug, []):
+            chart_kind = chart_record["source_type"]
+            chart_position = (f'global Flathub popular #{chart_record["popularity_position"]}' if chart_kind == "linux"
+                              else f'best {"PC" if chart_kind == "windows" else "Mac"} chart #{min(rank["free"] for rank in chart_record["country_ranks"].values())}')
+            chart_page = ranked_path(chart_record).stem
+            ranking_rows.append(f'<li>{html.escape(chart_record["supported_os"][0])} desktop chart: <a href="../../ranked-apps/{chart_page}/index.html">{html.escape(chart_position)}</a></li>')
         ranking_panel = ('<section class="rankings"><h2>Popularity rankings</h2><ul>' + ''.join(ranking_rows) + '</ul><p>Source-specific ranks measure different kinds of use. They do not establish endpoint installation.</p></section>') if ranking_rows else ''
         article_body = re.sub(r"\n## Threat intelligence and security research\n[\s\S]*$", "", body)
         article_body = re.sub(r"\n## CVEs published in the past six months\n[\s\S]*$", "", article_body)
@@ -1040,6 +1053,8 @@ def build() -> None:
     ranked_entries = []
     for record in ranked_records:
         kind = record["source_type"]
+        reviewed_link = linked_chart_research.get(research_key(record))
+        chart_coverage = "research-linked" if reviewed_link else "chart-only"
         source_id = record[{"windows": "store_id", "macos": "app_store_id", "linux": "app_id"}[kind]]
         os_name = record["supported_os"][0]
         ranks = record.get("country_ranks", {})
@@ -1060,11 +1075,13 @@ def build() -> None:
                                "country_ranks": ranks,
                                "popularity_position": record.get("popularity_position"),
                                "source_markdown": source_url,
-                               "page": f"ranked-apps/{app_slug}/index.html", "coverage": "chart-only"})
-        detail = (f'<p class="eyebrow">{html.escape(source_meta["category"].replace("-", " "))} · Chart only</p>'
+                               "page": f"apps/{reviewed_link['brief_slug']}/index.html" if reviewed_link else f"ranked-apps/{app_slug}/index.html",
+                               "chart_page": f"ranked-apps/{app_slug}/index.html", "coverage": chart_coverage,
+                               "research_brief": f"apps/{reviewed_link['brief_slug']}/index.html" if reviewed_link else None})
+        detail = (f'<p class="eyebrow">{html.escape(source_meta["category"].replace("-", " "))} · {("Research linked" if reviewed_link else "Chart only")}</p>'
                   f'<h1 class="profile-title">{html.escape(record["name"])}</h1>'
-                  f'<p class="updated">Last updated <time datetime="{record["source_as_of_utc"]}">{record["source_as_of_utc"]} UTC</time></p>'
-                  f'<p class="chart-warning">Popularity chart record. Endpoint indicators and detections await product-specific research.</p>'
+                  f'<p class="updated">Last updated <time datetime="{source_meta["updated_utc"]}">{source_meta["updated_utc"]} UTC</time></p>'
+                  f'<p class="chart-warning">{("Product-specific research and validated detections are linked below; verify the package variant on the endpoint." if reviewed_link else "Popularity chart record. Endpoint indicators and detections await product-specific research.")}</p>'
                   f'<article>{MD.render(re.sub(r"^\s*# [^\n]+\n", "", source_body, count=1))}</article>'
                   f'<p><a href="{html.escape(source_url, quote=True)}">View source Markdown</a></p>')
         destination = SITE / "ranked-apps" / app_slug
@@ -1075,15 +1092,15 @@ def build() -> None:
         else:
             best_rank = min(rank for values in ranks.values() for rank in values.values())
             rank_note = f'{"PC" if kind == "windows" else "Mac"} chart best #{best_rank} · {len(ranks)} markets'
-        cards.append(f'<a class="card chart-card" href="ranked-apps/{app_slug}/index.html" data-coverage="chart-only" data-os="{os_name.lower()}" data-regions="{html.escape(" ".join(regions))}" data-workplace-rank="" data-web-rank="" data-category="{source_meta["category"]}" data-title="{html.escape(record["name"], quote=True)}" data-vendor="{html.escape(record["publisher"], quote=True)}" data-threat-intel="false" data-search="{html.escape((record["name"] + " " + record["publisher"] + " " + record["category"] + " " + source_id + " " + os_name).lower(), quote=True)}"><div class="card-top"><span class="eyebrow">{html.escape(record["category"])}</span><span class="chart-badge">Chart only · {html.escape(os_name)}</span></div><strong>{html.escape(record["name"])}</strong><span>{html.escape(record["publisher"])}</span><span class="rank-badges"><span class="rank-badge">{html.escape(rank_note)}</span></span><small>Updated {record["source_as_of_utc"]} · Research pending</small></a>')
+        cards.append(f'<a class="card chart-card" href="{("apps/" + reviewed_link["brief_slug"] + "/index.html" if reviewed_link else "ranked-apps/" + app_slug + "/index.html")}" data-coverage="{chart_coverage}" data-os="{os_name.lower()}" data-regions="{html.escape(" ".join(regions))}" data-workplace-rank="" data-web-rank="" data-category="{source_meta["category"]}" data-title="{html.escape(record["name"], quote=True)}" data-vendor="{html.escape(record["publisher"], quote=True)}" data-threat-intel="false" data-search="{html.escape((record["name"] + " " + record["publisher"] + " " + record["category"] + " " + source_id + " " + os_name).lower(), quote=True)}"><div class="card-top"><span class="eyebrow">{html.escape(record["category"])}</span><span class="chart-badge">{("Research linked" if reviewed_link else "Chart only")} · {html.escape(os_name)}</span></div><strong>{html.escape(record["name"])}</strong><span>{html.escape(record["publisher"])}</span><span class="rank-badges"><span class="rank-badge">{html.escape(rank_note)}</span></span><small>Updated {source_meta["updated_utc"]} · {("Reviewed brief linked" if reviewed_link else "Research pending")}</small></a>')
     options = "".join(f'<option value="{html.escape(c)}">{html.escape(c.upper())}</option>' for c in categories)
     for _, suffix, key in BUNDLE_TYPES:
         write_bundle(bundle_dir / f"{key}-all.zip", {name: content for name, content in all_downloads.items() if name.endswith(suffix)})
     home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1 aria-label="Hunt team .5%">Hunt team <img class="milk-carton" src="assets/milk-carton.webp" alt=""></h1><p>Research-backed briefs and detection hunts.</p></section>{agent_instructions()}<section class="catalog-downloads"><h2>Download detection templates</h2><p>Validated templates for the full catalog, grouped by application in each archive.</p>{bundle_actions(all_downloads, "")}</section><section class="controls"><div class="search-control"><label for="search">Search applications</label><div class="search-shell"><input id="search" type="search" placeholder="Try ChatGPT, remote access, or a domain" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"><div id="suggestions" class="suggestions" role="listbox" hidden></div></div><p class="field-hint">Suggestions appear as you type. Use arrow keys and Enter to open a brief.</p></div><div class="filter-control"><label for="category">Category</label><select id="category"><option value="">All categories</option>{options}</select></div><div class="intel-filter"><label for="intel-only">Threat intelligence</label><label class="intel-toggle" for="intel-only"><input id="intel-only" type="checkbox"><span>Findings only</span></label><p class="field-hint">{intel_count} briefs with linked research from the past six months.</p></div></section><p id="count" class="result-count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><nav id="pagination" class="pagination" aria-label="Application pages"></nav><p class="footnote">{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation. <a href="https://github.com/midnightcomms/app-brief/blob/main/docs/selection-methodology.md">Selection methodology</a></p>'
-    home = home.replace('Research-backed briefs and detection hunts.', f'{len(found)} briefs · {len(ranked_records):,} chart cards.')
+    home = home.replace('Research-backed briefs and detection hunts.', f'{len(found)} briefs · {len(linked_chart_research):,} research-linked chart cards · {len(ranked_records) - len(linked_chart_research):,} pending chart cards.')
     home = home.replace('placeholder="Try ChatGPT, remote access, or a domain"', 'placeholder="Search apps, vendors, domains"')
-    home = home.replace('<div class="intel-filter">', '<div class="filter-control"><label for="coverage">Coverage / ranking</label><select id="coverage"><option value="">All records</option><option value="reviewed">Researched briefs</option><option value="chart-only">Desktop charts</option><option value="workplace">Workplace adoption rank</option><option value="web">Consumer web rank</option></select></div><div class="filter-control"><label for="os">Operating system</label><select id="os"><option value="">All systems</option><option value="windows">Windows</option><option value="macos">macOS</option><option value="linux">Linux</option></select></div><div class="filter-control"><label for="region">Region</label><select id="region"><option value="">All regions</option><option value="us">United States</option><option value="gb">United Kingdom</option><option value="eu">European Union</option></select></div><div class="intel-filter">')
-    home = home.replace(f'{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation.', f'{len(found)} researched briefs and {len(ranked_records):,} chart-only records in {len(categories)} categories. Windows PC charts, Mac charts, Flathub, workplace adoption, and web traffic measure different things. A chart entry or web visit does not prove endpoint installation.')
+    home = home.replace('<div class="intel-filter">', '<div class="filter-control"><label for="coverage">Coverage / ranking</label><select id="coverage"><option value="">All records</option><option value="reviewed">Researched briefs</option><option value="research-linked">Research-linked charts</option><option value="chart-only">Unresearched charts</option><option value="workplace">Workplace adoption rank</option><option value="web">Consumer web rank</option></select></div><div class="filter-control"><label for="os">Operating system</label><select id="os"><option value="">All systems</option><option value="windows">Windows</option><option value="macos">macOS</option><option value="linux">Linux</option></select></div><div class="filter-control"><label for="region">Region</label><select id="region"><option value="">All regions</option><option value="us">United States</option><option value="gb">United Kingdom</option><option value="eu">European Union</option></select></div><div class="intel-filter">')
+    home = home.replace(f'{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation.', f'{len(found)} researched briefs and {len(ranked_records):,} chart records ({len(linked_chart_research)} linked to product research) in {len(categories)} categories. Windows PC charts, Mac charts, Flathub, workplace adoption, and web traffic measure different things. A chart entry or web visit does not prove endpoint installation.')
     (SITE / "index.html").write_text(page("Catalog", home, "", search=True), encoding="utf-8")
     desktop_sources = {name: json.loads((ROOT / "data" / "rankings" / f"{name}.json").read_text(encoding="utf-8"))
                        for name in ("windows", "macos", "linux")}

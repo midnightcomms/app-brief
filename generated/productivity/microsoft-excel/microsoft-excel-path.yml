@@ -3,7 +3,7 @@ id: aec5cdd6-365d-5f38-b8c8-b5b56a05d809
 description: Finds Microsoft Excel process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://support.microsoft.com/en-au/office/lifecycle/command-line-switches-for-microsoft-office-products
 falsepositives:

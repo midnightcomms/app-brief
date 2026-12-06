@@ -3,7 +3,7 @@ id: 9b10b35d-e65d-51e0-ba88-74b02dfb4481
 description: Finds Microsoft Word process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://support.microsoft.com/en-au/office/lifecycle/command-line-switches-for-microsoft-office-products
 falsepositives:

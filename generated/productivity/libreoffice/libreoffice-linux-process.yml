@@ -1,0 +1,21 @@
+title: LibreOffice Linux Process Presence
+id: 9a7801c6-dafc-5e50-8cf4-30e09b7c0424
+description: Finds Linux processes associated with LibreOffice; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://help.libreoffice.org/latest/en-US/text/shared/guide/start_parameters.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /soffice.bin
+  condition: selection

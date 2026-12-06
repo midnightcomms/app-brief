@@ -1,0 +1,27 @@
+reviewed_utc: '2026-12-06T13:48:00Z'
+links:
+  - source_type: macos
+    source_id: '462054704'
+    brief_slug: microsoft-word
+    identity_source: https://apps.apple.com/us/app/microsoft-word/id462054704
+    scope_note: The reviewed brief has sourced macOS process and path observations; verify the installed Mac App Store package version on the endpoint.
+  - source_type: macos
+    source_id: '462058435'
+    brief_slug: microsoft-excel
+    identity_source: https://apps.apple.com/us/app/microsoft-excel/id462058435
+    scope_note: The reviewed brief has sourced macOS process and path observations; verify the installed Mac App Store package version on the endpoint.
+  - source_type: macos
+    source_id: '462062816'
+    brief_slug: microsoft-powerpoint
+    identity_source: https://apps.apple.com/us/app/microsoft-powerpoint/id462062816
+    scope_note: The reviewed brief has sourced macOS process and path observations; verify the installed Mac App Store package version on the endpoint.
+  - source_type: linux
+    source_id: org.libreoffice.LibreOffice
+    brief_slug: libreoffice
+    identity_source: https://flathub.org/apps/org.libreoffice.LibreOffice
+    scope_note: The reviewed brief has sourced Linux process and path observations for the Flathub package; corroborate a hit with the Flatpak app ID.
+  - source_type: linux
+    source_id: com.discordapp.Discord
+    brief_slug: discord
+    identity_source: https://flathub.org/apps/com.discordapp.Discord
+    scope_note: The reviewed brief has sourced Linux process and path observations for the Flathub package; corroborate a hit with the Flatpak app ID.

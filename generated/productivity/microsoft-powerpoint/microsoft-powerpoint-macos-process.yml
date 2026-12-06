@@ -1,0 +1,21 @@
+title: Microsoft PowerPoint macOS Process Presence
+id: 2da970e7-dc27-598c-be0d-4e1587fd307a
+description: Finds macOS processes associated with Microsoft PowerPoint; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://learn.microsoft.com/en-us/answers/questions/5211120/microsoft-powerpoint-quit-unexpectedly-error-messa
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Microsoft PowerPoint
+  condition: selection

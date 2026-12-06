@@ -5,8 +5,8 @@ category: collaboration
 summary: Voice, video, and text communication client organized around servers and direct messages.
 vendor: Discord
 website: https://discord.com/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T13:48:00Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
@@ -31,6 +31,18 @@ indicators:
   paths: []
   domains: []
   certificates: []
+platform_indicators:
+  Linux:
+    processes:
+    - value: Discord
+      role: Flatpak-packaged Discord executable launched by the wrapper
+      source: https://github.com/flathub/com.discordapp.Discord/blob/1b4bec9dbbb2460c5a695dcb4b943b3937dcff3a/discord.sh
+      source_party: third-party
+    paths:
+    - value: /app/discord/Discord
+      role: Executable path invoked by the Flathub wrapper
+      source: https://github.com/flathub/com.discordapp.Discord/blob/1b4bec9dbbb2460c5a695dcb4b943b3937dcff3a/discord.sh
+      source_party: third-party
 recent_research: []
 ---
 
@@ -47,6 +59,8 @@ NVD CPE family: `cpe:2.3:a:discord:discord:*:*:*:*:*:*:*:*`. [NVD CPE search](ht
 ## Endpoint footprint
 
 The linked technical source identifies `Discord.exe` on Windows. [Review the source](https://learn.microsoft.com/en-gb/answers/questions/5892712/how-to-kill-a-unkillable-process) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+For the Linux Flatpak, the [Flathub package manifest](https://github.com/flathub/com.discordapp.Discord/blob/1b4bec9dbbb2460c5a695dcb4b943b3937dcff3a/com.discordapp.Discord.yaml) (Third party) identifies `com.discordapp.Discord` as the package and installs a launch wrapper. The [wrapper script](https://github.com/flathub/com.discordapp.Discord/blob/1b4bec9dbbb2460c5a695dcb4b943b3937dcff3a/discord.sh) (Third party) runs `/app/discord/Discord` through `zypak-wrapper`. The `Discord` process and path are scoped to this package build; verify the Flatpak identity and observed image path before attributing a hit to this client.
 
 ## Network telemetry
 

@@ -5,8 +5,8 @@ category: productivity
 summary: Microsoft 365 spreadsheet application for calculations, analysis, and collaboration.
 vendor: Microsoft
 website: https://www.microsoft.com/microsoft-365/excel
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T13:48:00Z'
 supported_os:
 - name: Windows
   scope: Desktop app; feature and version support follow the linked vendor requirements.
@@ -31,6 +31,18 @@ indicators:
     source: https://support.microsoft.com/en-au/office/lifecycle/command-line-switches-for-microsoft-office-products
   domains: []
   certificates: []
+platform_indicators:
+  macOS:
+    processes:
+    - value: Microsoft Excel
+      role: macOS application executable observed in a product-specific crash report
+      source: https://learn.microsoft.com/en-us/answers/questions/5369430/excel-keep-crashing-on-macbook-air-m1-i-reinstalle
+      source_party: third-party
+    paths:
+    - value: /Applications/Microsoft Excel.app/Contents/MacOS/Microsoft Excel
+      role: macOS application executable path observed in a product-specific crash report
+      source: https://learn.microsoft.com/en-us/answers/questions/5369430/excel-keep-crashing-on-macbook-air-m1-i-reinstalle
+      source_party: third-party
 recent_research: []
 ---
 
@@ -47,6 +59,8 @@ NVD CPE family: `cpe:2.3:a:microsoft:excel:*:*:*:*:*:*:*:*`, `cpe:2.3:a:microsof
 ## Endpoint footprint
 
 The linked technical source identifies `EXCEL.EXE` on Windows. [Review the source](https://support.microsoft.com/en-au/office/lifecycle/command-line-switches-for-microsoft-office-products) alongside the observed file hash and signer. The documented Windows directory is `C:\Program Files\Microsoft Office\root\Office16\`. A custom or versioned installation may differ. The generated searches are presence leads; a filename can be copied or renamed.
+
+For macOS, a [product-specific crash report in Microsoft Q&A](https://learn.microsoft.com/en-us/answers/questions/5369430/excel-keep-crashing-on-macbook-air-m1-i-reinstalle) (Third party, user-submitted evidence) records the `Microsoft Excel` process at `/Applications/Microsoft Excel.app/Contents/MacOS/Microsoft Excel`. [Microsoft's deployment guide](https://learn.microsoft.com/en-us/microsoft-365-apps/mac/deploy-mac-app-store) (First party) confirms a Mac App Store distribution. The path is an observed installation example, not a guarantee for every package or version; validate the bundle identity and signature on the endpoint.
 
 ## Network telemetry
 

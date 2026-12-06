@@ -5,8 +5,8 @@ category: productivity
 summary: Open-source office suite for documents, spreadsheets, presentations, and databases.
 vendor: The Document Foundation
 website: https://www.libreoffice.org/
-updated: '2026-12-05'
-updated_utc: '2026-12-05T23:06:58Z'
+updated: '2026-12-06'
+updated_utc: '2026-12-06T13:48:00Z'
 supported_os:
 - name: Windows
   scope: Desktop suite; feature and version support follow the linked vendor requirements.
@@ -25,6 +25,18 @@ indicators:
   paths: []
   domains: []
   certificates: []
+platform_indicators:
+  Linux:
+    processes:
+    - value: soffice.bin
+      role: LibreOffice runtime process; corroborate with the Flatpak path
+      source: https://help.libreoffice.org/latest/en-US/text/shared/guide/start_parameters.html
+      source_party: first-party
+    paths:
+    - value: /app/libreoffice/program/soffice.bin
+      role: Observed executable path in the Flathub build
+      source: https://github.com/flathub/org.libreoffice.LibreOffice/issues/392
+      source_party: third-party
 recent_research: []
 ---
 
@@ -41,6 +53,8 @@ NVD CPE family: `cpe:2.3:a:libreoffice:libreoffice:*:*:*:*:*:*:*:*`. [NVD CPE se
 ## Endpoint footprint
 
 The community package manifest identifies `soffice.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/libreoffice.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+
+On Linux, [LibreOffice help](https://help.libreoffice.org/latest/en-US/text/shared/guide/start_parameters.html) (First party) identifies `soffice.bin` as the running process. A [Flathub build issue](https://github.com/flathub/org.libreoffice.LibreOffice/issues/392) (Third party) records `/app/libreoffice/program/soffice.bin`. The [Flathub manifest](https://github.com/flathub/org.libreoffice.LibreOffice/blob/98ac207c91900d0100ed5679453f64a97863ea6f/org.libreoffice.LibreOffice.json) identifies the `org.libreoffice.LibreOffice` package and `libreoffice` launcher. Correlate the process with the observed path and Flatpak identity; `soffice.bin` alone can be copied or launched from another package.
 
 ## Network telemetry
 

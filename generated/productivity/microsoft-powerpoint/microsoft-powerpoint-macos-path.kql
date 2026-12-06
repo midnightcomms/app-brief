@@ -1,0 +1,7 @@
+// Application: Microsoft PowerPoint
+// Category: productivity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Microsoft PowerPoint") and (FolderPath startswith "/Applications/Microsoft PowerPoint.app/Contents/MacOS/Microsoft PowerPoint")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

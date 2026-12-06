@@ -98,7 +98,7 @@ def lint(schema_path: Path, allow_fixture: bool = False) -> list[str]:
         errors.append(f"schema: {exc}")
 
     for path in ROOT.rglob("*.md"):
-        if any(x in path.parts for x in ("_site", ".git", ".venv", "node_modules")):
+        if any(x in path.parts for x in ("_site", ".git", ".venv", ".tools", "node_modules")):
             continue
         try:
             read_markdown(path)

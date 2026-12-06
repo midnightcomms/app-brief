@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Microsoft PowerPoint for ap
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-06'
 references:
 - https://support.microsoft.com/en-au/office/lifecycle/command-line-switches-for-microsoft-office-products
 falsepositives:

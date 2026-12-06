@@ -14,6 +14,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "rankings" / "desktop.json"
 MARKDOWN = ROOT / "ranked-apps"
+RESEARCH_LINKS = ROOT / "data" / "chart_research.yml"
 COUNTRIES = {"us": "United States", "gb": "United Kingdom", "at": "Austria", "be": "Belgium",
              "bg": "Bulgaria", "hr": "Croatia", "cy": "Cyprus", "cz": "Czechia", "dk": "Denmark",
              "ee": "Estonia", "fi": "Finland", "fr": "France", "de": "Germany", "gr": "Greece",
@@ -62,14 +63,75 @@ def mac_chart_url(country: str) -> str:
     return f"https://itunes.apple.com/{country}/rss/topfreemacapps/limit=100/json"
 
 
-def markdown(record: dict, as_of: str) -> str:
+def research_links(records: list[dict]) -> dict[tuple[str, str], dict]:
+    """Allow a chart card to cite a brief only when its own OS has endpoint evidence."""
+    payload = yaml.safe_load(RESEARCH_LINKS.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or not isinstance(payload.get("links"), list):
+        raise ValueError("chart research: links must be a list")
+    try:
+        checked = datetime.fromisoformat(payload["reviewed_utc"].replace("Z", "+00:00"))
+    except (KeyError, AttributeError, ValueError) as exc:
+        raise ValueError("chart research: invalid review timestamp") from exc
+    if checked.tzinfo is None or checked > datetime.now(timezone.utc):
+        raise ValueError("chart research: future or naive review timestamp")
+    identity_keys = {"windows": "store_id", "macos": "app_store_id", "linux": "app_id"}
+    by_id = {(item["source_type"], str(item[identity_keys[item["source_type"]]])): item
+             for item in records}
+    result = {}
+    for link in payload["links"]:
+        if not isinstance(link, dict) or link.get("source_type") not in identity_keys:
+            raise ValueError("chart research: invalid source type")
+        key = (link["source_type"], str(link.get("source_id", "")))
+        record = by_id.get(key)
+        if key in result or record is None or link.get("identity_source") != record["store_url"]:
+            raise ValueError("chart research: unknown, duplicate, or mismatched product identity")
+        slug_value = link.get("brief_slug")
+        if not isinstance(slug_value, str) or not re.fullmatch(r"[a-z][a-z0-9-]*", slug_value):
+            raise ValueError("chart research: invalid brief slug")
+        paths = list((ROOT / "apps").rglob(f"{slug_value}.md"))
+        if len(paths) != 1:
+            raise ValueError("chart research: reviewed brief must exist exactly once")
+        raw = paths[0].read_text(encoding="utf-8")
+        meta = yaml.safe_load(raw.split("\n---\n", 1)[0][4:])
+        os_name = {"windows": "Windows", "macos": "macOS", "linux": "Linux"}[key[0]]
+        indicator_list = (meta.get("indicators", {}).get("binaries", []) if key[0] == "windows"
+                          else meta.get("platform_indicators", {}).get(os_name, {}).get("processes", []))
+        path_list = (meta.get("indicators", {}).get("paths", []) if key[0] == "windows"
+                     else meta.get("platform_indicators", {}).get(os_name, {}).get("paths", []))
+        if (meta.get("title", "").casefold() != record["name"].casefold()
+                or meta.get("slug") != slug_value or meta.get("presence_mode", "endpoint") != "endpoint"
+                or not any(x.get("name") == os_name for x in meta.get("supported_os", []))
+                or not any(isinstance(x, dict) and x.get("detect", True) and
+                           str(x.get("source", "")).startswith("https://") for x in indicator_list)
+                or (key[0] != "windows" and not any(
+                    isinstance(x, dict) and x.get("detect", True) and
+                    str(x.get("source", "")).startswith("https://") for x in path_list))):
+            raise ValueError("chart research: brief lacks product and OS-specific endpoint evidence")
+        if not isinstance(link.get("scope_note"), str) or not link["scope_note"].strip():
+            raise ValueError("chart research: source scope note is required")
+        result[key] = {**link, "reviewed_utc": payload["reviewed_utc"]}
+    return result
+
+
+def research_key(record: dict) -> tuple[str, str]:
     kind = record["source_type"]
+    return kind, str(record[{"windows": "store_id", "macos": "app_store_id", "linux": "app_id"}[kind]])
+
+
+def markdown(record: dict, as_of: str, links: dict | None = None) -> str:
+    kind = record["source_type"]
+    if links is None:
+        links = research_links(json.loads(SOURCE.read_text(encoding="utf-8"))["applications"])
+    link = links.get(research_key(record))
     metadata = {"title": record["name"], "slug": path_for(record).stem,
                 "category": slug(record["category"]), "publisher": record["publisher"],
                 "source_type": kind, "supported_os": record["supported_os"],
                 "platform_evidence": record["platform_evidence"],
                 "platform_evidence_url": record["platform_evidence_url"],
-                "updated_utc": as_of, "coverage": "chart-only"}
+                "updated_utc": link["reviewed_utc"] if link else as_of,
+                "coverage": "research-linked" if link else "chart-only"}
+    if link:
+        metadata["research_brief"] = link["brief_slug"]
     identity_key = {"windows": "store_id", "macos": "app_store_id", "linux": "app_id"}[kind]
     metadata[identity_key] = record[identity_key]
     lines = ["---", yaml.safe_dump(metadata, sort_keys=False, allow_unicode=True).strip(), "---", "",
@@ -97,19 +159,24 @@ def markdown(record: dict, as_of: str) -> str:
                   f"- **Product listing:** [Flathub]({record['store_url']})",
                   f"- **Collection snapshot:** {as_of} UTC", "", "## Popularity signal", "",
                   f"Position {record['popularity_position']} in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank."]
-    lines += ["", "## Research and detection status", "",
-              "This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.", ""]
+    if link:
+        lines += ["", "## Research and detection status", "",
+                  f"A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/{link['brief_slug']}/index.html) contains sourced {record['supported_os'][0]} process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. {md_text(link['scope_note'])} The chart position is a popularity signal, not evidence of use on a particular endpoint.", ""]
+    else:
+        lines += ["", "## Research and detection status", "",
+                  "This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.", ""]
     return "\n".join(lines)
 
 
 def write_markdown(snapshot: dict) -> None:
+    links = research_links(snapshot["applications"])
     if MARKDOWN.exists():
         for old in MARKDOWN.rglob("*.md"):
             old.unlink()
     for record in snapshot["applications"]:
         target = path_for(record)
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(markdown(record, record["source_as_of_utc"]), encoding="utf-8")
+        target.write_text(markdown(record, record["source_as_of_utc"], links), encoding="utf-8")
 
 
 def load() -> tuple[dict, list[dict]]:
@@ -139,6 +206,7 @@ def load() -> tuple[dict, list[dict]]:
     expected = set()
     names = set()
     platform_counts = {kind: 0 for kind in source_files}
+    links = research_links(records)
     for record in records:
         kind = record.get("source_type")
         if kind not in source_files or not all(record.get(k) for k in ("name", "publisher", "category", "store_url")):
@@ -196,7 +264,7 @@ def load() -> tuple[dict, list[dict]]:
         platform_counts[kind] += 1
         path = path_for(record)
         expected.add(path)
-        if not path.is_file() or path.read_text(encoding="utf-8") != markdown(record, record["source_as_of_utc"]):
+        if not path.is_file() or path.read_text(encoding="utf-8") != markdown(record, record["source_as_of_utc"], links):
             raise ValueError(f"ranked apps: missing or stale Markdown: {path}")
     if len(expected) != 1000 or any(count < 100 for count in platform_counts.values()):
         raise ValueError("ranked apps: insufficient distinct desktop platform coverage")

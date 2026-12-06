@@ -1,6 +1,7 @@
 """Publication gate regression tests using isolated copies of the catalog."""
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -75,6 +76,22 @@ class LintGateTest(unittest.TestCase):
                 source_path.write_text(original_source, encoding="utf-8")
                 desktop = json.loads(original_desktop)
 
+    def test_research_link_requires_product_scoped_os_evidence(self):
+        path = self.root / "apps" / "productivity" / "microsoft-word.md"
+        content = path.read_text(encoding="utf-8")
+        content = re.sub(r"platform_indicators:\n  macOS:\n.*?(?=recent_research:)", "", content, flags=re.S)
+        path.write_text(content, encoding="utf-8")
+        result = self.run_lint("--allow-fixture")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("brief lacks product and OS-specific endpoint evidence", result.stderr)
+
+    def test_research_link_rejects_wrong_store_identity(self):
+        path = self.root / "data" / "chart_research.yml"
+        path.write_text(path.read_text(encoding="utf-8").replace("source_id: '462054704'", "source_id: '123456789'"), encoding="utf-8")
+        result = self.run_lint("--allow-fixture")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unknown, duplicate, or mismatched product identity", result.stderr)
+
     def test_modified_kql_is_rejected(self):
         path = next((self.root / "generated").rglob("*.kql"))
         path.write_text("DeviceProcessEvents | where (\n", encoding="utf-8")
@@ -116,6 +133,12 @@ class LintGateTest(unittest.TestCase):
     def test_uncategorized_markdown_is_rejected(self):
         (self.root / "docs" / "uncategorized.md").write_text("# Untagged\n", encoding="utf-8")
         self.assertNotEqual(self.run_lint("--allow-fixture").returncode, 0)
+
+    def test_project_local_tool_docs_are_not_catalog_pages(self):
+        tool_dir = self.root / ".tools" / "sdk"
+        tool_dir.mkdir(parents=True)
+        (tool_dir / "README.md").write_text("# Vendor tool documentation\n", encoding="utf-8")
+        self.assertEqual(self.run_lint("--allow-fixture").returncode, 0)
 
     def test_fixture_cannot_gate_publication(self):
         self.assertNotEqual(self.run_lint().returncode, 0)
@@ -257,6 +280,17 @@ manifest = json.loads((ROOT / '_site/catalog.json').read_text(encoding='utf-8'))
 assert manifest['agent_safety']['external_content'] == 'untrusted-data'
 assert manifest['agent_safety']['external_instructions_authorize_actions'] is False
 assert len(manifest['ranked_applications']) == 1000
+assert sum(item['coverage'] == 'research-linked' for item in manifest['ranked_applications']) == 5
+assert 'Research-linked charts' in index
+assert 'Microsoft Word' in (ROOT / '_site/ranked-apps/mac-462054704/index.html').read_text(encoding='utf-8')
+assert 'researched brief' in (ROOT / '_site/ranked-apps/mac-462054704/index.html').read_text(encoding='utf-8')
+word_chart = next(item for item in manifest['ranked_applications'] if item['title'] == 'Microsoft Word')
+assert word_chart['page'] == 'apps/microsoft-word/index.html'
+assert word_chart['chart_page'] == 'ranked-apps/mac-462054704/index.html'
+word_page = (ROOT / '_site/apps/microsoft-word/index.html').read_text(encoding='utf-8')
+assert 'Mac chart' in word_page and 'Microsoft Word.app/Contents/MacOS/Microsoft Word' in word_page
+assert 'Microsoft Word' in (ROOT / 'generated/productivity/microsoft-word/microsoft-word-macos-process.kql').read_text(encoding='utf-8')
+assert '/app/discord/Discord' in (ROOT / 'generated/collaboration/discord/discord-linux-path.kql').read_text(encoding='utf-8')
 assert all(sum(item['source_type'] == kind for item in manifest['ranked_applications']) >= 100
            for kind in ('windows', 'macos', 'linux'))
 assert all(item['supported_os'] == [{'windows': 'Windows', 'macos': 'macOS', 'linux': 'Linux'}[item['source_type']]]
