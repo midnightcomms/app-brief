@@ -1,0 +1,22 @@
+title: ChatGPT for Windows Process Network Activity
+id: 5f9c2f5b-4a40-5d23-a3b4-3c8944d9eb56
+description: Finds network connections by Windows processes associated with ChatGPT
+  for Windows; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://chatgpt.com/
+- https://github.com/openai/codex/issues/36272
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ChatGPT.exe
+  condition: selection

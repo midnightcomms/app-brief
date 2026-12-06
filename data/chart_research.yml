@@ -1,5 +1,12 @@
 reviewed_utc: '2026-12-06T13:48:00Z'
 links:
+- source_type: windows
+  source_id: 9PLM9XGG6VKS
+  brief_slug: chatgpt-windows
+  identity_source: https://www.microsoft.com/en-us/p/chatgpt/9plm9xgg6vks
+  reviewed_utc: '2026-12-06T15:01:00Z'
+  scope_note: OpenAI maps this Store ID to the current Windows app package OpenAI.Codex;
+    ChatGPT Classic uses a separate Store listing and must not be conflated.
 - source_type: macos
   source_id: '462054704'
   brief_slug: microsoft-word

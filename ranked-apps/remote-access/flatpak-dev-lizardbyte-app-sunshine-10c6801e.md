@@ -1,7 +1,7 @@
 ---
 title: Sunshine
 slug: flatpak-dev-lizardbyte-app-sunshine-10c6801e
-category: remoteaccess
+category: remote-access
 publisher: LizardByte
 source_type: linux
 supported_os:

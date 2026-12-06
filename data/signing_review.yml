@@ -406,3 +406,6 @@ products:
       source: https://addremoveprograms.com/application/power-bi-desktop/
       source_party: third-party
       scope: Direct-download Power BI Desktop 2.157.1354.0 Windows installer only; the installed PBIDesktop.exe and Store package need separate signature validation.
+  chatgpt-windows:
+    status: not-established
+    scope: OpenAI publishes the Store-signed MSIX, but a certificate subject and fingerprint for the installed ChatGPT.exe were not independently verified; a research report observes OpenAI-signed Setup.exe in a separate sideloading campaign.

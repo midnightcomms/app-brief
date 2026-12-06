@@ -618,3 +618,7 @@ power-bi-desktop:
   status: not-found
   families: []
   scope_note: No Desktop-specific NVD CPE was verified; Power BI mobile, service, and Report Server entries are separate products and excluded.
+chatgpt-windows:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE for OpenAI's current Windows Store desktop app was verified; third-party ChatGPT wrappers and plugins are excluded.

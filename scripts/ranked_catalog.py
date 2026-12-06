@@ -35,6 +35,12 @@ def slug(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
 
 
+def category_slug(value: str) -> str:
+    """Normalize source category spellings without rewriting source evidence."""
+    category = slug(value)
+    return {"remoteaccess": "remote-access"}.get(category, category)
+
+
 def md_text(value: str) -> str:
     return re.sub(r"([\\`*_{}\[\]<>|#])", r"\\\1", value.replace("\n", " ").replace("\r", " "))
 
@@ -50,7 +56,7 @@ def path_for(record: dict) -> Path:
         name = f"flatpak-{slug(record['app_id'])}-{suffix}"
     else:
         raise ValueError(f"unknown chart source: {kind}")
-    return MARKDOWN / slug(record["category"]) / f"{name}.md"
+    return MARKDOWN / category_slug(record["category"]) / f"{name}.md"
 
 
 def chart_url(country: str, rank: int) -> str:
@@ -149,7 +155,7 @@ def markdown(record: dict, as_of: str, links: dict | None = None) -> str:
         links = research_links(json.loads(SOURCE.read_text(encoding="utf-8"))["applications"])
     link = links.get(research_key(record))
     metadata = {"title": record["name"], "slug": path_for(record).stem,
-                "category": slug(record["category"]), "publisher": record["publisher"],
+                "category": category_slug(record["category"]), "publisher": record["publisher"],
                 "source_type": kind, "supported_os": record["supported_os"],
                 "platform_evidence": record["platform_evidence"],
                 "platform_evidence_url": record["platform_evidence_url"],

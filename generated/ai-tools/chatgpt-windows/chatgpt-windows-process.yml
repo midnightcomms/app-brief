@@ -1,0 +1,22 @@
+title: ChatGPT for Windows Application Process Presence
+id: 90075a52-1ced-56f2-825a-3727a033b512
+description: Finds Windows processes associated with ChatGPT for Windows for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://chatgpt.com/
+- https://github.com/openai/codex/issues/36272
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ChatGPT.exe
+  condition: selection

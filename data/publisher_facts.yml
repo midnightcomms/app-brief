@@ -53,7 +53,7 @@ Nextcloud: {year: 2016, country: 'Germany', source: 'https://vendorcompliance.su
 NinjaOne: {year: 2013, country: 'United States', source: 'https://en.wikipedia.org/wiki/NinjaOne', source_party: 'third-party'}
 Notepad++: {year: 2003, country: 'France', source: 'https://sourceforge.net/blog/potm-201002/', source_party: 'third-party', fact_scope: 'project', entity: 'Notepad++ project (Don Ho)'}
 Notion: {year: 2013, country: 'United States', source: 'https://en.wikipedia.org/wiki/Notion_(productivity_software)', source_party: 'third-party', entity: 'Notion Labs'}
-OpenAI: {year: 2015, country: 'United States', source: 'https://www.wikidata.org/wiki/Q21708200', source_party: 'third-party'}
+OpenAI: {year: 2015, country: 'United States', source: 'https://openai.com/global-affairs/testimony-of-sam-altman-before-the-us-senate/', source_party: 'first-party'}
 OpenEvidence: {year: 2022, country: 'United States', source: 'https://en.wikipedia.org/wiki/OpenEvidence', source_party: 'third-party'}
 OpenRouter: {year: 2023, country: 'United States', source: 'https://www.sec.gov/Archives/edgar/data/2073423/000207342325000001/xslFormDX08/primary_doc.xml', source_party: 'third-party', entity: 'OpenRouter, Inc.'}
 Opera: {year: 1995, country: 'Norway', source: 'https://www.wikidata.org/wiki/Q215639', source_party: 'third-party'}
