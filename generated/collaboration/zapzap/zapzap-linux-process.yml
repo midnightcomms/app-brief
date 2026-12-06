@@ -1,0 +1,24 @@
+title: ZapZap Linux Process Presence
+id: d16c5064-2203-5a98-a3fd-58f79b66fc4e
+description: Finds Linux processes associated with ZapZap; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/rafatosta/zapzap/blob/main/pyproject.toml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /zapzap
+  selection_launcher:
+    CommandLine|contains:
+    - /app/bin/zapzap
+  condition: selection or selection_launcher

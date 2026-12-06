@@ -1,0 +1,21 @@
+title: Jellyfin Desktop Linux Process Presence
+id: e49764d5-9674-5c2b-8b36-91b9cfae2cbf
+description: Finds Linux processes associated with Jellyfin Desktop; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/org.jellyfin.JellyfinDesktop/blob/master/org.jellyfin.JellyfinDesktop.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /jellyfin-desktop
+  condition: selection

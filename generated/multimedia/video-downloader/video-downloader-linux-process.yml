@@ -1,0 +1,24 @@
+title: Video Downloader Linux Process Presence
+id: e42811a8-4312-5397-9e59-4bb7955ec6fa
+description: Finds Linux processes associated with Video Downloader; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/Unrud/video-downloader/blob/master/src/meson.build
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /video-downloader
+  selection_launcher:
+    CommandLine|contains:
+    - /app/bin/video-downloader
+  condition: selection or selection_launcher

@@ -1005,3 +1005,63 @@ moonlight:
     product-name match and first-party advisory.
   search_term: Moonlight Qt
   historical_only: true
+supermodel:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Supermodel product search;
+    similar names and dependencies are excluded.
+  search_term: Supermodel emulator
+easy-effects:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Easy Effects product search;
+    similar names and dependencies are excluded.
+  search_term: EasyEffects
+resources-system-monitor:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Resources product search;
+    similar names and dependencies are excluded.
+  search_term: nokyan Resources
+fightcade:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Fightcade product search;
+    similar names and dependencies are excluded.
+  search_term: Fightcade
+chiaki-ng:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed chiaki-ng product search;
+    similar names and dependencies are excluded.
+  search_term: chiaki-ng
+zapzap:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed ZapZap product search; similar
+    names and dependencies are excluded.
+  search_term: ZapZap
+video-downloader:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Video Downloader product
+    search; similar names and dependencies are excluded.
+  search_term: Unrud Video Downloader
+jellyfin-desktop:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Jellyfin Desktop product
+    search; similar names and dependencies are excluded.
+  search_term: Jellyfin Desktop
+impression:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Impression product search;
+    similar names and dependencies are excluded.
+  search_term: Impression
+gnome-loupe:
+  status: not-found
+  families: []
+  scope_note: No exact current NVD CPE was returned for the reviewed Image Viewer product search;
+    similar names and dependencies are excluded.
+  search_term: GNOME Loupe

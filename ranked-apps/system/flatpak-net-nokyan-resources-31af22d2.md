@@ -8,8 +8,9 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/net.nokyan.Resources
-updated_utc: '2026-12-06T13:37:22Z'
-status: in-progress
+updated_utc: '2026-12-06T20:00:05Z'
+status: completed
+research_brief: resources-system-monitor
 app_id: net.nokyan.Resources
 ---
 
@@ -30,5 +31,5 @@ Position 64 in the global [Flathub popular collection](https://flathub.org/api/v
 
 ## Status
 
-**In progress.**
-This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.
+**Completed.**
+A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/resources-system-monitor/index.html) contains sourced Linux process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The process and executable path are scoped to the reviewed Flathub package net.nokyan.Resources; verify the installed revision and Flatpak app ID. The chart position is a popularity signal, not evidence of use on a particular endpoint.

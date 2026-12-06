@@ -1,0 +1,21 @@
+title: Impression Linux Process Presence
+id: a8c3ba03-666b-58e1-a609-511559988299
+description: Finds Linux processes associated with Impression; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://gitlab.com/adhami3310/Impression/-/raw/main/src/meson.build
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /impression
+  condition: selection

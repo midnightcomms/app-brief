@@ -1,0 +1,24 @@
+title: Fightcade Linux Process Presence
+id: dde3c0e8-80a4-5759-95da-6cadd887fb1d
+description: Finds Linux processes associated with Fightcade; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.fightcade.Fightcade/blob/master/scripts/fightcade-launcher.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /fc2-electron
+  selection_launcher:
+    CommandLine|contains:
+    - /app/fightcade/Fightcade/fc2-electron/fc2-electron
+  condition: selection or selection_launcher

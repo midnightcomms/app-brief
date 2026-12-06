@@ -1,0 +1,21 @@
+title: Supermodel Linux Process Presence
+id: 9ae00603-5a0a-5e2b-8873-810158a7dd3e
+description: Finds Linux processes associated with Supermodel; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.supermodel3.Supermodel/blob/master/com.supermodel3.Supermodel.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /supermodel
+  condition: selection

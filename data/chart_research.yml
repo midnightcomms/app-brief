@@ -570,3 +570,73 @@ links:
   reviewed_utc: '2026-12-06T19:54:41Z'
   scope_note: The process and executable path are scoped to the reviewed Flathub package com.moonlight_stream.Moonlight;
     verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.supermodel3.Supermodel
+  brief_slug: supermodel
+  identity_source: https://flathub.org/apps/com.supermodel3.Supermodel
+  reviewed_utc: '2026-12-06T20:00:05Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.supermodel3.Supermodel;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.github.wwmm.easyeffects
+  brief_slug: easy-effects
+  identity_source: https://flathub.org/apps/com.github.wwmm.easyeffects
+  reviewed_utc: '2026-12-06T20:00:05Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.github.wwmm.easyeffects;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: net.nokyan.Resources
+  brief_slug: resources-system-monitor
+  identity_source: https://flathub.org/apps/net.nokyan.Resources
+  reviewed_utc: '2026-12-06T20:00:05Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package net.nokyan.Resources;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.fightcade.Fightcade
+  brief_slug: fightcade
+  identity_source: https://flathub.org/apps/com.fightcade.Fightcade
+  reviewed_utc: '2026-12-06T20:00:05Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.fightcade.Fightcade;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: io.github.streetpea.Chiaki4deck
+  brief_slug: chiaki-ng
+  identity_source: https://flathub.org/apps/io.github.streetpea.Chiaki4deck
+  reviewed_utc: '2026-12-06T20:00:05Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package io.github.streetpea.Chiaki4deck;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.rtosta.zapzap
+  brief_slug: zapzap
+  identity_source: https://flathub.org/apps/com.rtosta.zapzap
+  reviewed_utc: '2026-12-06T20:00:05Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.rtosta.zapzap;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: com.github.unrud.VideoDownloader
+  brief_slug: video-downloader
+  identity_source: https://flathub.org/apps/com.github.unrud.VideoDownloader
+  reviewed_utc: '2026-12-06T20:00:05Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package com.github.unrud.VideoDownloader;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.jellyfin.JellyfinDesktop
+  brief_slug: jellyfin-desktop
+  identity_source: https://flathub.org/apps/org.jellyfin.JellyfinDesktop
+  reviewed_utc: '2026-12-06T20:00:05Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.jellyfin.JellyfinDesktop;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: io.gitlab.adhami3310.Impression
+  brief_slug: impression
+  identity_source: https://flathub.org/apps/io.gitlab.adhami3310.Impression
+  reviewed_utc: '2026-12-06T20:00:05Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package io.gitlab.adhami3310.Impression;
+    verify the installed revision and Flatpak app ID.
+- source_type: linux
+  source_id: org.gnome.Loupe
+  brief_slug: gnome-loupe
+  identity_source: https://flathub.org/apps/org.gnome.Loupe
+  reviewed_utc: '2026-12-06T20:00:05Z'
+  scope_note: The process and executable path are scoped to the reviewed Flathub package org.gnome.Loupe;
+    verify the installed revision and Flatpak app ID.

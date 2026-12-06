@@ -672,3 +672,53 @@ products:
     reviewed_utc: '2026-12-06T19:54:41Z'
     scope: Reviewed Linux Flatpak com.moonlight_stream.Moonlight; no product-specific certificate
       subject or fingerprint was verified.
+  supermodel:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:00:05Z'
+    scope: Reviewed Linux Flatpak com.supermodel3.Supermodel; no product-specific certificate subject
+      or fingerprint was verified.
+  easy-effects:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:00:05Z'
+    scope: Reviewed Linux Flatpak com.github.wwmm.easyeffects; no product-specific certificate subject
+      or fingerprint was verified.
+  resources-system-monitor:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:00:05Z'
+    scope: Reviewed Linux Flatpak net.nokyan.Resources; no product-specific certificate subject
+      or fingerprint was verified.
+  fightcade:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:00:05Z'
+    scope: Reviewed Linux Flatpak com.fightcade.Fightcade; no product-specific certificate subject
+      or fingerprint was verified.
+  chiaki-ng:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:00:05Z'
+    scope: Reviewed Linux Flatpak io.github.streetpea.Chiaki4deck; no product-specific certificate
+      subject or fingerprint was verified.
+  zapzap:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:00:05Z'
+    scope: Reviewed Linux Flatpak com.rtosta.zapzap; no product-specific certificate subject or
+      fingerprint was verified.
+  video-downloader:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:00:05Z'
+    scope: Reviewed Linux Flatpak com.github.unrud.VideoDownloader; no product-specific certificate
+      subject or fingerprint was verified.
+  jellyfin-desktop:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:00:05Z'
+    scope: Reviewed Linux Flatpak org.jellyfin.JellyfinDesktop; no product-specific certificate
+      subject or fingerprint was verified.
+  impression:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:00:05Z'
+    scope: Reviewed Linux Flatpak io.gitlab.adhami3310.Impression; no product-specific certificate
+      subject or fingerprint was verified.
+  gnome-loupe:
+    status: not-established
+    reviewed_utc: '2026-12-06T20:00:05Z'
+    scope: Reviewed Linux Flatpak org.gnome.Loupe; no product-specific certificate subject or fingerprint
+      was verified.

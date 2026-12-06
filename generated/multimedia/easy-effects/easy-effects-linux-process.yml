@@ -1,0 +1,21 @@
+title: Easy Effects Linux Process Presence
+id: d2aab010-c32f-5255-9302-8dbbc0af1fcf
+description: Finds Linux processes associated with Easy Effects; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/com.github.wwmm.easyeffects/blob/master/com.github.wwmm.easyeffects.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /easyeffects
+  condition: selection

@@ -1,0 +1,21 @@
+title: Resources Linux Process Presence
+id: 3ff7fd0f-1bba-5f55-ab0e-5191efb90159
+description: Finds Linux processes associated with Resources; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-06'
+references:
+- https://github.com/flathub/net.nokyan.Resources/blob/master/net.nokyan.Resources.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /resources
+  condition: selection

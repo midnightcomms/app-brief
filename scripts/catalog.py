@@ -35,7 +35,7 @@ NAMESPACE = uuid.UUID("4e2a4e2d-2efb-48ea-b6ab-f4cfb3f9d36d")
 SLUG = re.compile(r"^[a-z][a-z0-9-]*$")
 DOMAIN = re.compile(r"^(?:\*\.)?[a-z0-9.-]+\.[a-z]{2,}$")
 CVSS_ID = re.compile(r"^CVE-\d{4}-\d{4,}$")
-FILE = re.compile(r"^[A-Za-z0-9._+-]+\.exe$", re.I)
+FILE = re.compile(r"^[A-Za-z0-9._+-](?:[A-Za-z0-9._+ -]*[A-Za-z0-9._+-])?\.exe$", re.I)
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")
 BUNDLE_TYPES = (("KQL", ".kql", "kql"), ("LogScale", ".logscale", "logscale"), ("Sigma", ".yml", "sigma"))
 

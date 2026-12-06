@@ -372,3 +372,73 @@ Moonlight Game Streaming Team:
   source: https://moonlight-stream.org/
   source_party: first-party
   fact_scope: project
+The Supermodel Team:
+  year: 2003
+  country: Not established
+  source: https://www.trzy.org/
+  source_party: first-party
+  fact_scope: project
+Wellington Wallace:
+  year: 2017
+  country: Brazil
+  source: https://api.github.com/repos/wwmm/easyeffects
+  source_party: third-party
+  fact_scope: project
+  country_source: https://github.com/wwmm/easyeffects/issues/1003
+  country_source_party: first-party
+Jan (nokyan):
+  year: 2022
+  country: Germany
+  source: https://api.github.com/repos/nokyan/resources
+  source_party: third-party
+  fact_scope: project
+  country_source: https://apps.gnome.org/Resources/
+  country_source_party: first-party
+Fightcade Team:
+  year: 2014
+  country: Spain
+  source: https://as.com/meristation/2021/05/23/reportajes/1621755558_900865.html?outputType=amp
+  source_party: third-party
+  fact_scope: project
+  country_source: https://fighter101.com/main/fightcade/
+  country_source_party: third-party
+Street Pea and chiaki-ng contributors:
+  year: 2022
+  country: Not established
+  source: https://api.github.com/repos/chiaki-ng/chiaki-ng
+  source_party: third-party
+  fact_scope: project
+Rafael Tosta:
+  year: 2022
+  country: Brazil
+  source: https://api.github.com/repos/rafatosta/zapzap
+  source_party: third-party
+  fact_scope: project
+  country_source: https://github.com/rafatosta
+  country_source_party: first-party
+Unrud:
+  year: 2019
+  country: Not established
+  source: https://github.com/Unrud/video-downloader/blob/master/src/video-downloader.in
+  source_party: first-party
+  fact_scope: project
+Jellyfin Project:
+  year: 2018
+  country: Not established
+  source: https://jellyfin.org/docs/general/about/
+  source_party: first-party
+  fact_scope: project
+Khaleel Al-Adhami:
+  year: 2023
+  country: Not established
+  source: https://gitlab.com/adhami3310/Impression
+  source_party: first-party
+  fact_scope: project
+The GNOME Project:
+  year: 1997
+  country: Mexico
+  source: https://www.gnome.org/about/
+  source_party: first-party
+  fact_scope: project
+  country_source: https://wiki.gnome.org/GUADEC(2f)2006(2f)PrintedContent(2f)PressKitSpanish.html
+  country_source_party: first-party
