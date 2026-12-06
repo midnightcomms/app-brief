@@ -29,7 +29,7 @@ class LintGateTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for directory in ("apps", "data", "docs", "generated", "schema", "scripts", "site-assets"):
+        for directory in ("apps", "data", "docs", "generated", "ranked-apps", "schema", "scripts", "site-assets"):
             shutil.copytree(SOURCE / directory, self.root / directory,
                             ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copy2(SOURCE / "README.md", self.root / "README.md")
@@ -42,6 +42,13 @@ class LintGateTest(unittest.TestCase):
 
     def test_reviewed_catalog_passes_local_fixture(self):
         self.assertEqual(self.run_lint("--allow-fixture").returncode, 0)
+
+    def test_ranked_markdown_drift_is_rejected(self):
+        path = next((self.root / "ranked-apps").rglob("*.md"))
+        path.write_text(path.read_text(encoding="utf-8").replace("## Research and detection status", "## Changed heading"), encoding="utf-8")
+        result = self.run_lint("--allow-fixture")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("missing or stale Markdown", result.stderr)
 
     def test_modified_kql_is_rejected(self):
         path = next((self.root / "generated").rglob("*.kql"))
