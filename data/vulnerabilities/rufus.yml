@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Rufus%20Akeo%20Microsoft%20Store
+  scope_note: No exact CPE was verified for Store item 9PC3H3V7Q9CH; generic Rufus version matches need installed-build
+    confirmation.
+cves: []

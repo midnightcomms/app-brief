@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Obliance%20RMM%20obli-tools
+  scope_note: No exact Obliance product CPE was verified. Do not transfer CVEs from Obliview, Oblireach, or unrelated
+    Obli-branded tools.
+cves: []

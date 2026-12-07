@@ -1,0 +1,21 @@
+title: 'Screen Recorder: TapRecord macOS Process Presence'
+id: 22eebf91-3287-531c-b20f-d32fd5ac7489
+description: 'Finds macOS processes associated with Screen Recorder: TapRecord; corroborate
+  with package and path evidence.'
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.macuser.de/threads/beach-balling-nach-update-auf-tahoe-26-3.966535/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /TapRecorderHelper
+  condition: selection

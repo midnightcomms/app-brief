@@ -24,6 +24,7 @@ from highlight import highlight_code
 from chart_groups import load_groups
 from chart_brief_identity import load_links as load_chart_identity_links
 from brief_groups import load_groups as load_brief_groups
+from lolrmm_sources import load as load_lolrmm_sources
 from ranked_catalog import (COUNTRIES as RANK_COUNTRIES, load as load_ranked,
                             path_for as ranked_path, research_key, research_links)
 
@@ -1228,7 +1229,8 @@ def agent_instructions() -> str:
     return ('<section class="agent-note" aria-labelledby="agent-note-title">'
             '<h2 id="agent-note-title">/* Agent consumption */</h2>'
             '<pre><code>// GET <a href="catalog.json">catalog.json</a> for structured briefs, provenance, and detection links.\n'
-            '// SELECT applications, brief_groups, product_groups, or ranked_applications.\n'
+            '// SELECT applications, rmm_candidates, brief_groups, product_groups, or ranked_applications.\n'
+            '// PRIORITIZE rmm_candidates for new research; they have no verified hunts yet.\n'
             '// COUNT product cards, source charts, briefs, and templates separately.\n'
             '// LINK a chart only after product and OS-specific endpoint evidence is reviewed.\n'
             '// CHECK related_brief: identity alone does not complete its chart OS.\n'
@@ -1326,6 +1328,7 @@ def pending_chart_panel(records: list[dict], links: dict) -> str:
 def build() -> None:
     subprocess.run([sys.executable, str(ROOT / "scripts" / "lint.py")], check=True)
     found = profiles()
+    lolrmm_source, lolrmm_candidates, lolrmm_matches = load_lolrmm_sources({meta["slug"] for meta, _ in found})
     publishers = publisher_facts()
     brief_groups, brief_group_by_slug = load_brief_groups(found)
     ranked_snapshot, ranked_records = load_ranked()
@@ -1357,10 +1360,13 @@ def build() -> None:
     (SITE / "brief-groups").mkdir(parents=True)
     (SITE / "ranked-apps").mkdir(parents=True)
     (SITE / "ranked-products").mkdir(parents=True)
+    (SITE / "rmm-candidates").mkdir(parents=True)
     (SITE / "downloads").mkdir(parents=True)
     bundle_dir = SITE / "downloads" / "bundles"
     bundle_dir.mkdir()
     shutil.copytree(ROOT / "site-assets", SITE / "assets")
+    (SITE / "licenses").mkdir()
+    shutil.copy2(ROOT / "licenses" / "LOLRMM-LICENSE.txt", SITE / "licenses" / "LOLRMM-LICENSE.txt")
     cards = []
     categories = sorted({m["category"] for m, _ in found} |
                         {ranked_path(r).parent.name for r in ranked_records} |
@@ -1604,6 +1610,46 @@ def build() -> None:
                                     "page": f"brief-groups/{group_slug}/index.html",
                                     "identity_evidence": group["identity_evidence"],
                                     "scope_note": group["scope_note"], "members": member_entries})
+    rmm_entries = []
+    for meta, body in lolrmm_candidates:
+        slug = meta["slug"]
+        title = html.escape(meta["title"])
+        source_url = html.escape(meta["source_urls"][0], quote=True)
+        os_names = meta["source_supported_os_claims"]
+        os_chips = "".join(f"<span>{html.escape(name)}</span>" for name in os_names)
+        if not os_chips:
+            os_chips = "<span>OS pending review</span>"
+        source_markdown = f"rmm-candidates/rmm/{slug}.md"
+        detail = (f'<div class="profile-title"><div><p class="eyebrow">RMM SOURCE LEAD · IN PROGRESS</p>'
+                  f'<h1>{title}</h1><p>LOLRMM classification and platform claims await independent review.</p>'
+                  f'</div><span class="status-badge in-progress">In progress</span></div>'
+                  f'<p><a href="https://github.com/midnightcomms/app-brief/blob/main/{source_markdown}">Source Markdown</a>'
+                  f' · <a href="{source_url}">LOLRMM research record</a></p>'
+                  f'<article class="brief">{MD.render(body)}</article>')
+        destination = SITE / "rmm-candidates" / slug
+        destination.mkdir()
+        (destination / "index.html").write_text(page(meta["title"], detail, "../../"), encoding="utf-8")
+        search_text = " ".join([*meta["source_names"], "LOLRMM", "RMM", *os_names])
+        cards.append(f'<a class="card rmm-lead-card" href="rmm-candidates/{html.escape(slug, quote=True)}/index.html" '
+                     f'data-status="in-progress" data-record-type="lolrmm" data-chart="false" '
+                     f'data-os="{html.escape(" ".join(name.lower() for name in os_names), quote=True)}" '
+                     f'data-chart-os="" data-chart-completed-os="" data-chart-in-progress-os="" '
+                     f'data-regions="" data-workplace-rank="" data-web-rank="" '
+                     f'data-category="rmm" data-title="{html.escape(meta["title"], quote=True)}" '
+                     f'data-vendor="LOLRMM research lead" data-updated="{html.escape(meta["updated_utc"], quote=True)}" '
+                     f'data-threat-intel="false" data-search="{html.escape(search_text.lower(), quote=True)}">'
+                     '<div class="card-top"><span class="eyebrow">RMM source lead</span>'
+                     '<span class="status-badge in-progress">In progress</span></div>'
+                     f'<strong>{title}</strong><span>Source-listed by LOLRMM; endpoint evidence is under review.</span>'
+                     f'<span class="card-platforms">{os_chips}</span>'
+                     f'<small>Updated {html.escape(meta["updated_utc"])} UTC · LOLRMM source</small></a>')
+        rmm_entries.append({"slug": slug, "title": meta["title"], "category": "rmm", "status": "in-progress",
+                            "page": f"rmm-candidates/{slug}/index.html",
+                            "source_markdown": f"https://raw.githubusercontent.com/midnightcomms/app-brief/main/{source_markdown}",
+                            "source_party": "third-party", "source": "LOLRMM", "source_category": "RMM",
+                            "source_urls": meta["source_urls"], "source_names": meta["source_names"],
+                            "source_supported_os_claims": os_names, "source_record_count": meta["source_record_count"],
+                            "updated_utc": meta["updated_utc"], "detections": {"kql": [], "sigma": [], "logscale": []}})
     ranked_entries = []
     for record in ranked_records:
         kind = record["source_type"]
@@ -1738,47 +1784,28 @@ def build() -> None:
         write_bundle(bundle_dir / f"{key}-all.zip", {name: content for name, content in all_downloads.items() if name.endswith(suffix)})
     kql_count = sum(name.endswith(".kql") for name in all_downloads)
     completed_card_count = len(found) - sum(len(group["members"]) - 1 for group in brief_groups)
-    completed_by_category = Counter(meta["category"] for meta, _ in found
-                                    if meta["slug"] not in grouped_brief_slugs)
-    completed_by_category.update(group["category"] for group in brief_groups)
-    if sum(completed_by_category.values()) != completed_card_count:
-        raise ValueError("completed-card category graphic does not match homepage cards")
-    largest_category = max(completed_by_category.values())
-    category_labels = {"ai-tools": "AI tools", "rmm": "RMM", "vpn": "VPN"}
-    category_rows = []
-    for category, count in sorted(completed_by_category.items(), key=lambda item: (-item[1], item[0])):
-        label = category_labels.get(category, category.replace("-", " ").title())
-        category_rows.append(
-            f'<div class="category-graphic__item" role="listitem" '
-            f'data-category="{html.escape(category, quote=True)}" data-count="{count}">'
-            f'<span class="category-graphic__label">{html.escape(label)}</span>'
-            f'<progress class="category-graphic__track" value="{count}" max="{largest_category}" '
-            f'aria-hidden="true">{count}</progress>'
-            f'<strong class="category-graphic__count">{count}</strong></div>')
-    category_graphic = (
-        '<figure class="category-graphic" aria-labelledby="category-graphic-title">'
-        '<div class="category-graphic__header"><div>'
-        '<p class="eyebrow">CATALOG BREAKDOWN</p>'
-        '<h2 id="category-graphic-title">Completed cards by category</h2></div>'
-        f'<p class="category-graphic__summary"><strong>{completed_card_count}</strong>'
-        f'<span>completed cards<br>{len(completed_by_category)} categories</span></p></div>'
-        f'<div class="category-graphic__grid" role="list">{"".join(category_rows)}</div>'
-        '<figcaption class="category-graphic__caption">Each bar is scaled to the largest category. '
-        'Product families count once; in-progress chart entries are excluded.</figcaption></figure>')
     home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1 aria-label="Hunt team .5%">Hunt team <img class="milk-carton" src="assets/milk-carton.webp" alt=""></h1><p>Research-backed briefs and detection hunts.</p></section>{agent_instructions()}<section class="catalog-downloads"><h2>Download detection templates</h2><p>Validated templates for the full catalog, grouped by application in each archive.</p>{bundle_actions(all_downloads, "")}</section><section class="controls"><div class="search-control"><label for="search">Search applications</label><div class="search-shell"><input id="search" type="search" placeholder="Try ChatGPT, remote access, or a domain" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"><div id="suggestions" class="suggestions" role="listbox" hidden></div></div><p class="field-hint">Suggestions appear as you type. Use arrow keys and Enter to open a brief.</p></div><div class="filter-control"><label for="category">Category</label><select id="category"><option value="">All categories</option>{options}</select></div><div class="intel-filter"><label for="intel-only">Threat intelligence</label><label class="intel-toggle" for="intel-only"><input id="intel-only" type="checkbox"><span>Findings only</span></label><p class="field-hint">{intel_count} briefs with linked research from the past six months.</p></div></section><p id="count" class="result-count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><nav id="pagination" class="pagination" aria-label="Application pages"></nav><p class="footnote">{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation. <a href="https://github.com/midnightcomms/app-brief/blob/main/docs/selection-methodology.md">Selection methodology</a></p>'
-    home = home.replace('<p id="count" class="result-count" role="status"></p>',
-                        category_graphic + '<p id="count" class="result-count" role="status"></p>', 1)
     home = home.replace('Research-backed briefs and detection hunts.',
                         f'{completed_card_count} completed cards ({len(found)} briefs) · {kql_count} KQL.')
     home = home.replace('placeholder="Try ChatGPT, remote access, or a domain"', 'placeholder="Search apps, vendors, domains"')
     home = home.replace('<div class="intel-filter">', '<div class="filter-control"><label for="status">Status</label><select id="status"><option value="">All statuses</option><option value="completed">Completed</option><option value="in-progress">In progress</option></select><p class="field-hint">Charts are completed only after a matching brief has evidence for that operating system. One brief can produce several queries.</p></div><div class="filter-control"><label for="ranking">Ranking</label><select id="ranking"><option value="">All rankings</option><option value="chart">Desktop charts</option><option value="workplace">Workplace adoption</option><option value="web">Consumer web</option></select></div><div class="filter-control"><label for="os">Operating system</label><select id="os"><option value="">All systems</option><option value="windows">Windows</option><option value="macos">macOS</option><option value="linux">Linux</option></select></div><div class="filter-control"><label for="region">Region</label><select id="region"><option value="">All regions</option><option value="us">United States</option><option value="gb">United Kingdom</option><option value="eu">European Union</option></select></div><div class="intel-filter">')
     home = home.replace('<div class="intel-filter">', '<div class="filter-control"><label for="sort">Sort cards</label><select id="sort"><option value="suggested">Suggested</option><option value="az">Name: A–Z</option><option value="updated-newest">Last updated: newest</option><option value="updated-oldest">Last updated: oldest</option></select></div><div class="intel-filter">')
     home = home.replace(f'{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation.', f'{completed_card_count:,} completed application cards represent {len(found)} completed briefs; product-family cards combine multiple briefs. The catalog also has {len(cards) - completed_card_count:,} in-progress cards and {len(ranked_records):,} source chart records. Of those chart records, {len(linked_chart_research)} are completed and {len(ranked_records) - len(linked_chart_research)} are in progress. A completed chart opens a brief with evidence for that chart’s operating system. Each source chart identity and rank remains available on its product page. Windows PC charts, Mac charts, Flathub, workplace adoption, and web traffic measure different things. A chart entry or web visit does not prove endpoint installation.')
+    home += ('<section class="credits" aria-labelledby="credits-title"><h2 id="credits-title">Credits and sources</h2>'
+             f'<p><a href="https://lolrmm.io/">LOLRMM</a>, a <a href="https://www.magicsword.io/">MagicSword</a> '
+             f'community project, supplied {lolrmm_source["source_rmm_record_count"]} RMM-classified research leads. '
+             f'The source is <a href="licenses/LOLRMM-LICENSE.txt">Apache-2.0 licensed</a>. '
+             f'AppBrief credits LOLRMM contributors and links each source record. The {len(rmm_entries)} in-progress '
+             'LOLRMM cards have no verified detection templates; source classifications are reviewed before promotion.</p></section>')
     (SITE / "index.html").write_text(page("Catalog", home, "", search=True), encoding="utf-8")
     desktop_sources = {name: json.loads((ROOT / "data" / "rankings" / f"{name}.json").read_text(encoding="utf-8"))
                        for name in ("windows", "macos", "linux")}
     manifest = {"schema_version": 3, "generated_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
                 "schema_provenance": "schema-provenance.json", "applications": agent_entries,
+                "rmm_source": {key: lolrmm_source[key] for key in ("source", "source_url", "source_license", "source_sha256", "reviewed_utc", "source_rmm_record_count")},
+                "rmm_candidates": rmm_entries,
+                "rmm_source_matches": [{"name": item["name"], "brief_slug": item["brief_slug"],
+                                        "source_urls": item["source_urls"]} for item in lolrmm_matches],
                 "ranked_applications": ranked_entries, "product_groups": product_group_entries,
                 "brief_groups": brief_group_entries,
                 "identity_only_links": [{"source_type": key[0], "source_id": key[1],

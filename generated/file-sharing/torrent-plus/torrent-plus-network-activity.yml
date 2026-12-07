@@ -1,0 +1,24 @@
+title: Torrent+ Process Network Activity
+id: abf676d5-3fcf-591a-a9ff-74403af116ad
+description: Finds network connections by Windows processes associated with Torrent+;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.bleepingcomputer.com/forums/t/817424/persistent-malware-malicious-scheduled-tasks-ssh-powershell-survive-frst/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \torrent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\53058betterapp.TorrentDownloader-_
+  condition: selection_name and selection_path

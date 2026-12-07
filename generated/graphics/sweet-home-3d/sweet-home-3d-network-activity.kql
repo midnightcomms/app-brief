@@ -1,0 +1,8 @@
+// Application: Sweet Home 3D
+// Category: graphics
+// Purpose: presence hunting, not a maliciousness verdict
+// Process-attributed network activity; destinations are observations, not vendor IOCs.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("SweetHome3D.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\WindowsApps\\eTeks.SweetHome3D_")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

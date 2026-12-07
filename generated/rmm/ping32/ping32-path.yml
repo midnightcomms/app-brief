@@ -1,0 +1,25 @@
+title: Ping32 Application Path Presence
+id: 1ac789b8-8fe9-569e-a6bf-9f448eeda2ac
+description: Finds Ping32 process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/ping32/
+- https://www.seqrite.com/blog/indian-income-tax-themed-phishing-campaign-targets-local-businesses/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \NSecRTS.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Common Files\NSEC\
+    - C:\Program Files (x86)\Common Files\NSEC\
+  condition: selection_name and selection_path

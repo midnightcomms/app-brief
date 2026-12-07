@@ -1,0 +1,22 @@
+title: ScreenConnect Process Network Activity
+id: f856b359-cf33-55f6-8549-2f0d452ca514
+description: Finds network connections by Windows processes associated with ScreenConnect;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/09/29/phishing-abuses-rmm-tools-persistent-access/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ScreenConnect.ClientService.exe
+    - \ScreenConnect.WindowsClient.exe
+  condition: selection

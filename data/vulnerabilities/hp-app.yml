@@ -1,0 +1,6 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=HP%20Smart%20Mac
+  scope_note: No exact CPE was verified for HP macOS App Store item 1474276998; printer firmware, drivers, and other HP apps are excluded.
+cves: []

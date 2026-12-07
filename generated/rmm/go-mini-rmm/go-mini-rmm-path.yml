@@ -1,0 +1,23 @@
+title: Go Mini RMM Application Path Presence
+id: 4972c99d-3732-5ba4-aa43-0b2df3545a6b
+description: Finds Go Mini RMM process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/cevrimxe/go-mini-rmm/blob/9b24b1749b5dac0a14bee4ce026181cec0843a08/web/templates/install.ps1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\rmm\agent.exe
+  condition: selection_name and selection_path

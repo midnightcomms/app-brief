@@ -1,0 +1,24 @@
+title: Move Mouse Process Network Activity
+id: 3d787930-1a76-5179-b52d-6fdd47166568
+description: Finds network connections by Windows processes associated with Move Mouse;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://processchecker.com/file/Move%20Mouse.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Move Mouse.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\1258EllAbi.MoveMouse_
+  condition: selection_name and selection_path

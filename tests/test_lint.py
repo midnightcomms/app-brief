@@ -31,7 +31,8 @@ class LintGateTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for directory in ("apps", "data", "docs", "generated", "ranked-apps", "schema", "scripts", "site-assets"):
+        for directory in ("apps", "data", "docs", "generated", "licenses", "ranked-apps",
+                          "rmm-candidates", "schema", "scripts", "site-assets"):
             shutil.copytree(SOURCE / directory, self.root / directory,
                             ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copy2(SOURCE / "README.md", self.root / "README.md")
@@ -389,26 +390,23 @@ class CardParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.cards = []
-        self.category_graphic = []
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if tag == 'a' and 'card' in values.get('class', '').split():
             self.cards.append(values)
-        if tag == 'div' and 'category-graphic__item' in values.get('class', '').split():
-            self.category_graphic.append(values)
 parsed = CardParser()
 parsed.feed(index)
 cards = parsed.cards
-from collections import Counter
-completed_by_category = Counter(card['data-category'] for card in cards
-                                if card['data-status'] == 'completed')
-graphic_counts = {row['data-category']: int(row['data-count'])
-                  for row in parsed.category_graphic}
-assert 'Completed cards by category' in index
-assert len(graphic_counts) == len(parsed.category_graphic)
-assert graphic_counts == completed_by_category
-assert sum(graphic_counts.values()) == len(manifest['applications']) - sum(
-    len(group['members']) - 1 for group in manifest['brief_groups'])
+for title, category in (('ScreenConnect', 'rmm'), ('Splashtop', 'rmm'),
+                        ('chiaki-ng', 'gaming'), ('Moonlight', 'gaming'),
+                        ('Sunshine', 'gaming'), ('Deskflow', 'utilities')):
+    assert next(card for card in cards if card['data-title'] == title)['data-category'] == category
+assert 'category-graphic' not in index
+assert 'Credits and sources' in index and 'https://lolrmm.io/' in index
+assert manifest['rmm_source']['source_rmm_record_count'] == 262
+assert len(manifest['rmm_candidates']) == len(list((ROOT / 'rmm-candidates/rmm').glob('*.md')))
+assert all(item['status'] == 'in-progress' and item['category'] == 'rmm'
+           and not any(item['detections'].values()) for item in manifest['rmm_candidates'])
 card_identities = [(card['data-title'].casefold(), card['data-vendor'].casefold()) for card in cards]
 assert len(card_identities) == len(set(card_identities)), 'duplicate application card identity'
 for title in ('ChatGPT', 'Claude'):
@@ -417,6 +415,7 @@ for title in ('ChatGPT', 'Claude'):
 group_savings = sum(len(group['chart_records']) - 1 for group in manifest['product_groups'])
 brief_savings = sum(len(group['members']) - 1 for group in manifest['brief_groups'])
 assert len(cards) == (len(manifest['applications']) + 1000
+                      + len(manifest['rmm_candidates'])
                       - len(yaml.safe_load((ROOT / 'data/chart_research.yml').read_text(encoding='utf-8'))['links'])
                       - group_savings - brief_savings - len(manifest['identity_only_links']))
 assert len(list((ROOT / '_site/ranked-apps').glob('*/index.html'))) == 1000

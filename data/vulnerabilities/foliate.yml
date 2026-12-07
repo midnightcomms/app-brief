@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Foliate
+  scope_note: The exact Foliate desktop reader has no current NVD CPE in the reviewed
+    product-name search; similarly named components are excluded.
+cves: []
+checked_utc: '2026-12-07T03:41:49Z'
+window_start_utc: '2026-06-07'

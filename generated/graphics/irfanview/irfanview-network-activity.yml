@@ -1,0 +1,24 @@
+title: IrfanView Process Network Activity
+id: d606cdda-b007-5744-bac0-f3bfcced780d
+description: Finds network connections by Windows processes associated with IrfanView;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://hepokon365.hatenablog.com/entry/2024/04/06/210000
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \i_view64.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\30067IrfanSkiljanIrfanVie.IrfanView64_
+  condition: selection_name and selection_path

@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft%20Windows%20Camera%20app
+  scope_note: No exact NVD CPE was verified for Microsoft.WindowsCamera Store item 9WZDNCRFJBBG; generic Windows
+    or device-driver CVEs are excluded.
+cves: []

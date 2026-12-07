@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Ubuntu+on+WSL
+  scope_note: No CPE was verified for this exact Windows Store package; broader vendor
+    or product records require affected-build matching.
+checked_utc: '2026-12-07T03:45:31Z'
+window_start_utc: '2026-06-07'
+cves: []

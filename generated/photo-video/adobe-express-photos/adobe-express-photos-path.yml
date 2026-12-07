@@ -1,0 +1,25 @@
+title: Adobe Express Photos Application Path Presence
+id: 21c3b751-2dfd-5907-978c-6d95eb133c39
+description: Finds Adobe Express Photos process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://forum.viry.cz/viewtopic.php?sid=317be2d4c9960411cc560294b3330847&t=160722
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \PSExpressBroker.exe
+    - \ExpressPrtScBackgroundApp.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\AdobeSystemsIncorporated.AdobePhotoshopExpress_
+  condition: selection_name and selection_path

@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Slack; corroborate with packa
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-07'
 references:
 - https://slack.green/en/blog/slack-desktop-command-line-arguments
 falsepositives:

@@ -1,0 +1,26 @@
+title: Vicarius vRx Process Network Activity
+id: 8cc55afc-fa0d-54eb-8757-83241d9c9c24
+description: Finds network connections by Windows processes associated with Vicarius
+  vRx; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.axonius.com/docs/vicarius
+- https://lolrmm.io/tools/vicarius-vrx/
+- https://www.advanceduninstaller.com/Topia-2cb98a75b43912316f321441eaf0ad0e-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \topiad.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Vicarius\Topia\
+  condition: selection_name and selection_path

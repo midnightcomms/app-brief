@@ -1,0 +1,7 @@
+// Application: Foliate
+// Category: media
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("foliate") and (FolderPath startswith "/app/bin/foliate")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

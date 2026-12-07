@@ -1,0 +1,26 @@
+title: StifleR (2Pint Software) Application Process Presence
+id: 110c27ef-c5ec-5d4b-8e84-5ae497a76687
+description: Finds Windows processes associated with StifleR (2Pint Software) for
+  application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://documentation.2pintsoftware.com/stifler/setup/installation/stifler-client-installation
+- https://documentation.2pintsoftware.com/stifler/setup/prerequisites/firewall-ports
+- https://github.com/2pintsoftware/2Pint-OSDToolkit/blob/master/WinPEBuilder.ps1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \StifleR.ClientApp.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\2Pint Software\StifleR Client\
+  condition: selection_name and selection_path

@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=WinDirStat%20Microsoft%20Store
+  scope_note: No exact NVD CPE was verified for official Store item 9PH1GL95P3WF; similarly named fake downloads
+    and old project versions are distinct.
+cves: []

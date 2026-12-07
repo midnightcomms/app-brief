@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Go%20Mini%20RMM%20cevrimxe
+  scope_note: No exact CPE was verified for the cevrimxe Go Mini RMM project. Generic RMM or unrelated Mini RMM
+    CPEs are not an identity match.
+cves: []

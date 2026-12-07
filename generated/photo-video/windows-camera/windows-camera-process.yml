@@ -1,0 +1,21 @@
+title: Windows Camera Application Process Presence
+id: d66ea00c-b1a2-54b8-84d7-efb7255701ba
+description: Finds Windows processes associated with Windows Camera for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://learn.microsoft.com/en-us/answers/questions/5942765/windows-camera-app-crashes-immediately-with-mfcore
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \WindowsCamera.exe
+  condition: selection

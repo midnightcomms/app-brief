@@ -1,0 +1,24 @@
+title: Affinity by Canva Process Network Activity
+id: e9e01b9d-6931-58c3-922b-c899c787c577
+description: Finds network connections by Windows processes associated with Affinity
+  by Canva; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.reddit.com/r/Affinity/comments/1p71xpv/where_does_the_new_affinity_gets_installed/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Affinity.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Canva.Affinity_
+  condition: selection_name and selection_path

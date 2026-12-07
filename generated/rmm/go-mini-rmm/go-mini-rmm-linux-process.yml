@@ -1,0 +1,21 @@
+title: Go Mini RMM Linux Process Presence
+id: 8b60faff-c6fb-556d-bb28-04457e28f7ca
+description: Finds Linux processes associated with Go Mini RMM; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/cevrimxe/go-mini-rmm/blob/9b24b1749b5dac0a14bee4ce026181cec0843a08/web/templates/install.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /agent
+    CommandLine|contains: /opt/rmm/agent
+  condition: selection_guarded_1

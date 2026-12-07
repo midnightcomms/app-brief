@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Roster%20RMM%20boonkerz
+  scope_note: No exact NVD CPE was verified for boonkerz/roster; unrelated products named Roster must not be mapped
+    to this agent.
+cves: []

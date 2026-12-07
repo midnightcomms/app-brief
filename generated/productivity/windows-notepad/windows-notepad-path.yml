@@ -1,0 +1,23 @@
+title: Windows Notepad Application Path Presence
+id: 2de8543e-4aae-5829-8620-652e90a22045
+description: Finds Windows Notepad process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/x64dbg/x64dbg/issues/3932
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Notepad.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_
+  condition: selection_name and selection_path

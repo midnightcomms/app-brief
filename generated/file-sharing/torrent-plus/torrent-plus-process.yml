@@ -1,0 +1,24 @@
+title: Torrent+ Application Process Presence
+id: b3e06b04-5c7f-55b1-ac96-221fbb5bd2eb
+description: Finds Windows processes associated with Torrent+ for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.bleepingcomputer.com/forums/t/817424/persistent-malware-malicious-scheduled-tasks-ssh-powershell-survive-frst/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \torrent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\53058betterapp.TorrentDownloader-_
+  condition: selection_name and selection_path

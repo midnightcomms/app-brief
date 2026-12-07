@@ -1,0 +1,21 @@
+title: Scratch Application Process Presence
+id: e487438e-b88b-5345-80d3-cffd535e2d61
+description: Finds Windows processes associated with Scratch for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/scratchfoundation/scratch-desktop/blob/develop/docs/windows-build-matrix.md
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Scratch.exe
+  condition: selection

@@ -1,0 +1,7 @@
+// Application: StifleR (2Pint Software)
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("StifleR.ClientApp.exe") and (FolderPath startswith "C:\\Program Files\\2Pint Software\\StifleR Client\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

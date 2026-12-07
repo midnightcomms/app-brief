@@ -1,0 +1,24 @@
+title: Apple TV Process Network Activity
+id: ba617eb8-9fe8-5e83-84d0-e72096439779
+description: Finds network connections by Windows processes associated with Apple
+  TV; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.bleepingcomputer.com/forums/t/816936/one-friend-has-unknown-rootkit-infection/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \AppleTV.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\AppleInc.AppleTVWin_
+  condition: selection_name and selection_path

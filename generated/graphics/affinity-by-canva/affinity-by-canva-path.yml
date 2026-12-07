@@ -1,0 +1,23 @@
+title: Affinity by Canva Application Path Presence
+id: 7ac20a0a-55b5-5b97-a61f-606d05410417
+description: Finds Affinity by Canva process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.reddit.com/r/Affinity/comments/1p71xpv/where_does_the_new_affinity_gets_installed/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Affinity.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Canva.Affinity_
+  condition: selection_name and selection_path

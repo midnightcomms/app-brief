@@ -1,0 +1,21 @@
+title: draw.io Diagrams Process Network Activity
+id: 5c798849-bf07-5c01-aebd-8c7d86b282b0
+description: Finds network connections by Windows processes associated with draw.io
+  Diagrams; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/jgraph/drawio/wiki/Desktop-App
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \draw.io.exe
+  condition: selection

@@ -1,0 +1,26 @@
+title: StifleR (2Pint Software) Process Network Activity
+id: 47958900-1274-5fa6-8ba0-0bebdad52559
+description: Finds network connections by Windows processes associated with StifleR
+  (2Pint Software); review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://documentation.2pintsoftware.com/stifler/setup/installation/stifler-client-installation
+- https://documentation.2pintsoftware.com/stifler/setup/prerequisites/firewall-ports
+- https://github.com/2pintsoftware/2Pint-OSDToolkit/blob/master/WinPEBuilder.ps1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \StifleR.ClientApp.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\2Pint Software\StifleR Client\
+  condition: selection_name and selection_path

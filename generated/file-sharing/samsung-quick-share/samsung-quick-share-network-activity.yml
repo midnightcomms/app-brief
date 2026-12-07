@@ -1,0 +1,25 @@
+title: Samsung Quick Share Process Network Activity
+id: 6f4e586e-b3aa-5102-b00f-2342a063adf9
+description: Finds network connections by Windows processes associated with Samsung
+  Quick Share; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://forum.viry.cz/viewtopic.php?t=160547
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \QuickShareCore.exe
+    - \QuickShareService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\SAMSUNGELECTRONICSCoLtd.SamsungQuickShare_
+  condition: selection_name and selection_path

@@ -1,0 +1,25 @@
+title: Adobe Express Photos Process Network Activity
+id: e580e1c0-1f69-55cf-9f46-a878800e2d1c
+description: Finds network connections by Windows processes associated with Adobe
+  Express Photos; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://forum.viry.cz/viewtopic.php?sid=317be2d4c9960411cc560294b3330847&t=160722
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \PSExpressBroker.exe
+    - \ExpressPrtScBackgroundApp.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\AdobeSystemsIncorporated.AdobePhotoshopExpress_
+  condition: selection_name and selection_path

@@ -1,0 +1,7 @@
+// Application: Blackmagic Disk Speed Test
+// Category: system-monitoring
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("DiskSpeedTest") and (FolderPath startswith "/Applications/Blackmagic Disk Speed Test.app/Contents/MacOS/DiskSpeedTest")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

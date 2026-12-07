@@ -1,0 +1,24 @@
+title: Windows File Recovery Process Network Activity
+id: dd0d764e-6dc0-515a-8336-15a9d5b3969f
+description: Finds network connections by Windows processes associated with Windows
+  File Recovery; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.ilsoftware.it/focus/recuperare-file-cancellati-come-fare-con-microsoft-windows-file-recovery_21425/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \WinFR.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Microsoft.WindowsFileRecovery_
+  condition: selection_name and selection_path

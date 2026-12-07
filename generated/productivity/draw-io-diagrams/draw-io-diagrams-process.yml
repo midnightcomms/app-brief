@@ -1,0 +1,21 @@
+title: draw.io Diagrams Application Process Presence
+id: 2d48496e-cc91-503d-a62c-a684d02ae88b
+description: Finds Windows processes associated with draw.io Diagrams for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/jgraph/drawio/wiki/Desktop-App
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \draw.io.exe
+  condition: selection

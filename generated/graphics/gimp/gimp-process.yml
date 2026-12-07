@@ -1,0 +1,21 @@
+title: GNU Image Manipulation Program Application Process Presence
+id: eaeff503-fd13-534a-b2ad-01cc807e7d24
+description: Finds Windows processes associated with GNU Image Manipulation Program
+  for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.gimp.org/3.0/en/gimp-fire-up.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \gimp-3.0.exe
+  condition: selection

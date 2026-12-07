@@ -1,0 +1,21 @@
+title: Roster macOS Process Presence
+id: cf24b9e2-2971-5f70-bc8b-95b912c0abc2
+description: Finds macOS processes associated with Roster; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/boonkerz/roster/blob/6eeb8602cdb077f1e350ef77853ee5427cdf22cb/deploy/macos/com.pc-inventory.agent.plist
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /roster-agent
+  condition: selection

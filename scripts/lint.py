@@ -15,6 +15,7 @@ import yaml
 
 from catalog import GENERATED, ROOT, expected_files, profiles, publisher_facts, ranking_snapshots, read_markdown
 from ranked_catalog import load as load_ranked
+from lolrmm_sources import load as load_lolrmm_sources
 from schema_check import REQUIRED
 
 KQL_WORDS = {"where", "ago", "in", "and", "or", "join", "kind", "leftouter", "inner", "on",
@@ -121,6 +122,7 @@ def lint(schema_path: Path, allow_fixture: bool = False) -> list[str]:
         found = profiles()
         if not found:
             errors.append("apps: no profiles")
+        load_lolrmm_sources({meta["slug"] for meta, _ in found})
         publishers = publisher_facts()
         for vendor in sorted({meta["vendor"] for meta, _ in found} - publishers.keys()):
             errors.append(f"publisher facts: missing {vendor}")

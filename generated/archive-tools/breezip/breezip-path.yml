@@ -1,0 +1,23 @@
+title: BreeZip Application Path Presence
+id: dcc477be-94b2-5f0d-8fe1-1a3403181bf4
+description: Finds BreeZip process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.bleepingcomputer.com/forums/t/808173/unknown-infection-%3B-breezip-awezip%3B-possbile-network-intruder/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \BreeZip.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\3138AweZip.AweZip_
+  condition: selection_name and selection_path

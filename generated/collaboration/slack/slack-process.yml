@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Slack for application inven
   and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-07'
 references:
 - https://github.com/ScoopInstaller/Extras/blob/master/bucket/slack.json
 falsepositives:

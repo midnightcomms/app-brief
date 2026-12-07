@@ -1,0 +1,21 @@
+title: Splashtop Application Process Presence
+id: 5d4150fc-1ad8-59d6-976f-82112a09d191
+description: Finds Windows processes associated with Splashtop for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/212724303-How-to-fix-Unable-to-reach-Splashtop-servers-error-on-Splashtop
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \SRManager.exe
+  condition: selection

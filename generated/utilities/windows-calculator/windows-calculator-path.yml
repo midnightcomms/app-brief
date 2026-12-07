@@ -1,0 +1,23 @@
+title: Windows Calculator Application Path Presence
+id: 29c48d42-e63a-5a77-a611-1edc5dcd47bd
+description: Finds Windows Calculator process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/microsoft/calculator/issues/1971
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \CalculatorApp.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Microsoft.WindowsCalculator_
+  condition: selection_name and selection_path

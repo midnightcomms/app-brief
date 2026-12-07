@@ -1,6 +1,6 @@
-reviewed_utc: '2026-12-07T03:08:49Z'
 # Identity-only links. The chart records remain in progress; these links do not
 # attribute a brief's endpoint indicators to an exact store package.
+reviewed_utc: '2026-12-07T03:59:10Z'
 links:
 - source_type: windows
   source_id: 9MV4LSCDRFLT
@@ -8,11 +8,9 @@ links:
   identity_source: https://www.microsoft.com/en-us/p/gamma/9mv4lscdrflt
   corroboration_source: https://help.gamma.app/en/articles/11016450-does-gamma-have-a-mobile-app
   corroboration_party: first-party
-  scope_note: >-
-    Gamma confirms an official Microsoft Store Windows app plugin for the web
-    product; the exact chart record names Gamma as its publisher. The vendor
-    says this is not a native offline desktop editor. This web brief has no
-    package-specific process, path, or signer evidence for the Store package.
+  scope_note: Gamma confirms an official Microsoft Store Windows app plugin for the web product; the exact
+    chart record names Gamma as its publisher. The vendor says this is not a native offline desktop editor.
+    This web brief has no package-specific process, path, or signer evidence for the Store package.
   status: in-progress
 - source_type: windows
   source_id: 9P9FXCGV0C9G
@@ -20,11 +18,9 @@ links:
   identity_source: https://www.microsoft.com/en-us/p/replit/9p9fxcgv0c9g
   corroboration_source: https://replit.com/desktop
   corroboration_party: first-party
-  scope_note: >-
-    Replit describes its Windows desktop app and the exact chart record names
-    Replit as publisher. Its desktop app can work with selected local folders;
-    the existing brief covers browser service access only. The Store package's
-    process, path, and signer evidence remains unreviewed.
+  scope_note: Replit describes its Windows desktop app and the exact chart record names Replit as publisher.
+    Its desktop app can work with selected local folders; the existing brief covers browser service access
+    only. The Store package's process, path, and signer evidence remains unreviewed.
   status: in-progress
 - source_type: windows
   source_id: 9P9XG917PWCJ
@@ -32,10 +28,9 @@ links:
   identity_source: https://www.microsoft.com/en-us/p/perplexity/9p9xg917pwcj
   corroboration_source: https://www.perplexity.ai/lv/hub/blog/perplexity-comes-to-more-windows-pcs-with-hp
   corroboration_party: first-party
-  scope_note: >-
-    Perplexity's Windows-app article links this exact Microsoft Store ID. The
-    existing brief covers browser access, not the native Windows package; its
-    process, path, and signer evidence still need separate review.
+  scope_note: Perplexity's Windows-app article links this exact Microsoft Store ID. The existing brief
+    covers browser access, not the native Windows package; its process, path, and signer evidence still
+    need separate review.
   status: in-progress
 - source_type: windows
   source_id: 9NK4T08DHQ80
@@ -43,11 +38,9 @@ links:
   identity_source: https://www.microsoft.com/en-us/p/dropbox/9nk4t08dhq80
   corroboration_source: https://help.dropbox.com/installs/dropbox-microsoft-app
   corroboration_party: first-party
-  scope_note: >-
-    Dropbox links this exact Store ID for its Windows desktop sync client and
-    distinguishes it from Dropbox Lite. The existing brief's Windows process
-    names cover the desktop product generally; Store MSIX layout and signer
-    evidence have not been verified for this package.
+  scope_note: Dropbox links this exact Store ID for its Windows desktop sync client and distinguishes
+    it from Dropbox Lite. The existing brief's Windows process names cover the desktop product generally;
+    Store MSIX layout and signer evidence have not been verified for this package.
   status: in-progress
 - source_type: windows
   source_id: 9P114TW5SBRG
@@ -55,21 +48,9 @@ links:
   identity_source: https://www.microsoft.com/en-us/p/lovable/9p114tw5sbrg
   corroboration_source: https://lovable.dev/download
   corroboration_party: first-party
-  scope_note: >-
-    Lovable's Windows download link opens this exact Microsoft Store ID. The
-    existing brief is scoped to web access; the native desktop package has no
-    reviewed process, path, or signer indicators here.
-  status: in-progress
-- source_type: macos
-  source_id: '803453959'
-  brief_slug: slack
-  identity_source: https://apps.apple.com/us/app/slack-for-desktop/id803453959
-  corroboration_source: https://slack.com/downloads/mac
-  corroboration_party: first-party
-  scope_note: >-
-    Slack's macOS download page links this exact Mac App Store ID. The brief's
-    general macOS footprint must not be assumed to describe this exact App Store
-    build until package-specific endpoint evidence is reviewed.
+  scope_note: Lovable's Windows download link opens this exact Microsoft Store ID. The existing brief
+    is scoped to web access; the native desktop package has no reviewed process, path, or signer indicators
+    here.
   status: in-progress
 - source_type: windows
   source_id: 9NSD9LW1GRK2
@@ -77,10 +58,9 @@ links:
   identity_source: https://www.microsoft.com/en-us/p/quillbot-ai-writing-and-grammar-checker-tool/9nsd9lw1grk2
   corroboration_source: https://quillbot.com/app/windows
   corroboration_party: first-party
-  scope_note: >-
-    QuillBot's Windows app page links this exact Microsoft Store ID for its
-    desktop writing widget. It is distinct from the browser extension and
-    Office add-in; no package-specific endpoint indicators are reviewed here.
+  scope_note: QuillBot's Windows app page links this exact Microsoft Store ID for its desktop writing
+    widget. It is distinct from the browser extension and Office add-in; no package-specific endpoint
+    indicators are reviewed here.
   status: in-progress
 - source_type: linux
   source_id: org.filezillaproject.Filezilla
@@ -88,11 +68,9 @@ links:
   identity_source: https://flathub.org/apps/org.filezillaproject.Filezilla
   corroboration_source: https://github.com/flathub/org.filezillaproject.Filezilla/blob/master/org.filezillaproject.Filezilla.json
   corroboration_party: third-party
-  scope_note: >-
-    The Flathub manifest builds the standard FileZilla client from its source
-    archive, together with dependencies and Flatpak patches; it is not
-    FileZilla Pro. This community package is not verified as vendor-published,
-    and its installed process, paths, and signer remain unreviewed.
+  scope_note: The Flathub manifest builds the standard FileZilla client from its source archive, together
+    with dependencies and Flatpak patches; it is not FileZilla Pro. This community package is not verified
+    as vendor-published, and its installed process, paths, and signer remain unreviewed.
   status: in-progress
 - source_type: windows
   source_id: 9PF9RTKMMQ69
@@ -100,10 +78,9 @@ links:
   identity_source: https://www.microsoft.com/en-us/p/snapchat/9pf9rtkmmq69
   corroboration_source: https://web.snapchat.com/
   corroboration_party: first-party
-  scope_note: >-
-    The Store listing names Snapchat from Snap Inc., and Snap operates the
-    browser service described in the brief. No exact Store executable, path,
-    or signer was verified; browser access must not be treated as package use.
+  scope_note: The Store listing names Snapchat from Snap Inc., and Snap operates the browser service described
+    in the brief. No exact Store executable, path, or signer was verified; browser access must not be
+    treated as package use.
   status: in-progress
 - source_type: windows
   source_id: 9NH2GPH4JZS4
@@ -111,9 +88,9 @@ links:
   identity_source: https://www.microsoft.com/en-us/p/tiktok/9nh2gph4jzs4
   corroboration_source: https://newsroom.tiktok.com/be-wary-of-online-scams-and-fraudulent-apps?from_seo_redirect=1&lang=en-MY
   corroboration_party: first-party
-  scope_note: Microsoft's exact Store ID is TikTok by TikTok Pte. Ltd., and TikTok names the Microsoft Store
-    as an official app channel. The linked brief covers the TikTok web service. No package-scoped Windows process,
-    path, or signer is attributed to the Store package.
+  scope_note: Microsoft's exact Store ID is TikTok by TikTok Pte. Ltd., and TikTok names the Microsoft
+    Store as an official app channel. The linked brief covers the TikTok web service. No package-scoped
+    Windows process, path, or signer is attributed to the Store package.
   status: in-progress
 - source_type: windows
   source_id: 9WZDNCRFJ3TJ
@@ -121,9 +98,9 @@ links:
   identity_source: https://www.microsoft.com/en-us/p/netflix/9wzdncrfj3tj
   corroboration_source: https://help.netflix.com/en/node/23931
   corroboration_party: first-party
-  scope_note: Microsoft's exact Store ID is Netflix by Netflix, Inc., and Netflix documents a separate Windows
-    Store app requiring Edge. The linked brief covers browser access. No current Store-wrapper executable,
-    path, or signer is attributed to the package.
+  scope_note: Microsoft's exact Store ID is Netflix by Netflix, Inc., and Netflix documents a separate
+    Windows Store app requiring Edge. The linked brief covers browser access. No current Store-wrapper
+    executable, path, or signer is attributed to the package.
   status: in-progress
 - source_type: windows
   source_id: 9P00NQMGBKGP
@@ -132,10 +109,10 @@ links:
   corroboration_source: https://snowhush.app/
   corroboration_party: first-party
   status: in-progress
-  scope_note: The official Snowhush site links directly to the exact Microsoft Store product and its MSIX manifest
-    names Snowhush.exe. The WindowsApps path is derived, not observed on an installed endpoint, so this chart
-    remains in progress. The brief covers the product family and sourced macOS/Linux native paths without assigning
-    them to the Store package.
+  scope_note: The official Snowhush site links directly to the exact Microsoft Store product and its MSIX
+    manifest names Snowhush.exe. The WindowsApps path is derived, not observed on an installed endpoint,
+    so this chart remains in progress. The brief covers the product family and sourced macOS/Linux native
+    paths without assigning them to the Store package.
 - source_type: windows
   source_id: 9NBLGGH5L9XT
   brief_slug: instagram
@@ -144,16 +121,16 @@ links:
   corroboration_party: third-party
   status: in-progress
   scope_note: The Store identifies an Instagram Windows desktop listing. The brief covers official web-service
-    use and business risk; the Store package's process, path, and signer were not verified. A browser DNS hit
-    cannot establish that package's presence.
+    use and business risk; the Store package's process, path, and signer were not verified. A browser
+    DNS hit cannot establish that package's presence.
 - source_type: windows
   source_id: 9P9MRBXJJG0M
   brief_slug: collabora-office-desktop
   identity_source: https://www.microsoft.com/fi-fi/p/collabora-office-desktop/9p9mrbxjjg0m
   corroboration_source: https://www.microsoft.com/fi-fi/p/collabora-office-desktop/9p9mrbxjjg0m
   corroboration_party: third-party
-  scope_note: Collabora confirms a Store edition, but its source-build Collabora Office.exe
-    observation has not been verified inside this exact Store package.
+  scope_note: Collabora confirms a Store edition, but its source-build Collabora Office.exe observation
+    has not been verified inside this exact Store package.
   status: in-progress
 - source_type: macos
   source_id: '571213070'
@@ -161,9 +138,9 @@ links:
   identity_source: https://apps.apple.com/us/app/davinci-resolve/id571213070
   corroboration_source: https://documents.blackmagicdesign.com/ConfigGuides/DaVinci_Resolve_12_Mac_Configuration_Guide.pdf
   corroboration_party: first-party
-  scope_note: Blackmagic documents a Mac App Store free edition. The bundle and sandbox
-    identity are known, but the exact executable within this Store build is not independently
-    verified; the chart stays in progress.
+  scope_note: Blackmagic documents a Mac App Store free edition. The bundle and sandbox identity are known,
+    but the exact executable within this Store build is not independently verified; the chart stays in
+    progress.
   status: in-progress
 - source_type: windows
   source_id: 9NSGM705MQWC
@@ -171,7 +148,9 @@ links:
   identity_source: https://www.microsoft.com/en-us/p/wps-office-pdf-word-excel-ppt-viewer-editor-uwp/9nsgm705mqwc
   corroboration_source: https://www.microsoft.com/en-us/p/wps-office-pdf-word-excel-ppt-viewer-editor-uwp/9nsgm705mqwc
   corroboration_party: third-party
-  scope_note: The exact Store listing names Kingsoft's WPS Office UWP package. The vendor offers Windows and Mac desktop editions, but the Linux Flatpak process and path in the related brief do not establish this Windows package's executable or signer.
+  scope_note: The exact Store listing names Kingsoft's WPS Office UWP package. The vendor offers Windows
+    and Mac desktop editions, but the Linux Flatpak process and path in the related brief do not establish
+    this Windows package's executable or signer.
   status: in-progress
 - source_type: macos
   source_id: '1468073139'
@@ -179,5 +158,70 @@ links:
   identity_source: https://apps.apple.com/us/app/wps-office-ai-doc-pdf-sheet/id1468073139
   corroboration_source: https://apps.apple.com/us/app/wps-office-ai-doc-pdf-sheet/id1468073139
   corroboration_party: third-party
-  scope_note: The exact Mac App Store listing names Kingsoft's WPS Office macOS suite. The related brief's regional Mac process observation is context only and does not verify the executable or bundle in this exact Store build.
+  scope_note: The exact Mac App Store listing names Kingsoft's WPS Office macOS suite. The related brief's
+    regional Mac process observation is context only and does not verify the executable or bundle in this
+    exact Store build.
+  status: in-progress
+- source_type: windows
+  source_id: 9PFGJ25JL6X3
+  brief_slug: scratch
+  identity_source: https://www.microsoft.com/bg-bg/p/scratch-3/9pfgj25jl6x3
+  scope_note: The official Windows build matrix documents Store AppX and Scratch.exe, but the exact Store
+    package folder for this chart ID was not verified.
+  corroboration_source: https://scratchfoundation.org/tools
+  corroboration_party: first-party
+  status: in-progress
+- source_type: macos
+  source_id: '1446785996'
+  brief_slug: scratch
+  identity_source: https://apps.apple.com/hr/app/scratch/id1446785996
+  scope_note: The official build config declares a Mac App Store target, but a process/path tied to App
+    Store item 1446785996 was not verified.
+  corroboration_source: https://scratchfoundation.org/tools
+  corroboration_party: first-party
+  status: in-progress
+- source_type: windows
+  source_id: 9PNSJCLXDZ0V
+  brief_slug: gimp
+  identity_source: https://www.microsoft.com/de-at/p/gimp/9pnsjclxdz0v
+  scope_note: The exact GIMP Microsoft Store package image path was not verified; official manual process
+    naming is product-level only.
+  corroboration_source: https://docs.gimp.org/3.0/en/gimp-fire-up.html
+  corroboration_party: first-party
+  status: in-progress
+- source_type: windows
+  source_id: 9WZDNCRFJBBG
+  brief_slug: windows-camera
+  identity_source: https://www.microsoft.com/en-us/p/windows-camera/9wzdncrfjbbg
+  scope_note: The 2026 Microsoft Q&A report names exact Store item 9WZDNCRFJBBG, Microsoft.WindowsCamera_
+    package, and WindowsCamera.exe crash process; full image path needs current verification.
+  corroboration_source: https://apps.microsoft.com/detail/9wzdncrfjbbg
+  corroboration_party: first-party
+  status: in-progress
+- source_type: windows
+  source_id: 9PC3H3V7Q9CH
+  brief_slug: rufus
+  identity_source: https://www.microsoft.com/en-us/p/rufus/9pc3h3v7q9ch
+  scope_note: The maintainer confirms exact Store ID as his official build; vendor FAQ names rufus.exe
+    but exact current Store image path was not verified.
+  corroboration_source: https://rufus.ie/
+  corroboration_party: first-party
+  status: in-progress
+- source_type: windows
+  source_id: 9MVVSZK43QQW
+  brief_slug: draw-io-diagrams
+  identity_source: https://www.microsoft.com/en-us/p/drawio-diagrams/9mvvszk43qqw
+  scope_note: JGraph maintainer links Store ID 9MVVSZK43QQW to draw.io Desktop. First-party docs name
+    draw.io.exe, but current Store package path has not been verified.
+  corroboration_source: https://www.diagrams.net/
+  corroboration_party: first-party
+  status: in-progress
+- source_type: windows
+  source_id: 9PH1GL95P3WF
+  brief_slug: windirstat
+  identity_source: https://www.microsoft.com/en-us/p/windirstat/9ph1gl95p3wf
+  scope_note: The official download page links exact Store ID. Official build script produces WinDirStat.exe
+    and MSIX but a Store package image path is not verified.
+  corroboration_source: https://windirstat.net/download
+  corroboration_party: first-party
   status: in-progress

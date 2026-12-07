@@ -1,0 +1,24 @@
+title: Paint Process Network Activity
+id: f229932f-15f2-52c7-8a6c-0c1acb518536
+description: Finds network connections by Windows processes associated with Paint;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/deepseek-ai/deepseek-harness/discussions/13979
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \mspaint.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Microsoft.Paint_
+  condition: selection_name and selection_path

@@ -1,6 +1,4 @@
-reviewed_utc: '2026-12-06T21:28:34Z'
-# Curated cross-OS product families. Each member keeps its original chart record.
-# These links establish product identity only; endpoint indicators are in progress.
+reviewed_utc: '2026-12-07T04:05:04Z'
 groups:
 - slug: todoist
   title: Todoist
@@ -8,60 +6,58 @@ groups:
   publisher: Doist
   identity_evidence: https://www.todoist.com/downloads
   identity_party: first-party
-  scope_note: >-
-    Todoist publishes Mac and Windows desktop editions. The storefronts use
-    Doist Inc. and Todoist Inc. display names; the vendor's support article
-    discusses both Mac App Store and Microsoft Store editions. The downloads
-    page does not itself link these exact store IDs, so each listing remains
-    separately sourced. No product-specific endpoint indicators have been reviewed.
+  scope_note: Todoist publishes Mac and Windows desktop editions. The storefronts use Doist Inc. and Todoist
+    Inc. display names; the vendor's support article discusses both Mac App Store and Microsoft Store
+    editions. The downloads page does not itself link these exact store IDs, so each listing remains separately
+    sourced. No product-specific endpoint indicators have been reviewed.
   members:
   - source_type: windows
     source_id: 9MWF2DWS5Z9N
     identity_source: https://www.microsoft.com/en-us/p/todoist-to-do-list-calendar/9mwf2dws5z9n
     corroboration_source: https://www.todoist.com/pt-BR/help/todoist/get-started/update-todoist-to-the-latest-version-G8Oa5yeHV
     corroboration_party: first-party
-    scope_note: The exact Microsoft Store listing is Todoist by Doist Inc.; vendor support confirms a Microsoft Store desktop edition without naming this store ID.
+    scope_note: The exact Microsoft Store listing is Todoist by Doist Inc.; vendor support confirms a
+      Microsoft Store desktop edition without naming this store ID.
   - source_type: macos
     source_id: '585829637'
     identity_source: https://apps.apple.com/gb/app/todoist-to-do-list-calendar/id585829637
     corroboration_source: https://www.todoist.com/pt-BR/help/todoist/get-started/update-todoist-to-the-latest-version-G8Oa5yeHV
     corroboration_party: first-party
-    scope_note: The exact Mac App Store listing names Todoist Inc. and the todoist.com developer site; vendor support confirms a Mac App Store edition.
+    scope_note: The exact Mac App Store listing names Todoist Inc. and the todoist.com developer site;
+      vendor support confirms a Mac App Store edition.
 - slug: keeper-password-manager
   title: Keeper Password Manager
   category: password-managers
   publisher: Keeper Security
   identity_evidence: https://www.keepersecurity.com/download.html
   identity_party: first-party
-  scope_note: >-
-    Keeper's official download page links to these exact Mac and Windows
-    storefront IDs. Apple's Callpod Inc. publisher display name differs from
-    the Windows Keeper Security Inc. name; the vendor links establish their
-    shared product family. The storefront packages and OS evidence stay separate.
+  scope_note: Keeper's official download page links to these exact Mac and Windows storefront IDs. Apple's
+    Callpod Inc. publisher display name differs from the Windows Keeper Security Inc. name; the vendor
+    links establish their shared product family. The storefront packages and OS evidence stay separate.
   members:
   - source_type: windows
     source_id: 9N040SRQ0S8C
     identity_source: https://www.microsoft.com/en-us/p/keeper-password-manager/9n040srq0s8c
     corroboration_source: https://www.keepersecurity.com/download.html
     corroboration_party: first-party
-    scope_note: The vendor download page links this exact Microsoft Store ID; chart publisher is Keeper Security Inc.
+    scope_note: The vendor download page links this exact Microsoft Store ID; chart publisher is Keeper
+      Security Inc.
   - source_type: macos
     source_id: '414781829'
     identity_source: https://apps.apple.com/si/app/keeper-password-manager/id414781829
     corroboration_source: https://www.keepersecurity.com/download.html
     corroboration_party: first-party
-    scope_note: The vendor download page links this exact Mac App Store ID; Apple lists Callpod Inc. as publisher.
+    scope_note: The vendor download page links this exact Mac App Store ID; Apple lists Callpod Inc. as
+      publisher.
 - slug: planner-5d
   title: Planner 5D
   category: design-tools
   publisher: Planner 5D
   identity_evidence: https://planner5d.com/promo/windows
   identity_party: first-party
-  scope_note: >-
-    Planner 5D's vendor Windows page links the exact Microsoft Store ID.
-    The exact Mac App Store listing identifies Planner5D, UAB and links to
-    planner5d.com. A vendor cross-device article links a different Apple ID
-    for a mobile/universal listing; that ID is excluded from this group.
+  scope_note: Planner 5D's vendor Windows page links the exact Microsoft Store ID. The exact Mac App Store
+    listing identifies Planner5D, UAB and links to planner5d.com. A vendor cross-device article links
+    a different Apple ID for a mobile/universal listing; that ID is excluded from this group.
   members:
   - source_type: windows
     source_id: 9NBLGGH4MP71
@@ -74,106 +70,81 @@ groups:
     identity_source: https://apps.apple.com/sk/app/planner-5d-ai-home-design/id1310584536
     corroboration_source: https://apps.apple.com/us/app/planner-5d-ai-home-design/id1310584536
     corroboration_party: third-party
-    scope_note: This exact Mac App Store ID names Planner5D, UAB and its planner5d.com developer site; the vendor cross-device article links a different Apple ID.
+    scope_note: This exact Mac App Store ID names Planner5D, UAB and its planner5d.com developer site;
+      the vendor cross-device article links a different Apple ID.
 - slug: myfaba-desktop
   title: myFaba Desktop App
   category: entertainment
   publisher: FABA
   identity_evidence: https://www.myfaba.it/content/da.html
   identity_party: first-party
-  scope_note: >-
-    FABA's desktop download page offers Mac and Windows editions and links
-    directly to the exact Mac App Store ID. Its Windows download path does
-    not expose the exact Microsoft Store ID, which remains separately tied
-    to the FABA Windows store listing. Vendor support describes one desktop
-    app for Windows 10 or later and macOS 11 or later.
+  scope_note: FABA's desktop download page offers Mac and Windows editions and links directly to the exact
+    Mac App Store ID. Its Windows download path does not expose the exact Microsoft Store ID, which remains
+    separately tied to the FABA Windows store listing. Vendor support describes one desktop app for Windows
+    10 or later and macOS 11 or later.
   members:
   - source_type: windows
     source_id: 9MW0Q6LCDTVM
     identity_source: https://www.microsoft.com/it-it/p/myfaba-desktop-app/9mw0q6lcdtvm
     corroboration_source: https://support.myfaba.com/hc/it/articles/9200761155740-Con-quali-sistemi-operativi-%C3%A8-compatibile-l-app-per-computer
     corroboration_party: first-party
-    scope_note: The exact Microsoft Store listing names FABA; vendor support confirms the Windows desktop app without naming the store ID.
+    scope_note: The exact Microsoft Store listing names FABA; vendor support confirms the Windows desktop
+      app without naming the store ID.
   - source_type: macos
     source_id: '6745263342'
     identity_source: https://apps.apple.com/be/app/myfaba-desktop-app/id6745263342
     corroboration_source: https://www.myfaba.it/content/da.html
     corroboration_party: first-party
-    scope_note: The vendor download page links this exact Mac App Store ID, whose publisher display name is FABA S.R.L.
-- slug: scratch
-  title: Scratch
-  category: education
-  publisher: Scratch Foundation
-  identity_evidence: https://scratchfoundation.org/tools
-  identity_party: first-party
-  scope_note: >-
-    The Scratch Foundation offers the same offline Scratch App for Windows and
-    macOS. The Windows Store calls it Scratch 3 while the Mac App Store calls it
-    Scratch; both exact listings name the Scratch Foundation as publisher.
-    Storefront and operating-system provenance remain separate, and neither
-    listing establishes an endpoint process or installation path.
-  members:
-  - source_type: windows
-    source_id: 9PFGJ25JL6X3
-    identity_source: https://www.microsoft.com/bg-bg/p/scratch-3/9pfgj25jl6x3
-    corroboration_source: https://scratchfoundation.org/tools
-    corroboration_party: first-party
-    scope_note: The exact Microsoft Store listing is Scratch 3 by Scratch Foundation; the vendor offers its offline app for Windows 10 or later without exposing this store ID on the rendered tools page.
-  - source_type: macos
-    source_id: '1446785996'
-    identity_source: https://apps.apple.com/hr/app/scratch/id1446785996
-    corroboration_source: https://scratchfoundation.org/tools
-    corroboration_party: first-party
-    scope_note: The exact Mac App Store listing is Scratch by Scratch Foundation, Inc.; the vendor offers the same offline app for macOS 10.13 or later.
+    scope_note: The vendor download page links this exact Mac App Store ID, whose publisher display name
+      is FABA S.R.L.
 - slug: thunderbird-esr
   title: Thunderbird ESR
   category: productivity
   publisher: MZLA Technologies / Thunderbird
   identity_evidence: https://support.mozilla.org/en-US/kb/choosing-thunderbird-release-channel
   identity_party: first-party
-  scope_note: >-
-    Thunderbird documents its Extended Support Release as a distinct desktop
-    release channel. Thunderbird's website configuration links the exact
-    Microsoft Store ID, and Thunderbird support documents the exact current
-    ESR Flathub ID. These are Windows and Linux distribution routes for the
-    ESR product, with separate package identities and no implied endpoint indicators.
+  scope_note: Thunderbird documents its Extended Support Release as a distinct desktop release channel.
+    Thunderbird's website configuration links the exact Microsoft Store ID, and Thunderbird support documents
+    the exact current ESR Flathub ID. These are Windows and Linux distribution routes for the ESR product,
+    with separate package identities and no implied endpoint indicators.
   members:
   - source_type: windows
     source_id: 9PM5VM1S3VMQ
     identity_source: https://www.microsoft.com/en-us/p/mozilla-thunderbird-esr/9pm5vm1s3vmq
     corroboration_source: https://github.com/thunderbird/thunderbird-website/blob/master/settings.py
     corroboration_party: first-party
-    scope_note: The official Thunderbird website settings link this exact Microsoft Store ID; the store listing names Mozilla Thunderbird ESR.
+    scope_note: The official Thunderbird website settings link this exact Microsoft Store ID; the store
+      listing names Mozilla Thunderbird ESR.
   - source_type: linux
     source_id: org.mozilla.thunderbird_esr
     identity_source: https://flathub.org/apps/org.mozilla.thunderbird_esr
     corroboration_source: https://support.mozilla.org/en-US/kb/channel-choices-thunderbird-snap-and-flatpak
     corroboration_party: first-party
-    scope_note: Official Thunderbird support names this exact lower-case ESR Flatpak ID after the May 2026 channel migration; the older org.mozilla.Thunderbird ID is distinct historical context.
+    scope_note: Official Thunderbird support names this exact lower-case ESR Flatpak ID after the May
+      2026 channel migration; the older org.mozilla.Thunderbird ID is distinct historical context.
 - slug: vpn-super-unlimited
   title: VPN Super Unlimited
   category: vpn
   publisher: GREEN DYGITAL CONSULTING LLP
   identity_evidence: https://vpnproxymaster.app/
   identity_party: first-party
-  scope_note: >-
-    GREEN DYGITAL CONSULTING LLP publishes both storefront listings under the
-    VPN Super Unlimited naming while its vendor site brands the service VPNFast.
-    The vendor Windows page links the exact Microsoft Store ID; the exact Mac
-    listing names the same publisher and points to vpnproxymaster.app support
-    and legal pages. The vendor site's Mac badge points to a different Apple
-    ID, so it does not independently endorse this exact Mac listing. This
-    group does not refer to the unrelated vpnsuper.com service.
+  scope_note: GREEN DYGITAL CONSULTING LLP publishes both storefront listings under the VPN Super Unlimited
+    naming while its vendor site brands the service VPNFast. The vendor Windows page links the exact Microsoft
+    Store ID; the exact Mac listing names the same publisher and points to vpnproxymaster.app support
+    and legal pages. The vendor site's Mac badge points to a different Apple ID, so it does not independently
+    endorse this exact Mac listing. This group does not refer to the unrelated vpnsuper.com service.
   members:
   - source_type: windows
     source_id: 9P7D7LLZGVC0
     identity_source: https://www.microsoft.com/en-us/p/vpn-super-unlimited-fast-vpn-wifi-proxy/9p7d7llzgvc0
     corroboration_source: https://vpnproxymaster.app/vpn-for-windows/
     corroboration_party: first-party
-    scope_note: The vendor Windows page links this exact Microsoft Store ID; the listing publisher is GREEN DYGITAL CONSULTING LLP.
+    scope_note: The vendor Windows page links this exact Microsoft Store ID; the listing publisher is
+      GREEN DYGITAL CONSULTING LLP.
   - source_type: macos
     source_id: '6444276264'
     identity_source: https://apps.apple.com/us/app/vpn-super-unlimited-fast-vpn/id6444276264
     corroboration_source: https://apps.apple.com/us/app/vpn-super-unlimited-fast-vpn/id6444276264
     corroboration_party: third-party
-    scope_note: The exact Mac-only Apple listing names GREEN DYGITAL CONSULTING LLP and uses vpnproxymaster.app for support and legal links; it is not the vendor homepage badge's different Apple ID.
+    scope_note: The exact Mac-only Apple listing names GREEN DYGITAL CONSULTING LLP and uses vpnproxymaster.app
+      for support and legal links; it is not the vendor homepage badge's different Apple ID.

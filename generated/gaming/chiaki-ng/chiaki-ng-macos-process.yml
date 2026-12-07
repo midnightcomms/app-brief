@@ -1,0 +1,21 @@
+title: chiaki-ng macOS Process Presence
+id: a649a22d-928f-50e7-9c6c-245b63fd3bcb
+description: Finds macOS processes associated with chiaki-ng; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/chiaki-ng/chiaki-ng/blob/main/docs/setup/installation.md
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image|endswith: /chiaki
+    CommandLine|contains: /Applications/chiaki-ng.app/Contents/MacOS/chiaki
+  condition: selection_guarded_1

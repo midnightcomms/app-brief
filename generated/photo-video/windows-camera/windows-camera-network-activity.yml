@@ -1,0 +1,21 @@
+title: Windows Camera Process Network Activity
+id: f44b859e-d1f7-583d-afbf-5ac700366f52
+description: Finds network connections by Windows processes associated with Windows
+  Camera; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://learn.microsoft.com/en-us/answers/questions/5942765/windows-camera-app-crashes-immediately-with-mfcore
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \WindowsCamera.exe
+  condition: selection

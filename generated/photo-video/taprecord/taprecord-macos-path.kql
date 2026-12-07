@@ -1,0 +1,7 @@
+// Application: Screen Recorder: TapRecord
+// Category: photo-video
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("TapRecorderHelper") and (FolderPath startswith "/Applications/TapRecord.app/Contents/Library/LoginItems/TapRecorderHelper.app")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

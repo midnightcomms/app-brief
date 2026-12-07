@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Vicarius+vRx
+  scope_note: Live NVD CPE keyword search returned no exact application CPE. No product-specific CVEs
+    can be attributed from a CPE match; continue vendor and advisory review.
+checked_utc: '2026-12-07T03:59:10Z'
+window_start_utc: '2026-06-07'
+cves: []

@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft%20Windows%20File%20Recovery
+  scope_note: No exact NVD CPE was verified for the standalone Microsoft.WindowsFileRecovery Store package; Windows
+    operating-system CVEs are not assigned to this app.
+cves: []

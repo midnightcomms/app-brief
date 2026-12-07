@@ -1,0 +1,28 @@
+title: Obliance Process Network Activity
+id: e0c558ef-8679-5794-82d7-442eddd98419
+description: Finds network connections by Windows processes associated with Obliance;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/obli-tools/Obliance/blob/50219eec453fa8da8c9b851fa8594a85fa23102b/agent/installer/product.wxs
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \obliance-agent.exe
+    - \obliance-tray.exe
+    - \obliance-watchdog.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\OblianceAgent\obliance-agent.exe
+    - C:\Program Files\OblianceAgent\obliance-tray.exe
+    - C:\Program Files\OblianceAgent\obliance-watchdog.exe
+  condition: selection_name and selection_path

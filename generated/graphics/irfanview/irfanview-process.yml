@@ -1,0 +1,24 @@
+title: IrfanView Application Process Presence
+id: e1efc967-12a0-5e51-916b-7f38352416b2
+description: Finds Windows processes associated with IrfanView for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://hepokon365.hatenablog.com/entry/2024/04/06/210000
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \i_view64.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\30067IrfanSkiljanIrfanVie.IrfanView64_
+  condition: selection_name and selection_path

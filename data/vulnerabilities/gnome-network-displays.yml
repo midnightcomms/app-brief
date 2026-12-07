@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=GNOME+Network+Displays
+  scope_note: The exact GNOME Network Displays product has no current NVD CPE in the
+    reviewed name search; generic GNOME networking components are not equivalent.
+cves: []
+checked_utc: '2026-12-07T03:41:49Z'
+window_start_utc: '2026-06-07'

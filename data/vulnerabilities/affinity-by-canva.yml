@@ -1,0 +1,65 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Canva%20Affinity
+  scope_note: Canva CNA records use canva:affinity for the unified 3.x product, but an exact NVD CPE Dictionary match for that edition was not independently verified; exclude legacy Serif Affinity Photo/Designer/Publisher CPEs.
+cves:
+- id: CVE-2026-81546
+  published_utc: '2026-09-17'
+  summary: Crafted Affinity document can trigger a stack-based buffer overflow and possible code execution before 3.3.0.
+  score: 7.7
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81546
+  scope_note: Canva CNA identifies the unified Affinity by Canva application before 3.3.0.
+- id: CVE-2026-96393
+  published_utc: '2026-10-09'
+  summary: Crafted Affinity document can cause an out-of-bounds pointer dereference and application crash before 3.3.1.
+  score: 3.6
+  score_version: '3.1'
+  severity: LOW
+  evidence_url: https://app.opencve.io/cve/CVE-2026-96393
+  scope_note: Canva CNA identifies the unified Affinity by Canva application before 3.3.1.
+- id: CVE-2026-96394
+  published_utc: '2026-10-09'
+  summary: macOS QuickLook thumbnail or preview can read beyond its image buffer before 3.3.1.
+  score: 2.9
+  score_version: '3.1'
+  severity: LOW
+  evidence_url: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-96394
+  scope_note: Canva CNA restricts this QuickLook issue to the macOS Affinity by Canva edition before 3.3.1.
+- id: CVE-2026-96395
+  published_utc: '2026-10-09'
+  summary: macOS QuickLook thumbnail or preview can disclose adjacent heap data before 3.3.1.
+  score: 3.6
+  score_version: '3.1'
+  severity: LOW
+  evidence_url: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-96395
+  scope_note: Canva CNA restricts this QuickLook issue to the macOS Affinity by Canva edition before 3.3.1.
+- id: CVE-2026-101094
+  published_utc: '2026-10-09'
+  summary: Incomplete UTF-8 sequences in crafted Affinity documents can cause a heap buffer over-read before 3.3.1.
+  score: 3.6
+  score_version: '3.1'
+  severity: LOW
+  evidence_url: https://cve.report/CVE-2026-101094
+  scope_note: Canva CNA identifies the unified Affinity by Canva application before 3.3.1.
+- id: CVE-2026-101130
+  published_utc: '2026-10-09'
+  summary: String-array parsing in crafted Affinity documents can cause a heap buffer over-read before 3.3.1.
+  score: 3.6
+  score_version: '3.1'
+  severity: LOW
+  evidence_url: https://www.koffei.eu/cve/CVE-2026-101130/
+  scope_note: Canva CNA identifies the unified Affinity by Canva application before 3.3.1.
+- id: CVE-2026-103220
+  published_utc: '2026-10-09'
+  summary: Raster-image parsing in crafted Affinity documents can cause an out-of-bounds read and memory corruption before 3.3.1.
+  score: 4.5
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://app.opencve.io/cve/CVE-2026-103220
+  scope_note: Canva CNA identifies the unified Affinity by Canva application before 3.3.1.
+checked_utc: '2026-12-07T03:42:04Z'
+window_start_utc: '2026-06-07'
+cve_basis: product-mention

@@ -1,0 +1,19 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Paint
+  scope_note: No exact NVD CPE was established for Paint and the reviewed package/edition; adjacent products
+    and components are excluded.
+cves:
+- id: CVE-2026-83844
+  published_utc: '2026-10-13'
+  summary: Out-of-bounds read in Windows Paint can permit local code execution after user interaction.
+  score: 7.0
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-83844
+  scope_note: Microsoft Paint affected versions 11.0.0.0 to before 11.2609.401.0; current Microsoft CNA
+    CVSS 7.0. NVD enrichment/CPE mapping is pending.
+checked_utc: '2026-12-07T03:36:56Z'
+window_start_utc: '2026-06-07'
+cve_basis: product-mention

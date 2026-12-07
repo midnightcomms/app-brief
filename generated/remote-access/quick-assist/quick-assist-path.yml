@@ -1,0 +1,24 @@
+title: Quick Assist Application Path Presence
+id: 6050dd3e-bb26-5695-8963-33e84d106805
+description: Finds Quick Assist process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://learn.microsoft.com/en-us/answers/questions/4306570/quick-assist
+- https://learn.microsoft.com/en-us/windows/client-management/client-tools/quick-assist
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \QuickAssist.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\MicrosoftCorporationII.QuickAssist_
+  condition: selection_name and selection_path

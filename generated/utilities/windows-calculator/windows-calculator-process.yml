@@ -1,0 +1,24 @@
+title: Windows Calculator Application Process Presence
+id: e12937a9-3f8b-5779-8811-e574da57c85e
+description: Finds Windows processes associated with Windows Calculator for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/microsoft/calculator/issues/1971
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \CalculatorApp.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Microsoft.WindowsCalculator_
+  condition: selection_name and selection_path

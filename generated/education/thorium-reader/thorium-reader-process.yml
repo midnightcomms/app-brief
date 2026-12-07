@@ -1,0 +1,24 @@
+title: Thorium Reader Application Process Presence
+id: 1ff5f049-fd59-514e-8069-753e62800d89
+description: Finds Windows processes associated with Thorium Reader for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/edrlab/thorium-reader/issues/3378
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Thorium.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\EDRLab.ThoriumReader_
+  condition: selection_name and selection_path

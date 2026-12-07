@@ -1,0 +1,23 @@
+title: Roster Application Path Presence
+id: 9cec5be2-93cd-5fdb-8c33-16e9ad2f29b0
+description: Finds Roster process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/boonkerz/roster/blob/6eeb8602cdb077f1e350ef77853ee5427cdf22cb/deploy/windows/install-agent.ps1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Roster\agent.exe
+  condition: selection_name and selection_path

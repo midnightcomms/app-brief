@@ -1,0 +1,26 @@
+title: Seelen UI Process Network Activity
+id: 651ec262-73db-56c0-ac50-417f459e5347
+description: Finds network connections by Windows processes associated with Seelen
+  UI; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/eythaann/Seelen-UI/blob/master/src/templates/AppxManifest.xml
+- https://github.com/eythaann/Seelen-UI/issues/1062
+- https://github.com/eythaann/Seelen-UI/issues/1716
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \seelen-ui.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Seelen.SeelenUI_
+  condition: selection_name and selection_path

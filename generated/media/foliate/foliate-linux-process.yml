@@ -1,0 +1,21 @@
+title: Foliate Linux Process Presence
+id: fb333878-aeda-5056-8734-b021449268f4
+description: Finds Linux processes associated with Foliate; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/flathub/com.github.johnfactotum.Foliate/blob/master/com.github.johnfactotum.Foliate.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /foliate
+  condition: selection

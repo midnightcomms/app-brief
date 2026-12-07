@@ -1,0 +1,23 @@
+title: JASP Application Path Presence
+id: c3bab5dc-de7a-52c0-9a7d-c916a078e005
+description: Finds JASP process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/nanple/jasp-bridge
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \JASPDesktop.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\45842JASP.JASP_
+  condition: selection_name and selection_path

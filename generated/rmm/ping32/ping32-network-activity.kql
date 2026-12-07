@@ -1,0 +1,8 @@
+// Application: Ping32
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+// Process-attributed network activity; destinations are observations, not vendor IOCs.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("NSecRTS.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\Common Files\\NSEC\\" or InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\Common Files\\NSEC\\")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

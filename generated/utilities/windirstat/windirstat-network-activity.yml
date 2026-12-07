@@ -1,0 +1,21 @@
+title: WinDirStat Process Network Activity
+id: 66853602-5c69-59e4-8971-8a145a26a1da
+description: Finds network connections by Windows processes associated with WinDirStat;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/windirstat/windirstat/blob/master/build.cmd
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \WinDirStat.exe
+  condition: selection

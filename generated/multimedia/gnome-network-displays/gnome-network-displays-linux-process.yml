@@ -1,0 +1,21 @@
+title: GNOME Network Displays Linux Process Presence
+id: 0ec8d149-9ada-531f-8534-e8e542de735f
+description: Finds Linux processes associated with GNOME Network Displays; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/flathub/org.gnome.NetworkDisplays/blob/master/org.gnome.NetworkDisplays.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /gnome-network-displays
+  condition: selection

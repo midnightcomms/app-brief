@@ -1,0 +1,24 @@
+title: ProxiPort Process Network Activity
+id: f01b838d-be09-5bc9-a466-5a9e5b58a708
+description: Finds network connections by Windows processes associated with ProxiPort;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.proxiport.net/install/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \proxiport.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\proxiport\proxiport.exe
+  condition: selection_name and selection_path

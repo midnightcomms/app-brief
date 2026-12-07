@@ -1,0 +1,24 @@
+title: AutoCAD DWG Viewer & Editor Process Network Activity
+id: e3c1a7bc-b533-541d-9a55-3852ac11a003
+description: Finds network connections by Windows processes associated with AutoCAD
+  DWG Viewer & Editor; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://processchecker.com/file/AutoCad360.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \AutoCAD360.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\89006A2E.AutoCAD360_
+  condition: selection_name and selection_path

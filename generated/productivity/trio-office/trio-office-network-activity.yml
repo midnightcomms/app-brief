@@ -1,0 +1,25 @@
+title: Trio Office Process Network Activity
+id: 728f9b3a-1f9b-5ca2-b814-d8071d869122
+description: Finds network connections by Windows processes associated with Trio Office;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://dbox.tools/store/products/9P9F6DZJBBLJ/
+- https://www.bleepingcomputer.com/forums/t/797949/computer-controlled/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \FileWatcher.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\64343GTDocStudio.OfficeDocOpener_
+  condition: selection_name and selection_path

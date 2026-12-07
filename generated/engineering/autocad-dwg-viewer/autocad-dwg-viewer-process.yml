@@ -1,0 +1,24 @@
+title: AutoCAD DWG Viewer & Editor Application Process Presence
+id: d56c9b8e-7793-578d-a13a-629449c227a8
+description: Finds Windows processes associated with AutoCAD DWG Viewer & Editor for
+  application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://processchecker.com/file/AutoCad360.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \AutoCAD360.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\89006A2E.AutoCAD360_
+  condition: selection_name and selection_path

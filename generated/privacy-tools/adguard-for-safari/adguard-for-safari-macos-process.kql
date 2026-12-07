@@ -1,0 +1,7 @@
+// Application: AdGuard for Safari
+// Category: privacy-tools
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("AdGuardForSafariBlockerExtension")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

@@ -1,0 +1,24 @@
+title: Windows File Recovery Application Process Presence
+id: 46785552-22db-5987-841e-ba2a4f170f0e
+description: Finds Windows processes associated with Windows File Recovery for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.ilsoftware.it/focus/recuperare-file-cancellati-come-fare-con-microsoft-windows-file-recovery_21425/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \WinFR.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Microsoft.WindowsFileRecovery_
+  condition: selection_name and selection_path

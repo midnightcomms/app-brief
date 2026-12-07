@@ -1,0 +1,23 @@
+title: Move Mouse Application Path Presence
+id: c0a7c20c-4b0d-58d4-9dfa-3be4cb5aab4e
+description: Finds Move Mouse process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://processchecker.com/file/Move%20Mouse.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Move Mouse.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\1258EllAbi.MoveMouse_
+  condition: selection_name and selection_path

@@ -1,0 +1,25 @@
+title: Ubuntu on WSL Application Process Presence
+id: 7859b97e-eb64-5166-9494-379d1bfbb881
+description: Finds Windows processes associated with Ubuntu on WSL for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://blog.51cto.com/u_16099253/6924362
+- https://ubuntu.com/wsl/docs/latest/reference/distributions/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ubuntu.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\CanonicalGroupLimited.Ubuntu_
+  condition: selection_name and selection_path

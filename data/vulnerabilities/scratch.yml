@@ -1,0 +1,6 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Scratch%20Desktop
+  scope_note: No exact CPE for the official Scratch Desktop Windows or Mac App Store packages was verified; online Scratch, ScratchJr, and forks are excluded.
+cves: []

@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Parallels%20Desktop%20Mac%20App%20Store
+  scope_note: NVD has Parallels Desktop family CPEs, but an exact mapping to the separately versioned Mac App Store
+    edition was not verified; do not transfer family CVEs to this build without an affected-version match.
+cves: []

@@ -1,0 +1,25 @@
+title: Quick Assist Application Process Presence
+id: 336ad68c-1c6e-564b-acd0-b7a3e5f9cbbf
+description: Finds Windows processes associated with Quick Assist for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://learn.microsoft.com/en-us/answers/questions/4306570/quick-assist
+- https://learn.microsoft.com/en-us/windows/client-management/client-tools/quick-assist
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \QuickAssist.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\MicrosoftCorporationII.QuickAssist_
+  condition: selection_name and selection_path

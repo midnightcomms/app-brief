@@ -1,0 +1,21 @@
+title: Vicarius vRx Linux Process Presence
+id: 2851d848-d584-5c22-a0a9-0e856da82a25
+description: Finds Linux processes associated with Vicarius vRx; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/linux/discovery_pam_version_discovery
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /topiad
+  condition: selection

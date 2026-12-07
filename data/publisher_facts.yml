@@ -1396,5 +1396,284 @@ MacPaw Way Ltd:
   source: https://companiesregistry.cy/company-details/macpaw-way-ltd-428214/
   source_party: third-party
   fact_scope: organization
-  entity: MacPaw Way Ltd (App Store seller; broader MacPaw brand began in Ukraine
-    in 2008)
+  entity: MacPaw Way Ltd (App Store seller; broader MacPaw brand began in Ukraine in 2008)
+HP Inc.:
+  year: 2015
+  country: United States
+  source: https://www.hp.com/us-en/newsroom/press-releases/2015/hp-inc--ushers-in-new-era-of-innovation--empowers-everyone--ever.html
+  source_party: first-party
+  entity: HP Inc.
+Scratch Foundation:
+  year: 2013
+  country: United States
+  source: https://medium.com/scratchteam-blog/we-re-changing-our-name-5150e73c6dd9
+  source_party: first-party
+  entity: Scratch Foundation (originally Code-to-Learn Foundation)
+Parallels:
+  year: 1999
+  country: Russia
+  source: https://public.dhe.ibm.com/software/data/bp-solutions/programs/SolutionGuideDB2_reduced.pdf#page=37
+  source_party: third-party
+  entity: Parallels company historical origin
+  country_source: https://en.wikipedia.org/wiki/Parallels_%28company%29
+  country_source_party: third-party
+Epic Games:
+  year: 1991
+  country: United States
+  source: https://www.epicgames.com/site/about/
+  source_party: first-party
+  entity: Epic Games, Inc.
+Irfan Škiljan:
+  year: 1996
+  country: Austria
+  source: https://www.irfanview.com/history_old.htm
+  source_party: first-party
+  entity: IrfanView project; Austria is developer base, not incorporation
+  country_source: https://en.wikipedia.org/wiki/IrfanView
+  country_source_party: third-party
+  fact_scope: project
+Akeo Consulting:
+  year: 2010
+  country: Ireland
+  source: https://akeo.ie/
+  source_party: first-party
+  entity: Akeo Consulting
+draw.io Ltd:
+  year: 2000
+  country: United Kingdom
+  source: https://find-and-update.company-information.service.gov.uk/company/04051179
+  source_party: third-party
+  entity: draw.io Ltd, formerly Pimuzar Limited and JGraph Ltd
+WinDirStat project:
+  year: 2003
+  country: Germany
+  source: https://windirstat.net/background.html
+  source_party: first-party
+  entity: WinDirStat community project; Germany origin from third-party history
+  country_source: https://www.chip.de/news/Mehr-Speicherplatz-ohne-neue-Festplatte-Dieses-Tool-kann-viel-Geld-sparen_185544534.html
+  country_source_party: third-party
+  fact_scope: project
+BreeZip:
+  year: 2018
+  country: Not established
+  source: https://displaycatalog.mp.microsoft.com/v7.0/products/9PB13JL37ZV4?market=BG&languages=en-US
+  source_party: third-party
+  fact_scope: product
+  entity: BreeZip Store listing; publisher legal entity and country not established
+better app:
+  year: 2023
+  country: Not established
+  source: https://displaycatalog.mp.microsoft.com/v7.0/products/9NRLSXZTVRK5?market=BG&languages=en-US
+  source_party: third-party
+  fact_scope: product
+  entity: Torrent Downloader HD Store listing; publisher legal entity and country not established
+ellabi:
+  year: 2017
+  country: Not established
+  source: https://displaycatalog.mp.microsoft.com/v7.0/products/9NQ4QL59XLBF?market=MT&languages=en-US
+  source_party: third-party
+  fact_scope: product
+  entity: Move Mouse Store listing; publisher legal entity and country not established
+Samsung Electronics Co, Ltd.:
+  year: 1969
+  country: South Korea
+  source: https://news.samsung.com/global/the-history-of-samsung-electronics-1-paving-a-new-path-19681970
+  source_party: first-party
+  entity: Samsung Electronics Co., Ltd.
+Tencent:
+  year: 1998
+  country: China
+  source: https://www.tencent.com/Who%20we%20are/
+  source_party: first-party
+  entity: Tencent Holdings group; Mac App Store seller Tencent Mobile International Limited
+Surfshark:
+  year: 2018
+  country: Lithuania
+  source: https://surfshark.com/press
+  source_party: first-party
+  entity: Original Surfshark organization; VPN service now offered by Netherlands-registered Surfshark
+    B.V.
+Autodesk:
+  year: 1982
+  country: United States
+  source: https://www.autodesk.com/company/newsroom/corporate-info
+  source_party: first-party
+  entity: Autodesk, Inc.
+Canonical:
+  year: 2004
+  country: United Kingdom
+  source: https://canonical.com/blog/canonical-a-world-leader-in-remote-first-working
+  source_party: first-party
+  country_source: https://canonical.com/legal/companies
+  country_source_party: first-party
+  entity: Canonical Group Limited
+AdGuard:
+  year: 2009
+  country: Russia
+  source: https://adguard.com/fc/sr_latn/blog/official-response-to-setapp.html
+  source_party: first-party
+  entity: Original AdGuard company; current operating entity is Cyprus-based Adguard Software Limited
+1Password:
+  year: 2005
+  country: Canada
+  source: https://1password.com/files/modern-slavery-transparency-statement.pdf
+  source_party: first-party
+  entity: AgileBits Inc.; 1Password brand
+Samsung Electronics Co., Ltd.:
+  year: 1969
+  country: South Korea
+  source: https://www.samsung.com/global/ir/ir-resources/faq/
+  source_party: first-party
+  country_source: https://images.samsung.com/is/content/samsung/p5/global/ir/docs/2019_Business_Report.pdf
+  country_source_party: first-party
+Microsoft Corporation:
+  year: 1975
+  country: United States
+  source: https://news.microsoft.com/facts-about-microsoft/
+  source_party: first-party
+  country_source: https://news.microsoft.com/facts-about-microsoft/
+  country_source_party: first-party
+JASP:
+  year: 2012
+  country: Netherlands
+  source: https://pure.uva.nl/ws/files/174234290/Thesis.pdf
+  source_party: third-party
+  country_source: https://jasp-stats.org/about/
+  country_source_party: first-party
+  fact_scope: project
+EDRLab:
+  year: 2015
+  country: France
+  source: https://members.edrlab.org/governance/
+  source_party: first-party
+  country_source: https://members.edrlab.org/governance/
+  country_source_party: first-party
+Deezer SA:
+  year: 2007
+  country: France
+  source: https://www.deezer-investors.com/
+  source_party: first-party
+  country_source: https://www.deezer-investors.com/
+  country_source_party: first-party
+Vidline Inc.:
+  year: 2022
+  country: Not established
+  source: https://apps.apple.com/gb/app/screen-recorder-taprecord/id1624223891
+  source_party: third-party
+  country_source: https://apps.apple.com/gb/app/screen-recorder-taprecord/id1624223891
+  country_source_party: third-party
+  fact_scope: product
+Seelen Inc:
+  year: 2024
+  country: Not established
+  source: https://seelen.io/blog/the-seelen-ui-story
+  source_party: first-party
+  country_source: https://seelen.io/cy/privacy-policy
+  country_source_party: first-party
+Canva Pty Ltd:
+  year: 2013
+  country: Australia
+  source: https://www.canva.com/newsroom/news/canva-10-year-timeline/
+  source_party: first-party
+  country_source: https://www.canva.com/newsroom/news/canva-makes-graphic-design-amazingly-simple-everyone/
+  country_source_party: first-party
+Space Mushrooms srl:
+  year: 2021
+  country: France
+  source: https://www.sweethome3d.com/fr/mentions-legales/
+  source_party: first-party
+  country_source: https://www.sweethome3d.com/fr/mentions-legales/
+  country_source_party: first-party
+GNOME Project:
+  year: 1997
+  country: Mexico
+  source: https://www.gnome.org/about/
+  source_party: first-party
+  country_source: https://wiki.gnome.org/Engagement/AnnualReport/AnnualReport2012/Birthday
+  country_source_party: first-party
+  fact_scope: project
+John Factotum:
+  year: 2019
+  country: Not established
+  source: https://en.wikipedia.org/wiki/Foliate_(software)
+  source_party: third-party
+  fact_scope: product
+cevrimxe (Go Mini RMM project):
+  year: 2026
+  country: Not established
+  source: https://api.github.com/repos/cevrimxe/go-mini-rmm
+  source_party: third-party
+  fact_scope: project
+  entity: Go Mini RMM project; first public repository record in 2026
+obli-tools:
+  year: 2026
+  country: Not established
+  source: https://api.github.com/repos/obli-tools/Obliance
+  source_party: third-party
+  fact_scope: project
+  entity: Obliance project; current repository created in 2026
+Thomas Peterson (Roster project):
+  year: 2026
+  country: Not established
+  source: https://github.com/boonkerz/roster/blob/6eeb8602cdb077f1e350ef77853ee5427cdf22cb/LICENSE
+  source_party: first-party
+  fact_scope: project
+  entity: Roster project by Thomas Peterson
+2Pint Software:
+  year: 2014
+  country: Sweden
+  source: https://www.2pintsoftware.com/company/ourstory
+  source_party: first-party
+  country_source: https://2pintsoftware.com/
+  country_source_party: first-party
+  entity: 2Pint Software; StifleR publisher
+Vicarius:
+  year: 2016
+  country: Israel
+  source: https://www.vicarius.io/about-us
+  source_party: first-party
+  country_source: https://www.kycisrael.com/companies/515458966/vicarius-ltd/
+  country_source_party: third-party
+  entity: Vicarius Ltd.; vendor lists New York as current headquarters
+Gorelo:
+  year: 2023
+  country: United States
+  source: https://au.linkedin.com/company/gorelo
+  source_party: third-party
+  country_source: https://www.gorelo.io/terms
+  country_source_party: first-party
+  entity: Gorelo Tech Inc.; 2021 product development began in Australia, 2025 public launch
+MeshCentral project:
+  year: 2016
+  country: Not established
+  source: https://docs.meshcentral.com/design/
+  source_party: first-party
+  country_source: https://docs.meshcentral.com/design/
+  country_source_party: first-party
+  fact_scope: product
+  entity: MeshCentral 2 project
+Shandong Anzai Information Technology Co., Ltd.:
+  year: 2014
+  country: China
+  source: https://nsecsoft1.cn.b2b168.com/home.aspx
+  source_party: third-party
+  country_source: https://nsecsoft1.cn.b2b168.com/home.aspx
+  country_source_party: third-party
+  fact_scope: organization
+  entity: Shandong Anzai Information Technology (NSecsoft)
+Proximile LLC:
+  year: 2024
+  country: United States
+  source: https://proximile.llc/about
+  source_party: first-party
+  country_source: https://proximile.llc/about
+  country_source_party: first-party
+  fact_scope: organization
+  entity: Proximile LLC
+GT Office PDF Studio:
+  year: 2019
+  country: Not established
+  source: https://dbox.tools/store/products/9P9F6DZJBBLJ/
+  source_party: third-party
+  fact_scope: product
+  entity: Trio Office Store product (GT Office PDF Studio label)

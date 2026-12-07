@@ -1,0 +1,21 @@
+title: Parallels Desktop macOS Process Presence
+id: 89834513-7a35-501d-a152-4ad31764a2da
+description: Finds macOS processes associated with Parallels Desktop; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://forum.parallels.com/threads/hang-when-click-on-configure-in-big-sur.350436/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /prl_client_app
+  condition: selection

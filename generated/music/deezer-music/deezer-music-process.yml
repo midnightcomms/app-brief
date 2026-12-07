@@ -1,0 +1,24 @@
+title: Deezer Music Application Process Presence
+id: a8d1c093-7150-5a2c-a3a0-e4fc2992a586
+description: Finds Windows processes associated with Deezer Music for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://pt.deezercommunity.com/sobre-musica-e-funcionalidades-132/deezer-fechando-no-windows-10-24881
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Deezer.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Deezer.62021768415AF_
+  condition: selection_name and selection_path

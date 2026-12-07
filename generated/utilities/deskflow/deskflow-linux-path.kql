@@ -1,0 +1,7 @@
+// Application: Deskflow
+// Category: utilities
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("deskflow", "deskflow-core") and (FolderPath startswith "/app/bin/deskflow" or FolderPath startswith "/app/bin/deskflow-core")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

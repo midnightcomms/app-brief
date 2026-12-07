@@ -1,0 +1,7 @@
+// Application: HP app
+// Category: productivity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("HP Smart", "HP App") and (FolderPath startswith "/Applications/HP Smart.app/Contents/MacOS/HP Smart" or FolderPath startswith "/Applications/HP App.app/Contents/MacOS/HP App")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

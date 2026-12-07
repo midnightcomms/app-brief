@@ -1,0 +1,25 @@
+title: Ubuntu on WSL Process Network Activity
+id: 16788552-fc7f-5390-a7d9-afe1cda5ebe6
+description: Finds network connections by Windows processes associated with Ubuntu
+  on WSL; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://blog.51cto.com/u_16099253/6924362
+- https://ubuntu.com/wsl/docs/latest/reference/distributions/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ubuntu.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\CanonicalGroupLimited.Ubuntu_
+  condition: selection_name and selection_path

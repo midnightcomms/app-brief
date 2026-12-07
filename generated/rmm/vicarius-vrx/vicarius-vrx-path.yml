@@ -1,0 +1,25 @@
+title: Vicarius vRx Application Path Presence
+id: 7e275a85-e74b-5895-af35-66a0631aebe2
+description: Finds Vicarius vRx process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.axonius.com/docs/vicarius
+- https://lolrmm.io/tools/vicarius-vrx/
+- https://www.advanceduninstaller.com/Topia-2cb98a75b43912316f321441eaf0ad0e-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \topiad.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Vicarius\Topia\
+  condition: selection_name and selection_path

@@ -1,0 +1,21 @@
+title: Obliance Linux Process Presence
+id: 1c3835ec-0104-5098-99a2-a477a46edf6a
+description: Finds Linux processes associated with Obliance; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/obli-tools/Obliance/blob/50219eec453fa8da8c9b851fa8594a85fa23102b/agent/installer/install.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /obliance-agent
+  condition: selection

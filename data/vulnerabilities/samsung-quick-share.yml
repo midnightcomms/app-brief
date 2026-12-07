@@ -1,0 +1,10 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Samsung+Quick+Share
+  scope_note: NVD has broad samsung:quick_share CPE entries, but the sampled versions
+    were not mapped to the exact Samsung Windows Store package; Android and Google
+    Quick Share findings cannot be transferred to this package.
+checked_utc: '2026-12-07T03:38:04Z'
+window_start_utc: '2026-06-07'
+cves: []

@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Samsung%20Notes
+  scope_note: No exact NVD CPE was established for Samsung Notes and the reviewed package/edition; adjacent
+    products and components are excluded.
+cves: []
+checked_utc: '2026-12-07T03:36:56Z'
+window_start_utc: '2026-06-07'

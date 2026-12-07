@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Apple%20Configurator%20macOS
+  scope_note: No exact NVD CPE was verified for Mac App Store item 1037126344; Apple mobile-device or macOS OS CVEs
+    are separate.
+cves: []

@@ -1,0 +1,24 @@
+title: BreeZip Application Process Presence
+id: 812b4a52-256a-55bd-a044-4d0a88071b1f
+description: Finds Windows processes associated with BreeZip for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.bleepingcomputer.com/forums/t/808173/unknown-infection-%3B-breezip-awezip%3B-possbile-network-intruder/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \BreeZip.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\3138AweZip.AweZip_
+  condition: selection_name and selection_path

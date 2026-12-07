@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Torrent+Downloader+HD
+  scope_note: NVD keyword CPE lookup returned no exact record for this Store package
+    or the better app Torrent Downloader HD listing.
+checked_utc: '2026-12-07T03:38:04Z'
+window_start_utc: '2026-06-07'
+cves: []

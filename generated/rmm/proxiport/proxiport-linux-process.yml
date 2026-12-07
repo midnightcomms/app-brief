@@ -1,0 +1,21 @@
+title: ProxiPort Linux Process Presence
+id: 41b49f62-e25f-5648-b85b-39f89aaf8c04
+description: Finds Linux processes associated with ProxiPort; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.proxiport.net/operator-runbook/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /proxiport
+  condition: selection

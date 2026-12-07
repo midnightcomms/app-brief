@@ -1,7 +1,0 @@
-// Application: Deskflow
-// Category: remote-access
-// Purpose: presence hunting, not a maliciousness verdict
-DeviceProcessEvents
-| where Timestamp > ago(30d)
-| where FileName in~ ("deskflow", "deskflow-core") and (FolderPath startswith "/Applications/Deskflow.app/Contents/MacOS/deskflow" or FolderPath startswith "/Applications/Deskflow.app/Contents/MacOS/deskflow-core")
-| project Timestamp, DeviceName, FileName, FolderPath, SHA1

@@ -1,0 +1,21 @@
+title: MeshCentral Linux Process Presence
+id: c6d2ea46-2e5f-54dc-b48b-599da72487de
+description: Finds Linux processes associated with MeshCentral; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.meshcentral.com/meshcentral/agents/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /meshagent
+  condition: selection

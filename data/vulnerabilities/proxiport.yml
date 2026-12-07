@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ProxiPort
+  scope_note: No exact ProxiPort product-family CPE was established in reviewed NVD and public advisory searches. Do not inherit RPort, OpenRPort or RealVNC identities merely because ProxiPort continues that code lineage.
+cves: []
+checked_utc: '2026-12-07T03:57:09Z'
+window_start_utc: '2026-06-07'

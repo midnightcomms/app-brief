@@ -186,6 +186,12 @@
         const dates = (a.card.dataset.updated || "").localeCompare(b.card.dataset.updated || "");
         return (sort.value === "updated-newest" ? -dates : dates) || byTitle(a, b);
       }
+      if (!term) {
+        const priority = (card) => card.dataset.status === "completed" ? 0
+          : card.dataset.recordType === "lolrmm" ? 1 : 2;
+        const order = priority(a.card) - priority(b.card);
+        if (order) return order;
+      }
       return b.rank - a.rank ||
         (selectedRanking === "workplace" ? Number(a.card.dataset.workplaceRank) - Number(b.card.dataset.workplaceRank) : 0) ||
         (selectedRanking === "web" ? Number(a.card.dataset.webRank) - Number(b.card.dataset.webRank) : 0) ||

@@ -1,0 +1,26 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:meshcentral:meshcentral:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=MeshCentral
+  scope_note: NVD Dictionary identifies the MeshCentral server product family. The CPE and CVEs below concern server releases; they do not establish a vulnerable MeshAgent binary on every managed endpoint.
+cves:
+- id: CVE-2026-66420
+  published_utc: '2026-07-30'
+  summary: MeshCentral server 1.1.21 can bypass WebSocket origin validation when self-signed certificates are used, permitting cross-site hijacking of an administrator session.
+  score: 8.6
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-66420
+  scope_note: CNA/NVD product mention is server-side and configuration-dependent; verify the installed server version and certificate mode.
+- id: CVE-2026-138308
+  published_utc: '2026-11-29'
+  summary: MeshCentral server through 1.3.1 may improperly apply device-user rights in serverCommandAddDeviceUser, allowing remote privilege-management abuse by an authenticated user.
+  score: 5.3
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://app.opencve.io/cve/CVE-2026-138308
+  scope_note: CNA product mention covers server meshuser.js; current NVD vulnerable configurations were not populated in the reviewed mirror.
+cve_basis: product-mention
+checked_utc: '2026-12-07T03:54:39Z'
+window_start_utc: '2026-06-07'

@@ -1,0 +1,2326 @@
+source: LOLRMM
+source_url: https://lolrmm.io/api/rmm_tools.json
+source_license: https://github.com/magicsword-io/LOLRMM/blob/main/LICENSE
+source_sha256: 499e61523e25c2f141a435f5e2d7f66333fe0adc143651522f9ec15579dc59ea
+reviewed_utc: '2026-12-07T04:02:12Z'
+source_rmm_record_count: 262
+records:
+- name: GoTo Opener
+  product_slug: goto-opener
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/goto-opener/
+  website: https://support.goto.com/meeting/help/about-the-goto-opener
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Ericom AccessNow
+  product_slug: ericom-accessnow
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/ericom-accessnow/
+  website: https://www.ericom.com/connect-accessnow/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: RES Automation Manager
+  product_slug: res-automation-manager
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/res-automation-manager/
+  website: https://www.ivanti.com/company/history/res-software
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Netop Remote Control (aka Impero Connect)
+  product_slug: impero-connect
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/netop-remote-control-aka-impero-connect/
+  website: https://netop.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: BeAnyWhere
+  product_slug: beanywhere
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/beanywhere/
+  website: https://www.n-able.com/products/take-control
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: GetScreen
+  product_slug: getscreen
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/getscreen/
+  website: https://getscreen.me/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-05-04'
+- name: Go Mini RMM
+  product_slug: go-mini-rmm
+  brief_slug: go-mini-rmm
+  source_urls:
+  - https://lolrmm.io/tools/go-mini-rmm/
+  website: https://github.com/cevrimxe/go-mini-rmm
+  source_os_claims:
+  - Windows
+  - Linux
+  source_last_modified: '2026-09-28'
+- name: GoToAssist Agent Desktop Console
+  product_slug: goto-resolve
+  brief_slug: goto-resolve
+  source_urls:
+  - https://lolrmm.io/tools/gotoassist-agent-desktop-console/
+  website: https://console.gotoassist.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: VS Code Remote Tunnels
+  product_slug: vs-code-remote-tunnels
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/vs-code-remote-tunnels/
+  website: https://code.visualstudio.com/docs/remote/tunnels
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-10-20'
+- name: Vicarius vRx
+  product_slug: vicarius-vrx
+  brief_slug: vicarius-vrx
+  source_urls:
+  - https://lolrmm.io/tools/vicarius-vrx/
+  website: https://www.vicarius.io
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-10-19'
+- name: Fortra
+  product_slug: fortra
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/fortra/
+  website: https://power.fortra.com/solutions/monitoring/remote-management-msps
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Gorelo RMM
+  product_slug: gorelo-rmm
+  brief_slug: gorelo-rmm
+  source_urls:
+  - https://lolrmm.io/tools/gorelo-rmm/
+  website: https://www.gorelo.io/remote-management/
+  source_os_claims:
+  - Windows
+  - macOS
+  source_last_modified: '2025-11-13'
+- name: Pocket Cloud (Wyse)
+  product_slug: pocket-cloud-wyse
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/pocket-cloud-wyse/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: RG System (RG Supervision)
+  product_slug: rg-system-rg-supervision
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/rg-system-rg-supervision/
+  website: https://www.rgsystem.septeo.com/
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-09-22'
+- name: eHorus
+  product_slug: ehorus
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/ehorus/
+  website: https://ehorus.com
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2024-08-02'
+- name: Instant Housecall
+  product_slug: instant-housecall
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/instant-housecall/
+  website: https://instanthousecall.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: RAdmin
+  product_slug: radmin
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/radmin/
+  website: https://www.radmin.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-05'
+- name: Pcvisit
+  product_slug: pcvisit
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/pcvisit/
+  website: https://www.pcvisit.de/
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: OpenDesk RMM Agent
+  product_slug: opendesk-rmm-agent
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/opendesk-rmm-agent/
+  website: https://github.com/nextcoreti/opendesk-rmm-agent
+  source_os_claims:
+  - Windows
+  - Linux
+  source_last_modified: '2026-09-22'
+- name: Netviewer (GoToMeet)
+  product_slug: netviewer
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/netviewer-gotomeet/
+  website: https://www.goto.com/meeting/join
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Remotely
+  product_slug: remotely
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/remotely/
+  website: https://github.com/immense/Remotely
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-06-15'
+- name: Remote Utilities
+  product_slug: remote-utilities
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/remote-utilities/
+  website: https://www.remoteutilities.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: RemotePulse
+  product_slug: remotepulse
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/remotepulse/
+  website: https://www.remotepulse.io/
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-07-08'
+- name: Nexus RMM (Scogo)
+  product_slug: nexus-rmm-scogo
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/nexus-rmm-scogo/
+  website: https://scogo.ai/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-09-22'
+- name: OptiTune
+  product_slug: optitune
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/optitune/
+  website: https://www.bravurasoftware.com/optitune/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: LightRmmAgent
+  product_slug: lightrmmagent
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/lightrmmagent/
+  website: null
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-09-23'
+- name: Zabbix Agent
+  product_slug: zabbix-agent
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/zabbix-agent/
+  website: https://www.zabbix.com/
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: Acronis Cyber Protect (Remotix)
+  product_slug: acronis-cyber-protect-remotix
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/acronis-cyber-protect-remotix/
+  website: https://www.acronis.com/en/products/cyber-protect-connect/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2025-09-05'
+- name: UniSystem RMM
+  product_slug: unisystem-rmm
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/unisystem-rmm/
+  website: https://xelvarunetio.pro/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-09-22'
+- name: Royal Apps
+  product_slug: royal-apps
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/royal-apps/
+  website: https://www.royalapps.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-02'
+- name: StifleR (2Pint Software)
+  product_slug: stifler-2pint
+  brief_slug: stifler-2pint
+  source_urls:
+  - https://lolrmm.io/tools/stifler-2pint-software/
+  website: https://2pintsoftware.com/solution/remote-monitoring-management
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-10-27'
+- name: Roster
+  product_slug: roster
+  brief_slug: roster
+  source_urls:
+  - https://lolrmm.io/tools/roster/
+  website: https://github.com/boonkerz/roster
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-09-28'
+- name: Ping32
+  product_slug: ping32
+  brief_slug: ping32
+  source_urls:
+  - https://lolrmm.io/tools/ping32/
+  website: https://www.nsecsoft.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-10-19'
+- name: Naverisk
+  product_slug: naverisk
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/naverisk/
+  website: https://www.naverisk.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Zoho Assist
+  product_slug: zoho-assist
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/zoho-assist/
+  website: https://www.zoho.com/assist/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-02-09'
+- name: HelpWire
+  product_slug: helpwire
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/helpwire/
+  website: https://www.helpwire.app/
+  source_os_claims:
+  - Windows
+  - macOS
+  - Linux
+  source_last_modified: '2026-10-26'
+- name: 247ithelp.com (ConnectWise)
+  product_slug: rmm-247ithelp-com-connectwise
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/247ithelpcom-connectwise/
+  website: https://www.247ithelp.com/
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: Monitic
+  product_slug: monitic
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/monitic/
+  website: https://www.monitic.com/
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-05-04'
+- name: Pocket Controller
+  product_slug: pocket-controller
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/pocket-controller/
+  website: https://soti.net/products/soti-pocket-controller
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-02'
+- name: AweRay
+  product_slug: aweray
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/aweray/
+  website: https://awesun.aweray.com/en
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: RemotePC
+  product_slug: remotepc
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/remotepc/
+  website: https://www.remotepc.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-02'
+- name: NinjaOne (formerly NinjaRMM)
+  product_slug: ninjaone
+  brief_slug: ninjaone
+  source_urls:
+  - https://lolrmm.io/tools/ninjaone-formerly-ninjarmm/
+  website: https://www.ninjaone.com/rmm/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: CrossTec Remote Control
+  product_slug: crosstec-remote-control
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/crosstec-remote-control/
+  website: https://web.archive.org/web/20220811150547/https://www.crosstecsoftware.com/remotecontrol
+  source_os_claims: []
+  source_last_modified: '2026-10-26'
+- name: LogMeIn rescue
+  product_slug: logmein-rescue
+  brief_slug: logmein-rescue
+  source_urls:
+  - https://lolrmm.io/tools/logmein-rescue/
+  website: https://www.logmein.com/products/rescue
+  source_os_claims: []
+  source_last_modified: '2026-06-16'
+- name: Nezha
+  product_slug: nezha
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/nezha/
+  website: https://nezha.wiki/
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-10-26'
+- name: AeroAdmin
+  product_slug: aeroadmin
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/aeroadmin/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Netop Remote Control (Impero Connect)
+  product_slug: impero-connect
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/netop-remote-control-impero-connect/
+  website: https://netop.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Faronics Core
+  product_slug: faronics-core
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/faronics-core/
+  website: https://www.faronics.com/products/faronics-core
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-05-04'
+- name: Kaseya (VSA)
+  product_slug: kaseya-vsa
+  brief_slug: kaseya-vsa
+  source_urls:
+  - https://lolrmm.io/tools/kaseya-vsa/
+  website: https://www.kaseya.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-05'
+- name: ServerEye
+  product_slug: servereye
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/servereye/
+  website: https://www.servereye.de/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: DeskNets
+  product_slug: desknets
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/desknets/
+  website: https://www.desknets.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Manage Engine (Desktop Central)
+  product_slug: manageengine-endpoint-central
+  brief_slug: manageengine-endpoint-central
+  source_urls:
+  - https://lolrmm.io/tools/manage-engine-desktop-central/
+  website: https://desktopcentral.manageengine.com
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: Komari
+  product_slug: komari
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/komari/
+  website: https://github.com/komari-monitor/komari
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-10-26'
+- name: SetMe PRO
+  product_slug: setme-pro
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/setme-pro/
+  website: https://www.setme.net/
+  source_os_claims:
+  - Windows
+  - macOS
+  source_last_modified: '2026-09-01'
+- name: Remobo
+  product_slug: remobo
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/remobo/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: MioNet (Also known as WD Anywhere Access)
+  product_slug: mionet-wd-anywhere-access
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/mionet-also-known-as-wd-anywhere-access/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Instant Housecall
+  product_slug: instant-housecall
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/instant-housecall--instanthousecall/
+  website: https://instanthousecall.com/
+  source_os_claims: []
+  source_last_modified: '2026-10-26'
+- name: SuperOps
+  product_slug: superops
+  brief_slug: superops
+  source_urls:
+  - https://lolrmm.io/tools/superops/
+  website: https://superops.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Ammyy Admin
+  product_slug: ammyy-admin
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/ammyy-admin/
+  website: https://www.ammyy.com
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-05-08'
+- name: BlackCrypt RMM Agent
+  product_slug: blackcrypt-rmm-agent
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/blackcrypt-rmm-agent/
+  website: null
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-09-22'
+- name: FastViewer
+  product_slug: fastviewer
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/fastviewer/
+  website: https://www.matrix42.com/en/fastviewer
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: HeartbeatRM
+  product_slug: heartbeatrm
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/heartbeatrm/
+  website: https://heartbeatrm.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-01-15'
+- name: LabTeach (Connectwise Automate)
+  product_slug: connectwise-automate
+  brief_slug: connectwise-automate
+  source_urls:
+  - https://lolrmm.io/tools/labteach-connectwise-automate/
+  website: https://www.connectwise.com/platform/automate
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-02'
+- name: DW Service
+  product_slug: dw-service
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/dw-service/
+  website: https://www.dwservice.net/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-02'
+- name: OpenUEM
+  product_slug: openuem
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/openuem/
+  website: https://openuem.eu/
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-10-26'
+- name: ISL Online
+  product_slug: isl-online
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/isl-online/
+  website: https://www.islonline.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-02'
+- name: PDQ Connect
+  product_slug: pdq-connect
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/pdq-connect/
+  website: https://www.pdq.com/pdq-connect/
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: NetMaster
+  product_slug: netmaster
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/netmaster/
+  website: https://github.com/f3di006/NetMaster
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-09-28'
+- name: Faronics Insight
+  product_slug: faronics-insight
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/faronics-insight/
+  website: https://www.faronics.com/products/insight
+  source_os_claims:
+  - Windows
+  - macOS
+  source_last_modified: '2026-05-04'
+- name: NetSupport Manager
+  product_slug: netsupport-manager
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/netsupport-manager/
+  website: https://www.netsupportmanager.com/
+  source_os_claims: []
+  source_last_modified: '2026-10-09'
+- name: IntelliAdmin Remote Control
+  product_slug: intelliadmin-remote-control
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/intelliadmin-remote-control/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Obliance
+  product_slug: obliance
+  brief_slug: obliance
+  source_urls:
+  - https://lolrmm.io/tools/obliance/
+  website: https://github.com/MeeJay/Obliance
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-10-26'
+- name: Comodo RMM
+  product_slug: comodo-rmm
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/comodo-rmm/
+  website: https://one.comodo.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2025-12-14'
+- name: MeshCentral
+  product_slug: meshcentral
+  brief_slug: meshcentral
+  source_urls:
+  - https://lolrmm.io/tools/meshcentral/
+  website: https://meshcentral.com/
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2024-09-20'
+- name: Kabuto
+  product_slug: kabuto
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/kabuto/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Miradore
+  product_slug: miradore
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/miradore/
+  website: https://www.miradore.com/
+  source_os_claims:
+  - Windows
+  - macOS
+  - Linux
+  source_last_modified: '2026-01-15'
+- name: TiFLUX
+  product_slug: tiflux
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/tiflux/
+  website: https://tiflux.com/
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-05-04'
+- name: PChelpware
+  product_slug: pchelpware
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/pchelpware/
+  website: https://uvnc.com/downloads/pchelpware/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2025-11-12'
+- name: Ivanti Remote Control
+  product_slug: ivanti-remote-control
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/ivanti-remote-control/
+  website: https://www.ivanti.com/use-cases/remote-control-all-of-my-devices-worldwide
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: RuDesktop
+  product_slug: rudesktop
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/rudesktop/
+  website: https://rudesktop.ru/
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: Netviewer
+  product_slug: netviewer
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/netviewer/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Electric AI (Kaseya)
+  product_slug: electric-ai-kaseya
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/electric-ai-kaseya/
+  website: https://www.electric.ai/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: SysAid
+  product_slug: sysaid
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/sysaid/
+  website: https://www.sysaid.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Goverlan
+  product_slug: goverlan
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/goverlan/
+  website: null
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-02'
+- name: Parallels Access
+  product_slug: parallels-access
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/parallels-access/
+  website: https://www.parallels.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Supremo
+  product_slug: supremo
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/supremo/
+  website: https://www.supremocontrol.com/
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2024-12-02'
+- name: RPort
+  product_slug: rport
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/rport/
+  website: https://kb.rport.io/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: RMMmax
+  product_slug: rmmmax
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/rmmmax/
+  website: https://rmmmax.com/
+  source_os_claims:
+  - Windows
+  - macOS
+  - Linux
+  source_last_modified: '2026-09-09'
+- name: BreezeRMM
+  product_slug: breezermm
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/breezermm/
+  website: https://breezermm.com/
+  source_os_claims:
+  - Windows
+  - macOS
+  - Linux
+  source_last_modified: '2026-09-22'
+- name: ShowMyPC
+  product_slug: showmypc
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/showmypc/
+  website: https://showmypc.com/
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: HopToDesk
+  product_slug: hoptodesk
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/hoptodesk/
+  website: https://www.hoptodesk.com/
+  source_os_claims:
+  - Windows
+  - macOS
+  - Linux
+  source_last_modified: '2026-01-15'
+- name: MyGreenPC
+  product_slug: mygreenpc
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/mygreenpc/
+  website: https://mygreenpc.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Remote Manipulator System
+  product_slug: remote-manipulator-system
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/remote-manipulator-system/
+  website: https://rmansys.ru/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Level
+  product_slug: level-rmm
+  brief_slug: level-rmm
+  source_urls:
+  - https://lolrmm.io/tools/level/
+  website: https://level.io/
+  source_os_claims:
+  - Windows
+  - macOS
+  - Linux
+  source_last_modified: '2026-10-28'
+- name: Any Support
+  product_slug: any-support
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/any-support/
+  website: https://anysupport.net/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-02'
+- name: KHelpDesk
+  product_slug: khelpdesk
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/khelpdesk/
+  website: https://www.khelpdesk.com.br/
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: FleetDeck.io
+  product_slug: fleetdeck-io
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/fleetdeckio/
+  website: https://fleetdeck.io/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-01-15'
+- name: N-able N-central
+  product_slug: n-able-n-central
+  brief_slug: n-able-n-central
+  source_urls:
+  - https://lolrmm.io/tools/n-able-n-central/
+  website: https://www.n-able.com/products/n-central
+  source_os_claims:
+  - Windows
+  - macOS
+  - Linux
+  source_last_modified: '2026-10-05'
+- name: Pocket Controller (Soti Xsight)
+  product_slug: pocket-controller
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/pocket-controller-soti-xsight/
+  website: https://soti.net/products/soti-xsight/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2025-12-14'
+- name: SkyFex
+  product_slug: skyfex
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/skyfex/
+  website: https://deskroll.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Endar
+  product_slug: endar
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/endar/
+  website: https://github.com/tomkeene/endar
+  source_os_claims:
+  - Linux
+  source_last_modified: '2026-09-28'
+- name: Net Monitor for Employees
+  product_slug: net-monitor-for-employees
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/net-monitor-for-employees/
+  website: https://networklookout.com/
+  source_os_claims:
+  - Windows
+  - macOS
+  - Linux
+  source_last_modified: '2026-02-12'
+- name: GotoHTTP
+  product_slug: gotohttp
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/gotohttp/
+  website: https://gotohttp.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: LabTech RMM (Now ConnectWise Automate)
+  product_slug: connectwise-automate
+  brief_slug: connectwise-automate
+  source_urls:
+  - https://lolrmm.io/tools/labtech-rmm-now-connectwise-automate/
+  website: https://www.connectwise.com/platform/automate
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Remcos
+  product_slug: remcos
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/remcos/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: CentraStage (Now Datto)
+  product_slug: datto-rmm
+  brief_slug: datto-rmm
+  source_urls:
+  - https://lolrmm.io/tools/centrastage-now-datto/
+  website: https://rmm.datto.com/help
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: GoToAssist (GoTo Resolve)
+  product_slug: goto-resolve
+  brief_slug: goto-resolve
+  source_urls:
+  - https://lolrmm.io/tools/gotoassist-goto-resolve/
+  website: https://www.logmein.com/products/resolve
+  source_os_claims:
+  - Windows
+  - macOS
+  source_last_modified: '2025-11-12'
+- name: Access Remote PC
+  product_slug: access-remote-pc
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/access-remote-pc/
+  website: https://www.remotedesktop.com/
+  source_os_claims:
+  - Windows
+  - macOS
+  - Linux
+  source_last_modified: '2024-08-02'
+- name: Senso.cloud
+  product_slug: senso-cloud
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/sensocloud/
+  website: https://senso.cloud/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Neturo
+  product_slug: neturo
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/neturo/
+  website: null
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-02'
+- name: Pulseway
+  product_slug: pulseway
+  brief_slug: pulseway
+  source_urls:
+  - https://lolrmm.io/tools/pulseway/
+  website: https://www.pulseway.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: N-ABLE Remote Access Software
+  product_slug: n-able-remote-access-software
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/n-able-remote-access-software/
+  website: https://www.n-able.com/features/remote-access
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Distant Desktop
+  product_slug: distant-desktop
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/distant-desktop/
+  website: https://www.distantdesktop.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: ITSupport247 (ConnectWise)
+  product_slug: itsupport247-connectwise
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/itsupport247-connectwise/
+  website: https://control.itsupport247.net/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-02'
+- name: LS RMM
+  product_slug: ls-rmm
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/ls-rmm/
+  website: null
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-09-22'
+- name: Remote Ripple
+  product_slug: remote-ripple
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/remote-ripple/
+  website: https://remoteripple.com
+  source_os_claims:
+  - Windows
+  - macOS
+  source_last_modified: '2025-11-12'
+- name: Encapto
+  product_slug: encapto
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/encapto/
+  website: https://www.encapto.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: ProxiPort
+  product_slug: proxiport
+  brief_slug: proxiport
+  source_urls:
+  - https://lolrmm.io/tools/proxiport/
+  website: https://github.com/proximile/proxiport
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-09-28'
+- name: CrossLoop
+  product_slug: crossloop
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/crossloop/
+  website: https://web.archive.org/web/20140117041805/http://www.crossloop.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: AnyDesk
+  product_slug: anydesk
+  brief_slug: anydesk
+  source_urls:
+  - https://lolrmm.io/tools/anydesk/
+  website: https://anydesk.com/en
+  source_os_claims:
+  - Linux
+  - macOS
+  - Windows
+  source_last_modified: '2026-10-11'
+- name: DeskShare
+  product_slug: deskshare
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/deskshare/
+  website: https://deskshare.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: MSP360
+  product_slug: msp360-rmm
+  brief_slug: msp360-rmm
+  source_urls:
+  - https://lolrmm.io/tools/msp360/
+  website: https://www.msp360.com/
+  source_os_claims: []
+  source_last_modified: '2026-10-26'
+- name: Splashtop Remote
+  product_slug: splashtop
+  brief_slug: splashtop
+  source_urls:
+  - https://lolrmm.io/tools/splashtop-remote/
+  website: https://www.splashtop.com/
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: Splashtop
+  product_slug: splashtop
+  brief_slug: splashtop
+  source_urls:
+  - https://lolrmm.io/tools/splashtop/
+  website: https://www.splashtop.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Pandora RC (eHorus)
+  product_slug: pandora-rc-ehorus
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/pandora-rc-ehorus/
+  website: https://pandorafms.com/en/remote-control/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Minexus
+  product_slug: minexus
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/minexus/
+  website: https://github.com/arhuman/minexus
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-09-28'
+- name: MyIVO
+  product_slug: myivo
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/myivo/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Lunixar
+  product_slug: lunixar
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/lunixar/
+  website: https://lunixar.com/en/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-06-15'
+- name: EMCO Remote Console
+  product_slug: emco-remote-console
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/emco-remote-console/
+  website: https://emcosoftware.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Freshservice
+  product_slug: freshservice
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/freshservice/
+  website: https://www.freshworks.com/freshservice/
+  source_os_claims:
+  - Windows
+  - macOS
+  - Linux
+  source_last_modified: '2026-05-04'
+- name: LogMeIn
+  product_slug: logmein
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/logmein/
+  website: https://www.logmein.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-05'
+- name: WebEx (Remote Access)
+  product_slug: webex
+  brief_slug: webex
+  source_urls:
+  - https://lolrmm.io/tools/webex-remote-access/
+  website: https://www.webex.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: BeyondTrust
+  product_slug: beyondtrust
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/beyondtrust/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: VIZOR
+  product_slug: vizor
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/vizor/
+  website: https://www.vector-networks.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-05-04'
+- name: Opale
+  product_slug: opale
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/opale/
+  website: https://github.com/4rtefakt/opale
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-09-28'
+- name: FixMe.it
+  product_slug: fixme-it
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/fixmeit/
+  website: https://fixme.it/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-09-01'
+- name: ISL Light
+  product_slug: isl-light
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/isl-light/
+  website: https://www.islonline.com/downloads/isl-light.htm
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Barracuda
+  product_slug: barracuda
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/barracuda/
+  website: https://www.barracuda.com/products/msp/network-protection/rmm
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Teramind
+  product_slug: teramind
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/teramind/
+  website: https://www.teramind.co/
+  source_os_claims:
+  - Windows
+  - macOS
+  source_last_modified: '2026-06-15'
+- name: N-Able Advanced Monitoring Agent
+  product_slug: n-able-n-sight
+  brief_slug: n-able-n-sight
+  source_urls:
+  - https://lolrmm.io/tools/n-able-advanced-monitoring-agent/
+  website: https://www.n-able.com/features/advanced-monitoring-agent
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Sorillus
+  product_slug: sorillus
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/sorillus/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Panorama9
+  product_slug: panorama9
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/panorama9/
+  website: https://panorama9.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Total Software Deployment
+  product_slug: total-software-deployment
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/total-software-deployment/
+  website: https://www.total-software-deployment.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Absolute (Computrace)
+  product_slug: absolute-computrace
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/absolute-computrace/
+  website: https://www.absolute.com/
+  source_os_claims: []
+  source_last_modified: '2026-09-02'
+- name: UltraViewer
+  product_slug: ultraviewer
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/ultraviewer/
+  website: https://www.ultraviewer.net/
+  source_os_claims: []
+  source_last_modified: '2026-06-16'
+- name: TurboMeeting
+  product_slug: turbomeeting
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/turbomeeting/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: SimpleHelp
+  product_slug: simplehelp
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/simplehelp--updatesimplehelp/
+  website: https://simple-help.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-05-04'
+- name: Splashtop (Beta)
+  product_slug: splashtop
+  brief_slug: splashtop
+  source_urls:
+  - https://lolrmm.io/tools/splashtop-beta/
+  website: https://www.splashtop.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: ESET Remote Administrator
+  product_slug: eset-remote-administrator
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/eset-remote-administrator/
+  website: https://www.eset.com/me/business/remote-management/remote-administrator/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: RemotePass
+  product_slug: remotepass
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/remotepass/
+  website: https://www.remotepass.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-02'
+- name: Centurion
+  product_slug: centurion
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/centurion/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: GxM RMM Agent
+  product_slug: gxm-rmm-agent
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/gxm-rmm-agent/
+  website: null
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-09-22'
+- name: BeyondTrust (Bomgar)
+  product_slug: beyondtrust-bomgar
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/beyondtrust-bomgar/
+  website: https://www.beyondtrust.com/products/remote-support
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Basic RMM Agent
+  product_slug: basic-rmm-agent
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/basic-rmm-agent/
+  website: null
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-09-22'
+- name: GatherPlace-desktop sharing
+  product_slug: gatherplace-desktop-sharing
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/gatherplace-desktop-sharing/
+  website: https://web.archive.org/web/20241106023713/https://www.gatherplace.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Pcnow
+  product_slug: pcnow
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/pcnow/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Beacon (Synertek)
+  product_slug: beacon-synertek
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/beacon-synertek/
+  website: https://github.com/synertek-cloud-services/beacon
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-10-26'
+- name: Domotz
+  product_slug: domotz
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/domotz/
+  website: https://www.domotz.com/
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: Zecurit
+  product_slug: zecurit
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/zecurit/
+  website: https://zecurit.com/
+  source_os_claims:
+  - Windows
+  - macOS
+  - Linux
+  source_last_modified: '2026-09-22'
+- name: LiteManager
+  product_slug: litemanager
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/litemanager/
+  website: https://www.litemanager.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: HelpBeam
+  product_slug: helpbeam
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/helpbeam/
+  website: https://web.archive.org/web/20141223111635/http://www.helpbeam.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Itarian
+  product_slug: itarian
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/itarian/
+  website: https://www.itarian.com/rmm/
+  source_os_claims: []
+  source_last_modified: '2026-10-26'
+- name: RemoteUtilities
+  product_slug: remote-utilities
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/remoteutilities/
+  website: https://www.remoteutilities.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Ninite Pro (Ninite Agent)
+  product_slug: ninite-pro-ninite-agent
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/ninite-pro-ninite-agent/
+  website: https://ninite.com/pro
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-06-23'
+- name: Xeox
+  product_slug: xeox
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/xeox/
+  website: https://xeox.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-02'
+- name: ControlR
+  product_slug: controlr
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/controlr/
+  website: https://controlr.app/
+  source_os_claims:
+  - Windows
+  - macOS
+  - Linux
+  source_last_modified: '2026-08-18'
+- name: GLPI Agent
+  product_slug: glpi-agent
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/glpi-agent/
+  website: https://glpi-project.org/
+  source_os_claims:
+  - Windows
+  - macOS
+  - Linux
+  source_last_modified: '2026-10-26'
+- name: OCS inventory
+  product_slug: ocs-inventory
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/ocs-inventory/
+  website: https://ocsinventory-ng.org/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Impero Connect
+  product_slug: impero-connect
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/impero-connect/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Borealis
+  product_slug: borealis
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/borealis/
+  website: https://github.com/bunny-lab-io/Borealis
+  source_os_claims:
+  - Windows
+  - Linux
+  source_last_modified: '2026-10-26'
+- name: Iperius Remote
+  product_slug: iperius-remote
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/iperius-remote/
+  website: https://www.iperiusremote.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Faronics Deploy
+  product_slug: faronics-deploy
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/faronics-deploy/
+  website: https://www.faronics.com/products/deploy
+  source_os_claims:
+  - Windows
+  - macOS
+  source_last_modified: '2026-09-07'
+- name: Tanium
+  product_slug: tanium-client
+  brief_slug: tanium-client
+  source_urls:
+  - https://lolrmm.io/tools/tanium/
+  website: https://www.tanium.com/
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: Connectwise Automate (LabTech)
+  product_slug: connectwise-automate
+  brief_slug: connectwise-automate
+  source_urls:
+  - https://lolrmm.io/tools/connectwise-automate-labtech/
+  website: https://www.connectwise.com/platform/automate
+  source_os_claims: []
+  source_last_modified: '2026-10-26'
+- name: TeleDesktop
+  product_slug: teledesktop
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/teledesktop/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: DesktopNow
+  product_slug: desktopnow
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/desktopnow/
+  website: https://www.nchsoftware.com/remotedesktop/index.html
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Sophos-Remote Management System
+  product_slug: sophos-remote-management-system
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/sophos-remote-management-system/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: SpyAnywhere
+  product_slug: spyanywhere
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/spyanywhere/
+  website: https://www.spytech-web.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: ManageEngine RMM Central
+  product_slug: manageengine-rmm-central
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/manageengine-rmm-central/
+  website: https://www.manageengine.com/remote-monitoring-management/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: IT Agent
+  product_slug: it-agent
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/it-agent/
+  website: https://www.itagent.com/it-agent-remote-access
+  source_os_claims:
+  - Windows
+  - macOS
+  - Linux
+  source_last_modified: '2026-09-22'
+- name: Action1
+  product_slug: action1
+  brief_slug: action1
+  source_urls:
+  - https://lolrmm.io/tools/action1/
+  website: https://www.action1.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-10-09'
+- name: ScreenMeet
+  product_slug: screenmeet
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/screenmeet/
+  website: https://www.screenmeet.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Quest KACE Agent (formerly Dell KACE)
+  product_slug: quest-kace-agent-formerly-dell-kace
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/quest-kace-agent-formerly-dell-kace/
+  website: https://www.quest.com/kace/
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: Jump Cloud
+  product_slug: jump-cloud
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/jump-cloud/
+  website: https://jumpcloud.com/platform/remote-assistance
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Echoware
+  product_slug: echoware
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/echoware/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: LANDesk
+  product_slug: landesk
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/landesk/
+  website: https://www.landesk.com/
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: GoToAssist
+  product_slug: goto-resolve
+  brief_slug: goto-resolve
+  source_urls:
+  - https://lolrmm.io/tools/gotoassist/
+  website: https://start.gotoassist.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-02'
+- name: AliWangWang-remote-control
+  product_slug: aliwangwang-remote-control
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/aliwangwang-remote-control/
+  website: https://wangwang.taobao.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: ezHelp
+  product_slug: ezhelp
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/ezhelp/
+  website: https://ezhelp.co.kr/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: RustDesk
+  product_slug: rustdesk
+  brief_slug: rustdesk
+  source_urls:
+  - https://lolrmm.io/tools/rustdesk/
+  website: https://rustdesk.com/
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-10-05'
+- name: Laplink Everywhere
+  product_slug: laplink-everywhere
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/laplink-everywhere/
+  website: https://everywhere.laplink.com/
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: Weezo
+  product_slug: weezo
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/weezo/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: ConnectWise Control
+  product_slug: screenconnect
+  brief_slug: screenconnect
+  source_urls:
+  - https://lolrmm.io/tools/connectwise-control/
+  website: https://www.screenconnect.com/
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: Allocentra
+  product_slug: allocentra
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/allocentra/
+  website: https://allocentra.co.za/
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-09-22'
+- name: Aspia
+  product_slug: aspia
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/aspia/
+  website: https://aspia.org/
+  source_os_claims:
+  - Windows
+  - macOS
+  - Linux
+  source_last_modified: '2025-12-14'
+- name: Royal TS
+  product_slug: royal-ts
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/royal-ts/
+  website: https://www.royalapps.com/ts/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: NTR Remote
+  product_slug: ntr-remote
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/ntr-remote/
+  website: null
+  source_os_claims:
+  - Windows
+  source_last_modified: '2025-12-14'
+- name: HelpU
+  product_slug: helpu
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/helpu/
+  website: https://helpu.co.kr/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Remote.it
+  product_slug: remote-it
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/remoteit/
+  website: https://www.remote.it/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-02'
+- name: DameWare
+  product_slug: dameware
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/dameware/
+  website: https://www.solarwinds.com/dameware/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: CruzControl
+  product_slug: cruzcontrol
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/cruzcontrol/
+  website: https://www.doradosoftware.com/products/cruzcontrol/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Faronics Deep Freeze
+  product_slug: faronics-deep-freeze
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/faronics-deep-freeze/
+  website: https://www.faronics.com/products/deep-freeze
+  source_os_claims:
+  - Windows
+  - macOS
+  source_last_modified: '2026-05-04'
+- name: Sentinel RMM
+  product_slug: sentinel-rmm
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/sentinel-rmm/
+  website: https://github.com/codexX64/sentinel-rmm
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-09-28'
+- name: Mikogo
+  product_slug: mikogo
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/mikogo/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: ConnectWise
+  product_slug: screenconnect
+  brief_slug: screenconnect
+  source_urls:
+  - https://lolrmm.io/tools/connectwise/
+  website: https://www.screenconnect.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Ericom Connect
+  product_slug: ericom-connect
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/ericom-connect/
+  website: https://www.ericom.com/connect-accessnow/
+  source_os_claims: []
+  source_last_modified: '2026-09-02'
+- name: BeamYourScreen
+  product_slug: beamyourscreen
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/beamyourscreen/
+  website: https://web.archive.org/web/20210304100510/https://www.beamyourscreen.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: I'm InTouch
+  product_slug: i-m-intouch
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/im-intouch/
+  website: https://locator.01com.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Laplink Gold
+  product_slug: laplink-gold
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/laplink-gold/
+  website: https://web.laplink.com/product/laplink-gold
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: Alpemix
+  product_slug: alpemix
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/alpemix/
+  website: https://www.alpemix.com/en/Home
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2024-08-05'
+- name: Remmon
+  product_slug: remmon
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/remmon/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: RunSmart
+  product_slug: runsmart
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/runsmart/
+  website: https://runsmart.io/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Anyplace Control
+  product_slug: anyplace-control
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/anyplace-control/
+  website: null
+  source_os_claims:
+  - Windows
+  source_last_modified: '2025-12-14'
+- name: Controlio
+  product_slug: controlio
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/controlio/
+  website: https://controlio.net
+  source_os_claims:
+  - macOS
+  - Windows
+  source_last_modified: '2026-03-20'
+- name: baramundi Management Suite
+  product_slug: baramundi-management-suite
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/baramundi-management-suite/
+  website: https://www.baramundi.com/en-us/
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2025-10-28'
+- name: NVDA (Non-Visual Desktop Access)
+  product_slug: nvda-non-visual-desktop-access
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/nvda-non-visual-desktop-access/
+  website: https://www.nvaccess.org/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-01-15'
+- name: Netreo
+  product_slug: netreo
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/netreo/
+  website: https://docs.netreo.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: ScreenConnect
+  product_slug: screenconnect
+  brief_slug: screenconnect
+  source_urls:
+  - https://lolrmm.io/tools/screenconnect/
+  website: https://www.connectwise.com
+  source_os_claims:
+  - Linux
+  - macOS
+  - Windows
+  source_last_modified: '2026-10-09'
+- name: Lite Manager
+  product_slug: litemanager
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/lite-manager/
+  website: https://www.litemanager.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: RemSupp
+  product_slug: remsupp
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/remsupp/
+  website: https://api.remsupp.com
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-05-04'
+- name: Rocket Remote Desktop
+  product_slug: rocket-remote-desktop
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/rocket-remote-desktop/
+  website: https://www.rocketsoftware.com/en-us/products/remote-desktop
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-02'
+- name: ISL Online
+  product_slug: isl-online
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/isl-online--islonline/
+  website: https://www.islonline.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: ManageEngine
+  product_slug: manageengine
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/manageengine/
+  website: https://www.manageengine.com/
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: Seetrol
+  product_slug: seetrol
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/seetrol/
+  website: https://www.seetrol.co.kr/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: AnyViewer
+  product_slug: anyviewer
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/anyviewer/
+  website: https://www.anyviewer.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-03'
+- name: Pilixo
+  product_slug: pilixo
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/pilixo/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Mini RMM Agent
+  product_slug: mini-rmm-agent
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/mini-rmm-agent/
+  website: null
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-09-22'
+- name: Syncro
+  product_slug: syncro
+  brief_slug: syncro
+  source_urls:
+  - https://lolrmm.io/tools/syncro/
+  website: https://syncromsp.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Rapid7
+  product_slug: rapid7
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/rapid7/
+  website: https://docs.rapid7.com/insight-agent/overview/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: KickIdler
+  product_slug: kickidler
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/kickidler/
+  website: https://www.kickidler.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Atera
+  product_slug: atera
+  brief_slug: atera
+  source_urls:
+  - https://lolrmm.io/tools/atera/
+  website: https://www.atera.com/
+  source_os_claims:
+  - Windows
+  - macOS
+  - Linux
+  source_last_modified: '2026-06-16'
+- name: ToDesk
+  product_slug: todesk
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/todesk/
+  website: https://www.todesk.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Royal Server
+  product_slug: royal-server
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/royal-server/
+  website: https://www.royalapps.com/server/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: SimpleHelp
+  product_slug: simplehelp
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/simplehelp/
+  website: https://simple-help.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2025-03-05'
+- name: Site24x7
+  product_slug: site24x7
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/site24x7/
+  website: https://www.site24x7.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: InvGate
+  product_slug: invgate
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/invgate/
+  website: https://invgate.com/
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2026-05-04'
+- name: Tanium Deploy
+  product_slug: tanium-client
+  brief_slug: tanium-client
+  source_urls:
+  - https://lolrmm.io/tools/tanium-deploy/
+  website: https://www.tanium.com/products/tanium-deploy/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Auvik
+  product_slug: auvik
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/auvik/
+  website: https://www.auvik.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: RdViewer
+  product_slug: rdviewer
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/rdviewer/
+  website: https://www.rdviewer.com/
+  source_os_claims:
+  - Windows
+  - macOS
+  - Linux
+  source_last_modified: '2026-10-26'
+- name: ImmyBot
+  product_slug: immybot
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/immybot/
+  website: https://www.immy.bot/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-01-15'
+- name: Syspectr
+  product_slug: syspectr
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/syspectr/
+  website: https://www.syspectr.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Free Tools Launcher
+  product_slug: free-tools-launcher
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/free-tools-launcher/
+  website: https://www.manageengine.com/free-tools.html
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: DeskDay
+  product_slug: deskday
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/deskday/
+  website: https://deskday.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-02'
+- name: Addigy
+  product_slug: addigy
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/addigy/
+  website: https://addigy.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Lavawall
+  product_slug: lavawall
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/lavawall/
+  website: https://lavawall.com/
+  source_os_claims:
+  - Windows
+  - macOS
+  - Linux
+  source_last_modified: '2026-09-21'
+- name: Mremote
+  product_slug: mremote
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/mremote/
+  website: https://egs.ci/mremote.html
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-09-22'
+- name: N-Able Advanced Monitoring Agent
+  product_slug: n-able-n-sight
+  brief_slug: n-able-n-sight
+  source_urls:
+  - https://lolrmm.io/tools/n-able-advanced-monitoring-agent--n-ableadvancedmonitoringagent/
+  website: https://www.n-able.com/features/advanced-monitoring-agent
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: ManageEngine ServiceDesk Plus
+  product_slug: manageengine-servicedesk-plus
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/manageengine-servicedesk-plus/
+  website: https://www.manageengine.com/products/service-desk/
+  source_os_claims:
+  - Windows
+  - Linux
+  source_last_modified: '2026-01-15'
+- name: Netop
+  product_slug: netop
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/netop/
+  website: https://netop.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-02'
+- name: QQ IM-remote assistance
+  product_slug: qq-im-remote-assistance
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/qq-im-remote-assistance/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: RemoteView
+  product_slug: remoteview
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/remoteview/
+  website: https://content.rview.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Jump Desktop
+  product_slug: jump-desktop
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/jump-desktop/
+  website: https://jumpdesktop.com/
+  source_os_claims: []
+  source_last_modified: '2025-12-14'
+- name: TeamViewer
+  product_slug: teamviewer
+  brief_slug: teamviewer
+  source_urls:
+  - https://lolrmm.io/tools/teamviewer/
+  website: https://www.teamviewer.com/en
+  source_os_claims:
+  - Linux
+  - macOS
+  - Windows
+  source_last_modified: '2025-12-14'
+- name: NetLock RMM
+  product_slug: netlock-rmm
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/netlock-rmm/
+  website: https://www.netlockrmm.com/
+  source_os_claims:
+  - Windows
+  - Linux
+  - macOS
+  source_last_modified: '2025-07-18'
+- name: SunLogin
+  product_slug: sunlogin
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/sunlogin/
+  website: https://sunlogin.oray.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: GO RMM
+  product_slug: go-rmm
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/go-rmm/
+  website: null
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-09-22'
+- name: MioNet (WD Anywhere Access)
+  product_slug: mionet-wd-anywhere-access
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/mionet-wd-anywhere-access/
+  website: null
+  source_os_claims: []
+  source_last_modified: '2024-08-02'
+- name: Tactical RMM
+  product_slug: tactical-rmm
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/tactical-rmm/
+  website: https://docs.tacticalrmm.com/
+  source_os_claims: []
+  source_last_modified: '2026-06-16'
+- name: NinjaRMM
+  product_slug: ninjaone
+  brief_slug: ninjaone
+  source_urls:
+  - https://lolrmm.io/tools/ninjarmm/
+  website: https://www.ninjaone.com/rmm/
+  source_os_claims: []
+  source_last_modified: '2026-06-16'
+- name: OpsBridge Agent
+  product_slug: opsbridge-agent
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/opsbridge-agent/
+  website: https://opsbridge.digital/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2026-10-26'
+- name: RemoteCall
+  product_slug: remotecall
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/remotecall/
+  website: https://www.remotecall.com/
+  source_os_claims:
+  - Windows
+  source_last_modified: '2024-08-02'
+- name: GoToMyPC
+  product_slug: gotomypc
+  brief_slug: null
+  source_urls:
+  - https://lolrmm.io/tools/gotomypc/
+  website: https://get.gotomypc.com/
+  source_os_claims: []
+  source_last_modified: '2024-08-05'

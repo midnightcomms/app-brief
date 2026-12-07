@@ -1,0 +1,24 @@
+title: JASP Process Network Activity
+id: f0fe6baa-c85c-5046-bdfa-8fa8b9730e69
+description: Finds network connections by Windows processes associated with JASP;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/nanple/jasp-bridge
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \JASPDesktop.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\45842JASP.JASP_
+  condition: selection_name and selection_path

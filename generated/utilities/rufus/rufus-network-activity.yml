@@ -1,0 +1,21 @@
+title: Rufus Process Network Activity
+id: f8a0d689-ca96-577b-9ea1-3f7d05954472
+description: Finds network connections by Windows processes associated with Rufus;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/pbatard/rufus/wiki/FAQ
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \rufus.exe
+  condition: selection

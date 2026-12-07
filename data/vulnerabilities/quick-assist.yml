@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft+Quick+Assist
+  scope_note: The exact Microsoft Quick Assist remote-support client has no NVD CPE
+    in the reviewed name search. Intel Quick Assist Technology is unrelated and excluded.
+cves: []
+checked_utc: '2026-12-07T03:45:40Z'
+window_start_utc: '2026-06-07'

@@ -1,0 +1,21 @@
+title: Scratch Process Network Activity
+id: c158b0f6-d51f-5190-af67-a024a4c53156
+description: Finds network connections by Windows processes associated with Scratch;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/scratchfoundation/scratch-desktop/blob/develop/docs/windows-build-matrix.md
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Scratch.exe
+  condition: selection

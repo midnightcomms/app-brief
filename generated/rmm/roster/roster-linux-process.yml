@@ -1,0 +1,21 @@
+title: Roster Linux Process Presence
+id: 5a35b339-14e6-5bd0-8ee2-2f2c4368eb68
+description: Finds Linux processes associated with Roster; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/boonkerz/roster/blob/6eeb8602cdb077f1e350ef77853ee5427cdf22cb/deploy/linux/pc-inventory-agent.service
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /roster-agent
+  condition: selection

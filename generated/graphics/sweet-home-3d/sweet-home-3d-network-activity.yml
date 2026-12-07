@@ -1,0 +1,24 @@
+title: Sweet Home 3D Process Network Activity
+id: d66aa525-314d-52cd-9a4a-a92a43a2c3ae
+description: Finds network connections by Windows processes associated with Sweet
+  Home 3D; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.sweethome3d.com/support/forum/viewthread_thread%2C10427_lastpage%2Cyes
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SweetHome3D.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\eTeks.SweetHome3D_
+  condition: selection_name and selection_path

@@ -1,0 +1,21 @@
+title: chiaki-ng Linux Process Presence
+id: d4d82905-af50-503f-a4c2-c037fb203c54
+description: Finds Linux processes associated with chiaki-ng; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/chiaki-ng/chiaki-ng/blob/main/gui/CMakeLists.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /chiaki
+  condition: selection

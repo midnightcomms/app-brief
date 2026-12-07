@@ -5,8 +5,16 @@ category: collaboration
 summary: Workspace messaging, channels, huddles, files, and integrations.
 vendor: Salesforce
 website: https://slack.com/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:13:06Z'
+chart_aliases:
+- source_type: macos
+  source_id: '803453959'
+  name: Slack for Desktop
+  identity_source: https://apps.apple.com/us/app/slack-for-desktop/id803453959
+  corroboration_source: https://slack.com/downloads/mac
+  scope_note: Slack's Mac download page links the exact App Store ID; historical Store
+    and newer desktop observations support the Slack executable path, subject to installed-build verification.
+updated: '2026-12-07'
+updated_utc: '2026-12-07T03:30:40Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
@@ -60,7 +68,7 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 
 The community package manifest identifies `slack.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/slack.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
 
-On macOS, an [independent examination of Slack 4.53.292](https://slack.green/en/blog/slack-desktop-command-line-arguments) identifies `Slack` at `/Applications/Slack.app/Contents/MacOS/Slack`. The [Homebrew cask for that release](https://formulae.brew.sh/cask/slack) corroborates the `Slack.app` installation target, but does not itself identify the binary inside the bundle. Confirm the actual executable path for Mac App Store, Beta, or relocated installations.
+On macOS, an [independent examination of Slack 4.53.292](https://slack.green/en/blog/slack-desktop-command-line-arguments) identifies `Slack` at `/Applications/Slack.app/Contents/MacOS/Slack`. The [Homebrew cask for that release](https://formulae.brew.sh/cask/slack) corroborates the `Slack.app` installation target, but does not itself identify the binary inside the bundle. Slack's [first-party Mac download page](https://slack.com/downloads/mac) links the exact Mac App Store ID `803453959`. An [older Mac App Store crash report](https://gist.github.com/mmrobins/fd437d75cfb311819b14) independently pairs that App Item ID with `/Applications/Slack.app/Contents/MacOS/Slack` and `com.tinyspeck.slackmacgap`; it establishes package lineage, not the current build's hash or signer. Confirm the installed executable path and signature for App Store, Beta, or relocated installations.
 
 Slack's [desktop update instructions](https://slack.com/help/articles/360048367814-Update-the-Slack-desktop-app) (First party) identify the Microsoft Store product `9WZDNCRDK3WP` and direct analysts to check for `Slack.exe` and `Update.exe` in Task Manager. `Update.exe` is an updater and is not included as a standalone product detection because that basename is shared by many applications. The instructions show a package-local data folder under `91750D7E.Slack_8she8kybcnzg4`; it is not a verified executable directory. Check the installed Store package ID when attributing a process hit.
 

@@ -1,0 +1,21 @@
+title: Obliance macOS Process Presence
+id: fcf1eb04-9a6e-5e48-829a-445a48407f6c
+description: Finds macOS processes associated with Obliance; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/obli-tools/Obliance/blob/50219eec453fa8da8c9b851fa8594a85fa23102b/agent/service_darwin.go
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /obliance-agent
+  condition: selection

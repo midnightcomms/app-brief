@@ -2,23 +2,37 @@
 title: Microsoft Outlook
 slug: microsoft-outlook
 category: collaboration
-summary: Mac email, calendar, contact, and account client for Microsoft 365 and supported third-party mail
-  services.
+summary: Microsoft email, calendar, contacts, and accounts across the new Windows Store app and Mac App
+  Store client.
 vendor: Microsoft
 website: https://www.microsoft.com/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook
 updated: '2026-12-07'
-updated_utc: '2026-12-07T01:03:00Z'
+updated_utc: '2026-12-07T04:00:48Z'
 supported_os:
+- name: Windows
+  scope: New Outlook Microsoft Store ID 9NRX63209R7B, package Microsoft.OutlookForWindows_8wekyb3d8bbwe;
+    classic Win32 Outlook is distinct.
+  source: https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/get-started/deployment-new-outlook
+  source_party: first-party
 - name: macOS
-  scope: This card covers Mac App Store ID 985367838; the current release notes specify macOS support by Office
-    build.
+  scope: This card covers Mac App Store ID 985367838; the current release notes specify macOS support
+    by Office build.
   source: https://apps.apple.com/us/app/microsoft-outlook/id985367838
   source_party: third-party
 indicators:
-  binaries: []
-  paths: []
+  binaries:
+  - value: olk.exe
+    role: New Outlook Windows Store main executable, distinct from classic outlook.exe
+    source: https://support.microsoft.com/en-us/office/lifecycle/command-line-switches-for-microsoft-office-products
+    source_party: first-party
+  paths:
+  - value: C:\Program Files\WindowsApps\Microsoft.OutlookForWindows_
+    role: Versioned new Outlook Store package root; confirm 8wekyb3d8bbwe family suffix
+    source: https://support.microsoft.com/en-us/office/lifecycle/command-line-switches-for-microsoft-office-products
+    source_party: first-party
   domains: []
   certificates: []
+windows_process_path_guard: true
 platform_indicators:
   macOS:
     processes:
@@ -35,35 +49,45 @@ recent_research:
 - title: Release notes for Office for Mac
   url: https://learn.microsoft.com/en-us/officeupdates/release-notes-office-for-mac
   published_utc: '2026-10-14'
-  scope_note: The October 2026 Microsoft release notes list CVE-2026-70291 under Outlook; verify affected Office
-    for Mac build before attributing a particular endpoint.
+  scope_note: The October 2026 Microsoft release notes list CVE-2026-70291 under Outlook; verify affected
+    Office for Mac build before attributing a particular endpoint.
+chart_aliases:
+- source_type: windows
+  source_id: 9NRX63209R7B
+  name: Outlook for Windows
+  identity_source: https://www.microsoft.com/en-us/p/outlook-for-windows/9nrx63209r7b
+  corroboration_source: https://www.microsoft.com/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook
+  scope_note: The chart listing uses Outlook for Windows; this brief uses Microsoft Outlook for the same
+    exact Store product ID. Endpoint indicators below are scoped to this package.
 ---
 
 # Microsoft Outlook
 
 ## CPE and vulnerability identity
 
-NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft+Outlook+Mac). No standalone CPE for this Mac App Store item was verified; Office for Mac suite CPEs are broader than this application.
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft+Outlook+Mac). No standalone CPE was verified for both the Mac App Store item and the new Windows Store Microsoft.OutlookForWindows package; Office suite and classic Outlook CPEs require affected-build evidence before assignment.
 
 ## Application brief
 
-[Microsoft Outlook for Mac](https://apps.apple.com/us/app/microsoft-outlook/id985367838) combines email, calendaring, contacts, search, attachments, and multiple account types. Apple's listing names Microsoft Corporation as developer and describes Microsoft 365, Outlook.com, Gmail, Yahoo, iCloud, IMAP, and POP account support. This card covers Mac App Store ID `985367838`; Windows new Outlook, classic Win32 Outlook, web Outlook, and mobile clients have different footprints. The app can access local message caches and attachments and sync account data to Microsoft or configured third-party providers.
+[Microsoft Outlook](https://www.microsoft.com/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook) combines email, calendaring, contacts, search, attachments, and multiple account types. This single card covers **new Outlook for Windows**, Microsoft Store ID `9NRX63209R7B` and package `Microsoft.OutlookForWindows_8wekyb3d8bbwe`, and **Outlook for Mac**, Mac App Store ID `985367838` and bundle `com.microsoft.Outlook`. [Microsoft's deployment guide](https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/get-started/deployment-new-outlook) ties the Store ID to the Windows package. Classic Windows `outlook.exe`, browser Outlook, and mobile clients have different installation footprints. Both native clients can hold local caches and attachments and sync account data to configured providers.
 
 ## Endpoint footprint
 
-A [Microsoft Q&A crash report](https://learn.microsoft.com/en-us/answers/questions/4635662/microsoft-outlook-for-mac-version-16-84-fails-to-o) (Third party user content hosted by Microsoft, version 16.84) identifies process `Microsoft Outlook`, bundle `com.microsoft.Outlook`, Mac App Store item `985367838`, and `/Applications/Microsoft Outlook.app/Contents/MacOS/Microsoft Outlook`. These fields together tie the observation to this listing. A process name alone is insufficient if another application is renamed or the app is installed outside `/Applications`.
+**Windows.** [Microsoft's command-line documentation](https://support.microsoft.com/en-us/office/lifecycle/command-line-switches-for-microsoft-office-products) identifies new Outlook's `olk.exe` at `C:\Program Files\WindowsApps\Microsoft.OutlookForWindows_<Version>_<Architecture>_8wekyb3d8bbwe\olk.exe`. The package prefix and family suffix distinguish it from classic `outlook.exe`. [Microsoft's deployment guide](https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/get-started/deployment-new-outlook) ties that family to Store ID `9NRX63209R7B`. An installed package supports presence; a guarded process event supports launch.
+
+**macOS.** A [Microsoft Q&A crash report](https://learn.microsoft.com/en-us/answers/questions/4635662/microsoft-outlook-for-mac-version-16-84-fails-to-o) (third-party user content, version 16.84) identifies process `Microsoft Outlook`, bundle `com.microsoft.Outlook`, Mac App Store item `985367838`, and `/Applications/Microsoft Outlook.app/Contents/MacOS/Microsoft Outlook`. Confirm receipt, bundle ID, path, version, and signer on the endpoint.
 
 ## Operating system support
 
-The [Mac App Store listing](https://apps.apple.com/us/app/microsoft-outlook/id985367838) (Third party Store metadata) is Mac-only. [Microsoft's Office for Mac release notes](https://learn.microsoft.com/en-us/officeupdates/release-notes-office-for-mac) (First party) govern currently supported macOS versions and patch builds. This brief does not claim the Windows package shares this Mac bundle identity.
+[Microsoft's Windows deployment guide](https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/get-started/deployment-new-outlook) supports Windows 10 build 19041 or later and Windows 11 for new Outlook, subject to its prerequisites. The [Mac App Store listing](https://apps.apple.com/us/app/microsoft-outlook/id985367838) establishes Mac client identity; [Office for Mac release notes](https://learn.microsoft.com/en-us/officeupdates/release-notes-office-for-mac) govern supported macOS builds. The two packages are distinct even when they connect to the same mailbox. Linux browser access is not a native Linux Outlook executable.
 
 ## Network telemetry
 
-Account traffic depends on the configured provider: Microsoft 365 and Outlook.com are different from third-party IMAP/POP/SMTP accounts. The reviewed sources do not establish a stable, Outlook-only destination set. Pivot from the signed `Microsoft Outlook` process and bundle to destination, authentication, mailbox, and attachment telemetry; do not classify all Microsoft 365 traffic as Outlook activity.
+Account traffic depends on the configured provider: Microsoft 365 and Outlook.com differ from third-party accounts. The reviewed sources do not establish a stable, Outlook-only destination set. Pivot from the guarded Windows `olk.exe` or Mac `Microsoft Outlook` process to destination, authentication, mailbox, and attachment telemetry; do not classify all Microsoft 365 traffic as Outlook activity.
 
 ## Signing certificates
 
-Microsoft Corporation is the App Store developer. [Cisco Talos's `codesign` inspection](https://talos.talosintelligence.com/vulnerability_reports/TALOS-2024-1972) (Third party, 2024) reports Team ID `UBF8T346G9` for `com.microsoft.Outlook`; this is a product-specific signer identity but not a current certificate fingerprint for the exact App Store build. Check the installed app with `codesign -dv --verbose=4` and assess Team ID, designated requirement, notarization, and certificate chain before using a signer rule.
+Microsoft Corporation is the Windows Store publisher and Mac App Store developer. No leaf certificate fingerprint for Windows `olk.exe` was verified. [Cisco Talos's `codesign` inspection](https://talos.talosintelligence.com/vulnerability_reports/TALOS-2024-1972) (third party, 2024) reports Team ID `UBF8T346G9` for Mac bundle `com.microsoft.Outlook`; this is product-specific signer identity, not a current certificate fingerprint. Verify the installed Windows Authenticode chain and Mac designated requirement before a signer allowlist.
 
 ## Company and iconography
 
@@ -71,17 +95,17 @@ Microsoft Corporation is the App Store developer. [Cisco Talos's `codesign` insp
 
 ## Analyst notes
 
-A Mac Outlook process supports a presence hypothesis; account and mailbox use require identity and service logs. Confirm App Store item, bundle ID, path, signer, version, and managed account state. Review whether local cache and exported mail or attachments reside on managed storage.
+A guarded Windows `olk.exe` or Mac Outlook process supports a client presence hypothesis; account and mailbox use require identity and service logs. Confirm Store or App Store identity, package or bundle ID, path, signer, version, and managed account state. Review local caches and exported mail or attachments on managed storage.
 
 ## TPRM intake considerations
 
-**Potential risk.** Mail and calendar content may include regulated data, attachments, contacts, meeting details, and credentials. Multiple account support can mix personal and business mail. CVE-2026-70291 requires affected-build verification and timely updates.
+**Potential risk.** Mail and calendar content may include regulated data, attachments, contacts, meeting details, and credentials. Multiple account support can mix personal and business mail. CVE-2026-70291 requires affected-build verification for Office for Mac; it is not assigned to new Windows Outlook without matching evidence.
 
 **Questions and evidence to request.** Document the tenant, account types and data regions; confirm encryption, retention, eDiscovery, DLP, external sharing, and conditional access; inventory delegated access and add-ins; verify patch cadence and the app version; and define incident notification, log access, and offboarding for cached mail and tokens.
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-05 through 2026-12-05 UTC and mention this product explicitly; checked 2026-12-05T22:59:43Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-07 through 2026-12-07 UTC and mention this product explicitly; checked 2026-12-07T03:40:05Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
@@ -100,3 +124,6 @@ A Mac Outlook process supports a presence hypothesis; account and mailbox use re
 - [Microsoft company facts](https://news.microsoft.com/facts-about-microsoft/) (First party)
 - [NVD CVE-2026-70291](https://nvd.nist.gov/vuln/detail/CVE-2026-70291) (Third party)
 - [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft+Outlook+Mac) (Third party)
+- [New Outlook Windows deployment and Store package identity](https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/get-started/deployment-new-outlook) (First party)
+- [New Outlook `olk.exe` executable path](https://support.microsoft.com/en-us/office/lifecycle/command-line-switches-for-microsoft-office-products) (First party)
+- [Windows Store listing](https://www.microsoft.com/en-us/p/outlook-for-windows/9nrx63209r7b) (Third party)

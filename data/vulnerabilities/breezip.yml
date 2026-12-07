@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=BreeZip
+  scope_note: An exact CPE for the BreeZip Store package was not verified; the NVD
+    lookup timed out during this review, so a product CVE count cannot be established.
+checked_utc: '2026-12-07T03:38:04Z'
+window_start_utc: '2026-06-07'
+cves: []

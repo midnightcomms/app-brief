@@ -1,0 +1,7 @@
+// Application: BreeZip
+// Category: archive-tools
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("BreeZip.exe") and (FolderPath startswith "C:\\Program Files\\WindowsApps\\3138AweZip.AweZip_")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

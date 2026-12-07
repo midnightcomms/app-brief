@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Move+Mouse
+  scope_note: NVD keyword CPE lookup returned no exact Move Mouse product CPE; similar
+    names are not package identity evidence.
+checked_utc: '2026-12-07T03:38:04Z'
+window_start_utc: '2026-06-07'
+cves: []

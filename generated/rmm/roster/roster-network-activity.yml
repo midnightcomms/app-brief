@@ -1,0 +1,24 @@
+title: Roster Process Network Activity
+id: fc50ede0-7705-5edc-9cd4-98f240d97e85
+description: Finds network connections by Windows processes associated with Roster;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/boonkerz/roster/blob/6eeb8602cdb077f1e350ef77853ee5427cdf22cb/deploy/windows/install-agent.ps1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Roster\agent.exe
+  condition: selection_name and selection_path
