@@ -1,0 +1,26 @@
+title: Python 3.13 Application Process Presence
+id: 0523aac3-0dea-5d3c-9e11-e0d66c592390
+description: Finds Windows processes associated with Python 3.13 for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/wazuh/wazuh/issues/37440
+- https://pip.pypa.io/en/stable/cli/pip_install/
+- https://trustedsec.com/blog/operating-inside-the-interpreted-offensive-python
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \python.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_
+  condition: selection_name and selection_path

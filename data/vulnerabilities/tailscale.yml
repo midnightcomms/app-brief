@@ -1,0 +1,12 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Tailscale%20macOS%20App%20Store
+  scope_note: >-
+    Historical Tailscale application CPEs exist, but no CPE was verified as an
+    exact mapping to the macOS App Store Network Extension variant. General
+    client, Android, standalone macOS, operator, and server issues are not
+    automatically assigned to this package.
+cves: []
+checked_utc: '2026-12-07T02:49:19Z'
+window_start_utc: '2026-06-07'

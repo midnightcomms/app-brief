@@ -1,0 +1,23 @@
+title: Prime Video Application Path Presence
+id: bc86825e-7f35-5e5f-984b-489ab595f2ab
+description: Finds Prime Video process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/mullvad/mullvadvpn-app/discussions/8948
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \PrimeVideo.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\AmazonVideo.PrimeVideo_
+  condition: selection_name and selection_path

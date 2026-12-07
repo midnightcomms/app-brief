@@ -1,0 +1,21 @@
+title: 'PDFgear: PDF Editor & Reader macOS Process Presence'
+id: 51390f97-71b3-5fed-9b84-a3d71695adf3
+description: 'Finds macOS processes associated with PDFgear: PDF Editor & Reader;
+  corroborate with package and path evidence.'
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.reddit.com/r/PDFgear/comments/1gb9vqn/pdfgear_keeps_crashing/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /PDFgear
+  condition: selection

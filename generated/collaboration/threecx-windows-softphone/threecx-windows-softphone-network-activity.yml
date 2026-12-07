@@ -1,0 +1,25 @@
+title: 3CX Windows Softphone Process Network Activity
+id: c5e30d83-b83b-5c6e-a32e-fbb998dd8c41
+description: Finds network connections by Windows processes associated with 3CX Windows
+  Softphone; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.3cx.com/community/threads/3cx-windows-app-sometimes-in-semi-live-state.131363/
+- https://www.reddit.com/r/3CX/comments/1gv2mfr/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \3CXSoftphone.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\3CXDMCC.3CX_
+  condition: selection_name and selection_path

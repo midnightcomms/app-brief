@@ -1,0 +1,8 @@
+// Application: 3CX Windows Softphone
+// Category: collaboration
+// Purpose: presence hunting, not a maliciousness verdict
+// Process-attributed network activity; destinations are observations, not vendor IOCs.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("3CXSoftphone.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\WindowsApps\\3CXDMCC.3CX_")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

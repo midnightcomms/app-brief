@@ -1,0 +1,10 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=3CX%20Windows%20Softphone
+  scope_note: >-
+    No NVD application CPE was established for the native v20 Windows Store
+    Softphone. CPEs and CVEs for the 3CX PBX or older DesktopApp are not inherited.
+cves: []
+checked_utc: '2026-12-07T02:49:19Z'
+window_start_utc: '2026-06-07'

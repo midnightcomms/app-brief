@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Canon%20PRINT
+  scope_note: >-
+    No exact CPE for the Canon PRINT / Canon Inkjet Smart Connect desktop app
+    was verified. Canon printer firmware, drivers, and unrelated mobile clients
+    are excluded from this application snapshot.
+cves: []

@@ -1,4 +1,4 @@
-reviewed_utc: '2026-12-06T18:13:37Z'
+reviewed_utc: '2026-12-07T03:02:15Z'
 products:
   adot:
     status: not-applicable
@@ -1113,3 +1113,112 @@ products:
       source_party: third-party
       scope: Observed AsusMyASUS.exe in B9ECED6F.ASUSPCAssistant Store package version 4.0.66.0; validate current
         version and chain.
+  threecx-windows-softphone:
+    status: not-established
+    scope: Store publisher 3CX Software DMCC is known; the installed 3CXSoftphone.exe
+      leaf certificate was not sampled.
+  tailscale:
+    status: not-established
+    scope: Vendor MDM guidance identifies Team ID W5364U7YZB for the App Store bundle,
+      but no observed signer subject or current leaf certificate was sampled.
+  microsoft-onenote:
+    status: not-established
+    scope: Historic Microsoft Team ID UBF8T346G9 observed by Cisco Talos for OneNote
+      16.83; current leaf subject and fingerprint not sampled.
+  davinci-resolve:
+    status: not-established
+    scope: Blackmagic App Store developer identified; no current leaf signer or Team
+      ID sampled for the free Mac App Store bundle.
+  collabora-office-desktop:
+    status: not-established
+    scope: Collabora Productivity Store publisher identified; no current leaf signer
+      sampled for the Windows Store executable.
+  minecraft-education:
+    status: not-established
+    reviewed_utc: '2026-12-07T02:50:15Z'
+    scope: Microsoft Store package publisher and family known; no leaf certificate
+      for Minecraft.Windows.exe verified.
+  canon-print:
+    status: not-established
+    reviewed_utc: '2026-12-07T02:50:15Z'
+    scope: Canon Inc. appears as software publisher in package inventory; no leaf
+      certificate for SmartConnect.exe verified.
+  windows-app:
+    status: not-established
+    reviewed_utc: '2026-12-07T02:50:15Z'
+    scope: Microsoft Store publisher known; no leaf certificate for Windows365.exe
+      or Mac Windows App verified.
+  lenovo-commercial-vantage:
+    status: not-established
+    reviewed_utc: '2026-12-07T02:50:15Z'
+    scope: Lenovo Store package known; no leaf certificate for CommercialVantage.exe
+      verified.
+  prime-video:
+    status: not-established
+    reviewed_utc: '2026-12-07T02:50:15Z'
+    scope: Amazon Development Centre (London) Ltd package publisher in diagnostic
+      inventory; no leaf certificate for PrimeVideo.exe verified.
+  adobe-lightroom-photo-editor:
+    status: not-established
+    scope: The exact Mac App Store build certificate was not verified. A third-party
+      inventory names Developer ID Application Adobe Inc. (JQ525L2MZD) for a separate
+      Creative Cloud Mac build; do not apply it to the Store package.
+    reviewed_utc: '2026-12-07T02:56:02Z'
+  itunes-windows:
+    status: not-established
+    scope: Apple Inc. is the publisher, but no Authenticode certificate subject or
+      fingerprint was verified for the observed AppleInc.iTunes_ Store package.
+    reviewed_utc: '2026-12-07T02:56:02Z'
+  xbox-pc-app:
+    status: not-established
+    scope: Microsoft is the publisher, but no package or PE certificate subject and
+      fingerprint was verified for the observed Microsoft.GamingApp_ builds.
+    reviewed_utc: '2026-12-07T02:56:02Z'
+  eduvpn-client:
+    status: not-established
+    scope: The current SURF B.V. Mac App Store certificate was not verified. An archived
+      2020 predecessor repo names historical SURFnet B.V. Developer ID signing, which
+      cannot establish the current Store build.
+    reviewed_utc: '2026-12-07T02:56:02Z'
+  pdfgear-pdf-editor-reader:
+    status: not-established
+    reviewed_utc: '2026-12-07T02:56:02Z'
+    scope: An exact Mac App Store 2.9 crash report observed codeSigningTeamID HFJS6TAVDF,
+      but no current leaf certificate subject, serial, or fingerprint was established.
+      The Store seller is PDF GEAR TECH PTE. LTD.; Windows helper signing is a separate
+      package scope.
+  nvidia-control-panel:
+    status: not-established
+    scope: Store publisher NVIDIA Corp. was verified, but no product-specific nvcplui.exe
+      certificate or signer observation was verified.
+    reviewed_utc: '2026-12-07T02:50:35Z'
+  microsoft-clipchamp:
+    status: not-established
+    scope: Store publisher Microsoft Corp. was verified, but no product-specific Clipchamp.exe
+      certificate or signer observation was verified.
+    reviewed_utc: '2026-12-07T02:50:35Z'
+  the-unarchiver:
+    status: signer-observed
+    signers:
+    - name: MacPaw Way Ltd
+      source: https://desktopinsights.com/apps/the-unarchiver?platform=macos
+      source_party: third-party
+      scope: Developer ID Application signer with team ID S8EX82NJP6 in a third-party
+        product-binary analysis; the analyzed sample's distribution channel is not
+        established as Mac App Store.
+    reviewed_utc: '2026-12-07T02:50:35Z'
+  python-3-13:
+    status: not-established
+    scope: PSF is the Store publisher, but a certificate subject or fingerprint for
+      the exact Store packaged python.exe was not verified.
+    reviewed_utc: '2026-12-07T02:50:35Z'
+  apple-music:
+    status: signer-observed
+    signers:
+    - name: Apple Inc.
+      source: https://www.bleepingcomputer.com/forums/t/816936/one-friend-has-unknown-rootkit-infection/
+      source_party: third-party
+      scope: Apple Inc. signature column in a June 2026 FRST firewall-rule diagnostic
+        for AppleMusic.exe and AMPLibraryAgent.exe under AppleInc.AppleMusicWin_;
+        no certificate thumbprint or chain was reported.
+    reviewed_utc: '2026-12-07T02:50:35Z'

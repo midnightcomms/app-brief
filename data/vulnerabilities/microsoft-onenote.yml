@@ -1,0 +1,12 @@
+cpe:
+  status: not-found
+  identifiers: []
+  historical_only: true
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft%20OneNote%20macOS
+  scope_note: >-
+    NVD has version-specific macOS OneNote CPEs for older builds, including
+    16.83. No current wildcard CPE was verified for this Mac App Store package.
+    iOS, Android, Windows, and Microsoft Office suite CVEs are not transferred.
+cves: []
+checked_utc: '2026-12-07T02:49:19Z'
+window_start_utc: '2026-06-07'

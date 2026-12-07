@@ -1,0 +1,40 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:microsoft:windows_app:*:*:*:*:*:windows:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft%20Windows%20App
+  scope_note: >-
+    Windows App Client for Windows Desktop. The CPE does not cover the macOS
+    client or the older Remote Desktop client as an identical package.
+    The entries below are a minimum set with explicit Windows App affected-product
+    evidence; they are not a complete CPE query result.
+cve_basis: product-mention
+cves:
+- id: CVE-2026-119390
+  published_utc: '2026-11-10'
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-119390
+  summary: Heap-based buffer overflow in Remote Desktop Client could allow local code execution in Windows App Client for Windows Desktop before 2.0.1489.0.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-119932
+  published_utc: '2026-11-10'
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-119932
+  summary: Null pointer dereference in Windows Remote Desktop could allow network denial of service in Windows App Client for Windows Desktop before 2.0.1489.0.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-108418
+  published_utc: '2026-11-10'
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-108418
+  summary: Out-of-bounds read in Remote Desktop Client could disclose information over a network in Windows App Client for Windows Desktop before 2.0.1489.0.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-44799
+  published_utc: '2026-06-09'
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-44799
+  summary: Heap-based buffer overflow in Remote Desktop Client could enable network code execution in Windows App Client for Windows Desktop before 2.0.1193.0.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH

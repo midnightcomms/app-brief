@@ -1,0 +1,7 @@
+// Application: Adobe Lightroom: Photo Editor
+// Category: photo-video
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Adobe Lightroom") and (FolderPath startswith "/Applications/Adobe Lightroom.app/Contents/MacOS/Adobe Lightroom")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=PDFgear
+  scope_note: No exact NVD CPE was established for the PDF GEAR TECH macOS client. PDF-XChange Editor is a separate product; do not import its CVEs by name similarity.
+cves: []
+checked_utc: '2026-12-05T23:04:51Z'
+window_start_utc: '2026-06-05'

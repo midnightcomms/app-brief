@@ -1,0 +1,24 @@
+title: iTunes for Windows Application Path Presence
+id: 2c9ffaba-60cc-576d-a6d2-78b413f69dd7
+description: Finds iTunes for Windows process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://pcwindows.tistory.com/613
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \iTunes.exe
+    - \iTunesHelper.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\AppleInc.iTunes_
+  condition: selection_name and selection_path

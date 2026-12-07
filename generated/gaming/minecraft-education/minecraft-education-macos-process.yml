@@ -1,0 +1,21 @@
+title: Minecraft Education macOS Process Presence
+id: 4b5ac696-952f-5f01-bcb9-37720cbf5802
+description: Finds macOS processes associated with Minecraft Education; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://edusupport.minecraft.net/hc/en-us/community/posts/31566823670804-install-on-Mac
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /minecraft-edu
+  condition: selection

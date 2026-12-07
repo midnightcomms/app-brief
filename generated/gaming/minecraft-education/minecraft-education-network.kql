@@ -1,0 +1,9 @@
+// Application: Minecraft Education
+// Category: gaming
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("Minecraft.Windows.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\WindowsApps\\Microsoft.MinecraftEducationEdition_")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "login.minecrafteduservices.com" or RemoteHost endswith ".login.minecrafteduservices.com") or (RemoteHost =~ "discovery.minecrafteduservices.com" or RemoteHost endswith ".discovery.minecrafteduservices.com")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

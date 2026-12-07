@@ -1,0 +1,21 @@
+title: Apple Music macOS Process Presence
+id: 039e489a-b944-5f0e-a3e2-e17b6281cde2
+description: Finds macOS processes associated with Apple Music; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://discussions.apple.com/thread/255469801
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Music
+  condition: selection

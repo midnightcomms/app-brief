@@ -1,0 +1,24 @@
+title: Windows App Application Process Presence
+id: c45ec279-f9f3-515d-b191-73cbc395d0a2
+description: Finds Windows processes associated with Windows App for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://techcommunity.microsoft.com/blog/Windows-ITPro-blog/connect-to-cloud-pcs-from-windows-10-kiosks-using-windows-app/4274384
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Windows365.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\MicrosoftCorporationII.Windows365_
+  condition: selection_name and selection_path

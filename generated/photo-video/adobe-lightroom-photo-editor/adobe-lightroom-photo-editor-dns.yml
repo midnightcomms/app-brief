@@ -1,0 +1,23 @@
+title: 'Adobe Lightroom: Photo Editor DNS Presence'
+id: 39838769-ea41-57ed-80ca-c83891401b32
+description: 'Finds DNS lookups for documented Adobe Lightroom: Photo Editor destinations;
+  corroborate with browser history and account records.'
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://community.adobe.com/questions-680/lr-5-5-not-opening-on-win-10-924754
+- https://helpx.adobe.com/business/enterprise/manage-services/configure-services/network-endpoints.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - directstorage.adbephotos.com
+    - oz-prod-masters.s3.us-west-2.amazonaws.com
+  condition: selection_exact

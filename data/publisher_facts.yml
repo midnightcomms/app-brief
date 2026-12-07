@@ -1328,3 +1328,73 @@ ASUSTeK COMPUTER INC.:
   source_party: first-party
   country_source: https://www.asus.com/event/Investor/about_profile
   country_source_party: first-party
+3CX:
+  year: 2005
+  country: Cyprus
+  source: https://www.3cx.com/company/
+  source_party: first-party
+  country_source: https://www.3cx.com/company/contact/
+  country_source_party: first-party
+Tailscale:
+  year: 2019
+  country: Canada
+  source: https://ca.linkedin.com/company/tailscale
+  source_party: third-party
+Blackmagic Design:
+  year: 2001
+  country: Australia
+  source: https://www.smartcompany.com.au/entrepreneurs/blackmagic-design-founder-grant-petty-on-how-a-burning-revelation-led-him-to-create-his-300-million-video-technology-company/
+  source_party: third-party
+  country_source: https://www.blackmagicdesign.com/privacy
+  country_source_party: first-party
+Collabora Productivity:
+  year: 2013
+  country: United Kingdom
+  source: https://find-and-update.company-information.service.gov.uk/company/08644931
+  source_party: third-party
+  entity: Collabora Productivity Limited
+Amazon:
+  year: 1994
+  country: United States
+  source: https://press.aboutamazon.com/1997/3/amazon-com-announces-new-pricing-and-twice-as-many-titles
+  source_party: first-party
+  entity: Amazon.com, Inc.
+Canon:
+  year: 1937
+  country: Japan
+  source: https://global.canon/en/corporate/profile/
+  source_party: first-party
+  entity: Canon Inc.
+SURF B.V.:
+  year: 2020
+  country: Netherlands
+  source: https://www.surf.nl/en/about/contact-with-surf
+  source_party: first-party
+  country_source: https://www.surf.nl/en/about/contact-with-surf
+  country_source_party: first-party
+  entity: SURF B.V. statutory operating-company name (effective 31 December 2020)
+  fact_scope: organization
+PDF GEAR TECH PTE. LTD.:
+  year: 2020
+  country: Singapore
+  source: https://www.companies.sg/business/202026788N/PDF-GEAR-TECH-PTE-LTD
+  source_party: third-party
+  country_source: https://www.companies.sg/business/202026788N/PDF-GEAR-TECH-PTE-LTD
+  country_source_party: third-party
+  entity: PDF GEAR TECH PTE. LTD. legal company (UEN 202026788N)
+  fact_scope: organization
+NVIDIA Corp.:
+  year: 1993
+  country: United States
+  source: https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/
+  source_party: first-party
+  country_source: https://investor.nvidia.com/investor-resources/faqs/default.aspx?sh_print=yes
+  country_source_party: first-party
+MacPaw Way Ltd:
+  year: 2021
+  country: Cyprus
+  source: https://companiesregistry.cy/company-details/macpaw-way-ltd-428214/
+  source_party: third-party
+  fact_scope: organization
+  entity: MacPaw Way Ltd (App Store seller; broader MacPaw brand began in Ukraine
+    in 2008)

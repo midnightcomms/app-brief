@@ -1,0 +1,21 @@
+title: eduVPN client DNS Presence
+id: ca4dd6b2-6bdc-5c79-9211-d0f121d92a78
+description: Finds DNS lookups for documented eduVPN client destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.eduvpn.org/server/v3/server-discovery.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - disco.eduvpn.org
+  condition: selection_exact

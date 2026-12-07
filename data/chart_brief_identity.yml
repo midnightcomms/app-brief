@@ -1,4 +1,4 @@
-reviewed_utc: '2026-12-06T21:13:15Z'
+reviewed_utc: '2026-12-07T03:08:49Z'
 # Identity-only links. The chart records remain in progress; these links do not
 # attribute a brief's endpoint indicators to an exact store package.
 links:
@@ -146,3 +146,38 @@ links:
   scope_note: The Store identifies an Instagram Windows desktop listing. The brief covers official web-service
     use and business risk; the Store package's process, path, and signer were not verified. A browser DNS hit
     cannot establish that package's presence.
+- source_type: windows
+  source_id: 9P9MRBXJJG0M
+  brief_slug: collabora-office-desktop
+  identity_source: https://www.microsoft.com/fi-fi/p/collabora-office-desktop/9p9mrbxjjg0m
+  corroboration_source: https://www.microsoft.com/fi-fi/p/collabora-office-desktop/9p9mrbxjjg0m
+  corroboration_party: third-party
+  scope_note: Collabora confirms a Store edition, but its source-build Collabora Office.exe
+    observation has not been verified inside this exact Store package.
+  status: in-progress
+- source_type: macos
+  source_id: '571213070'
+  brief_slug: davinci-resolve
+  identity_source: https://apps.apple.com/us/app/davinci-resolve/id571213070
+  corroboration_source: https://documents.blackmagicdesign.com/ConfigGuides/DaVinci_Resolve_12_Mac_Configuration_Guide.pdf
+  corroboration_party: first-party
+  scope_note: Blackmagic documents a Mac App Store free edition. The bundle and sandbox
+    identity are known, but the exact executable within this Store build is not independently
+    verified; the chart stays in progress.
+  status: in-progress
+- source_type: windows
+  source_id: 9NSGM705MQWC
+  brief_slug: wps-office
+  identity_source: https://www.microsoft.com/en-us/p/wps-office-pdf-word-excel-ppt-viewer-editor-uwp/9nsgm705mqwc
+  corroboration_source: https://www.microsoft.com/en-us/p/wps-office-pdf-word-excel-ppt-viewer-editor-uwp/9nsgm705mqwc
+  corroboration_party: third-party
+  scope_note: The exact Store listing names Kingsoft's WPS Office UWP package. The vendor offers Windows and Mac desktop editions, but the Linux Flatpak process and path in the related brief do not establish this Windows package's executable or signer.
+  status: in-progress
+- source_type: macos
+  source_id: '1468073139'
+  brief_slug: wps-office
+  identity_source: https://apps.apple.com/us/app/wps-office-ai-doc-pdf-sheet/id1468073139
+  corroboration_source: https://apps.apple.com/us/app/wps-office-ai-doc-pdf-sheet/id1468073139
+  corroboration_party: third-party
+  scope_note: The exact Mac App Store listing names Kingsoft's WPS Office macOS suite. The related brief's regional Mac process observation is context only and does not verify the executable or bundle in this exact Store build.
+  status: in-progress

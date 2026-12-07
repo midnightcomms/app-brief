@@ -1,0 +1,9 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:apple:itunes:*:*:*:*:*:windows:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=iTunes
+  scope_note: NVD has versioned Apple iTunes CPEs with Windows target software. The Store package remains a distinct distribution; confirm the installed version before applying any advisory.
+cves: []
+checked_utc: '2026-12-05T23:04:51Z'
+window_start_utc: '2026-06-05'

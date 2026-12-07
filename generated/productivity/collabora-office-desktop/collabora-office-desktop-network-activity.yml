@@ -1,0 +1,21 @@
+title: Collabora Office Desktop Process Network Activity
+id: 7a217cf1-e90b-551c-aeb1-802c09c41feb
+description: Finds network connections by Windows processes associated with Collabora
+  Office Desktop; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/CollaboraOnline/online.mirror/blob/main/windows/coda/README.md
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Collabora Office.exe
+  condition: selection

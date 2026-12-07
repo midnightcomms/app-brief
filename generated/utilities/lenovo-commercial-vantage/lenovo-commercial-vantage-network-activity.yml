@@ -1,0 +1,25 @@
+title: Lenovo Commercial Vantage Process Network Activity
+id: 69070a2c-50c5-55a8-96e7-9cdde9c0cb79
+description: Finds network connections by Windows processes associated with Lenovo
+  Commercial Vantage; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.lenovocdrt.com/guides/lcv/commercial_vantage_faq/
+- https://www.processchecker.com/file/CommercialVantage.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \CommercialVantage.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\E046963F.LenovoSettingsforEnterprise_
+  condition: selection_name and selection_path

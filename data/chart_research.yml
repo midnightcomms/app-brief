@@ -1,4 +1,4 @@
-reviewed_utc: '2026-12-06T13:48:00Z'
+reviewed_utc: '2026-12-07T03:02:15Z'
 links:
 - source_type: windows
   source_id: 9PLM9XGG6VKS
@@ -1114,3 +1114,153 @@ links:
   reviewed_utc: '2026-12-07T00:52:55Z'
   scope_note: ASUS links this exact Store ID. A 2026 endpoint log observes AsusMyASUS.exe beneath B9ECED6F.ASUSPCAssistant_4.0.66.0_x64__qmba6cd70vzyy;
     the separate ASUS System Control Interface driver and services are outside this executable profile.
+- source_type: windows
+  source_id: 9NW77489NGJ0
+  brief_slug: threecx-windows-softphone
+  identity_source: https://www.microsoft.com/de-at/p/3cx/9nw77489ngj0
+  reviewed_utc: '2026-12-07T02:49:19Z'
+  scope_note: 3CX explicitly maps this Store ID to the native v20 Windows Softphone.
+    Guard the 3CXSoftphone.exe process by the 3CXDMCC.3CX_ package prefix. The old
+    DesktopApp and PBX server are distinct products.
+- source_type: macos
+  source_id: '1475387142'
+  brief_slug: tailscale
+  identity_source: https://apps.apple.com/us/app/tailscale/id1475387142
+  reviewed_utc: '2026-12-07T02:49:19Z'
+  scope_note: Tailscale documents the App Store bundle io.tailscale.ipn.macos and
+    its Tailscale/IPNExtension processes, distinct from standalone and CLI variants.
+- source_type: macos
+  source_id: '784801555'
+  brief_slug: microsoft-onenote
+  identity_source: https://apps.apple.com/us/app/microsoft-onenote/id784801555
+  reviewed_utc: '2026-12-07T02:49:19Z'
+  scope_note: Microsoft confirms OneNote's Mac App Store distribution. The process,
+    executable, and bundle ID are observed; inspect _MASReceipt to distinguish App
+    Store installation from the same-bundle CDN channel.
+- source_type: windows
+  source_id: 9NBLGGH4R2R6
+  brief_slug: minecraft-education
+  identity_source: https://www.microsoft.com/de-at/p/minecraft-education/9nblggh4r2r6
+  reviewed_utc: '2026-12-07T02:50:15Z'
+  scope_note: Microsoft Store Education edition, not consumer Minecraft Launcher or
+    Bedrock. The sourced Windows process is guarded by the Microsoft.MinecraftEducationEdition_
+    package prefix.
+- source_type: windows
+  source_id: 9PMK584KQVC2
+  brief_slug: canon-print
+  identity_source: https://www.microsoft.com/en-us/p/canon-print/9pmk584kqvc2
+  reviewed_utc: '2026-12-07T02:50:15Z'
+  scope_note: Canon PRINT is Canon Inkjet Smart Connect renamed. The Windows SmartConnect.exe
+    process and 34791E63.CanonInkjetSmartConnect_ Store package prefix are from separate
+    third-party observations; require both on an endpoint and verify package signer
+    before attribution.
+- source_type: windows
+  source_id: 9N1F85V9T8BN
+  brief_slug: windows-app
+  identity_source: https://www.microsoft.com/en-us/p/windows-app/9n1f85v9t8bn
+  reviewed_utc: '2026-12-07T02:50:15Z'
+  scope_note: Microsoft's Windows App Store package uses Windows365.exe under MicrosoftCorporationII.Windows365_.
+    Mac Windows App and the old Remote Desktop client have different package identities.
+- source_type: windows
+  source_id: 9NR5B8GVVM13
+  brief_slug: lenovo-commercial-vantage
+  identity_source: https://www.microsoft.com/de-at/p/lenovo-commercial-vantage/9nr5b8gvvm13
+  reviewed_utc: '2026-12-07T02:50:15Z'
+  scope_note: Commercial Vantage enterprise Store package E046963F.LenovoSettingsforEnterprise_
+    with CommercialVantage.exe; consumer Lenovo Vantage uses a distinct package.
+- source_type: windows
+  source_id: 9P6RC76MSMMJ
+  brief_slug: prime-video
+  identity_source: https://www.microsoft.com/en-us/p/prime-video-for-windows/9p6rc76msmmj
+  reviewed_utc: '2026-12-07T02:50:15Z'
+  scope_note: Windows Store Prime Video package AmazonVideo.PrimeVideo_ and PrimeVideo.exe
+    are directly observed together in historical installs; verify current package
+    version and signature. Mac app is separate.
+- source_type: macos
+  source_id: '1451544217'
+  brief_slug: adobe-lightroom-photo-editor
+  identity_source: https://apps.apple.com/us/app/adobe-lightroom-photo-editor/id1451544217
+  reviewed_utc: '2026-12-07T02:56:02Z'
+  scope_note: A third-party crash report for the exact Mac App Store item 1451544217
+    observes Adobe Lightroom under /Applications/Adobe Lightroom.app/Contents/MacOS/.
+    The observation is from version 5.0 (2021); verify current bundle and installed
+    version on a managed Mac. Lightroom Classic is excluded.
+- source_type: windows
+  source_id: 9PB2MZ1ZMB1S
+  brief_slug: itunes-windows
+  identity_source: https://www.microsoft.com/en-us/p/itunes/9pb2mz1zmb1s
+  reviewed_utc: '2026-12-07T02:56:02Z'
+  scope_note: An independent installation walkthrough links this exact Store ID and
+    observes iTunes.exe plus helpers in AppleInc.iTunes_12127.1.57051.0... under WindowsApps.
+    The package is versioned; direct Win32 iTunes uses a different directory.
+- source_type: windows
+  source_id: 9MV0B5HZVK9Z
+  brief_slug: xbox-pc-app
+  identity_source: https://www.microsoft.com/en-us/p/xbox/9mv0b5hzvk9z
+  reviewed_utc: '2026-12-07T02:56:02Z'
+  scope_note: The XBOX Store identity is the Microsoft.GamingApp PC launcher. User
+    diagnostics hosted by Microsoft observe XboxPcApp.exe and XboxPcAppCE.exe inside
+    versioned Microsoft.GamingApp_ packages in 2026. Game Bar, Gaming Services, console
+    apps, and games are separate products.
+- source_type: macos
+  source_id: '1317704208'
+  brief_slug: eduvpn-client
+  identity_source: https://apps.apple.com/cz/app/eduvpn-client/id1317704208
+  reviewed_utc: '2026-12-07T02:56:02Z'
+  scope_note: The exact Mac App Store item names SURF B.V. and eduVPN client. First-party
+    eduVPN support documents the native /Applications/eduVPN.app/Contents/MacOS/eduVPN
+    image and Network Extension bundle. Windows and Linux clients have separate package
+    footprints; a discovery-server DNS event is not installation proof.
+- source_type: macos
+  source_id: '6469021132'
+  brief_slug: pdfgear-pdf-editor-reader
+  identity_source: https://apps.apple.com/us/app/pdfgear-pdf-editor-reader/id6469021132
+  reviewed_utc: '2026-12-07T02:56:02Z'
+  scope_note: The exact Mac App Store item 6469021132 appears in an October 2024 crash
+    report with bundle com.pdfeditor.pdfeditormac, process PDFgear, and /Applications/PDFgear.app/Contents/MacOS/PDFgear.
+    This is historical version 2.9; verify current installed build. Windows is a separate
+    distribution.
+- source_type: windows
+  source_id: 9NF8H0H7WMLT
+  brief_slug: nvidia-control-panel
+  identity_source: https://www.microsoft.com/en-us/p/nvidia-control-panel/9nf8h0h7wmlt
+  reviewed_utc: '2026-12-07T02:50:35Z'
+  scope_note: NVIDIA links this Store ID from its DCH Control Panel guidance; the
+    reviewed AppX package contains nvcplui.exe under NVIDIACorp.NVIDIAControlPanel_.
+    Legacy driver-bundled Control Panel is a separate path, and driver CVEs are not
+    assigned to the Store UI.
+- source_type: windows
+  source_id: 9P1J8S7CCWWT
+  brief_slug: microsoft-clipchamp
+  identity_source: https://www.microsoft.com/en-us/p/microsoft-clipchamp/9p1j8s7ccwwt
+  reviewed_utc: '2026-12-07T02:50:35Z'
+  scope_note: The reviewed Windows crash report places Clipchamp.exe inside Clipchamp.Clipchamp_
+    Store MSIX. Mac and Linux access is through a browser and does not prove this
+    package is present.
+- source_type: windows
+  source_id: 9PNRBTZXMB4Z
+  brief_slug: python-3-13
+  identity_source: https://www.microsoft.com/en-us/p/python-313/9pnrbtzxmb4z
+  reviewed_utc: '2026-12-07T02:50:35Z'
+  scope_note: Python's Windows guide identifies the PSF Store package; Wazuh's exact
+    sample places python.exe in PythonSoftwareFoundation.Python.3.13_. The MSIX revision
+    differs from the interpreter version; conventional installers and Python Install
+    Manager are separate identities.
+- source_type: macos
+  source_id: '425424353'
+  brief_slug: the-unarchiver
+  identity_source: https://apps.apple.com/us/app/the-unarchiver/id425424353
+  reviewed_utc: '2026-12-07T02:50:35Z'
+  scope_note: A user-supplied crash report for a Mac App Store installation establishes
+    the The Unarchiver process and /Applications/The Unarchiver.app/Contents/MacOS/The
+    Unarchiver path. Corroborate current bundle ID, version, signature, and Store
+    receipt; the observation is from 2020.
+- source_type: windows
+  source_id: 9PFHDD62MXS1
+  brief_slug: apple-music
+  identity_source: https://www.microsoft.com/en-us/p/apple-music/9pfhdd62mxs1
+  reviewed_utc: '2026-12-07T02:50:35Z'
+  scope_note: The reviewed Windows firewall-rule diagnostic names AppleMusic.exe and
+    AMPLibraryAgent.exe in AppleInc.AppleMusicWin_. The Mac system Music client and
+    web player are separate access modes; the firewall rules do not prove actual execution
+    or connections.

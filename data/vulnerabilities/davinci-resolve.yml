@@ -1,0 +1,10 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Blackmagic%20DaVinci%20Resolve
+  scope_note: >-
+    No verified NVD CPE maps to the free DaVinci Resolve Mac App Store bundle.
+    Studio, direct-download builds, and other Blackmagic products remain separate.
+cves: []
+checked_utc: '2026-12-07T02:49:19Z'
+window_start_utc: '2026-06-07'

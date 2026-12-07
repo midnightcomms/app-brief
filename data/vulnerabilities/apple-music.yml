@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Apple+Music
+  scope_note: Historical apple:music entries have platform-specific scope, including Android; no exact mapping was verified for the AppleInc.AppleMusicWin Store app or current built-in Mac Music client.
+checked_utc: '2026-12-07T02:50:35Z'
+window_start_utc: '2026-06-07'
+cves: []

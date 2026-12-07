@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=eduVPN%20client
+  scope_note: No product-specific NVD CPE was established for the SURF macOS eduVPN client. eduVPN servers, underlying OpenVPN or WireGuard components, and mobile clients are distinct vulnerability scopes.
+cves: []
+checked_utc: '2026-12-05T23:04:51Z'
+window_start_utc: '2026-06-05'

@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Minecraft%20Education
+  scope_note: >-
+    No exact NVD CPE was verified for the Minecraft Education Store package.
+    Minecraft Java Edition and consumer Bedrock Edition identities are different
+    products and must not be inherited by this education client.
+cves: []

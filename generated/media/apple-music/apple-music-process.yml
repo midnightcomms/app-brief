@@ -1,0 +1,26 @@
+title: Apple Music Application Process Presence
+id: f2c72cbc-b096-5f00-bce3-50d64e027bdf
+description: Finds Windows processes associated with Apple Music for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://support.apple.com/guide/music-web/welcome/web
+- https://www.bleepingcomputer.com/forums/t/816936/one-friend-has-unknown-rootkit-infection/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \AppleMusic.exe
+    - \AMPLibraryAgent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\AppleInc.AppleMusicWin_
+  condition: selection_name and selection_path

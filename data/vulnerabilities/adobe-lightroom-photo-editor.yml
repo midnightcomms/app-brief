@@ -1,0 +1,9 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:adobe:lightroom:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Adobe%20Lightroom
+  scope_note: Generic Adobe Lightroom CPE applies to the Lightroom Desktop product family. Exclude the separate Lightroom Classic edition CPE and its August 2026 advisories when assessing this Mac App Store product.
+cves: []
+checked_utc: '2026-12-05T23:04:51Z'
+window_start_utc: '2026-06-05'

@@ -1,0 +1,28 @@
+title: Xbox PC app Process Network Activity
+id: c544014a-f531-545b-be2f-e87d363c2b30
+description: Finds network connections by Windows processes associated with Xbox PC
+  app; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://learn.microsoft.com/en-us/answers/questions/5882786/xbox-app-is-stuck-on-launching-xbox-and-then-after
+- https://learn.microsoft.com/en-us/answers/questions/5926690/xbox-app-for-pc-not-launching-application-error
+- https://learn.microsoft.com/windows/privacy/windows-11-endpoints-non-enterprise-editions
+- https://www.geekstogo.com/forum/topic/377467-ive-been-hacked-solved/page-1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \XboxPcApp.exe
+    - \XboxPcAppCE.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Microsoft.GamingApp_
+  condition: selection_name and selection_path

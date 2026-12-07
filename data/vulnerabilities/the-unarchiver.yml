@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=The+Unarchiver
+  scope_note: Historical CVE-2023-46270 names MacPaw The Unarchiver before 4.3.6, but no current exact CPE family was verified for the Mac App Store package.
+checked_utc: '2026-12-07T02:50:35Z'
+window_start_utc: '2026-06-07'
+cves: []

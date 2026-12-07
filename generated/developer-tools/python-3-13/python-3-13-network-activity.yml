@@ -1,0 +1,26 @@
+title: Python 3.13 Process Network Activity
+id: 3c5b437f-fc64-5f7d-a860-0b78464bb8bc
+description: Finds network connections by Windows processes associated with Python
+  3.13; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/wazuh/wazuh/issues/37440
+- https://pip.pypa.io/en/stable/cli/pip_install/
+- https://trustedsec.com/blog/operating-inside-the-interpreted-offensive-python
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \python.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_
+  condition: selection_name and selection_path

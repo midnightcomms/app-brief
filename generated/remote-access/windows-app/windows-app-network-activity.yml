@@ -1,0 +1,24 @@
+title: Windows App Process Network Activity
+id: 9121659d-8330-5632-b44f-4ecce70f088f
+description: Finds network connections by Windows processes associated with Windows
+  App; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://techcommunity.microsoft.com/blog/Windows-ITPro-blog/connect-to-cloud-pcs-from-windows-10-kiosks-using-windows-app/4274384
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Windows365.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\MicrosoftCorporationII.Windows365_
+  condition: selection_name and selection_path

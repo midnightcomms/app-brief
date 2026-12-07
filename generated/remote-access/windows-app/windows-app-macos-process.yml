@@ -1,0 +1,21 @@
+title: Windows App macOS Process Presence
+id: a856d826-788d-5695-bbec-9af393c4f639
+description: Finds macOS processes associated with Windows App; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://learn.microsoft.com/en-us/windows-app/cli-macos
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Windows App
+  condition: selection

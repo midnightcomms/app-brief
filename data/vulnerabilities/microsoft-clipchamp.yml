@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft+Clipchamp
+  scope_note: No exact NVD CPE was verified for the Clipchamp.Clipchamp Windows Store app; Microsoft 365, Edge WebView2, OneDrive, and Windows CVEs have separate product scope.
+checked_utc: '2026-12-07T02:50:35Z'
+window_start_utc: '2026-06-07'
+cves: []

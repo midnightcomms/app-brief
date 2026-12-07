@@ -1,0 +1,7 @@
+// Application: Microsoft OneNote
+// Category: productivity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Microsoft OneNote") and (FolderPath startswith "/Applications/Microsoft OneNote.app/Contents/MacOS/Microsoft OneNote")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

@@ -1,0 +1,25 @@
+title: Canon PRINT Application Process Presence
+id: cd58a56f-f328-557f-8cbc-afb09e63b1f6
+description: Finds Windows processes associated with Canon PRINT for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.bleepingcomputer.com/forums/t/814017/possible-adware-or-hijacked-browser/
+- https://www.glarysoft.com/startups/driverboosterskipuac/driverboosterexe/621992
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SmartConnect.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\34791E63.CanonInkjetSmartConnect_
+  condition: selection_name and selection_path

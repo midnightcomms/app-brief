@@ -1,0 +1,21 @@
+title: DaVinci Resolve macOS Process Presence
+id: 153f3f68-b2c1-5084-94f6-4a0b8df38a54
+description: Finds macOS processes associated with DaVinci Resolve; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/Z1xus/resolvestudio-patcher/blob/main/examples/manual.rs
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Resolve
+  condition: selection

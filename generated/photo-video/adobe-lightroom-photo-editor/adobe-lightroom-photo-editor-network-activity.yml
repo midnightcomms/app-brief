@@ -1,0 +1,25 @@
+title: 'Adobe Lightroom: Photo Editor Process Network Activity'
+id: c4859072-f197-561e-9416-6b49a7ae96d6
+description: 'Finds network connections by Windows processes associated with Adobe
+  Lightroom: Photo Editor; review destinations and signer before attribution.'
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://community.adobe.com/questions-680/lr-5-5-not-opening-on-win-10-924754
+- https://helpx.adobe.com/business/enterprise/manage-services/configure-services/network-endpoints.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Lightroom.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Adobe\Adobe Lightroom CC\
+  condition: selection_name and selection_path

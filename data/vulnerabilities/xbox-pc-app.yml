@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft%20GamingApp
+  scope_note: No product-specific NVD CPE for the Microsoft.GamingApp Windows Store package was established. Xbox console, Xbox Live, Gaming Services, and Xbox Game Bar are separate products or services.
+cves: []
+checked_utc: '2026-12-05T23:04:51Z'
+window_start_utc: '2026-06-05'

@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Amazon%20Prime%20Video%20Windows
+  scope_note: >-
+    No exact CPE was verified for the AmazonVideo.PrimeVideo Microsoft Store
+    package. Fire TV, web, Android, and Amazon service issues are separate
+    scopes and must not be counted as Windows client CVEs.
+cves: []

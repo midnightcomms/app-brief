@@ -1,0 +1,21 @@
+title: Collabora Office Desktop Application Process Presence
+id: 4dfc664b-f584-54de-8590-2ddbcb5e53dd
+description: Finds Windows processes associated with Collabora Office Desktop for
+  application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/CollaboraOnline/online.mirror/blob/main/windows/coda/README.md
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Collabora Office.exe
+  condition: selection

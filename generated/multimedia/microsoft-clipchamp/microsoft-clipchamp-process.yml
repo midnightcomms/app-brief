@@ -1,0 +1,25 @@
+title: Microsoft Clipchamp Application Process Presence
+id: 02534a2f-1066-565e-acbf-d14830282696
+description: Finds Windows processes associated with Microsoft Clipchamp for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://learn.microsoft.com/en-us/answers/questions/5336185/clipchamp-will-not-launch-repair-reset-to-no-luck
+- https://support.microsoft.com/en-au/clipchamp/how-to-edit-a-video-in-clipchamp
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Clipchamp.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Clipchamp.Clipchamp_
+  condition: selection_name and selection_path

@@ -1,0 +1,23 @@
+title: Minecraft Education DNS Presence
+id: 5f9ffd16-e108-5a97-ab5a-3c70b4bbbc56
+description: Finds DNS lookups for documented Minecraft Education destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://edusupport.minecraft.net/hc/en-us/articles/360047118992-FAQ-IT-Admin-Guide
+- https://edusupport.minecraft.net/hc/en-us/community/posts/32326658692116-Minecraft-Education-is-crashing-on-multiple-users-devices
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - login.minecrafteduservices.com
+    - discovery.minecrafteduservices.com
+  condition: selection_exact
