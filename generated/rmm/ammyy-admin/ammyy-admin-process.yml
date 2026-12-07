@@ -1,0 +1,23 @@
+title: Ammyy Admin Application Process Presence
+id: efafc100-93d9-5314-92d1-9d56d4eb90b4
+description: Finds Windows processes associated with Ammyy Admin for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/ammyy-admin/
+- https://www.ammyy.com/en/admin_faq.html
+- https://www.ammyy.com/en/downloads.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \AMMYY_Admin.exe
+  condition: selection

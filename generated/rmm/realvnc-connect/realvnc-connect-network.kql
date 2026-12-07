@@ -1,0 +1,9 @@
+// Application: RealVNC Connect (Server)
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("vncserver.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\RealVNC\\VNC Server\\vncserver.exe")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where RemoteHost endswith ".services.vnc.com"
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

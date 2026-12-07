@@ -1,0 +1,22 @@
+title: OpenUEM Process Network Activity
+id: e407614e-9a57-511d-9ad6-2862e7e9c4c4
+description: Finds network connections by Windows processes associated with OpenUEM;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/open-uem/openuem-agent
+- https://openuem.eu/docs/Installation/Agent/windows/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \openuem-agent.exe
+  condition: selection

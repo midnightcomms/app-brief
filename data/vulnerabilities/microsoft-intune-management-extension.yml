@@ -1,0 +1,12 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:microsoft:intune_management_extension:-:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Intune%20Management%20Extension
+  scope_note: NVD has an exact Intune Management Extension product CPE. Historical 2021 CVEs are version-scoped
+    and do not establish a current Windows agent vulnerability.
+cves: []
+checked_utc: '2026-12-07T16:57:56Z'
+window_start_utc: '2026-06-07'
+count_status: unknown
+count_note: The product-scoped NVD CVE API request returned HTTP 404 during this review, so the complete six-month count was not verified.

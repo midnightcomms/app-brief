@@ -1,0 +1,21 @@
+title: Reins Linux Process Presence
+id: d6199b58-9524-5ed8-b5d9-261830465ac4
+description: Finds Linux processes associated with Reins; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/V-T-V/reins/blob/main/deploy/reins-agent-linux.service
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /reins-agent
+  condition: selection

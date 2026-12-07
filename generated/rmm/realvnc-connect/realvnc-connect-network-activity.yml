@@ -1,0 +1,26 @@
+title: RealVNC Connect (Server) Process Network Activity
+id: 30919a7a-30fa-59ef-af37-f11250265e0a
+description: Finds network connections by Windows processes associated with RealVNC
+  Connect (Server); review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://help.realvnc.com/hc/en-us/articles/360002253158-Network-Access-Requirements
+- https://help.realvnc.com/hc/en-us/articles/360002253218-Starting-and-Stopping-RealVNC-Connect
+- https://help.realvnc.com/hc/en-us/articles/360003301217-Using-RealVNC-Connect-to-control-a-Windows-user-s-Remote-Desktop-RDP-session
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \vncserver.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\RealVNC\VNC Server\vncserver.exe
+  condition: selection_name and selection_path

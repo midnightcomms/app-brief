@@ -1,0 +1,22 @@
+title: ManageEngine Remote Access Plus Process Network Activity
+id: 23ed073c-dd54-54c5-b8fe-4f57c436d3a8
+description: Finds network connections by Windows processes associated with ManageEngine
+  Remote Access Plus; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.manageengine.com/remote-desktop-management/help/agent-installation.html
+- https://www.manageengine.com/remote-desktop-management/help/device-onboarding/agent-installation.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \DCAgent.exe
+  condition: selection

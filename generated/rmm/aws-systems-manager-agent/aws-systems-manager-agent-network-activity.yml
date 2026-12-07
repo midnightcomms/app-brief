@@ -1,0 +1,26 @@
+title: AWS Systems Manager Agent Process Network Activity
+id: d5622313-2c27-5953-a5bf-ef055d73529a
+description: Finds network connections by Windows processes associated with AWS Systems
+  Manager Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent-technical-details.html
+- https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-setting-up-messageAPIs.html
+- https://docs.aws.amazon.com/systems-manager/latest/userguide/troubleshooting-ssm-agent.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \amazon-ssm-agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Amazon\SSM\amazon-ssm-agent.exe
+  condition: selection_name and selection_path

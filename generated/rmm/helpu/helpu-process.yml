@@ -1,0 +1,21 @@
+title: HelpU Remote Support Application Process Presence
+id: bf40ea46-a034-58fe-82d1-90376def14c6
+description: Finds Windows processes associated with HelpU Remote Support for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/helpu/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \HelpuManager.exe
+  condition: selection

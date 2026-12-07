@@ -1,0 +1,10 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Jamf%20Pro
+  scope_note: Historical Jamf Pro server CPEs exist, but an exact CPE for the current managed-Mac framework
+    was not confirmed. Do not use server CPE counts as endpoint-agent CVE counts.
+cves: []
+checked_utc: '2026-12-07T17:06:33Z'
+window_start_utc: '2026-06-07'
+cve_basis: cpe

@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Devolutions%20Gateway
+  scope_note: No exact Devolutions Gateway application CPE was confirmed during this rate-limited review;
+    product-family names are insufficient.
+cves: []
+checked_utc: '2026-12-07T16:59:00Z'
+window_start_utc: '2026-06-07'

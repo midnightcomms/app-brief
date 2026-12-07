@@ -1,0 +1,21 @@
+title: RealVNC Connect (Server) Linux Process Presence
+id: 17a9e67e-1261-5f56-8ff1-935725db5428
+description: Finds Linux processes associated with RealVNC Connect (Server); corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://help.realvnc.com/hc/en-us/articles/360002251417-RealVNC-Connect-Programs-Linux
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /vncserver-x11-serviced
+  condition: selection

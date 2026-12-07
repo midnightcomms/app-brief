@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Ericom%20Connect
+  scope_note: No exact Ericom Connect application CPE was confirmed during this review; historical package
+    names and AccessNow are distinct scopes.
+cves: []
+checked_utc: '2026-12-07T16:57:29Z'
+window_start_utc: '2026-06-07'

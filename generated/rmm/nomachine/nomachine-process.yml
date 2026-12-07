@@ -1,0 +1,21 @@
+title: NoMachine Application Process Presence
+id: b1fcf884-2b1e-5a71-8f09-b99300fd7f40
+description: Finds Windows processes associated with NoMachine for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://kb.nomachine.com/DT07X00328?s=authentication
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \nxserver.exe
+  condition: selection

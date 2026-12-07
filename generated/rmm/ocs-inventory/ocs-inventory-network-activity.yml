@@ -1,0 +1,22 @@
+title: OCS Inventory NG Process Network Activity
+id: 55601bb9-c770-53d4-84a8-297f467532d1
+description: Finds network connections by Windows processes associated with OCS Inventory
+  NG; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://wiki.ocsinventory-ng.org/03.Basic-documentation/Setting-up-the-Windows-Agent-2.x-on-client-computers/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \OcsService.exe
+    - \OCSInventory.exe
+  condition: selection

@@ -1,0 +1,21 @@
+title: OpenFrame Agent Process Network Activity
+id: b98900fc-ac9f-501e-9f5c-edc8eef24bf8
+description: Finds network connections by Windows processes associated with OpenFrame
+  Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://hub.openframe.ai/onboarding-guides/install-the-openframe-agent-on-windows
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \openframe-client.exe
+  condition: selection

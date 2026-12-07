@@ -1,0 +1,26 @@
+title: Rocket Remote Desktop Application Path Presence
+id: e74e3fff-607e-5cb6-bb84-e6965b3f6f2f
+description: Finds Rocket Remote Desktop process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://forum.visionapp.com/showthread.php?tid=13795
+- https://lolrmm.io/tools/rocket-remote-desktop/
+- https://www.rocketsoftware.com/en-us/products/remote-desktop
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \RDConsole.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Rocket Remote Desktop 2026\RDConsole.exe
+  condition: selection_name and selection_path

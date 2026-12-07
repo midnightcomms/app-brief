@@ -1,0 +1,22 @@
+title: Devolutions Agent Process Network Activity
+id: fb9d9996-6603-5ae7-b3f0-5f415952a205
+description: Finds network connections by Windows processes associated with Devolutions
+  Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://devolutions.net/agent/
+- https://github.com/Devolutions/UniGetUI/issues/5273
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \DevolutionsAgent.exe
+  condition: selection

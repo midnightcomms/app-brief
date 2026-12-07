@@ -1,0 +1,21 @@
+title: RemotePulse Application Process Presence
+id: 23ad1325-7425-5ab2-8069-98725a706b89
+description: Finds Windows processes associated with RemotePulse for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/magicsword-io/LOLRMM/issues/226
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \InstallCore.exe
+  condition: selection

@@ -1,0 +1,10 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Medulla%20RMM
+  scope_note: No exact Medulla RMM agent CPE was confirmed in this review; do not confuse this French
+    product with similarly named unrelated software.
+cves: []
+checked_utc: '2026-12-07T17:01:50Z'
+window_start_utc: '2026-06-07'
+cve_basis: cpe

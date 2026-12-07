@@ -1,0 +1,7 @@
+// Application: Rocket Remote Desktop
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("RDConsole.exe") and (FolderPath startswith "C:\\Program Files\\Rocket Remote Desktop 2026\\RDConsole.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

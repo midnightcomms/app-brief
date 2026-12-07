@@ -1,0 +1,7 @@
+// Application: Devolutions Agent
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("DevolutionsAgent.exe") and (FolderPath startswith "C:\\Program Files\\Devolutions\\Agent\\DevolutionsAgent.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

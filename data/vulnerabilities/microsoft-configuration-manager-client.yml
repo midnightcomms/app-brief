@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft%20Configuration%20Manager%20Client
+  scope_note: No exact current SMS Agent Host client CPE was verified. Configuration Manager site and console CPEs must not be assigned to this endpoint client without a scoped match.
+cves: []
+checked_utc: '2026-12-07T17:05:00Z'
+window_start_utc: '2026-06-07'

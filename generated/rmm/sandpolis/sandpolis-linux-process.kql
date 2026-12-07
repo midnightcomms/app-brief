@@ -1,0 +1,7 @@
+// Application: Sandpolis
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where (FileName =~ "sandpolis" and ProcessCommandLine contains "/opt/sandpolis/sandpolis")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

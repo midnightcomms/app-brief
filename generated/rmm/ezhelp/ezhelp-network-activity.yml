@@ -1,0 +1,22 @@
+title: ezHelp Process Network Activity
+id: fdfc4e93-1733-5e2f-9553-a8d8a5247b38
+description: Finds network connections by Windows processes associated with ezHelp;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/ezhelp/
+- https://www.ezhelp.co.kr/www/customer/faq
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ezhelpclient.exe
+  condition: selection

@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Seetrol%20MY
+  scope_note: An exact product CPE mapping was not established during this review. The NVD API was inaccessible
+    from this environment; this is not a claim that no product CVEs exist.
+cves: []
+checked_utc: '2026-12-07T17:02:37Z'
+window_start_utc: '2026-06-07'

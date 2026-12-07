@@ -1,0 +1,21 @@
+title: Pandora RC (eHorus) macOS Process Presence
+id: 3bc69e37-91a0-57e0-ad56-235b7db7e92c
+description: Finds macOS processes associated with Pandora RC (eHorus); corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://pandorafms.com/manual/%21current/en/documentation/09_pandora_rc/02_pandora_rc_installation
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /pandorarc_agent
+  condition: selection

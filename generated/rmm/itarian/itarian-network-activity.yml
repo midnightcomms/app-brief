@@ -1,0 +1,22 @@
+title: ITarian Process Network Activity
+id: e9ff7ccc-7203-5750-a6ec-a6d252cd8cc6
+description: Finds network connections by Windows processes associated with ITarian;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/itarian/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ITSMAgent.exe
+    - \RmmService.exe
+  condition: selection

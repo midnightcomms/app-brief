@@ -1,0 +1,27 @@
+title: Microsoft Intune Management Extension Process Network Activity
+id: 1ffbb983-4bf4-5262-9276-6cb1862c96b0
+description: Finds network connections by Windows processes associated with Microsoft
+  Intune Management Extension; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://learn.microsoft.com/en-us/intune/device-management/tools/management-extension-windows
+- https://learn.microsoft.com/en-us/intune/fundamentals/endpoints
+- https://www.prajwaldesai.com/microsoft-intune-management-extension-logs/
+- https://www.techtarget.com/news/Using-the-Intune-management-extension-for-PowerShell-scripts/848123/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Microsoft.Management.Services.IntuneWindowsAgent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Microsoft Intune Management Extension\Microsoft.Management.Services.IntuneWindowsAgent.exe
+  condition: selection_name and selection_path

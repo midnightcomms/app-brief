@@ -1,0 +1,14 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:nomachine:nomachine:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=NoMachine
+  scope_note: NoMachine application family CPE; edition and affected version must
+    be checked for each CVE.
+cves: []
+checked_utc: '2026-12-07T17:08:56Z'
+window_start_utc: '2026-06-07'
+count_status: unknown
+count_note: The NVD CVE API could not be retrieved reliably for a complete six-month
+  family count. Vendor and CNA reports linked below confirm material issues; zero
+  is not asserted.

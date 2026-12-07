@@ -1,0 +1,21 @@
+title: AWS Systems Manager Agent macOS Process Presence
+id: 678e6cdc-6655-53a1-bc4f-d2663819c28d
+description: Finds macOS processes associated with AWS Systems Manager Agent; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent-logs.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /amazon-ssm-agent
+  condition: selection

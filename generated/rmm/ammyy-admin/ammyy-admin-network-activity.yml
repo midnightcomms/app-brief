@@ -1,0 +1,23 @@
+title: Ammyy Admin Process Network Activity
+id: 58b5c718-4ebe-59c8-b95f-073b0df70ec8
+description: Finds network connections by Windows processes associated with Ammyy
+  Admin; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/ammyy-admin/
+- https://www.ammyy.com/en/admin_faq.html
+- https://www.ammyy.com/en/downloads.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \AMMYY_Admin.exe
+  condition: selection

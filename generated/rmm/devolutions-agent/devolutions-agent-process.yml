@@ -1,0 +1,22 @@
+title: Devolutions Agent Application Process Presence
+id: 4c589203-f64f-5964-ba88-3f38dd1a52ce
+description: Finds Windows processes associated with Devolutions Agent for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://devolutions.net/agent/
+- https://github.com/Devolutions/UniGetUI/issues/5273
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \DevolutionsAgent.exe
+  condition: selection

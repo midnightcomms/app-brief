@@ -1,0 +1,21 @@
+title: OptiTune Process Network Activity
+id: c34008ef-8a6e-5faa-a028-1a9d6485a526
+description: Finds network connections by Windows processes associated with OptiTune;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/optitune/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \OTService.exe
+  condition: selection

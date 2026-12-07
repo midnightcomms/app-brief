@@ -1,0 +1,7 @@
+// Application: Medulla RMM
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("medulla.exe") and (FolderPath startswith "C:\\Program Files\\Medulla\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

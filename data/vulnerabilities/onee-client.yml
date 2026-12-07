@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=1E%20Client
+  scope_note: No exact current NVD CPE for this 1E Client/TeamViewer DEX endpoint
+    package was established; older 1E and other TeamViewer product CPEs are excluded.
+cves: []
+checked_utc: '2026-12-07T17:08:56Z'
+window_start_utc: '2026-06-07'

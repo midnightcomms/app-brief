@@ -1,0 +1,27 @@
+title: Ivanti Automation (RES Automation Manager) Application Path Presence
+id: d39a8560-0311-59ba-bb25-8fdf5efadd45
+description: Finds Ivanti Automation (RES Automation Manager) process images in documented
+  installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://help.ivanti.com/res/help/en_us/ia/2026/admin/content/46012.htm
+- https://lolrmm.io/tools/res-automation-manager/
+- https://www.ivanti.com/products/automation
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Ivanti\Automation\Agent\agent.exe
+    - C:\Program Files (x86)\Ivanti\Automation Manager\Agent\agent.exe
+  condition: selection_name and selection_path

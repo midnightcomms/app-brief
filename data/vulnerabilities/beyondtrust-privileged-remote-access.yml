@@ -1,0 +1,38 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:beyondtrust:privileged_remote_access:23.2.1:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=BeyondTrust%20Privileged%20Remote%20Access
+  scope_note: The NVD identifier names PRA version 23.2.1 and is not a universal current-version mapping.
+    The CVEs below are separately confirmed by the publisher for PRA through 25.3.2 and concern appliance/server
+    components, not the Jump Client.
+cves:
+- id: CVE-2026-40138
+  published_utc: '2026-07-06'
+  summary: Pre-authentication authentication-validation flaw may bypass appliance access controls under
+    a specific configuration; PRA 25.3.2 and earlier.
+  score: 9.2
+  score_version: '4.0'
+  severity: Critical
+  evidence_url: https://www.beyondtrust.com/trust-center/security-advisories/bt26-03
+  scope_note: PRA appliance/server, not Jump Client.
+- id: CVE-2026-40140
+  published_utc: '2026-07-06'
+  summary: Unauthenticated network input can cause PRA appliance denial of service; PRA 25.3.2 and earlier.
+  score: 8.7
+  score_version: '4.0'
+  severity: High
+  evidence_url: https://www.beyondtrust.com/trust-center/security-advisories/bt26-03
+  scope_note: PRA appliance/server, not Jump Client.
+- id: CVE-2026-40141
+  published_utc: '2026-07-06'
+  summary: Authenticated web-component input handling may expose unintended data or resources under specific
+    permissions; PRA 25.3.2 and earlier.
+  score: 8.5
+  score_version: '4.0'
+  severity: High
+  evidence_url: https://www.beyondtrust.com/trust-center/security-advisories/bt26-03
+  scope_note: PRA appliance/server, not Jump Client.
+checked_utc: '2026-12-07T17:00:34Z'
+window_start_utc: '2026-06-07'
+cve_basis: vendor-advisory

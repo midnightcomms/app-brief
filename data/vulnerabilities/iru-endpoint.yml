@@ -1,0 +1,10 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Iru%20Endpoint%20Kandji%20Agent
+  scope_note: No exact current Iru Endpoint agent CPE was confirmed; legacy Kandji names and Mac/Windows
+    agent builds must be matched by version before counting CVEs.
+cves: []
+checked_utc: '2026-12-07T17:06:33Z'
+window_start_utc: '2026-06-07'
+cve_basis: cpe

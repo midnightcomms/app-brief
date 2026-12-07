@@ -1,0 +1,21 @@
+title: AWS Systems Manager Agent Linux Process Presence
+id: 67aa5946-7db9-5841-82fe-a0ea00936f33
+description: Finds Linux processes associated with AWS Systems Manager Agent; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-troubleshooting.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /amazon-ssm-agent
+  condition: selection

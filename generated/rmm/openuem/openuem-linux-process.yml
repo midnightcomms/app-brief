@@ -1,0 +1,21 @@
+title: OpenUEM Linux Process Presence
+id: ae7acc2d-4044-5675-9b09-f0d6da144411
+description: Finds Linux processes associated with OpenUEM; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://openuem.eu/docs/Installation/Agent/linux/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /openuem-agent
+  condition: selection

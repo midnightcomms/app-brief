@@ -1,0 +1,21 @@
+title: 1E Client macOS Process Presence
+id: 024e23d6-6cd1-50ae-8cc1-31dd2773d280
+description: Finds macOS processes associated with 1E Client; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.1e.com/en/Content/client/installation/deploying-1e-client-on-macos-mt.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /1E.Client
+  condition: selection

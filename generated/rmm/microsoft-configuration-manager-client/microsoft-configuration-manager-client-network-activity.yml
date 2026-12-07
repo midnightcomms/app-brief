@@ -1,0 +1,26 @@
+title: Microsoft Configuration Manager Client Process Network Activity
+id: 38003b12-9d1e-571c-87a5-7f9455c63537
+description: Finds network connections by Windows processes associated with Microsoft
+  Configuration Manager Client; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://learn.microsoft.com/en-us/intune/configmgr/core/clients/manage/manage-clients
+- https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/endpoint-protection/recommended-antivirus-exclusions
+- https://learn.microsoft.com/es-es/troubleshoot/windows-server/support-tools/scripts-list-running-wmi-providers
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \CcmExec.exe
+  selection_path:
+    Image|startswith:
+    - C:\Windows\CCM\CcmExec.exe
+  condition: selection_name and selection_path

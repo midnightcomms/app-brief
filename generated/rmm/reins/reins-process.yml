@@ -1,0 +1,24 @@
+title: Reins Application Process Presence
+id: bc187ff0-82ed-5746-b04d-5c3cec44ef9f
+description: Finds Windows processes associated with Reins for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/V-T-V/reins/blob/main/scripts/deploy-agent-windows.ps1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \reins-agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\reins\reins-agent.exe
+  condition: selection_name and selection_path

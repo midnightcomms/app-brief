@@ -1,0 +1,24 @@
+title: Devolutions Agent Application Path Presence
+id: 9f1f0b5f-1ba8-5e6a-afe3-6d09e63f1ff5
+description: Finds Devolutions Agent process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://devolutions.net/agent/
+- https://github.com/Devolutions/UniGetUI/issues/5273
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \DevolutionsAgent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Devolutions\Agent\DevolutionsAgent.exe
+  condition: selection_name and selection_path

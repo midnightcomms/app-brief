@@ -1,0 +1,21 @@
+title: Sandpolis Linux Process Presence
+id: a7b9cb19-8b89-5dcc-85c4-9105bacb6d0a
+description: Finds Linux processes associated with Sandpolis; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/cilki/sandpolis/blob/master/sandpolis-agent/src/deploy/systemd.rs
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /sandpolis
+    CommandLine|contains: /opt/sandpolis/sandpolis
+  condition: selection_guarded_1

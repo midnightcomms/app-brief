@@ -1,0 +1,22 @@
+title: Royal Server Process Network Activity
+id: 6e3ac75d-52c2-5224-ae13-d94e6abfd171
+description: Finds network connections by Windows processes associated with Royal
+  Server; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.royalapps.com/r2023/royalserver/advanced/command-line.html
+- https://royalapps.com/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \RoyalServer.exe
+  condition: selection

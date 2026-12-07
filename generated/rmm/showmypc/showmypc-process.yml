@@ -1,0 +1,22 @@
+title: ShowMyPC Application Process Presence
+id: 2f8257ca-c411-5812-a301-47ecea42004a
+description: Finds Windows processes associated with ShowMyPC for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/showmypc/
+- https://showmypc.com/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \showmypc.exe
+  condition: selection

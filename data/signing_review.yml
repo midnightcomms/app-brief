@@ -1,4 +1,4 @@
-reviewed_utc: '2026-12-07T13:53:48Z'
+reviewed_utc: '2026-12-07T17:09:26Z'
 products:
   adot:
     status: not-applicable
@@ -2085,8 +2085,7 @@ products:
     scope: Current Dameware remote-host Agent signer not verified.
   beyondtrust-remote-support:
     status: not-established
-    scope: macOS Team ID B65TM49E24 verified by vendor
-    but current Windows leaf signer not verified.: null
+    scope: macOS Team ID B65TM49E24 verified by vendor; current Windows leaf signer not verified.
   aeroadmin:
     status: signer-observed
     signers:
@@ -2097,3 +2096,237 @@ products:
   addigy-agent:
     status: not-established
     scope: Current Addigy Agent macOS leaf certificate and Team ID not verified.
+  ammyy-admin:
+    status: not-established
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
+      identity is not a signing observation.
+    reviewed_utc: '2026-12-07T17:07:25Z'
+  ericom-connect:
+    status: not-established
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
+      identity is not a signing observation.
+    reviewed_utc: '2026-12-07T17:07:25Z'
+  ezhelp:
+    status: not-established
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
+      identity is not a signing observation.
+    reviewed_utc: '2026-12-07T17:07:25Z'
+  endar:
+    status: not-established
+    scope: Reviewed agent release is Linux ELF; no package signature or provenance attestation verified.
+    reviewed_utc: '2026-12-07T17:07:25Z'
+  devolutions-remote-desktop-manager:
+    status: not-established
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
+      identity is not a signing observation.
+    reviewed_utc: '2026-12-07T17:07:25Z'
+  devolutions-gateway:
+    status: not-established
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
+      identity is not a signing observation.
+    reviewed_utc: '2026-12-07T17:07:25Z'
+  apache-guacamole:
+    status: not-established
+    scope: Java WAR/server package; a current code-signing identity or artifact attestation was not independently
+      verified.
+    reviewed_utc: '2026-12-07T17:07:25Z'
+  beyondtrust-privileged-remote-access:
+    status: not-established
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
+      identity is not a signing observation.
+    reviewed_utc: '2026-12-07T17:07:25Z'
+  medulla:
+    status: not-established
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
+      identity is not a signing observation.
+    reviewed_utc: '2026-12-07T17:07:25Z'
+  devolutions-agent:
+    status: not-established
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
+      identity is not a signing observation.
+    reviewed_utc: '2026-12-07T17:07:25Z'
+  jamf-pro:
+    status: not-established
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
+      identity is not a signing observation.
+    reviewed_utc: '2026-12-07T17:07:25Z'
+  iru-endpoint:
+    status: not-established
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
+      identity is not a signing observation.
+    reviewed_utc: '2026-12-07T17:07:25Z'
+  instant-housecall:
+    status: not-established
+    scope: Historical LOLRMM signer data are mixed across components; current endpoint certificate not established.
+  optitune:
+    status: not-established
+    scope: No product-scoped signed endpoint sample was verified.
+  ocs-inventory:
+    status: not-established
+    scope: No product-scoped signed endpoint sample was verified.
+  openuem:
+    status: not-established
+    scope: No product-scoped signed endpoint sample was verified.
+  opendesk-rmm-agent:
+    status: signer-observed
+    signers:
+    - name: Next Core TI Ltda
+      source: https://lolrmm.io/tools/opendesk-rmm-agent/
+      source_party: third-party
+      scope: Reviewed Windows v2.10.24 release-matching PE sample.
+  opsbridge-agent:
+    status: signer-observed
+    signers:
+    - name: OpsBridge LLC
+      source: https://lolrmm.io/tools/opsbridge-agent/
+      source_party: third-party
+      scope: Reviewed Windows OpsBridge agent and MSI samples.
+  nexus-rmm-scogo:
+    status: not-established
+    scope: No product-scoped signed endpoint sample was verified.
+  itarian:
+    status: signer-observed
+    signers:
+    - name: ITarian LLC
+      source: https://lolrmm.io/tools/itarian/
+      source_party: third-party
+      scope: Historical reviewed Windows ITarian sample; verify current agent release.
+  minexus:
+    status: not-established
+    scope: No product-scoped signed endpoint sample was verified.
+  helpu:
+    status: signer-observed
+    signers:
+    - name: helpU Inc.
+      source: https://lolrmm.io/tools/helpu/
+      source_party: third-party
+      scope: One reviewed Windows sample; current release certificate not established.
+  openrmm:
+    status: not-established
+    scope: No product-scoped signed endpoint sample was verified.
+  nomachine:
+    status: signer-observed
+    signers:
+    - name: NoMachine S.à r.l.
+      source: https://kb.nomachine.com/AR11X01397
+      source_party: first-party
+      scope: Legitimate Windows Personal Edition installer described in November 2026 incident report.
+  manageengine-remote-access-plus:
+    status: not-established
+    scope: No current product-scoped Remote Access Plus agent signing sample verified; package family is shared.
+  openframe-agent:
+    status: not-established
+    scope: No product-scoped signed endpoint sample was verified.
+  roamrmm:
+    status: not-established
+    scope: No product-scoped signed endpoint sample was verified.
+  rmmzit:
+    status: not-established
+    scope: No product-scoped signed endpoint sample was verified.
+  hcl-bigfix-client:
+    status: signer-observed
+    signers:
+    - name: HCL Technologies Limited
+      source: https://softwaretested.com/file-library/file/besclient.exe-hcl-technologies-limited/
+      source_party: third-party
+      scope: Historical Windows BESClient.exe version 9.5.17.94 sample only; current 11.x signing certificate unverified
+  onee-client:
+    status: signer-observed
+    signers:
+    - name: 1E Limited
+      source: https://docs.1e.com/en-1/Content/client/requirements/common-client-requirements.htm
+      source_party: first-party
+      scope: Vendor-documented Windows MSI/EXE/DLL code-signing identity; no release-specific leaf thumbprint
+  pandora-rc-ehorus:
+    status: not-established
+    scope: Vendor documents an unsigned current Windows installer; installed agent executable signing identity and
+      certificate were not verified.
+  remotepulse:
+    status: signer-observed
+    signers:
+    - name: EIKON S.A.
+      source: https://github.com/magicsword-io/LOLRMM/issues/226
+      source_party: third-party
+      scope: One observed RemotePulse Windows installation sample; certificate chain and current builds unverified.
+  res-automation-manager:
+    status: signer-observed
+    signers:
+    - name: Ivanti Inc
+      source: https://lolrmm.io/tools/res-automation-manager/
+      source_party: third-party
+      scope: Historical RES Automation Manager sampled files; current Agent+ certificate unverified.
+  rocket-remote-desktop:
+    status: signer-observed
+    signers:
+    - name: Rocket Software, Inc.
+      source: https://lolrmm.io/tools/rocket-remote-desktop/
+      source_party: third-party
+      scope: LOLRMM sampled Windows file; current certificate details unverified.
+  royal-server:
+    status: not-established
+    scope: Current RoyalServer.exe Authenticode signer was not verified.
+  seetrol:
+    status: signer-observed
+    signers:
+    - name: Knowhow Electel Inc.
+      source: https://lolrmm.io/tools/seetrol/
+      source_party: third-party
+      scope: Sampled Seetrol Windows files; current ASK/VIEW certificate details unverified.
+  servereye:
+    status: not-established
+    scope: Current servereye OCC Connector/Filedepot file signer was not verified.
+  showmypc:
+    status: signer-observed
+    signers:
+    - name: ShowMyPC INC
+      source: https://lolrmm.io/tools/showmypc/
+      source_party: third-party
+      scope: LOLRMM sampled Windows file, not a current certificate.
+  remotepower:
+    status: not-established
+    scope: No universal Authenticode or Developer ID signer for RemotePower agent builds was established.
+  reins:
+    status: not-established
+    scope: No product-specific signed Reins agent release was verified.
+  routineops:
+    status: not-established
+    scope: Update-manifest signing is documented, but OS package signer identities were not verified; README describes
+      macOS PKG as unsigned.
+  roster-rmm:
+    status: not-established
+    scope: No Roster agent Authenticode or Developer ID signer verified.
+  godseye-rmm:
+    status: not-established
+    scope: First-party guide states Windows Agent 2.4.5 Setup and MSI are unsigned; no signer exists for that scoped
+      release.
+  realvnc-connect:
+    status: not-established
+    scope: Current RealVNC Server code-signing certificate was not verified.
+  tightvnc:
+    status: signer-observed
+    signers:
+    - name: OOO GlavSoft
+      source: https://tria.ge/260628-fh2x6afs9q/static1
+      source_party: third-party
+      scope: TightVNC 2.8.88 MSI sample only; current 4.x executable signature unverified.
+  sandpolis:
+    status: not-established
+    scope: No product-specific Sandpolis executable signing identity was verified.
+  aws-systems-manager-agent:
+    status: not-established
+    scope: Linux installer packages have documented signatures; current Windows executable leaf and macOS Team ID
+      were not verified.
+  azure-connected-machine-agent:
+    status: not-established
+    scope: Current himds.exe Authenticode leaf signer and certificate were not verified for the deployed build.
+  microsoft-configuration-manager-client:
+    status: not-established
+    scope: Current CcmExec.exe Authenticode leaf signer and certificate were not verified for the deployed client.
+  microsoft-intune-management-extension:
+    status: signer-observed
+    signers:
+    - name: Microsoft Corporation
+      source: https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/configure-authorized-apps-deployed-with-a-managed-installer
+      source_party: first-party
+      scope: Microsoft App Control FilePublisherRule for the IntuneWindowsAgent.exe executable at the cited version;
+        confirm deployed build.

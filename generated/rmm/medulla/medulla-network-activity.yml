@@ -1,0 +1,22 @@
+title: Medulla RMM Process Network Activity
+id: 1464b968-0901-54b9-9005-c822af0218d1
+description: Finds network connections by Windows processes associated with Medulla
+  RMM; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.medulla-tech.io/books/medulla-faq-u6w/page/trend-micro-apex-one-alerts-regarding-paexec-used-by-medulla
+- https://medulla-tech.io/en/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \medulla.exe
+  condition: selection

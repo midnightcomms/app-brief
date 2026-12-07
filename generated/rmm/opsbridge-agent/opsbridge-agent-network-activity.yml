@@ -1,0 +1,21 @@
+title: OpsBridge Agent Process Network Activity
+id: bdad9194-d7e6-5965-991d-cb8a15ec7c6a
+description: Finds network connections by Windows processes associated with OpsBridge
+  Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/opsbridge-agent/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \OpsBridgeAgent.exe
+  condition: selection

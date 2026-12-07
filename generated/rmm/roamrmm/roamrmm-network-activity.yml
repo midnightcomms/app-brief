@@ -1,0 +1,21 @@
+title: RoamRMM Process Network Activity
+id: 92c2e30f-89d6-5654-a928-76754b92d364
+description: Finds network connections by Windows processes associated with RoamRMM;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/Stranded92/RoamRMM
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \roamrmm-agent.exe
+  condition: selection

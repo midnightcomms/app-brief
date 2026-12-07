@@ -1,0 +1,21 @@
+title: OptiTune Application Process Presence
+id: 84031ee2-c58c-5426-ab52-ca908e95a7b3
+description: Finds Windows processes associated with OptiTune for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/optitune/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \OTService.exe
+  condition: selection

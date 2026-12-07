@@ -1,0 +1,21 @@
+title: Nexus RMM (Scogo) Application Process Presence
+id: 4494f385-8f71-517d-8903-363d4248d483
+description: Finds Windows processes associated with Nexus RMM (Scogo) for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/nexus-rmm-scogo/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \nexusrmm.exe
+  condition: selection

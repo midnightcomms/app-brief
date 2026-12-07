@@ -1,0 +1,27 @@
+title: Microsoft Intune Management Extension Application Path Presence
+id: a88b7119-3398-5760-8cd3-b4c6c906e350
+description: Finds Microsoft Intune Management Extension process images in documented
+  installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://learn.microsoft.com/en-us/intune/device-management/tools/management-extension-windows
+- https://learn.microsoft.com/en-us/intune/fundamentals/endpoints
+- https://www.prajwaldesai.com/microsoft-intune-management-extension-logs/
+- https://www.techtarget.com/news/Using-the-Intune-management-extension-for-PowerShell-scripts/848123/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Microsoft.Management.Services.IntuneWindowsAgent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Microsoft Intune Management Extension\Microsoft.Management.Services.IntuneWindowsAgent.exe
+  condition: selection_name and selection_path

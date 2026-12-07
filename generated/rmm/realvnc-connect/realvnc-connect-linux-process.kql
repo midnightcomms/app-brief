@@ -1,0 +1,7 @@
+// Application: RealVNC Connect (Server)
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("vncserver-x11-serviced")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

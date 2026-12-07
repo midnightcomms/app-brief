@@ -2325,3 +2325,273 @@ Addigy:
   source_party: first-party
   fact_scope: organization
   entity: Addigy, Inc.
+Ammyy Inc.:
+  year: null
+  country: Not established
+  source: https://www.ammyy.com/en/admin_mu.html
+  source_party: first-party
+  fact_scope: organization
+  entity: Ammyy Inc.
+Ericom Software Ltd.:
+  year: null
+  country: Israel
+  source: https://www.ericsson.com/4943e6/assets/local/investors/documents/financial-reports-and-filings/20-f-reports/ericsson-20-f-2023.pdf#page=103
+  source_party: third-party
+  fact_scope: organization
+  entity: Ericom Software Ltd.
+MidasSoft Co., Ltd.:
+  year: null
+  country: South Korea
+  source: https://play.google.com/store/apps/details?id=com.midassoft.ezhelp
+  source_party: third-party
+  fact_scope: organization
+  entity: MidasSoft Co., Ltd.
+Endar open-source project:
+  year: 2022
+  country: Not established
+  source: https://github.com/tomkeene/endar/releases/tag/1.0.0
+  source_party: first-party
+  fact_scope: project
+  entity: Endar project
+Devolutions Inc.:
+  year: 2010
+  country: Canada
+  source: https://devolutions.net/company/press-release/devolutions-unveils-enterprise-ready-device-enrollment-and-centralized-software-management-for-it-teams/
+  source_party: first-party
+  fact_scope: organization
+  entity: Devolutions Inc.
+Apache Software Foundation:
+  year: 1999
+  country: United States
+  source: https://www.apache.org/history/
+  source_party: first-party
+  fact_scope: organization
+  entity: Apache Software Foundation
+Natsu SASU:
+  year: null
+  country: France
+  source: https://medulla-tech.io/en/about-natsu/
+  source_party: first-party
+  fact_scope: organization
+  entity: Natsu SASU
+Jamf:
+  year: 2002
+  country: United States
+  source: https://www.jamf.com/resources/press-releases/jamf-named-in-incs-first-annual-best-led-companies-list/
+  source_party: first-party
+  fact_scope: organization
+  entity: Jamf
+Kandji, Inc. (Iru):
+  year: 2018
+  country: United States
+  source: https://www.iru.com/blog/archive/reinventing-apple-enterprise-management-kandji-raises-60-million-series-b-funding
+  source_party: first-party
+  fact_scope: organization
+  entity: Kandji, Inc. (Iru)
+Instant Housecall Inc.:
+  year: 2007
+  country: Canada
+  source: https://ca.linkedin.com/company/instant-housecall
+  source_party: third-party
+  fact_scope: organization
+  entity: Instant Housecall Inc.
+Bravura Software LLC:
+  year: 2007
+  country: United States
+  source: https://www.msp-navigator.com/vendors/bravura-software
+  source_party: third-party
+  fact_scope: organization
+  entity: Bravura Software LLC
+OCS Inventory NG project:
+  year: null
+  country: Not established
+  source: https://ocsinventory-ng.org/
+  source_party: first-party
+  fact_scope: project
+  entity: OCS Inventory NG project
+OpenUEM project:
+  year: null
+  country: Not established
+  source: https://openuem.eu/
+  source_party: first-party
+  fact_scope: project
+  entity: OpenUEM project
+NextCore TI:
+  year: null
+  country: Brazil
+  source: https://nextcoreti.com.br/
+  source_party: first-party
+  fact_scope: organization
+  entity: NextCore TI
+OpsBridge LLC:
+  year: null
+  country: Not established
+  source: https://opsbridge.digital/
+  source_party: first-party
+  fact_scope: organization
+  entity: OpsBridge LLC
+SCOGO NETWORK PRIVATE LIMITED:
+  year: null
+  country: India
+  source: https://scogo.ai/end-user-licensing-agreement
+  source_party: first-party
+  fact_scope: organization
+  entity: SCOGO NETWORK PRIVATE LIMITED
+ITarian LLC:
+  year: 2018
+  country: United States
+  source: https://www.linkedin.com/company/itarian
+  source_party: third-party
+  fact_scope: organization
+  entity: ITarian LLC
+Minexus open-source project:
+  year: null
+  country: Not established
+  source: https://github.com/arhuman/minexus
+  source_party: first-party
+  fact_scope: project
+  entity: Minexus open-source project
+helpU Inc.:
+  year: null
+  country: South Korea
+  source: https://play.google.com/store/apps/details?id=kr.co.helpu.manager
+  source_party: third-party
+  fact_scope: organization
+  entity: helpU Inc.
+OpenRMM project:
+  year: null
+  country: Not established
+  source: https://github.com/openrmm-project/openrmm
+  source_party: first-party
+  fact_scope: project
+  entity: OpenRMM project
+NoMachine S.à r.l.:
+  year: null
+  country: Luxembourg
+  source: https://www.nomachine.com/about-us
+  source_party: first-party
+  fact_scope: organization
+  entity: NoMachine S.à r.l.
+Flamingo AI, Inc.:
+  year: null
+  country: United States
+  source: https://content-api.openframe.ai/terms-of-service
+  source_party: first-party
+  fact_scope: organization
+  entity: Flamingo AI, Inc.
+RoamRMM open-source project:
+  year: null
+  country: Not established
+  source: https://github.com/Stranded92/RoamRMM
+  source_party: first-party
+  fact_scope: project
+  entity: RoamRMM open-source project
+RMMZit open-source project:
+  year: null
+  country: Not established
+  source: https://github.com/Max-Zit/rmmzit
+  source_party: first-party
+  fact_scope: project
+  entity: RMMZit open-source project
+HCL Technologies Ltd.:
+  year: 1991
+  country: India
+  source: https://www.hcltech.com/investor-relations/key-facts-and-data
+  source_party: first-party
+  fact_scope: organization
+  entity: HCL Technologies Ltd.
+1E Limited:
+  year: 1997
+  country: United Kingdom
+  source: https://www.carlyle.com/media-room/news-release-archive/carlyle-agrees-to-sell-1e-to-teamviewer
+  source_party: third-party
+  fact_scope: organization
+  entity: 1E Limited
+Pandora FMS S.L.U.:
+  year: 2005
+  country: Spain
+  source: https://pandorafms.com/en/pandora-fms-history/
+  source_party: first-party
+  fact_scope: organization
+RemotePulse:
+  year: null
+  country: Not established
+  source: https://www.remotepulse.io/
+  source_party: first-party
+  fact_scope: product
+Rocket Software, Inc.:
+  year: 1990
+  country: United States
+  source: https://www.rocketsoftware.com/sites/default/files/RS_CompanyFactSheet_US%20English_Oct2019.pdf
+  source_party: first-party
+  fact_scope: organization
+Knowhow Electel Inc.:
+  year: 2010
+  country: South Korea
+  source: https://seetrol.co.kr/history.php
+  source_party: first-party
+  fact_scope: product
+servereye GmbH:
+  year: 2004
+  country: Germany
+  source: https://www.servereye.de/
+  source_party: first-party
+  fact_scope: product
+ShowMyPC INC:
+  year: 2007
+  country: United States
+  source: https://case.showmypc.com/faq/about-showmypc.html
+  source_party: first-party
+  fact_scope: product
+  country_source: https://showmypc.com/feedback.html
+  country_source_party: first-party
+RemotePower open-source project:
+  year: 2026
+  country: Not established
+  source: https://github.com/tyxak/remotepower
+  source_party: first-party
+  fact_scope: project
+  entity: Repository project identity; year refers to repository/project activity, not corporate incorporation.
+Reins open-source project:
+  year: 2026
+  country: Not established
+  source: https://github.com/V-T-V/reins
+  source_party: first-party
+  fact_scope: project
+  entity: Repository project identity; year refers to repository/project activity, not corporate incorporation.
+RoutineOps open-source project:
+  year: 2026
+  country: Not established
+  source: https://github.com/Floodww/RoutineOps
+  source_party: first-party
+  fact_scope: project
+  entity: Repository project identity; year refers to repository/project activity, not corporate incorporation.
+Roster open-source project:
+  year: 2026
+  country: Not established
+  source: https://github.com/boonkerz/roster
+  source_party: first-party
+  fact_scope: project
+  entity: Repository project identity; year refers to repository/project activity, not corporate incorporation.
+GODSEYE open-source project:
+  year: null
+  country: Not established
+  source: https://github.com/msapgroup/Godseye
+  source_party: first-party
+  fact_scope: project
+  entity: Repository project identity; year refers to repository/project activity, not corporate incorporation.
+GlavSoft LLC:
+  year: 2006
+  country: Russia
+  source: https://glavsoft.com/
+  source_party: first-party
+  fact_scope: organization
+  country_source: https://glavsoft.ru/contacts/
+  country_source_party: first-party
+Sandpolis open-source project:
+  year: 2017
+  country: Not established
+  source: https://github.com/cilki/sandpolis
+  source_party: first-party
+  fact_scope: project
+  entity: Repository project identity; year refers to repository/project activity, not corporate incorporation.

@@ -1,0 +1,21 @@
+title: RoamRMM Linux Process Presence
+id: ae740e78-5775-5f28-a8be-4f84baae6d50
+description: Finds Linux processes associated with RoamRMM; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/Stranded92/RoamRMM
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /roamrmm-agent
+  condition: selection

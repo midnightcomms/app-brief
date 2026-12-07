@@ -1,0 +1,18 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:microsoft:azure_connected_machine_agent:1.65:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Azure%20Connected%20Machine%20Agent
+  scope_note: NVD has a versioned 1.65 CPE. It is a product identity lead, not a claim that current agent 1.70 is vulnerable.
+cve_basis: vendor-advisory
+cves:
+- id: CVE-2026-47632
+  published_utc: '2026-07-14'
+  summary: Improper TLS certificate validation may allow adjacent-network privilege escalation on Azure Connected Machine Agent versions before 1.65.
+  score: 8.8
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-47632
+  scope_note: Product-specific Microsoft advisory and release-note confirmation; Windows and Linux 1.65 strengthened TLS validation.
+checked_utc: '2026-12-07T17:04:30Z'
+window_start_utc: '2026-06-07'

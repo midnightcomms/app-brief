@@ -1,0 +1,21 @@
+title: RemotePower macOS Process Presence
+id: 0acb0048-644f-5393-956b-5ad724d47c10
+description: Finds macOS processes associated with RemotePower; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/tyxak/remotepower/blob/main/client/install-macos.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image|endswith: /python3
+    CommandLine|contains: /usr/local/bin/remotepower-agent-mac
+  condition: selection_guarded_1

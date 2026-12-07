@@ -1,0 +1,21 @@
+title: BeyondTrust Privileged Remote Access Application Process Presence
+id: 9fd03572-9822-5122-b356-c3a41ef5818b
+description: Finds Windows processes associated with BeyondTrust Privileged Remote
+  Access for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.beyondtrust.com/pra/docs/deploy
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \sra-scc.exe
+  condition: selection

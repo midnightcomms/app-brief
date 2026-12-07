@@ -1,0 +1,21 @@
+title: 1E Client Linux Process Presence
+id: ef1877fa-73da-5f07-af4f-a925d879dc9d
+description: Finds Linux processes associated with 1E Client; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.1e.com/en/Content/client/installation/deploying-1e-client-on-linux.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /1E.Client
+  condition: selection

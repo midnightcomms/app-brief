@@ -1,0 +1,21 @@
+title: RemotePulse Process Network Activity
+id: 86a11644-a82b-5bcd-92d5-47798746beb9
+description: Finds network connections by Windows processes associated with RemotePulse;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/magicsword-io/LOLRMM/issues/226
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \InstallCore.exe
+  condition: selection

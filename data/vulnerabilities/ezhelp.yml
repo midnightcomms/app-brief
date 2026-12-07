@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ezHelp%20MidasSoft
+  scope_note: No exact ezHelp customer-client CPE mapping was confirmed; an NVD API rate limit prevents
+    treating this as evidence of absence.
+cves: []
+checked_utc: '2026-12-07T16:57:29Z'
+window_start_utc: '2026-06-07'

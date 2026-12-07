@@ -1,0 +1,24 @@
+title: Roster RMM Process Network Activity
+id: 1799f317-1b0e-51f9-80cb-799813a0a419
+description: Finds network connections by Windows processes associated with Roster
+  RMM; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/boonkerz/roster/blob/master/deploy/windows/install-agent.ps1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Roster\agent.exe
+  condition: selection_name and selection_path

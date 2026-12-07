@@ -27,6 +27,7 @@ CANDIDATES = ROOT / "rmm-candidates" / "rmm"
 
 # Only confirmed product-family aliases. Similar vendors and generic launchers remain separate.
 ALIASES = {
+    "access-remote-pc": "remotepc",
     "ninjaone-formerly-ninjarmm": "ninjaone",
     "ninjarmm": "ninjaone",
     "connectwise-control": "screenconnect",
@@ -50,6 +51,8 @@ ALIASES = {
     "gotoassist-agent-desktop-console": "goto-resolve",
     "stifler-2pint-software": "stifler-2pint",
     "remoteutilities": "remote-utilities",
+    "remote-manipulator-system": "remote-utilities",
+    "crosstec-remote-control": "netsupport-manager",
     "lite-manager": "litemanager",
     "netop-remote-control-aka-impero-connect": "impero-connect",
     "netop-remote-control-impero-connect": "impero-connect",
@@ -76,6 +79,7 @@ ALIASES = {
     "addigy": "addigy-agent",
     "beyondtrust-bomgar": "beyondtrust-remote-support",
     "landesk": "ivanti-endpoint-manager",
+    "ehorus": "pandora-rc-ehorus",
 }
 
 class SourceLinks(HTMLParser):

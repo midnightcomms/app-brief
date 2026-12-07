@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Devolutions%20Agent
+  scope_note: No exact Devolutions Agent CPE was confirmed; RDM and Gateway are separate products.
+cves: []
+checked_utc: '2026-12-07T17:01:50Z'
+window_start_utc: '2026-06-07'
+cve_basis: cpe

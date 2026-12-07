@@ -1,0 +1,21 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:realvnc:vnc_server:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=RealVNC%20Connect%20%28Server%29
+  scope_note: The NVD family maps RealVNC Server, particularly older v7 naming; it does not by itself cover every
+    Connect v8 app, Viewer or OEM edition.
+cves:
+- id: CVE-2026-137738
+  published_utc: '2026-11-20'
+  summary: Pre-authentication UDP connection memory-safety flaw can allow remote code execution or denial of service
+    in affected RealVNC Server, Viewer and Connect editions.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+  scope_note: RealVNC Server 6.4.0–7.19.0 and RealVNC Connect App through 8.6.1; fixed in Server 7.19.1 and Connect
+    App 8.6.2.
+  evidence_url: https://help.realvnc.com/hc/en-us/articles/40824627217949-Security-Advisory-UDP-based-connection-vulnerability
+checked_utc: '2026-12-07T17:02:58Z'
+window_start_utc: '2026-06-07'
+cve_basis: vendor-advisory

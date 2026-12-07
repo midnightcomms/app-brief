@@ -1,0 +1,23 @@
+title: Devolutions Remote Desktop Manager Process Network Activity
+id: ad837caf-9791-5bb0-ba3f-c621fdce88dd
+description: Finds network connections by Windows processes associated with Devolutions
+  Remote Desktop Manager; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://devolutions.net/remote-desktop-manager/download/
+- https://forum.devolutions.net/topics/41741/rdm-agent-file-association-question
+- https://forum.devolutions.net/topics/44257/remotedesktopmanagerexe-wont-run--20251250-64bit
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \RemoteDesktopManager.exe
+  condition: selection

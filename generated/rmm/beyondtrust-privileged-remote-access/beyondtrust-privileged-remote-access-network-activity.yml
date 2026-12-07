@@ -1,0 +1,21 @@
+title: BeyondTrust Privileged Remote Access Process Network Activity
+id: 97d31627-f9d7-5538-8a21-bba4aca03eb1
+description: Finds network connections by Windows processes associated with BeyondTrust
+  Privileged Remote Access; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.beyondtrust.com/pra/docs/deploy
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \sra-scc.exe
+  condition: selection

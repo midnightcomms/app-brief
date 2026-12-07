@@ -1,0 +1,22 @@
+title: Devolutions Gateway Process Network Activity
+id: 0831ca42-3f35-5208-9b0d-e5e080001c99
+description: Finds network connections by Windows processes associated with Devolutions
+  Gateway; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://devolutions.net/download-center/
+- https://github.com/Devolutions/devolutions-gateway/blob/master/.github/workflows/release.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \DevolutionsGateway.exe
+  condition: selection

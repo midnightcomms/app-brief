@@ -1,0 +1,22 @@
+title: ezHelp Application Process Presence
+id: 5b5093f4-a65a-5b87-8ec9-34044e7cd337
+description: Finds Windows processes associated with ezHelp for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/ezhelp/
+- https://www.ezhelp.co.kr/www/customer/faq
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ezhelpclient.exe
+  condition: selection

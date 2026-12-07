@@ -1,0 +1,7 @@
+// Application: AWS Systems Manager Agent
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("amazon-ssm-agent") and (FolderPath startswith "/usr/bin/amazon-ssm-agent" or FolderPath startswith "/usr/sbin/amazon-ssm-agent")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

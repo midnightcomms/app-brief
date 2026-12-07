@@ -1,0 +1,23 @@
+title: servereye Application Process Presence
+id: 8e868879-dda5-58ce-9540-bca016d5db22
+description: Finds Windows processes associated with servereye for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/servereye/
+- https://servereye.freshdesk.com/support/solutions/articles/14000051431-servereye-filedepot-dokumentation
+- https://www.servereye.de/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ServerEye.Filedepot.exe
+  condition: selection

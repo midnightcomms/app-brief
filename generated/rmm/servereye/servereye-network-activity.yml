@@ -1,0 +1,23 @@
+title: servereye Process Network Activity
+id: a03e8631-255e-5d2d-878f-32d5eaf7e04c
+description: Finds network connections by Windows processes associated with servereye;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/servereye/
+- https://servereye.freshdesk.com/support/solutions/articles/14000051431-servereye-filedepot-dokumentation
+- https://www.servereye.de/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ServerEye.Filedepot.exe
+  condition: selection

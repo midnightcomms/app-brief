@@ -1,0 +1,21 @@
+title: RoamRMM Application Process Presence
+id: 56fb974e-6b9a-5468-a36a-018a6fe3b1c5
+description: Finds Windows processes associated with RoamRMM for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/Stranded92/RoamRMM
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \roamrmm-agent.exe
+  condition: selection

@@ -1,0 +1,7 @@
+// Application: Azure Connected Machine Agent
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("himds.exe") and (FolderPath startswith "C:\\Program Files\\AzureConnectedMachineAgent\\himds.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

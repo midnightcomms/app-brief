@@ -1,0 +1,21 @@
+title: Devolutions Gateway Linux Process Presence
+id: 7c9abc2b-0879-50c1-96c4-85c4f5cf7106
+description: Finds Linux processes associated with Devolutions Gateway; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/Devolutions/devolutions-gateway/blob/master/.github/workflows/release.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /devolutions-gateway
+  condition: selection

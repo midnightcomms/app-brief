@@ -1,0 +1,25 @@
+title: 1E Client Process Network Activity
+id: eee539de-f54c-5053-a408-4b887f5a19cc
+description: Finds network connections by Windows processes associated with 1E Client;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.1e.com/en/Content/client/requirements/platform-client-requirements-mt.htm
+- https://www.teamviewer.com/en/global/resources/trust-center/security-bulletins/tv-2026-1001/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \1E.Client.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\1E\Client\
+  condition: selection_name and selection_path

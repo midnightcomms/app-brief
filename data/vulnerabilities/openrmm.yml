@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=OpenRMM
+  scope_note: No exact current endpoint-product CPE was established during this review.
+cves: []
+checked_utc: '2026-12-07T17:08:56Z'
+window_start_utc: '2026-06-07'

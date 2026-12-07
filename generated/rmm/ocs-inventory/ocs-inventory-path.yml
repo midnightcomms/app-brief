@@ -1,0 +1,24 @@
+title: OCS Inventory NG Application Path Presence
+id: e6b5aa78-a18d-50c0-b6ac-16d572de93ca
+description: Finds OCS Inventory NG process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://wiki.ocsinventory-ng.org/03.Basic-documentation/Setting-up-the-Windows-Agent-2.x-on-client-computers/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \OcsService.exe
+    - \OCSInventory.exe
+  selection_path:
+    Image|startswith:
+    - C:\ProgramData\OCS Inventory NG\Agent\
+  condition: selection_name and selection_path

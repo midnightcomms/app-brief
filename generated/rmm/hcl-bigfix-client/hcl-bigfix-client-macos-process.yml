@@ -1,0 +1,21 @@
+title: HCL BigFix Client macOS Process Presence
+id: f5109b6e-4991-55fb-ac45-42422fe5b7eb
+description: Finds macOS processes associated with HCL BigFix Client; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.help.hcl-software.com/bigfix/11.0/platform/Platform/Config/mac_real_time_av.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /BESAgent
+  condition: selection

@@ -2,7 +2,7 @@ source: LOLRMM
 source_url: https://lolrmm.io/api/rmm_tools.json
 source_license: https://github.com/magicsword-io/LOLRMM/blob/main/LICENSE
 source_sha256: 499e61523e25c2f141a435f5e2d7f66333fe0adc143651522f9ec15579dc59ea
-reviewed_utc: '2026-12-07T13:54:08Z'
+reviewed_utc: '2026-12-07T17:08:25Z'
 source_rmm_record_count: 262
 records:
 - name: GoTo Opener
@@ -23,7 +23,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: RES Automation Manager
   product_slug: res-automation-manager
-  brief_slug: null
+  brief_slug: res-automation-manager
   source_urls:
   - https://lolrmm.io/tools/res-automation-manager/
   website: https://www.ivanti.com/company/history/res-software
@@ -132,8 +132,8 @@ records:
   - macOS
   source_last_modified: '2026-09-22'
 - name: eHorus
-  product_slug: ehorus
-  brief_slug: null
+  product_slug: pandora-rc-ehorus
+  brief_slug: pandora-rc-ehorus
   source_urls:
   - https://lolrmm.io/tools/ehorus/
   website: https://ehorus.com
@@ -144,7 +144,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Instant Housecall
   product_slug: instant-housecall
-  brief_slug: null
+  brief_slug: instant-housecall
   source_urls:
   - https://lolrmm.io/tools/instant-housecall/
   website: https://instanthousecall.com/
@@ -169,7 +169,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: OpenDesk RMM Agent
   product_slug: opendesk-rmm-agent
-  brief_slug: null
+  brief_slug: opendesk-rmm-agent
   source_urls:
   - https://lolrmm.io/tools/opendesk-rmm-agent/
   website: https://github.com/nextcoreti/opendesk-rmm-agent
@@ -206,7 +206,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: RemotePulse
   product_slug: remotepulse
-  brief_slug: null
+  brief_slug: remotepulse
   source_urls:
   - https://lolrmm.io/tools/remotepulse/
   website: https://www.remotepulse.io/
@@ -217,7 +217,7 @@ records:
   source_last_modified: '2026-07-08'
 - name: Nexus RMM (Scogo)
   product_slug: nexus-rmm-scogo
-  brief_slug: null
+  brief_slug: nexus-rmm-scogo
   source_urls:
   - https://lolrmm.io/tools/nexus-rmm-scogo/
   website: https://scogo.ai/
@@ -226,7 +226,7 @@ records:
   source_last_modified: '2026-09-22'
 - name: OptiTune
   product_slug: optitune
-  brief_slug: null
+  brief_slug: optitune
   source_urls:
   - https://lolrmm.io/tools/optitune/
   website: https://www.bravurasoftware.com/optitune/
@@ -387,8 +387,8 @@ records:
   source_os_claims: []
   source_last_modified: '2024-08-02'
 - name: CrossTec Remote Control
-  product_slug: crosstec-remote-control
-  brief_slug: null
+  product_slug: netsupport-manager
+  brief_slug: netsupport-manager
   source_urls:
   - https://lolrmm.io/tools/crosstec-remote-control/
   website: https://web.archive.org/web/20220811150547/https://www.crosstecsoftware.com/remotecontrol
@@ -449,7 +449,7 @@ records:
   source_last_modified: '2024-08-05'
 - name: ServerEye
   product_slug: servereye
-  brief_slug: null
+  brief_slug: servereye
   source_urls:
   - https://lolrmm.io/tools/servereye/
   website: https://www.servereye.de/
@@ -510,7 +510,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Instant Housecall
   product_slug: instant-housecall
-  brief_slug: null
+  brief_slug: instant-housecall
   source_urls:
   - https://lolrmm.io/tools/instant-housecall--instanthousecall/
   website: https://instanthousecall.com/
@@ -526,7 +526,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Ammyy Admin
   product_slug: ammyy-admin
-  brief_slug: null
+  brief_slug: ammyy-admin
   source_urls:
   - https://lolrmm.io/tools/ammyy-admin/
   website: https://www.ammyy.com
@@ -579,7 +579,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: OpenUEM
   product_slug: openuem
-  brief_slug: null
+  brief_slug: openuem
   source_urls:
   - https://lolrmm.io/tools/openuem/
   website: https://openuem.eu/
@@ -810,7 +810,7 @@ records:
   source_last_modified: '2026-09-22'
 - name: ShowMyPC
   product_slug: showmypc
-  brief_slug: null
+  brief_slug: showmypc
   source_urls:
   - https://lolrmm.io/tools/showmypc/
   website: https://showmypc.com/
@@ -836,8 +836,8 @@ records:
   source_os_claims: []
   source_last_modified: '2024-08-02'
 - name: Remote Manipulator System
-  product_slug: remote-manipulator-system
-  brief_slug: null
+  product_slug: remote-utilities
+  brief_slug: remote-utilities
   source_urls:
   - https://lolrmm.io/tools/remote-manipulator-system/
   website: https://rmansys.ru/
@@ -910,7 +910,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Endar
   product_slug: endar
-  brief_slug: null
+  brief_slug: endar
   source_urls:
   - https://lolrmm.io/tools/endar/
   website: https://github.com/tomkeene/endar
@@ -971,8 +971,8 @@ records:
   - macOS
   source_last_modified: '2025-11-12'
 - name: Access Remote PC
-  product_slug: access-remote-pc
-  brief_slug: null
+  product_slug: remotepc
+  brief_slug: remotepc
   source_urls:
   - https://lolrmm.io/tools/access-remote-pc/
   website: https://www.remotedesktop.com/
@@ -1122,7 +1122,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Pandora RC (eHorus)
   product_slug: pandora-rc-ehorus
-  brief_slug: null
+  brief_slug: pandora-rc-ehorus
   source_urls:
   - https://lolrmm.io/tools/pandora-rc-ehorus/
   website: https://pandorafms.com/en/remote-control/
@@ -1130,7 +1130,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Minexus
   product_slug: minexus
-  brief_slug: null
+  brief_slug: minexus
   source_urls:
   - https://lolrmm.io/tools/minexus/
   website: https://github.com/arhuman/minexus
@@ -1440,7 +1440,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Itarian
   product_slug: itarian
-  brief_slug: null
+  brief_slug: itarian
   source_urls:
   - https://lolrmm.io/tools/itarian/
   website: https://www.itarian.com/rmm/
@@ -1496,7 +1496,7 @@ records:
   source_last_modified: '2026-10-26'
 - name: OCS inventory
   product_slug: ocs-inventory
-  brief_slug: null
+  brief_slug: ocs-inventory
   source_urls:
   - https://lolrmm.io/tools/ocs-inventory/
   website: https://ocsinventory-ng.org/
@@ -1673,7 +1673,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: ezHelp
   product_slug: ezhelp
-  brief_slug: null
+  brief_slug: ezhelp
   source_urls:
   - https://lolrmm.io/tools/ezhelp/
   website: https://ezhelp.co.kr/
@@ -1755,7 +1755,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: HelpU
   product_slug: helpu
-  brief_slug: null
+  brief_slug: helpu
   source_urls:
   - https://lolrmm.io/tools/helpu/
   website: https://helpu.co.kr/
@@ -1825,7 +1825,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Ericom Connect
   product_slug: ericom-connect
-  brief_slug: null
+  brief_slug: ericom-connect
   source_urls:
   - https://lolrmm.io/tools/ericom-connect/
   website: https://www.ericom.com/connect-accessnow/
@@ -1959,7 +1959,7 @@ records:
   source_last_modified: '2026-05-04'
 - name: Rocket Remote Desktop
   product_slug: rocket-remote-desktop
-  brief_slug: null
+  brief_slug: rocket-remote-desktop
   source_urls:
   - https://lolrmm.io/tools/rocket-remote-desktop/
   website: https://www.rocketsoftware.com/en-us/products/remote-desktop
@@ -1984,7 +1984,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: Seetrol
   product_slug: seetrol
-  brief_slug: null
+  brief_slug: seetrol
   source_urls:
   - https://lolrmm.io/tools/seetrol/
   website: https://www.seetrol.co.kr/
@@ -2061,7 +2061,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Royal Server
   product_slug: royal-server
-  brief_slug: null
+  brief_slug: royal-server
   source_urls:
   - https://lolrmm.io/tools/royal-server/
   website: https://www.royalapps.com/server/
@@ -2300,7 +2300,7 @@ records:
   source_last_modified: '2026-06-16'
 - name: OpsBridge Agent
   product_slug: opsbridge-agent
-  brief_slug: null
+  brief_slug: opsbridge-agent
   source_urls:
   - https://lolrmm.io/tools/opsbridge-agent/
   website: https://opsbridge.digital/

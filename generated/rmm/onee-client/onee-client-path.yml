@@ -1,0 +1,24 @@
+title: 1E Client Application Path Presence
+id: 998868e4-c65c-5ac8-8337-9e67dee5af7c
+description: Finds 1E Client process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.1e.com/en/Content/client/requirements/platform-client-requirements-mt.htm
+- https://www.teamviewer.com/en/global/resources/trust-center/security-bulletins/tv-2026-1001/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \1E.Client.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\1E\Client\
+  condition: selection_name and selection_path

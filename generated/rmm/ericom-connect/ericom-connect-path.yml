@@ -1,0 +1,25 @@
+title: Ericom Connect Application Path Presence
+id: 0d346f12-97a6-52a0-91a8-e64d75b77b0a
+description: Finds Ericom Connect process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://ericom-tec.ashisuto.co.jp/docs/ecn95/_downloads/EricomConnect95.pdf#page=13
+- https://ericom-tec.ashisuto.co.jp/docs/ecn95/admin/expansion.html
+- https://www.ericom.com/documentation/ericom-connect-log/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \RemoteAgentConfigTool_4_5.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Ericom Software\Ericom Connect Remote Agent Client\RemoteAgentConfigTool_4_5.exe
+  condition: selection_name and selection_path

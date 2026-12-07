@@ -1,0 +1,21 @@
+title: RMMZit Linux Process Presence
+id: 2a6e94fa-768d-5257-b9d7-b48d57e225b8
+description: Finds Linux processes associated with RMMZit; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/Max-Zit/rmmzit
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /rmmzit-agent-linux-amd64
+  condition: selection

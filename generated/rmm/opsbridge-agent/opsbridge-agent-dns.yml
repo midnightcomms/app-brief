@@ -1,0 +1,21 @@
+title: OpsBridge Agent DNS Presence
+id: f5931d22-0b55-5255-98f2-8586566f6e71
+description: Finds DNS lookups for documented OpsBridge Agent destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/opsbridge-agent/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - opsbridge.digital
+  condition: selection_exact

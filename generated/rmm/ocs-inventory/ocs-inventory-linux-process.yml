@@ -1,0 +1,21 @@
+title: OCS Inventory NG Linux Process Presence
+id: e9559438-34b3-5a59-a909-d97fd1879e90
+description: Finds Linux processes associated with OCS Inventory NG; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://wiki.ocsinventory-ng.org/03.Basic-documentation/Setting-up-the-UNIX-agent-manually-on-client-computers/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /ocsinventory-agent
+  condition: selection

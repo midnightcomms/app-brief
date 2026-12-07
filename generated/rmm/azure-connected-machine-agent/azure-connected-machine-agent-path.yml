@@ -1,0 +1,25 @@
+title: Azure Connected Machine Agent Application Path Presence
+id: bdb985f5-fe05-5b03-8ef0-c269c6e50b95
+description: Finds Azure Connected Machine Agent process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-overview
+- https://learn.microsoft.com/en-us/azure/azure-arc/servers/network-requirements
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \himds.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\AzureConnectedMachineAgent\himds.exe
+  condition: selection_name and selection_path

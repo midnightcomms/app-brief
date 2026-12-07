@@ -1,0 +1,21 @@
+title: OpenRMM Linux Process Presence
+id: 5ed3c34e-211a-5553-99fc-001befe329bf
+description: Finds Linux processes associated with OpenRMM; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.openrmm.io/run-from-source/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /rmm-agent
+  condition: selection

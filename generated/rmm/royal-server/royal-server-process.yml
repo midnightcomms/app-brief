@@ -1,0 +1,22 @@
+title: Royal Server Application Process Presence
+id: 77af4897-5a64-50bd-9e6e-522db8e77c82
+description: Finds Windows processes associated with Royal Server for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.royalapps.com/r2023/royalserver/advanced/command-line.html
+- https://royalapps.com/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \RoyalServer.exe
+  condition: selection

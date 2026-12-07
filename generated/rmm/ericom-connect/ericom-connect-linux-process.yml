@@ -1,0 +1,21 @@
+title: Ericom Connect Linux Process Presence
+id: 6c8708d3-2fca-5109-a1dd-6fe1933d5282
+description: Finds Linux processes associated with Ericom Connect; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://ericom-tec.ashisuto.co.jp/docs/ecn95/admin/expansion.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /ericom-connect-remote-agent
+  condition: selection

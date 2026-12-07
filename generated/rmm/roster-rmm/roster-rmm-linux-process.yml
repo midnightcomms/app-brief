@@ -1,0 +1,21 @@
+title: Roster RMM Linux Process Presence
+id: 237647fe-09c1-5575-8dd1-a4d401e108b5
+description: Finds Linux processes associated with Roster RMM; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/boonkerz/roster/blob/master/deploy/linux/pc-inventory-agent.service
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /roster-agent
+  condition: selection

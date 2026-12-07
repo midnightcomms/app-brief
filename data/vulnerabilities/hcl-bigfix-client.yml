@@ -1,0 +1,21 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=HCL%20BigFix%20Client
+  scope_note: No exact current NVD CPE for the endpoint BESClient component was established;
+    BigFix server, relay, and MCM CPEs are separate.
+cves:
+- id: CVE-2026-108013
+  published_utc: '2026-10-24'
+  summary: A stale Mozilla CA bundle can trust compromised keys and permit an on-path
+    attacker to impersonate servers or tamper with BigFix downloads.
+  score: 6.8
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0134758
+  scope_note: HCL says BigFix Platform 10.0.0–10.0.16 and 11.0.0–11.0.7 using a pre-2026-10-20
+    CA bundle are affected. Tenable separately names the BigFix Client; this is not
+    a claim that every BESClient deployment is vulnerable.
+checked_utc: '2026-12-07T17:08:56Z'
+window_start_utc: '2026-06-07'
+cve_basis: vendor-advisory

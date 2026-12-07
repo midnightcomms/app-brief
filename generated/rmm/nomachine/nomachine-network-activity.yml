@@ -1,0 +1,21 @@
+title: NoMachine Process Network Activity
+id: 87a4b2c0-7f36-5454-9507-23a1c21bc5b9
+description: Finds network connections by Windows processes associated with NoMachine;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://kb.nomachine.com/DT07X00328?s=authentication
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \nxserver.exe
+  condition: selection

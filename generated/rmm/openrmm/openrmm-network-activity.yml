@@ -1,0 +1,21 @@
+title: OpenRMM Process Network Activity
+id: 74f0e8d2-ef71-5e43-b880-7225c1952e13
+description: Finds network connections by Windows processes associated with OpenRMM;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.openrmm.io/run-from-source/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \rmm-agent.exe
+  condition: selection

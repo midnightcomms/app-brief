@@ -1,0 +1,21 @@
+title: OpenDesk RMM Agent Process Network Activity
+id: 72827938-32b3-55c1-b2d5-b094785d4e22
+description: Finds network connections by Windows processes associated with OpenDesk
+  RMM Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/nextcoreti/opendesk-rmm-agent/releases/tag/v2.10.24
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \OpenDesk-RMM-Agent.exe
+  condition: selection

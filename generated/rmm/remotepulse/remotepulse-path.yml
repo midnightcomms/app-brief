@@ -1,0 +1,23 @@
+title: RemotePulse Application Path Presence
+id: 62811528-05da-5192-82c1-a0f8b5416595
+description: Finds RemotePulse process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/magicsword-io/LOLRMM/issues/226
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \InstallCore.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\RemotePulseAgent\
+  condition: selection_name and selection_path

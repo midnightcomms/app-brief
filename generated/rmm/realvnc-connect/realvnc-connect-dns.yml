@@ -1,0 +1,23 @@
+title: RealVNC Connect (Server) DNS Presence
+id: c7b3c853-541e-5505-84eb-c27cf1944ffe
+description: Finds DNS lookups for documented RealVNC Connect (Server) destinations;
+  corroborate with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://help.realvnc.com/hc/en-us/articles/360002253158-Network-Access-Requirements
+- https://help.realvnc.com/hc/en-us/articles/360002253218-Starting-and-Stopping-RealVNC-Connect
+- https://help.realvnc.com/hc/en-us/articles/360003301217-Using-RealVNC-Connect-to-control-a-Windows-user-s-Remote-Desktop-RDP-session
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_subdomain:
+    QueryName|endswith:
+    - .services.vnc.com
+  condition: selection_subdomain

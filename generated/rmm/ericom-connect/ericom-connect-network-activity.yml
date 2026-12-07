@@ -1,0 +1,23 @@
+title: Ericom Connect Process Network Activity
+id: 995b1daf-d9f4-5d6a-a565-70d52250cc36
+description: Finds network connections by Windows processes associated with Ericom
+  Connect; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://ericom-tec.ashisuto.co.jp/docs/ecn95/_downloads/EricomConnect95.pdf#page=13
+- https://ericom-tec.ashisuto.co.jp/docs/ecn95/admin/expansion.html
+- https://www.ericom.com/documentation/ericom-connect-log/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \RemoteAgentConfigTool_4_5.exe
+  condition: selection

@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Endar%20RMM
+  scope_note: No exact Endar RMM CPE was established for this alpha project; its sole reviewed endpoint
+    artifact is Linux ELF.
+cves: []
+checked_utc: '2026-12-07T16:59:00Z'
+window_start_utc: '2026-06-07'

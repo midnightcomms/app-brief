@@ -1,0 +1,25 @@
+title: Azure Connected Machine Agent Application Process Presence
+id: dc63dc61-25a2-5006-b0f0-9b7fda325be1
+description: Finds Windows processes associated with Azure Connected Machine Agent
+  for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-overview
+- https://learn.microsoft.com/en-us/azure/azure-arc/servers/network-requirements
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \himds.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\AzureConnectedMachineAgent\himds.exe
+  condition: selection_name and selection_path

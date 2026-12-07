@@ -1,0 +1,22 @@
+title: ITarian Application Process Presence
+id: 835920cd-8498-5988-9d48-eb1a57d6e0c6
+description: Finds Windows processes associated with ITarian for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/itarian/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ITSMAgent.exe
+    - \RmmService.exe
+  condition: selection

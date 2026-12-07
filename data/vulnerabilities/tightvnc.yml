@@ -1,0 +1,13 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:tightvnc:tightvnc:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=TightVNC
+  scope_note: NVD maps the TightVNC family including older branches; version and Windows/Unix edition must be checked
+    before applying a CVE to an endpoint.
+cves: []
+checked_utc: '2026-12-07T17:02:58Z'
+window_start_utc: '2026-06-07'
+count_status: unknown
+count_note: NVD API access was unavailable during this review; a complete six-month query against the matched TightVNC
+  CPE could not be confirmed.

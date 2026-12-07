@@ -1,0 +1,21 @@
+title: RemotePower Linux Process Presence
+id: 357b1f2b-b1c0-5d6d-b8e6-c6153a433c4d
+description: Finds Linux processes associated with RemotePower; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/tyxak/remotepower/blob/main/client/remotepower-agent.service
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /python3
+    CommandLine|contains: /usr/local/bin/remotepower-agent
+  condition: selection_guarded_1

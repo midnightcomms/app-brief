@@ -1,0 +1,22 @@
+title: ShowMyPC Process Network Activity
+id: 1fbecd6e-baf6-5d62-8841-afc4cb38d791
+description: Finds network connections by Windows processes associated with ShowMyPC;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/showmypc/
+- https://showmypc.com/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \showmypc.exe
+  condition: selection

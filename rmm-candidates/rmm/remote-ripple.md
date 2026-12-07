@@ -15,7 +15,7 @@ source_supported_os_claims:
 - Windows
 - macOS
 updated: '2026-12-07'
-updated_utc: '2026-12-07T13:54:08Z'
+updated_utc: '2026-12-07T17:08:25Z'
 ---
 
 # Remote Ripple

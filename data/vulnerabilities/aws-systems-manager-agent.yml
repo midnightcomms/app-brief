@@ -1,0 +1,34 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:amazon:amazon_ssm_agent:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Amazon%20SSM%20Agent
+  scope_note: Product-family CPE; the three listed vendor advisories each have narrower versions and preconditions.
+cve_basis: vendor-advisory
+cves:
+- id: CVE-2026-134069
+  published_utc: '2026-11-23'
+  summary: Shared registration key on affected AWS Windows Server AMIs may expose management role credentials to a local user.
+  score: 6.1
+  score_version: '3.1'
+  severity: Medium
+  evidence_url: https://aws.amazon.com/security/security-bulletins/2026-197-aws/
+  scope_note: Windows Server AMIs before 2026-09-09; replacing the instance is required because updating the agent alone does not rotate the key.
+- id: CVE-2026-89049
+  published_utc: '2026-09-10'
+  summary: Authenticated remote-host port forwarding can bypass the destination denylist and reach link-local credentials.
+  score: 9.9
+  score_version: '3.1'
+  severity: Critical
+  evidence_url: https://aws.amazon.com/security/security-bulletins/2026-107-aws/
+  scope_note: SSM Agent before 3.3.4851.0; requires permissions to start the affected Session Manager document.
+- id: CVE-2026-81849
+  published_utc: '2026-08-28'
+  summary: Authenticated download-content request can write outside its intended directory, potentially leading to root code execution.
+  score: 8.8
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://aws.amazon.com/security/security-bulletins/2026-091-aws/
+  scope_note: SSM Agent before 3.3.4515.0 and constrained SendCommand use of AWS-DownloadContent.
+checked_utc: '2026-12-07T17:02:00Z'
+window_start_utc: '2026-06-07'

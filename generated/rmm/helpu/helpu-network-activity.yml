@@ -1,0 +1,21 @@
+title: HelpU Remote Support Process Network Activity
+id: de0eb513-9bdd-5374-8d09-701bc76b3c7b
+description: Finds network connections by Windows processes associated with HelpU
+  Remote Support; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/helpu/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \HelpuManager.exe
+  condition: selection

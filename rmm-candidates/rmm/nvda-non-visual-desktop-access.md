@@ -14,7 +14,7 @@ source_record_count: 1
 source_supported_os_claims:
 - Windows
 updated: '2026-12-07'
-updated_utc: '2026-12-07T13:54:08Z'
+updated_utc: '2026-12-07T17:08:25Z'
 ---
 
 # NVDA \(Non-Visual Desktop Access\)

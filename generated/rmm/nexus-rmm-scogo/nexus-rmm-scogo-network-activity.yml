@@ -1,0 +1,21 @@
+title: Nexus RMM (Scogo) Process Network Activity
+id: 70462a16-ec43-534e-ab90-f6023a28c343
+description: Finds network connections by Windows processes associated with Nexus
+  RMM (Scogo); review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/nexus-rmm-scogo/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \nexusrmm.exe
+  condition: selection

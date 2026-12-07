@@ -1,0 +1,23 @@
+title: Seetrol MY Process Network Activity
+id: ef5bbb9f-7624-5cb1-90bd-9a74d3073e8e
+description: Finds network connections by Windows processes associated with Seetrol
+  MY; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.seetrol.co.kr/
+- https://www.seetrol.co.kr/download.php
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \SeetrolAsk.exe
+    - \SeetrolView.exe
+  condition: selection

@@ -1,0 +1,23 @@
+title: Ericom Connect Application Process Presence
+id: 54f99ace-04c8-5932-9584-377c1649f5cf
+description: Finds Windows processes associated with Ericom Connect for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://ericom-tec.ashisuto.co.jp/docs/ecn95/_downloads/EricomConnect95.pdf#page=13
+- https://ericom-tec.ashisuto.co.jp/docs/ecn95/admin/expansion.html
+- https://www.ericom.com/documentation/ericom-connect-log/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \RemoteAgentConfigTool_4_5.exe
+  condition: selection

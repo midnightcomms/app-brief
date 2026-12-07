@@ -1,0 +1,21 @@
+title: OpsBridge Agent Application Process Presence
+id: f99f8520-2a4d-5a60-a9c1-2d3d8d7900d7
+description: Finds Windows processes associated with OpsBridge Agent for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/opsbridge-agent/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \OpsBridgeAgent.exe
+  condition: selection

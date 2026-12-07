@@ -1,0 +1,23 @@
+title: Instant Housecall Application Process Presence
+id: 3672d0b9-3df2-5e63-a058-949a73de2f46
+description: Finds Windows processes associated with Instant Housecall for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/instant-housecall/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \hsloader.exe
+    - \ihcserver.exe
+    - \instanthousecall.exe
+  condition: selection

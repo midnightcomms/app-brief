@@ -1,0 +1,21 @@
+title: OpenFrame Agent Application Process Presence
+id: c78835be-185c-559b-846f-b9e274053b15
+description: Finds Windows processes associated with OpenFrame Agent for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://hub.openframe.ai/onboarding-guides/install-the-openframe-agent-on-windows
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \openframe-client.exe
+  condition: selection

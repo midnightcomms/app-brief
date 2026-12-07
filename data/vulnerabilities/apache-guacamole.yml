@@ -1,0 +1,13 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:apache:guacamole:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Apache%20Guacamole
+  scope_note: The CPE represents the Guacamole software family, including server/web components; it does
+    not imply a target desktop runs a Guacamole agent.
+cves: []
+checked_utc: '2026-12-07T17:00:34Z'
+window_start_utc: '2026-06-07'
+count_status: unknown
+count_note: The NVD API rate limit prevented a complete six-month CVE query for this mapped family.
+cve_basis: cpe

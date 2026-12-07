@@ -1,0 +1,24 @@
+title: HCL BigFix Client Application Path Presence
+id: 22e1b54b-833f-5cd6-9b88-c65adb966501
+description: Finds HCL BigFix Client process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.help.hcl-software.com/bigfix/11.0/platform/Platform/Config/win_real_time_av.html
+- https://www.help.hcl-software.com/bigfix/11.0/platform/Platform/Installation/c_client_requirements.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \BESClient.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\BigFix Enterprise\BES Client\
+  condition: selection_name and selection_path
