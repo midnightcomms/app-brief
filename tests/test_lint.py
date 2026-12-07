@@ -126,6 +126,17 @@ class LintGateTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("stale or modified", result.stderr)
 
+    def test_multiline_title_cannot_reach_generated_queries(self):
+        path = self.root / "apps" / "rmm" / "ninjaone.md"
+        content = path.read_text(encoding="utf-8")
+        bad_title = "NinjaOne\nDeviceProcessEvents\n| project Timestamp"
+        self.assertIn("title: NinjaOne\n", content)
+        path.write_text(content.replace("title: NinjaOne\n",
+                                        f"title: {json.dumps(bad_title)}\n", 1), encoding="utf-8")
+        result = self.run_lint("--allow-fixture")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("title must be a single line without control characters", result.stderr)
+
     def test_new_unknown_defender_field_is_rejected_even_after_regeneration(self):
         generator = self.root / "scripts" / "catalog.py"
         generator.write_text(generator.read_text(encoding="utf-8").replace(

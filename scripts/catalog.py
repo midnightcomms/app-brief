@@ -41,6 +41,7 @@ SLUG = re.compile(r"^[a-z][a-z0-9-]*$")
 DOMAIN = re.compile(r"^(?:\*\.)?[a-z0-9.-]+\.[a-z]{2,}$")
 CVSS_ID = re.compile(r"^CVE-\d{4}-\d{4,}$")
 FILE = re.compile(r"^[A-Za-z0-9._+-](?:[A-Za-z0-9._+ -]*[A-Za-z0-9._+-])?\.exe$", re.I)
+QUERY_COMMENT_CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f\u2028\u2029]")
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")
 BUNDLE_TYPES = (("KQL", ".kql", "kql"), ("LogScale", ".logscale", "logscale"), ("Sigma", ".yml", "sigma"))
 
@@ -77,6 +78,8 @@ def validate_profile(path: Path, meta: dict) -> None:
     for key in ("title", "slug", "category", "summary", "vendor", "website", "updated", "updated_utc"):
         if not isinstance(meta.get(key), str) or not meta[key].strip():
             raise ValueError(f"{path}: {key} is required")
+    if QUERY_COMMENT_CONTROL.search(meta["title"]):
+        raise ValueError(f"{path}: title must be a single line without control characters")
     if meta["slug"] != path.stem or not SLUG.fullmatch(meta["slug"]):
         raise ValueError(f"{path}: slug must match filename")
     if not SLUG.fullmatch(meta["category"]):
@@ -469,12 +472,21 @@ def q(value: str) -> str:
     return json.dumps(value, ensure_ascii=True)
 
 
+def query_comment(label: str, value: str) -> str:
+    """Keep profile metadata inside one query comment line, even without validation."""
+    if not isinstance(value, str) or QUERY_COMMENT_CONTROL.search(value):
+        raise ValueError(f"{label} must be a single line without control characters")
+    return f"// {label}: {value}\n"
+
+
 def kql(meta: dict) -> dict[str, str]:
     slug = meta["slug"]
     names = [x["value"] for x in detected(meta, "binaries")]
     paths = [x["value"] for x in detected(meta, "paths")]
     domains = [x["value"] for x in detected(meta, "domains")]
-    prefix = f"// Application: {meta['title']}\n// Category: {meta['category']}\n// Purpose: presence hunting, not a maliciousness verdict\n"
+    prefix = (query_comment("Application", meta["title"]) +
+              query_comment("Category", meta["category"]) +
+              "// Purpose: presence hunting, not a maliciousness verdict\n")
     if not names and meta.get("presence_mode", "endpoint") == "web":
         host_list = ", ".join(map(q, domains))
         return {f"{slug}-web-presence.kql": prefix +
@@ -714,7 +726,8 @@ def logscale(meta: dict) -> dict[str, str]:
     names = [x["value"] for x in detected(meta, "binaries")]
     paths = [x["value"] for x in detected(meta, "paths")]
     domains = [x["value"] for x in detected(meta, "domains")]
-    prefix = (f"// Application: {meta['title']}\n// Category: {meta['category']}\n"
+    prefix = (query_comment("Application", meta["title"]) +
+              query_comment("Category", meta["category"]) +
               "// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.\n"
               "// Purpose: presence hunting, not a maliciousness verdict.\n")
     out: dict[str, str] = {}

@@ -15,6 +15,20 @@ from lint import logscale_errors
 
 
 class GuardedProcessTests(unittest.TestCase):
+    def test_query_generators_reject_multiline_comment_metadata(self):
+        profile = {
+            "title": "Example App",
+            "slug": "example-app",
+            "category": "utilities",
+            "indicators": {"binaries": [], "paths": [], "domains": []},
+        }
+        for separator in ("\n", "\r", "\u0085", "\u2028", "\u2029"):
+            profile["title"] = f"Example App{separator}DeviceProcessEvents"
+            for generator in (kql, logscale):
+                with self.subTest(separator=repr(separator), generator=generator.__name__):
+                    with self.assertRaisesRegex(ValueError, "Application must be a single line"):
+                        generator(profile)
+
     def test_path_guard_rejects_unreachable_process_branch(self):
         profile = {
             "windows_process_path_guard": True,
