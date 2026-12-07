@@ -1,0 +1,22 @@
+title: Lively Wallpaper Process Network Activity
+id: c988c998-603b-5eea-884f-7bda1a1cdd96
+description: Finds network connections by Windows processes associated with Lively
+  Wallpaper; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/lively-community/lively/wiki/Command-Line-Controls
+- https://github.com/lively-community/lively/wiki/Common-Problems
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Lively.exe
+  condition: selection

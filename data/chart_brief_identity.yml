@@ -94,3 +94,55 @@ links:
     FileZilla Pro. This community package is not verified as vendor-published,
     and its installed process, paths, and signer remain unreviewed.
   status: in-progress
+- source_type: windows
+  source_id: 9PF9RTKMMQ69
+  brief_slug: snapchat
+  identity_source: https://www.microsoft.com/en-us/p/snapchat/9pf9rtkmmq69
+  corroboration_source: https://web.snapchat.com/
+  corroboration_party: first-party
+  scope_note: >-
+    The Store listing names Snapchat from Snap Inc., and Snap operates the
+    browser service described in the brief. No exact Store executable, path,
+    or signer was verified; browser access must not be treated as package use.
+  status: in-progress
+- source_type: windows
+  source_id: 9NH2GPH4JZS4
+  brief_slug: tiktok
+  identity_source: https://www.microsoft.com/en-us/p/tiktok/9nh2gph4jzs4
+  corroboration_source: https://newsroom.tiktok.com/be-wary-of-online-scams-and-fraudulent-apps?from_seo_redirect=1&lang=en-MY
+  corroboration_party: first-party
+  scope_note: Microsoft's exact Store ID is TikTok by TikTok Pte. Ltd., and TikTok names the Microsoft Store
+    as an official app channel. The linked brief covers the TikTok web service. No package-scoped Windows process,
+    path, or signer is attributed to the Store package.
+  status: in-progress
+- source_type: windows
+  source_id: 9WZDNCRFJ3TJ
+  brief_slug: netflix
+  identity_source: https://www.microsoft.com/en-us/p/netflix/9wzdncrfj3tj
+  corroboration_source: https://help.netflix.com/en/node/23931
+  corroboration_party: first-party
+  scope_note: Microsoft's exact Store ID is Netflix by Netflix, Inc., and Netflix documents a separate Windows
+    Store app requiring Edge. The linked brief covers browser access. No current Store-wrapper executable,
+    path, or signer is attributed to the package.
+  status: in-progress
+- source_type: windows
+  source_id: 9P00NQMGBKGP
+  brief_slug: snowhush
+  identity_source: https://www.microsoft.com/et-ee/p/snowhush/9p00nqmgbkgp
+  corroboration_source: https://snowhush.app/
+  corroboration_party: first-party
+  status: in-progress
+  scope_note: The official Snowhush site links directly to the exact Microsoft Store product and its MSIX manifest
+    names Snowhush.exe. The WindowsApps path is derived, not observed on an installed endpoint, so this chart
+    remains in progress. The brief covers the product family and sourced macOS/Linux native paths without assigning
+    them to the Store package.
+- source_type: windows
+  source_id: 9NBLGGH5L9XT
+  brief_slug: instagram
+  identity_source: https://www.microsoft.com/en-us/p/instagram/9nblggh5l9xt
+  corroboration_source: https://apps.microsoft.com/detail/9nblggh5l9xt
+  corroboration_party: third-party
+  status: in-progress
+  scope_note: The Store identifies an Instagram Windows desktop listing. The brief covers official web-service
+    use and business risk; the Store package's process, path, and signer were not verified. A browser DNS hit
+    cannot establish that package's presence.

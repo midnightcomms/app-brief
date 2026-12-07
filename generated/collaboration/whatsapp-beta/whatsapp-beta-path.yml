@@ -1,0 +1,23 @@
+title: WhatsApp Beta Application Path Presence
+id: 358a50f9-17b3-5bc9-9cee-540c58ee7bb9
+description: Finds WhatsApp Beta process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.bleepingcomputer.com/forums/t/805161/persistent-pups-across-pcs/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \WhatsApp.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\5319275A.51895FA4EA97F_
+  condition: selection_name and selection_path

@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Netflix
+  scope_note: >-
+    No exact NVD CPE for Netflix's subscription web service was established in
+    the reviewed search. Device apps, browsers, and the Windows Store wrapper
+    are separate product scopes.
+cves: []

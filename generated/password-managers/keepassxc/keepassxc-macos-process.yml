@@ -4,7 +4,7 @@ description: Finds macOS processes associated with KeePassXC; corroborate with p
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-07'
 references:
 - https://github.com/keepassxreboot/keepassxc-browser/wiki/Troubleshooting-guide
 - https://github.com/keepassxreboot/keepassxc/issues/12129

@@ -1,0 +1,16 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft+Outlook+Mac
+  scope_note: No standalone CPE for this Mac App Store item was verified; Office for Mac suite CPEs are broader
+    than this application.
+cve_basis: product-mention
+cves:
+- id: CVE-2026-70291
+  published_utc: '2026-10-13'
+  summary: A heap-based buffer overflow in Microsoft Office Outlook can permit remote code execution; NVD lists
+    Microsoft Office 365 for Mac before 16.114.26101123 among affected products.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-70291

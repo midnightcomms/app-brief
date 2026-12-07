@@ -1,0 +1,21 @@
+title: TikTok DNS Presence
+id: f91c99b0-36c5-531d-b884-1ed9ebb422ab
+description: Finds DNS lookups for documented TikTok destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://newsroom.tiktok.com/tiktok-tutorial-series-expanding-tiktoks-web-experience?lang=en-GB
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - www.tiktok.com
+  condition: selection_exact

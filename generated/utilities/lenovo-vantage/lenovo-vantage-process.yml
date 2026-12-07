@@ -1,0 +1,21 @@
+title: Lenovo Vantage Application Process Presence
+id: b9628592-ae5f-5a9e-9b1b-e672fc489ea8
+description: Finds Windows processes associated with Lenovo Vantage for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://processchecker.com/file/LenovoVantage.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \LenovoVantage.exe
+  condition: selection

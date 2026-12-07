@@ -542,6 +542,20 @@ WhatsApp Inc.:
   source: https://www.sec.gov/Archives/edgar/data/1326801/000132680114000047/exhibit991auditedwhatsappi.htm
   source_party: third-party
   entity: WhatsApp Inc. (original California corporation)
+Snap Inc.:
+  year: 2010
+  country: United States
+  source: https://www.sec.gov/Archives/edgar/data/1564408/000156459022003868/snap-10k_20211231.htm
+  source_party: third-party
+  fact_scope: organization
+  entity: Snap Inc. (originally Future Freshman, LLC)
+NG PDF Lab:
+  year: 2019
+  country: Not established
+  source: https://appagg.com/windows/business/pdf-x-pdf-editor-pdf-reader-34652217.html?hl=pt
+  source_party: third-party
+  fact_scope: product
+  entity: PDF X product listing; publisher founding date and country not verified
 The Bottles Contributors:
   year: 2017
   country: Not established
@@ -1243,4 +1257,74 @@ GNOME Foundation / GNOME Clocks contributors:
   source_party: first-party
   fact_scope: organization
   country_source: https://handbook.gnome.org/foundation.html
+  country_source_party: first-party
+Apple:
+  year: 1976
+  country: United States
+  source: https://www.apple.com/ca/newsroom/2026/03/apple-to-celebrate-50-years-of-thinking-different/
+  source_party: first-party
+  fact_scope: organization
+  entity: Apple
+Lenovo:
+  year: 1984
+  country: China
+  source: https://www.lenovo.com/us/en/about/who-we-are/history/
+  source_party: first-party
+  fact_scope: organization
+  entity: Lenovo
+Netflix:
+  year: 1997
+  country: United States
+  source: https://ir.netflix.net/files/doc_financials/annual_reports/2018/Form-10K_Q418_Filed.pdf
+  source_party: first-party
+  fact_scope: organization
+  entity: Netflix, Inc.
+Snowhush project (Mykhailo Bezruchko):
+  year: 2026
+  country: Not established
+  source: https://github.com/mbezruchko/Snowhush
+  source_party: first-party
+  fact_scope: project
+  entity: Snowhush open-source project
+Instagram:
+  year: 2010
+  country: United States
+  source: https://about.fb.com/news/2020/10/instagram-10th-birthday/
+  source_party: first-party
+  country_source: https://about.fb.com/news/2012/04/facebook-to-acquire-instagram/
+  country_source_party: first-party
+  fact_scope: product
+  entity: Instagram (Meta Platforms product)
+Python Software Foundation:
+  year: 2001
+  country: United States
+  source: https://www.python.org/psf/press-release/pr200103/
+  source_party: first-party
+Charles Milette:
+  year: 2017
+  country: Canada
+  source: https://github.com/TranslucentTB/TranslucentTB/releases
+  source_party: first-party
+  country_source: https://github.com/sylveon
+  country_source_party: first-party
+  fact_scope: project
+  entity: TranslucentTB project led by Charles Milette
+Sketches SRL:
+  year: 2025
+  country: Italy
+  source: https://www.ufficiocamerale.it/2368/sketches-srl
+  source_party: third-party
+  fact_scope: organization
+  entity: Sketches SRL (2025 registry entry; incorporation date not independently confirmed)
+Apple Inc.:
+  year: 1976
+  country: United States
+  source: https://guides.loc.gov/this-month-in-business-history/april/apple-computer-founded
+  source_party: third-party
+ASUSTeK COMPUTER INC.:
+  year: 1989
+  country: Taiwan
+  source: https://www.asus.com/content/about_asus_history/
+  source_party: first-party
+  country_source: https://www.asus.com/event/Investor/about_profile
   country_source_party: first-party

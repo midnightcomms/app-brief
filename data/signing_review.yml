@@ -990,3 +990,126 @@ products:
     reviewed_utc: '2026-12-06T20:37:50Z'
     scope: Reviewed Linux Flatpak org.gnome.clocks; no product-specific certificate subject or fingerprint
       was verified.
+  whatsapp-beta:
+    status: not-established
+    reviewed_utc: '2026-12-07T00:49:12Z'
+    scope: The Beta package family was observed, but an executable code-signing subject and certificate fingerprint
+      for that installed build were not verified.
+  microsoft-outlook:
+    status: signer-observed
+    reviewed_utc: '2026-12-07T00:49:12Z'
+    signers:
+    - name: Microsoft Corporation (Team ID UBF8T346G9)
+      source: https://talos.talosintelligence.com/vulnerability_reports/TALOS-2024-1972
+      source_party: third-party
+      scope: Cisco Talos reports codesign TeamIdentifier UBF8T346G9 for a 2024 Microsoft Outlook.app build;
+        the exact current Mac App Store leaf certificate and fingerprint were not sampled.
+  facebook:
+    status: not-established
+    reviewed_utc: '2026-12-07T00:49:12Z'
+    scope: The Windows Store package family and process were observed historically, but no current
+      product-specific executable signer or certificate fingerprint was verified.
+  snapchat:
+    status: not-applicable
+    reviewed_utc: '2026-12-07T00:49:12Z'
+    scope: The brief covers confirmed web access; the separate Windows Store package has no verified
+      executable signer and remains in-progress chart research.
+  pdf-x:
+    status: not-established
+    reviewed_utc: '2026-12-07T00:49:12Z'
+    scope: The Store publisher name NG PDF Lab is not an observed executable signer; no PDF X binary
+      certificate subject or fingerprint was verified.
+  tiktok:
+    status: not-applicable
+  netflix:
+    status: not-applicable
+  web-eid-safari:
+    status: not-established
+    scope: RIA source specifies a distribution signing command but leaves the certificate identity parameterized;
+      no installed Store-build leaf subject or fingerprint was observed.
+    source: https://github.com/web-eid/web-eid-app/blob/main/src/mac/CMakeLists.txt
+  lenovo-vantage:
+    status: not-established
+    scope: Lenovo is the Store package publisher; a separate VantageService.exe sample reports signer Lenovo,
+      but no main LenovoVantage.exe certificate subject or fingerprint was verified.
+    source: https://www.freefixer.com/library/file/LenovoVantageService.exe-303312/
+  xcode:
+    status: signer-observed
+    signers:
+    - name: Apple
+      source: https://developer.apple.com/library/archive/qa/qa1900/_index.html
+      source_party: first-party
+      scope: Apple says official Mac App Store and Developer-site Xcode are signed by Apple; exact installed
+        Store-build leaf certificate was not sampled.
+  snowhush:
+    status: not-established
+    reviewed_utc: '2026-12-07T00:48:19Z'
+    scope: The first-party release guide says Microsoft signs the Store MSIX, the direct Windows setup is unsigned,
+      and the macOS DMG is Developer ID signed and notarized. The current installed Store executable signer and
+      Developer ID subject/fingerprint were not verified. These are separate distributions.
+    source: https://github.com/mbezruchko/Snowhush/blob/main/RELEASING.md
+  apple-devices:
+    status: not-established
+    reviewed_utc: '2026-12-07T00:48:19Z'
+    scope: The Store names Apple Inc. as publisher, but no product-specific Authenticode signer name, certificate
+      subject, serial, or fingerprint was verified for AppleDevices.exe or the installed MSIX.
+    source: https://www.microsoft.com/en-us/p/apple-devices/9np83lwlpz9k
+  chatgpt-classic:
+    status: unsigned-observed
+    reviewed_utc: '2026-12-07T00:48:19Z'
+    version: 1.2026.190.0
+    source: https://www.freefixer.com/library/file/ChatGPT%20Classic.exe-323470/
+    source_party: third-party
+    scope: A third-party file inventory reports this observed ChatGPT Classic.exe file unsigned. This is a file-level
+      observation only; it does not establish the Store container signature or signing state of other releases.
+  instagram:
+    status: not-applicable
+    reviewed_utc: '2026-12-07T00:48:19Z'
+  python-install-manager:
+    status: not-established
+    reviewed_utc: '2026-12-07T00:48:19Z'
+    scope: The Python docs identify a Python Software Foundation signing subject for runtime-index catalog files,
+      not the installed Store executable. The package-specific Authenticode signer, certificate, and fingerprint
+      were not independently verified.
+    source: https://docs.python.org/3/using/windows.html
+  translucenttb:
+    reviewed_utc: '2026-12-07T00:52:55Z'
+    status: signer-observed
+    signers:
+    - name: Charles Milette
+      source: https://translucenttb.dev/download/
+      source_party: third-party
+      scope: Third-party inspection of 2026.2 portable TranslucentTB.exe only; Store package signature uses a
+        different identity and should be checked locally.
+  lively-wallpaper:
+    reviewed_utc: '2026-12-07T00:52:55Z'
+    status: not-established
+    scope: No current executable certificate subject or fingerprint established for the Sketches SRL Microsoft
+      Store build.
+  telegram-macos:
+    reviewed_utc: '2026-12-07T00:52:55Z'
+    status: signer-observed
+    signers:
+    - name: TELEGRAM MESSENGER LLP (Team ID 6N38VWS5BX)
+      source: https://appcatalog.cloud/apps/telegram
+      source_party: third-party
+      scope: The deployment catalog records the designated signing requirement for ru.keepcoder.Telegram
+        with Team ID 6N38VWS5BX; the current Mac App Store leaf certificate and fingerprint were not sampled.
+  icloud-windows:
+    reviewed_utc: '2026-12-07T00:52:55Z'
+    status: signer-observed
+    signers:
+    - name: Apple Inc.
+      source: https://www.trojaner-board.de/log-analyse-auswertung/220920-windows11-sicherheitswarnungen-vor-einem-trojaner-von-modzilla-firefox-print.html
+      source_party: third-party
+      scope: Observed iCloud for Windows 15.7 Store package executable signer; current 15.10 release and individual
+        components require local validation.
+  myasus:
+    reviewed_utc: '2026-12-07T00:52:55Z'
+    status: signer-observed
+    signers:
+    - name: ASUSTeK COMPUTER INC.
+      source: https://www.bleepingcomputer.com/forums/t/816235/agressive-persistant-household-malware/
+      source_party: third-party
+      scope: Observed AsusMyASUS.exe in B9ECED6F.ASUSPCAssistant Store package version 4.0.66.0; validate current
+        version and chain.

@@ -1,0 +1,21 @@
+title: Snapchat DNS Presence
+id: 8f00c18a-4d47-5da5-a5fa-18f8830b72ed
+description: Finds DNS lookups for documented Snapchat destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://web.snapchat.com/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - web.snapchat.com
+  condition: selection_exact

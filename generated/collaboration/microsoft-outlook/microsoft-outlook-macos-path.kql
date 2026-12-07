@@ -1,0 +1,7 @@
+// Application: Microsoft Outlook
+// Category: collaboration
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Microsoft Outlook") and (FolderPath startswith "/Applications/Microsoft Outlook.app/Contents/MacOS/Microsoft Outlook")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

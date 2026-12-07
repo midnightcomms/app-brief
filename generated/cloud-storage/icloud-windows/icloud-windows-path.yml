@@ -1,0 +1,27 @@
+title: iCloud for Windows Application Path Presence
+id: 711d437a-3307-51ae-8a31-07f06abbddda
+description: Finds iCloud for Windows process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/AdguardTeam/CompatibilityIssues/issues/99
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \iCloudHome.exe
+    - \iCloudDrive.exe
+    - \iCloudPhotos.exe
+    - \iCloudCKKS.exe
+    - \iCloudPasswords.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\AppleInc.iCloud_
+  condition: selection_name and selection_path

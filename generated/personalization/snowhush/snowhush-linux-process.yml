@@ -1,0 +1,21 @@
+title: Snowhush Linux Process Presence
+id: 79af076e-277f-5529-a6b3-90dab4c04a6c
+description: Finds Linux processes associated with Snowhush; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/mbezruchko/Snowhush/blob/main/linux/packaging/package.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /snowhush
+  condition: selection

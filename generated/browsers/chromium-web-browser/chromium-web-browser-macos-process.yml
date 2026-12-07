@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Chromium Web Browser; corrobo
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-07'
 references:
 - https://www.chromium.org/developers/how-tos/run-chromium-with-flags/
 falsepositives:

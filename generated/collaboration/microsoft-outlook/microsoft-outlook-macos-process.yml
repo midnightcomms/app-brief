@@ -1,0 +1,21 @@
+title: Microsoft Outlook macOS Process Presence
+id: 96c6c4d0-db59-577a-a814-5352b1250a42
+description: Finds macOS processes associated with Microsoft Outlook; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://learn.microsoft.com/en-us/answers/questions/4635662/microsoft-outlook-for-mac-version-16-84-fails-to-o
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Microsoft Outlook
+  condition: selection

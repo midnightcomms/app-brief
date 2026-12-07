@@ -250,6 +250,11 @@ def validate_profile(path: Path, meta: dict) -> None:
                 raise ValueError(f"{path}: invalid domain {value}")
             if kind == "paths" and (not re.match(r"^[A-Z]:\\", value, re.I) or '"' in value):
                 raise ValueError(f"{path}: invalid Windows path {value}")
+    path_guard = meta.get("windows_process_path_guard", False)
+    if not isinstance(path_guard, bool):
+        raise ValueError(f"{path}: windows_process_path_guard must be true or false")
+    if path_guard and (mode != "endpoint" or not detected(meta, "binaries") or not detected(meta, "paths")):
+        raise ValueError(f"{path}: Windows process path guard needs detected binaries and paths")
     certificates = indicators.get("certificates")
     if not isinstance(certificates, list):
         raise ValueError(f"{path}: indicators.certificates must be a list (empty if unverified)")
@@ -447,14 +452,21 @@ def kql(meta: dict) -> dict[str, str]:
             f"| where RemoteHost in~ ({host_list})\n"
             "| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType\n"}
     name_list = ", ".join(map(q, names))
+    guarded_paths = " or ".join(f"FolderPath startswith {q(p)}" for p in paths)
+    guarded_network_paths = " or ".join(f"InitiatingProcessFolderPath startswith {q(p)}" for p in paths)
+    process_filter = f"FileName in~ ({name_list})"
+    network_filter = f"InitiatingProcessFileName in~ ({name_list})"
+    if meta.get("windows_process_path_guard"):
+        process_filter += f" and ({guarded_paths})"
+        network_filter += f" and ({guarded_network_paths})"
     out = {
         f"{slug}-process.kql": prefix +
         "DeviceProcessEvents\n| where Timestamp > ago(30d)\n"
-        f"| where FileName in~ ({name_list})\n"
+        f"| where {process_filter}\n"
         "| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine\n",
         f"{slug}-signing.kql": prefix +
         "DeviceProcessEvents\n| where Timestamp > ago(30d)\n"
-        f"| where FileName in~ ({name_list}) and isnotempty(SHA1)\n"
+        f"| where {process_filter} and isnotempty(SHA1)\n"
         "| join kind=leftouter (DeviceFileCertificateInfo\n"
         "    | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber\n"
         ") on SHA1\n"
@@ -462,7 +474,7 @@ def kql(meta: dict) -> dict[str, str]:
         f"{slug}-network-activity.kql": prefix +
         "// Process-attributed network activity; destinations are observations, not vendor IOCs.\n"
         "DeviceNetworkEvents\n| where Timestamp > ago(30d)\n"
-        f"| where InitiatingProcessFileName in~ ({name_list})\n"
+        f"| where {network_filter}\n"
         "| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType\n",
     } if names else {}
     certificate_serials = [cert["serial"] for cert in meta["indicators"]["certificates"]]
@@ -478,7 +490,7 @@ def kql(meta: dict) -> dict[str, str]:
         out[f"{slug}-signer-presence.kql"] = (prefix +
             "// Product-scoped process and observed signer. Signer names can span products and rotate.\n"
             "DeviceProcessEvents\n| where Timestamp > ago(30d)\n"
-            f"| where FileName in~ ({name_list}) and isnotempty(SHA1)\n"
+            f"| where {process_filter} and isnotempty(SHA1)\n"
             "| join kind=inner (DeviceFileCertificateInfo\n"
             f"    | where Signer in~ ({signer_list})\n"
             "    | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber\n"
@@ -500,7 +512,7 @@ def kql(meta: dict) -> dict[str, str]:
             else f"(RemoteHost =~ {q(d)} or RemoteHost endswith {q('.' + d)})"
             for d in domains
         )
-        out[f"{slug}-network.kql"] = prefix + "DeviceNetworkEvents\n| where Timestamp > ago(30d)\n" + f"| where InitiatingProcessFileName in~ ({name_list})\n" + "| extend RemoteHost = iff(RemoteUrl contains \"://\", tostring(parse_url(RemoteUrl).Host), RemoteUrl)\n" + f"| where {clauses}\n" + "| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol\n"
+        out[f"{slug}-network.kql"] = prefix + "DeviceNetworkEvents\n| where Timestamp > ago(30d)\n" + f"| where {network_filter}\n" + "| extend RemoteHost = iff(RemoteUrl contains \"://\", tostring(parse_url(RemoteUrl).Host), RemoteUrl)\n" + f"| where {clauses}\n" + "| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol\n"
     for platform, inventory in meta.get("platform_indicators", {}).items():
         process_items = [x for x in inventory.get("processes", []) if x.get("detect", True)]
         guarded_items = [x for x in process_items if x.get("require_marker")]
@@ -569,14 +581,24 @@ def sigma(meta: dict) -> dict[str, str]:
         "falsepositives": ["Ordinary website visit, preview, or authorized use; corroborate with account and browser records."] if meta.get("presence_mode") == "web" else ["Authorized installation or use; verify against the organization's approved software inventory."],
         "level": "informational",
     }
+    path_guard = meta.get("windows_process_path_guard", False)
+    if path_guard:
+        common["references"] = sorted(set(common["references"]) | {x["source"] for x in detected(meta, "paths")})
     if names:
+        process_detection = (
+            {"selection_name": {"Image|endswith": ["\\" + name for name in names]},
+             "selection_path": {"Image|startswith": paths},
+             "condition": "selection_name and selection_path"}
+            if path_guard else
+            {"selection": {"Image|endswith": ["\\" + name for name in names]}, "condition": "selection"}
+        )
         rule = {
             "title": f"{meta['title']} Application Process Presence",
             "id": str(uuid.uuid5(NAMESPACE, slug + ":process")),
             "description": f"Finds Windows processes associated with {meta['title']} for application inventory and threat hunting.",
             **common,
             "logsource": {"category": "process_creation", "product": "windows"},
-            "detection": {"selection": {"Image|endswith": ["\\" + name for name in names]}, "condition": "selection"},
+            "detection": process_detection,
         }
         out[f"{slug}-process.yml"] = yaml.safe_dump(rule, sort_keys=False, allow_unicode=True)
         network_rule = {
@@ -585,7 +607,7 @@ def sigma(meta: dict) -> dict[str, str]:
             "description": f"Finds network connections by Windows processes associated with {meta['title']}; review destinations and signer before attribution.",
             **common,
             "logsource": {"category": "network_connection", "product": "windows"},
-            "detection": {"selection": {"Image|endswith": ["\\" + name for name in names]}, "condition": "selection"},
+            "detection": process_detection,
         }
         out[f"{slug}-network-activity.yml"] = yaml.safe_dump(network_rule, sort_keys=False, allow_unicode=True)
         if paths:
@@ -666,12 +688,15 @@ def logscale(meta: dict) -> dict[str, str]:
     out: dict[str, str] = {}
     if names:
         name_pattern = "|".join(re.escape(name) for name in names)
+        path_pattern = "|".join(re.escape(path).replace(r"\ ", " ") for path in paths)
+        image_filter = f"ImageFileName=/\\\\(?:{name_pattern})$/i"
+        if meta.get("windows_process_path_guard"):
+            image_filter = f"({image_filter} and ImageFileName=/^(?:{path_pattern})/i)"
         out[f"{slug}-process.logscale"] = (prefix +
             "#event_simpleName=ProcessRollup2\n| event_platform=Win\n"
-            f"| ImageFileName=/\\\\(?:{name_pattern})$/i\n"
+            f"| {image_filter}\n"
             "| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)\n")
         if paths:
-            path_pattern = "|".join(re.escape(path).replace(r"\ ", " ") for path in paths)
             out[f"{slug}-path.logscale"] = (prefix +
                 "#event_simpleName=ProcessRollup2\n| event_platform=Win\n"
                 f"| ImageFileName=/^(?:{path_pattern})/i\n"
@@ -940,7 +965,7 @@ def cve_intro(meta: dict) -> str:
                 "and component versions before treating an installed build as vulnerable. This is a minimum "
                 "observed list, not an exhaustive product CVE count.")
     if snapshot.get("cve_basis") == "product-mention":
-        mapping_note = ("The reviewed CPE family did not link these CVEs, so this is a minimum observed list, "
+        mapping_note = ("Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, "
                         if cpe["status"] == "matched" else
                         "No current product CPE is mapped, so this is a minimum observed list, ")
         return (f"**Verified NVD product mentions: at least {len(snapshot['cves'])}.** "

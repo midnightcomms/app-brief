@@ -1,0 +1,21 @@
+title: Snowhush macOS Process Presence
+id: 83d5637d-6497-5dc0-9207-e5e948b52c7c
+description: Finds macOS processes associated with Snowhush; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/mbezruchko/Snowhush/issues/104
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Snowhush
+  condition: selection

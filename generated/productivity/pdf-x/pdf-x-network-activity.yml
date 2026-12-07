@@ -1,0 +1,25 @@
+title: 'PDF X: PDF Editor & PDF Reader Process Network Activity'
+id: 08909bd0-1de4-5eaf-8d9d-8e6c3eaebef5
+description: 'Finds network connections by Windows processes associated with PDF X:
+  PDF Editor & PDF Reader; review destinations and signer before attribution.'
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.file.net/process/filewatcher.exe.html
+- https://www.file.net/process/pdf.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \pdf.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\6760NGPDFLab.PDFX_
+  condition: selection_name and selection_path

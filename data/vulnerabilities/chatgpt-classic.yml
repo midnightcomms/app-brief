@@ -1,0 +1,6 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ChatGPT+Classic
+  scope_note: No exact CPE was verified for the legacy ChatGPT Classic Store package; third-party wrappers and the newer Windows app are excluded.
+cves: []

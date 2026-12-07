@@ -1,0 +1,9 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:apple:icloud:*:*:*:*:*:windows:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Apple+iCloud
+  scope_note: NVD uses the Apple iCloud for Windows application family in historical vulnerability configurations;
+    compare affected version bounds to the installed Store package 15.x, and exclude iCloud service or Mac-only
+    findings.
+cves: []

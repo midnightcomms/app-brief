@@ -1,0 +1,25 @@
+title: iCloud for Windows Application Process Presence
+id: cf743451-2486-5287-b8c1-8371a3bc4ccd
+description: Finds Windows processes associated with iCloud for Windows for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/AdguardTeam/CompatibilityIssues/issues/99
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \iCloudHome.exe
+    - \iCloudDrive.exe
+    - \iCloudPhotos.exe
+    - \iCloudCKKS.exe
+    - \iCloudPasswords.exe
+  condition: selection

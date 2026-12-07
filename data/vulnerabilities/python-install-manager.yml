@@ -1,0 +1,11 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:python:pymanager:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=pymanager
+  scope_note: >-
+    The python:pymanager application family matches the Python Install Manager.
+    NVD's CVE-2026-5271 configuration includes version 26.0; that April 2026
+    publication is outside the current six-month window. CPython runtimes and
+    pip packages are separate products. Recheck the CPE API before publication.
+cves: []

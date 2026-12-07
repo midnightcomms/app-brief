@@ -1,0 +1,26 @@
+title: Facebook Process Network Activity
+id: ecbdf794-a31c-54c8-a30a-d8c88683983d
+description: Finds network connections by Windows processes associated with Facebook;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC4794233/
+- https://www.facebook.com/
+- https://www.file.net/process/winuapentry.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \WinUAPEntry.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Facebook.Facebook_
+  condition: selection_name and selection_path

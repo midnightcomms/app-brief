@@ -1,0 +1,22 @@
+title: Apple Devices Application Process Presence
+id: e6748fbf-6993-5baf-b09d-e2663d2c6e50
+description: Finds Windows processes associated with Apple Devices for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.bleepingcomputer.com/forums/t/796234/windows-11-driver-update-lengthy/
+- https://www.windowstasks.com/company/apple-inc
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \AppleDevices.exe
+  condition: selection

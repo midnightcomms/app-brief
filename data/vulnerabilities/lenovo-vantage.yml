@@ -1,0 +1,29 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:lenovo:vantage:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Lenovo%20Vantage
+  scope_note: >-
+    Consumer Lenovo Vantage application family. Commercial Vantage is a separate
+    edition; CVE-2026-12036 applies to the VantageCoreAddin component, while
+    CVE-2026-15994 names the consumer Vantage app as affected. Check component
+    and installed version before applying either vulnerability.
+cves:
+- id: CVE-2026-12036
+  published_utc: '2026-08-13'
+  summary: >-
+    Improper link following in VantageCoreAddin for Lenovo Vantage and Commercial
+    Vantage could let a local authenticated user delete arbitrary files with
+    elevated privileges; fixed add-in version 1.1.0.51.
+  score: 6.9
+  score_version: '4.0'
+  severity: MEDIUM
+- id: CVE-2026-15994
+  published_utc: '2026-08-13'
+  summary: >-
+    Improper link following in Lenovo Vantage and Commercial Vantage could let
+    a local authenticated user execute code with elevated privileges; consumer
+    Vantage is fixed in version 10.2606.12.
+  score: 7.3
+  score_version: '4.0'
+  severity: HIGH

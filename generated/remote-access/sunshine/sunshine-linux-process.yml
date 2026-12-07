@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Sunshine; corroborate with pa
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-07'
 references:
 - https://github.com/flathub/dev.lizardbyte.app.Sunshine/blob/master/dev.lizardbyte.app.Sunshine.yml
 falsepositives:

@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Telegram+MacOS
+  scope_note: NVD has a historical Telegram 9.5.3 for macOS CPE (cpe:2.3:a:telegram:telegram:9.5.3:*:*:*:*:macos:*:*),
+    tied to CVE-2023-26818; no current native Mac release-family mapping was verified. Do not transfer Telegram
+    Desktop CVEs.
+  historical_only: true
+cves: []

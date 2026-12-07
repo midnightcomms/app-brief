@@ -5,8 +5,8 @@ category: ai-tools
 summary: Anthropic's Windows desktop client for Claude chat and local workflow integrations.
 vendor: Anthropic
 website: https://claude.com/download
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:39:16Z'
+updated: '2026-12-07'
+updated_utc: '2026-12-07T01:02:06Z'
 chart_aliases:
 - source_type: windows
   source_id: 9P6K58THS811
@@ -95,7 +95,7 @@ Claude.exe is a short, copyable filename. Require package identity, path, hash, 
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 2.** These CVEs were published from 2026-06-06 through 2026-12-06 UTC and mention this product explicitly; checked 2026-12-06T21:38:48Z. The reviewed CPE family did not link these CVEs, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 2.** These CVEs were published from 2026-06-06 through 2026-12-06 UTC and mention this product explicitly; checked 2026-12-06T21:38:48Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

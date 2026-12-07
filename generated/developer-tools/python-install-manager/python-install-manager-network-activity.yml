@@ -1,0 +1,22 @@
+title: Python Install Manager Process Network Activity
+id: 96c0f1bf-1fc0-5d72-b80a-fb7b438de48a
+description: Finds network connections by Windows processes associated with Python
+  Install Manager; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.python.org/3/using/windows.html
+- https://github.com/python/pymanager/issues/371
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \pymanager.exe
+  condition: selection

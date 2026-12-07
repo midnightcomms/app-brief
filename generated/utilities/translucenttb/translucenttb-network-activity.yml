@@ -1,0 +1,21 @@
+title: TranslucentTB Process Network Activity
+id: 5ebd52d0-03e2-5c82-acb0-4cecd3576d7b
+description: Finds network connections by Windows processes associated with TranslucentTB;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/TranslucentTB/TranslucentTB
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \TranslucentTB.exe
+  condition: selection

@@ -1,0 +1,25 @@
+title: iCloud for Windows Process Network Activity
+id: e9b744d5-aaa3-5ea0-b193-f94157e9f16d
+description: Finds network connections by Windows processes associated with iCloud
+  for Windows; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/AdguardTeam/CompatibilityIssues/issues/99
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \iCloudHome.exe
+    - \iCloudDrive.exe
+    - \iCloudPhotos.exe
+    - \iCloudCKKS.exe
+    - \iCloudPasswords.exe
+  condition: selection

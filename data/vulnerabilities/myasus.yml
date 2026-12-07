@@ -1,0 +1,9 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:asus:myasus:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=MyASUS
+  scope_note: NVD identifies the MyASUS application family; ASUS System Control Interface, Software Manager,
+    Armoury Crate, and DriverHub are separate products or companion components requiring independent version
+    applicability.
+cves: []

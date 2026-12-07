@@ -1,0 +1,22 @@
+title: ChatGPT Classic Application Process Presence
+id: 6a6c9922-fc09-5873-bc07-bd9402e32c18
+description: Finds Windows processes associated with ChatGPT Classic for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://chatgpt.com/
+- https://mole.fit/windows/tested-apps/chatgpt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ChatGPT Classic.exe
+  condition: selection

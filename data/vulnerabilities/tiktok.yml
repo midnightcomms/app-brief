@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=TikTok
+  scope_note: >-
+    No exact NVD CPE for the TikTok web service was established in the reviewed
+    search. Mobile apps, unofficial downloaders, and the separate Windows Store
+    wrapper require product-specific package and version evidence.
+cves: []

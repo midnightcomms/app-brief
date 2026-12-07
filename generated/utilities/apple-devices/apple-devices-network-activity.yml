@@ -1,0 +1,22 @@
+title: Apple Devices Process Network Activity
+id: 697bfc10-19a1-5f9b-96ac-94f3f7371612
+description: Finds network connections by Windows processes associated with Apple
+  Devices; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.bleepingcomputer.com/forums/t/796234/windows-11-driver-update-lengthy/
+- https://www.windowstasks.com/company/apple-inc
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \AppleDevices.exe
+  condition: selection

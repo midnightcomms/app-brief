@@ -1,0 +1,26 @@
+title: Facebook Application Process Presence
+id: a342904d-60a5-5656-862d-de3fcf3e65db
+description: Finds Windows processes associated with Facebook for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC4794233/
+- https://www.facebook.com/
+- https://www.file.net/process/winuapentry.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \WinUAPEntry.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Facebook.Facebook_
+  condition: selection_name and selection_path

@@ -998,3 +998,119 @@ links:
   reviewed_utc: '2026-12-06T20:37:50Z'
   scope_note: The process and executable path are scoped to the reviewed Flathub package org.gnome.clocks;
     verify the installed revision and Flatpak app ID.
+- source_type: windows
+  source_id: 9NBDXK71NK08
+  brief_slug: whatsapp-beta
+  identity_source: https://www.microsoft.com/en-us/p/whatsapp-beta/9nbdxk71nk08
+  reviewed_utc: '2026-12-07T00:49:12Z'
+  scope_note: The observed WhatsApp Beta process sits in the 5319275A.51895FA4EA97F_
+    Store family; WhatsApp.exe alone also matches stable releases, so verify the package path.
+- source_type: macos
+  source_id: '985367838'
+  brief_slug: microsoft-outlook
+  identity_source: https://apps.apple.com/us/app/microsoft-outlook/id985367838
+  reviewed_utc: '2026-12-07T00:49:12Z'
+  scope_note: A version 16.84 Mac crash report shows process, bundle ID, full executable
+    path, and exact App Store item ID; verify the installed version and signature.
+- source_type: windows
+  source_id: 9WZDNCRFJ2WL
+  brief_slug: facebook
+  identity_source: https://www.microsoft.com/en-us/p/facebook/9wzdncrfj2wl
+  reviewed_utc: '2026-12-07T00:49:12Z'
+  scope_note: Historical Facebook.Facebook_ package evidence includes WinUAPEntry.exe;
+    the generic launcher name needs package-path corroboration on current builds.
+- source_type: windows
+  source_id: 9P3CP9G025RM
+  brief_slug: pdf-x
+  identity_source: https://www.microsoft.com/en-us/p/pdf-x-pdf-editor-pdf-reader/9p3cp9g025rm
+  reviewed_utc: '2026-12-07T00:49:12Z'
+  scope_note: pdf.exe and FileWatcher.exe were observed under the 6760NGPDFLab.PDFX_
+    package family; those generic names require path and package verification.
+- source_type: macos
+  source_id: '1576665083'
+  brief_slug: web-eid-safari
+  identity_source: https://apps.apple.com/ee/app/web-eid/id1576665083
+  reviewed_utc: '2026-12-07T00:48:37Z'
+  scope_note: Exact RIA Mac App Store Safari host. RIA's source builds web-eid-safari.app with executable web-eid-safari;
+    an independent Mac inventory observes /Applications/web-eid-safari.app and package eu.web-eid.web-eid-safari.
+    The separately distributed web-eid.app host is excluded.
+- source_type: windows
+  source_id: 9WZDNCRFJ4MV
+  brief_slug: lenovo-vantage
+  identity_source: https://www.microsoft.com/en-us/p/lenovo-vantage/9wzdncrfj4mv
+  reviewed_utc: '2026-12-07T00:48:37Z'
+  scope_note: Consumer Lenovo Vantage Store package E046963F.LenovoCompanion; third-party process inventories
+    observe LenovoVantage.exe under its versioned WindowsApps package folder. Commercial Vantage is separate.
+    Check installed package identity and version with any path match.
+- source_type: macos
+  source_id: '497799835'
+  brief_slug: xcode
+  identity_source: https://apps.apple.com/us/app/xcode/id497799835
+  reviewed_utc: '2026-12-07T00:48:37Z'
+  scope_note: Apple developer-forum crash report includes Xcode process, /Applications/Xcode.app/Contents/MacOS/Xcode,
+    com.apple.dt.Xcode, and exact App Item ID 497799835 in one observation. Developer-site distributions should
+    be checked separately for package provenance.
+- source_type: windows
+  source_id: 9NP83LWLPZ9K
+  brief_slug: apple-devices
+  identity_source: https://www.microsoft.com/en-us/p/apple-devices/9np83lwlpz9k
+  reviewed_utc: '2026-12-07T00:48:19Z'
+  scope_note: Apple Devices for Windows is the Store product; a user-submitted AppX crash report observed AppleDevices.exe
+    under the AppleInc.AppleDevices_ package folder. That 2024 version is an identity and layout example, not
+    a current version claim. Finder on macOS is a different product surface.
+- source_type: windows
+  source_id: 9NT1R1C2HH7J
+  brief_slug: chatgpt-classic
+  identity_source: https://www.microsoft.com/en-us/p/chatgpt-classic/9nt1r1c2hh7j
+  reviewed_utc: '2026-12-07T00:48:19Z'
+  scope_note: OpenAI calls this exact Store ID ChatGPT Classic. Independent observations show ChatGPT Classic.exe
+    in the OpenAI.ChatGPT-Desktop_ WindowsApps package; the current OpenAI.Codex Windows app uses a different
+    Store ID and footprint.
+- source_type: windows
+  source_id: 9NQ7512CXL7T
+  brief_slug: python-install-manager
+  identity_source: https://www.microsoft.com/en-us/p/python-install-manager/9nq7512cxl7t
+  reviewed_utc: '2026-12-07T00:48:19Z'
+  scope_note: Python's documentation identifies this exact Store ID and distinguishes its PythonSoftwareFoundation.PythonManager_qbz5n2kfra8p0
+    alias family from the Python.org MSIX. A user diagnostic observed pymanager.exe and the matching WindowsApps
+    Store package; generic py.exe/python.exe aliases are excluded from standalone presence detection.
+- source_type: windows
+  source_id: 9PF4KZ2VN4W9
+  brief_slug: translucenttb
+  identity_source: https://www.microsoft.com/en-us/p/translucenttb-taskbar-customization-tool/9pf4kz2vn4w9
+  reviewed_utc: '2026-12-07T00:52:55Z'
+  scope_note: The Store chart title includes a taskbar-customization suffix; the project README links this
+    exact Store ID. A Store package report observes TranslucentTB.exe beneath the versioned 28017CharlesMilette.TranslucentTB
+    package; verify the full family and version.
+- source_type: windows
+  source_id: 9NTM2QC6QWS7
+  brief_slug: lively-wallpaper
+  identity_source: https://www.microsoft.com/en-us/p/lively-wallpaper/9ntm2qc6qws7
+  reviewed_utc: '2026-12-07T00:52:55Z'
+  scope_note: The project links this exact Store ID, and its command-line guide documents Lively.exe under
+    the 12030rocksdanister.LivelyWallpaper Store package. Standalone builds and optional playback helpers have
+    different scopes.
+- source_type: macos
+  source_id: '747648890'
+  brief_slug: telegram-macos
+  identity_source: https://apps.apple.com/us/app/telegram/id747648890
+  reviewed_utc: '2026-12-07T00:52:55Z'
+  scope_note: The App Store record is the native Mac Telegram client, separate from Qt Telegram Desktop. A
+    native-client crash report observes process Telegram and /Applications/Telegram.app/Contents/MacOS/Telegram
+    with bundle ID ru.keepcoder.Telegram; the visible name and path can overlap Qt builds, so confirm the bundle
+    ID.
+- source_type: windows
+  source_id: 9PKTQ5699M62
+  brief_slug: icloud-windows
+  identity_source: https://www.microsoft.com/en-us/p/icloud/9pktq5699m62
+  reviewed_utc: '2026-12-07T00:52:55Z'
+  scope_note: The Store chart calls this iCloud; Apple calls the Windows client iCloud for Windows. A 2026
+    Store-package inventory observes multiple iCloud executables beneath AppleInc.iCloud_15.10.39.0_x64__nzyj5cx40ttqa;
+    full package identity and version should be confirmed.
+- source_type: windows
+  source_id: 9N7R5S6B0ZZH
+  brief_slug: myasus
+  identity_source: https://www.microsoft.com/bg-bg/p/myasus/9n7r5s6b0zzh
+  reviewed_utc: '2026-12-07T00:52:55Z'
+  scope_note: ASUS links this exact Store ID. A 2026 endpoint log observes AsusMyASUS.exe beneath B9ECED6F.ASUSPCAssistant_4.0.66.0_x64__qmba6cd70vzyy;
+    the separate ASUS System Control Interface driver and services are outside this executable profile.

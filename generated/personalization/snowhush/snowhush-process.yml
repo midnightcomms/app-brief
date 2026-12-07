@@ -1,0 +1,21 @@
+title: Snowhush Application Process Presence
+id: 238bf279-bc05-5289-b525-61c0549687d1
+description: Finds Windows processes associated with Snowhush for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/mbezruchko/Snowhush/blob/main/windows/store/AppxManifest.xml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Snowhush.exe
+  condition: selection

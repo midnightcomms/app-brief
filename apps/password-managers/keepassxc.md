@@ -5,8 +5,8 @@ category: password-managers
 summary: Local encrypted password-vault manager with browser, SSH-agent, and command-line integration.
 vendor: KeePassXC Team
 website: https://keepassxc.org/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:17:38Z'
+updated: '2026-12-07'
+updated_utc: '2026-12-07T01:02:06Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
@@ -152,7 +152,7 @@ The source repository creation date establishes the public project record, not i
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 2.** These CVEs were published from 2026-06-06 through 2026-12-06 UTC and mention this product explicitly; checked 2026-12-06T19:54:41Z. The reviewed CPE family did not link these CVEs, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 2.** These CVEs were published from 2026-06-06 through 2026-12-06 UTC and mention this product explicitly; checked 2026-12-06T19:54:41Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

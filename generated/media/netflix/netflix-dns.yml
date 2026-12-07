@@ -1,0 +1,21 @@
+title: Netflix DNS Presence
+id: ec8fe3da-4eab-5e88-ae5a-3e8f7528e36b
+description: Finds DNS lookups for documented Netflix destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://help.netflix.com/en/node/12983
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - www.netflix.com
+  condition: selection_exact

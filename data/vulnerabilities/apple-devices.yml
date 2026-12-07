@@ -1,0 +1,6 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Apple+Devices
+  scope_note: No exact CPE was verified for the Apple Devices Windows Store app; iOS, macOS, iTunes, and iCloud are separate products.
+cves: []

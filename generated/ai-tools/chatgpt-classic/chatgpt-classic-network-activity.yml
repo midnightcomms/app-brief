@@ -1,0 +1,22 @@
+title: ChatGPT Classic Process Network Activity
+id: 3b935aaf-f3a9-51cd-bdcd-3b0f02c263c2
+description: Finds network connections by Windows processes associated with ChatGPT
+  Classic; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://chatgpt.com/
+- https://mole.fit/windows/tested-apps/chatgpt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ChatGPT Classic.exe
+  condition: selection

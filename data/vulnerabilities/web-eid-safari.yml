@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Web%20eID
+  scope_note: >-
+    No exact NVD CPE for the Web eID for Safari Mac App Store host was established
+    in the reviewed search. DigiDoc4, the Web eID native host, and card middleware
+    are separate product scopes.
+cves: []

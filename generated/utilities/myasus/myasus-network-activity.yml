@@ -1,0 +1,22 @@
+title: MyASUS Process Network Activity
+id: 11273ff3-29fd-5b71-8ed6-f45f3ee28be2
+description: Finds network connections by Windows processes associated with MyASUS;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.bleepingcomputer.com/forums/t/816235/agressive-persistant-household-malware/
+- https://www.freefixer.com/library/file/MyASUS.exe-303786/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \AsusMyASUS.exe
+  condition: selection

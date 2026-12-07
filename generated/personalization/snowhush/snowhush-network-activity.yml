@@ -1,0 +1,21 @@
+title: Snowhush Process Network Activity
+id: 03d2510d-fcde-5bd9-abcd-ca74c53ecd19
+description: Finds network connections by Windows processes associated with Snowhush;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/mbezruchko/Snowhush/blob/main/windows/store/AppxManifest.xml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Snowhush.exe
+  condition: selection

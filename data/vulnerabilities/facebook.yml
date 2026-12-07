@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Facebook+Windows+Store
+  scope_note: No exact NVD CPE was verified for the Facebook.Facebook Microsoft Store family; unrelated Facebook
+    web/mobile issues are excluded.
+cves: []

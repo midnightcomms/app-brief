@@ -15,6 +15,38 @@ from lint import logscale_errors
 
 
 class GuardedProcessTests(unittest.TestCase):
+    def test_generic_windows_image_requires_package_path_in_each_language(self):
+        profile = {
+            "title": "Example App",
+            "slug": "guarded-windows",
+            "category": "utilities",
+            "updated": "2026-12-07",
+            "windows_process_path_guard": True,
+            "signing_review": {"status": "not-established"},
+            "indicators": {
+                "binaries": [{"value": "pdf.exe", "source": "https://example.org/process"}],
+                "paths": [{"value": r"C:\Program Files\WindowsApps\Example.PDF_", "source": "https://example.org/path"}],
+                "domains": [], "certificates": [],
+            },
+        }
+        queries = kql(profile)
+        self.assertIn('FolderPath startswith "C:\\\\Program Files\\\\WindowsApps\\\\Example.PDF_"',
+                      queries["guarded-windows-process.kql"])
+        self.assertIn('FolderPath startswith "C:\\\\Program Files\\\\WindowsApps\\\\Example.PDF_"',
+                      queries["guarded-windows-signing.kql"])
+        self.assertIn("InitiatingProcessFolderPath startswith",
+                      queries["guarded-windows-network-activity.kql"])
+
+        for name in ("guarded-windows-process.yml", "guarded-windows-network-activity.yml"):
+            rule = yaml.safe_load(sigma(profile)[name])
+            self.assertEqual(rule["detection"]["condition"], "selection_name and selection_path")
+            self.assertEqual(rule["detection"]["selection_path"]["Image|startswith"],
+                             [r"C:\Program Files\WindowsApps\Example.PDF_"])
+
+        query = logscale(profile)["guarded-windows-process.logscale"]
+        self.assertIn("Example\\.PDF_", query)
+        self.assertEqual(logscale_errors("guarded-windows-process.logscale", query), [])
+
     def test_java_requires_the_product_jar_in_every_query_language(self):
         profile = {
             "title": "JDownloader",

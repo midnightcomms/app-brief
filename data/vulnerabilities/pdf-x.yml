@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=NG+PDF+Lab+PDF+X
+  scope_note: No exact NVD CPE was verified for NG PDF Lab PDF X; similarly named PDF-XChange families are
+    excluded.
+cves: []

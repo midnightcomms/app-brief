@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Lively+Wallpaper
+  scope_note: No exact NVD CPE for the legitimate Lively Wallpaper product was established in the reviewed
+    search; impersonation campaigns are separate.
+cves: []

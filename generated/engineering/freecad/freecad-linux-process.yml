@@ -4,7 +4,7 @@ description: Finds Linux processes associated with FreeCAD; corroborate with pac
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-07'
 references:
 - https://github.com/flathub/org.freecad.FreeCAD/blob/master/org.freecad.FreeCAD.yaml
 falsepositives:

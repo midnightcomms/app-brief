@@ -8,8 +8,9 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFJ2WL?market=US&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
-status: in-progress
+updated_utc: '2026-12-07T00:49:12Z'
+status: completed
+research_brief: facebook
 store_id: 9WZDNCRFJ2WL
 ---
 
@@ -60,5 +61,5 @@ Sweden | 29 | [Microsoft Store PC chart](https://www.microsoft.com/sv-se/store/t
 
 ## Status
 
-**In progress.**
-This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.
+**Completed.**
+A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/facebook/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. Historical Facebook.Facebook\_ package evidence includes WinUAPEntry.exe; the generic launcher name needs package-path corroboration on current builds. The chart position is a popularity signal, not evidence of use on a particular endpoint.

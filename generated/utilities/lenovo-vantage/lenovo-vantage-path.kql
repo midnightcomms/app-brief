@@ -1,0 +1,7 @@
+// Application: Lenovo Vantage
+// Category: utilities
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("LenovoVantage.exe") and (FolderPath startswith "C:\\Program Files\\WindowsApps\\E046963F.LenovoCompanion_")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

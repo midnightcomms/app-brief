@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=TranslucentTB
+  scope_note: No exact NVD product CPE was established in the reviewed search; similarly named products and
+    unofficial download sites are excluded.
+cves: []

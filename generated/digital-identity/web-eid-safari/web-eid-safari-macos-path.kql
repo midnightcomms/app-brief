@@ -1,0 +1,7 @@
+// Application: Web eID for Safari
+// Category: digital-identity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("web-eid-safari") and (FolderPath startswith "/Applications/web-eid-safari.app/Contents/MacOS/web-eid-safari")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

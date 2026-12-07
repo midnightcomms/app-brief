@@ -37,7 +37,7 @@ class ChartBriefIdentityTests(unittest.TestCase):
 
     def test_reviewed_links_keep_exact_chart_identity_and_pending_status(self):
         result = chart_brief_identity.load_links(self.records, {}, {})
-        self.assertEqual(len(result), 8)
+        self.assertEqual(len(result), len(self.payload["links"]))
         self.assertNotIn(("macos", "1352778147"), result)
         self.assertEqual(result[("linux", "org.filezillaproject.Filezilla")]
                          ["corroboration_party"], "third-party")
@@ -95,10 +95,13 @@ class ChartBriefIdentityTests(unittest.TestCase):
             self.load_mutated(lambda data: data["links"][0].update(scope_note=""))
 
     def test_third_party_manifest_must_name_exact_package(self):
+        product_id = "org.filezillaproject.Filezilla"
+        def set_manifest(data, source):
+            next(item for item in data["links"] if item["source_id"] == product_id).update(
+                corroboration_source=source)
+
         with self.assertRaisesRegex(ValueError, "identify exact package"):
-            self.load_mutated(lambda data: data["links"][-1]
-                              .update(corroboration_source="https://github.com/flathub/unrelated"))
-        product_id = self.payload["links"][-1]["source_id"]
+            self.load_mutated(lambda data: set_manifest(data, "https://github.com/flathub/unrelated"))
         for source in (
             f"https://unrelated.example/?q={product_id}",
             f"https://unrelated.example/{product_id}",
@@ -108,10 +111,8 @@ class ChartBriefIdentityTests(unittest.TestCase):
             f"https://github.com/flathub/{product_id}/../unrelated",
         ):
             with self.subTest(source=source), self.assertRaisesRegex(ValueError, "identify exact package"):
-                self.load_mutated(lambda data: data["links"][-1]
-                                  .update(corroboration_source=source))
-        links = self.load_mutated(lambda data: data["links"][-1]
-                                  .update(corroboration_source=f"https://flathub.org/apps/{product_id}"))
+                self.load_mutated(lambda data: set_manifest(data, source))
+        links = self.load_mutated(lambda data: set_manifest(data, f"https://flathub.org/apps/{product_id}"))
         self.assertEqual(links[("linux", product_id)]["corroboration_source"],
                          f"https://flathub.org/apps/{product_id}")
 

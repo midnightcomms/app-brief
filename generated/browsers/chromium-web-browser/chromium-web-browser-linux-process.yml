@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Chromium Web Browser; corrobo
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-07'
 references:
 - https://github.com/flathub/org.chromium.Chromium/blob/master/cobalt.ini
 falsepositives:

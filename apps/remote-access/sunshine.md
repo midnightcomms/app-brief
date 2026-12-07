@@ -6,8 +6,8 @@ summary: Self-hosted GameStream-compatible host for remote desktop and game stre
   clients.
 vendor: LizardByte / SunshineStream
 website: https://app.lizardbyte.dev/Sunshine/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:22:09Z'
+updated: '2026-12-07'
+updated_utc: '2026-12-07T01:02:06Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; no executable path for this OS was reviewed here.
@@ -133,7 +133,7 @@ The exact Flathub manifest sets command sunshine and SUNSHINE_EXECUTABLE_PATH=/a
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-06 through 2026-12-06 UTC and mention this product explicitly; checked 2026-12-06T20:05:38Z. The reviewed CPE family did not link these CVEs, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-06 through 2026-12-06 UTC and mention this product explicitly; checked 2026-12-06T20:05:38Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

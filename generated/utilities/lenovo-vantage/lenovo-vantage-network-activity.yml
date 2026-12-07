@@ -1,0 +1,21 @@
+title: Lenovo Vantage Process Network Activity
+id: 6116a808-67dc-56d1-a233-c228af35f8b4
+description: Finds network connections by Windows processes associated with Lenovo
+  Vantage; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://processchecker.com/file/LenovoVantage.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \LenovoVantage.exe
+  condition: selection

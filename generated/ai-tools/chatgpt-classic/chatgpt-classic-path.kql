@@ -1,0 +1,7 @@
+// Application: ChatGPT Classic
+// Category: ai-tools
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("ChatGPT Classic.exe") and (FolderPath startswith "C:\\Program Files\\WindowsApps\\OpenAI.ChatGPT-Desktop_")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

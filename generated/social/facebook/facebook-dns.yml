@@ -1,0 +1,23 @@
+title: Facebook DNS Presence
+id: e8801132-6bb3-5060-866f-3bfd5bd021af
+description: Finds DNS lookups for documented Facebook destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC4794233/
+- https://www.facebook.com/
+- https://www.file.net/process/winuapentry.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - www.facebook.com
+  condition: selection_exact

@@ -1,0 +1,21 @@
+title: Xcode macOS Process Presence
+id: 1144cbf7-053e-55a7-a5ef-b34d49168756
+description: Finds macOS processes associated with Xcode; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://developer.apple.com/forums/thread/796514
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Xcode
+  condition: selection

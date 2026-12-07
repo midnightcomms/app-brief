@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Sunshine; corroborate with pa
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-07'
 references:
 - https://github.com/LizardByte/Sunshine/issues/5259
 falsepositives:

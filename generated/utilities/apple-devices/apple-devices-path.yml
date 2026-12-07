@@ -1,0 +1,24 @@
+title: Apple Devices Application Path Presence
+id: 8cb80c02-bfaa-54bf-aa9f-792e33873450
+description: Finds Apple Devices process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.bleepingcomputer.com/forums/t/796234/windows-11-driver-update-lengthy/
+- https://www.windowstasks.com/company/apple-inc
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \AppleDevices.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\AppleInc.AppleDevices_
+  condition: selection_name and selection_path

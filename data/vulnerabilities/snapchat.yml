@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Snapchat
+  scope_note: No exact product CPE was verified for the Snapchat browser service or Windows Store package;
+    mobile components are excluded.
+cves: []

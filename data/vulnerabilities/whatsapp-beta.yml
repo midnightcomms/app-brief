@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=WhatsApp+Beta
+  scope_note: No exact NVD CPE was established for the Microsoft Store Beta package; stable desktop and mobile
+    WhatsApp editions are not interchangeable.
+cves: []

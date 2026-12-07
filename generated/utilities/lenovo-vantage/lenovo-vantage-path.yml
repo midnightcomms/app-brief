@@ -1,0 +1,23 @@
+title: Lenovo Vantage Application Path Presence
+id: 6755aef1-d64a-5fbf-b9d0-728a03a7c028
+description: Finds Lenovo Vantage process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://processchecker.com/file/LenovoVantage.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \LenovoVantage.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\E046963F.LenovoCompanion_
+  condition: selection_name and selection_path
