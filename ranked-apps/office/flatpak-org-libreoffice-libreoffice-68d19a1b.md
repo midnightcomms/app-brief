@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/org.libreoffice.LibreOffice
-updated_utc: '2026-12-06T13:48:00Z'
+updated_utc: '2026-12-07T03:02:15Z'
 status: completed
 research_brief: libreoffice
 app_id: org.libreoffice.LibreOffice
