@@ -1,0 +1,23 @@
+title: Absolute (Computrace) Application Process Presence
+id: 839412a9-db21-554c-926e-3192ab8f5fa8
+description: Finds Windows processes associated with Absolute (Computrace) for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://community.absolute.com/s/article/Understanding-Absolutes-Endpoint-Agents-Rpcnet-CTES-and-search-namequery-com
+- https://www.dell.com/support/kbdoc/en-in/000131906/how-to-identify-the-absolute-version
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \rpcnet.exe
+    - \ctes.exe
+  condition: selection

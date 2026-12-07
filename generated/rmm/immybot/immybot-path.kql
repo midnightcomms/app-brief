@@ -1,0 +1,7 @@
+// Application: ImmyBot
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("ImmyAgent.exe", "ImmyUpdater.exe") and (FolderPath startswith "C:\\Program Files\\ImmyBot\\ImmyAgent.exe" or FolderPath startswith "C:\\Program Files\\ImmyBot\\ImmyUpdater.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

@@ -1,0 +1,24 @@
+title: Beacon (Synertek) Process Network Activity
+id: 427262c2-7617-59c3-8cc3-41473de5bac6
+description: Finds network connections by Windows processes associated with Beacon
+  (Synertek); review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/synertek-cloud-services/beacon/blob/e3b790b72d18ed6243cc18759839ee2059022f6a/agent/internal/service/install_windows.go
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \beacon-agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Beacon\beacon-agent.exe
+  condition: selection_name and selection_path

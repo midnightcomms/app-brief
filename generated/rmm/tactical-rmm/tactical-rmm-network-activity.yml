@@ -1,0 +1,24 @@
+title: Tactical RMM Process Network Activity
+id: 9ab57319-36dd-5541-9028-9df799b060b8
+description: Finds network connections by Windows processes associated with Tactical
+  RMM; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.tacticalrmm.com/howitallworks/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \tacticalrmm.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\TacticalAgent\tacticalrmm.exe
+  condition: selection_name and selection_path

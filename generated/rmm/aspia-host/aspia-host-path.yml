@@ -1,0 +1,23 @@
+title: Aspia Host Application Path Presence
+id: 29c2b1df-5e44-5c6a-90fd-28cc4be9dde9
+description: Finds Aspia Host process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/dchapyshev/aspia/issues/318
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \aspia_host.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Aspia\Host\
+  condition: selection_name and selection_path

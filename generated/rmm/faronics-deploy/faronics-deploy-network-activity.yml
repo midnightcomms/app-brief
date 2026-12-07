@@ -1,0 +1,26 @@
+title: Faronics Deploy Process Network Activity
+id: 72f02177-0ed0-5bc3-9bc8-b5a7d823a1df
+description: Finds network connections by Windows processes associated with Faronics
+  Deploy; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/faronics-deploy/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \FaronicsDeployAgent.exe
+    - \FWAService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Faronics\Faronics Deploy Agent\FaronicsDeployAgent.exe
+    - C:\Program Files (x86)\Faronics\Faronics Deploy Agent\FWAService.exe
+  condition: selection_name and selection_path

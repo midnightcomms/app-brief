@@ -1,0 +1,7 @@
+// Application: Teramind
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("tmagentsvc.exe", "tmagent.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

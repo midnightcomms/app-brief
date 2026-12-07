@@ -1,0 +1,23 @@
+title: Teramind Application Process Presence
+id: 6caf8bda-0215-5f9d-98a6-21cdca12efdc
+description: Finds Windows processes associated with Teramind for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://kb.teramind.co/en/articles/8991408-windows-agent-24-6-1401-2024-02-22
+- https://kb.teramind.co/en/articles/9182438-windows-agent-24-13-1482-2024-04-10
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \tmagentsvc.exe
+    - \tmagent.exe
+  condition: selection

@@ -1,0 +1,24 @@
+title: SetMe PRO Process Network Activity
+id: 419d1ec2-678c-506e-9452-4d1880e755e3
+description: Finds network connections by Windows processes associated with SetMe
+  PRO; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/setme-pro/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SetMe_Client.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Techinline Ltd\SetMe Unattended\Client\SetMe_Client.exe
+  condition: selection_name and selection_path

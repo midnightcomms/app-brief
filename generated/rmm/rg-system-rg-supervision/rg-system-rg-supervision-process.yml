@@ -1,0 +1,25 @@
+title: RG System (RG Supervision) Application Process Presence
+id: 55133482-4c1c-5b49-a79a-dd473adfcc72
+description: Finds Windows processes associated with RG System (RG Supervision) for
+  application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://help.rgsystem.com/hc/en-us/articles/360003601660-Maintenance
+- https://help.rgsystem.com/hc/fr/articles/28067782262428-Transition-technologique-Backup-Files-Data-2-0
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \RG_Supervision.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\RG-Supervision\
+  condition: selection_name and selection_path

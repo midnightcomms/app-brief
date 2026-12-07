@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=mremote
+  scope_note: No exact product CPE was verified from the available NVD query at review time; the API was
+    rate-limited for some searches. This is not evidence of absence or zero CVEs.
+cves: []
+checked_utc: '2026-12-07T13:06:26Z'
+window_start_utc: '2026-06-07'

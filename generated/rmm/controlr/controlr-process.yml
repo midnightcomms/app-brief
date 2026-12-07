@@ -1,0 +1,21 @@
+title: ControlR Application Process Presence
+id: ec7191d9-b52a-5b03-b7e8-e93277949a2d
+description: Finds Windows processes associated with ControlR for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/controlr/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ControlR.Agent.exe
+  condition: selection

@@ -1,0 +1,26 @@
+title: Monitic Process Network Activity
+id: 2983c0d1-5461-5e8b-b7f2-9f74d642dc2e
+description: Finds network connections by Windows processes associated with Monitic;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/monitic/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \agent.exe
+    - \amon.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Monitic\agent.exe
+    - C:\Program Files\Monitic\amon.exe
+  condition: selection_name and selection_path

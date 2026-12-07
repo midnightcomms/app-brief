@@ -1,0 +1,7 @@
+// Application: PDQ Connect
+// Category: rmm
+// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.
+// Purpose: presence hunting, not a maliciousness verdict.
+#event_simpleName=DnsRequest
+| DomainName=/^(?:app\.pdq\.com|websocket\.app\.pdq\.com)$/i
+| table([@timestamp, aid, event_platform, DomainName, ContextProcessId], limit=1000)

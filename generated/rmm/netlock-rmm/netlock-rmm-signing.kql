@@ -1,0 +1,10 @@
+// Application: NetLock RMM
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("NetLock_RMM_Agent_Comm.exe") and (FolderPath startswith "C:\\Program Files\\0x101 Cyber Security\\NetLock RMM\\Comm Agent\\") and isnotempty(SHA1)
+| join kind=leftouter (DeviceFileCertificateInfo
+    | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber
+) on SHA1
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

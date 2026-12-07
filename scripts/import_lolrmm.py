@@ -57,6 +57,13 @@ ALIASES = {
     "mionet-wd-anywhere-access": "mionet-wd-anywhere-access",
     "pocket-controller-soti-xsight": "pocket-controller",
     "netviewer-gotomeet": "netviewer",
+    "quest-kace-agent-formerly-dell-kace": "quest-kace-agent",
+    "jump-desktop": "jump-desktop-connect",
+    "aspia": "aspia-host",
+    "fleetdeck-io": "fleetdeck",
+    "freshservice": "freshservice-discovery-agent",
+    "invgate": "invgate-assets",
+    "ninite-pro-ninite-agent": "ninite-agent",
 }
 
 class SourceLinks(HTMLParser):

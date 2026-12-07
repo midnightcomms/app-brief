@@ -1,0 +1,22 @@
+title: SimpleHelp Linux Process Presence
+id: 65a6d944-91c4-5e53-a58a-5e4c79c0d399
+description: Finds Linux processes associated with SimpleHelp; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://guides.simple-help.com/kb---removing-the-remote-access-service
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /Remote AccessLinLauncher64
+    - /Remote AccessLinLauncher32
+  condition: selection

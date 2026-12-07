@@ -1,0 +1,27 @@
+title: Zoho Assist Process Network Activity
+id: b7a3a520-ca0e-5242-b30a-f541c2d5a580
+description: Finds network connections by Windows processes associated with Zoho Assist;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://help.zoho.com/portal/ar/community/topic/configuration-manager-malware-detected-alert-malware-detection-alert-for-collection-all-desktop-and-server-clients
+- https://lolrmm.io/tools/zoho-assist/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ZAService.exe
+    - \ZohoURSService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\ZohoMeeting\UnAttended\ZohoMeeting\ZAService.exe
+    - C:\Program Files (x86)\ZohoMeeting\UnAttended\ZohoMeeting\ZohoURSService.exe
+  condition: selection_name and selection_path

@@ -1,0 +1,9 @@
+// Application: Lunixar
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("Lunixar.exe", "LunixarRemote.exe", "LunixarUpdater.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\Lunixar\\Lunixar.exe" or InitiatingProcessFolderPath startswith "C:\\Program Files\\Lunixar\\LunixarRemote.exe" or InitiatingProcessFolderPath startswith "C:\\Program Files\\Lunixar\\LunixarUpdater.exe")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "socket.lunixar.com" or RemoteHost endswith ".socket.lunixar.com")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

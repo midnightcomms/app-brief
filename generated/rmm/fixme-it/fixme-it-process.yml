@@ -1,0 +1,25 @@
+title: FixMe.it Application Process Presence
+id: 682a92f9-521b-51fb-bf8b-be28f3df65e0
+description: Finds Windows processes associated with FixMe.it for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://processchecker.com/file/TiClientCore.exe.html
+- https://processchecker.com/file/TiClientCoreLauncher.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \TiClientCore.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Techinline\Remote Desktop\TiClientCore.exe
+  condition: selection_name and selection_path

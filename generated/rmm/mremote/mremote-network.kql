@@ -1,0 +1,9 @@
+// Application: Mremote
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("mremote-agent.exe")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "api.mremote.io" or RemoteHost endswith ".api.mremote.io")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

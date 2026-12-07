@@ -1,0 +1,23 @@
+title: HopToDesk DNS Presence
+id: c57efaf1-4ec6-592c-a572-b935b937a7e2
+description: Finds DNS lookups for documented HopToDesk destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/hoptodesk/
+- https://www.advanceduninstaller.com/HopToDesk-52e44d83dab3c892a2ee62b48605dbad-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - signal.hoptodesk.com
+    - turn.hoptodesk.com
+  condition: selection_exact

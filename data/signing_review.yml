@@ -1,4 +1,4 @@
-reviewed_utc: '2026-12-07T03:59:10Z'
+reviewed_utc: '2026-12-07T13:07:58Z'
 products:
   adot:
     status: not-applicable
@@ -1493,3 +1493,307 @@ products:
     scope: No current product-wide Windows Authenticode signer, macOS Developer ID, or agent leaf certificate
       was established from the reviewed release and installation documentation; verify the installed binary
       locally.
+  quest-kace-agent:
+    status: signer-observed
+    signers:
+    - name: Quest Software Inc.
+      source: https://lolrmm.io/tools/quest-kace-agent-formerly-dell-kace/
+      source_party: third-party
+      scope: Historical LOLRMM Windows KACE sample; current agent build unverified.
+  pdq-connect:
+    status: signer-observed
+    signers:
+    - name: PDQ.com Corporation
+      source: https://lolrmm.io/tools/pdq-connect/
+      source_party: third-party
+      scope: Historical Windows PDQ Connect samples; verify installed build.
+    - name: White Room Projects LLC
+      source: https://connect.pdq.com/hc/en-us/articles/35170295774107-Installing-the-PDQ-Connect-Agent-macOS
+      source_party: first-party
+      scope: PDQ states this is the Apple Developer signing identity for its macOS agent.
+  jump-desktop-connect:
+    status: signer-observed
+    signers:
+    - name: Phase Five Systems LLC
+      source: https://www.herdprotect.com/jumpconnect.exe-1f59059e265b957fb6fa1ea2ffc4fad1151c84a2.aspx
+      source_party: third-party
+      scope: Historical Windows JumpConnect.exe sample; current release unverified.
+  aspia-host:
+    status: not-established
+    scope: No product-scoped Aspia Host signing identity or complete certificate confirmed in reviewed
+      sources.
+  netlock-rmm:
+    status: not-established
+    scope: Vendor documents signed scripts but no product-scoped installed agent signer name or complete
+      certificate was confirmed.
+  nezha:
+    status: not-established
+    scope: No product-wide Windows leaf certificate or signer verified from reviewed installer/source.
+    reviewed_utc: '2026-12-07T13:06:32Z'
+  komari:
+    status: not-established
+    scope: No Komari agent publisher certificate or signer verified; NSSM wrapper has separate provenance.
+    reviewed_utc: '2026-12-07T13:06:32Z'
+  glpi-agent:
+    status: not-established
+    scope: Mac package signing is documented, but no specific Windows agent signer/leaf certificate was
+      verified.
+    reviewed_utc: '2026-12-07T13:06:32Z'
+  borealis:
+    status: not-established
+    scope: Self-built agent repository did not establish a stable binary signer.
+    reviewed_utc: '2026-12-07T13:06:32Z'
+  beacon-synertek:
+    status: not-established
+    scope: Open-source repository did not establish a stable binary signer.
+    reviewed_utc: '2026-12-07T13:06:32Z'
+  opale:
+    status: not-established
+    scope: Generated agent installer did not establish a stable binary signer.
+    reviewed_utc: '2026-12-07T13:06:32Z'
+  netmaster:
+    status: not-established
+    scope: No Windows client signer or leaf certificate established from reviewed installer.
+    reviewed_utc: '2026-12-07T13:06:32Z'
+  rdviewer:
+    status: not-established
+    scope: Campaign-specific re-signed samples do not establish a universal RdViewer publisher signer.
+    reviewed_utc: '2026-12-07T13:06:32Z'
+  helpwire:
+    status: signer-observed
+    signers:
+    - name: Electronic Team, Inc.
+      source: https://lolrmm.io/tools/helpwire/
+      source_party: third-party
+      scope: Public Windows Quick Connect/operator sample; installed versions require local verification.
+    reviewed_utc: '2026-12-07T13:06:32Z'
+  zecurit:
+    status: signer-observed
+    signers:
+    - name: ZECURIT TECHNOLOGIES PRIVATE LIMITED
+      source: https://zerobec.com/blog/zecurit-rmm-abuse-docusign-phishing
+      source_party: third-party
+      scope: Validated signed Windows installer observed in a September 2026 phishing chain; approval
+        of enrollment is separate.
+    reviewed_utc: '2026-12-07T13:06:32Z'
+  rg-system-rg-supervision:
+    status: signer-observed
+    signers:
+    - name: RG Systèmes SAS
+      source: https://lolrmm.io/tools/rg-system-rg-supervision/
+      source_party: third-party
+      scope: Inspected Windows agent sample; signer may change with current releases.
+    reviewed_utc: '2026-12-07T13:06:32Z'
+  netsupport-manager:
+    status: signer-observed
+    signers:
+    - name: NetSupport Ltd
+      source: https://lolrmm.io/tools/netsupport-manager/
+      source_party: third-party
+      scope: Observed Windows NetSupport client builds; package and version scope must be checked.
+    reviewed_utc: '2026-12-07T13:06:32Z'
+  tactical-rmm:
+    status: not-established
+    scope: Signed and unsigned agent delivery depend on edition and deployment; no universal current signer
+      was verified.
+  controlr:
+    status: signer-observed
+    signers:
+    - name: Bitbound
+      source: https://lolrmm.io/tools/controlr/
+      source_party: third-party
+      scope: LOLRMM describes a Bitbound-signed Windows package; custom-branded bundles may differ.
+  remotely:
+    status: not-established
+    scope: Self-hosted agent packages; no universal current Windows signer was verified.
+  breezermm:
+    status: not-established
+    scope: Operator/customer package signing is supported; no stable publisher signer was verified.
+  faronics-deploy:
+    status: signer-observed
+    signers:
+    - name: Faronics Corporation
+      source: https://lolrmm.io/tools/faronics-deploy/
+      source_party: third-party
+      scope: Reviewed Faronics Deploy Windows agent sample; confirm installed version and chain.
+  setme-pro:
+    status: signer-observed
+    signers:
+    - name: Techinline Ltd
+      source: https://lolrmm.io/tools/setme-pro/
+      source_party: third-party
+      scope: Reviewed SetMe Windows client sample with certificate listed through October 2026; current
+        installed certificate may differ.
+  fixme-it:
+    status: not-established
+    scope: File company metadata names Techinline, but a signature-specific record for current client
+      was not verified.
+  ninite-agent:
+    status: signer-observed
+    signers:
+    - name: Secure By Design Inc.
+      source: https://www.freefixer.com/library/file/niniteagent.exe-297918/
+      source_party: third-party
+      scope: Sampled NiniteAgent.exe version 0.1.1.1183; verify the installed release.
+  ultraviewer:
+    status: not-established
+    scope: Current UltraViewer executable signature was not verified from a product-specific certificate
+      record.
+  teramind:
+    status: not-established
+    scope: Current Teramind revealed and hidden agent signer/certificate records were not verified.
+  rmmmax:
+    status: signer-observed
+    signers:
+    - name: Plugins4 LLC
+      source: https://lolrmm.io/tools/rmmmax/
+      source_party: third-party
+      scope: Reviewed RMMmaxAgentService.exe Windows sample; verify current release.
+  lunixar:
+    status: not-established
+    scope: Vendor states installers are EV-signed, but current agent signer identity was not independently
+      verified.
+  allocentra:
+    status: not-established
+    scope: One inspected Windows sample was unsigned; current release signing status is not established.
+  lavawall:
+    status: signer-observed
+    signers:
+    - name: ThreeShield Information Security Corporation
+      source: https://lolrmm.io/tools/lavawall/
+      source_party: third-party
+      scope: Reviewed LavawallWin.exe Windows version 1.0.162.440; confirm installed build.
+  it-agent:
+    status: signer-observed
+    signers:
+    - name: IT Agent, Inc.
+      source: https://lolrmm.io/tools/it-agent/
+      source_party: third-party
+      scope: Reviewed ITAgentRMMSender.exe and companion Windows components; verify installed build.
+  mremote:
+    status: not-established
+    scope: No sample-specific signer or leaf certificate verified for inspected Mremote Windows agent.
+  absolute-computrace:
+    status: signer-observed
+    signers:
+    - name: Absolute Software Corp.
+      source: https://www.freefixer.com/library/file/rpcnet.exe-307398/
+      source_party: third-party
+      scope: Sampled rpcnet.exe version 8.0.978.0; does not establish a CTES signer or current OEM chain.
+  ls-rmm:
+    status: not-established
+    scope: Historical package analysis did not establish an Authenticode signer or current signing policy.
+  tiflux:
+    status: not-established
+    scope: No product-specific signer for TiFLUX MSI agent was verified.
+  simplehelp:
+    status: signer-observed
+    signers:
+    - name: SimpleHelp Ltd
+      source: https://lolrmm.io/tools/simplehelp/
+      source_party: third-party
+      scope: Reviewed Windows Remote Access Service sample; current installed certificate can rotate.
+  remsupp:
+    status: signer-observed
+    signers:
+    - name: RemSupp Michał Zarach
+      source: https://lolrmm.io/tools/remsupp/
+      source_party: third-party
+      scope: LOLRMM reports a Windows installer signed through Microsoft Trusted Signing; ephemeral leaf
+        changes per signing event.
+  monitic:
+    status: signer-observed
+    signers:
+    - name: VAULT BİLİŞİM SİSTEMLERİ LTD.ŞTİ.
+      source: https://lolrmm.io/tools/monitic/
+      source_party: third-party
+      scope: Reviewed Windows MoniticInstaller, agent, and watchdog samples; verify installed build.
+  invgate-assets:
+    status: not-established
+    scope: Historical InvGate.net client path was verified, but current Asset Management client signer
+      was not.
+  getscreen:
+    status: signer-observed
+    signers:
+    - name: POINT B LTD
+      source: https://lolrmm.io/tools/getscreen/
+      source_party: third-party
+      scope: LOLRMM reports Getscreen.me Windows 3.5.0+ product builds; a separate Kopetra-signed search
+        sample is not a canonical publisher.
+  freshservice-discovery-agent:
+    status: signer-observed
+    signers:
+    - name: Freshworks Inc
+      source: https://lolrmm.io/tools/freshservice/
+      source_party: third-party
+      scope: Reviewed FSAgentService.exe and Windows Discovery Agent sample; verify installed build.
+  faronics-insight:
+    status: signer-observed
+    signers:
+    - name: Faronics Corporation
+      source: https://lolrmm.io/tools/faronics-insight/
+      source_party: third-party
+      scope: Reviewed Windows workstation or student agent sample for this Faronics product; verify installed
+        build.
+  faronics-deep-freeze:
+    status: signer-observed
+    signers:
+    - name: Faronics Corporation
+      source: https://lolrmm.io/tools/faronics-deep-freeze/
+      source_party: third-party
+      scope: Reviewed Windows workstation or student agent sample for this Faronics product; verify installed
+        build.
+  faronics-core:
+    status: signer-observed
+    signers:
+    - name: Faronics Corporation
+      source: https://lolrmm.io/tools/faronics-core/
+      source_party: third-party
+      scope: Reviewed Windows workstation or student agent sample for this Faronics product; verify installed
+        build.
+  zoho-assist:
+    status: signer-observed
+    signers:
+    - name: ZOHO Corporation Private Limited
+      source: https://lolrmm.io/tools/zoho-assist/
+      source_party: third-party
+      scope: Reviewed Zoho Assist Windows sample; current installed certificate can differ.
+  miradore:
+    status: not-established
+    scope: No signature-specific record for the Miradore Online Client was verified.
+  immybot:
+    status: signer-observed
+    signers:
+    - name: ImmyBot LLC
+      source: https://www.immy.bot/documentation/frequently-asked-questions/faq/
+      source_party: first-party
+      scope: Vendor states current ImmyAgent binaries and installers use this signer since February 2025;
+        earlier Immense Networks signatures remain valid.
+  hoptodesk:
+    status: signer-observed
+    signers:
+    - name: Begonia Holdings LLC
+      source: https://lolrmm.io/tools/hoptodesk/
+      source_party: third-party
+      scope: Reviewed Windows HopToDesk sample; custom branded builds may differ.
+  heartbeatrm:
+    status: not-established
+    scope: No sample-specific HeartbeatRM agent signer was verified.
+  fleetdeck:
+    status: signer-observed
+    signers:
+    - name: FLEETDECK INC.
+      source: https://lolrmm.io/tools/fleetdeckio/
+      source_party: third-party
+      scope: Reviewed FleetDeck Windows agent certificate sample; verify installed build.
+  net-monitor-for-employees:
+    status: not-established
+    scope: No current Net Monitor Agent signer was verified; customer-customized agent names can vary.
+  vizor:
+    status: not-established
+    scope: Vector Networks Limited appears as PE company metadata for historical CLBOOT32.EXE; Authenticode
+      signer was not verified.
+  zabbix-agent:
+    status: not-established
+    scope: LOLRMM Zabbix SIA certificate samples are for Agent 2, not the classic zabbix_agentd component
+      scoped here.

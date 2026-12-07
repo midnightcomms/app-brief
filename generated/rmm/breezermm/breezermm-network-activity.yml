@@ -1,0 +1,24 @@
+title: BreezeRMM Process Network Activity
+id: 495cb4b5-04c3-514a-bbb6-d8ed0ed0c135
+description: Finds network connections by Windows processes associated with BreezeRMM;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.breezermm.com/agents/advanced-install/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \breeze-agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Breeze\breeze-agent.exe
+  condition: selection_name and selection_path

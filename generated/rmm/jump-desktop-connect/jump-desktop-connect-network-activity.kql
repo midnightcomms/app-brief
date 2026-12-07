@@ -1,0 +1,8 @@
+// Application: Jump Desktop Connect
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+// Process-attributed network activity; destinations are observations, not vendor IOCs.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("JumpConnect.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\Phase Five Systems\\Jump Desktop Connect\\" or InitiatingProcessFolderPath startswith "C:\\Program Files\\Phase Five Systems\\Jump Desktop Connect\\")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

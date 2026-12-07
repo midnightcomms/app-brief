@@ -1,0 +1,18 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:zabbix:zabbix-agent:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Zabbix%20Agent
+  scope_note: Classic Zabbix Agent family as used in NVD affected-configuration records; excludes Zabbix Agent 2, server, proxy and frontend. The listed 2026 installer CVE applies only to Windows custom-directory deployments in affected versions.
+cves:
+- id: CVE-2026-59781
+  published_utc: '2026-08-18'
+  summary: Affected Windows Agent installers did not warn when a custom install directory had unsafe write permissions, allowing local DLL sideloading if an attacker could modify that directory.
+  score: 5.4
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://support.zabbix.com/browse/ZBX-28077
+  scope_note: Windows custom-directory install only; fixed in 6.0.48, 7.0.29 and 7.4.13.
+checked_utc: '2026-12-07T13:04:18Z'
+window_start_utc: '2026-06-07'
+cve_basis: product-mention

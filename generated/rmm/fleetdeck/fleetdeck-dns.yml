@@ -1,0 +1,22 @@
+title: FleetDeck DNS Presence
+id: d69b5493-5d86-571a-a03e-a731c9fe3fc6
+description: Finds DNS lookups for documented FleetDeck destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/magicsword-io/LOLRMM/issues/112
+- https://lolrmm.io/tools/fleetdeckio/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - agentmqtt.fleetdeck.io
+  condition: selection_exact

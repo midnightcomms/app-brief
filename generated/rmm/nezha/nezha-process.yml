@@ -1,0 +1,24 @@
+title: Nezha Application Process Presence
+id: 4210f3cd-fa5b-5200-9960-c03d0ce3e6e6
+description: Finds Windows processes associated with Nezha for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/nezhahq/scripts/blob/main/agent/install.ps1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \nezha-agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\nezha\nezha-agent.exe
+  condition: selection_name and selection_path

@@ -1,0 +1,25 @@
+title: TiFLUX Application Path Presence
+id: 1d52d77f-a9c1-5e8f-8cb1-d56176193a2f
+description: Finds TiFLUX process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/tiflux/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \TiService.exe
+    - \TiAgent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\TiFLUX\TiService.exe
+    - C:\Program Files (x86)\TiFLUX\desktop\TiAgent.exe
+  condition: selection_name and selection_path

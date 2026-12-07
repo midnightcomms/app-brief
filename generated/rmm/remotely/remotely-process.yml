@@ -1,0 +1,24 @@
+title: Remotely Application Process Presence
+id: 29cf98d6-d79e-51d3-bfa1-34bb455b66fb
+description: Finds Windows processes associated with Remotely for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/immense/Remotely/blob/master/Server/wwwroot/Content/Install-Remotely.ps1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Remotely_Agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Remotely\Remotely_Agent.exe
+  condition: selection_name and selection_path

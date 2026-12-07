@@ -1,0 +1,23 @@
+title: Zoho Assist DNS Presence
+id: dda5f40b-3e74-51db-9be1-118fd31fb7de
+description: Finds DNS lookups for documented Zoho Assist destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://help.zoho.com/portal/ar/community/topic/configuration-manager-malware-detected-alert-malware-detection-alert-for-collection-all-desktop-and-server-clients
+- https://lolrmm.io/tools/zoho-assist/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - assist.zoho.com
+    - gateway.zohoassist.com
+  condition: selection_exact

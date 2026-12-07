@@ -1,0 +1,25 @@
+title: HeartbeatRM Process Network Activity
+id: 85c66d84-7a10-5024-8c32-0e2c06080558
+description: Finds network connections by Windows processes associated with HeartbeatRM;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://any.run/report/ed936f514c58abdeac8466e110bad48569f4754ad7bb15aa9a04d9befd4b0af4/881d4299-5668-4250-b29f-a79857b38f97
+- https://lolrmm.io/tools/heartbeatrm/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \hbrm-x64.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\HeartbeatRM\hbrm-x64.exe
+  condition: selection_name and selection_path

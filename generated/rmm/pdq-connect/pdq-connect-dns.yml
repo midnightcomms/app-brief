@@ -1,0 +1,23 @@
+title: PDQ Connect DNS Presence
+id: e19ef5eb-0528-5dae-937f-4cd7bb953f8b
+description: Finds DNS lookups for documented PDQ Connect destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://connect.pdq.com/hc/en-us/articles/9015284670875-Installing-the-PDQ-Connect-Agent-Windows
+- https://connect.pdq.com/hc/en-us/articles/9518992071707-Network-Requirements
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - app.pdq.com
+    - websocket.app.pdq.com
+  condition: selection_exact

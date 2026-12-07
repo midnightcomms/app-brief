@@ -1,0 +1,23 @@
+title: Absolute (Computrace) Process Network Activity
+id: 50e32331-8ae0-59fc-ac63-4f1c9cfe11f0
+description: Finds network connections by Windows processes associated with Absolute
+  (Computrace); review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://community.absolute.com/s/article/Understanding-Absolutes-Endpoint-Agents-Rpcnet-CTES-and-search-namequery-com
+- https://www.dell.com/support/kbdoc/en-in/000131906/how-to-identify-the-absolute-version
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \rpcnet.exe
+    - \ctes.exe
+  condition: selection

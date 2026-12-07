@@ -1,0 +1,26 @@
+title: TiFLUX Process Network Activity
+id: a28b74f4-920e-5a0d-8d7e-dc0f4ae64be6
+description: Finds network connections by Windows processes associated with TiFLUX;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/tiflux/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \TiService.exe
+    - \TiAgent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\TiFLUX\TiService.exe
+    - C:\Program Files (x86)\TiFLUX\desktop\TiAgent.exe
+  condition: selection_name and selection_path

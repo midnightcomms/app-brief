@@ -1,0 +1,7 @@
+// Application: GLPI Agent
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("glpi-agent")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

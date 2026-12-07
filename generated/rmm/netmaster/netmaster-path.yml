@@ -1,0 +1,23 @@
+title: NetMaster Application Path Presence
+id: cb411f35-8799-51da-b736-fbf6507f6252
+description: Finds NetMaster process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/f3di006/NetMaster/blob/b5dca5f2f11d8a76cda25122e82eb44cdcb07725/ClientInstaller/installer.bat
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \NetMaster_Client.exe
+  selection_path:
+    Image|startswith:
+    - C:\ProgramData\NetMaster\NetMaster_Client.exe
+  condition: selection_name and selection_path

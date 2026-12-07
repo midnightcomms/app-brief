@@ -1,0 +1,21 @@
+title: Beacon (Synertek) Linux Process Presence
+id: f96e8e6c-1783-5691-b9f1-11e32f8ab00c
+description: Finds Linux processes associated with Beacon (Synertek); corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/synertek-cloud-services/beacon/blob/e3b790b72d18ed6243cc18759839ee2059022f6a/agent/internal/service/install_unix.go
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /beacon-agent
+  condition: selection

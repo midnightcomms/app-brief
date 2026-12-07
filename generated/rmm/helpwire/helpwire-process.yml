@@ -1,0 +1,21 @@
+title: HelpWire Application Process Presence
+id: d796ba93-7a08-59a6-9d51-e6573ceddb8e
+description: Finds Windows processes associated with HelpWire for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/helpwire/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \HelpWire Quick.exe
+  condition: selection

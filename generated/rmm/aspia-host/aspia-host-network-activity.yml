@@ -1,0 +1,24 @@
+title: Aspia Host Process Network Activity
+id: 61f34527-7c6a-5dd1-9b7b-eb5ef11b91f5
+description: Finds network connections by Windows processes associated with Aspia
+  Host; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/dchapyshev/aspia/issues/318
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \aspia_host.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Aspia\Host\
+  condition: selection_name and selection_path

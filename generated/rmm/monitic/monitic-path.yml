@@ -1,0 +1,25 @@
+title: Monitic Application Path Presence
+id: 2b5acd87-5067-55ca-b97b-e0cbcaa6d525
+description: Finds Monitic process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/monitic/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \agent.exe
+    - \amon.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Monitic\agent.exe
+    - C:\Program Files\Monitic\amon.exe
+  condition: selection_name and selection_path

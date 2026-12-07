@@ -1,0 +1,25 @@
+title: Freshservice Discovery Agent Process Network Activity
+id: 0b9aaeb9-68d6-5fa0-ba6d-2d69ee32246b
+description: Finds network connections by Windows processes associated with Freshservice
+  Discovery Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/freshservice/
+- https://processchecker.com/file/FSAgentService.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \FSAgentService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Freshdesk\Freshservice Discovery Agent\bin\FSAgentService.exe
+  condition: selection_name and selection_path

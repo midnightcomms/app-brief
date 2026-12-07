@@ -58,6 +58,21 @@ def read_markdown(path: Path) -> tuple[dict, str]:
     return meta, parts[1]
 
 
+def validate_windows_path_guard(path: Path, meta: dict) -> None:
+    """Reject process branches that cannot match any guarded image path."""
+    if not meta.get("windows_process_path_guard", False):
+        return
+    binaries = [item["value"] for item in meta["indicators"]["binaries"]
+                if item.get("detect", True)]
+    paths = [item["value"] for item in meta["indicators"]["paths"]
+             if item.get("detect", True)]
+    for binary in binaries:
+        if not any(not prefix.lower().endswith(".exe")
+                   or prefix.lower().endswith("\\" + binary.lower())
+                   for prefix in paths):
+            raise ValueError(f"{path}: {binary} has no matching Windows path guard")
+
+
 def validate_profile(path: Path, meta: dict) -> None:
     for key in ("title", "slug", "category", "summary", "vendor", "website", "updated", "updated_utc"):
         if not isinstance(meta.get(key), str) or not meta[key].strip():
@@ -257,6 +272,7 @@ def validate_profile(path: Path, meta: dict) -> None:
         raise ValueError(f"{path}: windows_process_path_guard must be true or false")
     if path_guard and (mode != "endpoint" or not detected(meta, "binaries") or not detected(meta, "paths")):
         raise ValueError(f"{path}: Windows process path guard needs detected binaries and paths")
+    validate_windows_path_guard(path, meta)
     certificates = indicators.get("certificates")
     if not isinstance(certificates, list):
         raise ValueError(f"{path}: indicators.certificates must be a list (empty if unverified)")
@@ -818,7 +834,8 @@ def publisher_facts() -> dict:
         raise ValueError("publisher facts must be a mapping")
     for name, item in facts.items():
         if (not isinstance(name, str) or not isinstance(item, dict)
-                or not isinstance(item.get("year"), int) or not 1800 <= item["year"] <= date.today().year
+                or (item.get("year") is not None
+                    and (not isinstance(item["year"], int) or not 1800 <= item["year"] <= date.today().year))
                 or not isinstance(item.get("country"), str) or not item["country"].strip()
                 or not isinstance(item.get("source"), str) or not item["source"].startswith("https://")
                 or item.get("source_party") not in ("first-party", "third-party")
@@ -859,7 +876,8 @@ def profile_facts(meta: dict, publishers: dict) -> str:
     if company:
         source = html.escape(company["source"], quote=True)
         badge = f' <span class="source-party {company["source_party"]}">{company["source_party"].replace("-", " ").title()}</span>'
-        founded = f'<a href="{source}">{company["year"]}</a>{badge}'
+        founded = (f'<a href="{source}">{company["year"]}</a>{badge}' if company.get("year") is not None
+                   else '<span class="unverified">Not established</span>')
         country_source = html.escape(company.get("country_source", company["source"]), quote=True)
         country_party = company.get("country_source_party", company["source_party"])
         country_badge = f' <span class="source-party {country_party}">{country_party.replace("-", " ").title()}</span>'
@@ -956,8 +974,9 @@ def cve_intro(meta: dict) -> str:
     if snapshot.get("cve_basis") == "vendor-advisory":
         return (f"**Publisher advisory CVEs: at least {len(snapshot['cves'])}.** "
                 f"The publisher's linked advisories assign these CVE IDs in the {start} through {checked[:10]} UTC "
-                f"publication window; checked {checked}. NVD had no matching product record at review time, "
-                "so scores and affected versions come from the advisory when available. Verify the installed "
+                f"publication window; checked {checked}. This list comes from product-scoped publisher advisories "
+                "rather than a complete NVD CPE association; scores and affected versions come from the "
+                "advisory when available. Verify the installed "
                 "version before treating an endpoint as vulnerable. This is a minimum observed list.")
     if snapshot.get("cve_basis") == "vendor-confirmed-component":
         return (f"**Vendor-confirmed inherited-component CVEs: at least {len(snapshot['cves'])}.** "

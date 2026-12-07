@@ -1,0 +1,23 @@
+title: RdViewer Application Path Presence
+id: 3e0cbbf0-095b-58e7-be90-c236f2a724d4
+description: Finds RdViewer process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.rdviewer.com/3895.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \rdclient.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\rdviewer\rdclient\
+  condition: selection_name and selection_path

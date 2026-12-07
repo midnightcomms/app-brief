@@ -1,0 +1,9 @@
+// Application: Zoho Assist
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("ZAService.exe", "ZohoURSService.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\ZohoMeeting\\UnAttended\\ZohoMeeting\\ZAService.exe" or InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\ZohoMeeting\\UnAttended\\ZohoMeeting\\ZohoURSService.exe")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "assist.zoho.com" or RemoteHost endswith ".assist.zoho.com") or (RemoteHost =~ "gateway.zohoassist.com" or RemoteHost endswith ".gateway.zohoassist.com")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

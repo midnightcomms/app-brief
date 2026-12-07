@@ -1,0 +1,7 @@
+// Application: Quest KACE SMA Agent
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("konea.exe", "AMPAgent.exe", "AMPWatchDog.exe", "AMPTools.exe", "Inventory.exe", "KacePatch.exe", "KDeploy.exe", "KInventory.exe") and (FolderPath startswith "C:\\Program Files\\Quest\\Kace\\" or FolderPath startswith "C:\\Program Files (x86)\\Quest\\Kace\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

@@ -1,0 +1,23 @@
+title: RMMmax Application Path Presence
+id: bac0d1e0-b203-54f4-8bf6-e4407f9e3522
+description: Finds RMMmax process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/rmmmax/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \RMMmaxAgentService.exe
+  selection_path:
+    Image|startswith:
+    - C:\ProgramData\rmmmax\AgentService\RMMmaxAgentService.exe
+  condition: selection_name and selection_path

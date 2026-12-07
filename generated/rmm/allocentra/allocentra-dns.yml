@@ -1,0 +1,22 @@
+title: Allocentra DNS Presence
+id: 86fe1614-ab8f-512a-834a-5edbb2574ee9
+description: Finds DNS lookups for documented Allocentra destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.allocentra.co.za/agent-installation
+- https://lolrmm.io/tools/allocentra/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - api.allocentra.co.za
+  condition: selection_exact

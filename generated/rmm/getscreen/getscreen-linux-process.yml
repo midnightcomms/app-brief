@@ -1,0 +1,21 @@
+title: Getscreen.me Linux Process Presence
+id: eb92837e-11e9-5ad8-881e-3019d3573f60
+description: Finds Linux processes associated with Getscreen.me; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.getscreen.me/user-guides/installation/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /getscreen.me
+  condition: selection

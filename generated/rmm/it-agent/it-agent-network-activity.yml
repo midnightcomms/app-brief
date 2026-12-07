@@ -1,0 +1,23 @@
+title: IT Agent Process Network Activity
+id: 52883736-4e30-595e-b540-34a6fc7832ee
+description: Finds network connections by Windows processes associated with IT Agent;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/it-agent/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ITAgentRMMSender.exe
+    - \ITAgentRMMSenderSL.exe
+    - \ITAgentRMMSenderUpdater.exe
+  condition: selection

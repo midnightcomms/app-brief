@@ -1,0 +1,24 @@
+title: HopToDesk Application Path Presence
+id: e5005b4b-2036-53c3-84f8-75f4ba374f80
+description: Finds HopToDesk process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/hoptodesk/
+- https://www.advanceduninstaller.com/HopToDesk-52e44d83dab3c892a2ee62b48605dbad-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \HopToDesk.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\HopToDesk\HopToDesk.exe
+  condition: selection_name and selection_path

@@ -1,0 +1,24 @@
+title: Net Monitor for Employees Pro Application Path Presence
+id: 28848d3d-dc54-54e2-af38-6ee44bd24b96
+description: Finds Net Monitor for Employees Pro process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.exploit-db.com/exploits/42141
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \nmep_ctrlagentsvc.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Net Monitor for Employees Pro\bin\nmep_ctrlagentsvc.exe
+  condition: selection_name and selection_path

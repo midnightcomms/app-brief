@@ -1,0 +1,8 @@
+// Application: Opale
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+// Process-attributed network activity; destinations are observations, not vendor IOCs.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("opale-agent.exe") and (InitiatingProcessFolderPath startswith "C:\\ProgramData\\Opale\\opale-agent.exe")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

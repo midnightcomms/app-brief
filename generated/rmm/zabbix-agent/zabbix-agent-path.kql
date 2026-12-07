@@ -1,0 +1,7 @@
+// Application: Zabbix Agent
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("zabbix_agentd.exe") and (FolderPath startswith "C:\\Program Files\\Zabbix Agent\\zabbix_agentd.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

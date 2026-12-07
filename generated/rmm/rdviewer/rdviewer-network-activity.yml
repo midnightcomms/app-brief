@@ -1,0 +1,24 @@
+title: RdViewer Process Network Activity
+id: 476bf4bc-7220-57da-99f9-2c4e221ebbde
+description: Finds network connections by Windows processes associated with RdViewer;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.rdviewer.com/3895.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \rdclient.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\rdviewer\rdclient\
+  condition: selection_name and selection_path

@@ -1,0 +1,32 @@
+title: Quest KACE SMA Agent Application Process Presence
+id: 52e7d307-e105-5fef-9cf9-2b4efc6067e6
+description: Finds Windows processes associated with Quest KACE SMA Agent for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://support.quest.com/kb/4272244/which-directories-and-files-do-i-need-to-allow-list-for-the-sma-agent
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \konea.exe
+    - \AMPAgent.exe
+    - \AMPWatchDog.exe
+    - \AMPTools.exe
+    - \Inventory.exe
+    - \KacePatch.exe
+    - \KDeploy.exe
+    - \KInventory.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Quest\Kace\
+    - C:\Program Files (x86)\Quest\Kace\
+  condition: selection_name and selection_path

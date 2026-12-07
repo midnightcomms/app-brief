@@ -1,0 +1,21 @@
+title: BreezeRMM Linux Process Presence
+id: 9ac039fc-c149-5957-8dd0-9eeaa73c0e16
+description: Finds Linux processes associated with BreezeRMM; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.breezermm.com/agents/advanced-install/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /breeze-agent
+  condition: selection

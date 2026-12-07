@@ -1,0 +1,24 @@
+title: NetMaster Application Process Presence
+id: 606a5a55-de61-5bf6-9cb7-9aae7e45cdff
+description: Finds Windows processes associated with NetMaster for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/f3di006/NetMaster/blob/b5dca5f2f11d8a76cda25122e82eb44cdcb07725/ClientInstaller/installer.bat
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \NetMaster_Client.exe
+  selection_path:
+    Image|startswith:
+    - C:\ProgramData\NetMaster\NetMaster_Client.exe
+  condition: selection_name and selection_path

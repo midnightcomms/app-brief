@@ -1,0 +1,7 @@
+// Application: Beacon (Synertek)
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("beacon-agent.exe") and (FolderPath startswith "C:\\Program Files\\Beacon\\beacon-agent.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

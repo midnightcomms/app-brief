@@ -1,0 +1,21 @@
+title: Jump Desktop Connect macOS Process Presence
+id: 64330e9f-86a6-55ac-89ec-ebc2b7539356
+description: Finds macOS processes associated with Jump Desktop Connect; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.jumpdesktop.com/deployment/connect-mass-deployment/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /JumpConnect
+  condition: selection

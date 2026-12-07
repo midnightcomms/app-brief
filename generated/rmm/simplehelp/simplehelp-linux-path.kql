@@ -1,0 +1,7 @@
+// Application: SimpleHelp
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Remote AccessLinLauncher64", "Remote AccessLinLauncher32") and (FolderPath startswith "/opt/JWrapper-Remote Access/Remote AccessLinLauncher64" or FolderPath startswith "/opt/JWrapper-Remote Access/Remote AccessLinLauncher32")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

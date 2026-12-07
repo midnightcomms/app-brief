@@ -1,0 +1,24 @@
+title: Opale Application Process Presence
+id: b645f67c-0640-5fc5-a3bd-9fac67daa31f
+description: Finds Windows processes associated with Opale for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/4rtefakt/opale/blob/4bf1b7ad9dd810fa97e2d1c6dd09aeaca42ba692/agent-go/install.ps1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \opale-agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\ProgramData\Opale\opale-agent.exe
+  condition: selection_name and selection_path

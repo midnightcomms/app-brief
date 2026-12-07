@@ -1,0 +1,7 @@
+// Application: Jump Desktop Connect
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("JumpConnect") and (FolderPath startswith "/Applications/Jump Desktop Connect.app/Contents/MacOS/JumpConnect")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

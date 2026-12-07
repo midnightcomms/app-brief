@@ -1,0 +1,28 @@
+title: Jump Desktop Connect Process Network Activity
+id: 30efffa4-ef5e-544d-8d07-792ba59477d6
+description: Finds network connections by Windows processes associated with Jump Desktop
+  Connect; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.jumpdesktop.com/deployment/connect-mass-deployment/
+- https://docs.jumpdesktop.com/deployment/network/requirements/
+- https://www.advanceduninstaller.com/Jump-Desktop-Connect-556f96df75ed17ebc8b5473510992314-application.htm
+- https://www.systemlookup.com/O23/7644-JumpConnect_exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \JumpConnect.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Phase Five Systems\Jump Desktop Connect\
+    - C:\Program Files\Phase Five Systems\Jump Desktop Connect\
+  condition: selection_name and selection_path

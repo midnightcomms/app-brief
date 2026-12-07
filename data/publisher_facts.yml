@@ -1677,3 +1677,335 @@ GT Office PDF Studio:
   source_party: third-party
   fact_scope: product
   entity: Trio Office Store product (GT Office PDF Studio label)
+Quest Software:
+  year: 1987
+  country: United States
+  source: https://www.sec.gov/Archives/edgar/data/1088033/000119312511045005/d10k.htm
+  source_party: third-party
+  entity: Quest Software
+PDQ.com Corporation:
+  year: 2001
+  country: United States
+  source: https://www.pdq.com/about/
+  source_party: first-party
+  entity: PDQ.com Corporation
+Phase Five Systems LLC:
+  year: 1998
+  country: United Arab Emirates
+  source: https://xk.kompass.com/c/phase-five-systems-llc/ae813453/
+  source_party: third-party
+  country_source: https://uspto.report/TM/77964579
+  country_source_party: third-party
+  entity: Phase Five Systems LLC
+Aspia project (Dmitry Chapyshev):
+  year: 2018
+  country: Russia
+  source: https://aspia.org/changelog-1.x.html
+  source_party: first-party
+  country_source: https://aspia.org/contacts.html
+  country_source_party: first-party
+  fact_scope: project
+  entity: Aspia project (Dmitry Chapyshev)
+0x101 Cyber Security:
+  year: 2022
+  country: Germany
+  source: https://netlockrmm.com/de/company/about
+  source_party: first-party
+  entity: 0x101 Cyber Security UG
+Nezha project:
+  year: null
+  country: Not established
+  source: https://github.com/nezhahq/nezha
+  source_party: first-party
+  fact_scope: project
+  entity: Nezha project
+Komari Monitor project:
+  year: null
+  country: Not established
+  source: https://github.com/komari-monitor/komari
+  source_party: first-party
+  fact_scope: project
+  entity: Komari Monitor project
+GLPI project / Teclib:
+  year: null
+  country: Not established
+  source: https://www.glpi-project.org/en/integration/glpi-agent/
+  source_party: first-party
+  fact_scope: project
+  entity: GLPI Agent project
+bunny-lab-io project:
+  year: null
+  country: Not established
+  source: https://github.com/bunny-lab-io/Borealis
+  source_party: first-party
+  fact_scope: project
+  entity: Borealis project
+Synertek Cloud Services project:
+  year: null
+  country: Not established
+  source: https://github.com/synertek-cloud-services/beacon
+  source_party: first-party
+  fact_scope: project
+  entity: Beacon project
+4rtefakt project:
+  year: null
+  country: Not established
+  source: https://github.com/4rtefakt/opale
+  source_party: first-party
+  fact_scope: project
+  entity: Opale project
+f3di006 NetMaster project:
+  year: null
+  country: Not established
+  source: https://github.com/f3di006/NetMaster
+  source_party: first-party
+  fact_scope: project
+  entity: NetMaster project
+Jinan Kuai’an Network Technology Co., Ltd.:
+  year: null
+  country: China
+  source: https://lolrmm.io/tools/rdviewer/
+  source_party: third-party
+  fact_scope: organization
+  entity: Jinan Kuai’an Network Technology Co., Ltd.
+Electronic Team, Inc.:
+  year: 2001
+  country: United States
+  source: https://www.electronic.us/
+  source_party: first-party
+  fact_scope: organization
+  entity: Electronic Team, Inc.
+Zecurit Technologies Private Limited:
+  year: 2025
+  country: India
+  source: https://www.zaubacorp.com/ZECURIT-TECHNOLOGIES-PRIVATE-LIMITED-U58200TN2025PTC176414
+  source_party: third-party
+  fact_scope: organization
+  entity: Zecurit Technologies Private Limited
+RG Systèmes / Septeo:
+  year: 2008
+  country: France
+  source: https://www.rgsystem.septeo.com/septeo-it-solutions
+  source_party: first-party
+  fact_scope: organization
+  entity: RG System / Septeo IT Solutions
+NetSupport Ltd:
+  year: 1989
+  country: United Kingdom
+  source: https://company-information.service.gov.uk/company/02386638
+  source_party: third-party
+  fact_scope: organization
+  entity: NetSupport Ltd.
+Amidaware Inc.:
+  year: 2019
+  country: Not established
+  source: https://api.github.com/repos/amidaware/tacticalrmm
+  source_party: first-party
+  fact_scope: project
+  entity: Tactical RMM project maintained by Amidaware
+Bitbound:
+  year: 2023
+  country: Not established
+  source: https://api.github.com/repos/bitbound/ControlR
+  source_party: first-party
+  fact_scope: project
+  entity: ControlR project
+Remotely project:
+  year: 2019
+  country: Not established
+  source: https://api.github.com/repos/immense/Remotely
+  source_party: first-party
+  fact_scope: project
+  entity: Remotely open-source project
+Lantern Ops, LLC:
+  year: null
+  country: United States
+  source: https://www.breezermm.com/legal/terms-of-service/
+  source_party: first-party
+  fact_scope: organization
+  entity: Lantern Ops, LLC (Breeze RMM)
+Faronics Corporation:
+  year: 1996
+  country: Canada
+  source: https://www.faronics.com/company/overview
+  source_party: first-party
+  fact_scope: organization
+Techinline Ltd.:
+  year: 2006
+  country: Canada
+  source: https://www.techinline.com/AboutUs/Company
+  source_party: first-party
+Secure By Design Inc.:
+  year: 2008
+  country: United States
+  source: https://www.crunchbase.com/organization/ninite
+  source_party: third-party
+  country_source: https://ninite.com/w9.pdf
+  country_source_party: first-party
+  entity: Secure By Design Inc. (Ninite)
+ULTRALAB CO., LTD:
+  year: null
+  country: Vietnam
+  source: https://www.ultraviewer.net/en/contact.html
+  source_party: first-party
+  fact_scope: organization
+  entity: ULTRALAB CO., LTD (current UltraViewer distributor)
+Teramind Inc.:
+  year: 2014
+  country: United States
+  source: https://www.teramind.co/images/cms/Brochure---Teramind-DLP-2019-04-12.pdf
+  source_party: first-party
+  country_source: https://www.highergov.com/awardee/teramind-inc-12610093/
+  country_source_party: third-party
+RMMmax:
+  year: 2022
+  country: United States
+  source: https://www.linkedin.com/company/rmmmax
+  source_party: third-party
+  fact_scope: organization
+Lunixar SAS de CV:
+  year: 2025
+  country: Mexico
+  source: https://startupslatam.com/startup/lunixar-sas-de-cv/
+  source_party: third-party
+  fact_scope: product
+  entity: Lunixar RMM (private beta started May 2025)
+Allocentra (Pty) Ltd:
+  year: 2026
+  country: South Africa
+  source: https://allocentra.co.za/about
+  source_party: first-party
+ThreeShield Information Security Corporation:
+  year: 2016
+  country: Canada
+  source: https://ised-isde.canada.ca/cc/lgcy/fdrlCrpDtls.html?corpId=9569430&lang=eng
+  source_party: third-party
+IT Agent, Inc.:
+  year: null
+  country: United States
+  source: https://www.flcompany.info/companies/F25000000596/
+  source_party: third-party
+  fact_scope: organization
+EGSCI SARL:
+  year: 2018
+  country: Côte d'Ivoire
+  source: https://egs.ci/a-propos.html
+  source_party: first-party
+Absolute Software Corporation:
+  year: 1993
+  country: Canada
+  source: https://www.absolute.com/media/7060/2022-fourth-quarter-financial-statements.pdf
+  source_party: first-party
+Logistical Software LTD:
+  year: 2014
+  country: United Kingdom
+  source: https://find-and-update.company-information.service.gov.uk/company/09275569
+  source_party: third-party
+TiFLUX:
+  year: null
+  country: Brazil
+  source: https://tiflux.com/blog/tiflux-de-joinville-recebe-investimento-da-taonga-para-acelerar-crescimento/
+  source_party: first-party
+  fact_scope: organization
+SimpleHelp Ltd:
+  year: 2007
+  country: United Kingdom
+  source: https://simple-help.com/about
+  source_party: first-party
+  fact_scope: organization
+RemSupp:
+  year: null
+  country: Poland
+  source: https://lolrmm.io/tools/remsupp/
+  source_party: third-party
+  fact_scope: organization
+  entity: RemSupp publisher Michał Zarach; country from reviewed signer DN
+Vault Bilişim Sistemleri:
+  year: null
+  country: Turkey
+  source: https://lolrmm.io/tools/monitic/
+  source_party: third-party
+  fact_scope: organization
+  entity: Monitic vendor identified in reviewed sample
+InvGate:
+  year: 2009
+  country: Argentina
+  source: https://blog.invgate.com/invgate-enters-a-new-era
+  source_party: first-party
+  fact_scope: organization
+Point B LTD:
+  year: 2018
+  country: Cyprus
+  source: https://getscreen.me/en/company/
+  source_party: first-party
+  fact_scope: product
+  entity: Getscreen.me
+Freshworks Inc.:
+  year: 2010
+  country: India
+  source: https://www.freshworks.com/theworks/company-news/freshworks-golden-birthday-13/
+  source_party: first-party
+  fact_scope: organization
+Zoho Corporation:
+  year: 1996
+  country: India
+  source: https://www.zoho.com/blog/general/25-years-of-zoho.html
+  source_party: first-party
+  fact_scope: organization
+Miradore:
+  year: 2006
+  country: Finland
+  source: https://www.finnvera.fi/eng/file-download/download/public/5327#page=24
+  source_party: third-party
+  fact_scope: organization
+  entity: Miradore Oy
+ImmyBot LLC:
+  year: null
+  country: United States
+  source: https://www.immy.bot/terms-of-use/
+  source_party: first-party
+  fact_scope: organization
+  entity: ImmyBot LLC; founded year unresolved across sources
+Begonia Holdings LLC:
+  year: 2022
+  country: United States
+  source: https://www.hoptodesk.com/about
+  source_party: first-party
+  fact_scope: product
+  entity: HopToDesk
+HeartbeatRM:
+  year: null
+  country: United States
+  source: https://heartbeatrm.com/privacy-policy/
+  source_party: first-party
+  fact_scope: organization
+  entity: Viocle LLC dba HeartbeatRM
+FleetDeck Inc.:
+  year: 2019
+  country: United States
+  source: https://www.bizprofile.net/ca/culver-city/fleetdeck-inc
+  source_party: third-party
+  fact_scope: organization
+EduIQ d.o.o.:
+  year: 2004
+  country: Slovenia
+  source: https://www.thecompanycheck.com/company/b/network-lookout/d604dc8fd3a04a6bb
+  source_party: third-party
+  fact_scope: product
+  entity: NetworkLookout / Net Monitor for Employees Pro
+  country_source: https://networklookout.com/terms.htm
+  country_source_party: first-party
+Vector Networks:
+  year: 1992
+  country: United States
+  source: https://www.vector-networks.com/resources/Asset-Management-Mid-Market-Vendor-Landscape.pdf#page=24
+  source_party: third-party
+  fact_scope: organization
+  country_source: https://www.vizor.cloud/content/company/about-vizor/
+  country_source_party: first-party
+Zabbix SIA:
+  year: 2005
+  country: Latvia
+  source: https://www.zabbix.com/about
+  source_party: first-party
+  fact_scope: organization

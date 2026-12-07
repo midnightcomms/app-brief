@@ -1,0 +1,27 @@
+title: Faronics Core Process Network Activity
+id: 50207561-b4f2-5cbd-9187-7db90aa9a3c6
+description: Finds network connections by Windows processes associated with Faronics
+  Core; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/faronics-core/
+- https://www.freefixer.com/library/file/FaronicsCoreAgent.exe-168694/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \FaronicsCoreAgent.exe
+    - \CoreAgentService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Faronics\Faronics Core\Workstation Agent\FaronicsCoreAgent.exe
+    - C:\Program Files\Faronics\Faronics Core\Workstation Agent\CoreAgentService.exe
+  condition: selection_name and selection_path

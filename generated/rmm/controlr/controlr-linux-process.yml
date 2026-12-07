@@ -1,0 +1,21 @@
+title: ControlR Linux Process Presence
+id: fe60b444-40c3-5722-96b7-e029a3952689
+description: Finds Linux processes associated with ControlR; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/controlr/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /ControlR.Agent
+  condition: selection

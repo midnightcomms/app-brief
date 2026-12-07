@@ -1,0 +1,10 @@
+// Application: UltraViewer
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("UltraViewer_Desktop.exe", "UltraViewer_Service.exe") and (FolderPath startswith "C:\\Program Files (x86)\\UltraViewer\\UltraViewer_Desktop.exe" or FolderPath startswith "C:\\Program Files (x86)\\UltraViewer\\UltraViewer_Service.exe") and isnotempty(SHA1)
+| join kind=leftouter (DeviceFileCertificateInfo
+    | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber
+) on SHA1
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

@@ -1,0 +1,24 @@
+title: Beacon (Synertek) Application Process Presence
+id: f52ee581-18f4-5600-92e5-d5237fbf6542
+description: Finds Windows processes associated with Beacon (Synertek) for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/synertek-cloud-services/beacon/blob/e3b790b72d18ed6243cc18759839ee2059022f6a/agent/internal/service/install_windows.go
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \beacon-agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Beacon\beacon-agent.exe
+  condition: selection_name and selection_path

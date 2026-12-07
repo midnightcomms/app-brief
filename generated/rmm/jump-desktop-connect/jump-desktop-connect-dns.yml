@@ -1,0 +1,25 @@
+title: Jump Desktop Connect DNS Presence
+id: 265592d3-648d-547d-8d48-d94d627334c4
+description: Finds DNS lookups for documented Jump Desktop Connect destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.jumpdesktop.com/deployment/connect-mass-deployment/
+- https://docs.jumpdesktop.com/deployment/network/requirements/
+- https://www.advanceduninstaller.com/Jump-Desktop-Connect-556f96df75ed17ebc8b5473510992314-application.htm
+- https://www.systemlookup.com/O23/7644-JumpConnect_exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - neuron.jumpdesktop.com
+    - api.jumpdesktop.com
+  condition: selection_exact

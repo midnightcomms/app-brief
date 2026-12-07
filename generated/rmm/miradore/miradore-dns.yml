@@ -1,0 +1,22 @@
+title: Miradore Online Client DNS Presence
+id: 768ad764-f29f-5a60-bb1a-8ec7ce1f1d34
+description: Finds DNS lookups for documented Miradore Online Client destinations;
+  corroborate with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/miradore/
+- https://tria.ge/251015-alx6gswry6/behavioral1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - gateway.miradore.com
+  condition: selection_exact

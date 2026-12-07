@@ -1,0 +1,24 @@
+title: Zabbix Agent Application Process Presence
+id: 500b7d6a-adb6-5ec7-aad4-96e4f8b76dca
+description: Finds Windows processes associated with Zabbix Agent for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.zabbix.com/documentation/current/en/manual/installation/install/win_msi
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \zabbix_agentd.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Zabbix Agent\zabbix_agentd.exe
+  condition: selection_name and selection_path

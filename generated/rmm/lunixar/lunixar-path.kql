@@ -1,0 +1,7 @@
+// Application: Lunixar
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Lunixar.exe", "LunixarRemote.exe", "LunixarUpdater.exe") and (FolderPath startswith "C:\\Program Files\\Lunixar\\Lunixar.exe" or FolderPath startswith "C:\\Program Files\\Lunixar\\LunixarRemote.exe" or FolderPath startswith "C:\\Program Files\\Lunixar\\LunixarUpdater.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

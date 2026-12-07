@@ -1,0 +1,23 @@
+title: ImmyBot DNS Presence
+id: 69760bec-365b-5def-bf71-2cb3d68932b3
+description: Finds DNS lookups for documented ImmyBot destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.immy.bot/Documentation/HowToGuides/agent-installation
+- https://github.com/magicsword-io/LOLRMM/issues/135
+- https://lolrmm.io/tools/immybot/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - immy.bot
+  condition: selection_exact

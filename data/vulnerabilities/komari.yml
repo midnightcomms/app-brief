@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Komari
+  scope_note: No exact Komari endpoint-agent CPE was identified in the NVD Dictionary keyword review.
+cves: []
+checked_utc: '2026-12-07T13:00:26Z'
+window_start_utc: '2026-06-07'

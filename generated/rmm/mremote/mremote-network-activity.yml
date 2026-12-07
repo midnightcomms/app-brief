@@ -1,0 +1,21 @@
+title: Mremote Process Network Activity
+id: 3e093137-9b37-5c30-94c0-2608b20c03ae
+description: Finds network connections by Windows processes associated with Mremote;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/mremote/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \mremote-agent.exe
+  condition: selection

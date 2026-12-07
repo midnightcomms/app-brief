@@ -1,0 +1,32 @@
+title: Quest KACE SMA Agent Process Network Activity
+id: 9267200e-413b-5abd-8d42-9cb9d1ff5dd4
+description: Finds network connections by Windows processes associated with Quest
+  KACE SMA Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://support.quest.com/kb/4272244/which-directories-and-files-do-i-need-to-allow-list-for-the-sma-agent
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \konea.exe
+    - \AMPAgent.exe
+    - \AMPWatchDog.exe
+    - \AMPTools.exe
+    - \Inventory.exe
+    - \KacePatch.exe
+    - \KDeploy.exe
+    - \KInventory.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Quest\Kace\
+    - C:\Program Files (x86)\Quest\Kace\
+  condition: selection_name and selection_path

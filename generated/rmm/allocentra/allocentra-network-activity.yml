@@ -1,0 +1,25 @@
+title: Allocentra Process Network Activity
+id: 45d4ca20-535e-5eec-9642-d1cea2b3f9b8
+description: Finds network connections by Windows processes associated with Allocentra;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.allocentra.co.za/agent-installation
+- https://lolrmm.io/tools/allocentra/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \allocentra-agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Allocentra\Agent\allocentra-agent.exe
+  condition: selection_name and selection_path

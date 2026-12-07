@@ -5,8 +5,8 @@ category: productivity
 summary: KDE document viewer and annotator for PDF, EPUB, comics, images and other formats.
 vendor: KDE
 website: https://okular.kde.org/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:25:10Z'
+updated: '2026-12-07'
+updated_utc: '2026-12-07T13:07:35Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
@@ -103,7 +103,7 @@ Exact chart identity is org.kde.okular. Its Flathub command is the /app/bin/okul
 
 ## CVEs published in the past six months
 
-**Publisher advisory CVEs: at least 1.** The publisher's linked advisories assign these CVE IDs in the 2026-06-06 through 2026-12-06 UTC publication window; checked 2026-12-06T20:28:18Z. NVD had no matching product record at review time, so scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
+**Publisher advisory CVEs: at least 1.** The publisher's linked advisories assign these CVE IDs in the 2026-06-06 through 2026-12-06 UTC publication window; checked 2026-12-06T20:28:18Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

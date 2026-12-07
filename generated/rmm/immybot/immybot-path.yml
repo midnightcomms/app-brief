@@ -1,0 +1,27 @@
+title: ImmyBot Application Path Presence
+id: 12520655-d37d-52f5-b99a-338fc6d442ff
+description: Finds ImmyBot process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.immy.bot/Documentation/HowToGuides/agent-installation
+- https://github.com/magicsword-io/LOLRMM/issues/135
+- https://lolrmm.io/tools/immybot/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ImmyAgent.exe
+    - \ImmyUpdater.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\ImmyBot\ImmyAgent.exe
+    - C:\Program Files\ImmyBot\ImmyUpdater.exe
+  condition: selection_name and selection_path

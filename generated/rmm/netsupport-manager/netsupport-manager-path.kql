@@ -1,0 +1,7 @@
+// Application: NetSupport Manager
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("client32.exe") and (FolderPath startswith "C:\\Program Files (x86)\\NetSupport\\NetSupport Manager\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

@@ -1,0 +1,8 @@
+// Application: Quest KACE SMA Agent
+// Category: rmm
+// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.
+// Purpose: presence hunting, not a maliciousness verdict.
+#event_simpleName=ProcessRollup2
+| event_platform=Win
+| (ImageFileName=/\\(?:konea\.exe|AMPAgent\.exe|AMPWatchDog\.exe|AMPTools\.exe|Inventory\.exe|KacePatch\.exe|KDeploy\.exe|KInventory\.exe)$/i and ImageFileName=/^(?:C:\\Program Files\\Quest\\Kace\\|C:\\Program Files \(x86\)\\Quest\\Kace\\)/i)
+| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

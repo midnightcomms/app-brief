@@ -14,6 +14,23 @@ import catalog
 
 
 class PublisherFactsTests(unittest.TestCase):
+    def test_unverified_founding_year_renders_without_inventing_one(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "publishers.yml"
+            path.write_text(
+                "Example Project:\n  year: null\n  country: Not established\n"
+                "  source: https://example.org/project\n  source_party: first-party\n"
+                "  fact_scope: project\n"
+            )
+            with patch.object(catalog, "PUBLISHERS", path):
+                facts = catalog.publisher_facts()
+            page = catalog.profile_facts({"title": "Example", "vendor": "Example Project",
+                                          "website": "https://example.org/",
+                                          "cpe": {"status": "not-found", "identifiers": [],
+                                                  "source": "https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Example"}}, facts)
+            self.assertIn("Project started", page)
+            self.assertIn("Not established", page)
+
     def test_duplicate_publisher_is_rejected(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "publishers.yml"

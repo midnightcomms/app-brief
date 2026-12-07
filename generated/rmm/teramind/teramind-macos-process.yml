@@ -1,0 +1,22 @@
+title: Teramind macOS Process Presence
+id: 348b4690-4dff-585f-98cb-49ee5140b993
+description: Finds macOS processes associated with Teramind; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://kb.teramind.co/en/articles/8791095-how-to-verify-if-the-agent-is-installed-uninstalled-running
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /tmsysd
+    - /tmagent
+  condition: selection

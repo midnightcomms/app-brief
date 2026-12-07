@@ -1,0 +1,7 @@
+// Application: RMMmax
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("RMMmaxAgentService.exe") and (FolderPath startswith "C:\\ProgramData\\rmmmax\\AgentService\\RMMmaxAgentService.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

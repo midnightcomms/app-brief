@@ -1,0 +1,31 @@
+title: Faronics Insight Application Process Presence
+id: 5a926910-adf2-55fc-8ffd-4a4788eb4233
+description: Finds Windows processes associated with Faronics Insight for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://support.faronics.com/help/en-ca/31-faronics-insight-11/177-faronics-insight-and-antivirus-antimalware-applications
+- https://www.advanceduninstaller.com/Faronics-Insight-Student-a04f1193756e41052a00ee6c54e977c0-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \FIStudentSvc.exe
+    - \FIStudentAgent.exe
+    - \FIStudentUI.exe
+    - \STAHelper.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Faronics\Insight Student\FIStudentSvc.exe
+    - C:\Program Files\Faronics\Insight Student\FIStudentAgent.exe
+    - C:\Program Files\Faronics\Insight Student\FIStudentUI.exe
+    - C:\Program Files\Faronics\Insight Student\STAHelper.exe
+  condition: selection_name and selection_path

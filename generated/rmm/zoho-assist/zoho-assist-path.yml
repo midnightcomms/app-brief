@@ -1,0 +1,26 @@
+title: Zoho Assist Application Path Presence
+id: 04d5ebc4-56b0-5ee4-8b24-5175d96fe0bb
+description: Finds Zoho Assist process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://help.zoho.com/portal/ar/community/topic/configuration-manager-malware-detected-alert-malware-detection-alert-for-collection-all-desktop-and-server-clients
+- https://lolrmm.io/tools/zoho-assist/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ZAService.exe
+    - \ZohoURSService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\ZohoMeeting\UnAttended\ZohoMeeting\ZAService.exe
+    - C:\Program Files (x86)\ZohoMeeting\UnAttended\ZohoMeeting\ZohoURSService.exe
+  condition: selection_name and selection_path

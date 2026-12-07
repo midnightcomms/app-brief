@@ -1,0 +1,27 @@
+title: Lavawall Process Network Activity
+id: b5805d0c-fd15-5925-a2fb-ec15b82b3d38
+description: Finds network connections by Windows processes associated with Lavawall;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/lavawall/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \LavawallWin.exe
+    - \remote-agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Lavawall\LavawallWin.exe
+    - C:\Program Files\Lavawall\remote-agent\remote-agent.exe
+    - C:\Program Files (x86)\Lavawall\LavawallWin.exe
+  condition: selection_name and selection_path

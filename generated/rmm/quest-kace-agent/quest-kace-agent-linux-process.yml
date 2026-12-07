@@ -1,0 +1,21 @@
+title: Quest KACE SMA Agent Linux Process Presence
+id: ac932a7b-eb29-5452-b0cb-6de977df8952
+description: Finds Linux processes associated with Quest KACE SMA Agent; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://support.quest.com/pt-br/technical-documents/kace-systems-management-appliance/15.0/administration-guide/127
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /konea
+  condition: selection

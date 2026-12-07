@@ -1,0 +1,23 @@
+title: IT Agent Application Process Presence
+id: ee7fc62b-6a70-57f8-9813-39cbb154459b
+description: Finds Windows processes associated with IT Agent for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/it-agent/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ITAgentRMMSender.exe
+    - \ITAgentRMMSenderSL.exe
+    - \ITAgentRMMSenderUpdater.exe
+  condition: selection

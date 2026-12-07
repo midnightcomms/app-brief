@@ -1,0 +1,28 @@
+title: Lunixar Process Network Activity
+id: c5f8c529-619a-591c-93d9-e45ad2a52d0b
+description: Finds network connections by Windows processes associated with Lunixar;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/lunixar/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Lunixar.exe
+    - \LunixarRemote.exe
+    - \LunixarUpdater.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Lunixar\Lunixar.exe
+    - C:\Program Files\Lunixar\LunixarRemote.exe
+    - C:\Program Files\Lunixar\LunixarUpdater.exe
+  condition: selection_name and selection_path

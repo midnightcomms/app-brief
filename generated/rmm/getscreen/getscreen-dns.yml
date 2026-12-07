@@ -1,0 +1,22 @@
+title: Getscreen.me DNS Presence
+id: 2419ffc5-a234-5f56-89df-2edd37a2a3e6
+description: Finds DNS lookups for documented Getscreen.me destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.getscreen.me/user-guides/installation/
+- https://lolrmm.io/tools/getscreen/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - getscreen.me
+  condition: selection_exact

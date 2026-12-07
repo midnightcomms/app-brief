@@ -1,0 +1,24 @@
+title: NetSupport Manager Application Path Presence
+id: 77baf165-8438-54d0-84be-0374c3dbcb4b
+description: Finds NetSupport Manager process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://resources.netsupportsoftware.com/resources/getting-started/NetSupport-Manager-Getting-Started-Guide.pdf
+- https://resources.netsupportsoftware.com/resources/manualpdfs/nsm_manual_mac_uk.pdf
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \client32.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\NetSupport\NetSupport Manager\
+  condition: selection_name and selection_path

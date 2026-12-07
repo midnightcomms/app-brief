@@ -1,0 +1,28 @@
+title: ImmyBot Process Network Activity
+id: 13bebc3a-1c61-56a5-b0cd-ebe67c525b05
+description: Finds network connections by Windows processes associated with ImmyBot;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.immy.bot/Documentation/HowToGuides/agent-installation
+- https://github.com/magicsword-io/LOLRMM/issues/135
+- https://lolrmm.io/tools/immybot/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ImmyAgent.exe
+    - \ImmyUpdater.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\ImmyBot\ImmyAgent.exe
+    - C:\Program Files\ImmyBot\ImmyUpdater.exe
+  condition: selection_name and selection_path

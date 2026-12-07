@@ -1,0 +1,25 @@
+title: Faronics Deep Freeze Process Network Activity
+id: 9201def7-9c13-5ff3-a19f-eb70ec5d030c
+description: Finds network connections by Windows processes associated with Faronics
+  Deep Freeze; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.faronics.com/anti-executable-additions-to-local-control-list-report
+- https://www.processchecker.com/file/DFServ.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \DFServ.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Faronics\Deep Freeze\Install C-0\DFServ.exe
+  condition: selection_name and selection_path

@@ -1,0 +1,24 @@
+title: Borealis Application Process Presence
+id: 093bf2ee-4794-5fb9-8621-13df56dd58f8
+description: Finds Windows processes associated with Borealis for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/bunny-lab-io/Borealis/blob/19288159199132f29d276e4dbbbfa694807987ff/Data/Agent/internal/runtime/service_windows.go
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Borealis\Agent.exe
+  condition: selection_name and selection_path

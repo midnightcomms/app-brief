@@ -1,0 +1,21 @@
+title: ControlR Process Network Activity
+id: 78505c38-3078-534c-978c-7891c1ad0604
+description: Finds network connections by Windows processes associated with ControlR;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/controlr/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ControlR.Agent.exe
+  condition: selection

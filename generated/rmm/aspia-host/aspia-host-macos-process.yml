@@ -1,0 +1,21 @@
+title: Aspia Host macOS Process Presence
+id: 45da19dc-373a-5491-bb20-3679a0e2d0e0
+description: Finds macOS processes associated with Aspia Host; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://aspia.org/docs/host.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /aspia_host
+  condition: selection

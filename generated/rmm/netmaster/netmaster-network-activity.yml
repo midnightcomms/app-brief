@@ -1,0 +1,24 @@
+title: NetMaster Process Network Activity
+id: dfc1a664-0939-5b82-a55d-c92662b838b8
+description: Finds network connections by Windows processes associated with NetMaster;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/f3di006/NetMaster/blob/b5dca5f2f11d8a76cda25122e82eb44cdcb07725/ClientInstaller/installer.bat
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \NetMaster_Client.exe
+  selection_path:
+    Image|startswith:
+    - C:\ProgramData\NetMaster\NetMaster_Client.exe
+  condition: selection_name and selection_path

@@ -1,0 +1,21 @@
+title: HelpWire Process Network Activity
+id: 36db43f7-2fcc-5331-aad2-34e826f51bf3
+description: Finds network connections by Windows processes associated with HelpWire;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/helpwire/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \HelpWire Quick.exe
+  condition: selection

@@ -1,0 +1,7 @@
+// Application: Faronics Deploy
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("FaronicsDeployAgent.exe", "FWAService.exe") and (FolderPath startswith "C:\\Program Files (x86)\\Faronics\\Faronics Deploy Agent\\FaronicsDeployAgent.exe" or FolderPath startswith "C:\\Program Files (x86)\\Faronics\\Faronics Deploy Agent\\FWAService.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

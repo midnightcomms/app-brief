@@ -1,0 +1,25 @@
+title: Freshservice Discovery Agent Application Process Presence
+id: 4be4b030-3649-57a0-9400-5a6fbc652cb5
+description: Finds Windows processes associated with Freshservice Discovery Agent
+  for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/freshservice/
+- https://processchecker.com/file/FSAgentService.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \FSAgentService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Freshdesk\Freshservice Discovery Agent\bin\FSAgentService.exe
+  condition: selection_name and selection_path

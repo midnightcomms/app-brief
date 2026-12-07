@@ -1,0 +1,25 @@
+title: UltraViewer Application Path Presence
+id: 786950d6-3602-51e9-865b-a7aa111d938c
+description: Finds UltraViewer process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://tria.ge/260909-wzm4bs1wcv/behavioral1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \UltraViewer_Desktop.exe
+    - \UltraViewer_Service.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\UltraViewer\UltraViewer_Desktop.exe
+    - C:\Program Files (x86)\UltraViewer\UltraViewer_Service.exe
+  condition: selection_name and selection_path

@@ -1,0 +1,22 @@
+title: Quest KACE SMA Agent macOS Process Presence
+id: e2c7522f-c417-5c45-aef2-87c94a80ec27
+description: Finds macOS processes associated with Quest KACE SMA Agent; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://support.quest.com/kb/4213411/mac-agent-troubleshooting-basics
+- https://support.quest.com/pt-br/technical-documents/kace-systems-management-appliance/15.0/administration-guide/127
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /konea
+  condition: selection

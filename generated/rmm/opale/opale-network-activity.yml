@@ -1,0 +1,24 @@
+title: Opale Process Network Activity
+id: fb6a10ce-4480-593c-a75e-7b54d5c62dba
+description: Finds network connections by Windows processes associated with Opale;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/4rtefakt/opale/blob/4bf1b7ad9dd810fa97e2d1c6dd09aeaca42ba692/agent-go/install.ps1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \opale-agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\ProgramData\Opale\opale-agent.exe
+  condition: selection_name and selection_path

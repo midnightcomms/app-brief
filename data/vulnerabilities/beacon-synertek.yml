@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Beacon+Synertek
+  scope_note: No exact Synertek Beacon endpoint-agent CPE was established from the NVD Dictionary
+    keyword review.
+cves: []
+checked_utc: '2026-12-07T13:00:26Z'
+window_start_utc: '2026-06-07'

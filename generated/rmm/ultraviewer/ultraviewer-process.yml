@@ -1,0 +1,26 @@
+title: UltraViewer Application Process Presence
+id: 2e48a715-f8db-59c8-b6f4-427d00aa8847
+description: Finds Windows processes associated with UltraViewer for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://tria.ge/260909-wzm4bs1wcv/behavioral1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \UltraViewer_Desktop.exe
+    - \UltraViewer_Service.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\UltraViewer\UltraViewer_Desktop.exe
+    - C:\Program Files (x86)\UltraViewer\UltraViewer_Service.exe
+  condition: selection_name and selection_path

@@ -1,0 +1,28 @@
+title: Jump Desktop Connect Application Process Presence
+id: 903cbc1c-98b1-5519-948e-c412cfbb6e0e
+description: Finds Windows processes associated with Jump Desktop Connect for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.jumpdesktop.com/deployment/connect-mass-deployment/
+- https://docs.jumpdesktop.com/deployment/network/requirements/
+- https://www.advanceduninstaller.com/Jump-Desktop-Connect-556f96df75ed17ebc8b5473510992314-application.htm
+- https://www.systemlookup.com/O23/7644-JumpConnect_exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \JumpConnect.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Phase Five Systems\Jump Desktop Connect\
+    - C:\Program Files\Phase Five Systems\Jump Desktop Connect\
+  condition: selection_name and selection_path

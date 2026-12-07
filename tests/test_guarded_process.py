@@ -10,11 +10,24 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from catalog import kql, logscale, sigma
+from catalog import kql, logscale, sigma, validate_windows_path_guard
 from lint import logscale_errors
 
 
 class GuardedProcessTests(unittest.TestCase):
+    def test_path_guard_rejects_unreachable_process_branch(self):
+        profile = {
+            "windows_process_path_guard": True,
+            "indicators": {
+                "binaries": [{"value": "Agent.exe"}, {"value": "Updater.exe"}],
+                "paths": [{"value": r"C:\Program Files\Vendor\Agent.exe"}],
+            },
+        }
+        with self.assertRaisesRegex(ValueError, "Updater.exe has no matching Windows path guard"):
+            validate_windows_path_guard(Path("example.md"), profile)
+        profile["indicators"]["paths"].append({"value": "C:\\Program Files\\Vendor\\"})
+        validate_windows_path_guard(Path("example.md"), profile)
+
     def test_generic_windows_image_requires_package_path_in_each_language(self):
         profile = {
             "title": "Example App",

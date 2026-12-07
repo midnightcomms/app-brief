@@ -1,0 +1,7 @@
+// Application: Absolute (Computrace)
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("rpcnet.exe", "ctes.exe") and (FolderPath startswith "C:\\Windows\\SysWow64\\rpcnet.exe" or FolderPath startswith "C:\\Windows\\System32\\rpcnet.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

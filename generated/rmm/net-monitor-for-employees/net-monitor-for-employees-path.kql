@@ -1,0 +1,7 @@
+// Application: Net Monitor for Employees Pro
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("nmep_ctrlagentsvc.exe") and (FolderPath startswith "C:\\Program Files\\Net Monitor for Employees Pro\\bin\\nmep_ctrlagentsvc.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

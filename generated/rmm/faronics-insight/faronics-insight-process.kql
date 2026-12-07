@@ -1,0 +1,7 @@
+// Application: Faronics Insight
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("FIStudentSvc.exe", "FIStudentAgent.exe", "FIStudentUI.exe", "STAHelper.exe") and (FolderPath startswith "C:\\Program Files\\Faronics\\Insight Student\\FIStudentSvc.exe" or FolderPath startswith "C:\\Program Files\\Faronics\\Insight Student\\FIStudentAgent.exe" or FolderPath startswith "C:\\Program Files\\Faronics\\Insight Student\\FIStudentUI.exe" or FolderPath startswith "C:\\Program Files\\Faronics\\Insight Student\\STAHelper.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

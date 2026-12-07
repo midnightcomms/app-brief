@@ -1,0 +1,7 @@
+// Application: Jump Desktop Connect
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("JumpConnect.exe") and (FolderPath startswith "C:\\Program Files (x86)\\Phase Five Systems\\Jump Desktop Connect\\" or FolderPath startswith "C:\\Program Files\\Phase Five Systems\\Jump Desktop Connect\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

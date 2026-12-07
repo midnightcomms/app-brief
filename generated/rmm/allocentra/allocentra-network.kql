@@ -1,0 +1,9 @@
+// Application: Allocentra
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("allocentra-agent.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\Allocentra\\Agent\\allocentra-agent.exe")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "api.allocentra.co.za" or RemoteHost endswith ".api.allocentra.co.za")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

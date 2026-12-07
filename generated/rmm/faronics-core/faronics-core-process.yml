@@ -1,0 +1,27 @@
+title: Faronics Core Application Process Presence
+id: bcd463d4-b405-54db-8d47-09f13d6ad1ce
+description: Finds Windows processes associated with Faronics Core for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/faronics-core/
+- https://www.freefixer.com/library/file/FaronicsCoreAgent.exe-168694/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \FaronicsCoreAgent.exe
+    - \CoreAgentService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Faronics\Faronics Core\Workstation Agent\FaronicsCoreAgent.exe
+    - C:\Program Files\Faronics\Faronics Core\Workstation Agent\CoreAgentService.exe
+  condition: selection_name and selection_path

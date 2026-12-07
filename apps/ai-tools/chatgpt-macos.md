@@ -7,8 +7,8 @@ vendor: OpenAI
 website: https://chatgpt.com/
 first_party_domains:
 - openai.com
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:34:32Z'
+updated: '2026-12-07'
+updated_utc: '2026-12-07T13:07:35Z'
 supported_os:
 - name: macOS
   scope: Current unified ChatGPT desktop app for macOS 14 or later on Apple Silicon M1+ or Intel; ChatGPT Classic is a separate, still-supported app.
@@ -102,7 +102,7 @@ The strongest local classification combines the `ChatGPT` executable at a review
 
 ## CVEs published in the past six months
 
-**Publisher advisory CVEs: at least 1.** The publisher's linked advisories assign these CVE IDs in the 2026-06-06 through 2026-12-06 UTC publication window; checked 2026-12-06T21:34:32Z. NVD had no matching product record at review time, so scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
+**Publisher advisory CVEs: at least 1.** The publisher's linked advisories assign these CVE IDs in the 2026-06-06 through 2026-12-06 UTC publication window; checked 2026-12-06T21:34:32Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

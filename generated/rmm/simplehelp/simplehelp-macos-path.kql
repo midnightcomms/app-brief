@@ -1,0 +1,7 @@
+// Application: SimpleHelp
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Remote Access Service") and (FolderPath startswith "/Library/Application Support/JWrapper-Remote Access/JWAppsSharedConfig/SimpleGatewayService/Remote Access Service")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

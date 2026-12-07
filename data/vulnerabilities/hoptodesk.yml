@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=HopToDesk
+  scope_note: No exact current product mapping was verified in the reviewed NVD keyword search. Family-name and unrelated-product hits were excluded; recheck the dictionary before treating this as a zero-CVE result.
+cves: []
+checked_utc: '2026-12-07T12:59:08Z'
+window_start_utc: '2026-06-07'

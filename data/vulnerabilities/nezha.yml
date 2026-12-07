@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Nezha
+  scope_note: NVD keyword review did not establish an exact Nezha endpoint-agent CPE; absence of
+    a CPE is not proof of no vulnerabilities.
+cves: []
+checked_utc: '2026-12-07T13:00:26Z'
+window_start_utc: '2026-06-07'

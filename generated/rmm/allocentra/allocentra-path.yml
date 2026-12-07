@@ -1,0 +1,24 @@
+title: Allocentra Application Path Presence
+id: 5380abbb-09b9-5ec1-8633-ce157b320dea
+description: Finds Allocentra process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.allocentra.co.za/agent-installation
+- https://lolrmm.io/tools/allocentra/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \allocentra-agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Allocentra\Agent\allocentra-agent.exe
+  condition: selection_name and selection_path

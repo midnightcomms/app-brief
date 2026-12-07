@@ -2,7 +2,7 @@ source: LOLRMM
 source_url: https://lolrmm.io/api/rmm_tools.json
 source_license: https://github.com/magicsword-io/LOLRMM/blob/main/LICENSE
 source_sha256: 499e61523e25c2f141a435f5e2d7f66333fe0adc143651522f9ec15579dc59ea
-reviewed_utc: '2026-12-07T04:02:12Z'
+reviewed_utc: '2026-12-07T13:07:32Z'
 source_rmm_record_count: 262
 records:
 - name: GoTo Opener
@@ -47,7 +47,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: GetScreen
   product_slug: getscreen
-  brief_slug: null
+  brief_slug: getscreen
   source_urls:
   - https://lolrmm.io/tools/getscreen/
   website: https://getscreen.me/
@@ -122,7 +122,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: RG System (RG Supervision)
   product_slug: rg-system-rg-supervision
-  brief_slug: null
+  brief_slug: rg-system-rg-supervision
   source_urls:
   - https://lolrmm.io/tools/rg-system-rg-supervision/
   website: https://www.rgsystem.septeo.com/
@@ -187,7 +187,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Remotely
   product_slug: remotely
-  brief_slug: null
+  brief_slug: remotely
   source_urls:
   - https://lolrmm.io/tools/remotely/
   website: https://github.com/immense/Remotely
@@ -243,7 +243,7 @@ records:
   source_last_modified: '2026-09-23'
 - name: Zabbix Agent
   product_slug: zabbix-agent
-  brief_slug: null
+  brief_slug: zabbix-agent
   source_urls:
   - https://lolrmm.io/tools/zabbix-agent/
   website: https://www.zabbix.com/
@@ -315,7 +315,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Zoho Assist
   product_slug: zoho-assist
-  brief_slug: null
+  brief_slug: zoho-assist
   source_urls:
   - https://lolrmm.io/tools/zoho-assist/
   website: https://www.zoho.com/assist/
@@ -324,7 +324,7 @@ records:
   source_last_modified: '2026-02-09'
 - name: HelpWire
   product_slug: helpwire
-  brief_slug: null
+  brief_slug: helpwire
   source_urls:
   - https://lolrmm.io/tools/helpwire/
   website: https://www.helpwire.app/
@@ -343,7 +343,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: Monitic
   product_slug: monitic
-  brief_slug: null
+  brief_slug: monitic
   source_urls:
   - https://lolrmm.io/tools/monitic/
   website: https://www.monitic.com/
@@ -404,7 +404,7 @@ records:
   source_last_modified: '2026-06-16'
 - name: Nezha
   product_slug: nezha
-  brief_slug: null
+  brief_slug: nezha
   source_urls:
   - https://lolrmm.io/tools/nezha/
   website: https://nezha.wiki/
@@ -431,7 +431,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Faronics Core
   product_slug: faronics-core
-  brief_slug: null
+  brief_slug: faronics-core
   source_urls:
   - https://lolrmm.io/tools/faronics-core/
   website: https://www.faronics.com/products/faronics-core
@@ -473,7 +473,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: Komari
   product_slug: komari
-  brief_slug: null
+  brief_slug: komari
   source_urls:
   - https://lolrmm.io/tools/komari/
   website: https://github.com/komari-monitor/komari
@@ -484,7 +484,7 @@ records:
   source_last_modified: '2026-10-26'
 - name: SetMe PRO
   product_slug: setme-pro
-  brief_slug: null
+  brief_slug: setme-pro
   source_urls:
   - https://lolrmm.io/tools/setme-pro/
   website: https://www.setme.net/
@@ -552,7 +552,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: HeartbeatRM
   product_slug: heartbeatrm
-  brief_slug: null
+  brief_slug: heartbeatrm
   source_urls:
   - https://lolrmm.io/tools/heartbeatrm/
   website: https://heartbeatrm.com/
@@ -599,7 +599,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: PDQ Connect
   product_slug: pdq-connect
-  brief_slug: null
+  brief_slug: pdq-connect
   source_urls:
   - https://lolrmm.io/tools/pdq-connect/
   website: https://www.pdq.com/pdq-connect/
@@ -607,7 +607,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: NetMaster
   product_slug: netmaster
-  brief_slug: null
+  brief_slug: netmaster
   source_urls:
   - https://lolrmm.io/tools/netmaster/
   website: https://github.com/f3di006/NetMaster
@@ -616,7 +616,7 @@ records:
   source_last_modified: '2026-09-28'
 - name: Faronics Insight
   product_slug: faronics-insight
-  brief_slug: null
+  brief_slug: faronics-insight
   source_urls:
   - https://lolrmm.io/tools/faronics-insight/
   website: https://www.faronics.com/products/insight
@@ -626,7 +626,7 @@ records:
   source_last_modified: '2026-05-04'
 - name: NetSupport Manager
   product_slug: netsupport-manager
-  brief_slug: null
+  brief_slug: netsupport-manager
   source_urls:
   - https://lolrmm.io/tools/netsupport-manager/
   website: https://www.netsupportmanager.com/
@@ -681,7 +681,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Miradore
   product_slug: miradore
-  brief_slug: null
+  brief_slug: miradore
   source_urls:
   - https://lolrmm.io/tools/miradore/
   website: https://www.miradore.com/
@@ -692,7 +692,7 @@ records:
   source_last_modified: '2026-01-15'
 - name: TiFLUX
   product_slug: tiflux
-  brief_slug: null
+  brief_slug: tiflux
   source_urls:
   - https://lolrmm.io/tools/tiflux/
   website: https://tiflux.com/
@@ -788,7 +788,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: RMMmax
   product_slug: rmmmax
-  brief_slug: null
+  brief_slug: rmmmax
   source_urls:
   - https://lolrmm.io/tools/rmmmax/
   website: https://rmmmax.com/
@@ -799,7 +799,7 @@ records:
   source_last_modified: '2026-09-09'
 - name: BreezeRMM
   product_slug: breezermm
-  brief_slug: null
+  brief_slug: breezermm
   source_urls:
   - https://lolrmm.io/tools/breezermm/
   website: https://breezermm.com/
@@ -818,7 +818,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: HopToDesk
   product_slug: hoptodesk
-  brief_slug: null
+  brief_slug: hoptodesk
   source_urls:
   - https://lolrmm.io/tools/hoptodesk/
   website: https://www.hoptodesk.com/
@@ -872,8 +872,8 @@ records:
   source_os_claims: []
   source_last_modified: '2025-12-14'
 - name: FleetDeck.io
-  product_slug: fleetdeck-io
-  brief_slug: null
+  product_slug: fleetdeck
+  brief_slug: fleetdeck
   source_urls:
   - https://lolrmm.io/tools/fleetdeckio/
   website: https://fleetdeck.io/
@@ -919,7 +919,7 @@ records:
   source_last_modified: '2026-09-28'
 - name: Net Monitor for Employees
   product_slug: net-monitor-for-employees
-  brief_slug: null
+  brief_slug: net-monitor-for-employees
   source_urls:
   - https://lolrmm.io/tools/net-monitor-for-employees/
   website: https://networklookout.com/
@@ -1033,7 +1033,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: LS RMM
   product_slug: ls-rmm
-  brief_slug: null
+  brief_slug: ls-rmm
   source_urls:
   - https://lolrmm.io/tools/ls-rmm/
   website: null
@@ -1149,7 +1149,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Lunixar
   product_slug: lunixar
-  brief_slug: null
+  brief_slug: lunixar
   source_urls:
   - https://lolrmm.io/tools/lunixar/
   website: https://lunixar.com/en/
@@ -1165,8 +1165,8 @@ records:
   source_os_claims: []
   source_last_modified: '2024-08-02'
 - name: Freshservice
-  product_slug: freshservice
-  brief_slug: null
+  product_slug: freshservice-discovery-agent
+  brief_slug: freshservice-discovery-agent
   source_urls:
   - https://lolrmm.io/tools/freshservice/
   website: https://www.freshworks.com/freshservice/
@@ -1201,7 +1201,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: VIZOR
   product_slug: vizor
-  brief_slug: null
+  brief_slug: vizor
   source_urls:
   - https://lolrmm.io/tools/vizor/
   website: https://www.vector-networks.com/
@@ -1210,7 +1210,7 @@ records:
   source_last_modified: '2026-05-04'
 - name: Opale
   product_slug: opale
-  brief_slug: null
+  brief_slug: opale
   source_urls:
   - https://lolrmm.io/tools/opale/
   website: https://github.com/4rtefakt/opale
@@ -1219,7 +1219,7 @@ records:
   source_last_modified: '2026-09-28'
 - name: FixMe.it
   product_slug: fixme-it
-  brief_slug: null
+  brief_slug: fixme-it
   source_urls:
   - https://lolrmm.io/tools/fixmeit/
   website: https://fixme.it/
@@ -1244,7 +1244,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Teramind
   product_slug: teramind
-  brief_slug: null
+  brief_slug: teramind
   source_urls:
   - https://lolrmm.io/tools/teramind/
   website: https://www.teramind.co/
@@ -1286,7 +1286,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Absolute (Computrace)
   product_slug: absolute-computrace
-  brief_slug: null
+  brief_slug: absolute-computrace
   source_urls:
   - https://lolrmm.io/tools/absolute-computrace/
   website: https://www.absolute.com/
@@ -1294,7 +1294,7 @@ records:
   source_last_modified: '2026-09-02'
 - name: UltraViewer
   product_slug: ultraviewer
-  brief_slug: null
+  brief_slug: ultraviewer
   source_urls:
   - https://lolrmm.io/tools/ultraviewer/
   website: https://www.ultraviewer.net/
@@ -1310,7 +1310,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: SimpleHelp
   product_slug: simplehelp
-  brief_slug: null
+  brief_slug: simplehelp
   source_urls:
   - https://lolrmm.io/tools/simplehelp--updatesimplehelp/
   website: https://simple-help.com/
@@ -1394,7 +1394,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Beacon (Synertek)
   product_slug: beacon-synertek
-  brief_slug: null
+  brief_slug: beacon-synertek
   source_urls:
   - https://lolrmm.io/tools/beacon-synertek/
   website: https://github.com/synertek-cloud-services/beacon
@@ -1413,7 +1413,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: Zecurit
   product_slug: zecurit
-  brief_slug: null
+  brief_slug: zecurit
   source_urls:
   - https://lolrmm.io/tools/zecurit/
   website: https://zecurit.com/
@@ -1455,8 +1455,8 @@ records:
   source_os_claims: []
   source_last_modified: '2024-08-02'
 - name: Ninite Pro (Ninite Agent)
-  product_slug: ninite-pro-ninite-agent
-  brief_slug: null
+  product_slug: ninite-agent
+  brief_slug: ninite-agent
   source_urls:
   - https://lolrmm.io/tools/ninite-pro-ninite-agent/
   website: https://ninite.com/pro
@@ -1474,7 +1474,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: ControlR
   product_slug: controlr
-  brief_slug: null
+  brief_slug: controlr
   source_urls:
   - https://lolrmm.io/tools/controlr/
   website: https://controlr.app/
@@ -1485,7 +1485,7 @@ records:
   source_last_modified: '2026-08-18'
 - name: GLPI Agent
   product_slug: glpi-agent
-  brief_slug: null
+  brief_slug: glpi-agent
   source_urls:
   - https://lolrmm.io/tools/glpi-agent/
   website: https://glpi-project.org/
@@ -1512,7 +1512,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Borealis
   product_slug: borealis
-  brief_slug: null
+  brief_slug: borealis
   source_urls:
   - https://lolrmm.io/tools/borealis/
   website: https://github.com/bunny-lab-io/Borealis
@@ -1530,7 +1530,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Faronics Deploy
   product_slug: faronics-deploy
-  brief_slug: null
+  brief_slug: faronics-deploy
   source_urls:
   - https://lolrmm.io/tools/faronics-deploy/
   website: https://www.faronics.com/products/deploy
@@ -1596,7 +1596,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: IT Agent
   product_slug: it-agent
-  brief_slug: null
+  brief_slug: it-agent
   source_urls:
   - https://lolrmm.io/tools/it-agent/
   website: https://www.itagent.com/it-agent-remote-access
@@ -1623,8 +1623,8 @@ records:
   source_os_claims: []
   source_last_modified: '2024-08-02'
 - name: Quest KACE Agent (formerly Dell KACE)
-  product_slug: quest-kace-agent-formerly-dell-kace
-  brief_slug: null
+  product_slug: quest-kace-agent
+  brief_slug: quest-kace-agent
   source_urls:
   - https://lolrmm.io/tools/quest-kace-agent-formerly-dell-kace/
   website: https://www.quest.com/kace/
@@ -1716,7 +1716,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: Allocentra
   product_slug: allocentra
-  brief_slug: null
+  brief_slug: allocentra
   source_urls:
   - https://lolrmm.io/tools/allocentra/
   website: https://allocentra.co.za/
@@ -1726,8 +1726,8 @@ records:
   - macOS
   source_last_modified: '2026-09-22'
 - name: Aspia
-  product_slug: aspia
-  brief_slug: null
+  product_slug: aspia-host
+  brief_slug: aspia-host
   source_urls:
   - https://lolrmm.io/tools/aspia/
   website: https://aspia.org/
@@ -1788,7 +1788,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Faronics Deep Freeze
   product_slug: faronics-deep-freeze
-  brief_slug: null
+  brief_slug: faronics-deep-freeze
   source_urls:
   - https://lolrmm.io/tools/faronics-deep-freeze/
   website: https://www.faronics.com/products/deep-freeze
@@ -1950,7 +1950,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: RemSupp
   product_slug: remsupp
-  brief_slug: null
+  brief_slug: remsupp
   source_urls:
   - https://lolrmm.io/tools/remsupp/
   website: https://api.remsupp.com
@@ -2069,7 +2069,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: SimpleHelp
   product_slug: simplehelp
-  brief_slug: null
+  brief_slug: simplehelp
   source_urls:
   - https://lolrmm.io/tools/simplehelp/
   website: https://simple-help.com/
@@ -2085,8 +2085,8 @@ records:
   source_os_claims: []
   source_last_modified: '2024-08-02'
 - name: InvGate
-  product_slug: invgate
-  brief_slug: null
+  product_slug: invgate-assets
+  brief_slug: invgate-assets
   source_urls:
   - https://lolrmm.io/tools/invgate/
   website: https://invgate.com/
@@ -2113,7 +2113,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: RdViewer
   product_slug: rdviewer
-  brief_slug: null
+  brief_slug: rdviewer
   source_urls:
   - https://lolrmm.io/tools/rdviewer/
   website: https://www.rdviewer.com/
@@ -2124,7 +2124,7 @@ records:
   source_last_modified: '2026-10-26'
 - name: ImmyBot
   product_slug: immybot
-  brief_slug: null
+  brief_slug: immybot
   source_urls:
   - https://lolrmm.io/tools/immybot/
   website: https://www.immy.bot/
@@ -2166,7 +2166,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Lavawall
   product_slug: lavawall
-  brief_slug: null
+  brief_slug: lavawall
   source_urls:
   - https://lolrmm.io/tools/lavawall/
   website: https://lavawall.com/
@@ -2177,7 +2177,7 @@ records:
   source_last_modified: '2026-09-21'
 - name: Mremote
   product_slug: mremote
-  brief_slug: null
+  brief_slug: mremote
   source_urls:
   - https://lolrmm.io/tools/mremote/
   website: https://egs.ci/mremote.html
@@ -2228,8 +2228,8 @@ records:
   source_os_claims: []
   source_last_modified: '2024-08-02'
 - name: Jump Desktop
-  product_slug: jump-desktop
-  brief_slug: null
+  product_slug: jump-desktop-connect
+  brief_slug: jump-desktop-connect
   source_urls:
   - https://lolrmm.io/tools/jump-desktop/
   website: https://jumpdesktop.com/
@@ -2248,7 +2248,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: NetLock RMM
   product_slug: netlock-rmm
-  brief_slug: null
+  brief_slug: netlock-rmm
   source_urls:
   - https://lolrmm.io/tools/netlock-rmm/
   website: https://www.netlockrmm.com/
@@ -2284,7 +2284,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Tactical RMM
   product_slug: tactical-rmm
-  brief_slug: null
+  brief_slug: tactical-rmm
   source_urls:
   - https://lolrmm.io/tools/tactical-rmm/
   website: https://docs.tacticalrmm.com/

@@ -1,0 +1,17 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=SimpleHelp
+  scope_note: No exact current product mapping was verified in the reviewed NVD keyword search. Family-name and unrelated-product hits were excluded; recheck the dictionary before treating this as a zero-CVE result.
+cves:
+- id: CVE-2026-48558
+  published_utc: '2026-06-12'
+  summary: OIDC-enabled SimpleHelp servers through 5.5.15 or 6.0 prereleases before RC2 can accept forged unsigned identity tokens, allowing a remote attacker to obtain technician access.
+  score: 9.5
+  score_version: '4.0'
+  severity: CRITICAL
+  evidence_url: https://www.cve.org/CVERecord?id=CVE-2026-48558
+  scope_note: Server-side OIDC configuration and affected release required.
+checked_utc: '2026-12-07T12:59:08Z'
+window_start_utc: '2026-06-07'
+cve_basis: product-mention

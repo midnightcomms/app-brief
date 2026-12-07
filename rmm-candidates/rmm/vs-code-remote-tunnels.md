@@ -16,7 +16,7 @@ source_supported_os_claims:
 - Linux
 - macOS
 updated: '2026-12-07'
-updated_utc: '2026-12-07T04:02:12Z'
+updated_utc: '2026-12-07T13:07:32Z'
 ---
 
 # VS Code Remote Tunnels

@@ -1,0 +1,21 @@
+title: RMMmax Linux Process Presence
+id: ff771cd6-d09d-5fb7-8d1d-3a65d5a1c286
+description: Finds Linux processes associated with RMMmax; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://rmmmax.com/docs/rmmmax-agent-service/installation/linux-download-installation/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /rmmmax-agent
+  condition: selection

@@ -1,0 +1,9 @@
+// Application: PDQ Connect
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("pdq-connect-agent.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\PDQ\\PDQConnectAgent\\")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "app.pdq.com" or RemoteHost endswith ".app.pdq.com") or (RemoteHost =~ "websocket.app.pdq.com" or RemoteHost endswith ".websocket.app.pdq.com")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

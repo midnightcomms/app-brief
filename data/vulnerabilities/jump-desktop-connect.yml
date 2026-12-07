@@ -1,0 +1,10 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Jump+Desktop+Connect
+  scope_note: The reviewed NVD search did not return an exact current CPE for the Jump Desktop Connect endpoint
+    component. This is a mapping gap, not a verified zero-vulnerability claim; sibling products and server components
+    are excluded.
+cves: []
+checked_utc: '2026-12-07T12:58:20Z'
+window_start_utc: '2026-06-07'

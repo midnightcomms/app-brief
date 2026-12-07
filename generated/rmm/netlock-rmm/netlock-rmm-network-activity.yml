@@ -1,0 +1,25 @@
+title: NetLock RMM Process Network Activity
+id: 00880724-978b-5f1c-8f92-4275ec228ce2
+description: Finds network connections by Windows processes associated with NetLock
+  RMM; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.netlockrmm.com/docs/part-iii/how-to-run-only-signed-scripts
+- https://lolrmm.io/tools/netlock-rmm/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \NetLock_RMM_Agent_Comm.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\0x101 Cyber Security\NetLock RMM\Comm Agent\
+  condition: selection_name and selection_path

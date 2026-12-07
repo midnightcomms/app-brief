@@ -1,0 +1,23 @@
+title: SetMe PRO Application Path Presence
+id: 04540c93-1dc2-55c5-acb7-806937705481
+description: Finds SetMe PRO process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/setme-pro/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SetMe_Client.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Techinline Ltd\SetMe Unattended\Client\SetMe_Client.exe
+  condition: selection_name and selection_path

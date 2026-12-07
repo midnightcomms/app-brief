@@ -1,0 +1,21 @@
+title: Aspia Host Linux Process Presence
+id: 7bbcb7af-08fc-5d87-95f9-25fab8880350
+description: Finds Linux processes associated with Aspia Host; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://aspia.org/docs/host.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /aspia_host
+  condition: selection

@@ -1,0 +1,22 @@
+title: HeartbeatRM DNS Presence
+id: ed38386f-19ec-5621-b72f-022235482b09
+description: Finds DNS lookups for documented HeartbeatRM destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://any.run/report/ed936f514c58abdeac8466e110bad48569f4754ad7bb15aa9a04d9befd4b0af4/881d4299-5668-4250-b29f-a79857b38f97
+- https://lolrmm.io/tools/heartbeatrm/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - heartbeatrm.com
+  condition: selection_exact

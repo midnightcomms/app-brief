@@ -1,0 +1,25 @@
+title: FixMe.it Process Network Activity
+id: 10f98ca2-1c55-514e-8c46-b98bdf51dcb5
+description: Finds network connections by Windows processes associated with FixMe.it;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://processchecker.com/file/TiClientCore.exe.html
+- https://processchecker.com/file/TiClientCoreLauncher.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \TiClientCore.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Techinline\Remote Desktop\TiClientCore.exe
+  condition: selection_name and selection_path

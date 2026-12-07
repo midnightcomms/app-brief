@@ -1,0 +1,25 @@
+title: PDQ Connect Process Network Activity
+id: cfa609ec-e0a5-549a-9913-17a082eae185
+description: Finds network connections by Windows processes associated with PDQ Connect;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://connect.pdq.com/hc/en-us/articles/9015284670875-Installing-the-PDQ-Connect-Agent-Windows
+- https://connect.pdq.com/hc/en-us/articles/9518992071707-Network-Requirements
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \pdq-connect-agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\PDQ\PDQConnectAgent\
+  condition: selection_name and selection_path

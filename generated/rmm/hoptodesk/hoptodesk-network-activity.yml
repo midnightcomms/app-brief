@@ -1,0 +1,25 @@
+title: HopToDesk Process Network Activity
+id: d26c2c05-f5a7-5b2a-bde2-2ef32ce63aa0
+description: Finds network connections by Windows processes associated with HopToDesk;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/hoptodesk/
+- https://www.advanceduninstaller.com/HopToDesk-52e44d83dab3c892a2ee62b48605dbad-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \HopToDesk.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\HopToDesk\HopToDesk.exe
+  condition: selection_name and selection_path

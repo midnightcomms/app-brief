@@ -1,0 +1,28 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=tactical%20rmm
+  scope_note: No exact product CPE was verified from the available NVD query at review time; the API was
+    rate-limited for some searches. This is not evidence of absence or zero CVEs.
+cves:
+- id: CVE-2026-121578
+  published_utc: '2026-11-03'
+  summary: Stored cross-site scripting in Tactical RMM server content through 1.6.2 could execute in an
+    operator browser.
+  score: 6.1
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://github.com/advisories/ghsa-m795-4pj8-4r7f
+  scope_note: Server web UI; not agent binary.
+- id: CVE-2026-129165
+  published_utc: '2026-11-13'
+  summary: Report preview in Tactical RMM 0.17.0 through 1.6.1 can read local server files and expose
+    control-plane secrets.
+  score: 9.4
+  score_version: '4.0'
+  severity: CRITICAL
+  evidence_url: https://github.com/advisories/GHSA-pw3r-7vg3-gqch
+  scope_note: Server reporting endpoint; not a universal agent defect.
+checked_utc: '2026-12-07T13:06:26Z'
+window_start_utc: '2026-06-07'
+cve_basis: product-mention

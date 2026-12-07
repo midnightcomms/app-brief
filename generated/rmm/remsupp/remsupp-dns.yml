@@ -1,0 +1,22 @@
+title: RemSupp DNS Presence
+id: 166bdf22-f432-50a2-8f9f-67dc63b51b3e
+description: Finds DNS lookups for documented RemSupp destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://any.run/report/cfad261a69fbd845d726e0428d47639f21eb465362c50534febd206b4d009be4/90aeb358-465e-4a19-81ca-411ea3f7ba3b
+- https://lolrmm.io/tools/remsupp/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - api.remsupp.com
+  condition: selection_exact

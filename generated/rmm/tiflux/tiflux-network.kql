@@ -1,0 +1,9 @@
+// Application: TiFLUX
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("TiService.exe", "TiAgent.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\TiFLUX\\TiService.exe" or InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\TiFLUX\\desktop\\TiAgent.exe")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "agent.tiflux.com" or RemoteHost endswith ".agent.tiflux.com")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

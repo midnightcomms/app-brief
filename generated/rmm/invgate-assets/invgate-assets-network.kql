@@ -1,0 +1,9 @@
+// Application: InvGate Asset Management
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("InvGate-ED.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\Inventec\\InvGate.net Client\\InvGate-ED.exe")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "instances-info.invgate.com" or RemoteHost endswith ".instances-info.invgate.com")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

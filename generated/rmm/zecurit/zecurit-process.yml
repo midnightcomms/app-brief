@@ -1,0 +1,25 @@
+title: Zecurit Application Process Presence
+id: 10073b07-2b32-5367-8c18-7474fce6a3eb
+description: Finds Windows processes associated with Zecurit for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/zecurit/
+- https://zerobec.com/blog/zecurit-rmm-abuse-docusign-phishing
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ZecuritAgentService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Zecurit\Agent\ZecuritAgentService.exe
+  condition: selection_name and selection_path

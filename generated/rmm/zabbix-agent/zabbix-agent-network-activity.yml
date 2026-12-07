@@ -1,0 +1,24 @@
+title: Zabbix Agent Process Network Activity
+id: e0e0a201-f47c-5829-bc5a-78131fa0bce0
+description: Finds network connections by Windows processes associated with Zabbix
+  Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.zabbix.com/documentation/current/en/manual/installation/install/win_msi
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \zabbix_agentd.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Zabbix Agent\zabbix_agentd.exe
+  condition: selection_name and selection_path

@@ -1,0 +1,21 @@
+title: Zecurit Linux Process Presence
+id: 50e1a987-b83b-58b9-a541-8badacd359d0
+description: Finds Linux processes associated with Zecurit; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/zecurit/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /agentService
+  condition: selection

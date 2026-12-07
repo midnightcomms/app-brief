@@ -1,0 +1,9 @@
+// Application: HopToDesk
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("HopToDesk.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\HopToDesk\\HopToDesk.exe")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "signal.hoptodesk.com" or RemoteHost endswith ".signal.hoptodesk.com") or (RemoteHost =~ "turn.hoptodesk.com" or RemoteHost endswith ".turn.hoptodesk.com")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

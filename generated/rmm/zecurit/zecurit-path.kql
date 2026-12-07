@@ -1,0 +1,7 @@
+// Application: Zecurit
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("ZecuritAgentService.exe") and (FolderPath startswith "C:\\Program Files\\Zecurit\\Agent\\ZecuritAgentService.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

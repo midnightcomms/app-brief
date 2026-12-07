@@ -1,0 +1,25 @@
+title: Miradore Online Client Process Network Activity
+id: 51c87355-20a2-53ed-af27-3d0e28fb4e88
+description: Finds network connections by Windows processes associated with Miradore
+  Online Client; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/miradore/
+- https://tria.ge/251015-alx6gswry6/behavioral1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \MiradoreClient.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Miradore\OnlineClient\bin\MiradoreClient.exe
+  condition: selection_name and selection_path

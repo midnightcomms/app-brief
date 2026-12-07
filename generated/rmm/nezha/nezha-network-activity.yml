@@ -1,0 +1,24 @@
+title: Nezha Process Network Activity
+id: 23278def-e884-562f-9242-b081042c8235
+description: Finds network connections by Windows processes associated with Nezha;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/nezhahq/scripts/blob/main/agent/install.ps1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \nezha-agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\nezha\nezha-agent.exe
+  condition: selection_name and selection_path

@@ -1,0 +1,23 @@
+title: Teramind Process Network Activity
+id: 03b7b4b7-6cb4-5833-8116-551621ee246b
+description: Finds network connections by Windows processes associated with Teramind;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://kb.teramind.co/en/articles/8991408-windows-agent-24-6-1401-2024-02-22
+- https://kb.teramind.co/en/articles/9182438-windows-agent-24-13-1482-2024-04-10
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \tmagentsvc.exe
+    - \tmagent.exe
+  condition: selection

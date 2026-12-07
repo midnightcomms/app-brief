@@ -1,0 +1,21 @@
+title: Mremote DNS Presence
+id: d34a75ea-7f05-5532-9dd2-5a56674ad581
+description: Finds DNS lookups for documented Mremote destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/mremote/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - api.mremote.io
+  condition: selection_exact

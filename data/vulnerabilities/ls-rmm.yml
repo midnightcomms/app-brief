@@ -1,0 +1,10 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=LS%20RMM
+  historical_only: true
+  scope_note: The reviewed package is a historical LS RMM product; no current exact CPE mapping or active
+    release lifecycle was verified. This does not assert zero vulnerabilities.
+cves: []
+checked_utc: '2026-12-07T13:06:26Z'
+window_start_utc: '2026-06-07'

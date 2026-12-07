@@ -1,0 +1,24 @@
+title: SimpleHelp Application Path Presence
+id: b1b71055-9b74-5423-b696-f6d6bd7cd7d9
+description: Finds SimpleHelp process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://guides.simple-help.com/kb---removing-the-remote-access-service
+- https://www.processchecker.com/file/SimpleService.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Remote AccessWinLauncher.exe
+  selection_path:
+    Image|startswith:
+    - C:\ProgramData\JWrapper-Remote Access\Remote AccessWinLauncher.exe
+  condition: selection_name and selection_path

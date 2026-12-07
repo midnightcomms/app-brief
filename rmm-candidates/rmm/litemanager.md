@@ -15,7 +15,7 @@ source_urls:
 source_record_count: 2
 source_supported_os_claims: []
 updated: '2026-12-07'
-updated_utc: '2026-12-07T04:02:12Z'
+updated_utc: '2026-12-07T13:07:32Z'
 ---
 
 # LiteManager

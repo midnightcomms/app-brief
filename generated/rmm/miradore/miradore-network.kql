@@ -1,0 +1,9 @@
+// Application: Miradore Online Client
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("MiradoreClient.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\Miradore\\OnlineClient\\bin\\MiradoreClient.exe")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "gateway.miradore.com" or RemoteHost endswith ".gateway.miradore.com")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

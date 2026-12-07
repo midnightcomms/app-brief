@@ -1,0 +1,24 @@
+title: Aspia Host Application Process Presence
+id: b131de42-58ec-5f83-a2b3-53d59382ffc8
+description: Finds Windows processes associated with Aspia Host for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/dchapyshev/aspia/issues/318
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \aspia_host.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Aspia\Host\
+  condition: selection_name and selection_path

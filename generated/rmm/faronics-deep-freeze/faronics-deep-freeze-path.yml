@@ -1,0 +1,25 @@
+title: Faronics Deep Freeze Application Path Presence
+id: 14420534-23e2-523f-8c99-537c12d29006
+description: Finds Faronics Deep Freeze process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.faronics.com/anti-executable-additions-to-local-control-list-report
+- https://www.processchecker.com/file/DFServ.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \DFServ.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Faronics\Deep Freeze\Install C-0\DFServ.exe
+  condition: selection_name and selection_path

@@ -1,0 +1,24 @@
+title: Komari Process Network Activity
+id: 511a05c9-d5e7-53bd-9cb5-79810700dc85
+description: Finds network connections by Windows processes associated with Komari;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://raw.githubusercontent.com/komari-monitor/komari-agent/main/install.ps1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \komari-agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Komari\komari-agent.exe
+  condition: selection_name and selection_path
