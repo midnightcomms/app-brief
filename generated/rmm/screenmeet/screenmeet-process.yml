@@ -1,0 +1,22 @@
+title: ScreenMeet Remote Support Application Process Presence
+id: 7190aaae-28cf-5719-88cf-1d5f9609318a
+description: Finds Windows processes associated with ScreenMeet Remote Support for
+  application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.screenmeet.com/docs/screenmeet-enterprise-deployment-guide
+- https://lolrmm.io/tools/screenmeet/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ScreenMeetSupport.exe
+  condition: selection

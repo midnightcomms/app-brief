@@ -1,0 +1,23 @@
+title: XEOX Process Network Activity
+id: 0d215883-3cb8-589d-9a91-bb651068c0c5
+description: Finds network connections by Windows processes associated with XEOX;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://help.xeox.com/knowledge-base/gSuyNfDH6u79M82utnswf2/agent-rollout-via-active-directory-policy/4BPwnXiU2LqqjNWWmxZK17
+- https://help.xeox.com/knowledge-base/gSuyNfDH6u79M82utnswf2/firewall-settings-xeox-agent-and-integrations/47T7S9tZJ2L1Z2W5gwuXoW
+- https://lolrmm.io/tools/xeox/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \xeox_service_windows.exe
+  condition: selection

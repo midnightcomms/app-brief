@@ -1,0 +1,25 @@
+title: ManageEngine RMM Central Process Network Activity
+id: a0654f5a-b11e-5b9d-9a76-428a3c5fd10d
+description: Finds network connections by Windows processes associated with ManageEngine
+  RMM Central; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.manageengine.com/products/desktop-central/help/device-onboarding/agent-footprint.html
+- https://www.manageengine.com/remote-monitoring-management/kb/desktop_configuration_status.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \dcagentservice.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\RMMCentral_Agent\bin
+  condition: selection_name and selection_path

@@ -1,0 +1,7 @@
+// Application: SolarWinds Dameware
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("DWRCS.EXE", "DWRCST.EXE") and (FolderPath startswith "C:\\Windows\\dwrcs")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

@@ -1,0 +1,10 @@
+// Application: PcHelpWare (UltraVNC)
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("pchelpwareV2.exe") and (FolderPath startswith "C:\\Program Files (x86)\\uvnc bvba\\PCHelpWareV2Server\\pchelpwareV2.exe") and isnotempty(SHA1)
+| join kind=leftouter (DeviceFileCertificateInfo
+    | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber
+) on SHA1
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

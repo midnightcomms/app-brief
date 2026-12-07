@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=FastViewer
+  scope_note: An exact current FastViewer product CPE was not established during this review; similarly named Android
+    malware is a separate product.
+cves: []

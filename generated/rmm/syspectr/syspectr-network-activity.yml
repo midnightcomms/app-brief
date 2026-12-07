@@ -1,0 +1,24 @@
+title: O&O Syspectr Process Network Activity
+id: deb2bb18-997e-5994-95e1-4d18654e57fd
+description: Finds network connections by Windows processes associated with O&O Syspectr;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://everywhere.laplink.com/docs
+- https://lolrmm.io/tools/laplink-everywhere/
+- https://lolrmm.io/tools/syspectr/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \oosyspectr.exe
+    - \syspectr.exe
+  condition: selection

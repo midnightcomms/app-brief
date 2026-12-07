@@ -1,0 +1,26 @@
+title: DWService Process Network Activity
+id: 3cf78d3b-c299-5429-8ec6-d5cde0f667ed
+description: Finds network connections by Windows processes associated with DWService;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.dwservice.net/docs/site/basic-definitions/path/
+- https://lolrmm.io/tools/dw-service/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \dwagent.exe
+    - \dwagsvc.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\DWAgent
+  condition: selection_name and selection_path

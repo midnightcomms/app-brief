@@ -1,0 +1,8 @@
+// Application: Site24x7 Server Monitoring Agent
+// Category: rmm
+// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.
+// Purpose: presence hunting, not a maliciousness verdict.
+#event_simpleName=ProcessRollup2
+| event_platform=Win
+| ImageFileName=/^(?:C:\\Program Files \(x86\)\\Site24x7\\)/i
+| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

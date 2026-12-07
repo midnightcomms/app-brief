@@ -1,0 +1,22 @@
+title: ScreenMeet Remote Support Process Network Activity
+id: 42701cb7-9783-5b93-834e-eee937c79868
+description: Finds network connections by Windows processes associated with ScreenMeet
+  Remote Support; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.screenmeet.com/docs/screenmeet-enterprise-deployment-guide
+- https://lolrmm.io/tools/screenmeet/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ScreenMeetSupport.exe
+  condition: selection

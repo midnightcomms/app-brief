@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Supremo
+  scope_note: No exact product CPE could be established while the NVD API was rate-limiting this review; CVE count
+    remains unknown.
+cves: []

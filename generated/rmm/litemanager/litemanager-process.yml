@@ -1,0 +1,25 @@
+title: LiteManager Application Process Presence
+id: e78cb872-5be5-52e0-a85b-3087044cb6b0
+description: Finds Windows processes associated with LiteManager for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://litemanager.com/support/help_en/Manual_installation/
+- https://lolrmm.io/tools/litemanager/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ROMServer.exe
+  selection_path:
+    Image|startswith:
+    - C:\Windows\System32\romserver\ROMServer.exe
+  condition: selection_name and selection_path

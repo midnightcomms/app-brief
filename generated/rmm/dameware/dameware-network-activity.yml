@@ -1,0 +1,26 @@
+title: SolarWinds Dameware Process Network Activity
+id: bbb45d2f-7811-5721-9649-920432e33261
+description: Finds network connections by Windows processes associated with SolarWinds
+  Dameware; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://documentation.solarwinds.com/en/success_center/dameware/content/install-dameware-client-centralized.htm
+- https://lolrmm.io/tools/dameware/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \DWRCS.EXE
+    - \DWRCST.EXE
+  selection_path:
+    Image|startswith:
+    - C:\Windows\dwrcs
+  condition: selection_name and selection_path

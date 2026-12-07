@@ -1,0 +1,56 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:beyondtrust:remote_support:25.2.3:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=BeyondTrust+Remote+Support
+  scope_note: The mapped CPE is specifically Remote Support 25.2.3, not every current RS release and not the endpoint
+    Jump Client alone. The five listed six-month CVEs affect the Remote Support appliance/server; confirm the deployed
+    appliance version before using the count.
+cves:
+- id: CVE-2026-40138
+  published_utc: '2026-07-06'
+  summary: Pre-authentication access-control bypass under a specific authentication configuration. Appliance/server-side
+    scope; RS 25.3.2 and earlier.
+  score: 9.2
+  score_version: '4.0'
+  severity: Critical
+  evidence_url: https://www.beyondtrust.com/trust-center/security-advisories/bt26-03
+  scope_note: Appliance/server-side Remote Support issue; not a Jump Client binary vulnerability.
+- id: CVE-2026-40139
+  published_utc: '2026-07-06'
+  summary: Remote Support pre-authentication access-control bypass under a specific configuration. Appliance/server-side
+    scope; RS 25.3.2 and earlier.
+  score: 9.2
+  score_version: '4.0'
+  severity: Critical
+  evidence_url: https://www.beyondtrust.com/trust-center/security-advisories/bt26-03
+  scope_note: Appliance/server-side Remote Support issue; not a Jump Client binary vulnerability.
+- id: CVE-2026-40140
+  published_utc: '2026-07-06'
+  summary: Pre-authentication network input flaw can disrupt appliance availability. Appliance/server-side scope;
+    RS 25.3.2 and earlier.
+  score: 8.7
+  score_version: '4.0'
+  severity: High
+  evidence_url: https://www.beyondtrust.com/trust-center/security-advisories/bt26-03
+  scope_note: Appliance/server-side Remote Support issue; not a Jump Client binary vulnerability.
+- id: CVE-2026-40141
+  published_utc: '2026-07-06'
+  summary: Authenticated web-component flaw can expose unintended resources under specific permissions. Appliance/server-side
+    scope; RS 25.3.2 and earlier.
+  score: 8.5
+  score_version: '4.0'
+  severity: High
+  evidence_url: https://www.beyondtrust.com/trust-center/security-advisories/bt26-03
+  scope_note: Appliance/server-side Remote Support issue; not a Jump Client binary vulnerability.
+- id: CVE-2026-102764
+  published_utc: '2026-10-15'
+  summary: Improper origin validation permits remote file operations on the Remote Support appliance; versions through
+    26.2.3.
+  score: 9.3
+  score_version: '4.0'
+  severity: Critical
+  evidence_url: https://www.beyondtrust.com/trust-center/security-advisories/bt26-05
+  scope_note: Appliance/server-side Remote Support issue; not a Jump Client binary vulnerability.
+checked_utc: '2026-12-07T13:46:30Z'
+window_start_utc: '2026-06-07'

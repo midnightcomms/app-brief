@@ -2,7 +2,7 @@ source: LOLRMM
 source_url: https://lolrmm.io/api/rmm_tools.json
 source_license: https://github.com/magicsword-io/LOLRMM/blob/main/LICENSE
 source_sha256: 499e61523e25c2f141a435f5e2d7f66333fe0adc143651522f9ec15579dc59ea
-reviewed_utc: '2026-12-07T13:07:32Z'
+reviewed_utc: '2026-12-07T13:54:08Z'
 source_rmm_record_count: 262
 records:
 - name: GoTo Opener
@@ -31,15 +31,15 @@ records:
   source_last_modified: '2024-08-02'
 - name: Netop Remote Control (aka Impero Connect)
   product_slug: impero-connect
-  brief_slug: null
+  brief_slug: impero-connect
   source_urls:
   - https://lolrmm.io/tools/netop-remote-control-aka-impero-connect/
   website: https://netop.com/
   source_os_claims: []
   source_last_modified: '2024-08-02'
 - name: BeAnyWhere
-  product_slug: beanywhere
-  brief_slug: null
+  product_slug: n-able-take-control
+  brief_slug: n-able-take-control
   source_urls:
   - https://lolrmm.io/tools/beanywhere/
   website: https://www.n-able.com/products/take-control
@@ -152,7 +152,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: RAdmin
   product_slug: radmin
-  brief_slug: null
+  brief_slug: radmin
   source_urls:
   - https://lolrmm.io/tools/radmin/
   website: https://www.radmin.com/
@@ -161,7 +161,7 @@ records:
   source_last_modified: '2024-08-05'
 - name: Pcvisit
   product_slug: pcvisit
-  brief_slug: null
+  brief_slug: pcvisit
   source_urls:
   - https://lolrmm.io/tools/pcvisit/
   website: https://www.pcvisit.de/
@@ -198,7 +198,7 @@ records:
   source_last_modified: '2026-06-15'
 - name: Remote Utilities
   product_slug: remote-utilities
-  brief_slug: null
+  brief_slug: remote-utilities
   source_urls:
   - https://lolrmm.io/tools/remote-utilities/
   website: https://www.remoteutilities.com/
@@ -307,7 +307,7 @@ records:
   source_last_modified: '2026-10-19'
 - name: Naverisk
   product_slug: naverisk
-  brief_slug: null
+  brief_slug: naverisk
   source_urls:
   - https://lolrmm.io/tools/naverisk/
   website: https://www.naverisk.com/
@@ -362,8 +362,8 @@ records:
   - Windows
   source_last_modified: '2024-08-02'
 - name: AweRay
-  product_slug: aweray
-  brief_slug: null
+  product_slug: sunlogin
+  brief_slug: sunlogin
   source_urls:
   - https://lolrmm.io/tools/aweray/
   website: https://awesun.aweray.com/en
@@ -371,7 +371,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: RemotePC
   product_slug: remotepc
-  brief_slug: null
+  brief_slug: remotepc
   source_urls:
   - https://lolrmm.io/tools/remotepc/
   website: https://www.remotepc.com/
@@ -415,7 +415,7 @@ records:
   source_last_modified: '2026-10-26'
 - name: AeroAdmin
   product_slug: aeroadmin
-  brief_slug: null
+  brief_slug: aeroadmin
   source_urls:
   - https://lolrmm.io/tools/aeroadmin/
   website: null
@@ -423,7 +423,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Netop Remote Control (Impero Connect)
   product_slug: impero-connect
-  brief_slug: null
+  brief_slug: impero-connect
   source_urls:
   - https://lolrmm.io/tools/netop-remote-control-impero-connect/
   website: https://netop.com/
@@ -544,7 +544,7 @@ records:
   source_last_modified: '2026-09-22'
 - name: FastViewer
   product_slug: fastviewer
-  brief_slug: null
+  brief_slug: fastviewer
   source_urls:
   - https://lolrmm.io/tools/fastviewer/
   website: https://www.matrix42.com/en/fastviewer
@@ -569,8 +569,8 @@ records:
   - Windows
   source_last_modified: '2024-08-02'
 - name: DW Service
-  product_slug: dw-service
-  brief_slug: null
+  product_slug: dwservice
+  brief_slug: dwservice
   source_urls:
   - https://lolrmm.io/tools/dw-service/
   website: https://www.dwservice.net/
@@ -590,7 +590,7 @@ records:
   source_last_modified: '2026-10-26'
 - name: ISL Online
   product_slug: isl-online
-  brief_slug: null
+  brief_slug: isl-online
   source_urls:
   - https://lolrmm.io/tools/isl-online/
   website: https://www.islonline.com/
@@ -673,7 +673,7 @@ records:
   source_last_modified: '2024-09-20'
 - name: Kabuto
   product_slug: kabuto
-  brief_slug: null
+  brief_slug: kabuto
   source_urls:
   - https://lolrmm.io/tools/kabuto/
   website: null
@@ -703,7 +703,7 @@ records:
   source_last_modified: '2026-05-04'
 - name: PChelpware
   product_slug: pchelpware
-  brief_slug: null
+  brief_slug: pchelpware
   source_urls:
   - https://lolrmm.io/tools/pchelpware/
   website: https://uvnc.com/downloads/pchelpware/
@@ -720,7 +720,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: RuDesktop
   product_slug: rudesktop
-  brief_slug: null
+  brief_slug: rudesktop
   source_urls:
   - https://lolrmm.io/tools/rudesktop/
   website: https://rudesktop.ru/
@@ -744,15 +744,15 @@ records:
   source_last_modified: '2024-08-02'
 - name: SysAid
   product_slug: sysaid
-  brief_slug: null
+  brief_slug: sysaid
   source_urls:
   - https://lolrmm.io/tools/sysaid/
   website: https://www.sysaid.com/
   source_os_claims: []
   source_last_modified: '2024-08-02'
 - name: Goverlan
-  product_slug: goverlan
-  brief_slug: null
+  product_slug: goverlan-reach
+  brief_slug: goverlan-reach
   source_urls:
   - https://lolrmm.io/tools/goverlan/
   website: null
@@ -769,7 +769,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Supremo
   product_slug: supremo
-  brief_slug: null
+  brief_slug: supremo
   source_urls:
   - https://lolrmm.io/tools/supremo/
   website: https://www.supremocontrol.com/
@@ -780,7 +780,7 @@ records:
   source_last_modified: '2024-12-02'
 - name: RPort
   product_slug: rport
-  brief_slug: null
+  brief_slug: rport
   source_urls:
   - https://lolrmm.io/tools/rport/
   website: https://kb.rport.io/
@@ -930,7 +930,7 @@ records:
   source_last_modified: '2026-02-12'
 - name: GotoHTTP
   product_slug: gotohttp
-  brief_slug: null
+  brief_slug: gotohttp
   source_urls:
   - https://lolrmm.io/tools/gotohttp/
   website: https://gotohttp.com/
@@ -983,7 +983,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Senso.cloud
   product_slug: senso-cloud
-  brief_slug: null
+  brief_slug: senso-cloud
   source_urls:
   - https://lolrmm.io/tools/sensocloud/
   website: https://senso.cloud/
@@ -1007,8 +1007,8 @@ records:
   source_os_claims: []
   source_last_modified: '2024-08-02'
 - name: N-ABLE Remote Access Software
-  product_slug: n-able-remote-access-software
-  brief_slug: null
+  product_slug: n-able-take-control
+  brief_slug: n-able-take-control
   source_urls:
   - https://lolrmm.io/tools/n-able-remote-access-software/
   website: https://www.n-able.com/features/remote-access
@@ -1016,7 +1016,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Distant Desktop
   product_slug: distant-desktop
-  brief_slug: null
+  brief_slug: distant-desktop
   source_urls:
   - https://lolrmm.io/tools/distant-desktop/
   website: https://www.distantdesktop.com/
@@ -1227,8 +1227,8 @@ records:
   - Windows
   source_last_modified: '2026-09-01'
 - name: ISL Light
-  product_slug: isl-light
-  brief_slug: null
+  product_slug: isl-online
+  brief_slug: isl-online
   source_urls:
   - https://lolrmm.io/tools/isl-light/
   website: https://www.islonline.com/downloads/isl-light.htm
@@ -1270,7 +1270,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Panorama9
   product_slug: panorama9
-  brief_slug: null
+  brief_slug: panorama9
   source_urls:
   - https://lolrmm.io/tools/panorama9/
   website: https://panorama9.com/
@@ -1278,7 +1278,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Total Software Deployment
   product_slug: total-software-deployment
-  brief_slug: null
+  brief_slug: total-software-deployment
   source_urls:
   - https://lolrmm.io/tools/total-software-deployment/
   website: https://www.total-software-deployment.com/
@@ -1302,7 +1302,7 @@ records:
   source_last_modified: '2026-06-16'
 - name: TurboMeeting
   product_slug: turbomeeting
-  brief_slug: null
+  brief_slug: turbomeeting
   source_urls:
   - https://lolrmm.io/tools/turbomeeting/
   website: null
@@ -1360,8 +1360,8 @@ records:
   - Windows
   source_last_modified: '2026-09-22'
 - name: BeyondTrust (Bomgar)
-  product_slug: beyondtrust-bomgar
-  brief_slug: null
+  product_slug: beyondtrust-remote-support
+  brief_slug: beyondtrust-remote-support
   source_urls:
   - https://lolrmm.io/tools/beyondtrust-bomgar/
   website: https://www.beyondtrust.com/products/remote-support
@@ -1405,7 +1405,7 @@ records:
   source_last_modified: '2026-10-26'
 - name: Domotz
   product_slug: domotz
-  brief_slug: null
+  brief_slug: domotz
   source_urls:
   - https://lolrmm.io/tools/domotz/
   website: https://www.domotz.com/
@@ -1424,7 +1424,7 @@ records:
   source_last_modified: '2026-09-22'
 - name: LiteManager
   product_slug: litemanager
-  brief_slug: null
+  brief_slug: litemanager
   source_urls:
   - https://lolrmm.io/tools/litemanager/
   website: https://www.litemanager.com/
@@ -1448,7 +1448,7 @@ records:
   source_last_modified: '2026-10-26'
 - name: RemoteUtilities
   product_slug: remote-utilities
-  brief_slug: null
+  brief_slug: remote-utilities
   source_urls:
   - https://lolrmm.io/tools/remoteutilities/
   website: https://www.remoteutilities.com/
@@ -1465,7 +1465,7 @@ records:
   source_last_modified: '2026-06-23'
 - name: Xeox
   product_slug: xeox
-  brief_slug: null
+  brief_slug: xeox
   source_urls:
   - https://lolrmm.io/tools/xeox/
   website: https://xeox.com/
@@ -1504,7 +1504,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Impero Connect
   product_slug: impero-connect
-  brief_slug: null
+  brief_slug: impero-connect
   source_urls:
   - https://lolrmm.io/tools/impero-connect/
   website: null
@@ -1522,7 +1522,7 @@ records:
   source_last_modified: '2026-10-26'
 - name: Iperius Remote
   product_slug: iperius-remote
-  brief_slug: null
+  brief_slug: iperius-remote
   source_urls:
   - https://lolrmm.io/tools/iperius-remote/
   website: https://www.iperiusremote.com/
@@ -1564,7 +1564,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: DesktopNow
   product_slug: desktopnow
-  brief_slug: null
+  brief_slug: desktopnow
   source_urls:
   - https://lolrmm.io/tools/desktopnow/
   website: https://www.nchsoftware.com/remotedesktop/index.html
@@ -1588,7 +1588,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: ManageEngine RMM Central
   product_slug: manageengine-rmm-central
-  brief_slug: null
+  brief_slug: manageengine-rmm-central
   source_urls:
   - https://lolrmm.io/tools/manageengine-rmm-central/
   website: https://www.manageengine.com/remote-monitoring-management/
@@ -1616,7 +1616,7 @@ records:
   source_last_modified: '2026-10-09'
 - name: ScreenMeet
   product_slug: screenmeet
-  brief_slug: null
+  brief_slug: screenmeet
   source_urls:
   - https://lolrmm.io/tools/screenmeet/
   website: https://www.screenmeet.com/
@@ -1631,8 +1631,8 @@ records:
   source_os_claims: []
   source_last_modified: '2025-12-14'
 - name: Jump Cloud
-  product_slug: jump-cloud
-  brief_slug: null
+  product_slug: jumpcloud-agent
+  brief_slug: jumpcloud-agent
   source_urls:
   - https://lolrmm.io/tools/jump-cloud/
   website: https://jumpcloud.com/platform/remote-assistance
@@ -1647,8 +1647,8 @@ records:
   source_os_claims: []
   source_last_modified: '2025-12-14'
 - name: LANDesk
-  product_slug: landesk
-  brief_slug: null
+  product_slug: ivanti-endpoint-manager
+  brief_slug: ivanti-endpoint-manager
   source_urls:
   - https://lolrmm.io/tools/landesk/
   website: https://www.landesk.com/
@@ -1691,8 +1691,8 @@ records:
   - macOS
   source_last_modified: '2026-10-05'
 - name: Laplink Everywhere
-  product_slug: laplink-everywhere
-  brief_slug: null
+  product_slug: syspectr
+  brief_slug: syspectr
   source_urls:
   - https://lolrmm.io/tools/laplink-everywhere/
   website: https://everywhere.laplink.com/
@@ -1738,7 +1738,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: Royal TS
   product_slug: royal-ts
-  brief_slug: null
+  brief_slug: royal-ts
   source_urls:
   - https://lolrmm.io/tools/royal-ts/
   website: https://www.royalapps.com/ts/
@@ -1763,7 +1763,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Remote.it
   product_slug: remote-it
-  brief_slug: null
+  brief_slug: remote-it
   source_urls:
   - https://lolrmm.io/tools/remoteit/
   website: https://www.remote.it/
@@ -1772,7 +1772,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: DameWare
   product_slug: dameware
-  brief_slug: null
+  brief_slug: dameware
   source_urls:
   - https://lolrmm.io/tools/dameware/
   website: https://www.solarwinds.com/dameware/
@@ -1849,7 +1849,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Laplink Gold
   product_slug: laplink-gold
-  brief_slug: null
+  brief_slug: laplink-gold
   source_urls:
   - https://lolrmm.io/tools/laplink-gold/
   website: https://web.laplink.com/product/laplink-gold
@@ -1857,7 +1857,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: Alpemix
   product_slug: alpemix
-  brief_slug: null
+  brief_slug: alpemix
   source_urls:
   - https://lolrmm.io/tools/alpemix/
   website: https://www.alpemix.com/en/Home
@@ -1884,7 +1884,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Anyplace Control
   product_slug: anyplace-control
-  brief_slug: null
+  brief_slug: anyplace-control
   source_urls:
   - https://lolrmm.io/tools/anyplace-control/
   website: null
@@ -1903,7 +1903,7 @@ records:
   source_last_modified: '2026-03-20'
 - name: baramundi Management Suite
   product_slug: baramundi-management-suite
-  brief_slug: null
+  brief_slug: baramundi-management-suite
   source_urls:
   - https://lolrmm.io/tools/baramundi-management-suite/
   website: https://www.baramundi.com/en-us/
@@ -1942,7 +1942,7 @@ records:
   source_last_modified: '2026-10-09'
 - name: Lite Manager
   product_slug: litemanager
-  brief_slug: null
+  brief_slug: litemanager
   source_urls:
   - https://lolrmm.io/tools/lite-manager/
   website: https://www.litemanager.com/
@@ -1968,7 +1968,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: ISL Online
   product_slug: isl-online
-  brief_slug: null
+  brief_slug: isl-online
   source_urls:
   - https://lolrmm.io/tools/isl-online--islonline/
   website: https://www.islonline.com/
@@ -1992,7 +1992,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: AnyViewer
   product_slug: anyviewer
-  brief_slug: null
+  brief_slug: anyviewer
   source_urls:
   - https://lolrmm.io/tools/anyviewer/
   website: https://www.anyviewer.com/
@@ -2053,7 +2053,7 @@ records:
   source_last_modified: '2026-06-16'
 - name: ToDesk
   product_slug: todesk
-  brief_slug: null
+  brief_slug: todesk
   source_urls:
   - https://lolrmm.io/tools/todesk/
   website: https://www.todesk.com/
@@ -2078,7 +2078,7 @@ records:
   source_last_modified: '2025-03-05'
 - name: Site24x7
   product_slug: site24x7
-  brief_slug: null
+  brief_slug: site24x7
   source_urls:
   - https://lolrmm.io/tools/site24x7/
   website: https://www.site24x7.com/
@@ -2133,7 +2133,7 @@ records:
   source_last_modified: '2026-01-15'
 - name: Syspectr
   product_slug: syspectr
-  brief_slug: null
+  brief_slug: syspectr
   source_urls:
   - https://lolrmm.io/tools/syspectr/
   website: https://www.syspectr.com/
@@ -2157,8 +2157,8 @@ records:
   - Windows
   source_last_modified: '2024-08-02'
 - name: Addigy
-  product_slug: addigy
-  brief_slug: null
+  product_slug: addigy-agent
+  brief_slug: addigy-agent
   source_urls:
   - https://lolrmm.io/tools/addigy/
   website: https://addigy.com/
@@ -2203,8 +2203,8 @@ records:
   - Linux
   source_last_modified: '2026-01-15'
 - name: Netop
-  product_slug: netop
-  brief_slug: null
+  product_slug: impero-connect
+  brief_slug: impero-connect
   source_urls:
   - https://lolrmm.io/tools/netop/
   website: https://netop.com/
@@ -2221,7 +2221,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: RemoteView
   product_slug: remoteview
-  brief_slug: null
+  brief_slug: remoteview
   source_urls:
   - https://lolrmm.io/tools/remoteview/
   website: https://content.rview.com/
@@ -2259,7 +2259,7 @@ records:
   source_last_modified: '2025-07-18'
 - name: SunLogin
   product_slug: sunlogin
-  brief_slug: null
+  brief_slug: sunlogin
   source_urls:
   - https://lolrmm.io/tools/sunlogin/
   website: https://sunlogin.oray.com/
@@ -2309,7 +2309,7 @@ records:
   source_last_modified: '2026-10-26'
 - name: RemoteCall
   product_slug: remotecall
-  brief_slug: null
+  brief_slug: remotecall
   source_urls:
   - https://lolrmm.io/tools/remotecall/
   website: https://www.remotecall.com/
@@ -2318,7 +2318,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: GoToMyPC
   product_slug: gotomypc
-  brief_slug: null
+  brief_slug: gotomypc
   source_urls:
   - https://lolrmm.io/tools/gotomypc/
   website: https://get.gotomypc.com/

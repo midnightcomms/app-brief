@@ -1,0 +1,23 @@
+title: Remote.It Linux Process Presence
+id: ecbeab3b-e54d-5bb0-8a00-72d6c753c3e4
+description: Finds Linux processes associated with Remote.It; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.remote.it/software/cli/overview
+- https://docs.remote.it/software/device-package/usage
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /connectd
+    - /remoteit
+  condition: selection

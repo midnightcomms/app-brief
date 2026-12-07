@@ -1,0 +1,25 @@
+title: JumpCloud Agent Application Process Presence
+id: 56051661-c433-5d46-addb-2c420508b1f0
+description: Finds Windows processes associated with JumpCloud Agent for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://jumpcloud.com/support/verify-jumpcloud-executables
+- https://www.jumpcloud.com/support/agent-compatibility-system-requirements-and-impacts
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \jumpcloud-agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\JumpCloud\jumpcloud-agent.exe
+  condition: selection_name and selection_path

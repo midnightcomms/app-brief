@@ -1,0 +1,30 @@
+title: GoToMyPC Process Network Activity
+id: 11fb7548-14cf-5146-a6b7-ed762cb5ca2b
+description: Finds network connections by Windows processes associated with GoToMyPC;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://assets.cdngetgo.com/6f/c5/64eec2de41d5acc0b7dcf0699adf/gotomypc-security-white-paper-280959.pdf
+- https://lolrmm.io/tools/gotomypc/
+- https://www.gotoassist.com/images/ad/pdf/GoToMyPC_User_Guide_7.pdf
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \g2host.exe
+    - \g2svc.exe
+    - \g2comm.exe
+    - \g2fileh.exe
+    - \g2tray.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\GoToMyPC\
+  condition: selection_name and selection_path

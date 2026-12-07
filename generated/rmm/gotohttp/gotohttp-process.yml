@@ -1,0 +1,23 @@
+title: GotoHTTP Application Process Presence
+id: 09ca7e8d-93a0-5cff-85c2-a6d4ab1dbfbc
+description: Finds Windows processes associated with GotoHTTP for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://gotohttp.com/goto/help/win.12x
+- https://lolrmm.io/tools/gotohttp/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \GotoHTTP.exe
+    - \GotoHTTP_x64.exe
+  condition: selection

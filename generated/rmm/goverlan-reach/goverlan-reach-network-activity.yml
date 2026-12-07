@@ -1,0 +1,23 @@
+title: EV Reach (formerly Goverlan Reach) Process Network Activity
+id: 5e5f92d0-1773-534e-ab61-2aa8122fb523
+description: Finds network connections by Windows processes associated with EV Reach
+  (formerly Goverlan Reach); review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://gls.goverlan.com/
+- https://lolrmm.io/tools/goverlan/
+- https://www.goverlan.com/reach/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \GoverlanReachClient.exe
+  condition: selection

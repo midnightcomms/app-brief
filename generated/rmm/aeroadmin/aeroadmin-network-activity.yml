@@ -1,0 +1,22 @@
+title: AeroAdmin Process Network Activity
+id: f833710f-da49-5eee-9976-13213b183453
+description: Finds network connections by Windows processes associated with AeroAdmin;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/aeroadmin/
+- https://www.aeroadmin.com/en/downloads.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \AeroAdmin.exe
+  condition: selection

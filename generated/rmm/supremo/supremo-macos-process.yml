@@ -1,0 +1,21 @@
+title: Supremo macOS Process Presence
+id: fd676bbb-bcc3-5443-84b3-1c9ba95a568e
+description: Finds macOS processes associated with Supremo; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.supremocontrol.com/support/tutorials/how-to-change-supremo-options-using-a-command-line/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Supremo
+  condition: selection

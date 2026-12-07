@@ -1,0 +1,26 @@
+title: Naverisk Process Network Activity
+id: cda543a1-c4c1-57fa-b563-c43b9a1c9f2c
+description: Finds network connections by Windows processes associated with Naverisk;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://kb.naverisk.com/en/articles/2820069-windows-agents
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \NAS.exe
+    - \ServiceMonitor.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Naverisk\Agent\NAS.exe
+    - C:\Program Files (x86)\Naverisk\Agent\ServiceMonitor.exe
+  condition: selection_name and selection_path

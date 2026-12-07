@@ -1,0 +1,21 @@
+title: RemoteView macOS Process Presence
+id: e5b06a38-36f6-5d5a-bcad-8b815fcaacaa
+description: Finds macOS processes associated with RemoteView; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://files.rsupport.com/en/remoteview/documents/user-guides/RemoteView-macOS-install-guide-en.pdf
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /RVmacRXHost
+  condition: selection

@@ -1,0 +1,29 @@
+title: AnyViewer Process Network Activity
+id: 4f193794-7e2e-50f5-8c8a-9776399c2d5e
+description: Finds network connections by Windows processes associated with AnyViewer;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/anyviewer/
+- https://mn-media.de/userfiles/downloads/Anleitung%20Fernwartung%20mit%20AnyViewer.pdf
+- https://www.anyviewer.com/help/install-and-uninstall.html
+- https://www.manageengine.com/products/desktop-central/software-installation/silent_install_AnyViewer-%285.7.0%29.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \RCClient.exe
+    - \RCService.exe
+    - \AVCore.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\AnyViewer\
+  condition: selection_name and selection_path

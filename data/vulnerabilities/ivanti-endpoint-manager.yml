@@ -1,0 +1,46 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Ivanti%20Endpoint%20Manager
+  scope_note: An exact NVD CPE mapping could not be confirmed because the NVD CPE API was unavailable during this
+    review. The CVE rows below are a minimum product-mention set for Endpoint Manager, excluding Endpoint Manager
+    Mobile (EPMM), Neurons and Cloud Services Appliance.
+cves:
+- id: CVE-2026-121653
+  published_utc: '2026-11-10'
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-121653
+  summary: SQL injection in the Core before 2024 SU8 permits unauthenticated remote code execution.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-18128
+  published_utc: '2026-11-10'
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-18128
+  summary: Cleartext transport in the Agent before 2024 SU8 permits a network man-in-the-middle to read or alter
+    HTTP traffic.
+  score: 6.8
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-18129
+  published_utc: '2026-08-11'
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-18129
+  summary: Core transport weakness before 2024 SU7 can expose external SQL connection credentials to a network man-in-the-middle.
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-18127
+  published_utc: '2026-08-11'
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-18127
+  summary: Core filename control before 2024 SU7 allows an authenticated remote attacker to write to a configured
+    session-recording S3 bucket.
+  score: 7.7
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-18125
+  published_utc: '2026-08-11'
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-18125
+  summary: Out-of-bounds read in the Agent before 2024 SU7 permits remote unauthenticated service crash.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+cve_basis: product-mention

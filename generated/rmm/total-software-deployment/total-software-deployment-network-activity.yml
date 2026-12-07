@@ -1,0 +1,23 @@
+title: Total Software Deployment Process Network Activity
+id: e96b9b88-d5b4-51e6-91b9-5ad7775e4be2
+description: Finds network connections by Windows processes associated with Total
+  Software Deployment; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.softinventive.com/tsd/techpaper/software-deployment-to-remote-microsoft-windows-systems/
+- https://docs.softinventive.com/tsd/user-manual/scanning-using-agents/manual-scan/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Tsdservice.exe
+    - \tniwinagent.exe
+  condition: selection

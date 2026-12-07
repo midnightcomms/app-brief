@@ -1,0 +1,22 @@
+title: AeroAdmin Application Process Presence
+id: 8f2104a8-3e7d-5711-b9a0-836b34c62444
+description: Finds Windows processes associated with AeroAdmin for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/aeroadmin/
+- https://www.aeroadmin.com/en/downloads.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \AeroAdmin.exe
+  condition: selection

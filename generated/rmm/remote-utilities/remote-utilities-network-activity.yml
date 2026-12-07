@@ -1,0 +1,26 @@
+title: Remote Utilities Process Network Activity
+id: ce44b0e2-b6c3-5458-a4c1-7af434a7dbc4
+description: Finds network connections by Windows processes associated with Remote
+  Utilities; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/remote-utilities/
+- https://www.remoteutilities.com/about/csa.php
+- https://www.remoteutilities.com/download/
+- https://www.remoteutilities.com/support/docs/host-parameters/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \rutserv.exe
+    - \rutview.exe
+    - \rfusclient.exe
+  condition: selection

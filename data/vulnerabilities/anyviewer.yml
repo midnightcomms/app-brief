@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=AnyViewer
+  scope_note: The reviewed exact AnyViewer NVD keyword query returned no CPE records. This is not evidence of zero
+    vulnerabilities.
+cves: []
+checked_utc: '2026-12-07T13:38:53Z'
+window_start_utc: '2026-06-07'

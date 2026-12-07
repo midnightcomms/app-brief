@@ -1,0 +1,12 @@
+// Application: Impero Connect
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+// Product-scoped process and observed signer. Signer names can span products and rotate.
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("NHOSTSVC.EXE", "NHSTW32.EXE") and (FolderPath startswith "C:\\Program Files\\Impero\\Impero Connect\\Host") and isnotempty(SHA1)
+| join kind=inner (DeviceFileCertificateInfo
+    | where Signer in~ ("NETOP TECH SRL")
+    | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber
+) on SHA1
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

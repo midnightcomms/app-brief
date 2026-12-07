@@ -1,0 +1,25 @@
+title: Senso.cloud Application Process Presence
+id: 365ed09a-e18e-5aea-8fa8-fffbd08ad943
+description: Finds Windows processes associated with Senso.cloud for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://support.senso.cloud/support/solutions/articles/79000116285-antivirus-configuration
+- https://support.senso.cloud/support/solutions/articles/79000139198-2-0-anti-virus-configuration
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Senso.Cloud.Client.exe
+    - \Senso.Cloud.WindowsService.exe
+    - \Senso.Client.Updater.exe
+    - \Senso.Cloud.Launcher.exe
+  condition: selection

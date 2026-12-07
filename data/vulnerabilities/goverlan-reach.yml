@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Goverlan%20Reach
+  scope_note: NVD has version-specific Goverlan `client_agent` CPEs through 10.1.11, while the publisher has rebranded
+    the product as EV Reach v11. No current EV Reach v11 agent CPE or complete six-month product count was established;
+    older Reach Console and Reach Server CPEs are different components.
+  historical_only: true
+cves: []
+checked_utc: '2026-12-07T13:39:45Z'
+window_start_utc: '2026-06-07'

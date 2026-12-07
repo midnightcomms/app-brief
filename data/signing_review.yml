@@ -1,4 +1,4 @@
-reviewed_utc: '2026-12-07T13:07:58Z'
+reviewed_utc: '2026-12-07T13:53:48Z'
 products:
   adot:
     status: not-applicable
@@ -1797,3 +1797,303 @@ products:
     status: not-established
     scope: LOLRMM Zabbix SIA certificate samples are for Agent 2, not the classic zabbix_agentd component
       scoped here.
+  rudesktop:
+    status: not-established
+    scope: No product-specific current signer or leaf certificate verified; unrelated LOLRMM names excluded.
+    reviewed_utc: '2026-12-07T13:52:46Z'
+  radmin:
+    status: signer-observed
+    signers:
+    - name: Famatech Corp.
+      source: https://lolrmm.io/tools/radmin/
+      source_party: third-party
+      scope: Historical LOLRMM sample; no current leaf certificate inferred.
+    reviewed_utc: '2026-12-07T13:52:46Z'
+  supremo:
+    status: signer-observed
+    signers:
+    - name: Nanosystems S.r.l.
+      source: https://lolrmm.io/tools/supremo/
+      source_party: third-party
+      scope: Historical LOLRMM Windows sample; no current leaf certificate inferred.
+    reviewed_utc: '2026-12-07T13:52:46Z'
+  domotz:
+    status: signer-observed
+    signers:
+    - name: Domotz Inc.
+      source: https://lolrmm.io/tools/domotz/
+      source_party: third-party
+      scope: LOLRMM sample; bundled OpenVPN Inc. signer is excluded from product signer.
+    reviewed_utc: '2026-12-07T13:52:46Z'
+  anyplace-control:
+    status: signer-observed
+    signers:
+    - name: Anyplace Control Software
+      source: https://lolrmm.io/tools/anyplace-control/
+      source_party: third-party
+      scope: Historical sample signers; expired certificate periods, no current leaf inferred.
+    - name: Honcharuk Yuriy
+      source: https://lolrmm.io/tools/anyplace-control/
+      source_party: third-party
+      scope: Historical sample signers; expired certificate periods, no current leaf inferred.
+    - name: Yurii Honcharuk
+      source: https://lolrmm.io/tools/anyplace-control/
+      source_party: third-party
+      scope: Historical sample signers; expired certificate periods, no current leaf inferred.
+    reviewed_utc: '2026-12-07T13:52:46Z'
+  fastviewer:
+    status: signer-observed
+    signers:
+    - name: FastViewer GmbH
+      source: https://lolrmm.io/tools/fastviewer/
+      source_party: third-party
+      scope: Historical LOLRMM sample; separate Apple Team ID N646HVZ2KR is documented for Mac code requirements.
+    reviewed_utc: '2026-12-07T13:52:46Z'
+  baramundi-management-suite:
+    status: signer-observed
+    signers:
+    - name: baramundi software AG
+      source: https://lolrmm.io/tools/baramundi-management-suite/
+      source_party: third-party
+      scope: Historical bma.exe signer before GmbH conversion; current 2026 signer unverified.
+    reviewed_utc: '2026-12-07T13:52:46Z'
+  pcvisit:
+    status: signer-observed
+    signers:
+    - name: pcvisit software ag
+      source: https://lolrmm.io/tools/pcvisit/
+      source_party: third-party
+      scope: LOLRMM sample; unrelated Adobe signer excluded.
+    reviewed_utc: '2026-12-07T13:52:46Z'
+  laplink-gold:
+    status: not-established
+    scope: LOLRMM Outbyte Computing signer is not product-scoped to Gold and was excluded.
+    reviewed_utc: '2026-12-07T13:52:46Z'
+  ivanti-endpoint-manager:
+    status: not-established
+    scope: Separate Ivanti Remote Control sample signer cannot be assigned to EPM LDClient package.
+    reviewed_utc: '2026-12-07T13:52:46Z'
+  pchelpware:
+    status: not-established
+    scope: Historical company metadata does not establish an Authenticode signer for classic or V2.
+    reviewed_utc: '2026-12-07T13:52:46Z'
+  gotomypc:
+    status: signer-observed
+    signers:
+    - name: LogMeIn, Inc.
+      source: https://github.com/redcanaryco/surveyor/blob/master/definitions/remote-admin.json
+      source_party: third-party
+      scope: Observed GoToMyPC Windows samples; current build certificate unverified.
+  alpemix:
+    status: signer-observed
+    signers:
+    - name: TEKNOPARS BİLİŞİM TEKNOLOJİLERİ SANAYİ VE TİCARET LTD.ŞTİ.
+      source: https://lolrmm.io/tools/alpemix/
+      source_party: third-party
+      scope: Reviewed Alpemix Windows sample; current leaf certificate unverified.
+  anyviewer:
+    status: signer-observed
+    signers:
+    - name: AOMEI International Network Limited
+      source: https://lolrmm.io/tools/anyviewer/
+      source_party: third-party
+      scope: LOLRMM Windows sample; current leaf certificate unverified.
+  xeox:
+    status: signer-observed
+    signers:
+    - name: hs2n Informationstechnologie GmbH
+      source: https://lolrmm.io/tools/xeox/
+      source_party: third-party
+      scope: LOLRMM Windows sample; current certificate unverified.
+  total-software-deployment:
+    status: signer-observed
+    signers:
+    - name: Softinventive Lab
+      source: https://www.herdprotect.com/tsdservice.exe-c792c8fcab0173dd04b1085efd038cb0e3a45a07.aspx
+      source_party: third-party
+      scope: Historical Tsdservice.exe sample; current release certificate unverified.
+  todesk:
+    status: not-established
+    scope: No product-specific current executable signer or full leaf certificate was verified; inspect
+      the installed build locally.
+  syspectr:
+    status: not-established
+    scope: No product-specific current executable signer or full leaf certificate was verified; inspect
+      the installed build locally.
+  sysaid:
+    status: not-established
+    scope: No product-specific current executable signer or full leaf certificate was verified; inspect
+      the installed build locally.
+  sunlogin:
+    status: signer-observed
+    signers:
+    - name: 上海贝锐信息科技股份有限公司
+      source: https://lolrmm.io/tools/sunlogin/
+      source_party: third-party
+      scope: Sunlogin Windows sample; current certificate unverified.
+    - name: AWERAY PTE. LTD.
+      source: https://github.com/redcanaryco/surveyor/blob/master/definitions/remote-admin.json
+      source_party: third-party
+      scope: AweSun Windows samples; regional edition, current certificate unverified.
+  site24x7:
+    status: signer-observed
+    signers:
+    - name: ZOHO Corporation Private Limited
+      source: https://lolrmm.io/tools/site24x7/
+      source_party: third-party
+      scope: Observed Site24x7 Windows sample; current leaf certificate unverified.
+  senso-cloud:
+    status: not-established
+    scope: No product-specific current executable signer or full leaf certificate was verified; inspect
+      the installed build locally.
+  screenmeet:
+    status: not-established
+    scope: No product-specific current executable signer or full leaf certificate was verified; inspect
+      the installed build locally.
+  rport:
+    status: signer-observed
+    signers:
+    - name: RealVNC Ltd
+      source: https://lolrmm.io/tools/rport/
+      source_party: third-party
+      scope: LOLRMM RPort Windows sample; current leaf certificate unverified.
+  royal-ts:
+    status: signer-observed
+    signers:
+    - name: Royal Apps GmbH
+      source: https://lolrmm.io/tools/royal-ts/
+      source_party: third-party
+      scope: LOLRMM Windows Royal TS sample; current certificate unverified.
+  remotepc:
+    status: signer-observed
+    signers:
+    - name: IDrive, Inc.
+      source: https://lolrmm.io/tools/remotepc/
+      source_party: third-party
+      scope: Observed RemotePC Windows samples; current certificate unverified.
+  remoteview:
+    status: not-established
+    scope: No product-specific current executable signer or full leaf certificate was verified; inspect
+      the installed build locally.
+  remotecall:
+    status: not-established
+    scope: No product-specific current executable signer or full leaf certificate was verified; inspect
+      the installed build locally.
+  remote-it:
+    status: not-established
+    scope: No product-specific current executable signer or full leaf certificate was verified; inspect
+      the installed build locally.
+  remote-utilities:
+    status: signer-observed
+    signers:
+    - name: Remote Utilities Pte. Ltd.
+      source: https://lolrmm.io/tools/remote-utilities/
+      source_party: third-party
+      scope: Observed Windows sample; current EV certificate details unverified.
+    - name: Remote Utilities LLC
+      source: https://www.remoteutilities.com/support/kb/rfusclient-exe-and-rutserv-exe-what-are-they/
+      source_party: first-party
+      scope: Vendor support article identifies this EV signing subject for Host/Agent files; current installed
+        release not independently verified.
+  panorama9:
+    status: not-established
+    scope: No product-specific current executable signer or full leaf certificate was verified; inspect
+      the installed build locally.
+  turbomeeting:
+    status: signer-observed
+    signers:
+    - name: RHUB Communications, Inc.
+      source: https://www.herdprotect.com/turbomeetingstarter.exe-cd1befc9a275ec9e0190c0d1e45dc2663f733973.aspx
+      source_party: third-party
+      scope: Historical TurboMeetingStarter.exe sample; 2015–2018 certificate, not current-client proof.
+  impero-connect:
+    status: signer-observed
+    signers:
+    - name: NETOP TECH SRL
+      source: https://lolrmm.io/tools/netop-remote-control-aka-impero-connect/
+      source_party: third-party
+      scope: Historical Netop sample; current Impero Host signature unverified.
+  naverisk:
+    status: not-established
+    scope: No product-specific current signer verified.
+  n-able-take-control:
+    status: signer-observed
+    signers:
+    - name: N-ABLE TECHNOLOGIES LTD
+      source: https://lolrmm.io/tools/beanywhere/
+      source_party: third-party
+      scope: Sampled Windows BeAnyWhere/Take Control component; edition and build need confirmation.
+  manageengine-rmm-central:
+    status: not-established
+    scope: Shared ManageEngine signer is not RMM Central-specific.
+  litemanager:
+    status: not-established
+    scope: No current LiteManager Server signer established.
+  kabuto:
+    status: not-established
+    scope: No current Kabuto Runner signer established.
+  jumpcloud-agent:
+    status: signer-observed
+    signers:
+    - name: JumpCloud Inc
+      source: https://lolrmm.io/tools/jump-cloud/
+      source_party: third-party
+      scope: Sampled Windows Agent file; leaf certificate can rotate.
+  isl-online:
+    status: signer-observed
+    signers:
+    - name: ISL Online Ltd.
+      source: https://lolrmm.io/tools/isl-online/
+      source_party: third-party
+      scope: Sampled ISL Windows file; PDQ-signed sample in feed excluded as unrelated.
+  iperius-remote:
+    status: signer-observed
+    signers:
+    - name: ENTER S.R.L.
+      source: https://lolrmm.io/tools/iperius-remote/
+      source_party: third-party
+      scope: Sampled Iperius Remote Windows file; verify portable build.
+  goverlan-reach:
+    status: signer-observed
+    signers:
+    - name: EASYVISTA SAS
+      source: https://lolrmm.io/tools/goverlan/
+      source_party: third-party
+      scope: Sampled Goverlan Windows file; current EV Reach v11 signer not verified.
+  gotohttp:
+    status: signer-observed
+    signers:
+    - name: 合肥屏播网络科技有限公司
+      source: https://lolrmm.io/tools/gotohttp/
+      source_party: third-party
+      scope: Sampled Windows portable file; legal relationship to website not established.
+  dwservice:
+    status: signer-observed
+    signers:
+    - name: DWSNET srl
+      source: https://lolrmm.io/tools/dw-service/
+      source_party: third-party
+      scope: Sampled Windows DWAgent file; thumbprint is sample-scoped.
+  distant-desktop:
+    status: not-established
+    scope: Current signer or certificate not verified.
+  desktopnow:
+    status: not-established
+    scope: Current DesktopNow signer not verified.
+  dameware:
+    status: not-established
+    scope: Current Dameware remote-host Agent signer not verified.
+  beyondtrust-remote-support:
+    status: not-established
+    scope: macOS Team ID B65TM49E24 verified by vendor
+    but current Windows leaf signer not verified.: null
+  aeroadmin:
+    status: signer-observed
+    signers:
+    - name: Aeroadmin LLC
+      source: https://lolrmm.io/tools/aeroadmin/
+      source_party: third-party
+      scope: Sampled Windows portable executable; certificate may rotate.
+  addigy-agent:
+    status: not-established
+    scope: Current Addigy Agent macOS leaf certificate and Team ID not verified.

@@ -1,0 +1,25 @@
+title: Alpemix Application Path Presence
+id: ec5011ad-8b2d-5836-af7b-56fffdb54cb2
+description: Finds Alpemix process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://alpemix.com/en/Windows
+- https://lolrmm.io/tools/alpemix/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Alpemix.exe
+    - \AlpemixService.exe
+  selection_path:
+    Image|startswith:
+    - C:\AlpemixService.exe
+  condition: selection_name and selection_path

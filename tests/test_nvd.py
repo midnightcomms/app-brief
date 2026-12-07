@@ -13,6 +13,25 @@ from catalog import cve_intro, cve_panel
 
 
 class NvdApplicabilityTests(unittest.TestCase):
+    def test_mapped_cpe_with_rate_limited_count_does_not_claim_zero(self):
+        profile = {
+            "cpe": {"status": "matched"},
+            "cve_snapshot": {
+                "cve_basis": "cpe",
+                "count_status": "unknown",
+                "count_note": "The NVD CVE API was rate limited during review.",
+                "window_start_utc": "2026-06-07",
+                "checked_utc": "2026-12-07T14:00:00Z",
+                "cves": [],
+            },
+        }
+        intro = cve_intro(profile)
+        panel = cve_panel(profile)
+        self.assertIn("NVD count for mapped CPE: not established", intro)
+        self.assertIn("rate limited", panel)
+        self.assertNotIn("NVD count for mapped CPE: 0", panel)
+        self.assertNotIn("No CVEs were matched", panel)
+
     def test_nested_vulnerable_product_excludes_platform_constraint(self):
         configurations = [{"nodes": [{"operator": "AND", "children": [
             {"cpeMatch": [{"vulnerable": True,

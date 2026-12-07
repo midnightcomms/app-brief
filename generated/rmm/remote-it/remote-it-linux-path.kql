@@ -1,0 +1,7 @@
+// Application: Remote.It
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("connectd", "remoteit") and (FolderPath startswith "/usr/share/remoteit/connectd")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

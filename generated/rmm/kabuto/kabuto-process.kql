@@ -1,0 +1,7 @@
+// Application: Kabuto
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Kabuto.App.Runner.exe") and (FolderPath startswith "C:\\Program Files\\RepairTech\\Kabuto\\Kabuto.App.Runner.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

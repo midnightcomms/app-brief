@@ -1,0 +1,25 @@
+title: LiteManager Process Network Activity
+id: cc8f0212-726a-5e1b-bdbe-4c07e84c27fd
+description: Finds network connections by Windows processes associated with LiteManager;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://litemanager.com/support/help_en/Manual_installation/
+- https://lolrmm.io/tools/litemanager/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ROMServer.exe
+  selection_path:
+    Image|startswith:
+    - C:\Windows\System32\romserver\ROMServer.exe
+  condition: selection_name and selection_path

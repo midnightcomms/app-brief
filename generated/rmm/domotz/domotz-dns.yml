@@ -1,0 +1,26 @@
+title: Domotz DNS Presence
+id: 7c150e9e-8f0e-5a04-9bd2-f5f932473870
+description: Finds DNS lookups for documented Domotz destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://help.domotz.com/onboarding-guides/domotz-installation-windows-os/
+- https://help.domotz.com/tips-tricks/unblock-outgoing-connections-on-firewall/
+- https://lolrmm.io/tools/domotz/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - api-us-east-1-cell-1.domotz.com
+    - api-eu-west-1-cell-1.domotz.com
+    - messaging-us-east-1-cell-1.domotz.com
+    - messaging-eu-west-1-cell-1.domotz.com
+  condition: selection_exact

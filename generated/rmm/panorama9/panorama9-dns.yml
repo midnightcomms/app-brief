@@ -1,0 +1,24 @@
+title: Panorama9 DNS Presence
+id: fbb2ddfd-7ad3-568e-83e7-37b14a687758
+description: Finds DNS lookups for documented Panorama9 destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/panorama9/
+- https://panorama9.zendesk.com/hc/en-us/articles/203586408-Installing-P9-agents-in-your-network
+- https://support.panorama9.com/en/articles/1859564-configure-the-p9-agent-for-microsoft-windows
+- https://support.panorama9.com/en/articles/1859599-the-p9-agent-is-installed-but-i-don-t-see-the-device-in-the-dashboard
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - trusted.panorama9.com
+  condition: selection_exact

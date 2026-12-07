@@ -27,6 +27,9 @@ def main() -> None:
             "cves": product["cves"],
             "cve_basis": product.get("cve_basis", "cpe"),
         }
+        for key in ("count_status", "count_note"):
+            if key in product:
+                meta["cve_snapshot"][key] = product[key]
         cpe_section, cve_section = vulnerability_sections(meta)
         top_pattern = r"## CPE and vulnerability identity\n[\s\S]*?(?=\n## Application brief\n)"
         if re.search(top_pattern, body):

@@ -1,0 +1,8 @@
+// Application: Impero Connect
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+// Process-attributed network activity; destinations are observations, not vendor IOCs.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("NHOSTSVC.EXE", "NHSTW32.EXE") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\Impero\\Impero Connect\\Host")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

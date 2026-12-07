@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Laplink%20Gold
+  scope_note: No exact current Laplink Gold product CPE and six-month CVE association were established in this review;
+    do not infer a zero-vulnerability count.
+cves: []

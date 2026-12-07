@@ -1,0 +1,26 @@
+title: RemoteCall Application Process Presence
+id: e8435d8b-2364-5e7e-a9a7-129f06eb72b8
+description: Finds Windows processes associated with RemoteCall for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://files.rsupport.com/en/remotecall/documents/user-guides/RemoteCall-Agent-Quick-Guide-en.pdf
+- https://help.remotecall.com/hc/en-us/articles/360005128814--RemoteCall-Server-List-For-Firewall
+- https://help.remotecall.com/hc/en-us/articles/360005189533-Connection-Stops-On-Step-6-6-How-Can-I-Fix-This
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \rcengmgru.exe
+    - \rcuimgru.exe
+    - \rcsemgru.exe
+    - \rstextchatu.exe
+  condition: selection

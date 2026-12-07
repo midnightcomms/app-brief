@@ -1,0 +1,23 @@
+title: BeyondTrust Remote Support Process Network Activity
+id: 2a924e67-5c24-523e-9c97-9a245f2d17fa
+description: Finds network connections by Windows processes associated with BeyondTrust
+  Remote Support; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.beyondtrust.com/rs/docs/deploy-jump-clients
+- https://docs.beyondtrust.com/rs/v26.1/docs/on-prem-network
+- https://lolrmm.io/tools/beyondtrust-bomgar/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \sra-scc.exe
+  condition: selection

@@ -1,0 +1,24 @@
+title: XEOX DNS Presence
+id: a7e87616-fb70-5b3e-8ed7-e582331c32be
+description: Finds DNS lookups for documented XEOX destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://help.xeox.com/knowledge-base/gSuyNfDH6u79M82utnswf2/agent-rollout-via-active-directory-policy/4BPwnXiU2LqqjNWWmxZK17
+- https://help.xeox.com/knowledge-base/gSuyNfDH6u79M82utnswf2/firewall-settings-xeox-agent-and-integrations/47T7S9tZJ2L1Z2W5gwuXoW
+- https://lolrmm.io/tools/xeox/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - login.xeox.com
+    - ws01.xeox.com
+  condition: selection_exact

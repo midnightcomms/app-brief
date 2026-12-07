@@ -1,0 +1,22 @@
+title: Distant Desktop Process Network Activity
+id: c17ab150-5252-5113-848b-cc8c4ddef7fb
+description: Finds network connections by Windows processes associated with Distant
+  Desktop; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/distant-desktop/
+- https://www.distantdesktop.com/manual/first-start.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \distant-desktop.exe
+  condition: selection

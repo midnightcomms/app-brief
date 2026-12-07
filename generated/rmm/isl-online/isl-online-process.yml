@@ -1,0 +1,27 @@
+title: ISL Online Application Process Presence
+id: 71b277c7-f44b-57a4-a389-11112d76900b
+description: Finds Windows processes associated with ISL Online for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://help.islonline.com/165928
+- https://help.islonline.com/23023/188898
+- https://lolrmm.io/tools/isl-online/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ISLAlwaysOnService.exe
+    - \ISLAlwaysOn.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\ISL Online\ISL AlwaysOn
+  condition: selection_name and selection_path

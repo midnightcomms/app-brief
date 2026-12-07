@@ -1,0 +1,29 @@
+title: Anyplace Control Application Process Presence
+id: 75220bb2-8661-5b95-9f59-5aa8b90ab3e9
+description: Finds Windows processes associated with Anyplace Control for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://processchecker.com/file/apc_host.exe.html
+- https://www.anyplace-control.com/anyplace-control/help/corporate_version/corporate-edition.htm
+- https://www.anyplace-control.com/anyplace-control/help/faq.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \apc_host.exe
+    - \apc_admin.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Anyplace Control 5\apc_host.exe
+    - C:\Program Files\Anyplace Control 5\apc_admin.exe
+    - C:\Program Files (x86)\Anyplace Control\apc_host.exe
+  condition: selection_name and selection_path

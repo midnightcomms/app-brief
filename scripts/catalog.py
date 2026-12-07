@@ -134,6 +134,16 @@ def validate_profile(path: Path, meta: dict) -> None:
     cve_basis = snapshot.get("cve_basis", "cpe")
     if cve_basis not in ("cpe", "product-mention", "vendor-confirmed-component", "vendor-advisory", "cna-advisory"):
         raise ValueError(f"{path}: invalid CVE evidence basis")
+    count_status = snapshot.get("count_status", "verified")
+    if count_status not in ("verified", "unknown"):
+        raise ValueError(f"{path}: invalid CVE count status")
+    if count_status == "unknown" and (
+            cpe["status"] != "matched" or cve_basis != "cpe" or snapshot["cves"]
+            or not isinstance(snapshot.get("count_note"), str)
+            or not snapshot["count_note"].strip()):
+        raise ValueError(f"{path}: unknown mapped-CPE count needs an empty CVE list and reason")
+    if count_status == "verified" and "count_note" in snapshot:
+        raise ValueError(f"{path}: count_note requires unknown count status")
     if cpe["status"] == "not-found" and snapshot["cves"] and cve_basis == "cpe":
         raise ValueError(f"{path}: CVEs need a matched product CPE or separate product evidence")
     if cve_basis != "cpe" and not snapshot["cves"]:
@@ -344,7 +354,8 @@ def vulnerability_snapshot() -> dict:
         product = yaml.safe_load(path.read_text(encoding="utf-8"))
         if (slug in vulnerability_data["products"] or not isinstance(product, dict)
                 or not {"cpe", "cves"} <= set(product)
-                or set(product) - {"cpe", "cves", "cve_basis", "checked_utc", "window_start_utc"}):
+                or set(product) - {"cpe", "cves", "cve_basis", "checked_utc", "window_start_utc",
+                                   "count_status", "count_note"}):
             raise ValueError(f"{path}: duplicate or invalid product vulnerability record")
         vulnerability_data["products"][slug] = product
     return vulnerability_data
@@ -367,6 +378,9 @@ def profiles() -> list[tuple[dict, str]]:
             "cves": product_vulns.get("cves"),
             "cve_basis": product_vulns.get("cve_basis", "cpe"),
         }
+        for key in ("count_status", "count_note"):
+            if key in product_vulns:
+                meta["cve_snapshot"][key] = product_vulns[key]
         validate_profile(path, meta)
         if meta["slug"] in seen_slugs:
             raise ValueError(f"{path}: duplicate slug {meta['slug']}")
@@ -993,6 +1007,10 @@ def cve_intro(meta: dict) -> str:
                 f"These CVEs were published from {start} through {checked[:10]} UTC and mention this product explicitly; "
                 f"checked {checked}. {mapping_note}not an exhaustive product CVE count. "
                 "Check the affected edition, OS, and version for each row.")
+    if snapshot.get("count_status") == "unknown":
+        return (f"**NVD count for mapped CPE: not established.** The review window was {start} through "
+                f"{checked[:10]} UTC; checked {checked}. {snapshot['count_note']} "
+                "This is not a claim of zero vulnerabilities.")
     if cpe["status"] == "matched":
         return (f"**NVD count for mapped CPE: {len(snapshot['cves'])}.** CVEs published from {start} through {checked[:10]} UTC "
                  f"and associated with the mapped CPE family; checked {checked}. "
@@ -1011,7 +1029,9 @@ def cve_panel(meta: dict, heading_id: str = "cve-heading") -> str:
     intro = MD.render(cve_intro(meta))
     heading = f'<h2 id="{html.escape(heading_id, quote=True)}">CVEs published in the past six months</h2>'
     if not cves:
-        empty = ("No CVEs were matched to this NVD CPE in the review window."
+        empty = ("A reliable six-month CVE count could not be established for this mapped CPE."
+                 if meta["cve_snapshot"].get("count_status") == "unknown" else
+                 "No CVEs were matched to this NVD CPE in the review window."
                  if meta["cpe"]["status"] == "matched" else
                  "A product-specific CVE list cannot be calculated without an exact CPE mapping.")
         return f'<section class="cve-panel" aria-labelledby="{html.escape(heading_id, quote=True)}">{heading}<div class="cve-intro">{intro}</div><p class="cve-empty">{empty}</p></section>'

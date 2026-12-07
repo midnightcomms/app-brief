@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ScreenMeet%20Remote%20Support
+  scope_note: An exact product CPE was not established in this review; NVD CPE API requests were rate-limited. This
+    does not establish zero vulnerabilities.
+cves: []
+checked_utc: '2026-12-07T13:44:31Z'
+window_start_utc: '2026-06-07'

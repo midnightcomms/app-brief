@@ -1,0 +1,22 @@
+title: Site24x7 Server Monitoring Agent Linux Process Presence
+id: 376e2cb4-4b3c-5a22-8861-d97702bb8adf
+description: Finds Linux processes associated with Site24x7 Server Monitoring Agent;
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.site24x7.com/help/admin/server-monitor/server-agent-documentation.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /Site24x7Agent
+    - /Site24x7AgentWatchdog
+  condition: selection

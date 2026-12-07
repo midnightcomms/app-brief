@@ -1,0 +1,21 @@
+title: Royal TS / Royal TSX Process Network Activity
+id: 8c53255d-38f3-5ea7-8282-6b2c23ecbb7f
+description: Finds network connections by Windows processes associated with Royal
+  TS / Royal TSX; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/royal-ts/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \royalts.exe
+  condition: selection

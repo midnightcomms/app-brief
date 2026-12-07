@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=baramundi
+  scope_note: NVD has historical baramundi Management Suite CPE versions through 2022 R2, but no exact current 2026
+    product mapping was established; a reliable six-month count for the current suite cannot be inferred.
+  historical_only: true
+cves: []

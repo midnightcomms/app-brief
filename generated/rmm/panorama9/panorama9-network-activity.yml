@@ -1,0 +1,24 @@
+title: Panorama9 Process Network Activity
+id: ae52d18f-c764-58df-88eb-14e639a98776
+description: Finds network connections by Windows processes associated with Panorama9;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/panorama9/
+- https://panorama9.zendesk.com/hc/en-us/articles/203586408-Installing-P9-agents-in-your-network
+- https://support.panorama9.com/en/articles/1859564-configure-the-p9-agent-for-microsoft-windows
+- https://support.panorama9.com/en/articles/1859599-the-p9-agent-is-installed-but-i-don-t-see-the-device-in-the-dashboard
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Panorama9.Agent.Service.exe
+  condition: selection

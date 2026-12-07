@@ -1,0 +1,12 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:rhubcom:turbomeeting:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=TurboMeeting
+  scope_note: NVD associates this family with older TurboMeeting server-side vulnerabilities; the mapping does not
+    by itself establish that a Windows or macOS client is affected.
+cves: []
+checked_utc: '2026-12-07T13:52:43Z'
+window_start_utc: '2026-06-07'
+count_status: unknown
+count_note: The NVD API returned HTTP 429 during this review, so a complete six-month CPE query could not be verified.

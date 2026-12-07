@@ -1,0 +1,7 @@
+// Application: Panorama9
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Panorama9.Agent.Service.exe") and (FolderPath startswith "C:\\Program Files\\Panorama9\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

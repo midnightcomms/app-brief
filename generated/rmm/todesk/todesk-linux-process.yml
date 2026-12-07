@@ -1,0 +1,22 @@
+title: ToDesk Linux Process Presence
+id: 9743adfe-5edd-5275-af2c-7ec31aa0dd40
+description: Finds Linux processes associated with ToDesk; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.todesk.com/linux.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /todesk
+    - /todeskd
+  condition: selection

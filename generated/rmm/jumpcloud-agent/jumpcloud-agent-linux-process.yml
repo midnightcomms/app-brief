@@ -1,0 +1,21 @@
+title: JumpCloud Agent Linux Process Presence
+id: c18b3aa0-205a-5e17-b1a7-656758dba7bc
+description: Finds Linux processes associated with JumpCloud Agent; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://jumpcloud.com/support/stop-start-or-restart-the-agent
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /jumpcloud-agent
+  condition: selection

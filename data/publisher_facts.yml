@@ -2009,3 +2009,319 @@ Zabbix SIA:
   source: https://www.zabbix.com/about
   source_party: first-party
   fact_scope: organization
+Advanced Technologies LLC (RuDesktop):
+  year: 2022
+  country: Russia
+  source: https://rudesktop.ru/about/
+  source_party: first-party
+  fact_scope: organization
+  entity: Advanced Technologies LLC
+Famatech Corp.:
+  year: 1999
+  country: Russia
+  source: https://russoft.org/wp-content/uploads/2018/12/RUSSOFT_Survey_8_en.pdf#page=91
+  source_party: third-party
+  fact_scope: organization
+  entity: Famatech Corp.
+Nanosystems S.r.l.:
+  year: 1986
+  country: Italy
+  source: https://www.besharp.it/en/case-study/nanosystems/
+  source_party: third-party
+  fact_scope: organization
+  entity: Nanosystems S.r.l.
+Domotz Inc.:
+  year: 2015
+  country: United States
+  source: https://www.domotz.com/about.php
+  source_party: first-party
+  fact_scope: organization
+  entity: Domotz Inc.
+Anyplace Control Software:
+  year: 2002
+  country: Ukraine
+  source: https://mcpressonline.com/buyers-guide/companies/a/2673
+  source_party: third-party
+  fact_scope: organization
+  entity: Anyplace Control Software
+Matrix42 GmbH (FastViewer):
+  year: 2006
+  country: Germany
+  source: https://www.diehl-software.de/fileadmin/download/fastviewer_produktmappe_de.pdf#page=3
+  source_party: third-party
+  fact_scope: organization
+  entity: FastViewer GmbH (now a Matrix42 product)
+baramundi software GmbH:
+  year: 2000
+  country: Germany
+  source: https://www.baramundi.com/en/facts
+  source_party: first-party
+  fact_scope: organization
+  entity: baramundi software GmbH
+pcvisit Software AG:
+  year: 2004
+  country: Germany
+  source: https://www.pcvisit.de/blog/2024/09/26/20-jahre-pcvisit/
+  source_party: first-party
+  fact_scope: organization
+  entity: pcvisit Software AG
+Laplink Software, Inc.:
+  year: 1983
+  country: United States
+  source: https://go.laplink.com/about-us
+  source_party: first-party
+  fact_scope: organization
+  entity: Laplink Software, Inc.
+Ivanti, Inc.:
+  year: 2017
+  country: United States
+  source: https://www.ivanti.com/company/history/landesk
+  source_party: first-party
+  fact_scope: organization
+  entity: Ivanti, Inc.
+uvnc bvba / UltraVNC project:
+  year: 2007
+  country: Belgium
+  source: https://checked.be/nl/c/uvnc-0886648690
+  source_party: third-party
+  fact_scope: organization
+  entity: uvnc bvba
+Teknopars Bilişim Teknolojileri:
+  year: 2006
+  country: Turkey
+  source: https://www.alpemix.com/tr/Iletisim
+  source_party: first-party
+  fact_scope: organization
+  entity: Teknopars Bilişim Teknolojileri
+AOMEI International Network Limited:
+  year: null
+  country: Hong Kong
+  source: https://www.aomeitech.com/company/eula/aomei-partition-assistant.html
+  source_party: first-party
+  fact_scope: organization
+  entity: AOMEI International Network Limited (AnyViewer signer/licensor)
+hs2n Informationstechnologie GmbH:
+  year: 2001
+  country: Austria
+  source: https://xeox.com/faq/
+  source_party: first-party
+  fact_scope: organization
+  entity: hs2n Informationstechnologie GmbH (XEOX owner)
+Softinventive Lab:
+  year: 2006
+  country: Not established
+  source: https://www.softinventive.com/company
+  source_party: first-party
+  fact_scope: organization
+  entity: Softinventive Lab
+Hainan Youqu Technology Co., Ltd.:
+  year: 2019
+  country: China
+  source: https://www.maigoo.com/company/694402.html
+  source_party: third-party
+  fact_scope: organization
+  entity: 海南有趣科技有限公司 (ToDesk operator)
+O&O Software GmbH:
+  year: 1997
+  country: Germany
+  source: https://www.oo-software.com/en/company
+  source_party: first-party
+  fact_scope: organization
+  entity: O&O Software GmbH
+SysAid Technologies Ltd.:
+  year: 2002
+  country: Israel
+  source: https://cdn.sysaid.com/wp-content/uploads/SysAid_SOC2TypeII_FinalReport2024-Redacted-Can-be-shared-without-NDA.pdf#page=8
+  source_party: first-party
+  fact_scope: organization
+  entity: SysAid Technologies Ltd.
+Shanghai Beirui Information Technology Co., Ltd.:
+  year: 2006
+  country: China
+  source: https://sunlogin.oray.com/news/36729.html
+  source_party: first-party
+  fact_scope: organization
+  entity: Beirui/Oray Sunlogin owner
+Renato Software Ltd.:
+  year: 2015
+  country: United Kingdom
+  source: https://senso.cloud/our-story/
+  source_party: first-party
+  fact_scope: organization
+  entity: Renato Software Ltd. (Senso operator)
+ScreenMeet, Inc.:
+  year: 2015
+  country: United States
+  source: https://www.screenmeet.com/about
+  source_party: first-party
+  fact_scope: organization
+  entity: ScreenMeet, Inc.
+RealVNC Limited:
+  year: 2002
+  country: United Kingdom
+  source: https://www.realvnc.com/en/the-realvnc-story/
+  source_party: first-party
+  fact_scope: organization
+  entity: RealVNC Limited
+Royal Apps GmbH:
+  year: null
+  country: Austria
+  source: https://community.royalapps.com/t/general-license-terms-eula/212
+  source_party: first-party
+  fact_scope: organization
+  entity: Royal Apps GmbH
+IDrive Inc.:
+  year: 1995
+  country: United States
+  source: https://www.prnewswire.com/news-releases/pro-softnet-corporation-announces-company-name-change-to-idrive-inc-213383481.html
+  source_party: third-party
+  fact_scope: organization
+  entity: Pro Softnet Corporation, renamed IDrive Inc. in 2013
+RSUPPORT Co., Ltd.:
+  year: 2001
+  country: South Korea
+  source: https://www.rsupport.com/en-us/company/history/
+  source_party: first-party
+  fact_scope: organization
+  entity: RSUPPORT Co., Ltd.
+remot3.it, Inc.:
+  year: null
+  country: United States
+  source: https://remote.it/legal/legal-definitions-and-terms/
+  source_party: first-party
+  fact_scope: organization
+  entity: remot3.it, Inc.
+Remote Utilities Pte. Ltd.:
+  year: null
+  country: Singapore
+  source: https://www.remoteutilities.com/about/privacy-policy.php
+  source_party: first-party
+  fact_scope: organization
+  entity: Remote Utilities Pte. Ltd.
+Panorama9:
+  year: 2011
+  country: Denmark
+  source: https://www.paqle.dk/p/panorama9-a-s/582253
+  source_party: third-party
+  fact_scope: organization
+  entity: Panorama9 A/S; current brand owned by AnyTech365
+RHUB Communications, Inc.:
+  year: 2005
+  country: United States
+  source: https://www.rhubcom.com/v5/about-us.html
+  source_party: first-party
+  fact_scope: organization
+  entity: RHUB Communications, Inc.
+Impero Software:
+  year: 2002
+  country: United Kingdom
+  source: https://www.imperosoftware.com/wp-content/uploads/2022/10/Impala-Bondco-plc-bond-prospectus.pdf
+  source_party: first-party
+  fact_scope: organization
+Naverisk:
+  year: 2007
+  country: New Zealand
+  source: https://www.itechguides.com/products/naverisk/
+  source_party: third-party
+  fact_scope: organization
+N-able Technologies Ltd:
+  year: null
+  country: United Kingdom
+  source: https://www.n-able.com/wp-content/uploads/resources/legal/Data-Processing-Addendum.pdf
+  source_party: first-party
+  fact_scope: organization
+  entity: Specific signing and contracting entity, not the broader N-able brand founded in Canada.
+LiteManager Team:
+  year: null
+  country: Not established
+  source: https://www.litemanager.com/
+  source_party: first-party
+  fact_scope: project
+RepairTech Solutions:
+  year: null
+  country: United States
+  source: https://www.repairtechsolutions.com/legal/privacy/
+  source_party: first-party
+  fact_scope: organization
+  entity: Current site operator Sacramento Labs LLC dba RepairTech; Kabuto is a historical product.
+JumpCloud Inc.:
+  year: 2012
+  country: United States
+  source: https://jumpcloud.com/wp-content/uploads/2021/12/202112-GEN-2021YearInReview.pdf
+  source_party: first-party
+  fact_scope: organization
+  country_source: https://jumpcloud.com/contact
+  country_source_party: first-party
+ISL Remote d.o.o.:
+  year: 2001
+  country: Slovenia
+  source: https://www.islonline.com/static/v61/pdf/brochures/top-reasons-brochure-en.pdf
+  source_party: first-party
+  fact_scope: product
+  entity: ISL Online brand; current legal publisher ISL Remote d.o.o.
+  country_source: https://www.islonline.com/legal/terms-of-service
+  country_source_party: first-party
+Enter S.r.l.:
+  year: null
+  country: Italy
+  source: https://www.iperius.com/en/about-us/
+  source_party: first-party
+  fact_scope: organization
+EasyVista SAS:
+  year: null
+  country: France
+  source: https://www.easyvista.com/about/data-privacy-policy/
+  source_party: first-party
+  fact_scope: organization
+GotoHTTP:
+  year: null
+  country: Not established
+  source: https://gotohttp.com/
+  source_party: first-party
+  fact_scope: product
+DWSNET S.r.l.:
+  year: null
+  country: Italy
+  source: https://www.dwservice.net/it/about-us.html
+  source_party: first-party
+  fact_scope: organization
+Distant Software:
+  year: null
+  country: Not established
+  source: https://www.distantdesktop.com/about-us/
+  source_party: first-party
+  fact_scope: organization
+NCH Software:
+  year: 1993
+  country: Australia
+  source: https://www.nchsoftware.com/general/about.html
+  source_party: first-party
+  fact_scope: organization
+  country_source: https://www.nchsoftware.com/general/competitions/termsandconditions.html
+  country_source_party: first-party
+SolarWinds Worldwide, LLC:
+  year: 1999
+  country: United States
+  source: https://www.solarwinds.com/company/newsroom/press-releases/solarwinds-celebrates-twenty-five-years-of-excellence-in-it-management-and-innovation
+  source_party: first-party
+  fact_scope: organization
+  entity: SolarWinds brand and organization; legal entity may differ by license.
+BeyondTrust Corporation:
+  year: null
+  country: United States
+  source: https://www.beyondtrust.com/eula
+  source_party: first-party
+  fact_scope: organization
+AeroAdmin LLC:
+  year: null
+  country: Not established
+  source: https://www.aeroadmin.com/en/
+  source_party: first-party
+  fact_scope: organization
+Addigy:
+  year: 2014
+  country: United States
+  source: https://addigy.com/addigy-company-facts/
+  source_party: first-party
+  fact_scope: organization
+  entity: Addigy, Inc.

@@ -1,0 +1,7 @@
+// Application: Matrix42 FastViewer
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("FastRemoteService.exe", "FastTray.exe") and (FolderPath startswith "C:\\Program Files (x86)\\fastviewer Remoted Service\\" or FolderPath startswith "C:\\Program Files\\fastviewer Remote-Service\\" or FolderPath startswith "C:\\Program Files\\fastviewer Remote Service\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

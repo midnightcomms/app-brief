@@ -1,0 +1,7 @@
+// Application: RemotePC
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("RemotePCSuite", "RemotePCDesktop", "RemoteDPCService", "RemotePCHost")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

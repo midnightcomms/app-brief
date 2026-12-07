@@ -1,0 +1,22 @@
+title: Iperius Remote Process Network Activity
+id: 79001921-8f8e-5a27-807a-12d16dc34d0b
+description: Finds network connections by Windows processes associated with Iperius
+  Remote; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/iperius-remote/
+- https://www.iperiusremote.com/18152/how-to-uninstall-iperius-remote
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \IperiusRemote.exe
+  condition: selection

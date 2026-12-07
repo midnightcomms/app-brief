@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Anyplace%20Control
+  scope_note: An exact current product CPE and six-month CVE inventory were not established during this review;
+    the public product documentation is for the legacy version 5 line.
+cves: []

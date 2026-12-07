@@ -13,7 +13,7 @@ source_urls:
 source_record_count: 1
 source_supported_os_claims: []
 updated: '2026-12-07'
-updated_utc: '2026-12-07T13:07:32Z'
+updated_utc: '2026-12-07T13:54:08Z'
 ---
 
 # Electric AI \(Kaseya\)

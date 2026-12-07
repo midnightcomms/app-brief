@@ -1,0 +1,27 @@
+title: Site24x7 Server Monitoring Agent Application Path Presence
+id: 6fbedb80-00f6-57a9-ba77-56d69914e72c
+description: Finds Site24x7 Server Monitoring Agent process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/site24x7/
+- https://support.site24x7.com/portal/en/kb/articles/allow-services-script-files-server-monitoring
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \MonitoringAgent.exe
+    - \MEAgentHelper.exe
+    - \Site24x7WindowsAgentTrayIcon.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Site24x7\
+  condition: selection_name and selection_path

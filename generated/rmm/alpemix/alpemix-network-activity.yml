@@ -1,0 +1,23 @@
+title: Alpemix Process Network Activity
+id: eee1c7e4-2487-5cbe-9994-aa5b1f4b9b8c
+description: Finds network connections by Windows processes associated with Alpemix;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://alpemix.com/en/Windows
+- https://lolrmm.io/tools/alpemix/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Alpemix.exe
+    - \AlpemixService.exe
+  condition: selection

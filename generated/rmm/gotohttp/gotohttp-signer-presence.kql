@@ -1,0 +1,12 @@
+// Application: GotoHTTP
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+// Product-scoped process and observed signer. Signer names can span products and rotate.
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("GotoHTTP.exe", "GotoHTTP_x64.exe") and isnotempty(SHA1)
+| join kind=inner (DeviceFileCertificateInfo
+    | where Signer in~ ("\u5408\u80a5\u5c4f\u64ad\u7f51\u7edc\u79d1\u6280\u6709\u9650\u516c\u53f8")
+    | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber
+) on SHA1
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

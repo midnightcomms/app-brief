@@ -1,0 +1,29 @@
+title: Remote Utilities Application Path Presence
+id: 7f1ce8a6-e925-575d-85eb-a31a38a3a087
+description: Finds Remote Utilities process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/remote-utilities/
+- https://www.remoteutilities.com/about/csa.php
+- https://www.remoteutilities.com/download/
+- https://www.remoteutilities.com/support/docs/host-parameters/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \rutserv.exe
+    - \rutview.exe
+    - \rfusclient.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Remote Utilities - Host\
+    - C:\Program Files (x86)\Remote Utilities - Host\
+  condition: selection_name and selection_path

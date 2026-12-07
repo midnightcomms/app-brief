@@ -1,0 +1,7 @@
+// Application: Domotz
+// Category: rmm
+// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.
+// Purpose: presence hunting, not a maliciousness verdict.
+#event_simpleName=DnsRequest
+| DomainName=/^(?:api\-us\-east\-1\-cell\-1\.domotz\.com|api\-eu\-west\-1\-cell\-1\.domotz\.com|messaging\-us\-east\-1\-cell\-1\.domotz\.com|messaging\-eu\-west\-1\-cell\-1\.domotz\.com)$/i
+| table([@timestamp, aid, event_platform, DomainName, ContextProcessId], limit=1000)

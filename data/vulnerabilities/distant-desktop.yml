@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Distant%20Desktop
+  scope_note: An exact product CPE mapping was not established during this review. The public API was rate limited;
+    this is not a claim that no CPE or CVEs exist.
+cves: []
+checked_utc: '2026-12-07T13:42:51Z'
+window_start_utc: '2026-06-07'

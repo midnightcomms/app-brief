@@ -1,0 +1,26 @@
+title: Domotz Process Network Activity
+id: 91c834fc-a508-5728-89e1-d3ddd4c495a4
+description: Finds network connections by Windows processes associated with Domotz;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://help.domotz.com/onboarding-guides/domotz-installation-windows-os/
+- https://help.domotz.com/tips-tricks/unblock-outgoing-connections-on-firewall/
+- https://lolrmm.io/tools/domotz/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \domotz.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Domotz\
+  condition: selection_name and selection_path

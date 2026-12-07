@@ -1,0 +1,6 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Domotz
+  scope_note: The NVD API rate-limited this product query, so an exact CPE and product CVE count could not be established.
+cves: []

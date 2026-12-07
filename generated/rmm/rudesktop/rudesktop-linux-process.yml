@@ -1,0 +1,21 @@
+title: RuDesktop Linux Process Presence
+id: 5426641f-c002-519f-98c1-539a8ed0e502
+description: Finds Linux processes associated with RuDesktop; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://rudesktop.ru/docs/stable2.7/docs/client/clients_commands/connection/connect.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /rudesktop
+  condition: selection

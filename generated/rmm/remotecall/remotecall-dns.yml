@@ -1,0 +1,23 @@
+title: RemoteCall DNS Presence
+id: 95abbc6e-7a77-5198-9742-710da6f09312
+description: Finds DNS lookups for documented RemoteCall destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://files.rsupport.com/en/remotecall/documents/user-guides/RemoteCall-Agent-Quick-Guide-en.pdf
+- https://help.remotecall.com/hc/en-us/articles/360005128814--RemoteCall-Server-List-For-Firewall
+- https://help.remotecall.com/hc/en-us/articles/360005189533-Connection-Stops-On-Step-6-6-How-Can-I-Fix-This
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - rtc1.remotecall.io
+  condition: selection_exact

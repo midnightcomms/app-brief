@@ -1,0 +1,9 @@
+// Application: XEOX
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("xeox_service_windows.exe")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "login.xeox.com" or RemoteHost endswith ".login.xeox.com") or (RemoteHost =~ "ws01.xeox.com" or RemoteHost endswith ".ws01.xeox.com")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

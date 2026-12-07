@@ -1,0 +1,27 @@
+title: PcHelpWare (UltraVNC) Process Network Activity
+id: 5c553a3b-4466-54d2-9662-99be631351c1
+description: Finds network connections by Windows processes associated with PcHelpWare
+  (UltraVNC); review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://sc.uvnc.com/products/pchelpwarev2.html
+- https://uvnc.com/docs/pchelpware/61-pchelpware-introduction.html
+- https://uvnc.com/pchelpware/
+- https://www.geekstogo.com/forum/topic/370258-edge-not-working-other-browsers-do/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \pchelpwareV2.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\uvnc bvba\PCHelpWareV2Server\pchelpwareV2.exe
+  condition: selection_name and selection_path

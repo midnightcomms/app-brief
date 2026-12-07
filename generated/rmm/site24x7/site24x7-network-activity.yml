@@ -1,0 +1,24 @@
+title: Site24x7 Server Monitoring Agent Process Network Activity
+id: c9f651ea-c637-5a44-b853-245a88f7c51b
+description: Finds network connections by Windows processes associated with Site24x7
+  Server Monitoring Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/site24x7/
+- https://support.site24x7.com/portal/en/kb/articles/allow-services-script-files-server-monitoring
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \MonitoringAgent.exe
+    - \MEAgentHelper.exe
+    - \Site24x7WindowsAgentTrayIcon.exe
+  condition: selection

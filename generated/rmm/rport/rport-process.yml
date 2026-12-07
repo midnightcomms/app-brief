@@ -1,0 +1,21 @@
+title: RPort Application Process Presence
+id: daa22a4b-98d1-5ccc-a37e-b5ba9b30822f
+description: Finds Windows processes associated with RPort for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/rport/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \rport.exe
+  condition: selection

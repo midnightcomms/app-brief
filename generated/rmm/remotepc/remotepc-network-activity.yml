@@ -1,0 +1,27 @@
+title: RemotePC Process Network Activity
+id: 89d5c0d0-f3ce-5c0d-a4a0-82177c2190d3
+description: Finds network connections by Windows processes associated with RemotePC;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://login.remotepc.com/faq_firewall
+- https://lolrmm.io/tools/remotepc/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \RemotePCService.exe
+    - \RemotePCDesktop.exe
+    - \RemotePCUI.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\RemotePC\
+  condition: selection_name and selection_path

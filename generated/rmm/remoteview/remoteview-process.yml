@@ -1,0 +1,22 @@
+title: RemoteView Application Process Presence
+id: c7a5c65d-9e1c-582a-af87-beffddbaf482
+description: Finds Windows processes associated with RemoteView for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://files.rsupport.com/jp/remoteview/documents/user-guides/remoteview6.0-enterprise-userguide-jp.pdf
+- https://lolrmm.io/tools/remoteview/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \rvagent.exe
+  condition: selection

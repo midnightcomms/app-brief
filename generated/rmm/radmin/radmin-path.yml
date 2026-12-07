@@ -1,0 +1,26 @@
+title: Radmin Application Path Presence
+id: 6c0a48e4-bd98-5734-9df4-f5237a5d8943
+description: Finds Radmin process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/radmin/
+- https://www.radmin.com/download/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \RServer3.exe
+    - \Radmin.exe
+  selection_path:
+    Image|startswith:
+    - C:\Windows\SysWOW64\rserver30\rserver3.exe
+    - C:\Program Files (x86)\Radmin Viewer 3\Radmin.exe
+  condition: selection_name and selection_path

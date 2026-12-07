@@ -1,0 +1,8 @@
+// Application: pcvisit
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+// Process-attributed network activity; destinations are observations, not vendor IOCs.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("pcvisit_service_client.exe", "pcvisit_client.exe", "host.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\pcvisit Software AG\\pcvisit RemoteHost\\" or InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\pcvisit Software AG\\pcvisit Support\\host.exe")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

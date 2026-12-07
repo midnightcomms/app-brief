@@ -1,0 +1,23 @@
+title: GotoHTTP Process Network Activity
+id: 6489e316-f5de-5974-bddc-509ad309f8cd
+description: Finds network connections by Windows processes associated with GotoHTTP;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://gotohttp.com/goto/help/win.12x
+- https://lolrmm.io/tools/gotohttp/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \GotoHTTP.exe
+    - \GotoHTTP_x64.exe
+  condition: selection

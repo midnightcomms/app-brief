@@ -1,0 +1,28 @@
+title: SysAid Agent Application Process Presence
+id: cc814e93-354c-53ec-9185-6d3386315eb5
+description: Finds Windows processes associated with SysAid Agent for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://documentation.sysaid.com/docs/agent-deployment-guide
+- https://www.advanceduninstaller.com/SysAid-Agent-946692780fe33af130704181fd5d0dce-application.htm
+- https://www.file.net/process/ilias.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SysAidSessionUtilities.exe
+    - \SysAidWorker.exe
+    - \SysAidRCC.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\SysAid\
+  condition: selection_name and selection_path

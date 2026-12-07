@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=JumpCloud%20Agent
+  scope_note: An NVD keyword search returned no exact product CPE during this review. This does not establish that
+    the product has no CVEs; review vendor advisories and later NVD enrichment.
+cves: []
+checked_utc: '2026-12-07T13:38:49Z'
+window_start_utc: '2026-06-07'

@@ -1,0 +1,21 @@
+title: DesktopNow Application Process Presence
+id: 1bb45b2d-3a35-56b6-84fa-c9944e95f361
+description: Finds Windows processes associated with DesktopNow for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/desktopnow/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \desktopnow.exe
+  condition: selection

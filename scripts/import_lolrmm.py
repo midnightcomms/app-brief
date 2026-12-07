@@ -64,6 +64,18 @@ ALIASES = {
     "freshservice": "freshservice-discovery-agent",
     "invgate": "invgate-assets",
     "ninite-pro-ninite-agent": "ninite-agent",
+    "aweray": "sunlogin",
+    "netop": "impero-connect",
+    "isl-light": "isl-online",
+    "goverlan": "goverlan-reach",
+    "jump-cloud": "jumpcloud-agent",
+    "dw-service": "dwservice",
+    "laplink-everywhere": "syspectr",
+    "n-able-remote-access-software": "n-able-take-control",
+    "beanywhere": "n-able-take-control",
+    "addigy": "addigy-agent",
+    "beyondtrust-bomgar": "beyondtrust-remote-support",
+    "landesk": "ivanti-endpoint-manager",
 }
 
 class SourceLinks(HTMLParser):

@@ -1,0 +1,9 @@
+// Application: RemoteCall
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("rcengmgru.exe", "rcuimgru.exe", "rcsemgru.exe", "rstextchatu.exe")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "rtc1.remotecall.io" or RemoteHost endswith ".rtc1.remotecall.io")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

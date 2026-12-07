@@ -1,0 +1,7 @@
+// Application: Site24x7 Server Monitoring Agent
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Site24x7Agent", "Site24x7AgentWatchdog")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

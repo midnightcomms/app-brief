@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=RuDesktop
+  scope_note: No exact product mapping could be confirmed during this review because the NVD API rate-limited the
+    query; this does not establish a zero-CVE count.
+cves: []

@@ -1,0 +1,8 @@
+// Application: AnyViewer
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+// Process-attributed network activity; destinations are observations, not vendor IOCs.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("RCClient.exe", "RCService.exe", "AVCore.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\AnyViewer\\")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

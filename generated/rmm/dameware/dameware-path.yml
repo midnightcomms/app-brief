@@ -1,0 +1,25 @@
+title: SolarWinds Dameware Application Path Presence
+id: 4ce4d4bd-4918-512d-a881-e12307c6a8d9
+description: Finds SolarWinds Dameware process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://documentation.solarwinds.com/en/success_center/dameware/content/install-dameware-client-centralized.htm
+- https://lolrmm.io/tools/dameware/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \DWRCS.EXE
+    - \DWRCST.EXE
+  selection_path:
+    Image|startswith:
+    - C:\Windows\dwrcs
+  condition: selection_name and selection_path

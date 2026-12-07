@@ -1,0 +1,27 @@
+title: Radmin Process Network Activity
+id: b8d56e54-bc6c-54cf-a6ee-f43da4b30749
+description: Finds network connections by Windows processes associated with Radmin;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/radmin/
+- https://www.radmin.com/download/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \RServer3.exe
+    - \Radmin.exe
+  selection_path:
+    Image|startswith:
+    - C:\Windows\SysWOW64\rserver30\rserver3.exe
+    - C:\Program Files (x86)\Radmin Viewer 3\Radmin.exe
+  condition: selection_name and selection_path

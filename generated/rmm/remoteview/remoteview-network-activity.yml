@@ -1,0 +1,22 @@
+title: RemoteView Process Network Activity
+id: ffb5b11d-e5e0-53e8-a642-9a35704dfbeb
+description: Finds network connections by Windows processes associated with RemoteView;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://files.rsupport.com/jp/remoteview/documents/user-guides/remoteview6.0-enterprise-userguide-jp.pdf
+- https://lolrmm.io/tools/remoteview/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \rvagent.exe
+  condition: selection

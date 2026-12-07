@@ -1,0 +1,22 @@
+title: Matrix42 FastViewer macOS Process Presence
+id: 7c7d4953-44f2-5520-9990-9fdb7a090bfa
+description: Finds macOS processes associated with Matrix42 FastViewer; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.matrix42.com/1070257_matrix42-apps/3486787_matrix42-fastviewer
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /FastClient
+    - /FastMaster
+  condition: selection

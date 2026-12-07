@@ -1,0 +1,26 @@
+title: RemotePC Application Path Presence
+id: 7e673d68-f759-56d2-a79c-5259bd63e007
+description: Finds RemotePC process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://login.remotepc.com/faq_firewall
+- https://lolrmm.io/tools/remotepc/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \RemotePCService.exe
+    - \RemotePCDesktop.exe
+    - \RemotePCUI.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\RemotePC\
+  condition: selection_name and selection_path

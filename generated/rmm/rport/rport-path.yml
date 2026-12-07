@@ -1,0 +1,23 @@
+title: RPort Application Path Presence
+id: 29dd3368-cb36-5f22-864e-693c712f54bb
+description: Finds RPort process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/rport/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \rport.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\rport\
+  condition: selection_name and selection_path

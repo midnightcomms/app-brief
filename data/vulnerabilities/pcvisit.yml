@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=pcvisit
+  scope_note: No exact product CPE was established for current pcvisit Remote-Host. CVE-2026-0539 is a product-scoped
+    historical advisory published before this six-month window and is documented separately below.
+cves: []

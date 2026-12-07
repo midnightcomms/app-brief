@@ -1,0 +1,21 @@
+title: TurboMeeting macOS Process Presence
+id: 6e629e36-bbb7-556f-89b2-fac7de11cc23
+description: Finds macOS processes associated with TurboMeeting; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.rhubcom.com/user_reference/RHUBUserManual.pdf#page=13
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /MACStarter
+  condition: selection

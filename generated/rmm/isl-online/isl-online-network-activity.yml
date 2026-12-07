@@ -1,0 +1,27 @@
+title: ISL Online Process Network Activity
+id: 9ceaf6f2-aa54-5216-81b3-178cf474978e
+description: Finds network connections by Windows processes associated with ISL Online;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://help.islonline.com/165928
+- https://help.islonline.com/23023/188898
+- https://lolrmm.io/tools/isl-online/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ISLAlwaysOnService.exe
+    - \ISLAlwaysOn.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\ISL Online\ISL AlwaysOn
+  condition: selection_name and selection_path

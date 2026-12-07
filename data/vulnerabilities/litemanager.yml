@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=LiteManager
+  scope_note: NVD has the exact historical CPE `cpe:2.3:a:litemanager:litemanager:4.5.0:*:*:*:*:*:*:*` and an older
+    2019 weak-permissions CVE for that version. A current-release product CPE and reliable six-month product-wide
+    CVE count were not established; the 2019 CVE is outside this window.
+  historical_only: true
+cves: []
+checked_utc: '2026-12-07T13:37:37Z'
+window_start_utc: '2026-06-07'

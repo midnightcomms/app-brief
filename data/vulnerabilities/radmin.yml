@@ -1,0 +1,7 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Radmin
+  scope_note: The reviewed NVD keyword query returned no exact Radmin product record; the absence of a mapping is
+    not a zero-vulnerability finding.
+cves: []

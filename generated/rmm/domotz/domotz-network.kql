@@ -1,0 +1,9 @@
+// Application: Domotz
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("domotz.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\Domotz\\")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "api-us-east-1-cell-1.domotz.com" or RemoteHost endswith ".api-us-east-1-cell-1.domotz.com") or (RemoteHost =~ "api-eu-west-1-cell-1.domotz.com" or RemoteHost endswith ".api-eu-west-1-cell-1.domotz.com") or (RemoteHost =~ "messaging-us-east-1-cell-1.domotz.com" or RemoteHost endswith ".messaging-us-east-1-cell-1.domotz.com") or (RemoteHost =~ "messaging-eu-west-1-cell-1.domotz.com" or RemoteHost endswith ".messaging-eu-west-1-cell-1.domotz.com")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

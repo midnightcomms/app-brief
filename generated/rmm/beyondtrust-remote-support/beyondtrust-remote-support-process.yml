@@ -1,0 +1,23 @@
+title: BeyondTrust Remote Support Application Process Presence
+id: c14b6b2b-5aa3-59cf-881e-f4955b90d7d7
+description: Finds Windows processes associated with BeyondTrust Remote Support for
+  application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.beyondtrust.com/rs/docs/deploy-jump-clients
+- https://docs.beyondtrust.com/rs/v26.1/docs/on-prem-network
+- https://lolrmm.io/tools/beyondtrust-bomgar/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \sra-scc.exe
+  condition: selection

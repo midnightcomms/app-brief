@@ -1,0 +1,28 @@
+title: SysAid Agent Process Network Activity
+id: 756469d7-1ad7-5cfd-8881-27dd84c80d22
+description: Finds network connections by Windows processes associated with SysAid
+  Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://documentation.sysaid.com/docs/agent-deployment-guide
+- https://www.advanceduninstaller.com/SysAid-Agent-946692780fe33af130704181fd5d0dce-application.htm
+- https://www.file.net/process/ilias.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SysAidSessionUtilities.exe
+    - \SysAidWorker.exe
+    - \SysAidRCC.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\SysAid\
+  condition: selection_name and selection_path

@@ -1,0 +1,25 @@
+title: Naverisk Application Path Presence
+id: 259eaa39-d62e-5de8-9ef2-d249bdeac272
+description: Finds Naverisk process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://kb.naverisk.com/en/articles/2820069-windows-agents
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \NAS.exe
+    - \ServiceMonitor.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Naverisk\Agent\NAS.exe
+    - C:\Program Files (x86)\Naverisk\Agent\ServiceMonitor.exe
+  condition: selection_name and selection_path

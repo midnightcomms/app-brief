@@ -1,0 +1,29 @@
+title: baramundi Management Suite Process Network Activity
+id: b2d5dc07-57a5-5942-9bd8-c2ac95178218
+description: Finds network connections by Windows processes associated with baramundi
+  Management Suite; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://cms.baramundi.com/fileadmin/Produkt/01_Management_Suite/Release_Notes/ReleaseNotes_2026R2.pdf#page=11
+- https://lolrmm.io/tools/baramundi-management-suite/
+- https://www.advanceduninstaller.com/baramundi-Management-Agent-ec2b584aa5aeef06aac4c28a4b5d6259-application.htm
+- https://www.baramundi.com/en/facts
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \bma.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\baramundi\BMA\
+    - C:\Program Files\bsag\bma\bma.exe
+    - C:\Program Files (x86)\bsag\bma\
+  condition: selection_name and selection_path

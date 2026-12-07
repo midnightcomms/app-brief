@@ -1,0 +1,28 @@
+title: N-able Take Control Process Network Activity
+id: 0dd469db-2c70-56ae-b494-9a7be9f22a27
+description: Finds network connections by Windows processes associated with N-able
+  Take Control; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://documentation.n-able.com/N-central/userguide/Content/AVDefender/AVDefender_GlobalExclusions.htm
+- https://documentation.n-able.com/remote-management/userguide/Content/take-control/take-control-comms-agent-12-0.htm
+- https://lolrmm.io/tools/beanywhere/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \BASupSrvc.exe
+    - \BASupSrvcUpdater.exe
+    - \BASupSrvcCnfg.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\BeAnywhere Support Express\GetSupportService_N-Central
+  condition: selection_name and selection_path

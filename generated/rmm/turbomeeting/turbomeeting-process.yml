@@ -1,0 +1,24 @@
+title: TurboMeeting Application Process Presence
+id: 2e9df6eb-782e-57d8-8529-b02d4b2e4359
+description: Finds Windows processes associated with TurboMeeting for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.advanceduninstaller.com/TurboSupport-da5ef645ff61a1539c4e287d1255847d-application.htm
+- https://www.rhubcom.com/
+- https://www.rhubcom.com/user_reference/RHUBUserManual.pdf#page=13
+- https://www.rhubcom.com/v5/integration.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \TurboMeeting.exe
+  condition: selection

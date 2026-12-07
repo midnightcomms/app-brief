@@ -1,0 +1,26 @@
+title: RemoteCall Process Network Activity
+id: cffa47de-6e96-5470-a789-241010745c5c
+description: Finds network connections by Windows processes associated with RemoteCall;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://files.rsupport.com/en/remotecall/documents/user-guides/RemoteCall-Agent-Quick-Guide-en.pdf
+- https://help.remotecall.com/hc/en-us/articles/360005128814--RemoteCall-Server-List-For-Firewall
+- https://help.remotecall.com/hc/en-us/articles/360005189533-Connection-Stops-On-Step-6-6-How-Can-I-Fix-This
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \rcengmgru.exe
+    - \rcuimgru.exe
+    - \rcsemgru.exe
+    - \rstextchatu.exe
+  condition: selection

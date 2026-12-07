@@ -1,0 +1,8 @@
+// Application: Matrix42 FastViewer
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+// Process-attributed network activity; destinations are observations, not vendor IOCs.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("FastRemoteService.exe", "FastTray.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\fastviewer Remoted Service\\" or InitiatingProcessFolderPath startswith "C:\\Program Files\\fastviewer Remote-Service\\" or InitiatingProcessFolderPath startswith "C:\\Program Files\\fastviewer Remote Service\\")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

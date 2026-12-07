@@ -1,0 +1,27 @@
+title: Impero Connect Process Network Activity
+id: a8f9eaf5-b05f-571e-a5df-2139966be7eb
+description: Finds network connections by Windows processes associated with Impero
+  Connect; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://support.netop.com/support/solutions/articles/205000041634-network-whitelisting
+- https://support.netop.com/support/solutions/articles/205000041752-applying-a-new-license-to-an-existing-installation
+- https://www.imperosoftware.com/wp-content/uploads/2022/07/ImperoConnectAdministratorsGuide_EN.pdf
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \NHOSTSVC.EXE
+    - \NHSTW32.EXE
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Impero\Impero Connect\Host
+  condition: selection_name and selection_path

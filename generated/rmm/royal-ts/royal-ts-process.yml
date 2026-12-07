@@ -1,0 +1,21 @@
+title: Royal TS / Royal TSX Application Process Presence
+id: df5f4dcb-5135-5a50-99cd-46972e281682
+description: Finds Windows processes associated with Royal TS / Royal TSX for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/royal-ts/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \royalts.exe
+  condition: selection

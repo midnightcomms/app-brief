@@ -1,0 +1,26 @@
+title: Sunlogin / AweSun Process Network Activity
+id: f8b76864-1f07-5dab-a396-37ceaeaead51
+description: Finds network connections by Windows processes associated with Sunlogin
+  / AweSun; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://github.com/redcanaryco/surveyor/blob/master/definitions/remote-admin.json
+- https://lolrmm.io/tools/aweray/
+- https://lolrmm.io/tools/sunlogin/
+- https://sunlogin.oray.com/news/38519.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \OrayRemoteShell.exe
+    - \OrayRemoteService.exe
+    - \AweSun.exe
+  condition: selection

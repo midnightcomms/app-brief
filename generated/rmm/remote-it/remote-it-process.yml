@@ -1,0 +1,23 @@
+title: Remote.It Application Process Presence
+id: f7533dd0-d245-5094-aa55-857e127452ec
+description: Finds Windows processes associated with Remote.It for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.remote.it/software/cli/overview
+- https://docs.remote.it/software/device-package/usage
+- https://lolrmm.io/tools/remoteit/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \remoteit.exe
+  condition: selection

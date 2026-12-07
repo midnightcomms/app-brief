@@ -1,0 +1,26 @@
+title: Laplink Gold Application Path Presence
+id: 33d0e8ac-1d6a-5f2d-bd94-2a1fb3ae39f2
+description: Finds Laplink Gold process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://go.laplink.com/product/laplink-gold
+- https://help.laplink.com/laplink-program-laplink-gold-pcmover-pcsync-etc.-will-not-launch.-error-program-has-stopped-working
+- https://lolrmm.io/tools/laplink-gold/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Laplink.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Laplink\Laplink Gold\Laplink.exe
+    - C:\Program Files (x86)\Laplink\Laplink Gold\Laplink.exe
+  condition: selection_name and selection_path

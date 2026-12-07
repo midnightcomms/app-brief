@@ -1,0 +1,31 @@
+title: Matrix42 FastViewer Process Network Activity
+id: 632be118-5b8b-567f-adb1-9ae01a59e083
+description: Finds network connections by Windows processes associated with Matrix42
+  FastViewer; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.matrix42.com/1070257_matrix42-apps/3486787_matrix42-fastviewer
+- https://docs.matrix42.com/en_US/1048016_fastviewer/3687970_fastviewer-infrastructure-updates
+- https://docs.matrix42.com/en_US/3933255_version-3340020-win
+- https://lolrmm.io/tools/fastviewer/
+- https://www.processchecker.com/file/FastRemoteService.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \FastRemoteService.exe
+    - \FastTray.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\fastviewer Remoted Service\
+    - C:\Program Files\fastviewer Remote-Service\
+    - C:\Program Files\fastviewer Remote Service\
+  condition: selection_name and selection_path

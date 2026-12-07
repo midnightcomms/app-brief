@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=PCHelpWareV2
+  scope_note: No exact current PCHelpWareV2 CPE mapping could be confirmed because the NVD API was unavailable during
+    review. Two V2 1.0.0.5 CVEs were published in March 2026, outside this six-month window; they are not zero-day
+    or current-release claims.
+cves: []

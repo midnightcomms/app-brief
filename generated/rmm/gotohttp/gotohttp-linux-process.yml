@@ -1,0 +1,22 @@
+title: GotoHTTP Linux Process Presence
+id: d1006984-f030-53ee-b59b-a667b5e6b1e4
+description: Finds Linux processes associated with GotoHTTP; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://pay.gotohttp.com/goto/help/linux.12x
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /gotohttp
+    - /gotohttp_cli
+  condition: selection

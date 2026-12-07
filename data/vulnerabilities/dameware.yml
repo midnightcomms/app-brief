@@ -1,0 +1,36 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Dameware
+  historical_only: true
+  scope_note: NVD has version-specific `solarwinds:dameware_mini_remote_control` CPEs for older releases. A current
+    2026.3 client-agent CPE was not established, so the product-specific publisher advisories below are the minimum
+    observed list, not a complete CPE count.
+cves:
+- id: CVE-2026-28327
+  published_utc: '2026-11-03'
+  summary: DLL hijacking during installation; local access and administrator rights required; fixed in 2026.3.1.
+  score: 8.2
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://www.solarwinds.com/trust-center/security-advisories/cve-2026-28327
+  scope_note: SolarWinds confirms Dameware 2026.3 and earlier, fixed in 2026.3.1.
+- id: CVE-2026-28335
+  published_utc: '2026-11-03'
+  summary: Authenticated buffer overflow may allow remote code execution; fixed in 2026.3.1.
+  score: 8.4
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://documentation.solarwinds.com/en/success_center/dameware/content/release_notes/dameware_2026-3-1_release_notes.htm
+  scope_note: SolarWinds lists this as a Dameware product CVE in the 2026.3.1 release notes.
+- id: CVE-2026-28336
+  published_utc: '2026-11-03'
+  summary: Authenticated command injection may compromise the remotely controlled host; fixed in 2026.3.1.
+  score: 9.9
+  score_version: '3.1'
+  severity: Critical
+  evidence_url: https://www.solarwinds.com/trust-center/security-advisories/cve-2026-28336
+  scope_note: SolarWinds confirms Dameware 2026.3 and earlier, fixed in 2026.3.1.
+checked_utc: '2026-12-07T13:44:48Z'
+window_start_utc: '2026-06-07'
+cve_basis: vendor-advisory

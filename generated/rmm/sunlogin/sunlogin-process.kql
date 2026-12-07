@@ -1,0 +1,7 @@
+// Application: Sunlogin / AweSun
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("OrayRemoteShell.exe", "OrayRemoteService.exe", "AweSun.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

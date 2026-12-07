@@ -1,0 +1,21 @@
+title: DesktopNow Process Network Activity
+id: dcdfd290-7860-5f0a-9e01-5478e0953377
+description: Finds network connections by Windows processes associated with DesktopNow;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/desktopnow/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \desktopnow.exe
+  condition: selection

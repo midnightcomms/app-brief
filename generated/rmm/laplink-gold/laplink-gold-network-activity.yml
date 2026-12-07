@@ -1,0 +1,27 @@
+title: Laplink Gold Process Network Activity
+id: eeadf56e-bfd6-58a2-aa3a-c20f408c9a5a
+description: Finds network connections by Windows processes associated with Laplink
+  Gold; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://go.laplink.com/product/laplink-gold
+- https://help.laplink.com/laplink-program-laplink-gold-pcmover-pcsync-etc.-will-not-launch.-error-program-has-stopped-working
+- https://lolrmm.io/tools/laplink-gold/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Laplink.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Laplink\Laplink Gold\Laplink.exe
+    - C:\Program Files (x86)\Laplink\Laplink Gold\Laplink.exe
+  condition: selection_name and selection_path

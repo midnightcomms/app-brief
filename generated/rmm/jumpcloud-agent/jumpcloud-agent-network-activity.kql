@@ -1,0 +1,8 @@
+// Application: JumpCloud Agent
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+// Process-attributed network activity; destinations are observations, not vendor IOCs.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("jumpcloud-agent.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\JumpCloud\\jumpcloud-agent.exe")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

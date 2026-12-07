@@ -1,0 +1,21 @@
+title: Panorama9 Linux Process Presence
+id: 86a1c484-6691-5e6c-afe3-7c74eb1afa6e
+description: Finds Linux processes associated with Panorama9; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://support.panorama9.com/en/articles/1859600-does-the-p9-agent-run-as-a-service-daemon
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /p9-agent
+  condition: selection

@@ -1,0 +1,27 @@
+title: Supremo Process Network Activity
+id: bf703377-90df-5ced-aa3f-ef57bed74e4d
+description: Finds network connections by Windows processes associated with Supremo;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://www.supremocontrol.com/
+- https://www.supremocontrol.com/support/tutorials/how-to-run-supremo-multiple-instances-terminal-server/
+- https://www.supremocontrol.com/support/tutorials/how-to-use-supremo-on-cloned-machines/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Supremo.exe
+    - \SupremoService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Supremo\
+  condition: selection_name and selection_path

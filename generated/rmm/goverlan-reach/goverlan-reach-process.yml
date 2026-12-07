@@ -1,0 +1,23 @@
+title: EV Reach (formerly Goverlan Reach) Application Process Presence
+id: d2974e98-286d-587b-811c-821f6d66db5e
+description: Finds Windows processes associated with EV Reach (formerly Goverlan Reach)
+  for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://gls.goverlan.com/
+- https://lolrmm.io/tools/goverlan/
+- https://www.goverlan.com/reach/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \GoverlanReachClient.exe
+  condition: selection

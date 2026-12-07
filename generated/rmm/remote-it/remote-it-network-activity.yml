@@ -1,0 +1,23 @@
+title: Remote.It Process Network Activity
+id: 5c5f6577-2628-5e73-a4b7-aeb5a561950e
+description: Finds network connections by Windows processes associated with Remote.It;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://docs.remote.it/software/cli/overview
+- https://docs.remote.it/software/device-package/usage
+- https://lolrmm.io/tools/remoteit/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \remoteit.exe
+  condition: selection

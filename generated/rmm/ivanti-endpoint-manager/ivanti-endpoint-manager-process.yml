@@ -1,0 +1,28 @@
+title: Ivanti Endpoint Manager (LANDesk) Application Process Presence
+id: ee6258f9-57cd-5401-8353-a5046c862698
+description: Finds Windows processes associated with Ivanti Endpoint Manager (LANDesk)
+  for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://help.ivanti.com/ld/help/en_US/LDMS/10.0/Windows/inv-c-invscan-overview.htm
+- https://help.ivanti.com/ld/help/en_US/LDMS/10.0/Windows/swd-r-custom-scripts.htm
+- https://lolrmm.io/tools/landesk/
+- https://www.file.net/process/issuser.exe.html
+- https://www.ivanti.com/products/endpoint-manager
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \sdclient.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\LANDesk\LDClient\sdclient.exe
+  condition: selection_name and selection_path

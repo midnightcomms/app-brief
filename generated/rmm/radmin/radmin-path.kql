@@ -1,0 +1,7 @@
+// Application: Radmin
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("RServer3.exe", "Radmin.exe") and (FolderPath startswith "C:\\Windows\\SysWOW64\\rserver30\\rserver3.exe" or FolderPath startswith "C:\\Program Files (x86)\\Radmin Viewer 3\\Radmin.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

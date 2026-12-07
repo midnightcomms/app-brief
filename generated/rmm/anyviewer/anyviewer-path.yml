@@ -1,0 +1,28 @@
+title: AnyViewer Application Path Presence
+id: 07211bef-b56e-5961-8b48-6882f74f96f3
+description: Finds AnyViewer process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://lolrmm.io/tools/anyviewer/
+- https://mn-media.de/userfiles/downloads/Anleitung%20Fernwartung%20mit%20AnyViewer.pdf
+- https://www.anyviewer.com/help/install-and-uninstall.html
+- https://www.manageengine.com/products/desktop-central/software-installation/silent_install_AnyViewer-%285.7.0%29.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \RCClient.exe
+    - \RCService.exe
+    - \AVCore.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\AnyViewer\
+  condition: selection_name and selection_path

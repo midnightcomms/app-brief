@@ -1,0 +1,7 @@
+// Application: AnyViewer
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("RCClient.exe", "RCService.exe", "AVCore.exe") and (FolderPath startswith "C:\\Program Files (x86)\\AnyViewer\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

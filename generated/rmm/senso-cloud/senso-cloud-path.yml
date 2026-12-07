@@ -1,0 +1,27 @@
+title: Senso.cloud Application Path Presence
+id: 2c341b0a-48d7-55e8-92c2-0c4ce169d92a
+description: Finds Senso.cloud process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-07'
+references:
+- https://support.senso.cloud/support/solutions/articles/79000116285-antivirus-configuration
+- https://support.senso.cloud/support/solutions/articles/79000139198-2-0-anti-virus-configuration
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Senso.Cloud.Client.exe
+    - \Senso.Cloud.WindowsService.exe
+    - \Senso.Client.Updater.exe
+    - \Senso.Cloud.Launcher.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Renato Software\Senso.Cloud.Client\
+  condition: selection_name and selection_path
