@@ -389,13 +389,26 @@ class CardParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.cards = []
+        self.category_graphic = []
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if tag == 'a' and 'card' in values.get('class', '').split():
             self.cards.append(values)
+        if tag == 'div' and 'category-graphic__item' in values.get('class', '').split():
+            self.category_graphic.append(values)
 parsed = CardParser()
 parsed.feed(index)
 cards = parsed.cards
+from collections import Counter
+completed_by_category = Counter(card['data-category'] for card in cards
+                                if card['data-status'] == 'completed')
+graphic_counts = {row['data-category']: int(row['data-count'])
+                  for row in parsed.category_graphic}
+assert 'Completed cards by category' in index
+assert len(graphic_counts) == len(parsed.category_graphic)
+assert graphic_counts == completed_by_category
+assert sum(graphic_counts.values()) == len(manifest['applications']) - sum(
+    len(group['members']) - 1 for group in manifest['brief_groups'])
 card_identities = [(card['data-title'].casefold(), card['data-vendor'].casefold()) for card in cards]
 assert len(card_identities) == len(set(card_identities)), 'duplicate application card identity'
 for title in ('ChatGPT', 'Claude'):

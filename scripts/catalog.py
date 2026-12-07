@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import uuid
+from collections import Counter
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -1737,7 +1738,36 @@ def build() -> None:
         write_bundle(bundle_dir / f"{key}-all.zip", {name: content for name, content in all_downloads.items() if name.endswith(suffix)})
     kql_count = sum(name.endswith(".kql") for name in all_downloads)
     completed_card_count = len(found) - sum(len(group["members"]) - 1 for group in brief_groups)
+    completed_by_category = Counter(meta["category"] for meta, _ in found
+                                    if meta["slug"] not in grouped_brief_slugs)
+    completed_by_category.update(group["category"] for group in brief_groups)
+    if sum(completed_by_category.values()) != completed_card_count:
+        raise ValueError("completed-card category graphic does not match homepage cards")
+    largest_category = max(completed_by_category.values())
+    category_labels = {"ai-tools": "AI tools", "rmm": "RMM", "vpn": "VPN"}
+    category_rows = []
+    for category, count in sorted(completed_by_category.items(), key=lambda item: (-item[1], item[0])):
+        label = category_labels.get(category, category.replace("-", " ").title())
+        category_rows.append(
+            f'<div class="category-graphic__item" role="listitem" '
+            f'data-category="{html.escape(category, quote=True)}" data-count="{count}">'
+            f'<span class="category-graphic__label">{html.escape(label)}</span>'
+            f'<progress class="category-graphic__track" value="{count}" max="{largest_category}" '
+            f'aria-hidden="true">{count}</progress>'
+            f'<strong class="category-graphic__count">{count}</strong></div>')
+    category_graphic = (
+        '<figure class="category-graphic" aria-labelledby="category-graphic-title">'
+        '<div class="category-graphic__header"><div>'
+        '<p class="eyebrow">CATALOG BREAKDOWN</p>'
+        '<h2 id="category-graphic-title">Completed cards by category</h2></div>'
+        f'<p class="category-graphic__summary"><strong>{completed_card_count}</strong>'
+        f'<span>completed cards<br>{len(completed_by_category)} categories</span></p></div>'
+        f'<div class="category-graphic__grid" role="list">{"".join(category_rows)}</div>'
+        '<figcaption class="category-graphic__caption">Each bar is scaled to the largest category. '
+        'Product families count once; in-progress chart entries are excluded.</figcaption></figure>')
     home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1 aria-label="Hunt team .5%">Hunt team <img class="milk-carton" src="assets/milk-carton.webp" alt=""></h1><p>Research-backed briefs and detection hunts.</p></section>{agent_instructions()}<section class="catalog-downloads"><h2>Download detection templates</h2><p>Validated templates for the full catalog, grouped by application in each archive.</p>{bundle_actions(all_downloads, "")}</section><section class="controls"><div class="search-control"><label for="search">Search applications</label><div class="search-shell"><input id="search" type="search" placeholder="Try ChatGPT, remote access, or a domain" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"><div id="suggestions" class="suggestions" role="listbox" hidden></div></div><p class="field-hint">Suggestions appear as you type. Use arrow keys and Enter to open a brief.</p></div><div class="filter-control"><label for="category">Category</label><select id="category"><option value="">All categories</option>{options}</select></div><div class="intel-filter"><label for="intel-only">Threat intelligence</label><label class="intel-toggle" for="intel-only"><input id="intel-only" type="checkbox"><span>Findings only</span></label><p class="field-hint">{intel_count} briefs with linked research from the past six months.</p></div></section><p id="count" class="result-count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><nav id="pagination" class="pagination" aria-label="Application pages"></nav><p class="footnote">{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation. <a href="https://github.com/midnightcomms/app-brief/blob/main/docs/selection-methodology.md">Selection methodology</a></p>'
+    home = home.replace('<p id="count" class="result-count" role="status"></p>',
+                        category_graphic + '<p id="count" class="result-count" role="status"></p>', 1)
     home = home.replace('Research-backed briefs and detection hunts.',
                         f'{completed_card_count} completed cards ({len(found)} briefs) · {kql_count} KQL.')
     home = home.replace('placeholder="Try ChatGPT, remote access, or a domain"', 'placeholder="Search apps, vendors, domains"')
