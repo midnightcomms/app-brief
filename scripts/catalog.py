@@ -44,6 +44,25 @@ FILE = re.compile(r"^[A-Za-z0-9._+-](?:[A-Za-z0-9._+ -]*[A-Za-z0-9._+-])?\.exe$"
 QUERY_COMMENT_CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f\u2028\u2029]")
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")
 BUNDLE_TYPES = (("KQL", ".kql", "kql"), ("LogScale", ".logscale", "logscale"), ("Sigma", ".yml", "sigma"))
+CARD_UPDATED = re.compile(r'\bdata-updated="([^"]+)"')
+
+
+def latest_card_update(cards: list[str]) -> str:
+    """Return the newest review timestamp from the cards actually shown on the home page."""
+    updates = []
+    for card in cards:
+        match = CARD_UPDATED.search(card)
+        if not match or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", match.group(1)):
+            raise ValueError("homepage card needs an exact UTC data-updated timestamp")
+        timestamp = match.group(1)
+        try:
+            datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise ValueError("homepage card has an invalid UTC data-updated timestamp") from exc
+        updates.append(timestamp)
+    if not updates:
+        raise ValueError("homepage has no cards to date")
+    return max(updates)
 
 
 def read_markdown(path: Path) -> tuple[dict, str]:
@@ -1836,7 +1855,14 @@ def build() -> None:
         write_bundle(bundle_dir / f"{key}-all.zip", {name: content for name, content in all_downloads.items() if name.endswith(suffix)})
     kql_count = sum(name.endswith(".kql") for name in all_downloads)
     completed_card_count = len(found) - sum(len(group["members"]) - 1 for group in brief_groups)
+    last_card_updated = latest_card_update(cards)
     home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1 aria-label="Hunt team .5%">Hunt team <img class="milk-carton" src="assets/milk-carton.webp" alt=""></h1><p>Research-backed briefs and detection hunts.</p></section>{agent_instructions()}<section class="catalog-downloads"><h2>Download detection templates</h2><p>Validated templates for the full catalog, grouped by application in each archive.</p>{bundle_actions(all_downloads, "")}</section><section class="controls"><div class="search-control"><label for="search">Search applications</label><div class="search-shell"><input id="search" type="search" placeholder="Try ChatGPT, remote access, or a domain" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"><div id="suggestions" class="suggestions" role="listbox" hidden></div></div><p class="field-hint">Suggestions appear as you type. Use arrow keys and Enter to open a brief.</p></div><div class="filter-control"><label for="category">Category</label><select id="category"><option value="">All categories</option>{options}</select></div><div class="intel-filter"><label for="intel-only">Threat intelligence</label><label class="intel-toggle" for="intel-only"><input id="intel-only" type="checkbox"><span>Findings only</span></label><p class="field-hint">{intel_count} briefs with linked research from the past six months.</p></div></section><p id="count" class="result-count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><nav id="pagination" class="pagination" aria-label="Application pages"></nav><p class="footnote">{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation. <a href="https://github.com/midnightcomms/app-brief/blob/main/docs/selection-methodology.md">Selection methodology</a></p>'
+    home = home.replace(
+        '<p>Research-backed briefs and detection hunts.</p></section>',
+        f'<p class="hero-summary">Research-backed briefs and detection hunts.</p>'
+        f'<p class="catalog-updated">Catalog last updated '
+        f'<time id="catalog-last-updated" datetime="{last_card_updated}">{last_card_updated} UTC</time>'
+        '</p></section>')
     home = home.replace('Research-backed briefs and detection hunts.',
                         f'{completed_card_count} completed cards ({len(found)} briefs) · {kql_count} KQL.')
     home = home.replace('placeholder="Try ChatGPT, remote access, or a domain"', 'placeholder="Search apps, vendors, domains"')
@@ -1853,6 +1879,7 @@ def build() -> None:
     desktop_sources = {name: json.loads((ROOT / "data" / "rankings" / f"{name}.json").read_text(encoding="utf-8"))
                        for name in ("windows", "macos", "linux")}
     manifest = {"schema_version": 3, "generated_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+                "last_card_updated_utc": last_card_updated,
                 "schema_provenance": "schema-provenance.json", "applications": agent_entries,
                 "rmm_source": {key: lolrmm_source[key] for key in ("source", "source_url", "source_license", "source_sha256", "reviewed_utc", "source_rmm_record_count")},
                 "rmm_candidates": rmm_entries,

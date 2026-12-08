@@ -401,13 +401,19 @@ class CardParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.cards = []
+        self.last_card_update = None
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if tag == 'a' and 'card' in values.get('class', '').split():
             self.cards.append(values)
+        if tag == 'time' and values.get('id') == 'catalog-last-updated':
+            self.last_card_update = values.get('datetime')
 parsed = CardParser()
 parsed.feed(index)
 cards = parsed.cards
+assert parsed.last_card_update == max(card['data-updated'] for card in cards)
+assert f'{parsed.last_card_update} UTC</time>' in index
+assert manifest['last_card_updated_utc'] == parsed.last_card_update
 for title, category in (('ScreenConnect', 'rmm'), ('Splashtop', 'rmm'),
                         ('chiaki-ng', 'gaming'), ('Moonlight', 'gaming'),
                         ('Sunshine', 'gaming'), ('Deskflow', 'utilities')):

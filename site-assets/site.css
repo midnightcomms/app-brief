@@ -31,7 +31,8 @@ main { max-width: 1160px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
 .hero h1 { display: flex; align-items: center; gap: .16em; font-size: clamp(2rem, 5vw, 4.5rem); margin: .4rem 0 .8rem; white-space: nowrap; }
 .hero .milk-carton { display: block; flex: none; width: auto; height: clamp(4rem, 7vw, 6rem); }
 .profile-title { font-size: clamp(2.2rem, 4.5vw, 3.7rem); margin: .3rem 0 .35rem; }
-.hero p:last-child { color: var(--muted); font-size: clamp(.78rem, 2.1vw, 1.08rem); white-space: nowrap; }
+.hero .hero-summary { color: var(--muted); font-size: clamp(.78rem, 2.1vw, 1.08rem); white-space: nowrap; }
+.hero .catalog-updated { margin: .65rem 0 0; color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
 .agent-note { margin: -1rem 0 2rem; padding: 1.15rem 1.45rem; border: 1px solid #c9d0c2; border-left: 4px solid var(--olive); border-radius: .85rem; background: linear-gradient(120deg, #f1f3eb, #e8ebe3); box-shadow: 0 4px 16px #25313a09; }
 .agent-note h2 { margin: 0 0 .65rem; color: #3f5945; font: 750 .93rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: -.01em; }
 .agent-note pre { margin: 0; color: #35463d; font: .79rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
