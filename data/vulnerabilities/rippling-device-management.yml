@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Rippling%20Device%20Management
+  scope_note: The NVD CPE API was inaccessible during this review. No exact agent CPE or product-specific six-month CVE count was verified.
+cves: []
+checked_utc: '2026-12-08T22:11:37Z'
+window_start_utc: '2026-06-08'

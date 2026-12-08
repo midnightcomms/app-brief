@@ -1,0 +1,25 @@
+title: FileWave Client Process Network Activity
+id: a9e057d5-a700-5fe3-90ee-34fe9638e44a
+description: Finds network connections by Windows processes associated with FileWave
+  Client; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://kb.filewave.com/books/filewave-client/page/executing-a-client-side-script-based-verification
+- https://kb.filewave.com/books/filewave-client/page/filewave-client-status-check-how-to-ask-the-client-what-it-is-doing-on-macos-and-windows
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \fwcld.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\FileWave\client\fwcld.exe
+  condition: selection_name and selection_path

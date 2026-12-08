@@ -1,0 +1,7 @@
+// Application: Kickidler 1.0
+// Category: employee-monitoring
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("grabber.exe") and (FolderPath startswith "C:\\Program Files\\TeleLinkSoftHelper\\bin\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

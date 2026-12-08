@@ -1,0 +1,24 @@
+title: FileWave Client Application Path Presence
+id: fe9f4c4c-8530-5dbb-b533-3b40b1582c7d
+description: Finds FileWave Client process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://kb.filewave.com/books/filewave-client/page/executing-a-client-side-script-based-verification
+- https://kb.filewave.com/books/filewave-client/page/filewave-client-status-check-how-to-ask-the-client-what-it-is-doing-on-macos-and-windows
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \fwcld.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\FileWave\client\fwcld.exe
+  condition: selection_name and selection_path

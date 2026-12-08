@@ -1,0 +1,25 @@
+title: LogMeIn Pro Application Path Presence
+id: 79e78b4e-d376-5d72-88a5-c5d09f1fe15f
+description: Finds LogMeIn Pro process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://lmi-documentation-origin.azurewebsites.net/webhelp/EN/Pro/LogMeIn/c_lmi_firewalls.html
+- https://www.logmein.com/products/pro
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \LogMeIn.exe
+    - \LogMeInSystray.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\LogMeIn\
+  condition: selection_name and selection_path

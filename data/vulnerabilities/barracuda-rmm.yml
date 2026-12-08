@@ -1,0 +1,11 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:barracuda:rmm:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Barracuda%20RMM
+  scope_note: NVD lists a versioned Barracuda RMM CPE; its CVE virtual-match query returns four December
+    2025 Service Center advisories, outside this six-month window. They do not imply Device Manager
+    impact.
+cves: []
+checked_utc: '2026-12-08T22:02:19Z'
+window_start_utc: '2026-06-08'

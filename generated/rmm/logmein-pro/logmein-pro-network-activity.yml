@@ -1,0 +1,23 @@
+title: LogMeIn Pro Process Network Activity
+id: b319b1bf-7795-5a75-9818-455af04232e7
+description: Finds network connections by Windows processes associated with LogMeIn
+  Pro; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://lmi-documentation-origin.azurewebsites.net/webhelp/EN/Pro/LogMeIn/c_lmi_firewalls.html
+- https://www.logmein.com/products/pro
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \LogMeIn.exe
+    - \LogMeInSystray.exe
+  condition: selection

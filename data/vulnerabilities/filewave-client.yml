@@ -1,0 +1,11 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:filewave:filewave:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=FileWave
+  scope_note: FileWave suite CPE; CVE impact must be checked against the affected server, client, or other component.
+cves: []
+count_status: unknown
+count_note: The exact version NVD CVE query returned older entries, but the six-month product-family virtual-match query returned HTTP 404; a complete CPE-associated count was not established.
+checked_utc: '2026-12-08T22:05:09Z'
+window_start_utc: '2026-06-08'

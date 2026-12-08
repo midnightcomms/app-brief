@@ -1,0 +1,13 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:soti:pocket_controller-professional:5.0:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Pocket%20Controller-Professional
+  scope_note: Historical NVD CPE is for Pocket Controller-Professional 5.0 and the mobile-device support package;
+    it does not map all 6.x Windows operator console builds or successor SOTI XSight.
+cves: []
+count_status: unknown
+count_note: The NVD API could not be queried directly from this research environment. CVE-2005-4152 is a historical
+  2005 publication outside this six-month window.
+checked_utc: '2026-12-08T22:01:14Z'
+window_start_utc: '2026-06-08'

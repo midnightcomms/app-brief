@@ -1,0 +1,23 @@
+title: DeskRoll Application Process Presence
+id: c86cb3d6-4de7-59a9-a0c3-4ad94f4bfe4d
+description: Finds Windows processes associated with DeskRoll for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://deskroll.com/help/article.php?id=58
+- https://discourse.deskroll.com/t/install-to-different-directory-deskroll-unattended-access/139
+- https://threatinfo.net/products/DeskRoll%20Remote%20Desktop
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \DeskRollUA.exe
+  condition: selection

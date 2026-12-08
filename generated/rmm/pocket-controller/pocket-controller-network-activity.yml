@@ -1,0 +1,21 @@
+title: SOTI Pocket Controller Process Network Activity
+id: 938846e8-0d27-5152-93a8-582f7a4eb29a
+description: Finds network connections by Windows processes associated with SOTI Pocket
+  Controller; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://www.processchecker.com/file/PocketController.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \PocketController.exe
+  condition: selection

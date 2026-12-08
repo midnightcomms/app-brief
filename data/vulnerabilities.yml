@@ -27905,15 +27905,28 @@ products:
       identifiers:
       - cpe:2.3:a:tanium:tanium:*:*:*:*:*:*:*:*
       source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Tanium+Client
-      scope_note: The reviewed NVD application family identifies Tanium Client; unrelated plugins, extensions, and sibling
-        products are excluded.
+      scope_note: The NVD Tanium application family is broader than the endpoint Client. Only independently confirmed
+        Tanium Client advisories are counted here; server, modules, and core content are excluded.
     cves:
-    - id: CVE-2026-108323
-      published_utc: '2026-11-18'
-      summary: Tanium addressed an uncontrolled resource consumption vulnerability in Tanium Client.
+    - id: CVE-2026-108324
+      published_utc: '2026-11-03'
+      summary: An unauthenticated adjacent-network attacker could cause a denial of service in Tanium Client.
       score: 6.5
       score_version: '3.1'
       severity: MEDIUM
+      evidence_url: https://security.tanium.com/TAN-2026-086
+      scope_note: Tanium Client on affected 7.8.2 and 7.8.4 release branches; vendor bulletin identifies fixed updates.
+    - id: CVE-2026-108323
+      published_utc: '2026-11-18'
+      summary: Uncontrolled resource consumption allows an unauthenticated adjacent-network attacker to crash Tanium Client.
+      score: 6.5
+      score_version: '3.1'
+      severity: MEDIUM
+      evidence_url: https://security.tanium.com/TAN-2026-116/
+      scope_note: Tanium Client on affected 7.7.3, 7.8.2, and 7.8.4 release branches; vendor bulletin identifies fixed updates.
+    cve_basis: vendor-advisory
+    checked_utc: '2026-12-08T22:18:00Z'
+    window_start_utc: '2026-06-08'
   threatdown-endpoint:
     cpe:
       status: matched

@@ -1,0 +1,22 @@
+title: Fleet Device Management (fleetd) Linux Process Presence
+id: 4e955a05-0670-5513-9aaf-2446a7bcd946
+description: Finds Linux processes associated with Fleet Device Management (fleetd);
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://fleetdm.com/guides/fleetd-authentication
+- https://fleetdm.com/guides/upgrade-to-fleet-5
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /orbit
+  condition: selection

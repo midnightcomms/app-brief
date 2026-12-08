@@ -1,0 +1,26 @@
+title: IntelliAdmin Remote Control Application Path Presence
+id: 658432ab-24d4-5a94-a980-a16f1b0f5622
+description: Finds IntelliAdmin Remote Control process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://www.intelliadmin.com/ViewerGuide.pdf#page=44
+- https://www.intelliadmin.com/index.php/remote-control-5-viewer-manual/
+- https://www.shouldiremoveit.com/intelliadmin-remote-control-server-147219-program.aspx
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \intelliadmin.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\IntelliAdmin5\Client5\intelliadmin.exe
+  condition: selection_name and selection_path

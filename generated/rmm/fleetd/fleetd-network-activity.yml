@@ -1,0 +1,27 @@
+title: Fleet Device Management (fleetd) Process Network Activity
+id: 4eaa683b-a5a1-598d-9aff-5eb7bc5c70ec
+description: Finds network connections by Windows processes associated with Fleet
+  Device Management (fleetd); review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://fleetdm.com/guides/configure-your-edr-to-allow-fleet
+- https://fleetdm.com/guides/fleetd-authentication
+- https://help.factorialhr.com/gerenciamento-de-dispositivos/sentinelone
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \orbit.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Orbit\
+    - C:\Program Files\Orbit\bin\orbit\orbit.exe
+  condition: selection_name and selection_path

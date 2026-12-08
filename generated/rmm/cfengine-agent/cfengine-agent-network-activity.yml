@@ -1,0 +1,21 @@
+title: CFEngine Agent Process Network Activity
+id: f4d7cdf4-6f52-5384-bc2c-96ef24ce0bd0
+description: Finds network connections by Windows processes associated with CFEngine
+  Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://cfengine.com/blog/2025/change-in-behavior-findfiles/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \cf-agent.exe
+  condition: selection

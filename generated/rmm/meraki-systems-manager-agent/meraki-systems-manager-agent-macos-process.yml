@@ -1,0 +1,21 @@
+title: Cisco Meraki Systems Manager Agent macOS Process Presence
+id: 589ab87a-ba66-592e-bcb3-7d3d9f784632
+description: Finds macOS processes associated with Cisco Meraki Systems Manager Agent;
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://documentation.meraki.com/Platform_Management/SM_-_Endpoint_Management/Troubleshooting_and_Support/Troubleshooting/Troubleshooting_SM_Clients_that_Fail_to_Check-in_to_Dashboard
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /m_agent
+  condition: selection

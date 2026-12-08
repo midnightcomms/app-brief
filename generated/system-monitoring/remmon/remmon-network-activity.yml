@@ -1,0 +1,21 @@
+title: Remmon Process Network Activity
+id: c8bb397b-5d4a-5710-adce-46f9ee9058fa
+description: Finds network connections by Windows processes associated with Remmon;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://github.com/Netzwerkfehler/remmon
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \remmon.exe
+  condition: selection

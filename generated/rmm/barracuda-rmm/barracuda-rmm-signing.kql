@@ -1,0 +1,10 @@
+// Application: Barracuda RMM Device Manager
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("MWExpertSystem.exe") and (FolderPath startswith "C:\\Program Files (x86)\\Barracuda RMM\\Device Manager\\bin\\MWExpertSystem.exe") and isnotempty(SHA1)
+| join kind=leftouter (DeviceFileCertificateInfo
+    | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber
+) on SHA1
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

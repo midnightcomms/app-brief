@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Tanium Client; corroborate wi
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-08'
 references:
 - https://help.tanium.com/bundle/ug_client_cloud/page/client/requirements.html
 falsepositives:

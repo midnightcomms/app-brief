@@ -1,0 +1,21 @@
+title: Remote Ripple Process Network Activity
+id: 5a22b7cb-694d-58d3-bb42-c7b02ac53ebb
+description: Finds network connections by Windows processes associated with Remote
+  Ripple; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://lolrmm.io/tools/remote-ripple/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \RemoteRipple.exe
+  condition: selection

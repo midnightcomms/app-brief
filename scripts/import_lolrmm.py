@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import LOLRMM RMM source identities as attributed, unreviewed Markdown leads.
+"""Import independently admitted LOLRMM identities as attributed Markdown leads.
 
 The importer reads downloaded public JSON and homepage HTML. It never executes source
 content or promotes source-reported indicators to detections. Fetch those two URLs
@@ -18,6 +18,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import json
 import yaml
+from lolrmm_sources import load_admissions, load_exclusions, source_visible
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_URL = "https://lolrmm.io/api/rmm_tools.json"
@@ -58,7 +59,8 @@ ALIASES = {
     "netop-remote-control-impero-connect": "impero-connect",
     "mionet-also-known-as-wd-anywhere-access": "mionet-wd-anywhere-access",
     "mionet-wd-anywhere-access": "mionet-wd-anywhere-access",
-    "pocket-controller-soti-xsight": "pocket-controller",
+    # XSight replaced Pocket Controller; its endpoint identity is separate.
+    "pocket-controller-soti-xsight": "soti-xsight",
     "netviewer-gotomeet": "netviewer",
     "quest-kace-agent-formerly-dell-kace": "quest-kace-agent",
     "jump-desktop": "jump-desktop-connect",
@@ -80,6 +82,12 @@ ALIASES = {
     "beyondtrust-bomgar": "beyondtrust-remote-support",
     "landesk": "ivanti-endpoint-manager",
     "ehorus": "pandora-rc-ehorus",
+    "vs-code-remote-tunnels": "visual-studio-code",
+    "ivanti-remote-control": "ivanti-endpoint-manager",
+    "comodo-rmm": "itarian",
+    "rmm-247ithelp-com-connectwise": "screenconnect",
+    "acronis-cyber-protect-remotix": "acronis-cyber-protect-connect",
+    "barracuda": "barracuda-rmm",
 }
 
 class SourceLinks(HTMLParser):
@@ -209,31 +217,45 @@ def main() -> None:
                         "source_last_modified": modified})
     if len(records) < 250:
         raise ValueError(f"LOLRMM RMM count unexpectedly low: {len(records)}")
+    excluded = load_exclusions(records)
+    admitted = load_admissions(records)
+    if set(excluded) & set(admitted):
+        raise ValueError("LOLRMM source cannot be both admitted and excluded")
     groups: dict[str, list[dict]] = defaultdict(list)
     for record in records:
+        if not source_visible(record, admitted, excluded):
+            continue
         groups[record["brief_slug"] or record["product_slug"]].append(record)
     candidates = {slug: members for slug, members in groups.items() if slug not in briefs}
     CANDIDATES.mkdir(parents=True, exist_ok=True)
     desired: set[Path] = set()
     for slug, members in sorted(candidates.items()):
         source_urls = list(dict.fromkeys(url for member in members for url in member["source_urls"]))
+        identity_sources = list(dict.fromkeys((admitted[url]["evidence_url"], admitted[url]["evidence_party"])
+                                                 for url in source_urls))
+        identity_sources = [{"url": url, "party": party} for url, party in identity_sources]
+        identity_reviewed = max(admitted[url]["reviewed_utc"] for url in source_urls)
         names = list(dict.fromkeys(member["name"] for member in members))
         os_claims = list(dict.fromkeys(os for member in members for os in member["source_os_claims"]))
         meta = {"title": names[0], "slug": slug, "category": "rmm", "status": "in-progress",
                 "source_category": "RMM", "source_party": "third-party", "source": "LOLRMM",
                 "source_names": names,
                 "source_urls": source_urls, "source_record_count": len(members),
+                "identity_evidence": identity_sources, "identity_reviewed_utc": identity_reviewed,
                 "source_supported_os_claims": os_claims, "updated": reviewed[:10], "updated_utc": reviewed}
         os_text = ", ".join(os_claims) if os_claims else "Not established in the source entry"
         source_list = "\n".join(f"- [LOLRMM source record]({url}) (Third party)" for url in source_urls)
+        identity_list = "\n".join(f"- [Independent product identity]({item['url']}) ({'First' if item['party'] == 'first-party' else 'Third'} party)"
+                                  for item in identity_sources)
         aliases = ("Also listed as: " + ", ".join(md_escape(name) for name in names[1:]) + ".\n\n") if len(names) > 1 else ""
         body = (f"# {md_escape(names[0])}\n\n## Research status\n\n"
-                "LOLRMM lists this entry as RMM. AppBrief has not yet verified the product identity, "
-                "endpoint process and path, signer, network destination, company facts, or six-month CVE mapping. "
+                "LOLRMM lists this entry as RMM. AppBrief independently reviewed the product identity; "
+                "endpoint process and path, signer, network destination, company facts, and six-month CVE mapping remain unverified. "
                 "This is an in-progress research lead and has no downloadable detection templates. "
-                "Source classification is provisional until AppBrief reviews the actual product.\n\n"
+                "Source classification is provisional until AppBrief completes product-specific endpoint research.\n\n"
+                f"## Independent identity evidence\n\n{identity_list}\n\n"
                 f"{aliases}## Source-listed operating systems\n\n{os_text}. These are source claims, not verified endpoint coverage.\n\n"
-                "## Next research steps\n\nConfirm the exact vendor and product, supported desktop builds, installed "
+                "## Next research steps\n\nConfirm supported desktop builds, installed "
                 "processes and paths, signer identity, network behavior, business facts, threat research, and "
                 "NVD product mapping from independent evidence. Promote to `apps/<category>/` only after "
                 "the publication linter accepts the sourced brief and generated detections.\n\n"
@@ -248,9 +270,14 @@ def main() -> None:
     snapshot = {"source": "LOLRMM", "source_url": SOURCE_URL,
                 "source_license": LICENSE_URL, "source_sha256": hashlib.sha256(raw).hexdigest(),
                 "reviewed_utc": reviewed, "source_rmm_record_count": len(records),
+                "source_excluded_record_count": len(excluded),
+                "source_admitted_record_count": len(admitted),
+                "source_unreviewed_record_count": sum(not record["brief_slug"] and not any(
+                    url in excluded or url in admitted for url in record["source_urls"])
+                    for record in records),
                 "records": records}
     DEST.write_text(yaml.safe_dump(snapshot, sort_keys=False, allow_unicode=True), encoding="utf-8")
-    print(f"Imported {len(records)} RMM source records as {len(candidates)} in-progress product cards; {len(groups) - len(candidates)} products have researched briefs")
+    print(f"Imported {len(records)} RMM source records as {len(candidates)} identity-reviewed in-progress product cards; {len(groups) - len(candidates)} products have researched briefs; {len(excluded)} entries excluded; {snapshot['source_unreviewed_record_count']} hidden pending identity review")
 
 if __name__ == "__main__":
     main()

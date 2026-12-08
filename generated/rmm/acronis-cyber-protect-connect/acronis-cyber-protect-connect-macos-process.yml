@@ -1,0 +1,22 @@
+title: Acronis Cyber Protect Connect macOS Process Presence
+id: 9867622a-4b8e-5b51-990a-4bccf0c4c2bf
+description: Finds macOS processes associated with Acronis Cyber Protect Connect;
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://dl.managed-protection.com/u/pdf/CyberProtectConnect_userguide_en-US.pdf#page=16
+- https://forum.c-command.com/uploads/short-url/cz4ifLNcj3j0nxnXS7lcKVxxpJz.pdf#page=118
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Acronis Cyber Protect Connect Agent
+  condition: selection

@@ -1,0 +1,7 @@
+// Application: Auvik Collector
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("AuvikAgentService.exe", "AuvikWatchdogService.exe") and (FolderPath startswith "C:\\Program Files\\Auvik\\AuvikAgentService.exe" or FolderPath startswith "C:\\Program Files\\Auvik\\AuvikWatchdogService.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

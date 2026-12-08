@@ -1,0 +1,25 @@
+title: SOTI Pocket Controller Application Path Presence
+id: be75c456-f063-5e94-8047-7e6682dad220
+description: Finds SOTI Pocket Controller process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://www.processchecker.com/file/PocketController.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \PocketController.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\SOTI\Pocket Controller-Pro\
+    - C:\Program Files (x86)\SOTI\Pocket Controller-Pro\
+  condition: selection_name and selection_path

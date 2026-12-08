@@ -1,0 +1,10 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:anysupport:anysupport:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=AnySupport
+  scope_note: NVD identifies AnySupport as a product; its virtual-match query returns one 2021 Windows
+    directory traversal CVE, outside this six-month window. The current package version was not established.
+cves: []
+checked_utc: '2026-12-08T22:04:26Z'
+window_start_utc: '2026-06-08'

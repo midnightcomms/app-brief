@@ -1,0 +1,24 @@
+title: Acronis Cyber Protect Connect Process Network Activity
+id: ef308d2f-3981-54a8-b66c-34ac07d6b54a
+description: Finds network connections by Windows processes associated with Acronis
+  Cyber Protect Connect; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://care.acronis.com/s/article/70116-Acronis-Cyber-Protect-Connect-Ports?language=en_US
+- https://processchecker.com/file/AcronisCyberProtectConnectAgentService.exe.html
+- https://www.processchecker.com/file/AcronisCyberProtectConnectAgent.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \AcronisCyberProtectConnectAgent.exe
+    - \AcronisCyberProtectConnectAgentService.exe
+  condition: selection

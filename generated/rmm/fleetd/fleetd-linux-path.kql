@@ -1,0 +1,7 @@
+// Application: Fleet Device Management (fleetd)
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("orbit") and (FolderPath startswith "/opt/orbit/bin/orbit/orbit")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

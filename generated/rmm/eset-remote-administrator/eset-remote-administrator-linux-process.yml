@@ -1,0 +1,21 @@
+title: ESET Management Agent (Remote Administrator) Linux Process Presence
+id: 7a46edff-8e12-5507-a079-d93d271a0ace
+description: Finds Linux processes associated with ESET Management Agent (Remote Administrator);
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://support.eset.com/es/kb7907-instalar-eset-protect-8x-en-debian-10
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /ERAAgent
+  condition: selection

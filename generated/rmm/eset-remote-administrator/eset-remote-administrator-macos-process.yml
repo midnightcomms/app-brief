@@ -1,0 +1,21 @@
+title: ESET Management Agent (Remote Administrator) macOS Process Presence
+id: 86280d65-82f3-5f1b-a2d6-feec17f3d1af
+description: Finds macOS processes associated with ESET Management Agent (Remote Administrator);
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://help.eset.com/protect_cloud/en-US/local_deployment_agent_macos.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /ERAAgent
+  condition: selection

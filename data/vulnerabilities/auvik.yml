@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Auvik%20Collector
+  scope_note: The exact Auvik Collector search returned zero NVD CPE dictionary entries during this
+    review; a reliable mapped-CPE count is therefore unavailable.
+cves: []
+checked_utc: '2026-12-08T22:02:19Z'
+window_start_utc: '2026-06-08'

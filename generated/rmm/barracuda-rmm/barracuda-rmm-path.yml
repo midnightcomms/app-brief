@@ -1,0 +1,26 @@
+title: Barracuda RMM Device Manager Application Path Presence
+id: 769ef8b4-3df3-5d42-ad3f-9fcbb8906125
+description: Finds Barracuda RMM Device Manager process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://documentation.campus.barracuda.com/wiki/spaces/BRMM20261/pages/670728262/Installing%2BDevice%2BManager%2B-%2BOn%2BPremise
+- https://documentation.campus.barracuda.com/wiki/spaces/BRMM20261/pages/670728308/Device%2BManager%2BArchitecture%2B-%2BHosted
+- https://processchecker.com/file/MWExpertSystem.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \MWExpertSystem.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Barracuda RMM\Device Manager\bin\MWExpertSystem.exe
+  condition: selection_name and selection_path

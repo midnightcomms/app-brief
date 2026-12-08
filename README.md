@@ -62,3 +62,5 @@ See [architecture](docs/architecture.md), [validation](docs/schema-and-validatio
 ## Credits
 
 [LOLRMM](https://lolrmm.io/) is a [MagicSword](https://www.magicsword.io/) community project. AppBrief credits the LOLRMM contributors for the source-listed RMM leads and links each source record; the [LOLRMM repository](https://github.com/magicsword-io/LOLRMM) is published under [Apache-2.0](licenses/LOLRMM-LICENSE.txt). AppBrief independently reviews product identity and endpoint evidence before generating or publishing detections. The source snapshot and attribution are in [data/lolrmm_sources.yml](data/lolrmm_sources.yml).
+
+LOLRMM leads appear as in-progress cards only after an exact source identity is paired with independent product evidence in [data/lolrmm_admissions.yml](data/lolrmm_admissions.yml). Unreviewed new feed entries stay hidden. [data/lolrmm_exclusions.yml](data/lolrmm_exclusions.yml) records source-specific removals, reasons, evidence checked, and UTC review times; the raw source snapshot remains available for audit.

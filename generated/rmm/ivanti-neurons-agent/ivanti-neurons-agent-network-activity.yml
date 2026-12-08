@@ -1,0 +1,27 @@
+title: Ivanti Neurons Agent Process Network Activity
+id: 9fce07cd-2bfc-5f67-af6d-f3c079ed1330
+description: Finds network connections by Windows processes associated with Ivanti
+  Neurons Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://docs.ivanti.com/neurons/help/en_us/1076
+- https://help.ivanti.com/ht/help/en_us/cloud/vnow/agent-management.htm
+- https://help.ivanti.com/ht/help/en_us/cloud/vnow/platform-allowlist.htm
+- https://www.advanceduninstaller.com/Ivanti-Neurons-Agent-46f8f2fbee1e86c1273eadc99e2d7da2-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \STAgent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Ivanti\Ivanti Cloud Agent\STAgent.exe
+  condition: selection_name and selection_path

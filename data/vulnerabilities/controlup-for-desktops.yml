@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ControlUp%20Edge%20DX
+  scope_note: An exact NVD CPE dictionary search for ControlUp Edge DX returned zero entries during
+    this review; ControlUp for VDI or unrelated products must not substitute for this endpoint agent.
+cves: []
+checked_utc: '2026-12-08T22:13:22Z'
+window_start_utc: '2026-06-08'

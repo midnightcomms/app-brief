@@ -1,0 +1,21 @@
+title: SOTI Pocket Controller Application Process Presence
+id: 93c36e9c-6f45-5223-b9e9-e0bb71480cbe
+description: Finds Windows processes associated with SOTI Pocket Controller for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://www.processchecker.com/file/PocketController.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \PocketController.exe
+  condition: selection

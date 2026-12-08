@@ -1,0 +1,24 @@
+title: Hexnode UEM Process Network Activity
+id: db2d3bd3-30b2-5739-a281-041ea48c1103
+description: Finds network connections by Windows processes associated with Hexnode
+  UEM; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://www.hexnode.com/mobile-device-management/help/how-to-fix-remote-view-issues-on-windows-10/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \HexnodeAgent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Hexnode\Hexnode Agent\Current\
+  condition: selection_name and selection_path

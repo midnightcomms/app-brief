@@ -1692,7 +1692,7 @@ def build() -> None:
             os_chips = "<span>OS pending review</span>"
         source_markdown = f"rmm-candidates/rmm/{slug}.md"
         detail = (f'<div class="profile-title"><div><p class="eyebrow">RMM SOURCE LEAD · IN PROGRESS</p>'
-                  f'<h1>{title}</h1><p>LOLRMM classification and platform claims await independent review.</p>'
+                  f'<h1>{title}</h1><p>Product identity was independently reviewed; endpoint and platform claims remain in progress.</p>'
                   f'</div><span class="status-badge in-progress">In progress</span></div>'
                   f'<p><a href="https://github.com/midnightcomms/app-brief/blob/main/{source_markdown}">Source Markdown</a>'
                   f' · <a href="{source_url}">LOLRMM research record</a></p>'
@@ -1711,7 +1711,7 @@ def build() -> None:
                      f'data-threat-intel="false" data-search="{html.escape(search_text.lower(), quote=True)}">'
                      '<div class="card-top"><span class="eyebrow">RMM source lead</span>'
                      '<span class="status-badge in-progress">In progress</span></div>'
-                     f'<strong>{title}</strong><span>Source-listed by LOLRMM; endpoint evidence is under review.</span>'
+                     f'<strong>{title}</strong><span>Product identity reviewed; endpoint evidence is under review.</span>'
                      f'<span class="card-platforms">{os_chips}</span>'
                      f'<small>Updated {html.escape(meta["updated_utc"])} UTC · LOLRMM source</small></a>')
         rmm_entries.append({"slug": slug, "title": meta["title"], "category": "rmm", "status": "in-progress",
@@ -1719,6 +1719,8 @@ def build() -> None:
                             "source_markdown": f"https://raw.githubusercontent.com/midnightcomms/app-brief/main/{source_markdown}",
                             "source_party": "third-party", "source": "LOLRMM", "source_category": "RMM",
                             "source_urls": meta["source_urls"], "source_names": meta["source_names"],
+                            "identity_evidence": meta["identity_evidence"],
+                            "identity_reviewed_utc": meta["identity_reviewed_utc"],
                             "source_supported_os_claims": os_names, "source_record_count": meta["source_record_count"],
                             "updated_utc": meta["updated_utc"], "detections": {"kql": [], "sigma": [], "logscale": []}})
     ranked_entries = []
@@ -1873,7 +1875,10 @@ def build() -> None:
              f'<p><a href="https://lolrmm.io/">LOLRMM</a>, a <a href="https://www.magicsword.io/">MagicSword</a> '
              f'community project, supplied {lolrmm_source["source_rmm_record_count"]} RMM-classified research leads. '
              f'The source is <a href="licenses/LOLRMM-LICENSE.txt">Apache-2.0 licensed</a>. '
-             f'AppBrief credits LOLRMM contributors and links each source record. The {len(rmm_entries)} in-progress '
+             f'AppBrief credits LOLRMM contributors and links each visible source record. '
+             f'{lolrmm_source.get("source_excluded_record_count", 0)} source entries were excluded after identity review; '
+             f'{lolrmm_source.get("source_unreviewed_record_count", 0)} entries await identity review and are hidden. '
+             f'The {len(rmm_entries)} in-progress '
              'LOLRMM cards have no verified detection templates; source classifications are reviewed before promotion.</p></section>')
     (SITE / "index.html").write_text(page("Catalog", home, "", search=True), encoding="utf-8")
     desktop_sources = {name: json.loads((ROOT / "data" / "rankings" / f"{name}.json").read_text(encoding="utf-8"))
@@ -1881,7 +1886,7 @@ def build() -> None:
     manifest = {"schema_version": 3, "generated_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
                 "last_card_updated_utc": last_card_updated,
                 "schema_provenance": "schema-provenance.json", "applications": agent_entries,
-                "rmm_source": {key: lolrmm_source[key] for key in ("source", "source_url", "source_license", "source_sha256", "reviewed_utc", "source_rmm_record_count")},
+                "rmm_source": {key: lolrmm_source[key] for key in ("source", "source_url", "source_license", "source_sha256", "reviewed_utc", "source_rmm_record_count", "source_excluded_record_count", "source_admitted_record_count", "source_unreviewed_record_count")},
                 "rmm_candidates": rmm_entries,
                 "rmm_source_matches": [{"name": item["name"], "brief_slug": item["brief_slug"],
                                         "source_urls": item["source_urls"]} for item in lolrmm_matches],

@@ -1,0 +1,7 @@
+// Application: Munki
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("managedsoftwareupdate") and (FolderPath startswith "/usr/local/munki/managedsoftwareupdate")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

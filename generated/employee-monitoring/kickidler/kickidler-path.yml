@@ -1,0 +1,25 @@
+title: Kickidler 1.0 Application Path Presence
+id: 6e859df3-5bd1-5366-882e-cd3e6d799b50
+description: Finds Kickidler 1.0 process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://covert-pro.com/portfolio-view/covert-vs-kickidler/
+- https://kraqozorus.com/en/publications/case-study-how-hunters-international-and-friends-target-your-hypervisors
+- https://xakep.ru/2018/12/12/kickidler/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \grabber.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\TeleLinkSoftHelper\bin\
+  condition: selection_name and selection_path

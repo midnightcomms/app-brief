@@ -2,8 +2,11 @@ source: LOLRMM
 source_url: https://lolrmm.io/api/rmm_tools.json
 source_license: https://github.com/magicsword-io/LOLRMM/blob/main/LICENSE
 source_sha256: 499e61523e25c2f141a435f5e2d7f66333fe0adc143651522f9ec15579dc59ea
-reviewed_utc: '2026-12-07T17:08:25Z'
+reviewed_utc: '2026-12-08T22:18:28Z'
 source_rmm_record_count: 262
+source_excluded_record_count: 35
+source_admitted_record_count: 26
+source_unreviewed_record_count: 0
 records:
 - name: GoTo Opener
   product_slug: goto-opener
@@ -73,8 +76,8 @@ records:
   source_os_claims: []
   source_last_modified: '2024-08-02'
 - name: VS Code Remote Tunnels
-  product_slug: vs-code-remote-tunnels
-  brief_slug: null
+  product_slug: visual-studio-code
+  brief_slug: visual-studio-code
   source_urls:
   - https://lolrmm.io/tools/vs-code-remote-tunnels/
   website: https://code.visualstudio.com/docs/remote/tunnels
@@ -250,8 +253,8 @@ records:
   source_os_claims: []
   source_last_modified: '2025-12-14'
 - name: Acronis Cyber Protect (Remotix)
-  product_slug: acronis-cyber-protect-remotix
-  brief_slug: null
+  product_slug: acronis-cyber-protect-connect
+  brief_slug: acronis-cyber-protect-connect
   source_urls:
   - https://lolrmm.io/tools/acronis-cyber-protect-remotix/
   website: https://www.acronis.com/en/products/cyber-protect-connect/
@@ -334,8 +337,8 @@ records:
   - Linux
   source_last_modified: '2026-10-26'
 - name: 247ithelp.com (ConnectWise)
-  product_slug: rmm-247ithelp-com-connectwise
-  brief_slug: null
+  product_slug: screenconnect
+  brief_slug: screenconnect
   source_urls:
   - https://lolrmm.io/tools/247ithelpcom-connectwise/
   website: https://www.247ithelp.com/
@@ -354,7 +357,7 @@ records:
   source_last_modified: '2026-05-04'
 - name: Pocket Controller
   product_slug: pocket-controller
-  brief_slug: null
+  brief_slug: pocket-controller
   source_urls:
   - https://lolrmm.io/tools/pocket-controller/
   website: https://soti.net/products/soti-pocket-controller
@@ -634,7 +637,7 @@ records:
   source_last_modified: '2026-10-09'
 - name: IntelliAdmin Remote Control
   product_slug: intelliadmin-remote-control
-  brief_slug: null
+  brief_slug: intelliadmin-remote-control
   source_urls:
   - https://lolrmm.io/tools/intelliadmin-remote-control/
   website: null
@@ -652,8 +655,8 @@ records:
   - macOS
   source_last_modified: '2026-10-26'
 - name: Comodo RMM
-  product_slug: comodo-rmm
-  brief_slug: null
+  product_slug: itarian
+  brief_slug: itarian
   source_urls:
   - https://lolrmm.io/tools/comodo-rmm/
   website: https://one.comodo.com/
@@ -711,8 +714,8 @@ records:
   - Windows
   source_last_modified: '2025-11-12'
 - name: Ivanti Remote Control
-  product_slug: ivanti-remote-control
-  brief_slug: null
+  product_slug: ivanti-endpoint-manager
+  brief_slug: ivanti-endpoint-manager
   source_urls:
   - https://lolrmm.io/tools/ivanti-remote-control/
   website: https://www.ivanti.com/use-cases/remote-control-all-of-my-devices-worldwide
@@ -856,7 +859,7 @@ records:
   source_last_modified: '2026-10-28'
 - name: Any Support
   product_slug: any-support
-  brief_slug: null
+  brief_slug: any-support
   source_urls:
   - https://lolrmm.io/tools/any-support/
   website: https://anysupport.net/
@@ -865,7 +868,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: KHelpDesk
   product_slug: khelpdesk
-  brief_slug: null
+  brief_slug: khelpdesk
   source_urls:
   - https://lolrmm.io/tools/khelpdesk/
   website: https://www.khelpdesk.com.br/
@@ -892,7 +895,7 @@ records:
   - Linux
   source_last_modified: '2026-10-05'
 - name: Pocket Controller (Soti Xsight)
-  product_slug: pocket-controller
+  product_slug: soti-xsight
   brief_slug: null
   source_urls:
   - https://lolrmm.io/tools/pocket-controller-soti-xsight/
@@ -1042,7 +1045,7 @@ records:
   source_last_modified: '2026-09-22'
 - name: Remote Ripple
   product_slug: remote-ripple
-  brief_slug: null
+  brief_slug: remote-ripple
   source_urls:
   - https://lolrmm.io/tools/remote-ripple/
   website: https://remoteripple.com
@@ -1235,8 +1238,8 @@ records:
   source_os_claims: []
   source_last_modified: '2024-08-02'
 - name: Barracuda
-  product_slug: barracuda
-  brief_slug: null
+  product_slug: barracuda-rmm
+  brief_slug: barracuda-rmm
   source_urls:
   - https://lolrmm.io/tools/barracuda/
   website: https://www.barracuda.com/products/msp/network-protection/rmm
@@ -1327,7 +1330,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: ESET Remote Administrator
   product_slug: eset-remote-administrator
-  brief_slug: null
+  brief_slug: eset-remote-administrator
   source_urls:
   - https://lolrmm.io/tools/eset-remote-administrator/
   website: https://www.eset.com/me/business/remote-management/remote-administrator/
@@ -1841,7 +1844,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: I'm InTouch
   product_slug: i-m-intouch
-  brief_slug: null
+  brief_slug: i-m-intouch
   source_urls:
   - https://lolrmm.io/tools/im-intouch/
   website: https://locator.01com.com/
@@ -1868,7 +1871,7 @@ records:
   source_last_modified: '2024-08-05'
 - name: Remmon
   product_slug: remmon
-  brief_slug: null
+  brief_slug: remmon
   source_urls:
   - https://lolrmm.io/tools/remmon/
   website: null
@@ -2034,7 +2037,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: KickIdler
   product_slug: kickidler
-  brief_slug: null
+  brief_slug: kickidler
   source_urls:
   - https://lolrmm.io/tools/kickidler/
   website: https://www.kickidler.com/
@@ -2105,7 +2108,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Auvik
   product_slug: auvik
-  brief_slug: null
+  brief_slug: auvik
   source_urls:
   - https://lolrmm.io/tools/auvik/
   website: https://www.auvik.com/

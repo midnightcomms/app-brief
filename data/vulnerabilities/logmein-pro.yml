@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=LogMeIn%20Pro
+  scope_note: The NVD CPE API was inaccessible during this review, so an exact Pro CPE and product-specific CVE count were not established. Do not treat this as zero vulnerabilities.
+cves: []
+checked_utc: '2026-12-08T21:58:46Z'
+window_start_utc: '2026-06-08'

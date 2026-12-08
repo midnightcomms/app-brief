@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Tani
   Client; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-08'
 references:
 - https://help.tanium.com/bundle/ug_client_cloud/page/client/requirements.html
 falsepositives:

@@ -2595,3 +2595,156 @@ Sandpolis open-source project:
   source_party: first-party
   fact_scope: project
   entity: Repository project identity; year refers to repository/project activity, not corporate incorporation.
+Fleet Device Management Inc.:
+  year: 2020
+  country: United States
+  source: https://fleetdm.com/handbook/company
+  source_party: first-party
+  country_source: https://www.sec.gov/Archives/edgar/data/1909959/000190995922000001/xslFormDX01/primary_doc.xml
+  country_source_party: third-party
+  fact_scope: organization
+  entity: Fleet Device Management Inc.; the Fleet open-source project originated earlier.
+FileWave AG:
+  year: 1992
+  country: Switzerland
+  source: https://filewave.com/about
+  source_party: first-party
+  country_source: https://www.filewave.com/imprint
+  country_source_party: first-party
+  fact_scope: organization
+  entity: FileWave AG, the Swiss vendor of FileWave Client.
+01 Communique Laboratory Inc.:
+  year: 1992
+  country: Canada
+  source: https://newsfile.futunn.com/public/NN-PersistNoticeAttachment/7781/20241214/SEDAR_PLUS/CSA_SEDAR_NOTICE_RECORD_ID_1860407.pdf#page=9
+  source_party: third-party
+  fact_scope: organization
+  entity: 01 Communique Laboratory Inc.
+Auvik Networks Inc.:
+  year: 2011
+  country: Canada
+  source: https://www.auvik.com/about/
+  source_party: first-party
+  fact_scope: organization
+  entity: Auvik Networks Inc.
+Barracuda Networks, Inc.:
+  year: 2003
+  country: United States
+  source: https://trust.barracuda.com/company
+  source_party: first-party
+  fact_scope: organization
+  entity: Barracuda Networks, Inc.
+Damiko Inc.:
+  year: null
+  country: United States
+  source: https://deskroll.com/contact.php
+  source_party: first-party
+  fact_scope: organization
+  entity: Damiko Inc.
+ESET, spol. s r.o.:
+  year: 1992
+  country: Slovakia
+  source: https://www.eset.com/afr/about/
+  source_party: first-party
+  fact_scope: organization
+  entity: ESET, spol. s r.o.
+IntelliAdmin, LLC:
+  year: null
+  country: United States
+  source: https://www.intelliadmin.com/index.php/support/
+  source_party: first-party
+  fact_scope: organization
+  entity: IntelliAdmin, LLC
+KHELPDESK TECHNOLOGY LTDA:
+  year: 2014
+  country: Brazil
+  source: https://casadosdados.com.br/solucao/cnpj/khelpdesk-technology-ltda-20370190000146
+  source_party: third-party
+  country_source: https://khelpdesk.com/pt-br/termos-de-uso/
+  country_source_party: first-party
+KOINO Co., Ltd.:
+  year: 2000
+  country: South Korea
+  source: https://www.anysupport.net/download/doc/kr/AnySupport_VideoEdition_proposal.pdf#page=15
+  source_party: first-party
+  fact_scope: organization
+  entity: KOINO Co., Ltd.
+Netzwerkfehler:
+  year: null
+  country: Not established
+  source: https://github.com/Netzwerkfehler/remmon
+  source_party: first-party
+  fact_scope: project
+  entity: Netzwerkfehler remmon project
+SOTI Inc.:
+  year: 1995
+  country: Canada
+  source: https://soti.net/about/faq/About-SOTI
+  source_party: first-party
+TELE LINK SOFT (TLS) CY LTD:
+  year: null
+  country: Cyprus
+  source: https://www.kickidler.com/contacts.html
+  source_party: first-party
+  fact_scope: organization
+  entity: TELE LINK SOFT (TLS) CY LTD
+Cisco Meraki:
+  year: 2006
+  country: United States
+  source: https://gblogs.cisco.com/ch-tech/new-meraki-access-points-mr36-mr46-mr56/
+  source_party: first-party
+  fact_scope: organization
+  entity: Meraki, Inc. (acquired by Cisco in 2012)
+ControlUp Technologies Ltd.:
+  year: 2008
+  country: Israel
+  source: https://www.controlup.com/the-accidental-unicorn/
+  source_party: first-party
+  fact_scope: organization
+  entity: ControlUp Technologies Ltd.
+  scope_note: Recent first-party history states January 2008 in Israel; an older 2016
+    ControlUp brochure says 2009. Israeli legal entity corroborated by https://www.controlup.com/saas-agreement/.
+Northern.tech:
+  year: 2008
+  country: Norway
+  source: https://northern.tech/about-us
+  source_party: first-party
+  country_source: https://startupeuropepartnership.eu/wp-content/uploads/2016/10/SEPMonitor_Scaleup-Norway_DIGITAL.pdf#page=16
+  country_source_party: third-party
+  scope: Company founded in Oslo in 2008; CFEngine software project began in 1993.
+Salt Project (Broadcom):
+  year: 2011
+  country: United States
+  fact_scope: project
+  entity: Salt Project (founded by Thomas Hatch)
+  source: https://saltproject.io/blog/salt-project-policy-changes/
+  source_party: first-party
+  country_source: https://www.prnewswire.com/news-releases/mercato-partners-traverse-fund-portfolio-company-saltstack-acquired-by-vmware-301140275.html
+  country_source_party: third-party
+  scope: Project started in 2011; SaltStack commercial company founded 2012 in Utah.
+    The US country is tied to the company origin, not independently to a project incorporation.
+The Munki Project:
+  year: 2009
+  country: United States
+  fact_scope: project
+  entity: Munki Project (Greg Neagle)
+  source: https://www.mactech.com/wp-content/uploads/2011/11/mcwilliams-randolph-simian.pdf#page=3
+  source_party: third-party
+  country_source: https://github.com/munki/munki
+  country_source_party: first-party
+  scope: Project, not a standalone publisher company; originated at Walt Disney Animation
+    Studios in the US.
+Mitsogo Inc.:
+  year: 2013
+  country: United States
+  source: https://www.hexnode.com/resources/wp-content/uploads/2021/10/Hexnode_UEM.pdf
+  source_party: first-party
+  fact_scope: organization
+  entity: Mitsogo Inc.
+Rippling:
+  year: 2016
+  country: United States
+  source: https://www.ycombinator.com/companies/rippling
+  source_party: third-party
+  fact_scope: organization
+  entity: Rippling

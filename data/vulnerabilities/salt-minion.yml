@@ -1,0 +1,92 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:saltstack:salt:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=SaltStack%20Salt
+  scope_note: This NVD CPE covers the broader Salt platform, not only the installed minion. The CVE table below
+    is a reviewed minion-impact subset of the publisher advisory, not an NVD CPE-wide count or a statement about
+    master-only issues.
+cve_basis: vendor-advisory
+cves:
+- id: CVE-2026-41866
+  published_utc: '2026-12-03'
+  summary: Symlink traversal in archive.unzip can write or read outside extraction directory.
+  score: 8.8
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://saltproject.io/blog/advisory-3006-31-3007-18-3008-6/
+  scope_note: Salt minion when authorized archive functions process a crafted ZIP; master-only components excluded.
+- id: CVE-2026-41867
+  published_utc: '2026-12-03'
+  summary: Path-boundary and virtualenv argument validation flaws allow Python execution as the minion process.
+  score: 8.8
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://saltproject.io/blog/advisory-3006-31-3007-18-3008-6/
+  scope_note: Salt minion virtualenv functions invoked by an authorized Salt/eauth principal.
+- id: CVE-2026-47796
+  published_utc: '2026-12-03'
+  summary: Unsanitized network module arguments can execute shell commands as the minion process.
+  score: 7.2
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://saltproject.io/blog/advisory-3006-31-3007-18-3008-6/
+  scope_note: Salt minion network functions on managed endpoints; authenticated master or eauth permissions required.
+- id: CVE-2026-47797
+  published_utc: '2026-12-03'
+  summary: rpm_lowpkg.diff command argument injection can execute shell commands as the minion process.
+  score: 7.2
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://saltproject.io/blog/advisory-3006-31-3007-18-3008-6/
+  scope_note: Salt minion on RPM-capable managed endpoints when the specific module is invoked.
+- id: CVE-2026-47799
+  published_utc: '2026-12-03'
+  summary: Unsafe path joining permits a malicious or compromised master to write outside a minion cache root.
+  score: 7.2
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://saltproject.io/blog/advisory-3006-31-3007-18-3008-6/
+  scope_note: Salt minion file-serving response on managed endpoints; requires malicious or compromised master.
+- id: CVE-2026-47815
+  published_utc: '2026-12-03'
+  summary: Unauthenticated SSDP discovery can let a local-network adversary impersonate a master and run commands.
+  score: 8.8
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://saltproject.io/blog/advisory-3006-31-3007-18-3008-6/
+  scope_note: Salt minions only when SSDP master discovery is enabled without a pinned master fingerprint.
+- id: CVE-2026-47854
+  published_utc: '2026-12-03'
+  summary: Symlink handling in ssh.set_auth_key can enable local privilege escalation on a managed minion.
+  score: 7.8
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://saltproject.io/blog/advisory-3006-31-3007-18-3008-6/
+  scope_note: Salt minion running with root authority and the affected SSH key state/function.
+- id: CVE-2026-47855
+  published_utc: '2026-12-03'
+  summary: Unauthenticated local Windows event-bus injection can schedule commands as the minion service account.
+  score: 7.8
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://saltproject.io/blog/advisory-3006-31-3007-18-3008-6/
+  scope_note: Windows Salt minion using TCP loopback IPC; not macOS or Linux.
+- id: CVE-2026-59325
+  published_utc: '2026-12-03'
+  summary: RPM package installs from sources skipped GPG signature checks despite skip_verify false.
+  score: 8.1
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://saltproject.io/blog/advisory-3006-31-3007-18-3008-6/
+  scope_note: Salt minion on RPM-based Linux using pkg.installed or pkg.install sources.
+- id: CVE-2026-59384
+  published_utc: '2026-12-03'
+  summary: Unsafe __context__ pickling during parallel states can execute attacker-controlled Python code.
+  score: 8.8
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://saltproject.io/blog/advisory-3006-31-3007-18-3008-6/
+  scope_note: Salt minion when untrusted object reaches parallel state compilation; advisory also affects master.
+checked_utc: '2026-12-08T22:10:46Z'
+window_start_utc: '2026-06-08'

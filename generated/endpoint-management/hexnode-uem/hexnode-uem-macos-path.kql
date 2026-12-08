@@ -1,0 +1,7 @@
+// Application: Hexnode UEM
+// Category: endpoint-management
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("hexnodeagentd") and (FolderPath startswith "/Library/Application Support/HexnodeMDM/hexnodeagentd")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

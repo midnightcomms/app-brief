@@ -1,0 +1,23 @@
+title: Munki macOS Process Presence
+id: 1c6d2ca1-6aeb-50b1-a975-e7780496ddd8
+description: Finds macOS processes associated with Munki; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://github.com/munki/munki/blob/main/code/tools/make_munki_mpkg.sh
+- https://github.com/munki/munki/blob/main/launchd/LaunchAgents/com.googlecode.munki.munki-notifier.plist
+- https://github.com/munki/munki/wiki/Overview
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /managedsoftwareupdate
+  condition: selection

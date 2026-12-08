@@ -1,0 +1,21 @@
+title: Acronis Cyber Protect Connect Linux Process Presence
+id: 1e9835f0-5b9f-5661-931d-3c74bae4226d
+description: Finds Linux processes associated with Acronis Cyber Protect Connect;
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://dl.managed-protection.com/u/pdf/CyberProtectConnect_userguide_en-US.pdf#page=70
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /acroniscpcagent
+  condition: selection

@@ -1,0 +1,24 @@
+title: Acronis Cyber Protect Connect Application Process Presence
+id: 81cb6d45-9d68-5caa-a0bf-d219cf42c395
+description: Finds Windows processes associated with Acronis Cyber Protect Connect
+  for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://care.acronis.com/s/article/70116-Acronis-Cyber-Protect-Connect-Ports?language=en_US
+- https://processchecker.com/file/AcronisCyberProtectConnectAgentService.exe.html
+- https://www.processchecker.com/file/AcronisCyberProtectConnectAgent.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \AcronisCyberProtectConnectAgent.exe
+    - \AcronisCyberProtectConnectAgentService.exe
+  condition: selection

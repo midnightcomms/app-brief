@@ -1,0 +1,7 @@
+// Application: Acronis Cyber Protect Connect
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Acronis Cyber Protect Connect Agent")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

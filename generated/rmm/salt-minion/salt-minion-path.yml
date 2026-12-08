@@ -1,0 +1,23 @@
+title: Salt Minion Application Path Presence
+id: bd379cd4-4170-50c7-a424-f21116003c17
+description: Finds Salt Minion process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://knowledge.broadcom.com/external/article/402726/saltminion-services-on-a-windows-machine.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \salt-minion.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Salt Project\Salt\
+  condition: selection_name and selection_path

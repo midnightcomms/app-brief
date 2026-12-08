@@ -1,0 +1,27 @@
+title: Ivanti Neurons Agent Application Process Presence
+id: f1f9f0cc-ace3-5728-9ef1-321767d4c0ee
+description: Finds Windows processes associated with Ivanti Neurons Agent for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://docs.ivanti.com/neurons/help/en_us/1076
+- https://help.ivanti.com/ht/help/en_us/cloud/vnow/agent-management.htm
+- https://help.ivanti.com/ht/help/en_us/cloud/vnow/platform-allowlist.htm
+- https://www.advanceduninstaller.com/Ivanti-Neurons-Agent-46f8f2fbee1e86c1273eadc99e2d7da2-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \STAgent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Ivanti\Ivanti Cloud Agent\STAgent.exe
+  condition: selection_name and selection_path

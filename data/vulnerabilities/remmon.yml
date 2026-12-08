@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Netzwerkfehler%20remmon
+  scope_note: The NVD CPE API was inaccessible during this review. An exact CPE and product-specific vulnerability count were not established; this is not evidence of zero vulnerabilities.
+cves: []
+checked_utc: '2026-12-08T21:58:46Z'
+window_start_utc: '2026-06-08'

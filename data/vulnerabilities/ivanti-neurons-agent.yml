@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Ivanti%20Neurons%20Agent
+  scope_note: An exact NVD CPE dictionary search for Ivanti Neurons Agent returned zero entries on
+    this review date; Ivanti Endpoint Manager and Neurons ITSM CPEs are different products.
+cves: []
+checked_utc: '2026-12-08T22:13:22Z'
+window_start_utc: '2026-06-08'

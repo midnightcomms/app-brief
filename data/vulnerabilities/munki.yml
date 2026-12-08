@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Munki%20managed%20software%20installation
+  scope_note: No exact NVD application CPE for the open-source Munki macOS client was verified. MunkiReport and
+    unrelated products named Munki are excluded.
+cves: []
+checked_utc: '2026-12-08T22:10:46Z'
+window_start_utc: '2026-06-08'

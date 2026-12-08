@@ -1,0 +1,8 @@
+// Application: Auvik Collector
+// Category: rmm
+// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.
+// Purpose: presence hunting, not a maliciousness verdict.
+#event_simpleName=ProcessRollup2
+| event_platform=Win
+| (ImageFileName=/\\(?:AuvikAgentService\.exe|AuvikWatchdogService\.exe)$/i and ImageFileName=/^(?:C:\\Program Files\\Auvik\\AuvikAgentService\.exe|C:\\Program Files\\Auvik\\AuvikWatchdogService\.exe)/i)
+| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

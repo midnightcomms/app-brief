@@ -1,0 +1,325 @@
+version: 1
+exclusions:
+- source_url: https://lolrmm.io/tools/aliwangwang-remote-control/
+  name: AliWangWang-remote-control
+  reason: AliWangWang is a Taobao messaging application; no independent official product
+    or endpoint package named AliWangWang Remote Control was verified, and the LOLRMM
+    reference is a locale file.
+  checked_urls:
+  - https://lolrmm.io/tools/aliwangwang-remote-control/
+  - https://wangwang.taobao.com/
+  - https://github.com/KKomarov/AliWangWangEng/blob/master/chs.locale
+  reviewed_utc: '2026-12-08T22:07:11Z'
+- source_url: https://lolrmm.io/tools/basic-rmm-agent/
+  name: Basic RMM Agent
+  reason: Basic RMM Agent is a generic custom sample with no independently verified
+    publisher or distributed product identity.
+  checked_urls:
+  - https://lolrmm.io/tools/basic-rmm-agent/
+  - https://www.magicsword.io/blog/fake-adobe-real-rmm-hunt-13-missing-lolrmm-tools
+  reviewed_utc: '2026-12-08T22:03:52Z'
+- source_url: https://lolrmm.io/tools/beamyourscreen/
+  name: BeamYourScreen
+  reason: 'Withheld from the RMM application queue: BeamYourScreen was the publisher
+    of Mikogo but also had other support offerings; exact LOLRMM artifact-to-product
+    mapping is unresolved, so do not merge with Mikogo yet.'
+  checked_urls:
+  - https://lolrmm.io/tools/beamyourscreen/
+  - https://www.pr.com/press-release/410057
+  - https://www.islonline.com/static/publications/isl-online-ct-remote-desktop-test-de.pdf#page=8
+  reviewed_utc: '2026-12-08T22:07:11Z'
+- source_url: https://lolrmm.io/tools/beyondtrust/
+  name: BeyondTrust
+  reason: BeyondTrust is a vendor umbrella in this source; no executable or exact
+    product is named. Existing Privileged Remote Access and Remote Support are separate
+    products.
+  checked_urls:
+  - https://lolrmm.io/tools/beyondtrust/
+  - https://www.beyondtrust.com/products/remote-support
+  - https://www.beyondtrust.com/products/privileged-remote-access
+  reviewed_utc: '2026-12-08T22:03:52Z'
+- source_url: https://lolrmm.io/tools/blackcrypt-rmm-agent/
+  name: BlackCrypt RMM Agent
+  reason: BlackCrypt RMM Agent is described in malware reporting as a downloader-installed
+    backdoor, not an independently confirmed legitimate management product.
+  checked_urls:
+  - https://lolrmm.io/tools/blackcrypt-rmm-agent/
+  - https://rogueauthority.org/tag/rmm-abuse/
+  reviewed_utc: '2026-12-08T22:03:52Z'
+- source_url: https://lolrmm.io/tools/centurion/
+  name: Centurion
+  reason: The generic Centurion lead and ctiserv.exe metadata do not establish a distinct
+    RMM product; searched official/current results point to unrelated Centurion/RRM
+    security software and other Centurion brands.
+  checked_urls:
+  - https://lolrmm.io/tools/centurion/
+  - https://www.processchecker.com/file/CTIServ.exe.html
+  - https://orders.data443.com/index.php?rp=%2Fdownload
+  reviewed_utc: '2026-12-08T22:07:11Z'
+- source_url: https://lolrmm.io/tools/controlio/
+  name: Controlio
+  reason: 'Withheld from the RMM application queue: Vendor confirms a Windows/macOS
+    employee-monitoring product. This is not remote management/support; move to an
+    employee-monitoring research queue.'
+  checked_urls:
+  - https://lolrmm.io/tools/controlio/
+  - https://controlio.net/client_installation.html
+  - https://kb.controlio.net/hc/en-us/articles/360019262918-Which-processes-in-the-task-manager-belong-to-Contorlio-s-Client
+  reviewed_utc: '2026-12-08T22:03:52Z'
+- source_url: https://lolrmm.io/tools/cruzcontrol/
+  name: CruzControl
+  reason: 'Withheld from the RMM application queue: Dorado identifies CruzControl
+    as network/service orchestration, but no distinct desktop endpoint agent process
+    or path was established; reclassify if researched later.'
+  checked_urls:
+  - https://lolrmm.io/tools/cruzcontrol/
+  - https://www.doradosoftware.com/products/cruzcontrol
+  reviewed_utc: '2026-12-08T22:07:11Z'
+- source_url: https://lolrmm.io/tools/deskday/
+  name: DeskDay
+  reason: 'Withheld from the RMM application queue: Publisher explicitly identifies
+    DeskDay as PSA/service desk with RMM integrations; it is a legitimate product
+    for a PSA category, not a native RMM agent.'
+  checked_urls:
+  - https://lolrmm.io/tools/deskday/
+  - https://deskday.com/llm-info/
+  - https://deskday.com/what-is-deskday-psa/
+  reviewed_utc: '2026-12-08T22:07:11Z'
+- source_url: https://lolrmm.io/tools/desknets/
+  name: DeskNets
+  reason: Independent Cisco product classification identifies desknet's as NEOJAPAN
+    groupware; observed desknets.exe is iCheck, not evidence of a remote-management
+    product.
+  checked_urls:
+  - https://lolrmm.io/tools/desknets/
+  - https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_nbar/prot_lib/config_library/pp1100/nbar-prot-d1100.pdf#page=30
+  - https://processchecker.com/file/desknets.exe.html
+  - https://www.desknets.com/
+  reviewed_utc: '2026-12-08T22:07:11Z'
+- source_url: https://lolrmm.io/tools/deskshare/
+  name: DeskShare
+  reason: DeskShare is a software publisher with named recording, surveillance and
+    FTP products; no separate product named DeskShare RMM is identified on its official
+    catalog.
+  checked_urls:
+  - https://lolrmm.io/tools/deskshare/
+  - https://www.deskshare.com/
+  - https://www.deskshare.com/about-deskshare/
+  reviewed_utc: '2026-12-08T22:07:11Z'
+- source_url: https://lolrmm.io/tools/electric-ai-kaseya/
+  name: Electric AI (Kaseya)
+  reason: This composite label describes an IT service using Kaseya VSA as a subprocessor,
+    not an independent Electric/Kaseya agent product with a separate endpoint identity.
+  checked_urls:
+  - https://lolrmm.io/tools/electric-ai-kaseya/
+  - https://www.electric.ai/wp-content/uploads/Electric-AI-Authorized-Sub-Processors-04-21-23.pdf#page=1
+  - https://www.electric.ai/product/device-management-solutions
+  reviewed_utc: '2026-12-08T22:07:11Z'
+- source_url: https://lolrmm.io/tools/encapto/
+  name: Encapto
+  reason: Encapto is a publisher/network-management suite; no product specifically
+    named Encapto with a reviewed Windows, macOS or Linux RMM endpoint package was
+    established.
+  checked_urls:
+  - https://lolrmm.io/tools/encapto/
+  - https://encapto.com/
+  reviewed_utc: '2026-12-08T22:07:11Z'
+- source_url: https://lolrmm.io/tools/ericom-accessnow/
+  name: Ericom AccessNow
+  reason: 'Withheld from the RMM application queue: Official Ericom documentation
+    verifies AccessNow as an HTML5 remote desktop client; this is a browser access
+    product and a distinct installed host process was not established.'
+  checked_urls:
+  - https://lolrmm.io/tools/ericom-accessnow/
+  - https://www.ericom.com/wp-content/uploads/2022/12/EricomAccessNowAdminManual.pdf#page=6
+  - https://sc.ericom.com/accessnow_faqs.asp
+  reviewed_utc: '2026-12-08T22:07:11Z'
+- source_url: https://lolrmm.io/tools/fortra/
+  name: Fortra
+  reason: Fortra is the publisher and RMM-solutions umbrella; its own page names distinct
+    product suites rather than a universal Fortra endpoint application.
+  checked_urls:
+  - https://lolrmm.io/tools/fortra/
+  - https://power.fortra.com/solutions/monitoring/remote-management-msps
+  reviewed_utc: '2026-12-08T22:07:11Z'
+- source_url: https://lolrmm.io/tools/free-tools-launcher/
+  name: Free Tools Launcher
+  reason: Observed product is the ManageEngine Free Tools launcher; no distinct RMM
+    product or managed-host agent under this name was established.
+  checked_urls:
+  - https://lolrmm.io/tools/free-tools-launcher/
+  - https://www.shouldiremoveit.com/freetools-launcher-22857-program.aspx
+  - https://www.manageengine.com/free-tools.html
+  reviewed_utc: '2026-12-08T22:07:11Z'
+- source_url: https://lolrmm.io/tools/go-rmm/
+  name: GO RMM
+  reason: 'GO RMM is ambiguous: name-only matches unrelated projects and no exact
+    LOLRMM product publisher, package, or endpoint path could be independently matched.'
+  checked_urls:
+  - https://lolrmm.io/tools/go-rmm/
+  - https://pkg.go.dev/github.com/avaropoint/rmm
+  reviewed_utc: '2026-12-08T22:03:52Z'
+- source_url: https://lolrmm.io/tools/goto-opener/
+  name: GoTo Opener
+  reason: GoTo Opener is a shared launcher component, not a standalone remote-management
+    application with a unique endpoint identity.
+  checked_urls:
+  - https://lolrmm.io/tools/goto-opener/
+  - https://www.powershellgallery.com/packages/Evergreen/2307.810/Content/Manifests%5CGoToOpener.json
+  - https://support.goto.com/
+  reviewed_utc: '2026-12-08T22:07:11Z'
+- source_url: https://lolrmm.io/tools/gxm-rmm-agent/
+  name: GxM RMM Agent
+  reason: Generic GxM agent sample name with no independently confirmed publisher,
+    public product distribution, or product-scoped installation evidence.
+  checked_urls:
+  - https://lolrmm.io/tools/gxm-rmm-agent/
+  reviewed_utc: '2026-12-08T22:03:52Z'
+- source_url: https://lolrmm.io/tools/lightrmmagent/
+  name: LightRmmAgent
+  reason: LOLRMM describes an unattributed custom service found in a threat-hunting
+    case; no independently verified legitimate product publisher or distribution exists.
+  checked_urls:
+  - https://lolrmm.io/tools/lightrmmagent/
+  reviewed_utc: '2026-12-08T22:03:52Z'
+- source_url: https://lolrmm.io/tools/logmein/
+  name: LogMeIn
+  reason: Source entry is a publisher or product-family umbrella rather than a distinct
+    application; Umbrella brand overlaps the distinct current Pro and Rescue products;
+    no separate generic LogMeIn card.
+  checked_urls:
+  - https://lolrmm.io/tools/logmein/
+  reviewed_utc: '2026-12-08T22:07:37Z'
+- source_url: https://lolrmm.io/tools/manageengine-servicedesk-plus/
+  name: ManageEngine ServiceDesk Plus
+  reason: 'Withheld from the RMM application queue: ServiceDesk Plus is an independently
+    documented IT service desk/ITSM product, not the Endpoint Central or RMM Central
+    agent.'
+  checked_urls:
+  - https://lolrmm.io/tools/manageengine-servicedesk-plus/
+  - https://www.manageengine.com/products/service-desk/
+  reviewed_utc: '2026-12-08T22:03:52Z'
+- source_url: https://lolrmm.io/tools/manageengine/
+  name: ManageEngine
+  reason: ManageEngine is a vendor umbrella, not an exact product identity; its RMM,
+    Endpoint Central, and Remote Access Plus products already have separate briefs.
+  checked_urls:
+  - https://lolrmm.io/tools/manageengine/
+  - https://www.manageengine.com/
+  reviewed_utc: '2026-12-08T22:03:52Z'
+- source_url: https://lolrmm.io/tools/mini-rmm-agent/
+  name: Mini RMM Agent
+  reason: LOLRMM explicitly says the custom Mini RMM sample has no independently verified
+    publisher or product source; a self-install path does not establish a legitimate
+    vendor product.
+  checked_urls:
+  - https://lolrmm.io/tools/mini-rmm-agent/
+  - https://github.com/magicsword-io/LOLRMM/blob/main/yaml/mini_rmm.yaml
+  reviewed_utc: '2026-12-08T22:03:52Z'
+- source_url: https://lolrmm.io/tools/netreo/
+  name: Netreo
+  reason: 'Withheld from the RMM application queue: Current product is infrastructure/network
+    monitoring; its optional Path Insight Agent is a separate component. A Netreo-specific
+    general RMM endpoint package was not verified.'
+  checked_urls:
+  - https://lolrmm.io/tools/netreo/
+  - https://community.bmc.com/s/article/Netreo---Path-Insight-Agent-installation-fails-when-run-using-PowerShell
+  reviewed_utc: '2026-12-08T22:07:37Z'
+- source_url: https://lolrmm.io/tools/nvda-non-visual-desktop-access/
+  name: NVDA (Non-Visual Desktop Access)
+  reason: 'Withheld from the RMM application queue: NVDA is an independently documented
+    Windows screen reader, not a remote management agent.'
+  checked_urls:
+  - https://lolrmm.io/tools/nvda-non-visual-desktop-access/
+  - https://www.nvaccess.org/about-nvda/
+  reviewed_utc: '2026-12-08T22:03:52Z'
+- source_url: https://lolrmm.io/tools/qq-im-remote-assistance/
+  name: QQ IM-remote assistance
+  reason: 'Withheld from the RMM application queue: Remote assistance is a feature
+    of the larger QQ messaging client; no independent QQ remote-assistance endpoint
+    package was established. Avoid a separate product card or borrowing indicators
+    from all QQ installations.'
+  checked_urls:
+  - https://lolrmm.io/tools/qq-im-remote-assistance/
+  - https://im.qq.com/
+  reviewed_utc: '2026-12-08T22:07:37Z'
+- source_url: https://lolrmm.io/tools/rapid7/
+  name: Rapid7
+  reason: Source entry is a publisher or product-family umbrella rather than a distinct
+    application; Publisher umbrella; existing Insight Agent card covers the specific
+    endpoint product, and a generic Rapid7 card would collide.
+  checked_urls:
+  - https://lolrmm.io/tools/rapid7/
+  reviewed_utc: '2026-12-08T22:07:37Z'
+- source_url: https://lolrmm.io/tools/remcos/
+  name: Remcos
+  reason: Commercial remote-access trojan, not a verified benign enterprise RMM product;
+    configurable payload names do not support an application-presence card.
+  checked_urls:
+  - https://lolrmm.io/tools/remcos/
+  - https://attack.mitre.org/software/S0332/
+  - https://www.cisa.gov/sites/default/files/publications/aa22-216a-2021-top-malware-strains.pdf
+  reviewed_utc: '2026-12-08T22:07:37Z'
+- source_url: https://lolrmm.io/tools/royal-apps/
+  name: Royal Apps
+  reason: Source entry is a publisher or product-family umbrella rather than a distinct
+    application; Publisher/product umbrella; Royal TS and Royal Server already have
+    distinct cards.
+  checked_urls:
+  - https://lolrmm.io/tools/royal-apps/
+  reviewed_utc: '2026-12-08T22:07:37Z'
+- source_url: https://lolrmm.io/tools/runsmart/
+  name: RunSmart
+  reason: 'Withheld from the RMM application queue: Current RunSmart at runsmart.io
+    is data-center infrastructure monitoring and automation, not a documented endpoint
+    remote-control or RMM agent. The name also collides with an unrelated fitness
+    app.'
+  checked_urls:
+  - https://lolrmm.io/tools/runsmart/
+  - https://runsmart.io/solutions/
+  - https://runsmart.io/wp-content/uploads/2017/12/451_Reprint_Baselayer_21NOV20171.pdf
+  reviewed_utc: '2026-12-08T22:07:37Z'
+- source_url: https://lolrmm.io/tools/sentinel-rmm/
+  name: Sentinel RMM
+  reason: 'Withheld from the RMM application queue: GitHub topic index and LOLRMM
+    identify a self-hosted Sentinel RMM project, but its pinned source/release could
+    not be fetched at review; no currently distributable package was verified.'
+  checked_urls:
+  - https://lolrmm.io/tools/sentinel-rmm/
+  - https://github.com/topics/patch-management?o=desc&s=updated
+  - https://github.com/codexX64/sentinel-rmm
+  - https://github.com/codexX64/sentinel-rmm/blob/554a21d64ab3a03df81520e1519ecb97cc1466bf/agent/sentinel-agent.py
+  reviewed_utc: '2026-12-08T22:03:52Z'
+- source_url: https://lolrmm.io/tools/sorillus/
+  name: Sorillus
+  reason: No independently verifiable legitimate enterprise RMM publisher or supported
+    distribution was found. eSentire identifies Sorillus as a Java RAT sold on a hacking
+    site, with configurable malicious payloads. The stale LOLRMM RMM label does not
+    establish a benign product.
+  checked_urls:
+  - https://lolrmm.io/tools/sorillus/
+  - https://sorillus.com/
+  - https://www.esentire.com/blog/sorillus-rat
+  - https://github.com/redcanaryco/surveyor/blob/master/definitions/remote-admin.json
+  reviewed_utc: '2026-12-08T22:07:37Z'
+- source_url: https://lolrmm.io/tools/spyanywhere/
+  name: SpyAnywhere
+  reason: 'Withheld from the RMM application queue: The current SpyAnywhere Cloud
+    service is coupled to SpyAgent, while older standalone SpyAnywhere used a distinct
+    executable. The LOLRMM-listed sysdiag.exe belongs to SpyAgent, so no single endpoint
+    identity can safely be assigned.'
+  checked_urls:
+  - https://lolrmm.io/tools/spyanywhere/
+  - https://www.spytech-web.com/software.shtml
+  - https://www.spytech-web.com/help/docs/spyanywhere.htm
+  - https://www.spytech-web.com/help/spyanywherefaq.shtml
+  reviewed_utc: '2026-12-08T22:07:37Z'
+- source_url: https://lolrmm.io/tools/unisystem-rmm/
+  name: UniSystem RMM
+  reason: UniRMM sample metadata and a matching product-branded site were reported
+    by LOLRMM, but site ownership/legal publisher identity was not independently verified
+    and the site was inaccessible during this review.
+  checked_urls:
+  - https://lolrmm.io/tools/unisystem-rmm/
+  - https://xelvarunetio.pro/
+  reviewed_utc: '2026-12-08T22:03:52Z'

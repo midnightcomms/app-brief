@@ -1,0 +1,25 @@
+title: Auvik Collector Application Path Presence
+id: 5197bfec-43f4-5089-81ac-d173fde1b7f8
+description: Finds Auvik Collector process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://support.auvik.com/hc/en-us/articles/208219653-Installing-the-Windows-collector-using-the-command-line
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \AuvikAgentService.exe
+    - \AuvikWatchdogService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Auvik\AuvikAgentService.exe
+    - C:\Program Files\Auvik\AuvikWatchdogService.exe
+  condition: selection_name and selection_path

@@ -1,0 +1,21 @@
+title: Salt Minion Process Network Activity
+id: b3f31e63-797e-537a-bfe4-8d36bab51f38
+description: Finds network connections by Windows processes associated with Salt Minion;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://knowledge.broadcom.com/external/article/402726/saltminion-services-on-a-windows-machine.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \salt-minion.exe
+  condition: selection

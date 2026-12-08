@@ -1,0 +1,21 @@
+title: Ivanti Neurons Agent Linux Process Presence
+id: bcc45c23-6b3e-5ba2-a48f-c30efdb564ac
+description: Finds Linux processes associated with Ivanti Neurons Agent; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://help.ivanti.com/ht/help/en_us/cloud/vnow/agent-deployment.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /stagentd
+  condition: selection

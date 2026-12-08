@@ -1,0 +1,27 @@
+title: Acronis Cyber Protect Connect Application Path Presence
+id: ee65000e-8cd1-5d8e-9b8a-c629c9b73425
+description: Finds Acronis Cyber Protect Connect process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://care.acronis.com/s/article/70116-Acronis-Cyber-Protect-Connect-Ports?language=en_US
+- https://processchecker.com/file/AcronisCyberProtectConnectAgentService.exe.html
+- https://www.processchecker.com/file/AcronisCyberProtectConnectAgent.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \AcronisCyberProtectConnectAgent.exe
+    - \AcronisCyberProtectConnectAgentService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Acronis Cyber Protect Connect Agent\
+  condition: selection_name and selection_path

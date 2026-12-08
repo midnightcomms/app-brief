@@ -1,0 +1,11 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:eset:management_agent:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=management%20agent
+  scope_note: NVD lists the versioned ESET Management Agent CPE; its CVE virtual-match query returns
+    one February 2026 advisory, outside this six-month window. This identity excludes ESET PROTECT
+    Server and antivirus.
+cves: []
+checked_utc: '2026-12-08T22:02:19Z'
+window_start_utc: '2026-06-08'

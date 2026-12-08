@@ -1,0 +1,21 @@
+title: FileWave Client Linux Process Presence
+id: adfa1f79-ccee-5c67-b8d2-7b22758b46d0
+description: Finds Linux processes associated with FileWave Client; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://kb.filewave.com/books/downloads/page/filewave-version-1700
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /fwcld
+  condition: selection

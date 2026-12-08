@@ -1,0 +1,7 @@
+// Application: FileWave Client
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("fwcld.exe") and (FolderPath startswith "C:\\Program Files\\FileWave\\client\\fwcld.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

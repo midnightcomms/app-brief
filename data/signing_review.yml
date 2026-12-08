@@ -2330,3 +2330,145 @@ products:
       source_party: first-party
       scope: Microsoft App Control FilePublisherRule for the IntuneWindowsAgent.exe executable at the cited version;
         confirm deployed build.
+  fleetd:
+    status: signer-observed
+    signers:
+    - name: Fleet Device Management Inc
+      source: https://fleetdm.com/guides/configure-your-edr-to-allow-fleet
+      source_party: first-party
+      scope: Fleet's EDR guide names its binary publisher for allowlisting; current leaf certificate details were not verified.
+    reviewed_utc: '2026-12-08T21:59:40Z'
+  filewave-client:
+    status: not-established
+    scope: A July 2026 vendor bulletin identifies former macOS Team ID UWMR88SA8G on affected Kiosk-related
+      code and a replacement signing certificate, but neither a current leaf signer nor fingerprint was verified.
+    reviewed_utc: '2026-12-08T22:05:09Z'
+  acronis-cyber-protect-connect:
+    status: not-established
+    scope: No leaf code-signing certificate or sample-scoped signing subject was verified
+      for exact Cyber Protect Connect agent binaries.
+    reviewed_utc: '2026-12-08T22:03:52Z'
+  any-support:
+    status: signer-observed
+    signers:
+    - name: KOINO Co.,Ltd.
+      source: https://www.herdprotect.com/koinohost.exe-e4301669e8e52baf91e7e3306d11185f91d8f549.aspx
+      source_party: third-party
+      scope: Historical Windows KoinoHost.exe version 4 sample with expired 2009–2010
+        VeriSign-issued certificate; current signer unverified.
+    reviewed_utc: '2026-12-08T22:07:11Z'
+  auvik:
+    status: not-established
+    scope: Current Auvik Collector Windows code-signing subject and leaf certificate
+      were not verified.
+    reviewed_utc: '2026-12-08T22:07:11Z'
+  barracuda-rmm:
+    status: not-established
+    scope: Barracuda Networks, Inc. is shown as file publisher for historical MWExpertSystem.exe;
+      an Authenticode signer subject was not verified.
+    reviewed_utc: '2026-12-08T22:07:11Z'
+  deskroll:
+    status: not-established
+    scope: No product-scoped Windows or macOS signing certificate or signer name was
+      verified.
+    reviewed_utc: '2026-12-08T22:07:37Z'
+  eset-remote-administrator:
+    status: not-established
+    scope: Current ERAAgent.exe Authenticode subject and leaf certificate were not verified.
+    reviewed_utc: '2026-12-08T22:07:11Z'
+  i-m-intouch:
+    status: not-established
+    scope: No current IIT.exe Authenticode signer or leaf certificate verified.
+    reviewed_utc: '2026-12-08T22:07:11Z'
+  intelliadmin-remote-control:
+    status: not-established
+    scope: No product-specific verified Authenticode subject for current viewer or agent.
+    reviewed_utc: '2026-12-08T22:07:11Z'
+  khelpdesk:
+    status: signer-observed
+    signers:
+    - name: KHELPDESK TECHNOLOGY LTDA
+      source: https://lolrmm.io/tools/khelpdesk/
+      source_party: third-party
+      scope: LOLRMM Windows sample signer observation; exact release and white-label
+        variant require local validation.
+    - name: Maicon Luis Ferreira
+      source: https://lolrmm.io/tools/khelpdesk/
+      source_party: third-party
+      scope: Historical second Windows sample signer observation; do not assume current
+        builds use this signer.
+    reviewed_utc: '2026-12-08T22:03:52Z'
+  kickidler:
+    status: not-established
+    scope: Legal vendor identity is documented; no product-scoped endpoint signing certificate
+      or signer name was verified.
+    reviewed_utc: '2026-12-08T22:07:37Z'
+  logmein-pro:
+    status: signer-observed
+    signers:
+    - name: GoTo Technologies USA, LLC
+      source: https://download.org/windows/logmein
+      source_party: third-party
+      scope: Third-party September 2026 LogMeIn installer sample only; Pro host executable
+        and release-specific leaf certificate not verified.
+    reviewed_utc: '2026-12-08T22:07:37Z'
+  pocket-controller:
+    status: not-established
+    scope: Historical file metadata names SOTI Inc. as vendor, but no verified signing
+      certificate or signer was established for PocketController.exe.
+    reviewed_utc: '2026-12-08T22:03:52Z'
+  remmon:
+    status: not-established
+    scope: No signed Windows or Linux project release sample was verified.
+    reviewed_utc: '2026-12-08T22:07:37Z'
+  remote-ripple:
+    status: not-established
+    scope: No product-specific signer or leaf certificate for a current Windows RemoteRipple.exe
+      sample was verified.
+    reviewed_utc: '2026-12-08T22:03:52Z'
+  controlup-for-desktops:
+    status: not-established
+    scope: SIP Agent publisher metadata is not an authenticated code-signing subject;
+      Agent ONE signing statements cannot be assigned to SIPAgent.exe.
+    reviewed_utc: '2026-12-08T22:14:15Z'
+  ivanti-neurons-agent:
+    status: not-established
+    scope: Ivanti publisher identity and a third-party Neurons installed-file census
+      do not verify the current STAgent.exe Authenticode subject.
+    reviewed_utc: '2026-12-08T22:14:15Z'
+  meraki-systems-manager-agent:
+    status: not-established
+    scope: A historical PCC Agent signature complaint does not verify the current m_agent_service.exe
+      signer or certificate.
+    reviewed_utc: '2026-12-08T22:14:15Z'
+  cfengine-agent:
+    status: not-established
+    scope: No current product-specific Windows Authenticode subject or leaf certificate
+      was verified for CFEngine Enterprise MSI/agent.
+    reviewed_utc: '2026-12-08T22:15:13Z'
+  munki:
+    status: signer-observed
+    signers:
+    - name: MacAdmins Open Source (Team ID T4SK8ZXCXG)
+      source: https://github.com/munki/munki/wiki/PPPC-Privacy-permissions
+      source_party: first-party
+      scope: Publisher documentation gives code requirement for MacAdmins-signed Munki
+        6/7 managedsoftwareupdate. Other distributions and self-built packages can differ;
+        no leaf certificate fingerprint verified.
+    reviewed_utc: '2026-12-08T22:15:13Z'
+  salt-minion:
+    status: not-established
+    scope: No release-specific Windows or macOS signer/certificate was verified for
+      current Salt Minion packages.
+    reviewed_utc: '2026-12-08T22:15:13Z'
+  hexnode-uem:
+    status: not-established
+    scope: No release-specific Windows Authenticode signer or Mac certificate subject
+      was verified. Publisher documents Apple Team ID BX6L6CPUN8 for the Mac daemon,
+      which is a team identifier rather than a certificate.
+    reviewed_utc: '2026-12-08T22:13:10Z'
+  rippling-device-management:
+    status: not-established
+    scope: No release-specific Windows or Mac agent signing certificate or signer name
+      was verified.
+    reviewed_utc: '2026-12-08T22:13:10Z'

@@ -11,16 +11,24 @@ source_names:
 source_urls:
 - https://lolrmm.io/tools/remobo/
 source_record_count: 1
+identity_evidence:
+- url: https://www.softpedia.com/get/Network-Tools/Misc-Networking-Tools/Remobo.shtml
+  party: third-party
+identity_reviewed_utc: '2026-12-08T22:07:37Z'
 source_supported_os_claims: []
-updated: '2026-12-07'
-updated_utc: '2026-12-07T17:08:25Z'
+updated: '2026-12-08'
+updated_utc: '2026-12-08T22:18:28Z'
 ---
 
 # Remobo
 
 ## Research status
 
-LOLRMM lists this entry as RMM. AppBrief has not yet verified the product identity, endpoint process and path, signer, network destination, company facts, or six-month CVE mapping. This is an in-progress research lead and has no downloadable detection templates. Source classification is provisional until AppBrief reviews the actual product.
+LOLRMM lists this entry as RMM. AppBrief independently reviewed the product identity; endpoint process and path, signer, network destination, company facts, and six-month CVE mapping remain unverified. This is an in-progress research lead and has no downloadable detection templates. Source classification is provisional until AppBrief completes product-specific endpoint research.
+
+## Independent identity evidence
+
+- [Independent product identity](https://www.softpedia.com/get/Network-Tools/Misc-Networking-Tools/Remobo.shtml) (Third party)
 
 ## Source-listed operating systems
 
@@ -28,7 +36,7 @@ Not established in the source entry. These are source claims, not verified endpo
 
 ## Next research steps
 
-Confirm the exact vendor and product, supported desktop builds, installed processes and paths, signer identity, network behavior, business facts, threat research, and NVD product mapping from independent evidence. Promote to `apps/<category>/` only after the publication linter accepts the sourced brief and generated detections.
+Confirm supported desktop builds, installed processes and paths, signer identity, network behavior, business facts, threat research, and NVD product mapping from independent evidence. Promote to `apps/<category>/` only after the publication linter accepts the sourced brief and generated detections.
 
 ## Credits and sources
 

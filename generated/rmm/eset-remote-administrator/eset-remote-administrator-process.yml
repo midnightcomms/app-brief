@@ -1,0 +1,24 @@
+title: ESET Management Agent (Remote Administrator) Application Process Presence
+id: 0984ae69-d64d-5585-9a81-9d512ae68524
+description: Finds Windows processes associated with ESET Management Agent (Remote
+  Administrator) for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://support.eset.com/en/kb7846-deploy-eset-management-agent-using-microsoft-intune-microsoft-endpoint-manager
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ERAAgent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\ESET\RemoteAdministrator\Agent\ERAAgent.exe
+  condition: selection_name and selection_path

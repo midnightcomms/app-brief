@@ -1,0 +1,7 @@
+// Application: Cisco Meraki Systems Manager Agent
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("m_agent_service.exe") and (FolderPath startswith "C:\\Program Files\\Meraki\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

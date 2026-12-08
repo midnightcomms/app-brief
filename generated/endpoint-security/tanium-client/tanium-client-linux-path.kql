@@ -1,0 +1,7 @@
+// Application: Tanium Client
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("TaniumClient", "TaniumCX") and (FolderPath startswith "/opt/Tanium/TaniumClient/TaniumClient" or FolderPath startswith "/opt/Tanium/TaniumClient/TaniumCX")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

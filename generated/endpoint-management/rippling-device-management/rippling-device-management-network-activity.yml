@@ -1,0 +1,24 @@
+title: Rippling Device Management Process Network Activity
+id: 2d0539c0-a132-5294-a24d-bac785b7a996
+description: Finds network connections by Windows processes associated with Rippling
+  Device Management; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://www.huntress.com/blog/attackers-turn-mdm-into-remote-access
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \daemon.exe
+  selection_path:
+    Image|startswith:
+    - C:\Rippling\daemon.exe
+  condition: selection_name and selection_path

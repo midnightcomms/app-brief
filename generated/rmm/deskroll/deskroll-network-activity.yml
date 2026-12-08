@@ -1,0 +1,23 @@
+title: DeskRoll Process Network Activity
+id: d8705bd0-858f-585b-8505-af1b245852d1
+description: Finds network connections by Windows processes associated with DeskRoll;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://deskroll.com/help/article.php?id=58
+- https://discourse.deskroll.com/t/install-to-different-directory-deskroll-unattended-access/139
+- https://threatinfo.net/products/DeskRoll%20Remote%20Desktop
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \DeskRollUA.exe
+  condition: selection

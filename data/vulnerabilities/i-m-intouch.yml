@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=I%27m%20InTouch
+  scope_note: Exact product searches for I’m InTouch returned zero NVD CPE dictionary entries; no
+    reliable CPE-mapped CVE count is available.
+cves: []
+checked_utc: '2026-12-08T22:05:22Z'
+window_start_utc: '2026-06-08'

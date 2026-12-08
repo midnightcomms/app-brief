@@ -1,0 +1,11 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:fleetdm:fleet:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=fleetdm%20fleet
+  scope_note: Fleet platform/server product-family CPE; it is not an agent-only CPE. Assess server advisories against the control plane, not the fleetd endpoint binary.
+cves: []
+count_status: unknown
+count_note: NVD CVE virtual-match request for this product family returned HTTP 404 during the 2026-12-08 review. Fleet's project advisories are linked separately, but a complete CPE-associated six-month CVE count was not established.
+checked_utc: '2026-12-08T21:59:40Z'
+window_start_utc: '2026-06-08'

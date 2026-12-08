@@ -1,0 +1,25 @@
+title: DeskRoll Application Path Presence
+id: dbb15ed8-40a4-5b5b-be87-60f7c3c30baf
+description: Finds DeskRoll process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://deskroll.com/help/article.php?id=58
+- https://discourse.deskroll.com/t/install-to-different-directory-deskroll-unattended-access/139
+- https://threatinfo.net/products/DeskRoll%20Remote%20Desktop
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \DeskRollUA.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\DeskRoll Unattended Access\
+  condition: selection_name and selection_path

@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Tanium Client for applicati
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-08'
 references:
 - https://help.tanium.com/bundle/ug_client_cloud/page/client/requirements.html
 falsepositives:

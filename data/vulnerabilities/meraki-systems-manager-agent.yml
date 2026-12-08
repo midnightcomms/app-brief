@@ -1,0 +1,11 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:cisco:meraki_systems_manager:*:*:*:*:*:windows:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Meraki%20Systems%20Manager
+  scope_note: The NVD dictionary lists versioned Cisco Meraki Systems Manager Windows-agent CPEs.
+    The CPE family is Windows-scoped; it does not establish a macOS CPE. Its only virtual-match CVE
+    was published in September 2024, outside this six-month window.
+cves: []
+checked_utc: '2026-12-08T22:13:22Z'
+window_start_utc: '2026-06-08'

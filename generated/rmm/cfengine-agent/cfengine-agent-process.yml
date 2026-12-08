@@ -1,0 +1,21 @@
+title: CFEngine Agent Application Process Presence
+id: fd56d935-f7ae-5955-b29a-4a0469395638
+description: Finds Windows processes associated with CFEngine Agent for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://cfengine.com/blog/2025/change-in-behavior-findfiles/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \cf-agent.exe
+  condition: selection

@@ -1,0 +1,22 @@
+title: CFEngine Agent Linux Process Presence
+id: f7a4d22c-ab64-51a0-9c96-a5b4ded7635e
+description: Finds Linux processes associated with CFEngine Agent; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://docs.cfengine.com/docs/3.29/overview/directory-structure/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /cf-agent
+    - /cf-execd
+  condition: selection

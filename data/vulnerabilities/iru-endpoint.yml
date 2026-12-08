@@ -2,9 +2,20 @@ cpe:
   status: not-found
   identifiers: []
   source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Iru%20Endpoint%20Kandji%20Agent
-  scope_note: No exact current Iru Endpoint agent CPE was confirmed; legacy Kandji names and Mac/Windows
-    agent builds must be matched by version before counting CVEs.
-cves: []
-checked_utc: '2026-12-07T17:06:33Z'
-window_start_utc: '2026-06-07'
-cve_basis: cpe
+  scope_note: No exact current Iru Endpoint/Kandji Mac agent CPE was confirmed. The specific Mac agent
+    CVE is listed from the vendor release note and CVE record; do not apply it to the Windows agent or
+    infer a CPE-wide count.
+cves:
+- id: CVE-2026-39118
+  published_utc: '2026-06-15'
+  summary: Mac Kandji Agent before 4.7.5 (5374) allowed a local user to invoke restricted functionality
+    through insufficient client validation.
+  score: 6.1
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://www.iru.com/updates/2026/03/25/agent-4-7-5-5374
+  scope_note: Publisher scores 6.1 Medium; a CVE-program ADP record scores 8.4 High. Scope is the pre-4.7.5
+    Mac agent; the fix was released March 25 before June disclosure.
+checked_utc: '2026-12-08T22:14:53Z'
+window_start_utc: '2026-06-08'
+cve_basis: product-mention

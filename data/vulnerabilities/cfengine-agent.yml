@@ -1,0 +1,14 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:northern.tech:cfengine:*:*:*:*:enterprise:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Northern.tech%20CFEngine
+  scope_note: The verified CPE family is edition-scoped to CFEngine Enterprise and also covers the Linux policy
+    hub and Mission Portal. It cannot establish a vulnerability count for a client alone or the Community edition.
+    The CPE string is shown in an NVD affected-configuration record for CVE-2019-19394.
+cves: []
+count_status: unknown
+count_note: The NVD CPE API was inaccessible during this review, and indexed six-month results do not establish
+  a complete mapped-CPE count. The October 2026 PHP issues affect the Enterprise hub, not installed clients.
+checked_utc: '2026-12-08T22:14:17Z'
+window_start_utc: '2026-06-08'

@@ -1,0 +1,26 @@
+title: Cisco Meraki Systems Manager Agent Application Path Presence
+id: 25e02436-3026-5502-bfc0-d12fe4bab399
+description: Finds Cisco Meraki Systems Manager Agent process images in documented
+  installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://community.cisco.com/t5/endpoint-security/endpoint-not-showing-up-in-dashboard-curl-error-58-for-url/m-p/5430369
+- https://documentation.meraki.com/Platform_Management/SM_-_Endpoint_Management/Troubleshooting_and_Support/Troubleshooting/Systems_Manager_Logging_and_Troubleshooting
+- https://documentation.meraki.com/Platform_Management/SM_-_Endpoint_Management/Troubleshooting_and_Support/Troubleshooting/Troubleshooting_SM_Clients_that_Fail_to_Check-in_to_Dashboard
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \m_agent_service.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Meraki\
+  condition: selection_name and selection_path

@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Acronis%20Cyber%20Protect%20Connect
+  scope_note: No exact NVD CPE for the standalone Cyber Protect Connect/Remotix remote-access agent was established;
+    Acronis Cyber Protect backup-platform CPEs are excluded.
+cves: []
+checked_utc: '2026-12-08T22:01:14Z'
+window_start_utc: '2026-06-08'

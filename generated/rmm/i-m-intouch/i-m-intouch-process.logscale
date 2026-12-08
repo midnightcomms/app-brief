@@ -1,0 +1,8 @@
+// Application: I'm InTouch
+// Category: rmm
+// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.
+// Purpose: presence hunting, not a maliciousness verdict.
+#event_simpleName=ProcessRollup2
+| event_platform=Win
+| (ImageFileName=/\\(?:IIT\.exe)$/i and ImageFileName=/^(?:C:\\Program Files\\01 Com\\I'm InTouch\\BIN\\IIT\.exe)/i)
+| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

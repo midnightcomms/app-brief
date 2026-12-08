@@ -1,0 +1,23 @@
+title: AnySupport Process Network Activity
+id: 612f0d0f-5c38-53cb-a912-0c88d2e81222
+description: Finds network connections by Windows processes associated with AnySupport;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://anysupport.net/company_info.php?lang=en
+- https://www.herdprotect.com/koinoasserver.exe-4dab28959f40775d37b7000a062e38c27ad1adb2.aspx
+- https://www.herdprotect.com/koinohost.exe-e4301669e8e52baf91e7e3306d11185f91d8f549.aspx
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \KoinoHost.exe
+  condition: selection

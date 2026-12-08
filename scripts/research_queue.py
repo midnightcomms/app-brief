@@ -10,7 +10,7 @@ import yaml
 
 from chart_groups import load_groups
 from chart_brief_identity import load_links as load_chart_identity_links
-from lolrmm_sources import load as load_lolrmm_sources
+from lolrmm_sources import load as load_lolrmm_sources, load_admissions, load_exclusions, source_visible
 from ranked_catalog import ROOT, load, md_text, research_key, research_links
 
 
@@ -101,9 +101,11 @@ def rmm_queue() -> list[dict]:
     """Return LOLRMM source leads before the desktop popularity backlog."""
     briefs = {item["slug"] for item in brief_index().values()}
     source, candidates, _ = load_lolrmm_sources(briefs)
+    excluded = load_exclusions(source["records"])
+    admitted = load_admissions(source["records"])
     by_slug: dict[str, list[dict]] = {}
     for record in source["records"]:
-        if not record["brief_slug"]:
+        if not record["brief_slug"] and source_visible(record, admitted, excluded):
             by_slug.setdefault(record["product_slug"], []).append(record)
     result = []
     for meta, _ in candidates:

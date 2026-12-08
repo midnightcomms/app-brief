@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Kickidler
+  scope_note: The NVD CPE API was inaccessible during this review. A 2024 Kickidler CVE was located outside the six-month window, but no exact 1.0 CPE and current product-specific count were confirmed.
+cves: []
+checked_utc: '2026-12-08T22:04:15Z'
+window_start_utc: '2026-06-08'

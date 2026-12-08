@@ -1,0 +1,22 @@
+title: KHelpDesk Process Network Activity
+id: 00da5a93-1915-5f53-8433-4a2f708f17df
+description: Finds network connections by Windows processes associated with KHelpDesk;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://khelpdesk.com/pt-br/termos-de-uso/
+- https://lolrmm.io/tools/khelpdesk/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \KHelpDesk.exe
+  condition: selection

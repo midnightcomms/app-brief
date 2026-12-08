@@ -1,0 +1,27 @@
+title: Fleet Device Management (fleetd) Application Process Presence
+id: 9abe32b4-bc7d-5883-bf24-ce477ab79df5
+description: Finds Windows processes associated with Fleet Device Management (fleetd)
+  for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://fleetdm.com/guides/configure-your-edr-to-allow-fleet
+- https://fleetdm.com/guides/fleetd-authentication
+- https://help.factorialhr.com/gerenciamento-de-dispositivos/sentinelone
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \orbit.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Orbit\
+    - C:\Program Files\Orbit\bin\orbit\orbit.exe
+  condition: selection_name and selection_path

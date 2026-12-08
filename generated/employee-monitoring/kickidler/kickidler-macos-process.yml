@@ -1,0 +1,21 @@
+title: Kickidler 1.0 macOS Process Presence
+id: 86fb76b5-3dae-59b0-83e4-fc0abe6251f5
+description: Finds macOS processes associated with Kickidler 1.0; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://www.kickidler.com/for-it/faq/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /KickidlerGrabberAgent
+  condition: selection

@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=DeskRoll%20Remote%20Desktop
+  scope_note: The NVD CPE API was inaccessible during review. A historical Android DeskRoll CVE does not identify the current Windows unattended service or Mac/Linux support app.
+cves: []
+checked_utc: '2026-12-08T21:58:46Z'
+window_start_utc: '2026-06-08'

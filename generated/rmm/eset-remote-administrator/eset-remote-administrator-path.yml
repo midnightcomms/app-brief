@@ -1,0 +1,24 @@
+title: ESET Management Agent (Remote Administrator) Application Path Presence
+id: 9f3dd999-c4c5-5ddb-833a-0c210983261a
+description: Finds ESET Management Agent (Remote Administrator) process images in
+  documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-08'
+references:
+- https://support.eset.com/en/kb7846-deploy-eset-management-agent-using-microsoft-intune-microsoft-endpoint-manager
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ERAAgent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\ESET\RemoteAdministrator\Agent\ERAAgent.exe
+  condition: selection_name and selection_path
