@@ -1,0 +1,21 @@
+title: osquery macOS Process Presence
+id: b8c144fd-86cd-52fc-b29d-6f21a7230e8e
+description: Finds macOS processes associated with osquery; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://osquery.readthedocs.io/en/latest/installation/install-macos/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /osqueryd
+  condition: selection

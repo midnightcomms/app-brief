@@ -4,5 +4,5 @@
 // Process-attributed network activity; destinations are observations, not vendor IOCs.
 DeviceNetworkEvents
 | where Timestamp > ago(30d)
-| where InitiatingProcessFileName in~ ("MBCloudEA.exe", "MBAMService.exe")
+| where InitiatingProcessFileName in~ ("MBCloudEA.exe")
 | project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

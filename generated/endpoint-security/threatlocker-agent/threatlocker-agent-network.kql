@@ -1,0 +1,9 @@
+// Application: ThreatLocker Platform Agent
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("ThreatLockerService.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\ThreatLocker\\")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "corecdn.threatlocker.com" or RemoteHost endswith ".corecdn.threatlocker.com") or (RemoteHost =~ "apps.threatlocker.com" or RemoteHost endswith ".apps.threatlocker.com") or (RemoteHost =~ "macapps.threatlocker.com" or RemoteHost endswith ".macapps.threatlocker.com")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

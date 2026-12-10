@@ -1,0 +1,8 @@
+// Application: WatchGuard Endpoint Security 360 (formerly EPDR)
+// Category: endpoint-security
+// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.
+// Purpose: presence hunting, not a maliciousness verdict.
+#event_simpleName=ProcessRollup2
+| event_platform=Mac
+| ImageFileName=/(?:^\/Applications\/Endpoint\-Protection\.app\/Contents\/MacOS\/EndpointProtectionService\.app\/Contents\/MacOS\/NextLoader\.app\/Contents\/MacOS\/psanwatchdog$)/i
+| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

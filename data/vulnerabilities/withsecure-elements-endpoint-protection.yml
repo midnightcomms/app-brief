@@ -1,0 +1,14 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:withsecure:elements_endpoint_protection:-:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=WithSecure%20Elements%20Endpoint%20Protection
+  scope_note: NVD maps Elements Endpoint Protection as a family. Some historical records are under F-Secure or separate
+    WithSecure product CPEs. The CPE alone does not distinguish EPP from optional EDR or determine installed OS
+    modules.
+cves: []
+checked_utc: '2026-12-10T15:50:53Z'
+window_start_utc: '2026-06-10'
+count_status: unknown
+count_note: A product-name NVD query returned no in-window CVEs, but the CPE-specific query did not complete; related
+  F-Secure and shared-component mappings were not exhaustively reconciled.

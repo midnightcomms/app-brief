@@ -1,0 +1,7 @@
+// Application: Tenable Nessus Agent
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("nessusd.exe", "nessus-service.exe") and (FolderPath startswith "C:\\Program Files\\Tenable\\Nessus Agent\\nessusd.exe" or FolderPath startswith "C:\\Program Files\\Tenable\\Nessus Agent\\nessus-service.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

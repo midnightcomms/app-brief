@@ -1,0 +1,7 @@
+// Application: Cisco Secure Endpoint
+// Category: endpoint-security
+// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.
+// Purpose: presence hunting, not a maliciousness verdict.
+#event_simpleName=DnsRequest
+| DomainName=/^(?:cloud\-ec\-asn\.amp\.cisco\.com|mgmt\.amp\.cisco\.com|intake\.amp\.cisco\.com)$/i
+| table([@timestamp, aid, event_platform, DomainName, ContextProcessId], limit=1000)

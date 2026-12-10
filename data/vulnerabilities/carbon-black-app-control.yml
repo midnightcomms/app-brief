@@ -1,0 +1,13 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:vmware:carbon_black_app_control:8.7.0:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Carbon%20Black%20App%20Control
+  scope_note: This historical NVD App Control CPE is not an agent-only identifier and does not cover the current
+    Broadcom release without version review.
+cves: []
+checked_utc: '2026-12-10T16:17:15Z'
+window_start_utc: '2026-06-10'
+count_status: unknown
+count_note: A complete six-month NVD association count was not established for the OS- and version-scoped CPE family
+  in this review.

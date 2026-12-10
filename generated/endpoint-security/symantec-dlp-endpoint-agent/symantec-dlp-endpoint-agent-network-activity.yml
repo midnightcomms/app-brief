@@ -1,0 +1,25 @@
+title: Symantec DLP Endpoint Agent Process Network Activity
+id: 795f75a7-cd39-573f-90ad-68ed65a62b40
+description: Finds network connections by Windows processes associated with Symantec
+  DLP Endpoint Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://knowledge.broadcom.com/external/article?articleId=160045
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \edpa.exe
+    - \wdp.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Manufacturer\Endpoint Agent\
+  condition: selection_name and selection_path

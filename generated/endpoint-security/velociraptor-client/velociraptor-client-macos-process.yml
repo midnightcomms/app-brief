@@ -1,0 +1,21 @@
+title: Velociraptor Client macOS Process Presence
+id: 4c8f6dd9-2885-5290-a092-f42615b216f5
+description: Finds macOS processes associated with Velociraptor Client; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.velociraptor.app/docs/deployment/clients/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /velociraptor
+  condition: selection

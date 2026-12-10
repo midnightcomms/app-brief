@@ -4,7 +4,7 @@ description: Finds SentinelOne Singularity Endpoint process images in documented
   paths.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-10'
 references:
 - https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/sentinel-one/
 falsepositives:

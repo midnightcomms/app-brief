@@ -1,0 +1,26 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Wazuh%20Agent
+  scope_note: The NVD wazuh:wazuh CPE spans agent and manager components. It cannot provide an agent-only CVE count
+    without component review.
+cves:
+- id: CVE-2026-147497
+  published_utc: '2026-12-09'
+  summary: Agent and manager logcollector may follow a symlink in a writable wildcard-monitored path, exposing readable
+    files or stopping log collection; fixed in 4.14.10.
+  score: 7.1
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://github.com/wazuh/wazuh/security/advisories/GHSA-qj85-fhjg-c6jw
+- id: CVE-2026-74036
+  published_utc: '2026-10-13'
+  summary: Manager-controlled SCA policy path can bypass the agent remote-command gate and execute command checks
+    as root; fixed in 4.14.8.
+  score: 7.2
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://github.com/wazuh/wazuh/security/advisories/GHSA-qmhg-366r-jjfp
+checked_utc: '2026-12-10T15:37:11Z'
+window_start_utc: '2026-06-10'
+cve_basis: product-mention

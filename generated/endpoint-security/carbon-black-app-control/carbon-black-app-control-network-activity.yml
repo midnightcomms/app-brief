@@ -1,0 +1,24 @@
+title: Carbon Black App Control Process Network Activity
+id: 7b822e10-02c6-5bde-b325-acbe0b3d141f
+description: Finds network connections by Windows processes associated with Carbon
+  Black App Control; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://knowledge.broadcom.com/external/article/286729/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Parity.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Bit9\Parity Agent\Parity.exe
+  condition: selection_name and selection_path

@@ -1,0 +1,21 @@
+title: Dr.Web Security Space Linux Process Presence
+id: e2c7d11c-bc81-5805-916a-0b8cec812bca
+description: Finds Linux processes associated with Dr.Web Security Space; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://cdn-download.drweb.com/pub/drweb/unix/workstation/11.1/documentation/drweb-11.1-ss-linux-en.pdf
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /drweb-se
+  condition: selection

@@ -1,0 +1,26 @@
+title: Safetica Client Process Network Activity
+id: 2f212004-b482-5940-b6fc-b9a4722070d4
+description: Finds network connections by Windows processes associated with Safetica
+  Client; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://support.safetica.com/en/knowledge-base/set-up-exceptions-for-safetica-client-in-antivirus
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \STCservice.exe
+    - \STContentservice.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Safetica\STCservice.exe
+    - C:\Program Files\Safetica\netcore\STContentservice.exe
+  condition: selection_name and selection_path

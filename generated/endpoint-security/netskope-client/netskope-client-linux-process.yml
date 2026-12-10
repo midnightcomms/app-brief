@@ -1,0 +1,21 @@
+title: Netskope Client Linux Process Presence
+id: 554653a4-ff87-5e69-a46d-a2272a8f4c7a
+description: Finds Linux processes associated with Netskope Client; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.netskope.com/fr/en/exceptions-for-anti-virus-applications
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /stAgentSvc
+  condition: selection

@@ -1,0 +1,21 @@
+title: osquery Linux Process Presence
+id: 0e3ebf54-2d6e-5eca-9a1e-4139e5d6e284
+description: Finds Linux processes associated with osquery; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://osquery.readthedocs.io/en/stable/installation/install-linux/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /osqueryd
+  condition: selection

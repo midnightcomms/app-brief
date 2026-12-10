@@ -1,0 +1,15 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:zscaler:client_connector:-:*:*:*:*:windows:*:*
+  - cpe:2.3:a:zscaler:client_connector:-:*:*:*:*:macos:*:*
+  - cpe:2.3:a:zscaler:client_connector:-:*:*:*:*:linux:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Zscaler%20Client%20Connector
+  scope_note: NVD has OS-specific Client Connector families; match the installed OS and version. These are not CPEs
+    for the ZIA or ZPA cloud service.
+cves: []
+checked_utc: '2026-12-10T16:05:28Z'
+window_start_utc: '2026-06-10'
+count_status: unknown
+count_note: A complete six-month NVD association count was not established for the OS- and version-scoped CPE family
+  in this review.

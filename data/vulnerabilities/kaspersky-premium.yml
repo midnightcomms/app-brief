@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Kaspersky%20Premium
+  scope_note: Premium is a cross-platform consumer subscription; no exact CPE was verified that covers its Windows, Mac and Linux applications together. Product-specific advisories must be scoped to the installed component.
+cves: []
+checked_utc: '2026-12-10T15:46:24Z'
+window_start_utc: '2026-06-10'

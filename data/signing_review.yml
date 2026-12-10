@@ -1,4 +1,4 @@
-reviewed_utc: '2026-12-10T14:09:47Z'
+reviewed_utc: '2026-12-10T15:44:46Z'
 products:
   adot:
     status: not-applicable
@@ -3041,3 +3041,644 @@ products:
     scope: Current executable leaf certificate or platform signing identity not established
       for exact ranked Linux Flatpak; inspect deployed artifact.
     source: https://raw.githubusercontent.com/flathub/com.github.xournalpp.xournalpp/master/com.github.xournalpp.xournalpp.yaml
+  cisco-secure-endpoint:
+    status: not-established
+    scope: Cisco connector documentation establishes product identity and executable paths, but no current Windows Authenticode subject, Mac Team ID, or package-signing leaf was sampled.
+    source: https://docs.amp.cisco.com/en/SecureEndpoint/Secure%20Endpoint%20User%20Guide.pdf
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  fortiedr-collector:
+    status: not-established
+    scope: Fortinet's support inventory identifies Collector paths across Windows, macOS, and Linux but does not expose a current leaf signer, Team ID, or fingerprint.
+    source: https://community.fortinet.com/fortiendpoint-71/technical-tip-what-to-provide-when-opening-a-fortiendpoint-ticket-with-tac-224416
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  trend-micro-apex-one:
+    status: signer-observed
+    signers:
+    - name: Trend Micro Apple Team ID E8P47U2H32
+      source: https://success.trendmicro.com/en-us/solution/ka-0011072
+      source_party: first-party
+      scope: Publisher Mac MDM profile documents the Team ID with Apex One (Mac) bundle ID com.trendmicro.tmsm.MainUI and shared iCore extensions; no current leaf fingerprint or Windows Authenticode subject established.
+      queryable: false
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  bitdefender-gravityzone-best:
+    status: signer-observed
+    signers:
+    - name: Bitdefender SRL
+      source: https://www.freefixer.com/library/file/epsecurityservice.exe-286495/
+      source_party: third-party
+      scope: Historical Windows EPSecurityService.exe sample, version 6.6.1.35; current BEST signer and leaf certificate
+        require verification.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  checkpoint-harmony-endpoint:
+    status: signer-observed
+    signers:
+    - name: Check Point Software Technologies Ltd.
+      source: https://www.herdprotect.com/cpda.exe-38818de91dd04f717227f8cb3d543e19c2cc7b8c.aspx
+      source_party: third-party
+      scope: Historical Windows Endpoint Security cpda.exe sample; current client signer and leaf certificate require
+        verification.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  palo-alto-cortex-xdr:
+    status: not-established
+    scope: Current Windows cyserver.exe signer was not established. Vendor MDM documentation identifies macOS Team
+      ID PXPZ95SK77, but this is not a Windows certificate subject.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  eset-endpoint-security:
+    status: signer-observed
+    signers:
+    - name: ESET, spol. s r.o.
+      source: https://analysepc.malekal.com/en/software/eset/
+      source_party: third-party
+      scope: Windows ekrn.exe signed sample under ESET Security directory; ekrn.exe is shared across ESET editions
+        and does not uniquely prove Endpoint Security.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  elastic-defend:
+    status: signer-observed
+    signers:
+    - name: Elasticsearch, Inc.
+      source: https://www.elastic.co/guide/en/security/8.19/release-notes-header-8.1.0.html
+      source_party: first-party
+      scope: Elastic Endpoint Security 8.1 release note names the new primary signer of Windows elastic-endpoint.exe;
+        verify the deployed version.
+    - name: ELASTICSEARCH B.V.
+      source: https://www.elastic.co/guide/en/security/8.19/release-notes-header-8.1.0.html
+      source_party: first-party
+      scope: Historical primary signer of Windows elastic-endpoint.exe before the documented 8.1 transition.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  netskope-client:
+    status: signer-observed
+    signers:
+    - name: netSkope Inc
+      source: https://wapt.tranquil.it/store/en/details/tis-netskope-client_111.1.0.1994-0_windows_10.0_PROD.wapt
+      source_party: third-party
+      scope: Windows stAgentSvc.exe in 2024 Netskope Client 111.1.0.1994 package; not a current certificate fingerprint.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  forcepoint-dlp-endpoint:
+    status: signer-observed
+    signers:
+    - name: Websense, Inc.
+      source: https://www.freefixer.com/library/file/wepsvc.exe-292431/
+      source_party: third-party
+      scope: Legacy Windows Forcepoint Endpoint wepsvc.exe 8.5 sample; verify current DLP release signer.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  wazuh-agent:
+    status: signer-observed
+    signers:
+    - name: Wazuh
+      source: https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/iron-tiger-sysupdate-adds-linux-targeting
+      source_party: third-party
+      scope: Historical signed Windows wazuh-agent.exe observed in DLL-sideloading research; verify current package.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  velociraptor-client:
+    status: not-established
+    scope: Publisher documentation says official binaries are signed but does not establish a current Windows signer
+      subject or certificate fingerprint for the client package.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  osquery:
+    status: signer-observed
+    signers:
+    - name: OSQUERY a Series of LF Projects, LLC
+      source: https://malwaretips.com/blogs/osqueryd-exe/
+      source_party: third-party
+      scope: Independent Windows osqueryd.exe 5.24.1 official release inspection; compare against installed version.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  bitdefender-security:
+    status: signer-observed
+    signers:
+    - name: Bitdefender SRL
+      source: https://analysepc.malekal.com/software/bitdefender/
+      source_party: third-party
+      scope: Windows consumer Bitdefender sample in a 2026 endpoint inventory; current certificate fingerprint not
+        established.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  avast-antivirus:
+    status: signer-observed
+    signers:
+    - name: Gen Digital Inc.
+      source: https://analysepc.malekal.com/en/software/avast/
+      source_party: third-party
+      scope: 2026 Windows Avast antivirus/Suite samples; older Avast Software s.r.o. samples differ.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  avg-antivirus:
+    status: signer-observed
+    signers:
+    - name: Gen Digital Inc.
+      source: https://analysepc.malekal.com/en/software/avg/
+      source_party: third-party
+      scope: 2026 Windows AVG Antivirus sample; not a Mac signing assertion.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  norton-360:
+    status: signer-observed
+    signers:
+    - name: Gen Digital Inc.
+      source: https://www.freefixer.com/library/file/NortonSvc.exe-323668/
+      source_party: third-party
+      scope: Norton 360 Windows NortonSvc.exe version 26.11.11250 sample; certificate fingerprint not established.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  huntress-agent:
+    status: signer-observed
+    signers:
+    - name: Huntress Labs Inc.
+      source: https://www.geekstogo.com/forum/topic/377753-the-computer-has-been-slowing-down-online-for-the-last-several-months-306/
+      source_party: third-party
+      scope: 2026 Windows service log records HuntressAgent.exe as signed by this publisher; current leaf fingerprint not established.
+    - name: Huntress Labs Inc (7W6HQ9J9XA)
+      source: https://downloads.lib.utah.edu/media_streaming_presentation_documents/pdf/mac_mgrs/20250319_mm/misEducation_-_MacAdmins_2025.pdf#page=63
+      source_party: third-party
+      scope: 2025 university Mac code-signing example reports Developer ID and Team ID for Huntress; verify current package.
+      queryable: false
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  code42-incydr-endpoint-agent:
+    status: not-established
+    scope: Mimecast says the Windows insider-risk agent is Authenticode signed and macOS
+      is signed/notarized, but does not state a signer subject, Team ID, or current
+      certificate fingerprint.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  symantec-dlp-endpoint-agent:
+    status: signer-observed
+    signers:
+    - name: Symantec Corporation
+      source: https://www.freefixer.com/library/file/edpa.exe-189737/
+      source_party: third-party
+      scope: Windows edpa.exe 12.5.1000.01038 historical sample; current Broadcom-signed
+        builds may differ.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  fortra-digital-guardian-agent:
+    status: not-established
+    scope: Fortra says all agent components are signed but a current signer subject
+      or certificate fingerprint was not established. Digital Guardian, Inc. in driver
+      provider metadata is not a signature.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  cyberhaven-endpoint-agent:
+    status: not-established
+    scope: Cyberhaven says Windows and Mac sensor packages are code-signed, but no verified
+      signer subject, Apple Team ID, or fingerprint was established.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  trellix-dlp-endpoint:
+    status: signer-observed
+    signers:
+    - name: McAfee, Inc.
+      source: https://www.freefixer.com/library/file/fcag.exe-302297/
+      source_party: third-party
+      scope: Historical Windows fcag.exe 11.0.500 build; current Trellix-branded build
+        signer requires verification.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  threatlocker-agent:
+    status: not-established
+    scope: Product-scoped Windows signer, Mac Team ID, Linux package signer, and current certificate fingerprint were not established from reviewed sources.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  trellix-endpoint-security:
+    status: signer-observed
+    signers:
+    - name: McAfee, Inc.
+      source: https://www.freefixer.com/library/file/mfetp.exe-287626/
+      source_party: third-party
+      scope: Historical Windows mfetp.exe sample from ENS predecessor branding; current
+        Trellix certificate unverified.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  symantec-endpoint-security:
+    status: signer-observed
+    signers:
+    - name: Broadcom
+      source: https://softwaretested.com/file-library/file/ccsvchst.exe-broadcom/
+      source_party: third-party
+      scope: Older ccSvcHst.exe sample under Symantec Endpoint Protection 14.3; shared
+        SEP/SES client, current certificate unverified.
+    - name: Symantec Corporation
+      source: https://www.bleepingcomputer.com/forums/t/682407/w97downloader-help/
+      source_party: third-party
+      scope: Historical SEP ccSvcHst.exe service signature; enterprise business changed
+        ownership in 2019.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  withsecure-elements-endpoint-protection:
+    status: not-established
+    scope: Current Elements EPP code signer/leaf certificate not verified for Windows,
+      macOS, or Linux packages. Legacy F-Secure naming is not certificate evidence.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  acronis-cyber-protect:
+    status: signer-observed
+    signers:
+    - name: Acronis International GmbH
+      source: https://www.bleepingcomputer.com/forums/t/773185/help-with-someone-hacking-into-my-computer/
+      source_party: third-party
+      scope: Historical Windows adp-agent.exe observation; shared Acronis agent, not
+        proof of a Cyber Protect 17 certificate.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  g-data-endpoint-protection:
+    status: signer-observed
+    signers:
+    - name: G DATA CyberDefense AG
+      source: https://www.trojaner-board.de/209517-trojan-generickd-72880600-engine-a-lokalen-benutzerdaten-gefunden-windows-server-2016-a.html
+      source_party: third-party
+      scope: Windows GdAgentSrv.exe service in a May 2024 host log, under G DATA Security
+        Client root; current leaf certificate unverified.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  kaspersky-premium:
+    status: signer-observed
+    signers:
+    - name: Kaspersky Labs GmbH
+      source: https://analysepc.malekal.com/software/kaspersky/
+      source_party: third-party
+      scope: Windows Kaspersky Antivirus 21.26 avp.exe sample in 2026 inventory; no
+        Premium entitlement or Mac/Linux signer assertion.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  avira-prime:
+    status: signer-observed
+    signers:
+    - name: Avira Operations GmbH
+      source: https://analysepc.malekal.com/en/software/avira/
+      source_party: third-party
+      scope: 2026 Avira-branded Windows antivirus inventory; the core engine can appear
+        in other vendors' products and does not identify Prime entitlement.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  sophos-home:
+    status: signer-observed
+    signers:
+    - name: Sophos Ltd
+      source: https://www.bleepingcomputer.com/forums/t/816032/i-need-some-help-removing-a-infostealer/
+      source_party: third-party
+      scope: Windows Sophos Home UI process attribution in a product-labeled endpoint
+        log; no certificate fingerprint or Mac team ID.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  f-secure-total:
+    status: not-established
+    scope: A current Authenticode signer for the Total-branded endpointprotection.exe
+      sample was not verified; F-Secure Corporation is observed as app publisher, not
+      necessarily the Avira-powered component signer.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  malwarebytes-premium:
+    status: signer-observed
+    signers:
+    - name: Malwarebytes Inc
+      source: https://analysepc.malekal.com/en/software/malwarebytes/
+      source_party: third-party
+      scope: 2026 Windows Malwarebytes version 5 file inventory; not a certificate fingerprint,
+        Mac signing assertion or Premium entitlement proof.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  jamf-protect:
+    status: signer-observed
+    signers:
+    - name: Jamf Apple Team ID 483DWKW443
+      source: https://learn.jamf.com/r/en-US/jamf-protect-documentation/Creating_an_Exception_Set
+      source_party: first-party
+      scope: Jamf's Protect signing-ID example gives the developer Team ID and com.jamf.protect.daemon app ID; current leaf certificate fingerprint not established.
+      queryable: false
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  cyberark-endpoint-privilege-manager:
+    status: not-established
+    scope: Apple Team ID DF8U2CCCD8 is documented for the CyberArk EPM macOS system
+      extension, but current Windows Authenticode subject and full certificate fingerprints
+      were not established.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  beyondtrust-endpoint-privilege-management:
+    status: signer-observed
+    signers:
+    - name: Avecto Ltd
+      source: https://www.herdprotect.com/defendpointservice.exe-1ce202f88862bc51effebafcd4e44509eb83ffd8.aspx
+      source_party: third-party
+      scope: Historical DefendpointService.exe Windows sample, version 4.0.247; not
+        proof of current BeyondTrust-signed agents.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  delinea-privilege-manager:
+    status: not-established
+    scope: Apple Team ID UJDHBB2D6Q is documented for the Delinea/Thycotic macOS system
+      extension, but no full certificate fingerprint or current Windows signer subject
+      was established.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  admin-by-request:
+    status: not-established
+    scope: Apple Team ID AU2ALARPUP appears in publisher macOS code requirements, but
+      no full certificate fingerprint, Windows signer subject, or Linux package-signing
+      key was established.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  ivanti-application-control:
+    status: not-established
+    scope: Third-party file metadata names Ivanti/AppSense as publisher of older AMAgent.exe
+      builds but was not a verified Authenticode certificate review.
+    reviewed_utc: '2026-12-10T16:28:36Z'
+  clamav:
+    status: not-established
+    reviewed_utc: '2026-12-10T16:02:42Z'
+    scope: Publisher installation guide shows Cisco Talos GPG signatures for release archives, but this is not an installed executable code signer; no current Windows Authenticode subject, Apple Developer ID, or full certificate fingerprint was established.
+  kaspersky-endpoint-security-business:
+      status: not-established
+      scope: No current product-specific signing subject or certificate fingerprint established.
+      reviewed_utc: '2026-12-10T16:01:32Z'
+  cybereason-defense-platform:
+      status: not-established
+      scope: No current product-specific signing subject or certificate fingerprint established.
+      reviewed_utc: '2026-12-10T16:01:32Z'
+  watchguard-endpoint-security-360:
+      status: not-established
+      scope: No current product-specific signing subject or certificate fingerprint established.
+      reviewed_utc: '2026-12-10T16:01:32Z'
+  deep-instinct-prevention:
+      status: not-established
+      scope: No current product-specific signing subject or certificate fingerprint established.
+      reviewed_utc: '2026-12-10T16:01:32Z'
+  webroot-business-endpoint-protection:
+      status: signer-observed
+      signers:
+      - name: Webroot Inc.
+        source: https://www.herdprotect.com/wrsa.exe-823d72364d824d2582932e36d4b15b26194b233f.aspx
+        source_party: third-party
+        scope: Historical Windows WRSA sample only; current OpenText package not verified.
+      reviewed_utc: '2026-12-10T16:01:32Z'
+  emsisoft-enterprise-security:
+      status: not-established
+      scope: No current product-specific signing subject or certificate fingerprint established.
+      reviewed_utc: '2026-12-10T16:01:32Z'
+  heimdal-endpoint-detection-response:
+      status: not-established
+      scope: No current product-specific signing subject or certificate fingerprint established.
+      reviewed_utc: '2026-12-10T16:01:32Z'
+  carbon-black-cloud-sensor:
+      status: signer-observed
+      signers:
+      - name: Carbon Black, Inc.
+        source: https://knowledge.broadcom.com/external/article/284917/carbon-black-cloud-how-to-view-digital-s.html
+        source_party: first-party
+        scope: Historical Carbon Black Cloud signing guidance, not a verified current leaf certificate.
+      reviewed_utc: '2026-12-10T16:01:32Z'
+  cylanceprotect-aurora-protect:
+      status: signer-observed
+      signers:
+      - name: Cylance, Inc.
+        source: https://docs.arcticwolf.com/en/aurora-endpoint-security/aurora-endpoint-security-setup/aurora-protect-desktop-upgrade/upgrade-the-aurora-protect-agent-to-version-3.x/troubleshoot-aurora-protect-agent-3.x
+        source_party: first-party
+        scope: First-party Mac system-extension identity; current Windows leaf certificate not established.
+        queryable: false
+      reviewed_utc: '2026-12-10T16:01:32Z'
+  quick-heal-total-security:
+    status: not-established
+    scope: Version 26 package publisher is Quick Heal Technologies Ltd.; a current Total Security executable Authenticode
+      signer was not independently checked.
+    reviewed_utc: '2026-12-10T16:05:02Z'
+  trend-micro-internet-security:
+    status: signer-observed
+    signers:
+    - name: Trend Micro, Inc.
+      source: https://www.freefixer.com/library/file/uiWinMgr.exe-75974/
+      source_party: third-party
+      scope: Historical signed uiWinMgr.exe Titanium UI sample; current Internet Security 17.9 signer and certificate
+        chain require validation.
+    reviewed_utc: '2026-12-10T16:05:02Z'
+  vipre-advanced-security:
+    status: not-established
+    scope: Current 12.2.1.296 package lists the files and publisher, not their verified current Authenticode certificate;
+      GFI-era signatures are historical.
+    reviewed_utc: '2026-12-10T16:05:02Z'
+  totalav:
+    status: signer-observed
+    signers:
+    - name: Total Security Limited
+      source: https://addremoveprograms.com/application/totalav-antivirus/
+      source_party: third-party
+      scope: Examined 2026 Windows v7 installer signer; installed TotalAV.exe and service binaries were not independently
+        signed-file verified.
+      queryable: false
+    reviewed_utc: '2026-12-10T16:05:02Z'
+  fortect-pc-suite:
+    status: signer-observed
+    signers:
+    - name: Fortect LTD
+      source: https://www.pcsystemfix.com/reviews/fortect/
+      source_party: third-party
+      scope: Independent October 2026 Windows PC Suite installer signature observation; no current endpoint binary
+        certificate fingerprint.
+      queryable: false
+    reviewed_utc: '2026-12-10T16:05:02Z'
+  k7-total-security:
+    status: signer-observed
+    signers:
+    - name: K7 Computing Pvt Ltd
+      source: https://www.herdprotect.com/signer-k7-computing-pvt-ltd-093f6320f02a758f911aaa408c245b99.aspx
+      source_party: third-party
+      scope: Historical K7TSMain.exe signed-file collection; its listed certificates expired before the current 17.x
+        patch era.
+    reviewed_utc: '2026-12-10T16:05:02Z'
+  g-data-total-security:
+    status: not-established
+    scope: Historical GDSC.exe signer and present package publisher differ in name; current 25.5 installed executable
+      signature was not confirmed.
+    reviewed_utc: '2026-12-10T16:05:02Z'
+  intego-one:
+    status: not-established
+    scope: Current publisher daemon names were reviewed, but the ONE macOS Developer ID, Team ID and certificate chain
+      were not verified.
+    reviewed_utc: '2026-12-10T16:05:02Z'
+  drweb-security-space:
+    status: not-established
+    scope: Product-labeled Windows endpoint log provides file publisher, not an Authenticode signature proof; current
+      Mac and Linux signer identity was not verified.
+    reviewed_utc: '2026-12-10T16:05:02Z'
+  clamxav:
+    status: not-established
+    scope: Current ClamXAV 3.11.1 Developer ID and privileged helper code-signing chain were not independently verified.
+    reviewed_utc: '2026-12-10T16:05:02Z'
+  zscaler-client-connector:
+    status: not-established
+    scope: Exact Windows Authenticode subject, Mac Developer ID, and Linux package signing key were not verified;
+      com.zscaler.zscaler is a bundle identifier only.
+    reviewed_utc: '2026-12-10T16:05:55Z'
+  cloudflare-one-client:
+    status: not-established
+    scope: No current code-signing subject, Team ID, or package signature fingerprint was verified for the WARP family.
+    reviewed_utc: '2026-12-10T16:05:55Z'
+  dnsfilter-roaming-client:
+    status: not-established
+    scope: Publisher process and path inventory does not disclose a current Windows Authenticode subject or Mac Developer
+      ID.
+    reviewed_utc: '2026-12-10T16:05:55Z'
+  netwrix-endpoint-protector:
+    status: not-established
+    scope: CoSoSys-to-Netwrix signing transition is documented, but a current exact Authenticode subject or certificate
+      fingerprint was not verified.
+    reviewed_utc: '2026-12-10T16:05:55Z'
+  safetica-client:
+    status: signer-observed
+    signers:
+    - name: 'Developer ID Installer: Safetica Technologies s.r.o (BY965YU8ZP)'
+      source: https://support.safetica.com/en/knowledge-base/set-up-exceptions-for-safetica-client-in-antivirus
+      source_party: first-party
+      scope: Publisher identifies notarized macOS installer-package signer; current installed Mac binary and Windows
+        Authenticode subjects remain unverified.
+      queryable: false
+    reviewed_utc: '2026-12-10T16:05:55Z'
+  proofpoint-endpoint-dlp-agent:
+    status: not-established
+    scope: Current shared SaaS PEA agent signer subjects and certificate fingerprints were not established for any
+      desktop OS.
+    reviewed_utc: '2026-12-10T16:05:55Z'
+  skyhigh-security-client-proxy:
+    status: not-established
+    scope: Current Skyhigh Client Proxy Authenticode and Mac Developer ID identities were not verified; legacy McAfee
+      paths do not establish signer.
+    reviewed_utc: '2026-12-10T16:05:55Z'
+  arctic-wolf-agent:
+    status: not-established
+    scope: Publisher hashes are version specific and do not establish a current signer or full certificate chain.
+    reviewed_utc: '2026-12-10T16:05:55Z'
+  forticlient:
+    status: not-established
+    scope: Exact current Windows Authenticode subject, Mac Developer ID, and Linux package signing key were not verified
+      in this review.
+    reviewed_utc: '2026-12-10T16:05:55Z'
+  fortidlp-agent:
+    status: not-established
+    scope: Fortinet says Windows agents are signed and Mac agents use Apple Developer ID, but the public guide reviewed
+      did not give exact subject or fingerprint.
+    reviewed_utc: '2026-12-10T16:05:55Z'
+  vipre-endpoint-security-cloud:
+    status: not-established
+    scope: No current product-specific signing subject or certificate fingerprint established.
+    reviewed_utc: '2026-12-10T16:11:23Z'
+  hp-wolf-security:
+    status: not-established
+    scope: No current product-specific signing subject or certificate fingerprint established.
+    reviewed_utc: '2026-12-10T16:11:23Z'
+  escan-endpoint-security:
+    status: not-established
+    scope: No current product-specific signing subject or certificate fingerprint established.
+    reviewed_utc: '2026-12-10T16:11:23Z'
+  senseon-universal-sensor:
+    status: not-established
+    scope: No current product-specific signing subject or certificate fingerprint established.
+    reviewed_utc: '2026-12-10T16:11:23Z'
+  pc-matic-pro:
+    status: not-established
+    scope: No current product-specific signing subject or certificate fingerprint established.
+    reviewed_utc: '2026-12-10T16:11:23Z'
+  cynet-360-autoxdr:
+    status: not-established
+    scope: No current product-specific signing subject or certificate fingerprint established.
+    reviewed_utc: '2026-12-10T16:11:23Z'
+  trellix-endpoint-security-hx:
+    status: not-established
+    scope: No current product-specific signing subject or certificate fingerprint established.
+    reviewed_utc: '2026-12-10T16:11:23Z'
+  trend-micro-deep-security-agent:
+    status: not-established
+    scope: No current product-specific signing subject or certificate fingerprint established.
+    reviewed_utc: '2026-12-10T16:11:23Z'
+  harfanglab-edr:
+    status: not-established
+    scope: No current product-specific signing subject or certificate fingerprint established.
+    reviewed_utc: '2026-12-10T16:11:23Z'
+  ahnlab-edr-agent:
+    status: not-established
+    scope: No current product-specific signing subject or certificate fingerprint established.
+    reviewed_utc: '2026-12-10T16:11:23Z'
+  tenable-nessus-agent:
+    status: not-established
+    scope: Current Agent Authenticode, Mac Developer ID, and Linux package-signing identities were not verified;
+      Tenable ownership is not certificate evidence.
+    reviewed_utc: '2026-12-10T16:17:40Z'
+  carbon-black-app-control:
+    status: not-established
+    scope: Bit9/Parity/Broadcom ownership lineage does not establish the exact current Windows, Mac, or Linux signer.
+    reviewed_utc: '2026-12-10T16:17:40Z'
+  illumio-ven:
+    status: not-established
+    scope: No current VEN platform certificate subject, Apple Team ID, or Linux package key was verified.
+    reviewed_utc: '2026-12-10T16:17:40Z'
+  akamai-guardicore-platform-agent:
+    status: not-established
+    scope: Publisher executable allowlist gives exact paths but not code-signing subjects or certificate fingerprints.
+    reviewed_utc: '2026-12-10T16:17:40Z'
+  cisco-secure-workload-agent:
+    status: not-established
+    scope: Cisco 3.10 agent process and directory table does not identify exact Authenticode or Linux package-signing
+      key.
+    reviewed_utc: '2026-12-10T16:17:40Z'
+  symantec-data-center-security-agent:
+    status: not-established
+    scope: Broadcom DCS agent docs provide process/service names and paths but no verified signer certificate or
+      Linux package key.
+    reviewed_utc: '2026-12-10T16:17:40Z'
+  webtitan-otg:
+    status: not-established
+    scope: Current OTG 2 Windows and Mac package signing identities were not established; WebTitan OTG 1 path is
+      disabled as a detector.
+    reviewed_utc: '2026-12-10T16:17:40Z'
+  todyl-sgn-connect-agent:
+    status: not-established
+    scope: Todyl SGN Connect 5.7.31 package inventory identifies binaries but not their Authenticode subject; Mac
+      signer remains unverified.
+    reviewed_utc: '2026-12-10T16:17:40Z'
+  microsoft-defender-antivirus:
+    status: signer-observed
+    signers:
+    - name: Microsoft Windows Publisher
+      source: https://www.freefixer.com/library/file/MsMpEng.exe-321263/
+      source_party: third-party
+      scope: Observed Authenticode signer on MsMpEng.exe version 4.18.25030.2; exact installed version and current
+        certificate must be checked.
+      queryable: true
+    reviewed_utc: '2026-12-10T16:25:37Z'
+  spyhunter-5:
+    status: not-established
+    scope: Current 5.23 package publisher is EnigmaSoft Limited, but no installed executable Authenticode signature
+      was verified.
+    reviewed_utc: '2026-12-10T16:25:43Z'
+  qihoo-360-total-security:
+    status: not-established
+    scope: Current 12.0 package publisher text does not establish signer subject or a certificate chain for QHSafeMain.exe.
+    reviewed_utc: '2026-12-10T16:25:43Z'
+  moonlock:
+    status: signer-observed
+    signers:
+    - name: MacPaw Way Ltd
+      source: https://forums.macrumors.com/threads/how-to-find-memory-hog-37-gb-swap-used-after-boot.2482916/
+      source_party: third-party
+      scope: May 2026 EtreCheck product app, system extension and MoonlockHelper attribution; no leaf certificate
+        fingerprint.
+      queryable: false
+    reviewed_utc: '2026-12-10T16:25:43Z'
+  mackeeper:
+    status: not-established
+    scope: Clario Tech FZCO is the developer; a current MacKeeper 7.8 helper signature was not verified and one
+      residual copy was reported unsigned.
+    reviewed_utc: '2026-12-10T16:25:43Z'
+  iobit-malware-fighter:
+    status: signer-observed
+    signers:
+    - name: IObit Co., Ltd.
+      source: https://addremoveprograms.com/application/iobit-malware-fighter/
+      source_party: third-party
+      scope: Examined November 2026 version 14.0.0.1766 installer signature only; no IMF.exe or IMFsrv.exe certificate
+        verified.
+      queryable: false
+    reviewed_utc: '2026-12-10T16:25:43Z'
+  gridinsoft-anti-malware:
+    status: signer-observed
+    signers:
+    - name: Gridinsoft TOV
+      source: https://gridinsoft.com/online-virus-scanner/id/2334e7f11e4287d49a0ab97d2114a53ca0732b26896bda4d420d2b8c6fa2a410
+      source_party: third-party
+      scope: January 2026 product-scoped signed gsam.exe sample; latest 5.x signature not independently checked.
+    reviewed_utc: '2026-12-10T16:25:43Z'
+  superantispyware:
+    status: not-established
+    scope: Current owner and executable names are verified, but no current SUPERANTISPYWARE.EXE Authenticode signer
+      was inspected.
+    reviewed_utc: '2026-12-10T16:25:43Z'
+  ahnlab-v3-lite:
+    status: not-established
+    scope: Version 4.x product executable inventory lacks a current signed-file subject and chain.
+    reviewed_utc: '2026-12-10T16:25:43Z'
+  spybot-search-destroy:
+    status: not-established
+    scope: Publisher of current 2.9.85.5 package is known, but SDScan.exe/SDTray.exe signature was not verified.
+    reviewed_utc: '2026-12-10T16:25:43Z'
+  nano-antivirus:
+    status: not-established
+    scope: Current 1.0.358.704 nanosvc.exe/nanoav.exe and nanokrn64.sys certificate subjects were not verified.
+    reviewed_utc: '2026-12-10T16:25:43Z'
+
+  morphisec-protector:
+    status: not-established
+    scope: Current 8.8.0 Windows inventory identifies Morphisec as software publisher but exposes no verified Authenticode
+      subject or leaf fingerprint. Legal entity Morphisec Information Security 2014 Ltd. is not promoted to a signing
+      claim.
+    reviewed_utc: '2026-12-10T16:26:42Z'

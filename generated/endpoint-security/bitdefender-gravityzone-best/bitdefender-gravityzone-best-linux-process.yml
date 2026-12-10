@@ -1,0 +1,21 @@
+title: Bitdefender GravityZone Endpoint Security Tools Linux Process Presence
+id: 9c4e7ac6-0ac6-5b00-9f36-889d9343f9c4
+description: Finds Linux processes associated with Bitdefender GravityZone Endpoint
+  Security Tools; corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.bitdefender.com/business/support/en/77209-527826-container-protection--deployed-through-a-security-container-.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /bdsecd
+  condition: selection

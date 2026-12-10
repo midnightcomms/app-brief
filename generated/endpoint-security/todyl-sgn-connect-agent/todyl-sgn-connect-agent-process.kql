@@ -1,0 +1,7 @@
+// Application: Todyl SGN Connect Agent
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("sgnconnect.exe", "sgncore.exe", "sgnwatchdog.exe") and (FolderPath startswith "C:\\Program Files\\SGN Connect")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

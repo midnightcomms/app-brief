@@ -1,0 +1,24 @@
+title: Arctic Wolf Agent Process Network Activity
+id: 3e1f5525-6d90-5d2a-b64c-4fe50b06e92b
+description: Finds network connections by Windows processes associated with Arctic
+  Wolf Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.arcticwolf.com/en/arctic-wolf-agent/arctic-wolf-agent/verify-agent/agent-hash-values/hash-values-for-agent-files/agent-hash-values---windows
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \scout-client.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Arctic Wolf Networks\Agent\scout-client.exe
+  condition: selection_name and selection_path

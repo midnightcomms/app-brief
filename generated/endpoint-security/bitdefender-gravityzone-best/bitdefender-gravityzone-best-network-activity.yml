@@ -1,0 +1,27 @@
+title: Bitdefender GravityZone Endpoint Security Tools Process Network Activity
+id: 4dc71f34-51eb-58a7-9326-d63fbb9aa3ab
+description: Finds network connections by Windows processes associated with Bitdefender
+  GravityZone Endpoint Security Tools; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.bitdefender.com/business/support/en/77209-157497-install-security-agents---standard-procedure.html
+- https://www.bitdefender.com/business/support/en/77209-36849-using-the-command-line-interface.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \EPSecurityService.exe
+    - \EPUpdateService.exe
+    - \EPProtectedService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Bitdefender\Endpoint Security\
+  condition: selection_name and selection_path

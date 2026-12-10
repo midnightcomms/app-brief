@@ -1,0 +1,27 @@
+title: Check Point Harmony Endpoint Application Path Presence
+id: a57b4813-376c-5142-81d9-2affdd742d0d
+description: Finds Check Point Harmony Endpoint process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://community.fortinet.com/fortidlp-66/technical-tip-common-security-and-it-tool-exclusions-200902
+- https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-POC-Guide/Topics-HEP-POC-Guide/Installation_and_Deployment.htm
+- https://sc1.checkpoint.com/documents/R81.10/SmartEndpoint_OLH/EN/Topics-EPSG-R81.10/Quarantine-Management.htm
+- https://sc1.checkpoint.com/documents/R81.10/SmartEndpoint_OLH/EN/Topics-EPSG-R81.10/SandBlast-Agent-Dynamic-Updates.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \cpda.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\CheckPoint\Endpoint Security\
+  condition: selection_name and selection_path

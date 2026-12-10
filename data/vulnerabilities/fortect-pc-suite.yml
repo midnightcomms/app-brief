@@ -1,0 +1,12 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:fortect:fortect:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Fortect
+  scope_note: The generic Fortect CPE occurs in an older 5.x vulnerability record. Current PC Suite 8.x applicability must
+    be checked by affected-version statements.
+cves: []
+checked_utc: '2026-12-10T16:03:37Z'
+window_start_utc: '2026-06-10'
+count_status: unknown
+count_note: A complete direct NVD association count for the generic Fortect CPE was not verified in this research pass.

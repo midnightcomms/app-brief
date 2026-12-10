@@ -1,0 +1,12 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:quickheal:total_security:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Quick%20Heal%20Total%20Security
+  scope_note: The generic Quick Heal Total Security CPE appears in older NVD records. Its affected-version bounds do not establish
+    vulnerability of current version 26.
+cves: []
+checked_utc: '2026-12-10T16:03:37Z'
+window_start_utc: '2026-06-10'
+count_status: unknown
+count_note: A complete direct NVD association count for this CPE was not verified in this research pass.

@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Cyberhaven%20endpoint%20agent
+  scope_note: No official NVD Cyberhaven endpoint-sensor CPE was established. A third-party synthetic CPE suggestion
+    is not an NVD mapping and is excluded.
+cves: []
+checked_utc: '2026-12-10T15:44:34Z'
+window_start_utc: '2026-06-10'

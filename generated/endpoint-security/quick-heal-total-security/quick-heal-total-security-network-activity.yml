@@ -1,0 +1,24 @@
+title: Quick Heal Total Security Process Network Activity
+id: c12a8cb9-bc5b-5c30-90fd-e832fee00b8b
+description: Finds network connections by Windows processes associated with Quick
+  Heal Total Security; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/Quick-Heal-Total-Security-a93c9f18f126f9c92efa9a14366ddef5-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \quickup.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Quick Heal\Quick Heal Total Security\
+  condition: selection_name and selection_path

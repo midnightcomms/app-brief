@@ -1,0 +1,22 @@
+title: NANO Antivirus DNS Presence
+id: 656f32e6-9086-54f7-917b-8cfa3c7b0957
+description: Finds DNS lookups for documented NANO Antivirus destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://nanoav.pro/en/support/faq.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - service.nano-av.com
+    - updates3.nanoav.ru
+  condition: selection_exact

@@ -1,0 +1,10 @@
+// Application: Proofpoint Endpoint DLP and ITM Agent
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("it-agent.exe", "it-servicecontroller.exe") and (FolderPath startswith "C:\\Program Files\\IT Client Utility\\Client Utility\\it-agent.exe" or FolderPath startswith "C:\\Program Files\\IT Client Utility\\Client Utility\\it-servicecontroller.exe") and isnotempty(SHA1)
+| join kind=leftouter (DeviceFileCertificateInfo
+    | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber
+) on SHA1
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

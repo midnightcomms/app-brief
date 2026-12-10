@@ -1,0 +1,25 @@
+title: Morphisec Protector Process Network Activity
+id: a937efae-a80d-5217-bc7c-d9aa0fee895f
+description: Finds network connections by Windows processes associated with Morphisec
+  Protector; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/Morphisec-Protector-e13198d0f09ec634f8fe3b6a42be8e3e-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ProtectorAgent.exe
+    - \ProtectorService64.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Morphisec\bin\
+  condition: selection_name and selection_path

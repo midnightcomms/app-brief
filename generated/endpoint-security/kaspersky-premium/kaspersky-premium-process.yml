@@ -1,0 +1,24 @@
+title: Kaspersky Premium Application Process Presence
+id: 480f3061-3d79-56a4-8c8d-d7ddbd56adb4
+description: Finds Windows processes associated with Kaspersky Premium for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://analysepc.malekal.com/en/software/kaspersky/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \avp.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Kaspersky Lab\Kaspersky 21.26\
+  condition: selection_name and selection_path

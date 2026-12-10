@@ -1,0 +1,26 @@
+title: ThreatLocker Platform Agent Application Path Presence
+id: e8dd4987-07df-51bb-9d7c-d85fb1f101cf
+description: Finds ThreatLocker Platform Agent process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.banyansecurity.io/docs/administer-security-policies/preferred-app/
+- https://threatlocker.kb.help/deploying-threatlocker/
+- https://threatlocker.kb.help/working-with-your-existing-antivirus/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ThreatLockerService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\ThreatLocker\
+  condition: selection_name and selection_path

@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Microsoft Defender for Endpoi
   corroborate with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-10'
 references:
 - https://learn.microsoft.com/en-us/defender-endpoint/streamlined-device-connectivity-urls-commercial
 - https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-macos-configure

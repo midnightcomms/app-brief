@@ -1,0 +1,27 @@
+title: Wazuh Agent Process Network Activity
+id: e9521a4c-c4a4-562c-898d-9ff2bcb5d33c
+description: Finds network connections by Windows processes associated with Wazuh
+  Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://documentation.wazuh.com/current/installation-guide/wazuh-agent/wazuh-agent-package-windows.html
+- https://documentation.wazuh.com/current/user-manual/agent/agent-enrollment/enrollment-methods/via-agent-configuration/windows-endpoint.html
+- https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/iron-tiger-sysupdate-adds-linux-targeting
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \wazuh-agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\ossec-agent\
+    - C:\Program Files\ossec-agent\
+  condition: selection_name and selection_path

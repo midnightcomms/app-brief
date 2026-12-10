@@ -1,0 +1,21 @@
+title: Cisco Secure Endpoint Linux Process Presence
+id: 6ee15523-9777-50e7-be75-c30d7b8a8690
+description: Finds Linux processes associated with Cisco Secure Endpoint; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.amp.cisco.com/en/SecureEndpoint/Secure%20Endpoint%20User%20Guide.pdf
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /ampdaemon
+  condition: selection

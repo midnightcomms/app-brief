@@ -1,0 +1,24 @@
+title: CyberArk / Idira Endpoint Privilege Manager Process Network Activity
+id: af85ed31-9c99-5c4a-be66-ff1b83215967
+description: Finds network connections by Windows processes associated with CyberArk
+  / Idira Endpoint Privilege Manager; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://live.paloaltonetworks.com/t5/idira-success-blogs/better-together-configuring-lcd-with-idira-pam-and-idira-epm/ba-p/1430323
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \vf_agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\CyberArk\Endpoint Privilege Manager\Agent\vf_agent.exe
+  condition: selection_name and selection_path

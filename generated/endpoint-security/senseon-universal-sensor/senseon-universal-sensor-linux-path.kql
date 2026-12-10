@@ -1,0 +1,7 @@
+// Application: SenseOn Universal Sensor
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("senseon-seed", "senseon-seei") and (FolderPath startswith "/usr/bin/senseon-seed" or FolderPath startswith "/usr/bin/senseon-seei")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

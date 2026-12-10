@@ -1,0 +1,26 @@
+title: HP Wolf Security / Sure Click Application Path Presence
+id: f2270d36-280e-52a5-8d43-36baab5c9429
+description: Finds HP Wolf Security / Sure Click process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://enterprisesecurity.hp.com/cloud-login/s/article/Bromium-Isolation-Monitoring-Services-Defined?language=en_US
+- https://enterprisesecurity.hp.com/cloud-login/s/article/Bromium-and-Third-Party-Software-Interoperability-Guide?language=en_US
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \BrService.exe
+    - \BrHostSvr.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\HP\Sure Click\servers\
+  condition: selection_name and selection_path

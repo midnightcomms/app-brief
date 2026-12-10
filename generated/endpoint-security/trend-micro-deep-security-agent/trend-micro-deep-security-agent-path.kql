@@ -1,0 +1,7 @@
+// Application: Trend Micro Deep Security Agent
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("ds_agent.exe") and (FolderPath startswith "C:\\Program Files\\Trend Micro\\Deep Security Agent\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

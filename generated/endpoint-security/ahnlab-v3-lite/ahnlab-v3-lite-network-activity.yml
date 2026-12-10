@@ -1,0 +1,22 @@
+title: AhnLab V3 Lite Process Network Activity
+id: 91cbcbe4-798f-5faa-8846-55e2bd840248
+description: Finds network connections by Windows processes associated with AhnLab
+  V3 Lite; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://ahnlab-v3-lite.software.informer.com/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \v3lite4.exe
+    - \v3l4sp.exe
+  condition: selection

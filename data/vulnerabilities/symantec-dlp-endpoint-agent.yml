@@ -1,0 +1,12 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:symantec:data_loss_prevention:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Symantec%20Data%20Loss%20Prevention
+  scope_note: The symantec:data_loss_prevention CPE is for the wider DLP suite, including Enforce Server and endpoint
+    components; it does not identify the endpoint agent alone. No agent-only six-month count is asserted.
+cves: []
+checked_utc: '2026-12-10T15:44:34Z'
+window_start_utc: '2026-06-10'
+count_status: unknown
+count_note: The NVD CPE CVE API was not reachable in this research session; no zero-CVE conclusion is drawn.

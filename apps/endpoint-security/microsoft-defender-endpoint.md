@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Endpoint detection and response platform for telemetry, investigation, and automated response.
 vendor: Microsoft
 website: https://www.microsoft.com/security/business/endpoint-security/microsoft-defender-endpoint
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:09:49Z'
+updated: '2026-12-10'
+updated_utc: '2026-12-10T16:09:30Z'
 supported_os:
 - name: Windows
   scope: Endpoint sensor; feature and version support follow the linked vendor requirements.
@@ -47,14 +47,14 @@ platform_indicators:
       source: https://learn.microsoft.com/en-us/defender-endpoint/streamlined-device-connectivity-urls-commercial
       source_party: first-party
     - value: Netext
-      role: macOS Defender network system extension; context only because its image
-        resides in a versioned system-extension directory
+      role: macOS Defender network system extension; context only because its image resides in a versioned system-extension
+        directory
       source: https://learn.microsoft.com/en-us/defender-endpoint/streamlined-device-connectivity-urls-commercial
       source_party: first-party
       detect: false
     - value: Epsext
-      role: macOS Defender endpoint-security system extension; context only because
-        its image resides in a versioned system-extension directory
+      role: macOS Defender endpoint-security system extension; context only because its image resides in a versioned
+        system-extension directory
       source: https://learn.microsoft.com/en-us/defender-endpoint/streamlined-device-connectivity-urls-commercial
       source_party: first-party
       detect: false
@@ -78,6 +78,28 @@ platform_indicators:
       source: https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-macos-configure
       source_party: first-party
       detect: false
+  Linux:
+    processes:
+    - value: wdavdaemon
+      role: Core Linux Defender for Endpoint daemon used for antimalware and EDR; verify service health and tenant
+        onboarding
+      source: https://learn.microsoft.com/en-us/defender-endpoint/linux-support-install
+      source_party: first-party
+    - value: wdavdaemonclient
+      role: Management CLI target of the mdatp symlink; an invocation alone does not prove active protection
+      source: https://learn.microsoft.com/en-us/defender-endpoint/linux-support-install
+      source_party: first-party
+      detect: false
+    paths:
+    - value: /opt/microsoft/mdatp/sbin/wdavdaemon
+      role: Exact Linux daemon executable path in Microsoft's mdatp.service troubleshooting example
+      source: https://learn.microsoft.com/en-us/defender-endpoint/linux-support-install
+      source_party: first-party
+    - value: /opt/microsoft/mdatp/sbin/wdavdaemonclient
+      role: Linux CLI executable path; context only
+      source: https://learn.microsoft.com/en-us/defender-endpoint/linux-support-install
+      source_party: first-party
+      detect: false
 recent_research: []
 ---
 
@@ -96,6 +118,8 @@ NVD CPE family: `cpe:2.3:a:microsoft:defender_for_endpoint:*:*:*:*:*:*:*:*`, `cp
 The linked technical source identifies `MsSense.exe` on Windows. [Review the source](https://learn.microsoft.com/en-us/defender-endpoint/streamlined-device-connectivity-urls-gov?tabs=Windows) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
 
 Microsoft's [macOS client process table](https://learn.microsoft.com/en-us/defender-endpoint/streamlined-device-connectivity-urls-commercial) names `wdavdaemon_enterprise` (EDR), `wdavdaemon_unprivileged` (antivirus), and `telemetryd_v1` (EDR telemetry) under `/Library/Application Support/Microsoft/Defender/`. It separately lists `Netext` and `Epsext` in versioned macOS system-extension directories; their wildcard paths are not promoted to exact indicators here. The [`mdatp` CLI](https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-macos-configure) at `/usr/local/bin/mdatp` and the `/Applications/Microsoft Defender.app/` bundle are context only: a CLI execution is not proof that the EDR daemons are running.
+
+On Linux, Microsoft's [service troubleshooting guide](https://learn.microsoft.com/en-us/defender-endpoint/linux-support-install) shows `mdatp.service` running `/opt/microsoft/mdatp/sbin/wdavdaemon` and separately names `/opt/microsoft/mdatp/sbin/wdavdaemonclient` as the target of the `mdatp` CLI symlink. The generated Linux presence search uses the exact daemon process and path. A CLI invocation or package directory alone is insufficient; verify service state, antivirus mode, current signatures, and Defender tenant onboarding.
 
 ## Network telemetry
 

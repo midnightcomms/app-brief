@@ -1,0 +1,34 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Idira%20Endpoint%20Privilege%20Manager
+  scope_note: The 2026 Idira/CyberArk rename and platform-specific CPEs require a fresh NVD CPE dictionary match.
+    The three listed CVEs are product-named in published CVE records, independent of a family-CPE assertion.
+cves:
+- id: CVE-2026-45174
+  published_utc: '2026-06-11'
+  summary: Linux EPM agent daemon initialization may be bypassed by a local attacker.
+  score: 8.5
+  score_version: '4.0'
+  severity: High
+  evidence_url: https://app.opencve.io/cve/CVE-2026-45174
+  scope_note: Linux EPM agent 26.0 to before 26.5; not a Windows or Mac finding.
+- id: CVE-2026-45175
+  published_utc: '2026-06-11'
+  summary: Agent validation weakness can bypass internal security or cryptographic checks.
+  score: 8.5
+  score_version: '4.0'
+  severity: High
+  evidence_url: https://app.opencve.io/cve/CVE-2026-45175
+  scope_note: Windows, macOS, and Linux agent versions 26.0 to before 26.5.
+- id: CVE-2026-45176
+  published_utc: '2026-06-11'
+  summary: Internal communications or file-operation handling may permit local privilege escalation.
+  score: 8.9
+  score_version: '4.0'
+  severity: High
+  evidence_url: https://app.opencve.io/cve/CVE-2026-45176
+  scope_note: Windows, macOS, and Linux agent versions 26.0 to before 26.5.
+checked_utc: '2026-12-10T15:55:48Z'
+window_start_utc: '2026-06-10'
+cve_basis: product-mention

@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=DNSFilter%20Roaming%20Client
+  scope_note: No exact NVD CPE was verified for the current Roaming Client; a DNSFilter cloud-service name would
+    not identify the endpoint package.
+cves: []
+checked_utc: '2026-12-10T16:05:28Z'
+window_start_utc: '2026-06-10'

@@ -1,0 +1,21 @@
+title: Huntress Managed EDR Agent Linux Process Presence
+id: 3db29370-8e43-5b2f-8229-e37c40e7cc8a
+description: Finds Linux processes associated with Huntress Managed EDR Agent; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://support.huntress.io/hc/en-us/articles/4404005178771-Allow-List-Huntress-in-Third-Party-Software-AV-NGAV-DR
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /huntress-agent
+  condition: selection

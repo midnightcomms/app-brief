@@ -1,0 +1,9 @@
+// Application: ClamAV Antivirus Engine
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("clamd.exe", "clamscan.exe", "freshclam.exe", "clamdscan.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\ClamAV\\")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "current.cvd.clamav.net" or RemoteHost endswith ".current.cvd.clamav.net") or (RemoteHost =~ "database.clamav.net" or RemoteHost endswith ".database.clamav.net")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

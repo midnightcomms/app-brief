@@ -1,0 +1,24 @@
+title: Cisco Secure Workload Agent Application Path Presence
+id: d8356cc9-3ad2-5f9a-a579-8d1e4afa6939
+description: Finds Cisco Secure Workload Agent process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.cisco.com/c/en/us/td/docs/security/workload_security/secure_workload/user-guide/3_10/cisco-secure-workload-user-guide-on-prem-v310/post-installation-tasks-and-details-for-software-agents.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \CswEngine.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Cisco Tetration\CswEngine.exe
+  condition: selection_name and selection_path

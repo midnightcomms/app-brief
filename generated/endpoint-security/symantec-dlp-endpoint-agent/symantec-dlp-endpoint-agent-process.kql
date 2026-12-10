@@ -1,0 +1,7 @@
+// Application: Symantec DLP Endpoint Agent
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("edpa.exe", "wdp.exe") and (FolderPath startswith "C:\\Program Files\\Manufacturer\\Endpoint Agent\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

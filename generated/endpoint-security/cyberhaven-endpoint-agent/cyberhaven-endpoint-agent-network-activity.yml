@@ -1,0 +1,25 @@
+title: Cyberhaven Endpoint Agent Process Network Activity
+id: 995a1360-1ff6-55bc-8c40-12ab613625ca
+description: Finds network connections by Windows processes associated with Cyberhaven
+  Endpoint Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://s3.us-east-1.amazonaws.com/hstechdocs.helpsystems.com/kbfiles/digitalguardian/PDF/SecurityApplicationExclusions_v9.5.pdf
+- https://www.processchecker.com/file/Cyberhaven.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Cyberhaven.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Cyberhaven\
+  condition: selection_name and selection_path

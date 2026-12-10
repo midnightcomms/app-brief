@@ -1,0 +1,25 @@
+title: Emsisoft Enterprise Security Process Network Activity
+id: cd14c85c-3e7b-551a-82cc-787c634920fb
+description: Finds network connections by Windows processes associated with Emsisoft
+  Enterprise Security; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.bleepingcomputer.com/startups/27692/a2guard.exe/
+- https://www.emsisoft.com/en/help/1752/why-am-i-receiving-an-error-message-about-a-computer-resource-problem/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \a2service.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Emsisoft Anti-Malware\
+  condition: selection_name and selection_path

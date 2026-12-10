@@ -1,0 +1,25 @@
+title: K7 Total Security Process Network Activity
+id: 9d60235a-519e-5fe5-a297-106b634661cf
+description: Finds network connections by Windows processes associated with K7 Total
+  Security; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/K7-Total-Security-018660d19aaded3979bc49664f1922e7-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \K7TSMain.exe
+    - \K7TSMngr.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\K7 Computing\K7TSecurity\
+  condition: selection_name and selection_path

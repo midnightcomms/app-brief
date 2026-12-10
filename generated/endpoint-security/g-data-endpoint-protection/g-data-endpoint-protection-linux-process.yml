@@ -1,0 +1,23 @@
+title: G DATA Endpoint Protection Business Linux Process Presence
+id: 3f7a0743-5f00-55ba-a2aa-fec99b775495
+description: Finds Linux processes associated with G DATA Endpoint Protection Business;
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.gdata.de/help-en/business/ProblemSolving/LogfilesAndDebugging/logfilesClient/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /gdavclientd
+    - /gdb2bclientd
+    - /gdavserver
+  condition: selection

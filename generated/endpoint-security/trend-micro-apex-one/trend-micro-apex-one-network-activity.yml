@@ -1,0 +1,27 @@
+title: Trend Micro Apex One Security Agent Process Network Activity
+id: 74357a4f-a432-55cb-b475-913675738812
+description: Finds network connections by Windows processes associated with Trend
+  Micro Apex One Security Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.trendmicro.com/en-US/documentation/article/trend-micro-apex-one-service-pack-1-online-help-trend-client-program_017
+- https://docs.trendmicro.com/en-us/documentation/article/apex-one-service-pack-1-2025-install-guide-installation-and-upg
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \TmListen.exe
+    - \NTRtScan.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Trend Micro\Security Agent\
+    - C:\Program Files (x86)\Trend Micro\Security Agent\
+  condition: selection_name and selection_path

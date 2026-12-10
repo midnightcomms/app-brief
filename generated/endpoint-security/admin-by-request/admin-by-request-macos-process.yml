@@ -1,0 +1,21 @@
+title: Admin By Request macOS Process Presence
+id: da66171d-d3e6-5b36-a5a3-342faac06427
+description: Finds macOS processes associated with Admin By Request; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.adminbyrequest.com/support/tech-notes/abr-files-installed.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /adminbyrequest
+  condition: selection

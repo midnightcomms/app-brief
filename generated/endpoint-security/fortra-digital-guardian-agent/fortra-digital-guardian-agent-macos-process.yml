@@ -1,0 +1,21 @@
+title: Fortra Digital Guardian Agent macOS Process Presence
+id: 8101c459-9a27-58e8-be36-8e3cfd83d8fe
+description: Finds macOS processes associated with Fortra Digital Guardian Agent;
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://s3.us-east-1.amazonaws.com/hstechdocs.helpsystems.com/kbfiles/digitalguardian/PDF/SecurityApplicationExclusions_v9.5.pdf
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /dgdaemon
+  condition: selection

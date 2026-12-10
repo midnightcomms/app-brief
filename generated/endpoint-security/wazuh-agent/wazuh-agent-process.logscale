@@ -1,0 +1,8 @@
+// Application: Wazuh Agent
+// Category: endpoint-security
+// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.
+// Purpose: presence hunting, not a maliciousness verdict.
+#event_simpleName=ProcessRollup2
+| event_platform=Win
+| (ImageFileName=/\\(?:wazuh\-agent\.exe)$/i and ImageFileName=/^(?:C:\\Program Files \(x86\)\\ossec\-agent\\|C:\\Program Files\\ossec\-agent\\)/i)
+| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

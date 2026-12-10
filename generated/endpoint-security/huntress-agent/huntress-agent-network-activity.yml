@@ -1,0 +1,26 @@
+title: Huntress Managed EDR Agent Process Network Activity
+id: 6d3d7ae7-2904-5b05-9f7e-b8f57d74887d
+description: Finds network connections by Windows processes associated with Huntress
+  Managed EDR Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://support.huntress.io/hc/en-us/articles/4404005178771-Allow-List-Huntress-in-Third-Party-Software-AV-NGAV-DR
+- https://support.huntress.io/hc/en-us/articles/4404012757139-Required-Firewall-Settings-for-the-Huntress-Agents-Port-Exclusion-and-Allow-List
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \HuntressAgent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Huntress\
+    - C:\Program Files (x86)\Huntress\
+  condition: selection_name and selection_path

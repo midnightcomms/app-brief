@@ -1,0 +1,7 @@
+// Application: Fortinet FortiEDR Collector
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("FortiEDRCollectorService.exe") and (FolderPath startswith "C:\\Program Files\\Fortinet\\FortiEDR\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

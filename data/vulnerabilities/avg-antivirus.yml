@@ -1,0 +1,26 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=AVG%20AntiVirus
+  scope_note: Historical AVG and Avast-owned product strings do not map the full current family.
+  historical_only: true
+cves:
+- id: CVE-2025-7010
+  published_utc: '2026-06-12'
+  summary: Malformed PDF may trigger scanner stack overflow and denial of service before definitions VPS 25021208.
+  score: 5.5
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2025-7010
+  scope_note: CNA names AVG Antivirus; Linux platform wording does not imply a retail Linux package.
+- id: CVE-2026-6064
+  published_utc: '2026-10-28'
+  summary: Windows AVG Internet Security Data Shredder link-following can allow local privilege escalation before 26.5.10933.
+  score: 7.3
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-6064
+  scope_note: Internet Security edition only; not automatically Free or macOS.
+checked_utc: '2026-12-10T15:34:47Z'
+window_start_utc: '2026-06-10'
+cve_basis: product-mention

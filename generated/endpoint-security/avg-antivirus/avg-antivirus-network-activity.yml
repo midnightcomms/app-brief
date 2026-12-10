@@ -1,0 +1,26 @@
+title: AVG AntiVirus (Consumer) Process Network Activity
+id: 94043265-2004-5636-b55e-fdbdecb22466
+description: Finds network connections by Windows processes associated with AVG AntiVirus
+  (Consumer); review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://analysepc.malekal.com/en/software/avg/
+- https://support.avg.com/SupportArticleView?urlname=AVG-Windows-user-mode-process-dump
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \AVGSvc.exe
+    - \AvLaunch.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\AVG\Antivirus\
+  condition: selection_name and selection_path

@@ -1,0 +1,24 @@
+title: FortiDLP Agent Process Network Activity
+id: 208cb8ea-3110-5634-856f-ab1ac50726a8
+description: Finds network connections by Windows processes associated with FortiDLP
+  Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://fortinetweb.s3.amazonaws.com/docs.fortinet.com/v2/attachments/0f5e88c4-380c-11f1-b31d-02356ffb40d9/FortiDLP_Agent_Deployment_Guide.pdf
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Jazz Networks\Agent\agent.exe
+  condition: selection_name and selection_path

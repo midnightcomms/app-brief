@@ -261,8 +261,8 @@ def validate_profile(path: Path, meta: dict) -> None:
         and any(isinstance(item, dict) and item.get("detect", True) for item in inventory["processes"])
         for inventory in platform_inventory.values()
     )
-    if mode == "endpoint" and not indicators.get("binaries") and not has_platform_process:
-        raise ValueError(f"{path}: endpoint profile requires a sourced executable")
+    if mode == "endpoint" and not detected(meta, "binaries") and not has_platform_process:
+        raise ValueError(f"{path}: endpoint profile requires an active sourced executable detector")
     if mode == "web" and platform_inventory:
         raise ValueError(f"{path}: web profile cannot claim a local platform executable")
     if mode == "web" and (indicators.get("binaries") or indicators.get("paths") or not indicators.get("domains")):
@@ -354,13 +354,24 @@ def validate_profile(path: Path, meta: dict) -> None:
                         item.get("require_marker") and (kind != "processes" or marker is None
                                                         or item.get("detect", True) is False)):
                     raise ValueError(f"{path}: require_marker needs a detected process and marker")
+                image_guard = item.get("image_path_guard")
+                if image_guard is not None and (
+                        platform != "macOS" or kind != "processes" or not item.get("detect", True)
+                        or marker is not None or item.get("require_marker")
+                        or not isinstance(image_guard, str)
+                        or not re.fullmatch(r"/[A-Za-z0-9/._+ -]+", image_guard)
+                        or any(segment in ("", ".", "..") for segment in image_guard.split("/")[1:])
+                        or image_guard.rsplit("/", 1)[-1] != value
+                        or image_guard not in {entry.get("value") for entry in inventory.get("paths", [])
+                                               if isinstance(entry, dict)}):
+                    raise ValueError(f"{path}: image_path_guard needs an exact listed macOS executable path")
                 absolute_path = value.startswith("/") and re.fullmatch(r"/[A-Za-z0-9/._+ -]+", value)
                 flatpak_data_path = (item.get("detect") is False and
                                      re.fullmatch(r"~/\.var/app/[A-Za-z0-9._-]+/", value))
                 if kind == "paths" and (value != value.strip() or not (absolute_path or flatpak_data_path)):
                     raise ValueError(f"{path}: invalid {platform} path")
         detected_processes = [x for x in inventory.get("processes", []) if x.get("detect", True)]
-        if any(x.get("require_marker") for x in detected_processes) and (
+        if any(x.get("require_marker") or x.get("image_path_guard") for x in detected_processes) and (
                 len(detected_processes) != 1 or
                 any(x.get("detect", True) for x in inventory.get("paths", []))):
             raise ValueError(f"{path}: guarded process mode needs one process and context-only paths")
@@ -475,6 +486,8 @@ def signing_reviews(found: list[tuple[dict, str]]) -> tuple[str, dict]:
                     raise ValueError(f"signing review: {slug}: signer needs name, source, and scope")
                 if not signer["source"].startswith("https://") or signer.get("source_party") not in ("first-party", "third-party"):
                     raise ValueError(f"signing review: {slug}: signer needs HTTPS evidence and provenance")
+                if not isinstance(signer.get("queryable", True), bool):
+                    raise ValueError(f"signing review: {slug}: queryable must be boolean")
         if status == "unsigned-observed":
             if any(not isinstance(entry.get(k), str) or not entry[k].strip() for k in ("version", "source", "scope")) or not entry["source"].startswith("https://") or entry.get("source_party") not in ("first-party", "third-party"):
                 raise ValueError(f"signing review: {slug}: unsigned observation needs version, scope, and provenance")
@@ -589,7 +602,7 @@ def kql(meta: dict) -> dict[str, str]:
     if review["status"] == "certificate":
         signer_names = list(dict.fromkeys(certificate_signer(cert["subject"]) for cert in meta["indicators"]["certificates"]))
     elif review["status"] == "signer-observed":
-        signer_names = list(dict.fromkeys(item["name"] for item in review["signers"]))
+        signer_names = list(dict.fromkeys(item["name"] for item in review["signers"] if item.get("queryable", True)))
     else:
         signer_names = []
     if signer_names and names:
@@ -622,17 +635,20 @@ def kql(meta: dict) -> dict[str, str]:
         out[f"{slug}-network.kql"] = prefix + "DeviceNetworkEvents\n| where Timestamp > ago(30d)\n" + f"| where {network_filter}\n" + "| extend RemoteHost = iff(RemoteUrl contains \"://\", tostring(parse_url(RemoteUrl).Host), RemoteUrl)\n" + f"| where {clauses}\n" + "| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol\n"
     for platform, inventory in meta.get("platform_indicators", {}).items():
         process_items = [x for x in inventory.get("processes", []) if x.get("detect", True)]
-        guarded_items = [x for x in process_items if x.get("require_marker")]
+        guarded_items = [x for x in process_items if x.get("require_marker") or x.get("image_path_guard")]
         if guarded_items:
-            ordinary_items = [x for x in process_items if not x.get("require_marker")]
+            ordinary_items = [x for x in process_items if not (x.get("require_marker") or x.get("image_path_guard"))]
             clauses = []
             if ordinary_items:
                 ordinary_names = ", ".join(q(x["value"]) for x in ordinary_items)
                 clauses.append(f"FileName in~ ({ordinary_names})")
                 clauses.extend(f"ProcessCommandLine contains {q(x['command_line_marker'])}"
                                for x in ordinary_items if x.get("command_line_marker"))
-            clauses.extend(f"(FileName =~ {q(x['value'])} and ProcessCommandLine contains {q(x['command_line_marker'])})"
-                           for x in guarded_items)
+            for item in guarded_items:
+                if item.get("image_path_guard"):
+                    clauses.append(f"(FileName =~ {q(item['value'])} and FolderPath =~ {q(item['image_path_guard'])})")
+                else:
+                    clauses.append(f"(FileName =~ {q(item['value'])} and ProcessCommandLine contains {q(item['command_line_marker'])})")
             process_clause = " or ".join(clauses)
             os_slug = platform.lower()
             out[f"{slug}-{os_slug}-process.kql"] = (prefix + "DeviceProcessEvents\n| where Timestamp > ago(30d)\n"
@@ -743,12 +759,17 @@ def sigma(meta: dict) -> dict[str, str]:
         if suffix:
             detection["selection_subdomain"] = {"QueryName|endswith": suffix}
         detection["condition"] = " or ".join(detection)
+        # DNS query telemetry can originate from any supported desktop OS. Keep
+        # the Windows product scope only for Windows-only application profiles.
+        dns_logsource = {"category": "dns_query"}
+        if {entry["name"].lower() for entry in meta["supported_os"]} == {"windows"}:
+            dns_logsource["product"] = "windows"
         rule = {
             "title": f"{meta['title']} DNS Presence",
             "id": str(uuid.uuid5(NAMESPACE, slug + ":dns")),
             "description": f"Finds DNS lookups for documented {meta['title']} destinations; corroborate with browser history and account records.",
             **common,
-            "logsource": {"category": "dns_query", "product": "windows"},
+            "logsource": dns_logsource,
             "detection": detection,
         }
         out[f"{slug}-dns.yml"] = yaml.safe_dump(rule, sort_keys=False, allow_unicode=True)
@@ -758,8 +779,8 @@ def sigma(meta: dict) -> dict[str, str]:
         if not posix_names:
             continue
         os_slug = platform.lower()
-        guarded_items = [x for x in process_items if x.get("require_marker")]
-        ordinary_items = [x for x in process_items if not x.get("require_marker")]
+        guarded_items = [x for x in process_items if x.get("require_marker") or x.get("image_path_guard")]
+        ordinary_items = [x for x in process_items if not (x.get("require_marker") or x.get("image_path_guard"))]
         detection = {}
         if ordinary_items:
             detection["selection"] = {"Image|endswith": ["/" + x["value"] for x in ordinary_items]}
@@ -768,10 +789,11 @@ def sigma(meta: dict) -> dict[str, str]:
             if launch_markers:
                 detection["selection_launcher"] = {"CommandLine|contains": launch_markers}
         for index, item in enumerate(guarded_items, 1):
-            detection[f"selection_guarded_{index}"] = {
-                "Image|endswith": "/" + item["value"],
-                "CommandLine|contains": item["command_line_marker"],
-            }
+            detection[f"selection_guarded_{index}"] = (
+                {"Image": item["image_path_guard"]} if item.get("image_path_guard") else {
+                    "Image|endswith": "/" + item["value"],
+                    "CommandLine|contains": item["command_line_marker"],
+                })
         detection["condition"] = " or ".join(detection)
         posix_rule = {
             "title": f"{meta['title']} {platform} Process Presence",
@@ -835,11 +857,11 @@ def logscale(meta: dict) -> dict[str, str]:
             "| table([@timestamp, aid, event_platform, DomainName, ContextProcessId], limit=1000)\n")
     for platform, inventory in meta.get("platform_indicators", {}).items():
         process_items = [x for x in inventory.get("processes", []) if x.get("detect", True)]
-        guarded_items = [x for x in process_items if x.get("require_marker")]
+        guarded_items = [x for x in process_items if x.get("require_marker") or x.get("image_path_guard")]
         if guarded_items:
             os_slug = platform.lower()
             event_platform = "Lin" if platform == "Linux" else "Mac"
-            ordinary_items = [x for x in process_items if not x.get("require_marker")]
+            ordinary_items = [x for x in process_items if not (x.get("require_marker") or x.get("image_path_guard"))]
             clauses = []
             if ordinary_items:
                 names_pattern = "|".join(re.escape(x["value"]).replace(r"\ ", " ") for x in ordinary_items)
@@ -849,9 +871,12 @@ def logscale(meta: dict) -> dict[str, str]:
                     marker_pattern = "|".join(re.escape(marker).replace("/", r"\/") for marker in ordinary_markers)
                     clauses.append(f"CommandLine=/(?:{marker_pattern})/i")
             for item in guarded_items:
-                name_pattern = re.escape(item["value"]).replace(r"\ ", " ")
-                marker_pattern = re.escape(item["command_line_marker"]).replace("/", r"\/")
-                clauses.append(f"(ImageFileName=/\\/{name_pattern}$/i and CommandLine=/{marker_pattern}/i)")
+                if item.get("image_path_guard"):
+                    clauses.append(f"ImageFileName=/{posix_image_path_regex(item['image_path_guard'])}/i")
+                else:
+                    name_pattern = re.escape(item["value"]).replace(r"\ ", " ")
+                    marker_pattern = re.escape(item["command_line_marker"]).replace("/", r"\/")
+                    clauses.append(f"(ImageFileName=/\\/{name_pattern}$/i and CommandLine=/{marker_pattern}/i)")
             process_clause = " or ".join(clauses)
             out[f"{slug}-{os_slug}-process.logscale"] = (prefix +
                 f"#event_simpleName=ProcessRollup2\n| event_platform={event_platform}\n"
@@ -947,6 +972,16 @@ def publisher_facts() -> dict:
                     or not item["country_source"].startswith("https://")))
                 or ("country_source_party" in item and item["country_source_party"] not in ("first-party", "third-party"))):
             raise ValueError(f"invalid publisher facts for {name}")
+        reviewed = item.get("reviewed_utc")
+        if reviewed is not None:
+            if not isinstance(reviewed, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", reviewed):
+                raise ValueError(f"invalid publisher review timestamp for {name}")
+            try:
+                reviewed_at = datetime.fromisoformat(reviewed.replace("Z", "+00:00"))
+            except ValueError as exc:
+                raise ValueError(f"invalid publisher review timestamp for {name}") from exc
+            if reviewed_at > datetime.now(timezone.utc):
+                raise ValueError(f"future publisher review timestamp for {name}")
     return facts
 
 

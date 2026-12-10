@@ -1,0 +1,27 @@
+title: Illumio Virtual Enforcement Node (VEN) Application Process Presence
+id: 080faf3e-3858-5c39-9f5d-0951fd677cda
+description: Finds Windows processes associated with Illumio Virtual Enforcement Node
+  (VEN) for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://product-docs-repo.illumio.com/Tech-Docs/Core/24.2/Admin/out/en/ven-administration-guide/overview-of-ven-administration/useful-ven-and-os-commands.html
+- https://product-docs-repo.illumio.com/Tech-Docs/Core/26.1/Admin/out/en/ven-administration-guide/overview-of-ven-administration/useful-ven-and-os-commands.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \venAgentMgr.exe
+    - \venPlatformHandler.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Illumio\venAgentMgr.exe
+    - C:\Program Files\Illumio\venPlatformHandler.exe
+  condition: selection_name and selection_path

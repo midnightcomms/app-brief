@@ -1,0 +1,21 @@
+title: Netwrix Endpoint Protector Linux Process Presence
+id: 71da681c-0589-5353-96f1-d3cf002195bc
+description: Finds Linux processes associated with Netwrix Endpoint Protector; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.netwrix.com/docs/endpointprotector/requirements/client
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /epp-client-daemon
+  condition: selection

@@ -1,0 +1,7 @@
+// Application: Ivanti Application Control
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("AMAgent.exe") and (FolderPath startswith "C:\\Program Files\\AppSense\\Application Manager\\Agent\\AMAgent.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

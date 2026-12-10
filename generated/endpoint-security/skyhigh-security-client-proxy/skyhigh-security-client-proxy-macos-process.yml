@@ -1,0 +1,21 @@
+title: Skyhigh Security Client Proxy macOS Process Presence
+id: 1815c4ce-8be0-5ef1-b8b7-96c033e674c2
+description: Finds macOS processes associated with Skyhigh Security Client Proxy;
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://success.skyhighsecurity.com/docs/troubleshooting-client-proxy-installation-issues
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /scpd
+  condition: selection

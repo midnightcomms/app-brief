@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Cloud-managed endpoint security sensor for prevention, detection, and response.
 vendor: CrowdStrike
 website: https://www.crowdstrike.com/platform/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:11:03Z'
+updated: '2026-12-10'
+updated_utc: '2026-12-10T16:09:58Z'
 supported_os:
 - name: Windows
   scope: Endpoint sensor; feature and version support follow the linked vendor requirements.
@@ -37,15 +37,37 @@ platform_indicators:
       source_party: third-party
     paths:
     - value: /Library/CS/falcond
-      role: Falcon sensor daemon path in Dell's macOS support procedure; verify the installed sensor version and layout
+      role: Falcon sensor daemon path in Dell's macOS support procedure; verify the installed sensor version and
+        layout
       source: https://www.dell.com/support/kbdoc/en-sg/000125501/how-to-grant-full-disk-access-for-the-crowdstrike-falcon-sensor
       source_party: third-party
+  Linux:
+    processes:
+    - value: falcon-sensor
+      role: Linux Falcon Sensor service process checked by CrowdStrike's deployment script
+      source: https://github.com/CrowdStrike/falcon-scripts/blob/main/bash/install/falcon-linux-install.sh
+      source_party: first-party
+    - value: falconctl
+      role: Linux sensor configuration CLI, not the resident service
+      source: https://github.com/CrowdStrike/falcon-scripts/blob/main/bash/install/falcon-linux-install.sh
+      source_party: first-party
+      detect: false
+    paths:
+    - value: /opt/CrowdStrike/falcon-sensor
+      role: Product-specific Linux sensor executable path in Duke University's deployment troubleshooting guide
+      source: https://oit.duke.edu/help/articles/kb0035319/
+      source_party: third-party
+    - value: /opt/CrowdStrike/falconctl
+      role: Publisher deployment script's configuration CLI path; context only
+      source: https://github.com/CrowdStrike/falcon-scripts/blob/main/bash/install/falcon-linux-install.sh
+      source_party: first-party
+      detect: false
 recent_research:
 - title: CVE-2026-40058 - Vulnerability Affecting Office Macro Removal in CrowdStrike Falcon Sensor for Windows
   url: https://www.crowdstrike.com/en-us/security-advisories/cve-2026-40058/
   published_utc: '2026-09-15'
-  scope_note: CrowdStrike describes a Falcon sensor for Windows vulnerability in Office macro removal; scope depends on the
-    relevant policy and sensor version.
+  scope_note: CrowdStrike describes a Falcon sensor for Windows vulnerability in Office macro removal; scope depends
+    on the relevant policy and sensor version.
 ---
 
 # CrowdStrike Falcon Sensor
@@ -61,6 +83,8 @@ NVD CPE family: `cpe:2.3:a:crowdstrike:falcon:*:*:*:*:*:*:*:*`. [NVD CPE search]
 ## Endpoint footprint
 
 [Dell's Falcon Sensor macOS support procedure](https://www.dell.com/support/kbdoc/en-sg/000125501/how-to-grant-full-disk-access-for-the-crowdstrike-falcon-sensor) identifies `falcond` at `/Library/CS/falcond` for Full Disk Access. This is third-party, product-specific evidence; Dell recommends sensor version 5.22.10306 or later in that procedure. Verify the installed sensor build and path because package layouts can differ. A process-name match is a presence lead, not proof that the observed daemon is genuine.
+
+On Linux, CrowdStrike's [deployment script](https://github.com/CrowdStrike/falcon-scripts/blob/main/bash/install/falcon-linux-install.sh) checks for a running `falcon-sensor` process and calls `/opt/CrowdStrike/falconctl` to read the sensor identity. Duke University's [sensor troubleshooting guide](https://oit.duke.edu/help/articles/kb0035319/) independently names `/opt/CrowdStrike/falcon-sensor` as the installed image. Generated Linux hunts use the sensor process and exact path; the configuration CLI is context only. Verify tenant CID/AID, service state, and current sensor version before treating a path match as effective protection.
 
 The linked technical source identifies `CSFalconService.exe` on Windows. [Review the source](https://www.crowdstrike.com/wp-content/uploads/2024/07/Repairing-Falcon-Windows-Sensors-1.pdf) alongside the observed file hash and signer. The documented Windows directory is `C:\Program Files\CrowdStrike\`. A custom or versioned installation may differ. The generated searches are presence leads; a filename can be copied or renamed.
 

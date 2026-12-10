@@ -1,0 +1,25 @@
+title: Fortect PC Suite Application Process Presence
+id: 5e15798b-edc9-5a44-91fc-90709858478c
+description: Finds Windows processes associated with Fortect PC Suite for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/Fortect-23b0c5eda0ac0c6953e768e6e9bf5a3c-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \FortectMain.exe
+    - \MainProtection.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Fortect\
+  condition: selection_name and selection_path

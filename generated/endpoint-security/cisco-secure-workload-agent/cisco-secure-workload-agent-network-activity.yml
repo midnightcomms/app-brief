@@ -1,0 +1,24 @@
+title: Cisco Secure Workload Agent Process Network Activity
+id: ed5d94f2-262f-5436-91a6-51bfd8e9ec85
+description: Finds network connections by Windows processes associated with Cisco
+  Secure Workload Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.cisco.com/c/en/us/td/docs/security/workload_security/secure_workload/user-guide/3_10/cisco-secure-workload-user-guide-on-prem-v310/post-installation-tasks-and-details-for-software-agents.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \CswEngine.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Cisco Tetration\CswEngine.exe
+  condition: selection_name and selection_path

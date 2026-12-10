@@ -1,0 +1,21 @@
+title: Qualys Cloud Agent Linux Process Presence
+id: 8382d342-209c-54a9-9ffc-43f54f961ab1
+description: Finds Linux processes associated with Qualys Cloud Agent; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.qualys.com/docs/qualys-cloud-agent-linux-install-guide.pdf#page=19
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /qualys-cloud-agent
+  condition: selection

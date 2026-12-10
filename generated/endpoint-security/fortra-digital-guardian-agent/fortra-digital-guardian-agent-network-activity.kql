@@ -1,0 +1,8 @@
+// Application: Fortra Digital Guardian Agent
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+// Process-attributed network activity; destinations are observations, not vendor IOCs.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("DgAgent.exe", "DgService.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\DGAgent\\")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

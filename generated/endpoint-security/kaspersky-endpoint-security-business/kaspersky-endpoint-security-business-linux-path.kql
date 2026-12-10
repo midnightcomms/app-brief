@@ -1,0 +1,7 @@
+// Application: Kaspersky Endpoint Security for Business
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("kesl") and (FolderPath startswith "/opt/kaspersky/kesl/shared/kesl" or FolderPath startswith "/opt/kaspersky/kesl/")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

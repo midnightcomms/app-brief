@@ -1,0 +1,25 @@
+title: Trend Micro Deep Security Agent Process Network Activity
+id: 9e6e084e-f2f4-5511-8953-e19f0432120a
+description: Finds network connections by Windows processes associated with Trend
+  Micro Deep Security Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://help.deepsecurity.trendmicro.com/11_1/azure/KB/Troubleshooting/troubleshooting-high-cpu.html
+- https://help.deepsecurity.trendmicro.com/20_0/on-premise/agent-activate.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ds_agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Trend Micro\Deep Security Agent\
+  condition: selection_name and selection_path

@@ -1,0 +1,10 @@
+// Application: Trend Micro Apex One Security Agent
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("TmListen.exe", "NTRtScan.exe") and (FolderPath startswith "C:\\Program Files\\Trend Micro\\Security Agent\\" or FolderPath startswith "C:\\Program Files (x86)\\Trend Micro\\Security Agent\\") and isnotempty(SHA1)
+| join kind=leftouter (DeviceFileCertificateInfo
+    | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber
+) on SHA1
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

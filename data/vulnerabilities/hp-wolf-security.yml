@@ -1,0 +1,19 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=HP%20Wolf%20Security%20/%20Sure%20Click
+  scope_note: No exact HP Wolf umbrella CPE was verified; the listed CVE is a vendor-confirmed Sure Click component
+    issue.
+cves:
+- id: CVE-2026-106177
+  published_utc: '2026-10-08'
+  summary: Kernel buffer overflow in Sure Click before 4.4.33 may permit local privilege escalation or arbitrary
+    code execution.
+  score: 6.4
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://support.hp.com/us-en/document/ish_15759419-15759442-16/hpsbhf04157
+  scope_note: Applies to installed Sure Click component in named Wolf editions before 4.4.33.
+checked_utc: '2026-12-10T16:11:23Z'
+window_start_utc: '2026-06-10'
+cve_basis: vendor-confirmed-component

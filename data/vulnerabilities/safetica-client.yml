@@ -1,0 +1,20 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Safetica%20Client
+  scope_note: No exact current Safetica Client CPE was verified in the reviewed dictionary. The directly named Windows
+    driver CVE is kept separately and is limited to the affected versions.
+cves:
+- id: CVE-2026-0828
+  published_utc: '2026-06-26'
+  summary: Windows ProcessMonitorDriver.sys IOCTL handling lets a local unprivileged user terminate protected processes
+    in listed client versions.
+  score: 7.5
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://nvd.nist.gov/vuln/detail/cve-2026-0828
+  scope_note: NVD published in June 2026, while CERT/CC disclosed it in January 2026; affects Windows x64 client
+    versions 10.5.75.0 and 11.11.4.0 only.
+checked_utc: '2026-12-10T16:05:28Z'
+window_start_utc: '2026-06-10'
+cve_basis: product-mention

@@ -1,0 +1,21 @@
+title: WebTitan OTG macOS Process Presence
+id: 0b008bf3-91fe-51d6-bf40-609a185ffc81
+description: Finds macOS processes associated with WebTitan OTG; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.titanhq.com/en/29594-deploying-otg-2-for-mac-using-intune.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /WebTitanCloud
+  condition: selection

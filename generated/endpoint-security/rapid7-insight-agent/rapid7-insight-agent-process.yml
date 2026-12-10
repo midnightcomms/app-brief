@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Rapid7 Insight Agent for ap
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-10'
 references:
 - https://docs.rapid7.com/insight-agent/data-collected/
 falsepositives:

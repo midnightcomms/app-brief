@@ -1,0 +1,24 @@
+title: Trend Micro Internet Security Application Process Presence
+id: 1964ef7f-cea3-5dac-b3ae-b98bf247473e
+description: Finds Windows processes associated with Trend Micro Internet Security
+  for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/Trend-Micro-Internet-Security-164babe702568a8cb48d9c48c97ea783-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \uiWinMgr.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Trend Micro\Titanium\UIFramework\
+  condition: selection_name and selection_path

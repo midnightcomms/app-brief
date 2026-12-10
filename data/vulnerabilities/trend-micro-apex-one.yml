@@ -1,0 +1,161 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:trendmicro:apex_one:*:*:*:*:on-premises:windows:*:*
+  - cpe:2.3:a:trendmicro:apex_one:*:*:*:*:saas:windows:*:*
+  - cpe:2.3:a:trendmicro:apex_one:*:*:*:*:saas:macos:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Trend%20Micro%20Apex%20One
+  scope_note: >-
+    NVD names Windows on-premises and SaaS Apex One plus macOS SaaS CPEs, but
+    these broad suite identifiers do not separate the management server from
+    the endpoint Security Agent. The CVEs below come from Trend Micro's
+    November 2026 bulletin and explicitly concern the Windows agent. The
+    bulletin's two PHP CVEs affect the on-premises server and are excluded.
+cve_basis: vendor-advisory
+cves:
+- id: CVE-2026-111773
+  published_utc: '2026-11-13'
+  summary: Insecure temporary-directory permissions can allow low-privilege code to write to a SYSTEM-trusted agent directory.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
+  scope_note: Windows on-premises Security Agent below build 14.0.0.20113.
+- id: CVE-2026-111774
+  published_utc: '2026-11-13'
+  summary: DLL search-order hijacking can allow low-privilege local code to execute as SYSTEM.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
+  scope_note: Windows on-premises Security Agent below build 14.0.0.20113.
+- id: CVE-2026-111775
+  published_utc: '2026-11-13'
+  summary: Unprivileged OIPC interface access can trigger SYSTEM-level processes or manipulate quarantined files.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
+  scope_note: Windows on-premises Security Agent below build 14.0.0.20113.
+- id: CVE-2026-111776
+  published_utc: '2026-11-13'
+  summary: Agent service heap overflow can crash the service and interrupt protection.
+  score: 5.5
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
+  scope_note: Windows Security Agent; local authenticated access required.
+- id: CVE-2026-111777
+  published_utc: '2026-11-13'
+  summary: Uncontrolled search-path element can enable local privilege escalation.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
+  scope_note: Windows on-premises Security Agent; local low-privilege code required.
+- id: CVE-2026-111778
+  published_utc: '2026-11-13'
+  summary: COM hijacking in the Apex One or SEP agent can enable local privilege escalation.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
+  scope_note: Windows Apex One or SEP Security Agent; local low-privilege code required.
+- id: CVE-2026-111779
+  published_utc: '2026-11-13'
+  summary: Agent origin-validation error can enable local privilege escalation.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
+  scope_note: Windows Apex One or SEP Security Agent; local low-privilege code required.
+- id: CVE-2026-111780
+  published_utc: '2026-11-13'
+  summary: A separate agent component has an origin-validation error allowing local privilege escalation.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
+  scope_note: Windows Apex One or SEP Security Agent; local low-privilege code required.
+- id: CVE-2026-111781
+  published_utc: '2026-11-13'
+  summary: Another Apex One agent origin-validation component can enable local privilege escalation.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
+  scope_note: Windows Apex One Security Agent; local low-privilege code required.
+- id: CVE-2026-111782
+  published_utc: '2026-11-13'
+  summary: Agent stack buffer overflow can permit local privilege escalation.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
+  scope_note: Windows Apex One Security Agent; local low-privilege code required.
+- id: CVE-2026-111783
+  published_utc: '2026-11-13'
+  summary: Agent heap buffer overflow can permit local privilege escalation.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
+  scope_note: Windows Apex One or SEP Security Agent; local low-privilege code required.
+- id: CVE-2026-111784
+  published_utc: '2026-11-13'
+  summary: Agent null-pointer handling issue can permit local privilege escalation according to the publisher.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
+  scope_note: Windows Apex One or SEP Security Agent; local low-privilege code required.
+- id: CVE-2026-111785
+  published_utc: '2026-11-13'
+  summary: A second agent heap overflow component can permit local privilege escalation.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
+  scope_note: Windows Apex One or SEP Security Agent; local low-privilege code required.
+- id: CVE-2026-111786
+  published_utc: '2026-11-13'
+  summary: Agent out-of-bounds read is rated by the publisher as a local privilege-escalation flaw.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
+  scope_note: Windows Apex One or SEP Security Agent; local low-privilege code required.
+- id: CVE-2026-111787
+  published_utc: '2026-11-13'
+  summary: Agent type-confusion flaw can permit local privilege escalation; the advisory title calls it a server flaw.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
+  scope_note: Publisher's description says Apex One or SEP agent, while its heading says server; inspect affected build before attribution.
+- id: CVE-2026-111788
+  published_utc: '2026-11-13'
+  summary: A second type-confusion flaw can permit local privilege escalation; the advisory title calls it a server flaw.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
+  scope_note: Publisher's description says Apex One or SEP agent, while its heading says server; inspect affected build before attribution.
+- id: CVE-2026-111789
+  published_utc: '2026-11-13'
+  summary: A further agent origin-validation error can enable local privilege escalation.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
+  scope_note: Windows Apex One Security Agent; local low-privilege code required.
+- id: CVE-2026-111790
+  published_utc: '2026-11-13'
+  summary: Another agent origin-validation component can enable local privilege escalation.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
+  scope_note: Windows Apex One Security Agent; local low-privilege code required.
+checked_utc: '2026-12-10T15:40:13Z'
+window_start_utc: '2026-06-10'

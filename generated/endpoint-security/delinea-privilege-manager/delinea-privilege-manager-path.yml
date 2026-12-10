@@ -1,0 +1,27 @@
+title: Delinea Privilege Manager Application Path Presence
+id: 97190c54-a502-5e42-8f9e-5bebbb3112ed
+description: Finds Delinea Privilege Manager process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.delinea.com/online-help/privilege-manager/agents/win/index.htm
+- https://docs.delinea.com/online-help/privilege-manager/install/considerations/antivirus-exclusions.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Arellia.Agent.Service.exe
+    - \ArelliaACSvc.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Delinea\Privilege Manager\Agents\Agent\Arellia.Agent.Service.exe
+    - C:\Program Files\Delinea\Privilege Manager\Agents\ApplicationControl\ArelliaACSvc.exe
+  condition: selection_name and selection_path

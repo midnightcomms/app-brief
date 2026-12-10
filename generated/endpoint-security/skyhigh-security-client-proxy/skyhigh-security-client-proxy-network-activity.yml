@@ -1,0 +1,24 @@
+title: Skyhigh Security Client Proxy Process Network Activity
+id: 3997e1ff-be65-5f20-8dfa-514e716572e7
+description: Finds network connections by Windows processes associated with Skyhigh
+  Security Client Proxy; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://success.skyhighsecurity.com/docs/troubleshooting-client-proxy-installation-issues
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ScpService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Skyhigh\SCP\ScpService.exe
+  condition: selection_name and selection_path

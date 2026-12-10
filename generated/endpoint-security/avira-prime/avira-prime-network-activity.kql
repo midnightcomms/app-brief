@@ -1,0 +1,8 @@
+// Application: Avira Prime
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+// Process-attributed network activity; destinations are observations, not vendor IOCs.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("endpointprotection.exe", "Avira.Spotlight.Service.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\Avira\\Endpoint Protection SDK\\" or InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\Avira\\Security\\")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

@@ -1,0 +1,7 @@
+// Application: G DATA Endpoint Protection Business
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("gdavclientd", "gdb2bclientd", "gdavserver")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

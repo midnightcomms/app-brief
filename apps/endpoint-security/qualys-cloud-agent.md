@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Asset and vulnerability assessment agent that reports endpoint state to Qualys.
 vendor: Qualys
 website: https://www.qualys.com/cloud-agent/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:09:49Z'
+updated: '2026-12-10'
+updated_utc: '2026-12-10T16:11:22Z'
 supported_os:
 - name: Windows
   scope: Cloud agent; feature and version support follow the linked vendor requirements.
@@ -37,8 +37,8 @@ platform_indicators:
       source_party: first-party
     paths:
     - value: /Applications/QualysCloudAgent.app/Contents/MacOS/
-      role: Installed macOS agent program directory; exact daemon image path is not
-        specified by this source, so this directory is context only
+      role: Installed macOS agent program directory; exact daemon image path is not specified by this source, so
+        this directory is context only
       source: https://docs.qualys.com/en/ca/latest/mergedProjects/macos-install-guide/anti-virus_and_hips/anti-virus_and_hips.htm
       source_party: first-party
       detect: false
@@ -50,6 +50,23 @@ platform_indicators:
     - value: /Library/Application Support/QualysCloudAgent/Data/
       role: Agent data and manifest directory in macOS agent 1.7+; context only
       source: https://docs.qualys.com/en/ca/latest/mergedProjects/macos-install-guide/anti-virus_and_hips/anti-virus_and_hips.htm
+      source_party: first-party
+      detect: false
+  Linux:
+    processes:
+    - value: qualys-cloud-agent
+      role: Publisher-documented Linux Cloud Agent daemon process
+      source: https://www.qualys.com/docs/qualys-cloud-agent-linux-install-guide.pdf#page=19
+      source_party: first-party
+    paths:
+    - value: /usr/local/qualys/cloud-agent/bin/
+      role: Product-specific Linux agent binary directory in the official install guide; verify the observed executable
+        name
+      source: https://www.qualys.com/docs/qualys-cloud-agent-linux-install-guide.pdf#page=19
+      source_party: first-party
+    - value: /etc/qualys/cloud-agent/
+      role: Linux agent configuration directory; context only
+      source: https://www.qualys.com/docs/qualys-cloud-agent-linux-install-guide.pdf#page=19
       source_party: first-party
       detect: false
 recent_research: []
@@ -70,6 +87,8 @@ NVD CPE family: `cpe:2.3:a:qualys:cloud_agent:*:*:*:*:*:*:*:*`, `cpe:2.3:a:qualy
 The linked technical source identifies `QualysAgent.exe` on Windows. [Review the source](https://docs.qualys.com/en/ca/install-guide/windows/configuration/configure_exclusions.htm) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
 
 For macOS agent 1.7 and later, the [vendor exclusion guide](https://docs.qualys.com/en/ca/latest/mergedProjects/macos-install-guide/anti-virus_and_hips/anti-virus_and_hips.htm) names the daemon `qualys-cloud-agent` and lists the `/Applications/QualysCloudAgent.app/Contents/MacOS/` program directory and `/Library/Application Support/QualysCloudAgent/Data/` data directory. The [installation guide](https://docs.qualys.com/en/ca/install-guide/macos/installation/installation_steps.htm) names `qualys-cloud-agent.sh` as an activation script. None of these sources gives an exact full path for the daemon image, so the generated macOS hunt uses the daemon name; the directories and script remain context only. Older 1.5 and 1.6 agents place Data and Config inside the app bundle.
+
+For Linux, Qualys's [Cloud Agent installation guide](https://www.qualys.com/docs/qualys-cloud-agent-linux-install-guide.pdf#page=19) names the `qualys-cloud-agent` daemon and the `/usr/local/qualys/cloud-agent/bin/` program directory. The generated Linux searches use the daemon name and product-specific binary directory, with the observed image and package owner checked together. The related `/etc/qualys/cloud-agent/` configuration directory is context only. An installed daemon still needs valid activation, subscription, and cloud check-in before it proves assessment coverage.
 
 ## Network telemetry
 

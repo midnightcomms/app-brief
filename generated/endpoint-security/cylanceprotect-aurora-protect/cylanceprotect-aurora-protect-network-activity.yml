@@ -1,0 +1,24 @@
+title: CylancePROTECT / Aurora Protect Desktop Process Network Activity
+id: b7f6f7ee-351e-59e7-9d34-332d1ed34931
+description: Finds network connections by Windows processes associated with CylancePROTECT
+  / Aurora Protect Desktop; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.arcticwolf.com/en/aurora-endpoint-security/aurora-endpoint-security-setup/aurora-endpoint-security-setup-guide/set-up-aurora-protect-desktop/device-policy-settings/device-policy-malware-protection-settings
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \CylanceSvc.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Cylance\Desktop\
+  condition: selection_name and selection_path

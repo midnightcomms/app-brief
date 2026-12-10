@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Code42%20Incydr
+  scope_note: The older code42:code42 CPE describes the Code42/CrashPlan backup application, not the separate Code42-AAT
+    insider-risk agent. No exact current Incydr endpoint agent CPE was established.
+cves: []
+checked_utc: '2026-12-10T15:44:34Z'
+window_start_utc: '2026-06-10'

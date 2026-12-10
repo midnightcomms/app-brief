@@ -1,0 +1,28 @@
+title: Akamai Guardicore Platform Agent Process Network Activity
+id: d26bb26f-bd83-521e-825e-1ace17920c9e
+description: Finds network connections by Windows processes associated with Akamai
+  Guardicore Platform Agent; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://techdocs.akamai.com/guardicore-platform-agent/docs/prepare-for-ztc-setup
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \gpaservice.exe
+    - \gpawatchdog.exe
+    - \apaservice.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Guardicore Platform Agent\client\gpaservice.exe
+    - C:\Program Files\Guardicore Platform Agent\client\gpawatchdog.exe
+    - C:\Program Files\Guardicore Platform Agent\client\apaservice.exe
+  condition: selection_name and selection_path

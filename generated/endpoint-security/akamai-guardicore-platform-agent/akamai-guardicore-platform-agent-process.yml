@@ -1,0 +1,28 @@
+title: Akamai Guardicore Platform Agent Application Process Presence
+id: 4601fde8-a636-5e9d-80f3-28a6009c2a2b
+description: Finds Windows processes associated with Akamai Guardicore Platform Agent
+  for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://techdocs.akamai.com/guardicore-platform-agent/docs/prepare-for-ztc-setup
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \gpaservice.exe
+    - \gpawatchdog.exe
+    - \apaservice.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Guardicore Platform Agent\client\gpaservice.exe
+    - C:\Program Files\Guardicore Platform Agent\client\gpawatchdog.exe
+    - C:\Program Files\Guardicore Platform Agent\client\apaservice.exe
+  condition: selection_name and selection_path

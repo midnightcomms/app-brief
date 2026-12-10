@@ -1,0 +1,23 @@
+title: Palo Alto Networks Cortex XDR Agent Linux Process Presence
+id: 8d81c608-9e42-589f-bdf6-28e3209cdac4
+description: Finds Linux processes associated with Palo Alto Networks Cortex XDR Agent;
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs-cortex.paloaltonetworks.com/r/Cortex-XDR/7.9/Cortex-XDR-Agent-Administrator-Guide/Troubleshooting-Resources-for-Linux
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /pmd
+    - /dypd
+    - /dypdng
+  condition: selection

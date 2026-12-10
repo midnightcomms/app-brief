@@ -1,0 +1,21 @@
+title: OpenText Core Endpoint Protection (Webroot Business) macOS Process Presence
+id: b13c4af4-392b-5bc4-9f15-6c621a0b7b0b
+description: Finds macOS processes associated with OpenText Core Endpoint Protection
+  (Webroot Business); corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://answers.webroot.com/Webroot/ukp.aspx?app=vw&solutionid=1825&vw=1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /WSDaemon
+  condition: selection

@@ -1,0 +1,7 @@
+// Application: Avast Antivirus and Avast One
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("AvastSvc.exe", "aswEngSrv.exe") and (FolderPath startswith "C:\\Program Files\\Avast Software\\Avast\\" or FolderPath startswith "C:\\Program Files\\Avast Software\\Suite\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

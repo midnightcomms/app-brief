@@ -1,0 +1,7 @@
+// Application: Huntress Managed EDR Agent
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("HuntressAgent.exe") and (FolderPath startswith "C:\\Program Files\\Huntress\\" or FolderPath startswith "C:\\Program Files (x86)\\Huntress\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

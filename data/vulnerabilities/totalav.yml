@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=TotalAV
+  historical_only: true
+  scope_note: NVD records include version-specific TotalAV 6.x CPEs; these do not give an exact current v7 family or Mac mapping.
+cves: []
+checked_utc: '2026-12-10T16:03:37Z'
+window_start_utc: '2026-06-10'

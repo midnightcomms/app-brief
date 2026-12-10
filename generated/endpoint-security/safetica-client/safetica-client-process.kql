@@ -1,0 +1,7 @@
+// Application: Safetica Client
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("STCservice.exe", "STContentservice.exe") and (FolderPath startswith "C:\\Program Files\\Safetica\\STCservice.exe" or FolderPath startswith "C:\\Program Files\\Safetica\\netcore\\STContentservice.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

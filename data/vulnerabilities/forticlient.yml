@@ -1,0 +1,15 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:fortinet:forticlient:7.2.11:*:*:*:*:windows:*:*
+  - cpe:2.3:a:fortinet:forticlient:7.4.4:*:*:*:*:macos:*:*
+  - cpe:2.3:a:fortinet:forticlient:7.2.13:*:*:*:*:linux:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=FortiClient
+  scope_note: These are example version-and-OS-specific NVD FortiClient CPEs. They do not represent the separate
+    FortiClient EMS server, FortiDLP Agent, FortiEDR Collector, or every current 7.4/8.0 client build.
+cves: []
+checked_utc: '2026-12-10T16:05:28Z'
+window_start_utc: '2026-06-10'
+count_status: unknown
+count_note: A complete six-month NVD association count was not established for the OS- and version-scoped CPE family
+  in this review.

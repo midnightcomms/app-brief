@@ -1,0 +1,22 @@
+title: SenseOn Universal Sensor Linux Process Presence
+id: 396c370a-d054-544a-bbb2-c65defbef2f0
+description: Finds Linux processes associated with SenseOn Universal Sensor; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.senseon.io/en/latest/endpoint_requirements/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /senseon-seed
+    - /senseon-seei
+  condition: selection

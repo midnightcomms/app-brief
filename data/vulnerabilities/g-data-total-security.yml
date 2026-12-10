@@ -1,0 +1,10 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=G%20DATA%20Total%20Security
+  historical_only: true
+  scope_note: NVD has older version-scoped Total Security CPEs such as 25.5.14.95; no exact current 25.5 patch mapping was
+    verified.
+cves: []
+checked_utc: '2026-12-10T16:03:37Z'
+window_start_utc: '2026-06-10'

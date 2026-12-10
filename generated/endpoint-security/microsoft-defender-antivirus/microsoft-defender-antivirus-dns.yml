@@ -1,0 +1,26 @@
+title: Microsoft Defender Antivirus DNS Presence
+id: d28465b8-08e0-5c2b-a041-ee45f8e7a0be
+description: Finds DNS lookups for documented Microsoft Defender Antivirus destinations;
+  corroborate with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://learn.microsoft.com/en-us/answers/questions/5979217/windows-defender-crash-on-scan
+- https://learn.microsoft.com/en-us/defender-endpoint/command-line-arguments-microsoft-defender-antivirus
+- https://learn.microsoft.com/en-us/defender-endpoint/configure-network-connections-microsoft-defender-antivirus
+- https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-on-windows-server
+- https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_subdomain:
+    QueryName|endswith:
+    - .wdcp.microsoft.com
+    - .wdcpalt.microsoft.com
+  condition: selection_subdomain

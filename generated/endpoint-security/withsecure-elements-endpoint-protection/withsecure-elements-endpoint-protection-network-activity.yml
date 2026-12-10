@@ -1,0 +1,26 @@
+title: WithSecure Elements Endpoint Protection Process Network Activity
+id: e7b65fe1-86bd-5f3c-ba20-bb03a8d03a5f
+description: Finds network connections by Windows processes associated with WithSecure
+  Elements Endpoint Protection; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://support.withsecure.com/de/support-articles/officeclicktorun-exe-was-blocked-from-changing-the-withsecure-process/
+- https://support.withsecure.com/en/changelogs/agent-for-windows-and-server-2025-05-16-update/
+- https://support.withsecure.com/en/support-articles/performance-issues-caused-by-withsecure-endpoint-products/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \fsulprothoster.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\F-Secure\PSB\
+  condition: selection_name and selection_path

@@ -1,0 +1,228 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:clamav:clamav:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ClamAV
+  scope_note: The ClamAV engine has versioned NVD CPE entries. This family covers the standalone scanner engine,
+    not ClamWin, ClamXAV, ClamUI, or Cisco Secure Endpoint as installed products; those can bundle the engine. The
+    CVE table uses publisher-confirmed advisories because many recent NVD records lack complete CPE configurations.
+cves:
+- id: CVE-2026-20213
+  published_utc: '2026-07-01'
+  summary: Aspack PE rebuild integer overflow could corrupt heap memory during scanning.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/07/clamav-153-and-145-security-patch.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-20214
+  published_utc: '2026-07-01'
+  summary: FSG unpacker section-array underflow could write out of bounds on malformed PE input.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/07/clamav-153-and-145-security-patch.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-20215
+  published_utc: '2026-07-01'
+  summary: 7z substream count overflow could under-allocate parser metadata and write beyond it.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/07/clamav-153-and-145-security-patch.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-20216
+  published_utc: '2026-07-01'
+  summary: InstallShield extraction limit bypass could exhaust temporary storage.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/07/clamav-153-and-145-security-patch.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-20217
+  published_utc: '2026-07-01'
+  summary: PESpin unpacker cleanup could free a pointer into the scan buffer and crash.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/07/clamav-153-and-145-security-patch.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-20243
+  published_utc: '2026-07-01'
+  summary: ALZ archive size handling could panic or abort the scanner or bypass scan limits.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/07/clamav-153-and-145-security-patch.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-20244
+  published_utc: '2026-07-01'
+  summary: A 32-bit DMG parser size-check flaw could crash affected 32-bit builds.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/07/clamav-153-and-145-security-patch.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-20337
+  published_utc: '2026-08-07'
+  summary: ZIP catalogue capacity tracking could write beyond a heap allocation.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/08/clamav-154-and-146-security-patch.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-20338
+  published_utc: '2026-08-07'
+  summary: Malformed ZIP records could trigger an invalid free during catalogue merge.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/08/clamav-154-and-146-security-patch.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-20339
+  published_utc: '2026-08-07'
+  summary: PESpin unpacker integer overflow could write beyond an undersized PE rebuild buffer.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/08/clamav-154-and-146-security-patch.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-20345
+  published_utc: '2026-08-07'
+  summary: GPT partition-name indexing could access beyond a stack-allocated entry.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/08/clamav-154-and-146-security-patch.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-20346
+  published_utc: '2026-08-07'
+  summary: PDF hex-string parser underflow could crash a scanner.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/08/clamav-154-and-146-security-patch.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-20347
+  published_utc: '2026-08-07'
+  summary: Mach-O parser integer overflow and undefined behavior could crash a scanner.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/08/clamav-154-and-146-security-patch.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-20348
+  published_utc: '2026-08-07'
+  summary: XAR table-of-contents size handling could cause excessive allocation or exceed scan limits.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/08/clamav-154-and-146-security-patch.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-76411
+  published_utc: '2026-11-18'
+  summary: Phishing URL canonicalization could write beyond a stack buffer.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/11/clamav-155-147-security-patch-release.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-76414
+  published_utc: '2026-11-18'
+  summary: Cyclic CHM directory data could cause an infinite scan loop.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/11/clamav-155-147-security-patch-release.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-76415
+  published_utc: '2026-11-18'
+  summary: Malformed yC-packed PE input could read beyond a heap buffer.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/11/clamav-155-147-security-patch-release.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-76416
+  published_utc: '2026-11-18'
+  summary: Malformed InstallShield file tables could pin a scan worker.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/11/clamav-155-147-security-patch-release.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-76417
+  published_utc: '2026-11-18'
+  summary: Deep OLE2 property traversal could exhaust the process stack.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/11/clamav-155-147-security-patch-release.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-76421
+  published_utc: '2026-11-18'
+  summary: Malformed CHM LZX offsets could cause an out-of-bounds heap write.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/11/clamav-155-147-security-patch-release.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-76422
+  published_utc: '2026-11-18'
+  summary: Crafted debug-log text could be interpreted as a format string, causing memory corruption.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/11/clamav-155-147-security-patch-release.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-76430
+  published_utc: '2026-11-18'
+  summary: Malformed UPX-packed PE input could cause an out-of-bounds heap write.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/11/clamav-155-147-security-patch-release.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-76515
+  published_utc: '2026-11-18'
+  summary: Malformed OLE2 directory chains could exceed the configured scan-time limit.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/11/clamav-155-147-security-patch-release.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+- id: CVE-2026-76516
+  published_utc: '2026-11-18'
+  summary: Crafted XAR archives could exceed configured file-count or scan-size limits.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.clamav.net/2026/11/clamav-155-147-security-patch-release.html
+  scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
+    version.
+cve_basis: vendor-advisory
+checked_utc: '2026-12-10T16:02:42Z'
+window_start_utc: '2026-06-10'

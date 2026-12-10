@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Cynet%20360%20AutoXDR
+  scope_note: No exact current Cynet 360 AutoXDR endpoint-agent CPE was established.
+cves: []
+checked_utc: '2026-12-10T16:11:23Z'
+window_start_utc: '2026-06-10'

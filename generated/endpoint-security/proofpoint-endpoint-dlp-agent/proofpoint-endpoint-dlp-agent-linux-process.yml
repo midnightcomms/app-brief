@@ -1,0 +1,21 @@
+title: Proofpoint Endpoint DLP and ITM Agent Linux Process Presence
+id: 5f177b5c-2047-5f4c-bc69-0865d9f3e5c7
+description: Finds Linux processes associated with Proofpoint Endpoint DLP and ITM
+  Agent; corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.public.analyze.proofpoint.com/itm_endpoint_dlp_configuration/itm_endpoint_dlp_exclude_processes_from_antivirus_software_linux.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /user-monitor
+  condition: selection

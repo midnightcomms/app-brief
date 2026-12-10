@@ -1,0 +1,21 @@
+title: Cynet 360 AutoXDR Linux Process Presence
+id: bfbea4c5-19d4-5661-ad76-2b86130abec4
+description: Finds Linux processes associated with Cynet 360 AutoXDR; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://community.fortinet.com/fortidlp-66/technical-tip-common-security-and-it-tool-exclusions-200902
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /CynetEPS
+  condition: selection

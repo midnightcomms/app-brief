@@ -1,0 +1,24 @@
+title: PC Matic Pro Process Network Activity
+id: ed691acb-edbe-56a5-aed1-1d824c1cb1e8
+description: Finds network connections by Windows processes associated with PC Matic
+  Pro; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://documentation.pcmatic.com/article/510-interactive-command-prompt-reference
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \PCMaticRT.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\PCPitstop\SuperShield\PCMaticRT.exe
+  condition: selection_name and selection_path

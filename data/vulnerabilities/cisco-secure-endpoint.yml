@@ -1,0 +1,63 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:cisco:secure_endpoint:*:*:*:*:*:windows:*:*
+  - cpe:2.3:a:cisco:secure_endpoint:*:*:*:*:*:macos:*:*
+  - cpe:2.3:a:cisco:secure_endpoint:*:*:*:*:*:linux:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Cisco%20Secure%20Endpoint
+  scope_note: >-
+    NVD lists separate Windows, macOS, and Linux Secure Endpoint connector CPEs.
+    The Secure Endpoint Private Cloud appliance and stand-alone ClamAV are excluded.
+    The eight CVEs below are NVD-mapped Secure Endpoint CPE findings in the
+    six-month publication window; they concern the bundled ClamAV parser.
+cves:
+- id: CVE-2026-20213
+  published_utc: '2026-07-01'
+  summary: Bundled ClamAV PE parser memory corruption can interrupt scanning.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-20214
+  published_utc: '2026-07-01'
+  summary: Bundled ClamAV FSG parser memory corruption can interrupt scanning.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-20215
+  published_utc: '2026-07-01'
+  summary: Bundled ClamAV 7z parser memory corruption can interrupt scanning.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-20216
+  published_utc: '2026-07-01'
+  summary: Bundled ClamAV InstallShield parser resource handling can cause denial of service during scanning.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-20217
+  published_utc: '2026-07-01'
+  summary: Bundled ClamAV PESpin parser memory corruption can interrupt scanning.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-20243
+  published_utc: '2026-07-01'
+  summary: Bundled ClamAV ALZ parser memory corruption can interrupt scanning.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-20244
+  published_utc: '2026-07-01'
+  summary: Bundled ClamAV DMG parser memory corruption can interrupt scanning.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-20348
+  published_utc: '2026-08-07'
+  summary: Bundled ClamAV XAR parser memory corruption can interrupt scanning.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+checked_utc: '2026-12-10T15:32:18Z'
+window_start_utc: '2026-06-10'

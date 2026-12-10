@@ -14,8 +14,8 @@ chart_aliases:
   scope_note: Store product is the Personal/Family Defender app; third-party package inventory and a 2026
     Microsoft Q&A report place MicrosoftSecurityApp.exe under Microsoft.6365217CE6EB4_. Enterprise EDR
     and built-in Windows Security excluded.
-updated: '2026-12-07'
-updated_utc: '2026-12-07T03:37:14Z'
+updated: '2026-12-10'
+updated_utc: '2026-12-10T16:27:51Z'
 supported_os:
 - name: Windows
   scope: Microsoft 365 Personal/Family Defender Store app 9P6PMZTM93LR; distinct from built-in Windows
@@ -63,7 +63,7 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 
 ## Endpoint footprint
 
-A [third-party package and signature inventory](https://www.winhelponline.com/blog/microsoftsecurityapp-exe-defender-app/) records `MicrosoftSecurityApp.exe` under `C:\Program Files\WindowsApps\Microsoft.6365217CE6EB4_102.2303.28002.0_x64__8wekyb3d8bbwe\MicrosoftSecurityApp\`. A [2026 Microsoft Q&A crash report](https://learn.microsoft.com/en-us/answers/questions/6026716/microsoft-defender-app-windows-11-26h2-crashes-on) independently reports package `Microsoft.6365217CE6EB4` and `MicrosoftSecurityApp.exe` version 1.2.2608.18002. Match the stable package prefix plus file. `MsSense.exe`, `MsMpEng.exe`, and Windows Security binaries are different components and must not be used as this Store card's detector. The consumer app also supports macOS, but its Mac process and executable path were not verified in this review.
+A [third-party package and signature inventory](https://www.winhelponline.com/blog/microsoftsecurityapp-exe-defender-app/) records `MicrosoftSecurityApp.exe` under `C:\Program Files\WindowsApps\Microsoft.6365217CE6EB4_102.2303.28002.0_x64__8wekyb3d8bbwe\MicrosoftSecurityApp\`. A [2026 Microsoft Q&A crash report](https://learn.microsoft.com/en-us/answers/questions/6026716/microsoft-defender-app-windows-11-26h2-crashes-on) independently reports package `Microsoft.6365217CE6EB4` and `MicrosoftSecurityApp.exe` version 1.2.2608.18002. Match the stable package prefix plus file. `MsSense.exe`, `MsMpEng.exe`, and Windows Security binaries are different components and must not be used as this Store card's detector. **macOS:** [Microsoft's consumer install guide](https://support.microsoft.com/en-us/defender/installing-microsoft-defender) names `WDAV.PKG` for the personal-account app, while its [Defender for Endpoint Mac deployment guide](https://learn.microsoft.com/en-us/defender-endpoint/mac-install-manually) also uses `wdav.pkg` plus a separate enterprise onboarding package. The shared package name and agent lineage cannot distinguish consumer from enterprise deployment. No consumer-only Mac process or executable path was verified, so the Mac detector remains absent; confirm personal-account sign-in or managed onboarding before assigning the edition.
 
 ## Operating system support
 
@@ -101,6 +101,7 @@ No report published in the reviewed six-month window was verified as specific to
 
 - [Microsoft consumer Defender overview](https://support.microsoft.com/en-us/defender/getting-started-with-microsoft-defender) (First Party)
 - [Microsoft Defender installation](https://support.microsoft.com/en-us/defender/installing-microsoft-defender) (First Party)
+- [Microsoft Defender for Endpoint Mac installer and onboarding](https://learn.microsoft.com/en-us/defender-endpoint/mac-install-manually) (First Party; shared package context)
 - [Consumer Defender package inventory](https://www.winhelponline.com/blog/microsoftsecurityapp-exe-defender-app/) (Third Party)
 - [Recent Microsoft Q&A package observation](https://learn.microsoft.com/en-us/answers/questions/6026716/microsoft-defender-app-windows-11-26h2-crashes-on) (Third Party)
 - [Microsoft Defender chart identity](https://www.microsoft.com/en-gb/p/microsoft-defender/9p6pmztm93lr) (Third party; exact Store/App Store product ID)

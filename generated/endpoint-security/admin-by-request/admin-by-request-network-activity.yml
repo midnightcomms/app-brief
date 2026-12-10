@@ -1,0 +1,24 @@
+title: Admin By Request Process Network Activity
+id: 1084b48d-8443-59c3-9f6e-034c9001ad2b
+description: Finds network connections by Windows processes associated with Admin
+  By Request; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.adminbyrequest.com/support/tech-notes/abr-files-installed.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \AdminByRequest.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\FastTrack Software\Admin By Request\AdminByRequest.exe
+  condition: selection_name and selection_path

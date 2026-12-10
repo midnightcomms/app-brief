@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Qualys Cloud Agent for appl
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-10'
 references:
 - https://docs.qualys.com/en/ca/install-guide/windows/configuration/configure_exclusions.htm
 falsepositives:

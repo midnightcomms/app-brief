@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Skyhigh%20Security%20Client%20Proxy
+  scope_note: No exact current Skyhigh Client Proxy CPE was verified in the reviewed NVD CPE dictionary. Historical
+    McAfee Client Proxy names are version-specific.
+cves: []
+checked_utc: '2026-12-10T16:05:28Z'
+window_start_utc: '2026-06-10'

@@ -1,0 +1,9 @@
+// Application: Huntress Managed EDR Agent
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("HuntressAgent.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\Huntress\\" or InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\Huntress\\")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "agent.huntress.io" or RemoteHost endswith ".agent.huntress.io") or (RemoteHost =~ "update.huntress.io" or RemoteHost endswith ".update.huntress.io")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

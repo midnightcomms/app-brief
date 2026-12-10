@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=MacKeeper
+  scope_note: Historical MacKeeper records do not establish a current version 7.8 CPE or an exhaustive six-month
+    CVE association.
+cves: []
+checked_utc: '2026-12-10T16:25:09Z'
+window_start_utc: '2026-06-10'

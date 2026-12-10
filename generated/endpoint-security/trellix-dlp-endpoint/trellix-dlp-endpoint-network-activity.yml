@@ -1,0 +1,27 @@
+title: Trellix DLP Endpoint Process Network Activity
+id: efb8eba9-1a76-5986-aa76-abf0ab5266fb
+description: Finds network connections by Windows processes associated with Trellix
+  DLP Endpoint; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.trellix.com/data-and-email/docs/trellix-data-loss-prevention-endpoint-11141-release-notes-2
+- https://www.advanceduninstaller.com/Trellix-Data-Loss-Prevention---Endpoint-d5b550f09e5f4f197f1b4fe23ccdcf45-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \fcag.exe
+    - \fcags.exe
+    - \fcagte.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\McAfee\DLP\Agent\
+  condition: selection_name and selection_path

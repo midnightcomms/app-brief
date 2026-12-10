@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Jamf%20Protect
+  scope_note: >-
+    No exact Jamf Protect macOS endpoint-agent CPE was returned in the reviewed
+    NVD keyword search. Jamf Pro management software is a separate product and
+    its CVEs must not be attributed to the Protect agent.
+cves: []
+checked_utc: '2026-12-10T15:53:01Z'
+window_start_utc: '2026-06-10'

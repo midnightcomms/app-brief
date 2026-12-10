@@ -1,0 +1,26 @@
+title: Safetica Client Application Process Presence
+id: b8d4c98a-ce0b-568b-b020-087145e259f1
+description: Finds Windows processes associated with Safetica Client for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://support.safetica.com/en/knowledge-base/set-up-exceptions-for-safetica-client-in-antivirus
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \STCservice.exe
+    - \STContentservice.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Safetica\STCservice.exe
+    - C:\Program Files\Safetica\netcore\STContentservice.exe
+  condition: selection_name and selection_path

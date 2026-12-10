@@ -1,0 +1,31 @@
+title: Microsoft Defender Antivirus Application Process Presence
+id: 8c286a4b-af76-54e9-929d-494162567d55
+description: Finds Windows processes associated with Microsoft Defender Antivirus
+  for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://learn.microsoft.com/en-us/answers/questions/5979217/windows-defender-crash-on-scan
+- https://learn.microsoft.com/en-us/defender-endpoint/command-line-arguments-microsoft-defender-antivirus
+- https://learn.microsoft.com/en-us/defender-endpoint/configure-network-connections-microsoft-defender-antivirus
+- https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-on-windows-server
+- https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \MsMpEng.exe
+  selection_path_prefix:
+    Image|startswith:
+    - C:\Program Files\Windows Defender\MsMpEng.exe
+  selection_path_pattern:
+    Image|re:
+    - ^C:\\ProgramData\\Microsoft\\Windows\ Defender\\Platform\\[^\\]*\\MsMpEng\.exe$
+  condition: selection_name and (selection_path_prefix or selection_path_pattern)

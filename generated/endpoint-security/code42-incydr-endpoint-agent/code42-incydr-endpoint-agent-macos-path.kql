@@ -1,0 +1,7 @@
+// Application: Code42 Incydr Endpoint Agent
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Code42-AAT", "com.code42.agent.extension") and (FolderPath startswith "/Applications/Code42-AAT.app/")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

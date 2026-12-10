@@ -1,0 +1,7 @@
+// Application: Morphisec Protector
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("ProtectorAgent.exe", "ProtectorService64.exe") and (FolderPath startswith "C:\\Program Files\\Morphisec\\bin\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

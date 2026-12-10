@@ -1,0 +1,26 @@
+title: DNSFilter Roaming Client Application Path Presence
+id: 1e970909-59ec-5960-863c-18f610a22c4a
+description: Finds DNSFilter Roaming Client process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://help.dnsfilter.com/hc/en-us/articles/49866440358675-Security-best-practices-for-DNSFilter-deployments-in-regulated-environments
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \DNSFilter Agent.exe
+    - \DNSFilter Agent Service Manager.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\DNSFilter Agent\Agent\DNSFilter Agent.exe
+    - C:\Program Files\DNSFilter Agent\Service Manager\DNSFilter Agent Service Manager.exe
+  condition: selection_name and selection_path

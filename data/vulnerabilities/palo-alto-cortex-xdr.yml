@@ -1,0 +1,13 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:paloaltonetworks:cortex_xdr_agent:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Cortex%20XDR%20Agent
+  scope_note: Cortex XDR Agent family; NVD also records edition-specific content-update and Critical Environment
+    entries, which require separate version/edition checks.
+cves: []
+checked_utc: '2026-12-10T15:40:12Z'
+window_start_utc: '2026-06-10'
+count_status: unknown
+count_note: The six-month CPE-specific NVD query was not completed; a product keyword query returned no in-window
+  results but cannot establish a zero count for all agent editions.

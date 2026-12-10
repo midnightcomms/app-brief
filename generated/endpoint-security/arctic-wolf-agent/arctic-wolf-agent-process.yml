@@ -1,0 +1,24 @@
+title: Arctic Wolf Agent Application Process Presence
+id: 17f653b5-4174-5e22-b06d-10b0424a259a
+description: Finds Windows processes associated with Arctic Wolf Agent for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.arcticwolf.com/en/arctic-wolf-agent/arctic-wolf-agent/verify-agent/agent-hash-values/hash-values-for-agent-files/agent-hash-values---windows
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \scout-client.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Arctic Wolf Networks\Agent\scout-client.exe
+  condition: selection_name and selection_path

@@ -1,0 +1,21 @@
+title: CyberArk / Idira Endpoint Privilege Manager Linux Process Presence
+id: f6d19f70-560b-5b78-8b0e-e2df0598078d
+description: Finds Linux processes associated with CyberArk / Idira Endpoint Privilege
+  Manager; corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.cyberark.com/epm/latest/en/content/installation/linux-agentcommands.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /epmd
+  condition: selection

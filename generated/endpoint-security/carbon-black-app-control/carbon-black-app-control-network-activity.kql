@@ -1,0 +1,8 @@
+// Application: Carbon Black App Control
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+// Process-attributed network activity; destinations are observations, not vendor IOCs.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("Parity.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\Bit9\\Parity Agent\\Parity.exe")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

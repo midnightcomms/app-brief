@@ -1,0 +1,22 @@
+title: Tenable Nessus Agent Linux Process Presence
+id: 919407e2-93c7-51ab-9754-dc9cc02d65c0
+description: Finds Linux processes associated with Tenable Nessus Agent; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.tenable.com/agent/10_9/Content/Allowlist.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /nessusd
+    - /nessus-service
+  condition: selection

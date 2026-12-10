@@ -1,0 +1,21 @@
+title: Velociraptor Client Linux Process Presence
+id: a8e094c9-e7a2-54bd-9697-9a800e203f53
+description: Finds Linux processes associated with Velociraptor Client; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.velociraptor.app/docs/deployment/clients/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /velociraptor_client
+  condition: selection

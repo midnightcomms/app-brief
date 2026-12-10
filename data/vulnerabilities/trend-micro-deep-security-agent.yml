@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Trend%20Micro%20Deep%20Security%20Agent
+  scope_note: No exact current Deep Security Agent 20 CPE-to-build mapping was verified; manager and agent vulnerabilities
+    are separate.
+cves: []
+checked_utc: '2026-12-10T16:11:23Z'
+window_start_utc: '2026-06-10'

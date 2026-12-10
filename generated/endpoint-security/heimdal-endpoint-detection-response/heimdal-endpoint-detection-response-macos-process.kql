@@ -1,0 +1,7 @@
+// Application: Heimdal Endpoint Detection and Response
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("HMProcessSentinel")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

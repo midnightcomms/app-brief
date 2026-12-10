@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Arctic%20Wolf%20Agent
+  scope_note: No exact Arctic Wolf Agent CPE was verified; Cylance/Aurora endpoint CPEs are a separate product lineage.
+cves: []
+checked_utc: '2026-12-10T16:05:28Z'
+window_start_utc: '2026-06-10'

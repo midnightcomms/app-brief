@@ -1,0 +1,7 @@
+// Application: Palo Alto Networks Cortex XDR Agent
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("cyserver.exe") and (FolderPath startswith "C:\\Program Files\\Palo Alto Networks\\Traps\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

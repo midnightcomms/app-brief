@@ -1,0 +1,26 @@
+title: Jamf Protect macOS Security Agent DNS Presence
+id: ac862945-96bf-5899-855e-57c2dd1577ee
+description: Finds DNS lookups for documented Jamf Protect macOS Security Agent destinations;
+  corroborate with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://learn.jamf.com/r/en-US/jamf-protect-documentation/Network_Communication_by_Region
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+detection:
+  selection_exact:
+    QueryName:
+    - shared-jamf-jpt-generic-packages.s3.amazonaws.com
+    - a3bwx220ks5p1x-ats.iot.us-east-1.amazonaws.com
+    - a3bwx220ks5p1x-ats.iot.us-west-2.amazonaws.com
+    - a3bwx220ks5p1x-ats.iot.eu-central-1.amazonaws.com
+    - a3bwx220ks5p1x-ats.iot.eu-west-2.amazonaws.com
+    - a3bwx220ks5p1x-ats.iot.ap-southeast-2.amazonaws.com
+    - a3bwx220ks5p1x-ats.iot.ap-northeast-1.amazonaws.com
+  condition: selection_exact

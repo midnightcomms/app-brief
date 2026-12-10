@@ -1,0 +1,9 @@
+// Application: Microsoft Defender Antivirus
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("MsMpEng.exe") and ((InitiatingProcessFolderPath startswith "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\" and InitiatingProcessFolderPath endswith "\\MsMpEng.exe") or InitiatingProcessFolderPath startswith "C:\\Program Files\\Windows Defender\\MsMpEng.exe")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where RemoteHost endswith ".wdcp.microsoft.com" or RemoteHost endswith ".wdcpalt.microsoft.com"
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

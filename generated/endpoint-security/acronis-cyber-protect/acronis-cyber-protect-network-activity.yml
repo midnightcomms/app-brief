@@ -1,0 +1,24 @@
+title: Acronis Cyber Protect 17 Process Network Activity
+id: a8cc9e2c-2b67-57a5-a861-ab1337ff1706
+description: Finds network connections by Windows processes associated with Acronis
+  Cyber Protect 17; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://care.acronis.com/s/article/65663-Acronis-Cyber-Protect-15-Windows-services-and-processes?language=en_US
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \adp-agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Common Files\Acronis\Agent\
+  condition: selection_name and selection_path

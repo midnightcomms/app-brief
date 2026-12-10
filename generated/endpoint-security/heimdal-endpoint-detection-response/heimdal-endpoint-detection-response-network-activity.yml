@@ -1,0 +1,25 @@
+title: Heimdal Endpoint Detection and Response Process Network Activity
+id: 4eba1e32-748e-59ab-8ca8-5ec969722b24
+description: Finds network connections by Windows processes associated with Heimdal
+  Endpoint Detection and Response; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://support.heimdalsecurity.com/hc/en-us/articles/207631975-HEIMDAL-system-requirements-and-firewall-exclusions
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Heimdal.AgentLoader.exe
+    - \Heimdal.Antivirus.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Heimdal\
+  condition: selection_name and selection_path

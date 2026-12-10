@@ -1,0 +1,21 @@
+title: ThreatDown Endpoint Linux Process Presence
+id: 3c5d1b61-776d-5a54-89c8-cc5f48b747c1
+description: Finds Linux processes associated with ThreatDown Endpoint; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /mbdaemon
+  condition: selection

@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ThreatLocker
+  scope_note: >-
+    The reviewed NVD CPE keyword search returned no exact ThreatLocker endpoint
+    agent product identifier. A company-name match or an unrelated product CPE
+    would not establish an agent vulnerability association.
+cves: []
+checked_utc: '2026-12-10T15:48:56Z'
+window_start_utc: '2026-06-10'

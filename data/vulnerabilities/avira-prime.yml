@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Avira%20Prime
+  scope_note: Prime is a bundle of Avira Security, Antivirus and optional modules across platforms; no single current exact cross-platform Prime CPE was verified.
+cves: []
+checked_utc: '2026-12-10T15:46:24Z'
+window_start_utc: '2026-06-10'

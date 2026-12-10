@@ -1,0 +1,22 @@
+title: Carbon Black App Control macOS Process Presence
+id: 3ae53fc6-241f-5759-bb5f-a01a94b318eb
+description: Finds macOS processes associated with Carbon Black App Control; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://knowledge.broadcom.com/external/article/285034/
+- https://knowledge.broadcom.com/external/article/288438/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /b9daemon
+  condition: selection

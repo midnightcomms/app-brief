@@ -1,0 +1,7 @@
+// Application: Qualys Cloud Agent
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("qualys-cloud-agent") and (FolderPath startswith "/usr/local/qualys/cloud-agent/bin/")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

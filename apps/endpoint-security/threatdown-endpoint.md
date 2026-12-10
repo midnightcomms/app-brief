@@ -5,28 +5,32 @@ category: endpoint-security
 summary: Cloud-managed endpoint protection and detection product from Malwarebytes.
 vendor: Malwarebytes
 website: https://www.threatdown.com/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:17:58Z'
+updated: '2026-12-10'
+updated_utc: '2026-12-10T16:20:46Z'
 supported_os:
 - name: Windows
   scope: Endpoint agent; feature and version support follow the linked vendor requirements.
   source: https://support.threatdown.com/hc/en-us/articles/4686971340819-System-requirements-for-OneView
 - name: macOS
-  scope: Endpoint Agent for Nebula or OneView; protection, EDR, DNS filtering, and
-    plugin processes depend on enabled policy features.
+  scope: Endpoint Agent for Nebula or OneView; protection, EDR, DNS filtering, and plugin processes depend on enabled
+    policy features.
   source: https://support.threatdown.com/hc/en-us/articles/4686971340819-System-requirements-for-OneView
   source_party: first-party
 - name: Linux
-  scope: Endpoint agent with feature differences; feature and version support follow the linked vendor requirements.
-  source: https://support.threatdown.com/hc/en-us/articles/4686971340819-System-requirements-for-OneView
+  scope: Current Endpoint Agent Linux daemon and optional EDR plugin; enabled components depend on policy.
+  source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+  source_party: first-party
 indicators:
   binaries:
   - value: MBCloudEA.exe
     role: Windows application process
     source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
   - value: MBAMService.exe
-    role: Windows application process
+    role: Shared Malwarebytes protection service; it also appears in consumer Malwarebytes builds and is context
+      only for this managed product.
     source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+    source_party: first-party
+    detect: false
   paths: []
   domains: []
   certificates: []
@@ -48,8 +52,7 @@ platform_indicators:
       source_party: first-party
       detect: false
     - value: UserAgent
-      role: Endpoint Agent user-level component; generic name, so path context
-        is required
+      role: Endpoint Agent user-level component; generic name, so path context is required
       source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
       source_party: first-party
       detect: false
@@ -65,8 +68,7 @@ platform_indicators:
       source_party: first-party
       detect: false
     - value: /Library/Application Support/Malwarebytes/NCEP
-      role: Endpoint Protection SDK directory; context only and shared across
-        enabled protection features
+      role: Endpoint Protection SDK directory; context only and shared across enabled protection features
       source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
       source_party: first-party
       detect: false
@@ -110,6 +112,42 @@ platform_indicators:
       source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
       source_party: first-party
       detect: false
+  Linux:
+    processes:
+    - value: mbdaemon
+      role: Core Linux Endpoint Agent daemon and Nebula communication
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+    - value: mblinux
+      role: Linux administrative CLI, on demand
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+      detect: false
+    - value: epa.linux.plugin.edr
+      role: Optional Linux EDR plugin
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+      detect: false
+    paths:
+    - value: /usr/bin/mbdaemon
+      role: Core Linux Endpoint Agent daemon
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+    - value: /usr/bin/mblinux
+      role: Linux administrative CLI, on demand
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+      detect: false
+    - value: /usr/share/mblinux/plugins/epa.linux.plugin.edr/epa.linux.plugin.edr
+      role: Optional Linux EDR plugin executable
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+      detect: false
+    - value: /etc/mblinux
+      role: Linux configuration directory, contextual
+      source: https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components
+      source_party: first-party
+      detect: false
 recent_research: []
 ---
 
@@ -125,9 +163,11 @@ NVD CPE family: `cpe:2.3:a:malwarebytes:endpoint_detection_and_response:*:*:*:*:
 
 ## Endpoint footprint
 
-The linked technical source identifies `MBCloudEA.exe`, `MBAMService.exe` on Windows. [Review the source](https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+The linked [technical source](https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components) identifies `MBCloudEA.exe` as the Windows managed endpoint agent. It also lists `MBAMService.exe`, but that service is shared with [consumer Malwarebytes](https://help.malwarebytes.com/hc/en-us/articles/31589222734875-Allow-Malwarebytes-through-your-firewall), so it remains context only and is excluded from ThreatDown presence detections. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath`, enrollment, and signer before attribution. The generated searches are presence leads; a filename can be copied or renamed.
 
 For macOS, ThreatDown's [current component inventory](https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components) names the `EndpointAgentDaemon` process and its full image path under `/Library/Application Support/Malwarebytes/Malwarebytes Endpoint Agent/`. The same document lists `RTProtectionDaemon`, `SettingsDaemon`, `UserAgent`, `FrontendAgent`, their exact image paths, and optional plugin executables. The NCEP processes and plugin paths depend on the assigned protection policy; generic process names such as `UserAgent` are not standalone detection terms. System-extension locations contain a system-derived ID and are not represented here as fixed paths.
+
+The same [component inventory](https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components) identifies Linux `mbdaemon` at `/usr/bin/mbdaemon` as the core Endpoint Agent and `mblinux` at `/usr/bin/mblinux` as an on-demand CLI. It also lists `/usr/share/mblinux/plugins/epa.linux.plugin.edr/epa.linux.plugin.edr` when the EDR plugin is enabled. The process and exact daemon path are active Linux presence clues; the CLI and optional plugin are context only.
 
 ## Network telemetry
 

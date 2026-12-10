@@ -1,0 +1,13 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:fortinet:fortidlp_agent:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=FortiDLP%20Agent
+  scope_note: NVD uses a FortiDLP Agent CPE family; scope historical advisories to the affected OS and versions.
+    Do not transfer findings to FortiClient or the FortiDLP Cloud console.
+cves: []
+checked_utc: '2026-12-10T16:05:28Z'
+window_start_utc: '2026-06-10'
+count_status: unknown
+count_note: A complete six-month NVD association count was not established for the OS- and version-scoped CPE family
+  in this review.

@@ -1,0 +1,13 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:trellix:data_loss_prevention:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Trellix%20Data%20Loss%20Prevention
+  scope_note: The trellix:data_loss_prevention CPE family includes DLP Endpoint for Windows and may span broader
+    DLP components or historical versions. Do not infer that every family CVE affects the installed Mac or Windows
+    agent.
+cves: []
+checked_utc: '2026-12-10T15:44:34Z'
+window_start_utc: '2026-06-10'
+count_status: unknown
+count_note: The NVD CPE CVE API was not reachable in this research session; no zero-CVE conclusion is drawn.

@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Kaspersky%20Endpoint%20Security%20for%20Business
+  scope_note: No exact current three-platform KES for Business CPE was established; historical KES Windows/Mac/Linux
+    entries cannot be merged without version and package review.
+cves: []
+checked_utc: '2026-12-10T16:01:32Z'
+window_start_utc: '2026-06-10'

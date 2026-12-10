@@ -1,0 +1,21 @@
+title: Fortinet FortiEDR Collector Linux Process Presence
+id: d0c96bc6-889e-5608-9f69-644d8c094e15
+description: Finds Linux processes associated with Fortinet FortiEDR Collector; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://community.fortinet.com/fortiendpoint-71/technical-tip-what-to-provide-when-opening-a-fortiendpoint-ticket-with-tac-224416
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /FortiEDRCollector
+  condition: selection

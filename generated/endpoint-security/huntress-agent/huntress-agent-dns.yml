@@ -1,0 +1,22 @@
+title: Huntress Managed EDR Agent DNS Presence
+id: bb223b8d-7faa-57c6-bc4d-b831e45e3c58
+description: Finds DNS lookups for documented Huntress Managed EDR Agent destinations;
+  corroborate with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://support.huntress.io/hc/en-us/articles/4404005178771-Allow-List-Huntress-in-Third-Party-Software-AV-NGAV-DR
+- https://support.huntress.io/hc/en-us/articles/4404012757139-Required-Firewall-Settings-for-the-Huntress-Agents-Port-Exclusion-and-Allow-List
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+detection:
+  selection_exact:
+    QueryName:
+    - agent.huntress.io
+    - update.huntress.io
+  condition: selection_exact

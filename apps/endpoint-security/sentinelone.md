@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Endpoint protection and response platform with cloud-managed prevention and investigation.
 vendor: SentinelOne
 website: https://www.sentinelone.com/platform/singularity-endpoint/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:15:27Z'
+updated: '2026-12-10'
+updated_utc: '2026-12-10T16:10:24Z'
 supported_os:
 - name: Windows
   scope: Endpoint agent; feature and version support follow the linked vendor requirements.
@@ -32,7 +32,8 @@ platform_indicators:
   macOS:
     processes:
     - value: SentinelAgent
-      role: SentinelOne macOS agent process listed in product-specific third-party exclusions; package and version dependent
+      role: SentinelOne macOS agent process listed in product-specific third-party exclusions; package and version
+        dependent
       source: https://community.fortinet.com/fortidlp-66/technical-tip-common-security-and-it-tool-exclusions-200902
       source_party: third-party
     - value: sentineld
@@ -61,13 +62,36 @@ platform_indicators:
       source: https://elphasecurehelp.zendesk.com/hc/en-us/articles/6325969273887-Install-SentinelOne-on-macOS
       source_party: third-party
     - value: /Library/Sentinel/sentinel-agent.bundle/Contents/MacOS/
-      role: SentinelOne macOS sensor bundle directory containing agent components; context only, not a full executable path
+      role: SentinelOne macOS sensor bundle directory containing agent components; context only, not a full executable
+        path
       source: https://elphasecurehelp.zendesk.com/hc/en-us/articles/6325969273887-Install-SentinelOne-on-macOS
       source_party: third-party
       detect: false
     - value: /usr/local/bin/sentinelctl
       role: SentinelOne macOS administration CLI reported by deployment documentation; not the resident sensor
       source: https://help.swif.ai/en/articles/10630376-install-uninstall-sentinelone-agent-macos-windows
+      source_party: third-party
+      detect: false
+  Linux:
+    processes:
+    - value: sentinelone-agent
+      role: Linux SentinelOne agent image named in a product-specific SAP audit record; verify installed version
+        and console enrollment
+      source: https://userapps.support.sap.com/sap/support/knowledge/en/3778182
+      source_party: third-party
+    - value: sentinelctl
+      role: Linux management CLI for agent association and status; not a resident sensor
+      source: https://support.guardz.com/en/articles/10088053-sentinelone-installation-linux
+      source_party: third-party
+      detect: false
+    paths:
+    - value: /opt/sentinelone/bin/sentinelone-agent
+      role: Exact Linux agent image recorded in SAP's SentinelOne product-specific audit example
+      source: https://userapps.support.sap.com/sap/support/knowledge/en/3778182
+      source_party: third-party
+    - value: /opt/sentinelone/bin/sentinelctl
+      role: Management CLI path in a current deployment guide; context only
+      source: https://support.guardz.com/en/articles/10088053-sentinelone-installation-linux
       source_party: third-party
       detect: false
 recent_research: []
@@ -86,6 +110,8 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 ## Endpoint footprint
 
 [Fortinet's product-specific macOS exclusion list](https://community.fortinet.com/fortidlp-66/technical-tip-common-security-and-it-tool-exclusions-200902) names `SentinelAgent`, `sentineld`, `sentineld_helper`, and `sentineld_shell`. A separate [SentinelOne deployment guide from Elpha Secure](https://elphasecurehelp.zendesk.com/hc/en-us/articles/6325969273887-Install-SentinelOne-on-macOS) directs users to `/Library/Sentinel/sentinel-agent.bundle/Contents/MacOS/` and to select the latter three files from that directory for Full Disk Access. This establishes full image-path leads for those three components on the documented Mac packages; it does not establish a path for `SentinelAgent`. [Swif's deployment instructions](https://help.swif.ai/en/articles/10630376-install-uninstall-sentinelone-agent-macos-windows) also show `/usr/local/bin/sentinelctl` as an administration CLI, not the resident sensor. All three sources are third-party and scoped to observed SentinelOne macOS agent packages (reviewed 2026-12-06T21:15:27Z); validate bundle identity, agent version, signer, and actual image path before attribution.
+
+On Linux, an [SAP product-specific audit example](https://userapps.support.sap.com/sap/support/knowledge/en/3778182) records the agent executable as `/opt/sentinelone/bin/sentinelone-agent`; a separate [deployment guide](https://support.guardz.com/en/articles/10088053-sentinelone-installation-linux) documents `/opt/sentinelone/bin/sentinelctl` for registration and status. The generated Linux process and path hunts use the agent image, while the CLI remains context only. The audit example describes one installed release and is third-party evidence; confirm the actual package path, service state, and SentinelOne console association on a live host.
 
 The linked technical source identifies `SentinelAgent.exe` on Windows. [Review the source](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/sentinel-one/) alongside the observed file hash and signer. The documented Windows directory is `C:\Program Files\SentinelOne\`. A custom or versioned installation may differ. The generated searches are presence leads; a filename can be copied or renamed.
 

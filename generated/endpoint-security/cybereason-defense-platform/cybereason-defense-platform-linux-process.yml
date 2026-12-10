@@ -1,0 +1,21 @@
+title: Cybereason Defense Platform Linux Process Presence
+id: 5a1974e7-874d-5ff6-a0c5-a1e8f75b0bfe
+description: Finds Linux processes associated with Cybereason Defense Platform; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://stackoverflow.com/questions/75531327/top-command-doesnt-show-me-the-full-path-of-command
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /cybereason-sensor
+  condition: selection

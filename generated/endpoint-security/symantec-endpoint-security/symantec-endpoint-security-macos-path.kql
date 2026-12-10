@@ -1,0 +1,7 @@
+// Application: Symantec Endpoint Security
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("SymDaemon", "com.broadcom.mes.systemextension") and (FolderPath startswith "/Applications/Symantec Endpoint Protection.app/")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

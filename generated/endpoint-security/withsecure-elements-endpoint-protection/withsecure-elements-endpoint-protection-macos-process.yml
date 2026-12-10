@@ -1,0 +1,22 @@
+title: WithSecure Elements Endpoint Protection macOS Process Presence
+id: b65a3cf6-721b-5be6-8bc1-f4dd2e6f76bd
+description: Finds macOS processes associated with WithSecure Elements Endpoint Protection;
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://support.withsecure.com/en/changelogs/agent-for-mac-2026-07-16-update/
+- https://support.withsecure.com/en/support-articles/how-to-perform-a-silent-uninstall-of-withsecure-client-security-for-mac-or-elements-epp-for-computers-mac-client/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /wssettingsd
+  condition: selection

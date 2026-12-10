@@ -1,0 +1,25 @@
+title: Fortect PC Suite Process Network Activity
+id: 0b677b02-0a66-5cb2-9f0d-0c6ebb4b697c
+description: Finds network connections by Windows processes associated with Fortect
+  PC Suite; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/Fortect-23b0c5eda0ac0c6953e768e6e9bf5a3c-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \FortectMain.exe
+    - \MainProtection.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Fortect\
+  condition: selection_name and selection_path

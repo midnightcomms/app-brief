@@ -1,0 +1,7 @@
+// Application: Avast Antivirus and Avast One
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("com.avast.daemon")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

@@ -13,7 +13,6 @@ falsepositives:
 level: informational
 logsource:
   category: dns_query
-  product: windows
 detection:
   selection_exact:
     QueryName:

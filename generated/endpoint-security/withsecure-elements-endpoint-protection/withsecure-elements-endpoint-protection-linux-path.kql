@@ -1,0 +1,7 @@
+// Application: WithSecure Elements Endpoint Protection
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("fsma2") and (FolderPath startswith "/opt/f-secure/linuxsecurity/")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

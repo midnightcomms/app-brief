@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=G%20DATA%20Endpoint%20Protection
+  scope_note: The NVD CPE search returned no exact Endpoint Protection Business CPE. G DATA consumer antivirus and
+    unrelated 'data protection' results must not be substituted for this enterprise suite.
+cves: []
+checked_utc: '2026-12-10T15:50:53Z'
+window_start_utc: '2026-06-10'

@@ -1,0 +1,7 @@
+// Application: Netwrix Endpoint Protector
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("epp-client-daemon") and (FolderPath startswith "/opt/cososys/sbin/epp-client-daemon")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

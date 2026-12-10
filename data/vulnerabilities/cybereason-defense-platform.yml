@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Cybereason%20Defense%20Platform
+  scope_note: No exact current Cybereason Defense Platform sensor CPE was established; do not substitute product-family
+    or older ActiveProbe identifiers.
+cves: []
+checked_utc: '2026-12-10T16:01:32Z'
+window_start_utc: '2026-06-10'

@@ -1,0 +1,24 @@
+title: SUPERAntiSpyware Application Process Presence
+id: e6505bc5-cfba-5227-96ac-19d5a8282d08
+description: Finds Windows processes associated with SUPERAntiSpyware for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www2.superantispyware.com/faq/i-receive-the-error-message-there-was-an-error-trying-to-retrieve-definitions
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SUPERANTISPYWARE.EXE
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\SUPERAntiSpyware\
+  condition: selection_name and selection_path

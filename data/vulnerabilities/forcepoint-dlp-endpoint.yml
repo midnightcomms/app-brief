@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Forcepoint%20DLP%20Endpoint
+  scope_note: The NVD Forcepoint One Endpoint CPE covers a broader F1E family, including web security components.
+    An exact DLP Endpoint component CPE was not established.
+cves: []
+checked_utc: '2026-12-10T15:37:11Z'
+window_start_utc: '2026-06-10'

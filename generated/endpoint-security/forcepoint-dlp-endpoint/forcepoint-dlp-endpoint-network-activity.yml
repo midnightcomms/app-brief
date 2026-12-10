@@ -1,0 +1,25 @@
+title: Forcepoint DLP Endpoint Process Network Activity
+id: feccfbf2-0dcc-598c-b2af-cd51a10718a4
+description: Finds network connections by Windows processes associated with Forcepoint
+  DLP Endpoint; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://help.forcepoint.com/endpoint/en-us/onlinehelp/guid-f4dc3752-c91b-41d5-8ff1-e5f76bfb6569.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \wepsvc.exe
+    - \EndPointClassifier.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Forcepoint\DLP\
+  condition: selection_name and selection_path

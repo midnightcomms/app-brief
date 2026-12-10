@@ -1,0 +1,25 @@
+title: BeyondTrust Endpoint Privilege Management Process Network Activity
+id: 0e787981-997d-5942-b723-defaf847e055
+description: Finds network connections by Windows processes associated with BeyondTrust
+  Endpoint Privilege Management; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.beyondtrust.com/epm-wm/v25.5/docs/epolicy-orchestrator-epo-installation-guide
+- https://docs.beyondtrust.com/epm-wm/v26.1/docs/beyondinsight-and-epm-installation-guide
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \DefendpointService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Avecto\Privilege Guard Client\DefendpointService.exe
+  condition: selection_name and selection_path

@@ -1,0 +1,13 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:cloudflare:warp:-:*:*:*:*:windows:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Cloudflare%20One%20Client%20%28WARP%29
+  scope_note: This NVD WARP CPE is Windows-scoped and originates in older WARP version records. It does not automatically
+    cover current Cloudflare One Client Mac/Linux releases or Cloudflare Gateway services.
+cves: []
+checked_utc: '2026-12-10T16:05:28Z'
+window_start_utc: '2026-06-10'
+count_status: unknown
+count_note: A complete six-month NVD association count was not established for the OS- and version-scoped CPE family
+  in this review.

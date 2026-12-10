@@ -1,0 +1,19 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:rapid7:velociraptor:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Velociraptor
+  scope_note: The Rapid7 Velociraptor CPE is a platform family covering server and client functionality. The listed
+    CVE is selected for explicit client scope; do not transfer unrelated server CVEs to the client.
+cves:
+- id: CVE-2026-77797
+  published_utc: '2026-09-24'
+  summary: Malformed Prefetch content can trigger out-of-bounds parsing and a crash on Windows clients or offline
+    collectors; fixed in 0.77.3.
+  score: 3.6
+  score_version: '3.1'
+  severity: Low
+  evidence_url: https://docs.velociraptor.app/announcements/advisories/cve-2026-77797/
+checked_utc: '2026-12-10T15:37:11Z'
+window_start_utc: '2026-06-10'
+cve_basis: product-mention

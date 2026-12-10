@@ -1,0 +1,10 @@
+// Application: Akamai Guardicore Platform Agent
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("gpaservice.exe", "gpawatchdog.exe", "apaservice.exe") and (FolderPath startswith "C:\\Program Files\\Guardicore Platform Agent\\client\\gpaservice.exe" or FolderPath startswith "C:\\Program Files\\Guardicore Platform Agent\\client\\gpawatchdog.exe" or FolderPath startswith "C:\\Program Files\\Guardicore Platform Agent\\client\\apaservice.exe") and isnotempty(SHA1)
+| join kind=leftouter (DeviceFileCertificateInfo
+    | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber
+) on SHA1
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

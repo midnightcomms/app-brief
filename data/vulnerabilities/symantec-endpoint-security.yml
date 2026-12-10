@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Symantec%20Endpoint%20Security
+  scope_note: An exact SES product CPE was not returned by the NVD CPE name search. Older Symantec Endpoint Protection
+    and separate Endpoint Detection and Response CPEs do not automatically map to the current SES suite.
+cves: []
+checked_utc: '2026-12-10T15:50:53Z'
+window_start_utc: '2026-06-10'

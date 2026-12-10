@@ -1,0 +1,7 @@
+// Application: Admin By Request
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("AdminByRequest.exe") and (FolderPath startswith "C:\\Program Files (x86)\\FastTrack Software\\Admin By Request\\AdminByRequest.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

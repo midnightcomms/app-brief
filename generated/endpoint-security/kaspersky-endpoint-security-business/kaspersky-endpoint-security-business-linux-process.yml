@@ -1,0 +1,21 @@
+title: Kaspersky Endpoint Security for Business Linux Process Presence
+id: 30f96f13-3732-552f-b943-a177189e8c4c
+description: Finds Linux processes associated with Kaspersky Endpoint Security for
+  Business; corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://support.kaspersky.com/help/kes4linux/12.2.0/en-US/KES4Linux-12.2.0-en-US.pdf#page=71
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /kesl
+  condition: selection

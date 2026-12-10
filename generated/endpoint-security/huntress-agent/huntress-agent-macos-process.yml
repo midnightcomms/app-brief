@@ -1,0 +1,21 @@
+title: Huntress Managed EDR Agent macOS Process Presence
+id: 8b13097e-a658-52c0-95bc-3a1b02a5c2ae
+description: Finds macOS processes associated with Huntress Managed EDR Agent; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://support.huntress.io/hc/en-us/articles/4404005178771-Allow-List-Huntress-in-Third-Party-Software-AV-NGAV-DR
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /HuntressAgent
+  condition: selection

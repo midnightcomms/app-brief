@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Dr.Web%20Security%20Space
+  scope_note: Windows, Mac and Linux Security Space use different version branches; no exact cross-platform product CPE association
+    was verified.
+cves: []
+checked_utc: '2026-12-10T16:03:37Z'
+window_start_utc: '2026-06-10'

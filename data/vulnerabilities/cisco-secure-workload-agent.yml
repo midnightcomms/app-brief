@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Cisco%20Secure%20Workload%20Agent
+  scope_note: No exact agent-only CPE was verified; a Secure Workload appliance/server CPE cannot be mapped to these
+    host agents.
+cves: []
+checked_utc: '2026-12-10T16:17:15Z'
+window_start_utc: '2026-06-10'

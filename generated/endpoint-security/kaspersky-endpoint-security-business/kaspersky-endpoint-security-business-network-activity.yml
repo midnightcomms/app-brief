@@ -1,0 +1,25 @@
+title: Kaspersky Endpoint Security for Business Process Network Activity
+id: 610eec65-0282-5462-810c-3f0358eba141
+description: Finds network connections by Windows processes associated with Kaspersky
+  Endpoint Security for Business; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://support.kaspersky.com/KESWin/14.1/en-US/KESWin-14.1-en-US.pdf#page=78
+- https://www.advanceduninstaller.com/Kaspersky-Endpoint-Security-for-Windows-d879a318fe61652ab8d0504086340fc5-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \avp.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Kaspersky Lab\Kaspersky Endpoint Security for Windows\
+  condition: selection_name and selection_path

@@ -1,0 +1,24 @@
+title: Elastic Defend (Elastic Endpoint) Process Network Activity
+id: 762591bf-c8f6-5e55-8a7a-f9cf83dcc188
+description: Finds network connections by Windows processes associated with Elastic
+  Defend (Elastic Endpoint); review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.elastic.co/docs/reference/security/endpoint-command-reference
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \elastic-endpoint.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Elastic\Endpoint\
+  condition: selection_name and selection_path

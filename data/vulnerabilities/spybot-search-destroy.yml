@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Spybot%20Search%20Destroy
+  scope_note: Historical Spybot identifiers are not assumed to map all Free, Professional and +Antivirus features
+    in current 2.9 builds.
+cves: []
+checked_utc: '2026-12-10T16:25:09Z'
+window_start_utc: '2026-06-10'

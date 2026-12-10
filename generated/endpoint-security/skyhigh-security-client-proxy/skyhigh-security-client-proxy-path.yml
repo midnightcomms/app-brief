@@ -1,0 +1,24 @@
+title: Skyhigh Security Client Proxy Application Path Presence
+id: a5630cbb-8bd5-52ef-9e15-d339191a527d
+description: Finds Skyhigh Security Client Proxy process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://success.skyhighsecurity.com/docs/troubleshooting-client-proxy-installation-issues
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ScpService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Skyhigh\SCP\ScpService.exe
+  condition: selection_name and selection_path

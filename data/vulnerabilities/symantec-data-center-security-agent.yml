@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Symantec%20Data%20Center%20Security%20Agent
+  scope_note: No exact current agent-only CPE was verified; broad Symantec DCS server records are not evidence of
+    endpoint-agent vulnerability.
+cves: []
+checked_utc: '2026-12-10T16:17:15Z'
+window_start_utc: '2026-06-10'

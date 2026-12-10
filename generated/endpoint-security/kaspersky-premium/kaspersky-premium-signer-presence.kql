@@ -1,0 +1,12 @@
+// Application: Kaspersky Premium
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+// Product-scoped process and observed signer. Signer names can span products and rotate.
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("avp.exe") and (FolderPath startswith "C:\\Program Files (x86)\\Kaspersky Lab\\Kaspersky 21.26\\") and isnotempty(SHA1)
+| join kind=inner (DeviceFileCertificateInfo
+    | where Signer in~ ("Kaspersky Labs GmbH")
+    | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber
+) on SHA1
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

@@ -1,0 +1,26 @@
+title: WithSecure Elements Endpoint Protection Application Process Presence
+id: 40722bf4-9b78-50ee-b705-1e5e9e4d6a0e
+description: Finds Windows processes associated with WithSecure Elements Endpoint
+  Protection for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://support.withsecure.com/de/support-articles/officeclicktorun-exe-was-blocked-from-changing-the-withsecure-process/
+- https://support.withsecure.com/en/changelogs/agent-for-windows-and-server-2025-05-16-update/
+- https://support.withsecure.com/en/support-articles/performance-issues-caused-by-withsecure-endpoint-products/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \fsulprothoster.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\F-Secure\PSB\
+  condition: selection_name and selection_path

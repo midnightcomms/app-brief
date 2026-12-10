@@ -1,0 +1,25 @@
+title: Deep Instinct Prevention for Endpoints Application Path Presence
+id: de67879f-f77e-57f6-b0c9-212f663a3a1a
+description: Finds Deep Instinct Prevention for Endpoints process images in documented
+  installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.cyberforcesecurity.com/downloads/DeploymentGuide_4.0.pdf#page=19
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \DeepMgmtService.exe
+    - \DeepStaticService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\DeepInstinct\
+  condition: selection_name and selection_path

@@ -1,0 +1,26 @@
+title: 360 Total Security Process Network Activity
+id: fe9caa9d-fc27-5c87-b3d0-c3d246c5951a
+description: Finds network connections by Windows processes associated with 360 Total
+  Security; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/360-Total-Security-4c495684047f08aa0086a193ab52e6a7-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \QHSafeMain.exe
+    - \QHActiveDefense.exe
+    - \QHSafeTray.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\360\Total Security\
+  condition: selection_name and selection_path

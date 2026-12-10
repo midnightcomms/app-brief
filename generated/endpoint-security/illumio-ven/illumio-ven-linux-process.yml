@@ -1,0 +1,23 @@
+title: Illumio Virtual Enforcement Node (VEN) Linux Process Presence
+id: e4ad2609-43b2-50d0-abec-82ea0a156ef5
+description: Finds Linux processes associated with Illumio Virtual Enforcement Node
+  (VEN); corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://product-docs-repo.illumio.com/Tech-Docs/Core/26.1/Admin/out/en/ven-administration-guide/overview-of-ven-administration/useful-ven-and-os-commands.html
+- https://product-docs-repo.illumio.com/Tech-Docs/Core/PDFs/Admin_26_1.pdf#page=378
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /venAgentMgr
+    - /venPlatformHandler
+  condition: selection

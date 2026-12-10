@@ -1,0 +1,26 @@
+title: HP Wolf Security / Sure Click Process Network Activity
+id: cee528ff-b7ec-5c7c-8758-c449816c2a80
+description: Finds network connections by Windows processes associated with HP Wolf
+  Security / Sure Click; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://enterprisesecurity.hp.com/cloud-login/s/article/Bromium-Isolation-Monitoring-Services-Defined?language=en_US
+- https://enterprisesecurity.hp.com/cloud-login/s/article/Bromium-and-Third-Party-Software-Interoperability-Guide?language=en_US
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \BrService.exe
+    - \BrHostSvr.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\HP\Sure Click\servers\
+  condition: selection_name and selection_path

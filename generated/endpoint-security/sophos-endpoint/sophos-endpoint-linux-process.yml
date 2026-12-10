@@ -1,0 +1,22 @@
+title: Sophos Endpoint Linux Process Presence
+id: 3714fb07-0b6b-58d7-ba6b-c40d5d6f856b
+description: Finds Linux processes associated with Sophos Endpoint; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.sophos.com/esg/spl/en-US/help/ServerProtectionAgent/index.html
+- https://docs.sophos.com/esg/spl/en-us/help/ServerProtectionAgentLogs/index.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /avscanner
+  condition: selection

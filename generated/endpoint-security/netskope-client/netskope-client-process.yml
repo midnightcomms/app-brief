@@ -1,0 +1,28 @@
+title: Netskope Client Application Process Presence
+id: d093012b-60f1-5709-9727-ebd3b77a3069
+description: Finds Windows processes associated with Netskope Client for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.netskope.com/en/netskope-client-troubleshooting-guide
+- https://docs.netskope.com/en/symantec-endpoint-protection
+- https://docs.netskope.com/jp/en/netskope-help/traffic-steering/netskope-client/netskope-client-command-reference
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \stAgentSvc.exe
+    - \StAgentUI.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Netskope\STAgent\
+    - C:\Program Files (x86)\Netskope\STAgent\
+  condition: selection_name and selection_path

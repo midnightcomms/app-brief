@@ -1,0 +1,25 @@
+title: G DATA Total Security Application Process Presence
+id: b6786ef8-2461-5e9a-9eac-6c092ae68cf7
+description: Finds Windows processes associated with G DATA Total Security for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/G-DATA-TOTAL-SECURITY-af704521f922b3be6e5f0b32b4871f83-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \GDSC.exe
+    - \AVKWCtlx64.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\G DATA\TotalSecurity\
+  condition: selection_name and selection_path

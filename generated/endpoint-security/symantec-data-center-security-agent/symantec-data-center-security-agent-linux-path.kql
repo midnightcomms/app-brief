@@ -1,0 +1,7 @@
+// Application: Symantec Data Center Security Agent
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("sisidsdaemon", "sisipsdaemon") and (FolderPath startswith "/opt/Symantec/sdcssagent/IDS/bin/sisidsdaemon" or FolderPath startswith "/opt/Symantec/sdcssagent/IPS/bin/sisipsdaemon")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

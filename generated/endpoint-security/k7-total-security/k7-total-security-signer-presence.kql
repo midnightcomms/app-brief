@@ -1,0 +1,12 @@
+// Application: K7 Total Security
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+// Product-scoped process and observed signer. Signer names can span products and rotate.
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("K7TSMain.exe", "K7TSMngr.exe") and (FolderPath startswith "C:\\Program Files (x86)\\K7 Computing\\K7TSecurity\\") and isnotempty(SHA1)
+| join kind=inner (DeviceFileCertificateInfo
+    | where Signer in~ ("K7 Computing Pvt Ltd")
+    | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber
+) on SHA1
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

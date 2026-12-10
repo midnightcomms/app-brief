@@ -1,0 +1,21 @@
+title: FortiDLP Agent Linux Process Presence
+id: 074b0603-cbb4-5d69-b047-2904a04f7294
+description: Finds Linux processes associated with FortiDLP Agent; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://fortinetweb.s3.amazonaws.com/docs.fortinet.com/v2/attachments/0f5e88c4-380c-11f1-b31d-02356ffb40d9/FortiDLP_Agent_Deployment_Guide.pdf
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /jazz-agent
+  condition: selection

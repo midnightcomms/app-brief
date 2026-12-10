@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Cloud-connected agent for Rapid7 vulnerability, detection, and automation products.
 vendor: Rapid7
 website: https://www.rapid7.com/products/insight-agent/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:09:48Z'
+updated: '2026-12-10'
+updated_utc: '2026-12-10T16:11:22Z'
 supported_os:
 - name: Windows
   scope: Endpoint agent; feature and version support follow the linked vendor requirements.
@@ -43,6 +43,27 @@ platform_indicators:
       role: Vendor-documented macOS agent executable for MDM Full Disk Access configuration
       source: https://docs.rapid7.com/insight-agent/mac-installation/
       source_party: first-party
+  Linux:
+    processes:
+    - value: ir_agent
+      role: Linux Insight Agent service process in the publisher's systemd status example
+      source: https://docs.rapid7.com/insight-agent/agent-controls/
+      source_party: first-party
+    - value: rapid7_endpoint_broker
+      role: Versioned Linux endpoint broker component; context only because package modules differ
+      source: https://docs.rapid7.com/insight-agent/agent-controls/
+      source_party: first-party
+      detect: false
+    paths:
+    - value: /opt/rapid7/ir_agent/ir_agent
+      role: Exact Linux service executable in the publisher's systemd status example
+      source: https://docs.rapid7.com/insight-agent/agent-controls/
+      source_party: first-party
+    - value: /opt/rapid7/ir_agent/components/insight_agent/
+      role: Versioned Linux component directory, context for installed release and modules
+      source: https://docs.rapid7.com/insight-agent/linux-installation/
+      source_party: first-party
+      detect: false
 recent_research: []
 ---
 
@@ -61,6 +82,8 @@ NVD CPE family: `cpe:2.3:a:rapid7:insight_agent:*:*:*:*:*:*:*:*`. [NVD CPE searc
 The linked technical source identifies `ir_agent.exe`, `rapid7_agent_core.exe` on Windows. [Review the source](https://docs.rapid7.com/insight-agent/data-collected/) alongside the observed file hash and signer. The documented Windows directory is `C:\Program Files\Rapid7\Insight Agent\`. A custom or versioned installation may differ. The generated searches are presence leads; a filename can be copied or renamed.
 
 On macOS, Rapid7's [agent installation guide](https://docs.rapid7.com/insight-agent/mac-installation/) names `ir_agent` and gives `/opt/rapid7/ir_agent/ir_agent` as the executable path for an MDM Full Disk Access rule. This is the documented package installation path; confirm an alternate location when the deployment differs. The same guide identifies `ESService` as a separate process for endpoint event monitoring, but its executable path was not established here and is not used as an indicator.
+
+On Linux, the publisher's [agent-control guide](https://docs.rapid7.com/insight-agent/agent-controls/) shows `ir_agent.service` running `/opt/rapid7/ir_agent/ir_agent` and versioned endpoint broker and Insight Agent child processes. The generated Linux process and path hunts use the stable bootstrap image; the versioned module directory is context only. Check the actual process tree, installed package version, component health, and Insight Platform connection to determine which Rapid7 capabilities are active.
 
 ## Network telemetry
 

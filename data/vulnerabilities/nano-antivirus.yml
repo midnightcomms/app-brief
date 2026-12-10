@@ -1,0 +1,19 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=NANO%20Antivirus
+  scope_note: The recent product-named CVE has no independently confirmed current NVD CPE mapping; do not reuse
+    a generic NANO Security identifier.
+cves:
+- id: CVE-2026-143812
+  published_utc: '2026-12-03'
+  summary: Local null-pointer dereference in nanokrn64.sys can deny service in NANO Antivirus 1.0.358.510.
+  score: 6.7
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://www.tenable.com/cve/CVE-2026-143812
+  scope_note: CNA description scopes the issue to 1.0.358.510; the publisher lists 1.0.358.704 as its June 2026
+    installer, but no fix claim was verified.
+checked_utc: '2026-12-10T16:25:09Z'
+window_start_utc: '2026-06-10'
+cve_basis: product-mention

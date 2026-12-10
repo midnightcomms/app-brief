@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Norton%20360
+  scope_note: Historical Symantec norton_360 identifiers do not establish a current Gen Digital 26.x suite-wide CPE.
+  historical_only: true
+cves: []
+checked_utc: '2026-12-10T15:34:47Z'
+window_start_utc: '2026-06-10'

@@ -1,0 +1,21 @@
+title: ESET Endpoint Security macOS Process Presence
+id: b6b6851c-5d1e-5a18-9060-0b2860addd39
+description: Finds macOS processes associated with ESET Endpoint Security; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://help.eset.com/changelogs/?lang=en&product=ees_mac
+- https://help.eset.com/ees_mac/10/en-US/terminal_on-demand_scan.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/ESET Endpoint Security.app/Contents/MacOS/odscan
+  condition: selection_guarded_1

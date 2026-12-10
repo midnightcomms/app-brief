@@ -1,0 +1,25 @@
+title: Trend Micro Deep Security Agent Application Process Presence
+id: 8d12e6fe-f8ba-51b9-9e8b-70108ef8be11
+description: Finds Windows processes associated with Trend Micro Deep Security Agent
+  for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://help.deepsecurity.trendmicro.com/11_1/azure/KB/Troubleshooting/troubleshooting-high-cpu.html
+- https://help.deepsecurity.trendmicro.com/20_0/on-premise/agent-activate.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ds_agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Trend Micro\Deep Security Agent\
+  condition: selection_name and selection_path

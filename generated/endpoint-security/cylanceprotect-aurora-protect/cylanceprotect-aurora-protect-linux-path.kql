@@ -1,0 +1,7 @@
+// Application: CylancePROTECT / Aurora Protect Desktop
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Cylance") and (FolderPath startswith "/opt/cylance/desktop/Cylance")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

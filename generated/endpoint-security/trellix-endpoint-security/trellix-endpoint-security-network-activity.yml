@@ -1,0 +1,26 @@
+title: Trellix Endpoint Security (ENS) Process Network Activity
+id: 933e78c5-e797-5dbc-aab8-432c2226eada
+description: Finds network connections by Windows processes associated with Trellix
+  Endpoint Security (ENS); review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.trellix.com/docs/trellix-endpoint-security-ens-10-7-18
+- https://docs.trellix.com/docs/update-command-line-interface
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \mfetp.exe
+    - \mfeesp.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\McAfee\Endpoint Security\
+  condition: selection_name and selection_path

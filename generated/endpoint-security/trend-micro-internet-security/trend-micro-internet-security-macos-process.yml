@@ -1,0 +1,23 @@
+title: Trend Micro Internet Security macOS Process Presence
+id: 284e6a33-ad52-5a95-a89a-38ba475c1350
+description: Finds macOS processes associated with Trend Micro Internet Security;
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://helpcenter.trendlife.com/en-us/article/tmka-09593
+- https://nektony.com/how-to/uninstall-trend-micro-antivirus
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /iCoreService
+    - /AFMMainUI
+  condition: selection

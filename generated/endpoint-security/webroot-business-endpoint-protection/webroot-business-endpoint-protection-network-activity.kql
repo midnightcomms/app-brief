@@ -1,0 +1,8 @@
+// Application: OpenText Core Endpoint Protection (Webroot Business)
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+// Process-attributed network activity; destinations are observations, not vendor IOCs.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("WRSA.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\Webroot\\")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

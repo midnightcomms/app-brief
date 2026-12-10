@@ -1,0 +1,26 @@
+title: Spybot Search & Destroy Process Network Activity
+id: 8eca4d57-1a2a-59c6-8026-fc7eb6e8fc69
+description: Finds network connections by Windows processes associated with Spybot
+  Search & Destroy; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://forums.spybot.info/threads/spybot-2-9-85-5-all-0-entries-are-immunized-firefox-immunization-problem.78304/
+- https://www.advanceduninstaller.com/Spybot---Search-Destroy-acdca719ddb2fcc4b2b405fbaec136b2-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SDScan.exe
+    - \SDTray.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Spybot - Search & Destroy 2\
+  condition: selection_name and selection_path

@@ -1,0 +1,25 @@
+title: BeyondTrust Endpoint Privilege Management Application Path Presence
+id: 5f26c61e-50e2-5d7a-88dc-079632a5c0c0
+description: Finds BeyondTrust Endpoint Privilege Management process images in documented
+  installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.beyondtrust.com/epm-wm/v25.5/docs/epolicy-orchestrator-epo-installation-guide
+- https://docs.beyondtrust.com/epm-wm/v26.1/docs/beyondinsight-and-epm-installation-guide
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \DefendpointService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Avecto\Privilege Guard Client\DefendpointService.exe
+  condition: selection_name and selection_path

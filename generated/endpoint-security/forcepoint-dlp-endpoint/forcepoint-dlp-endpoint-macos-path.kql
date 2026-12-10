@@ -1,0 +1,7 @@
+// Application: Forcepoint DLP Endpoint
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("wsdlpd", "EndPointClassifier") and (FolderPath startswith "/Library/Application Support/Websense Endpoint/DLP/wsdlpd" or FolderPath startswith "/Library/Application Support/Websense Endpoint/EPClassifier/EndPointClassifier")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

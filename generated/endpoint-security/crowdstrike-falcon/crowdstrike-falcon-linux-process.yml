@@ -1,0 +1,21 @@
+title: CrowdStrike Falcon Sensor Linux Process Presence
+id: 8f6a6c27-e6ee-5c60-a5cb-3603f673acb0
+description: Finds Linux processes associated with CrowdStrike Falcon Sensor; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/CrowdStrike/falcon-scripts/blob/main/bash/install/falcon-linux-install.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /falcon-sensor
+  condition: selection

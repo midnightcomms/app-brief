@@ -1,0 +1,17 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Sophos%20Home
+  scope_note: Historical Sophos Anti-Virus for Sophos Home CPE records do not identify current Home Windows and macOS builds together; the linked 2026 publisher advisory names the affected Mac component directly.
+cves:
+- id: CVE-2026-18367
+  published_utc: '2026-08-06'
+  summary: Local privilege escalation in Sophos Home for macOS before 10.11.6 could let a local user execute arbitrary code as root; enterprise Endpoint for Mac is separately affected.
+  score: 9.3
+  score_version: '3.1'
+  severity: CRITICAL
+  evidence_url: https://www.sophos.com/en-us/security-advisories/sophos-sa-20260806-ep-macos-lpe
+  scope_note: Vendor names Sophos Home for macOS 10.11.5 and earlier and fixed 10.11.6; Windows Home is not named.
+checked_utc: '2026-12-10T15:46:24Z'
+window_start_utc: '2026-06-10'
+cve_basis: vendor-advisory

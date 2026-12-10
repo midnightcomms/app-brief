@@ -1,0 +1,27 @@
+title: Trellix DLP Endpoint Application Path Presence
+id: 01ac81af-8952-5df7-a47d-cb67a3151674
+description: Finds Trellix DLP Endpoint process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.trellix.com/data-and-email/docs/trellix-data-loss-prevention-endpoint-11141-release-notes-2
+- https://www.advanceduninstaller.com/Trellix-Data-Loss-Prevention---Endpoint-d5b550f09e5f4f197f1b4fe23ccdcf45-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \fcag.exe
+    - \fcags.exe
+    - \fcagte.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\McAfee\DLP\Agent\
+  condition: selection_name and selection_path

@@ -4,7 +4,7 @@ description: Finds macOS processes associated with CrowdStrike Falcon Sensor; co
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-10'
 references:
 - https://www.dell.com/support/kbdoc/en-sg/000125501/how-to-grant-full-disk-access-for-the-crowdstrike-falcon-sensor
 falsepositives:

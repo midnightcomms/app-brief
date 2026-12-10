@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=OpenText%20Core%20Endpoint%20Protection%20%28Webroot%20Business%29
+  scope_note: No exact current OpenText Core Endpoint Protection business CPE was established; consumer Webroot
+    SecureAnywhere CPEs are not automatically equivalent.
+cves: []
+checked_utc: '2026-12-10T16:01:32Z'
+window_start_utc: '2026-06-10'

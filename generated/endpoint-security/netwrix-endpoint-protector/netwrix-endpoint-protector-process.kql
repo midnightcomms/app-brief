@@ -1,0 +1,7 @@
+// Application: Netwrix Endpoint Protector
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("EPPservice.exe", "cssguard.exe") and (FolderPath startswith "C:\\Program Files\\CoSoSys\\Endpoint Protector\\EPPservice.exe" or FolderPath startswith "C:\\Program Files\\CoSoSys\\Endpoint Protector\\cssguard.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

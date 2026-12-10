@@ -1,0 +1,9 @@
+// Application: Cisco Secure Endpoint
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("sfc.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\Cisco\\AMP\\")
+| extend RemoteHost = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), RemoteUrl)
+| where (RemoteHost =~ "cloud-ec-asn.amp.cisco.com" or RemoteHost endswith ".cloud-ec-asn.amp.cisco.com") or (RemoteHost =~ "mgmt.amp.cisco.com" or RemoteHost endswith ".mgmt.amp.cisco.com") or (RemoteHost =~ "intake.amp.cisco.com" or RemoteHost endswith ".intake.amp.cisco.com")
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol

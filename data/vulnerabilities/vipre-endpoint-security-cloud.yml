@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=VIPRE%20Endpoint%20Security%20Cloud
+  scope_note: No current ESC Cloud Agent CPE was verified. Consumer VIPRE and server-edition CPEs must not be mapped
+    here.
+cves: []
+checked_utc: '2026-12-10T16:11:23Z'
+window_start_utc: '2026-06-10'

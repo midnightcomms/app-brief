@@ -1,0 +1,27 @@
+title: Check Point Harmony Endpoint Process Network Activity
+id: 06d19a03-2a28-541d-a2ca-06eab9707055
+description: Finds network connections by Windows processes associated with Check
+  Point Harmony Endpoint; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://community.fortinet.com/fortidlp-66/technical-tip-common-security-and-it-tool-exclusions-200902
+- https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-POC-Guide/Topics-HEP-POC-Guide/Installation_and_Deployment.htm
+- https://sc1.checkpoint.com/documents/R81.10/SmartEndpoint_OLH/EN/Topics-EPSG-R81.10/Quarantine-Management.htm
+- https://sc1.checkpoint.com/documents/R81.10/SmartEndpoint_OLH/EN/Topics-EPSG-R81.10/SandBlast-Agent-Dynamic-Updates.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \cpda.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\CheckPoint\Endpoint Security\
+  condition: selection_name and selection_path

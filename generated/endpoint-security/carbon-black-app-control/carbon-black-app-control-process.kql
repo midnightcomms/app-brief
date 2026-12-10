@@ -1,0 +1,7 @@
+// Application: Carbon Black App Control
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Parity.exe") and (FolderPath startswith "C:\\Program Files (x86)\\Bit9\\Parity Agent\\Parity.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

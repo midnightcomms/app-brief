@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=WebTitan%20OTG
+  scope_note: No exact WebTitan OTG endpoint CPE was verified; the Cloud service and DNS proxy are separate components.
+cves: []
+checked_utc: '2026-12-10T16:17:15Z'
+window_start_utc: '2026-06-10'

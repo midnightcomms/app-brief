@@ -1,0 +1,13 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:checkpoint:harmony_endpoint:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Harmony%20Endpoint
+  scope_note: The Harmony Endpoint family is distinct from Check Point gateway, VPN-only client, and management
+    server CPEs; NVD also has separate endpoint_security Windows entries.
+cves: []
+checked_utc: '2026-12-10T15:40:12Z'
+window_start_utc: '2026-06-10'
+count_status: unknown
+count_note: The six-month CPE-specific NVD API query was not completed; a keyword query returned no in-window Harmony
+  Endpoint results but cannot prove a zero CPE count.

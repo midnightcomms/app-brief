@@ -1,0 +1,26 @@
+title: Wazuh Agent Application Path Presence
+id: e9044fc9-820a-507c-8536-89545ff9755b
+description: Finds Wazuh Agent process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://documentation.wazuh.com/current/installation-guide/wazuh-agent/wazuh-agent-package-windows.html
+- https://documentation.wazuh.com/current/user-manual/agent/agent-enrollment/enrollment-methods/via-agent-configuration/windows-endpoint.html
+- https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/iron-tiger-sysupdate-adds-linux-targeting
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \wazuh-agent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\ossec-agent\
+    - C:\Program Files\ossec-agent\
+  condition: selection_name and selection_path

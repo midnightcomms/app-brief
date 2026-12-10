@@ -1,0 +1,25 @@
+title: Carbon Black Cloud Sensor Process Network Activity
+id: 365f5706-3f08-5a9f-b421-951bc7736c27
+description: Finds network connections by Windows processes associated with Carbon
+  Black Cloud Sensor; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://knowledge.broadcom.com/external/article/286051
+- https://knowledge.broadcom.com/external/article/288251
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \RepMgr.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Confer\
+  condition: selection_name and selection_path

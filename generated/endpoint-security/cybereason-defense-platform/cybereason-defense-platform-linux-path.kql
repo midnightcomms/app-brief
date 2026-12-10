@@ -1,0 +1,7 @@
+// Application: Cybereason Defense Platform
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("cybereason-sensor") and (FolderPath startswith "/opt/cybereason/sensor/bin/cybereason-sensor")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

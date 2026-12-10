@@ -4,7 +4,7 @@ description: Finds CrowdStrike Falcon Sensor process images in documented instal
   paths.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-10'
 references:
 - https://www.crowdstrike.com/wp-content/uploads/2024/07/Repairing-Falcon-Windows-Sensors-1.pdf
 falsepositives:

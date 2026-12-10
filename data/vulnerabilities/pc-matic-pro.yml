@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=PC%20Matic%20Pro
+  scope_note: No Pro-edition CPE was verified; PC Matic consumer CPEs cannot establish Pro vulnerability count.
+cves: []
+checked_utc: '2026-12-10T16:11:23Z'
+window_start_utc: '2026-06-10'

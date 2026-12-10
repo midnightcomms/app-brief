@@ -1,0 +1,22 @@
+title: NANO Antivirus Process Network Activity
+id: 51ce8b14-1675-5c5d-8a31-98ee453a7fff
+description: Finds network connections by Windows processes associated with NANO Antivirus;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://nanoav.pro/en/support/faq.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \nanosvc.exe
+    - \nanoav.exe
+  condition: selection

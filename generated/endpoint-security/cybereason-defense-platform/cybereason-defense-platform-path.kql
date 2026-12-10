@@ -1,0 +1,7 @@
+// Application: Cybereason Defense Platform
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("AmSvc.exe", "minionhost.exe") and (FolderPath startswith "C:\\Program Files\\Cybereason ActiveProbe\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

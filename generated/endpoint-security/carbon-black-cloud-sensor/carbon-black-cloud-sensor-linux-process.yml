@@ -1,0 +1,21 @@
+title: Carbon Black Cloud Sensor Linux Process Presence
+id: 1b666258-3de9-535b-bc61-ff57b053136c
+description: Finds Linux processes associated with Carbon Black Cloud Sensor; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://knowledge.broadcom.com/external/article/286051
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /cbagentd
+  condition: selection

@@ -1,0 +1,21 @@
+title: Microsoft Defender for Endpoint Linux Process Presence
+id: 1d6df945-9a38-57d4-8693-a2e37b674b19
+description: Finds Linux processes associated with Microsoft Defender for Endpoint;
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://learn.microsoft.com/en-us/defender-endpoint/linux-support-install
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /wdavdaemon
+  condition: selection

@@ -4,5 +4,5 @@
 // Purpose: presence hunting, not a maliciousness verdict.
 #event_simpleName=ProcessRollup2
 | event_platform=Win
-| ImageFileName=/\\(?:MBCloudEA\.exe|MBAMService\.exe)$/i
+| ImageFileName=/\\(?:MBCloudEA\.exe)$/i
 | table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

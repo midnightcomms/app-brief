@@ -1,0 +1,24 @@
+title: Skyhigh Security Client Proxy Application Process Presence
+id: cc6d86d1-ec0b-5287-9513-4c3578a70772
+description: Finds Windows processes associated with Skyhigh Security Client Proxy
+  for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://success.skyhighsecurity.com/docs/troubleshooting-client-proxy-installation-issues
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ScpService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Skyhigh\SCP\ScpService.exe
+  condition: selection_name and selection_path

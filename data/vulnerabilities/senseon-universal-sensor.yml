@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=SenseOn%20Universal%20Sensor
+  scope_note: No exact current SenseOn Universal Sensor CPE was established.
+cves: []
+checked_utc: '2026-12-10T16:11:23Z'
+window_start_utc: '2026-06-10'

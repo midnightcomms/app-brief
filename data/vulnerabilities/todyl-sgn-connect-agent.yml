@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Todyl%20SGN%20Connect%20Agent
+  scope_note: No exact Todyl SGN Connect endpoint CPE was verified; Elastic component vulnerabilities must be scoped
+    to included versions, not inferred from bundle names.
+cves: []
+checked_utc: '2026-12-10T16:19:08Z'
+window_start_utc: '2026-06-10'

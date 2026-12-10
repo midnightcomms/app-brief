@@ -1,0 +1,26 @@
+title: Huntress Managed EDR Agent Application Process Presence
+id: 854056ed-7579-5b88-8dc2-2e3889529ef4
+description: Finds Windows processes associated with Huntress Managed EDR Agent for
+  application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://support.huntress.io/hc/en-us/articles/4404005178771-Allow-List-Huntress-in-Third-Party-Software-AV-NGAV-DR
+- https://support.huntress.io/hc/en-us/articles/4404012757139-Required-Firewall-Settings-for-the-Huntress-Agents-Port-Exclusion-and-Allow-List
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \HuntressAgent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Huntress\
+    - C:\Program Files (x86)\Huntress\
+  condition: selection_name and selection_path

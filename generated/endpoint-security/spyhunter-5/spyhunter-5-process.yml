@@ -1,0 +1,26 @@
+title: SpyHunter 5 Application Process Presence
+id: 673cce77-a655-5945-9c4d-fdaf3a91dfd0
+description: Finds Windows processes associated with SpyHunter 5 for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/SpyHunter-5-86512010e927cd69a5eb0ae8f8460a23-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SpyHunter5.exe
+    - \ShKernel.exe
+    - \ShMonitor.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\EnigmaSoft\SpyHunter\
+  condition: selection_name and selection_path

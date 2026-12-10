@@ -1,0 +1,25 @@
+title: Fortinet FortiEDR Collector Application Path Presence
+id: 4032aec2-5ee8-5c8b-9827-8d46584c0c90
+description: Finds Fortinet FortiEDR Collector process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://community.fortinet.com/fortiedr-20/technical-tip-paths-to-exclude-antivirus-exceptions-in-3rd-party-antivirus-100482
+- https://community.fortinet.com/fortiendpoint-71/technical-tip-what-to-provide-when-opening-a-fortiendpoint-ticket-with-tac-224416
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \FortiEDRCollectorService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Fortinet\FortiEDR\
+  condition: selection_name and selection_path

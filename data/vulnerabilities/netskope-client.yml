@@ -1,0 +1,18 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Netskope%20Client
+  scope_note: An exact Netskope Client CPE was not established. A broader Netskope application CPE would not identify
+    the installed endpoint client or its Windows-specific advisory.
+cves:
+- id: CVE-2025-15642
+  published_utc: '2026-06-17'
+  summary: Windows client service and registry access controls can allow an administrator to bypass client tamper
+    protections; releases below R138 are in scope, with selected earlier patched branches.
+  score: 6.8
+  score_version: '4.0'
+  severity: Medium
+  evidence_url: https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-008
+checked_utc: '2026-12-10T15:37:11Z'
+window_start_utc: '2026-06-10'
+cve_basis: product-mention

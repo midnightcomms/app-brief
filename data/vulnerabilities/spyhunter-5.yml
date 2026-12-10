@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=SpyHunter%205
+  scope_note: An exact NVD CPE for the current SpyHunter 5 branch was not confirmed; older SpyHunter 4 records must
+    not be applied.
+cves: []
+checked_utc: '2026-12-10T16:25:01Z'
+window_start_utc: '2026-06-10'

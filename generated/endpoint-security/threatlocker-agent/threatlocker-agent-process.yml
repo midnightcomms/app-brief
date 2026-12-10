@@ -1,0 +1,26 @@
+title: ThreatLocker Platform Agent Application Process Presence
+id: e29ea2ad-fced-550f-af0a-90ad33fe0d30
+description: Finds Windows processes associated with ThreatLocker Platform Agent for
+  application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.banyansecurity.io/docs/administer-security-policies/preferred-app/
+- https://threatlocker.kb.help/deploying-threatlocker/
+- https://threatlocker.kb.help/working-with-your-existing-antivirus/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ThreatLockerService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\ThreatLocker\
+  condition: selection_name and selection_path

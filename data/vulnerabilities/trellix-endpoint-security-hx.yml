@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Trellix%20Endpoint%20Security%20%28HX%29
+  scope_note: No exact current Trellix HX xAgent CPE was established; FireEye historical records need version mapping.
+cves: []
+checked_utc: '2026-12-10T16:11:23Z'
+window_start_utc: '2026-06-10'

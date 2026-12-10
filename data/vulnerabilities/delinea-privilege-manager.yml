@@ -1,0 +1,18 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Delinea%20Privilege%20Manager
+  scope_note: No verified current NVD CPE dictionary entry was resolved for the Windows and macOS endpoint agents.
+    A publisher advisory identifies the Windows agent directly.
+cves:
+- id: CVE-2026-92744
+  published_utc: '2026-10-29'
+  summary: Privilege Manager agent may permit remote unauthenticated execution as LocalSystem under stated preconditions.
+  score: 8.7
+  score_version: '4.0'
+  severity: High
+  evidence_url: https://delinea.com/security-advisories
+  scope_note: Windows agent 10.1.0–12.0.5796 or 13.0.0–13.0.1058; fixed 12.0.5804 or 13.0.2064.
+checked_utc: '2026-12-10T15:55:48Z'
+window_start_utc: '2026-06-10'
+cve_basis: vendor-advisory

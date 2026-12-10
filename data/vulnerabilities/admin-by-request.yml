@@ -1,0 +1,26 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Admin%20By%20Request
+  scope_note: No current NVD CPE dictionary record was verified for the cross-platform Admin By Request client.
+    The two Mac CVEs are directly named in first-party advisories.
+cves:
+- id: CVE-2026-78236
+  published_utc: '2026-08-26'
+  summary: A spoofed Apple-signed application can access the Mac agent XPC service and gain unauthorized elevation.
+  score: 8.8
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://docs.adminbyrequest.com/security-advisories/abr-mac-26-01.htm
+  scope_note: Admin By Request for Mac before 5.3; local attacker required.
+- id: CVE-2026-78237
+  published_utc: '2026-08-26'
+  summary: Insufficient validation permits sudoers-file injection and persistent root access.
+  score: 7.8
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://docs.adminbyrequest.com/security-advisories/abr-mac-26-02.htm
+  scope_note: Admin By Request for Mac before 5.3; depends on the XPC weakness in CVE-2026-78236.
+checked_utc: '2026-12-10T15:55:48Z'
+window_start_utc: '2026-06-10'
+cve_basis: vendor-advisory

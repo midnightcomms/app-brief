@@ -1,0 +1,23 @@
+title: Delinea Privilege Manager macOS Process Presence
+id: 68c2ecdb-d8f5-50e7-ab50-caef8ce7fd2c
+description: Finds macOS processes associated with Delinea Privilege Manager; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.delinea.com/online-help/privilege-manager/agents/macos/index.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Privilege Manager
+    - /com.delinea.acsd
+    - /pmcored
+  condition: selection

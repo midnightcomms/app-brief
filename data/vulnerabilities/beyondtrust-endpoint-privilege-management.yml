@@ -1,0 +1,26 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=BeyondTrust%20Endpoint%20Privilege%20Management
+  scope_note: A Windows-only Privilege Management CPE exists for historical versions, but a current Windows-and-Mac
+    family CPE was not established. The two publisher-advisory CVEs are scoped only to Windows deployments.
+cves:
+- id: CVE-2026-40144
+  published_utc: '2026-08-17'
+  summary: Kernel-mode memory corruption may allow a local standard user to escalate privileges.
+  score: 7.3
+  score_version: '4.0'
+  severity: High
+  evidence_url: https://www.beyondtrust.com/trust-center/security-advisories/bt26-04
+  scope_note: Windows deployment before 26.1.2; requires local access.
+- id: CVE-2026-40145
+  published_utc: '2026-08-17'
+  summary: Support-utility interaction can bypass anti-tamper under additional local preconditions.
+  score: 7.1
+  score_version: '4.0'
+  severity: High
+  evidence_url: https://www.beyondtrust.com/trust-center/security-advisories/bt26-04
+  scope_note: Windows deployment before 26.1.2; elevated starting context and additional conditions required.
+checked_utc: '2026-12-10T15:55:48Z'
+window_start_utc: '2026-06-10'
+cve_basis: vendor-advisory

@@ -1,0 +1,10 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Trend%20Micro%20Internet%20Security
+  historical_only: true
+  scope_note: NVD has older version-specific Internet Security CPEs such as 12.0; no exact current 17.9 cross-platform CPE
+    mapping was confirmed.
+cves: []
+checked_utc: '2026-12-10T16:03:37Z'
+window_start_utc: '2026-06-10'

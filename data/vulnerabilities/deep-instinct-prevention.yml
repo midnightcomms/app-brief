@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Deep%20Instinct%20Prevention%20for%20Endpoints
+  scope_note: No exact current Deep Instinct Prevention for Endpoints CPE was established; OEM and platform names
+    should not be mapped to this branded agent.
+cves: []
+checked_utc: '2026-12-10T16:01:32Z'
+window_start_utc: '2026-06-10'

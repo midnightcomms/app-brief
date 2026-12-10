@@ -5,17 +5,75 @@ from __future__ import annotations
 import sys
 import re
 import unittest
+from copy import deepcopy
 from pathlib import Path
 
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from catalog import kql, logscale, posix_image_path_regex, sigma, validate_windows_path_guard
+from catalog import (kql, logscale, posix_image_path_regex, read_markdown, sigma,
+                     validate_profile, validate_windows_path_guard, vulnerability_snapshot)
 from lint import logscale_errors
 
 
 class GuardedProcessTests(unittest.TestCase):
+    def test_exact_macos_image_path_guard_is_required_in_every_detection_language(self):
+        path = Path(__file__).resolve().parents[1] / "apps/endpoint-security/eset-endpoint-security.md"
+        profile, _ = read_markdown(path)
+        snapshot = vulnerability_snapshot()
+        product = snapshot["products"][profile["slug"]]
+        profile["cpe"] = product["cpe"]
+        profile["cve_snapshot"] = {
+            "checked_utc": product.get("checked_utc", snapshot["checked_utc"]),
+            "window_start_utc": product.get("window_start_utc", snapshot["window_start_utc"]),
+            "source": snapshot["source"], "cves": product["cves"],
+            "cve_basis": product.get("cve_basis", "cpe"),
+        }
+        profile["signing_review"] = {"status": "not-established"}
+        validate_profile(path, profile)
+
+        expected = "/Applications/ESET Endpoint Security.app/Contents/MacOS/odscan"
+        query = kql(profile)["eset-endpoint-security-macos-process.kql"]
+        self.assertIn(f'FileName =~ "odscan" and FolderPath =~ "{expected}"', query)
+        self.assertNotIn('FileName in~ ("odscan")', query)
+
+        rule = yaml.safe_load(sigma(profile)["eset-endpoint-security-macos-process.yml"])
+        self.assertEqual(rule["detection"]["condition"], "selection_guarded_1")
+        self.assertEqual(rule["detection"]["selection_guarded_1"], {"Image": expected})
+
+        log_query = logscale(profile)["eset-endpoint-security-macos-process.logscale"]
+        self.assertIn(posix_image_path_regex(expected), log_query)
+        self.assertEqual(logscale_errors("eset-endpoint-security-macos-process.logscale", log_query), [])
+        self.assertRegex(expected, posix_image_path_regex(expected))
+        self.assertNotRegex("/Applications/ESET Cyber Security.app/Contents/MacOS/odscan",
+                            posix_image_path_regex(expected))
+
+        invalid = deepcopy(profile)
+        invalid["platform_indicators"]["macOS"]["processes"][-1]["image_path_guard"] = (
+            "/Applications/ESET Cyber Security.app/Contents/MacOS/odscan")
+        with self.assertRaisesRegex(ValueError, "image_path_guard needs an exact listed macOS executable path"):
+            validate_profile(path, invalid)
+
+    def test_signer_presence_uses_only_endpoint_binary_signers(self):
+        profile = {
+            "title": "Example Agent", "slug": "example-agent", "category": "endpoint-security",
+            "indicators": {
+                "binaries": [{"value": "Agent.exe"}], "paths": [], "domains": [], "certificates": [],
+            },
+            "signing_review": {"status": "signer-observed", "signers": [
+                {"name": "Example Code Publisher", "queryable": True},
+                {"name": "Mac Team ID ABCDE12345", "queryable": False},
+                {"name": "Example Installer Signer", "queryable": False},
+            ]},
+        }
+        query = kql(profile)["example-agent-signer-presence.kql"]
+        self.assertIn('Signer in~ ("Example Code Publisher")', query)
+        self.assertNotIn("Mac Team ID", query)
+        self.assertNotIn("Example Installer Signer", query)
+        profile["signing_review"]["signers"][0]["queryable"] = False
+        self.assertNotIn("example-agent-signer-presence.kql", kql(profile))
+
     def test_logscale_macos_bundle_path_matches_child_image_not_similar_bundle(self):
         image = "/Applications/Unzip One.app/Contents/MacOS/UnzipOneHelper"
         bundle = posix_image_path_regex("/Applications/Unzip One.app")

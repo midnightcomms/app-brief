@@ -1,0 +1,21 @@
+title: Elastic Defend (Elastic Endpoint) Linux Process Presence
+id: 119c3967-2875-5a4f-b88c-9290b2c9919b
+description: Finds Linux processes associated with Elastic Defend (Elastic Endpoint);
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.elastic.co/docs/reference/security/endpoint-command-reference
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /elastic-endpoint
+  condition: selection

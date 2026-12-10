@@ -1,0 +1,7 @@
+// Application: Elastic Defend (Elastic Endpoint)
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("elastic-endpoint") and (FolderPath startswith "/opt/Elastic/Endpoint/elastic-endpoint")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

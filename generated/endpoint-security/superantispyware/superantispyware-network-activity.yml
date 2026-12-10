@@ -1,0 +1,24 @@
+title: SUPERAntiSpyware Process Network Activity
+id: a32be8bb-1847-51f8-815d-9a3db19f8b51
+description: Finds network connections by Windows processes associated with SUPERAntiSpyware;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www2.superantispyware.com/faq/i-receive-the-error-message-there-was-an-error-trying-to-retrieve-definitions
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SUPERANTISPYWARE.EXE
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\SUPERAntiSpyware\
+  condition: selection_name and selection_path

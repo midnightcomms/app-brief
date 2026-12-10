@@ -1,0 +1,21 @@
+title: Cloudflare One Client (WARP) Linux Process Presence
+id: 2583d23a-235d-56bf-967d-4b91c8236b16
+description: Finds Linux processes associated with Cloudflare One Client (WARP); corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /warp-svc
+  condition: selection

@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Qualys Cloud Agent; corrobora
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-10'
 references:
 - https://docs.qualys.com/en/ca/latest/mergedProjects/macos-install-guide/anti-virus_and_hips/anti-virus_and_hips.htm
 falsepositives:

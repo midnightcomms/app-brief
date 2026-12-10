@@ -1,0 +1,21 @@
+title: Fortinet FortiEDR Collector macOS Process Presence
+id: 209d197c-7bd9-563b-b2a5-ae4208ecc445
+description: Finds macOS processes associated with Fortinet FortiEDR Collector; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://community.fortinet.com/fortiedr-20/technical-tip-how-to-gather-fortiedr-collector-logs-locally-100524
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /FortiEDRCollector
+  condition: selection

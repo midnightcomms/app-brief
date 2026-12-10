@@ -1,0 +1,26 @@
+title: Todyl SGN Connect Agent Application Process Presence
+id: 616ad417-63e6-5740-82a0-94797f3b9931
+description: Finds Windows processes associated with Todyl SGN Connect Agent for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/SGN-Connect-1e3d2ed267e78fd21b7ed533cf29c793-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \sgnconnect.exe
+    - \sgncore.exe
+    - \sgnwatchdog.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\SGN Connect
+  condition: selection_name and selection_path

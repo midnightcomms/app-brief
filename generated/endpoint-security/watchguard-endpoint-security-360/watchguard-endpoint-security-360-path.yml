@@ -1,0 +1,25 @@
+title: WatchGuard Endpoint Security 360 (formerly EPDR) Application Path Presence
+id: b5b59f04-7c92-5c3b-bd3d-0fb19a2902ef
+description: Finds WatchGuard Endpoint Security 360 (formerly EPDR) process images
+  in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/WatchGuard-Endpoint-Security-360-8dd5618711f87abed54eaab8c24c6736-application.htm
+- https://www.watchguard.com/help/docs/help-center/en-us/Endpoint-Security/troubleshooting/av-prot-errors.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \PSANHost.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Panda Security\WAC\
+  condition: selection_name and selection_path

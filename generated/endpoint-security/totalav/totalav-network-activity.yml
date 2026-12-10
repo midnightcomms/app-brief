@@ -1,0 +1,25 @@
+title: TotalAV Process Network Activity
+id: 6d5b88f5-338d-5900-8198-8cb774b92ad2
+description: Finds network connections by Windows processes associated with TotalAV;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/TotalAV-10b9e2713a3ce066eb18d380de019499-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \TotalAV.exe
+    - \SecurityService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\TotalAV\
+  condition: selection_name and selection_path

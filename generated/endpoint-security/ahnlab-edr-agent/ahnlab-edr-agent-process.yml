@@ -1,0 +1,25 @@
+title: AhnLab EDR Agent Application Process Presence
+id: c228bdaa-cb81-574f-bf67-283e8f5f716b
+description: Finds Windows processes associated with AhnLab EDR Agent for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://help.ahnlab.com/epp/1.0.2/en_us/init_config_agent_for_edr.htm
+- https://www.advanceduninstaller.com/AhnLab-EDR-Agent-f2dd97d1e8cd4c69bad1aedb27e12a3c-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ecs.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\AhnLab\EDR Client\2\
+  condition: selection_name and selection_path

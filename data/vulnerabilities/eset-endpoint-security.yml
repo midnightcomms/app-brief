@@ -1,0 +1,32 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:eset:endpoint_security:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ESET%20Endpoint%20Security
+  scope_note: NVD has a generic Endpoint Security family; the July 2026 macOS CVEs are documented by ESET's product-specific
+    advisories but not reliably counted through this generic CPE alone. ESET Endpoint Antivirus for Linux is a separate
+    product.
+cves:
+- id: CVE-2026-7483
+  published_utc: '2026-07-24'
+  summary: An unauthenticated local XPC service path let a low-privileged macOS user write an arbitrary privileged
+    file, potentially yielding root code execution on restart.
+  score: 8.5
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://support.eset.com/en/ca8974-eset-customer-advisory-local-privilege-escalation-vulnerability-in-eset-security-applications-for-macos-fixed
+  scope_note: ESET Endpoint Security for macOS affected before the fixed 9.1.3100.0, 9.0.6400.0, and 8.1.300.0 lines;
+    verify branch-specific fixes.
+- id: CVE-2026-10610
+  published_utc: '2026-07-24'
+  summary: An ESET Uninstaller helper with root privileges accepted shell metacharacters in directory names, allowing
+    local command injection and privilege escalation on macOS.
+  score: 8.5
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://support.eset.com/en/ca8977-eset-customer-advisory-local-privilege-escalation-vulnerability-in-eset-security-applications-for-macos-fixed
+  scope_note: ESET Endpoint Security for macOS affected in the vendor-listed older branches; confirm the installed
+    fixed version.
+checked_utc: '2026-12-10T15:40:12Z'
+window_start_utc: '2026-06-10'
+cve_basis: vendor-advisory

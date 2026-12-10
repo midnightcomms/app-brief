@@ -1,0 +1,21 @@
+title: ThreatLocker Platform Agent Linux Process Presence
+id: a2752df1-7616-54fc-869e-b482c4add73e
+description: Finds Linux processes associated with ThreatLocker Platform Agent; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://threatlocker.kb.help/working-with-your-existing-antivirus/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /threatlocker-agent
+  condition: selection

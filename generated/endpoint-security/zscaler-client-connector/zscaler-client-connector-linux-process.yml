@@ -1,0 +1,22 @@
+title: Zscaler Client Connector Linux Process Presence
+id: ff0b8910-42ca-576f-8297-ee858a11c3cb
+description: Finds Linux processes associated with Zscaler Client Connector; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://help.zscaler.com/zscaler-client-connector/zscaler-client-connector-processes-allowlist
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /zsaservice
+    - /zstunnel
+  condition: selection

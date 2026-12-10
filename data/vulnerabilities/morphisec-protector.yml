@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Morphisec%20Protector
+  scope_note: No exact current Morphisec Protector 8.x CPE established; the historical unified_threat_prevention_platform CPE covers older release lines only.
+  historical_only: true
+cves: []
+checked_utc: '2026-12-10T16:26:42Z'
+window_start_utc: '2026-06-10'

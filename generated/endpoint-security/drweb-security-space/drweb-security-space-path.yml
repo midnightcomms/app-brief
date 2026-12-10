@@ -1,0 +1,25 @@
+title: Dr.Web Security Space Application Path Presence
+id: a8dc8cf5-1d1d-5d31-ac35-952ea0136341
+description: Finds Dr.Web Security Space process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://support.drweb.com/show_faq/?lng=en&question=13992
+- https://www.bleepingcomputer.com/forums/t/812948/dr-web-cureit-removal/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \dwservice.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\DrWeb\
+  condition: selection_name and selection_path

@@ -1,0 +1,25 @@
+title: VIPRE Endpoint Security Cloud Process Network Activity
+id: 4a04448d-07c2-5738-80cc-f1770137377a
+description: Finds network connections by Windows processes associated with VIPRE
+  Endpoint Security Cloud; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://vipre.helpjuice.com/edr-endpoint-cloud-release-notes-20240807
+- https://www.advanceduninstaller.com/VIPRE-Business-Agent-Installer-2c8893e2d40469d507f447df8c1a1194-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SBAMSvc.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\VIPRE Business Agent\
+  condition: selection_name and selection_path

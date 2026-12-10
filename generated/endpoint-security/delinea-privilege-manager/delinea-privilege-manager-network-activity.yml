@@ -1,0 +1,27 @@
+title: Delinea Privilege Manager Process Network Activity
+id: 6925b027-d915-5050-9138-838190e4a90a
+description: Finds network connections by Windows processes associated with Delinea
+  Privilege Manager; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.delinea.com/online-help/privilege-manager/agents/win/index.htm
+- https://docs.delinea.com/online-help/privilege-manager/install/considerations/antivirus-exclusions.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Arellia.Agent.Service.exe
+    - \ArelliaACSvc.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Delinea\Privilege Manager\Agents\Agent\Arellia.Agent.Service.exe
+    - C:\Program Files\Delinea\Privilege Manager\Agents\ApplicationControl\ArelliaACSvc.exe
+  condition: selection_name and selection_path

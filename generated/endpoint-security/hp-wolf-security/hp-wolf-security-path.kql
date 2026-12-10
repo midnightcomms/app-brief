@@ -1,0 +1,7 @@
+// Application: HP Wolf Security / Sure Click
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("BrService.exe", "BrHostSvr.exe") and (FolderPath startswith "C:\\Program Files\\HP\\Sure Click\\servers\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

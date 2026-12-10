@@ -1,0 +1,24 @@
+title: OpenText Core Endpoint Protection (Webroot Business) Application Path Presence
+id: 8e71adcf-8df5-5925-b4f8-ca2682f30f1e
+description: Finds OpenText Core Endpoint Protection (Webroot Business) process images
+  in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://answers.webroot.com/Webroot/ukp.aspx?app=vw&pid=17&solutionid=1799&t=Installing-OpenText%E2%84%A2-Core-Endpoint-Protection-with-other-AVs&vw=1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \WRSA.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Webroot\
+  condition: selection_name and selection_path

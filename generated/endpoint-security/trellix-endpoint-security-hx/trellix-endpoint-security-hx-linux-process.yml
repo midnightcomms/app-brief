@@ -1,0 +1,21 @@
+title: Trellix Endpoint Security (HX) Linux Process Presence
+id: e1325ac2-2b3b-5893-80b2-143b6bbbd30b
+description: Finds Linux processes associated with Trellix Endpoint Security (HX);
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.trellix.com/docs/installing-linux-agents-using-a-golden-image
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /xagt
+  condition: selection

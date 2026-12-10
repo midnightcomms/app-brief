@@ -1,0 +1,25 @@
+title: Ivanti Application Control Process Network Activity
+id: 83031f90-b80f-5165-854a-f7f079ec1c3d
+description: Finds network connections by Windows processes associated with Ivanti
+  Application Control; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://help.ivanti.com/ap/LegacyPDFs/UWM/AppSense%20DesktopNow%2010.0%20Install%20and%20Configure%20Guide.pdf
+- https://www.processchecker.com/file/AmAgent.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \AMAgent.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\AppSense\Application Manager\Agent\AMAgent.exe
+  condition: selection_name and selection_path

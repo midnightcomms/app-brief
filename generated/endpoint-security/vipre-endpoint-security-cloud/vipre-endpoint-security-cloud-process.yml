@@ -1,0 +1,25 @@
+title: VIPRE Endpoint Security Cloud Application Process Presence
+id: 9207cf6e-ad4d-5475-b903-ac1cc1f0a34b
+description: Finds Windows processes associated with VIPRE Endpoint Security Cloud
+  for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://vipre.helpjuice.com/edr-endpoint-cloud-release-notes-20240807
+- https://www.advanceduninstaller.com/VIPRE-Business-Agent-Installer-2c8893e2d40469d507f447df8c1a1194-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SBAMSvc.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\VIPRE Business Agent\
+  condition: selection_name and selection_path

@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=eScan%20Endpoint%20Security
+  scope_note: No exact current eScan Endpoint Security CPE was established; eScan consumer and Corporate 360 records
+    require separate product/version review.
+cves: []
+checked_utc: '2026-12-10T16:11:23Z'
+window_start_utc: '2026-06-10'

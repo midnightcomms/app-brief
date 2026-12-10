@@ -1,0 +1,7 @@
+// Application: Illumio Virtual Enforcement Node (VEN)
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("venAgentMgr.exe", "venPlatformHandler.exe") and (FolderPath startswith "C:\\Program Files\\Illumio\\venAgentMgr.exe" or FolderPath startswith "C:\\Program Files\\Illumio\\venPlatformHandler.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

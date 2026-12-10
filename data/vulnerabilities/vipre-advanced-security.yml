@@ -1,0 +1,10 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=VIPRE%20Advanced%20Security
+  historical_only: true
+  scope_note: NVD maps a historical Advanced Security 12.0.1.214 build; it does not prove a current 12.2 family-wide vulnerability
+    count.
+cves: []
+checked_utc: '2026-12-10T16:03:37Z'
+window_start_utc: '2026-06-10'

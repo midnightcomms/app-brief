@@ -1,0 +1,30 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft%20Defender%20Antivirus
+  scope_note: The NVD dictionary has a historical Windows Defender name and a separate Microsoft Malware Protection Engine
+    component CPE, but no exact current Defender Antivirus bundle CPE was established. The two listed CVEs affect the
+    shared engine; they do not form a complete bundle CVE count.
+cves:
+- id: CVE-2026-50656
+  published_utc: '2026-06-16'
+  summary: Malware Protection Engine link-resolution flaw could allow a local user to elevate privileges during Defender
+    remediation.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-50656
+  scope_note: Microsoft advisory for RoguePlanet; affected engine builds precede 1.1.26060.3008. Verify the installed
+    engine version.
+- id: CVE-2026-69414
+  published_utc: '2026-08-14'
+  summary: Malware Protection Engine path handling flaw could allow local privilege escalation, reported as ShieldBreak.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69414
+  scope_note: Microsoft advisory for ShieldBreak; affected engine builds precede 1.1.26080.3. Verify the installed engine
+    version.
+cve_basis: vendor-advisory
+checked_utc: '2026-12-10T16:25:37Z'
+window_start_utc: '2026-06-10'

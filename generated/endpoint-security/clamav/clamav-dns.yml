@@ -1,0 +1,23 @@
+title: ClamAV Antivirus Engine DNS Presence
+id: 08f0f66a-8038-557f-92b2-2d1a4a8dcc9c
+description: Finds DNS lookups for documented ClamAV Antivirus Engine destinations;
+  corroborate with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.clamav.net/appendix/Terminology.html
+- https://docs.clamav.net/faq/faq-troubleshoot.html
+- https://docs.clamav.net/manual/Usage/Configuration.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+detection:
+  selection_exact:
+    QueryName:
+    - current.cvd.clamav.net
+    - database.clamav.net
+  condition: selection_exact

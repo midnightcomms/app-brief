@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Intego%20ONE
+  scope_note: Intego ONE is a newer Mac application family; no exact current ONE CPE was confirmed. Historical VirusBarrier
+    X9 entries refer to a different agent.
+cves: []
+checked_utc: '2026-12-10T16:03:37Z'
+window_start_utc: '2026-06-10'

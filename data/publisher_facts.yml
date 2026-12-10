@@ -164,6 +164,14 @@ FileZilla:
   source_party: third-party
   fact_scope: project
   entity: FileZilla project
+Fortinet:
+  year: 2000
+  country: United States
+  source: https://www.fortinet.com/corporate/about-us/about-us
+  source_party: first-party
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+  entity: Fortinet, Inc.
 Freepik:
   year: 2010
   country: Spain
@@ -3364,3 +3372,740 @@ aandrew-me:
   entity: ytDownloader
   scope: GitHub maintainer identity; no legally verified company founding year or
     country.
+Bitdefender:
+  year: 2001
+  country: Romania
+  source: https://www.bitdefender.com/en-us/trusted/
+  source_party: first-party
+  entity: Bitdefender
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+Check Point:
+  year: 1993
+  country: Israel
+  source: https://www.checkpoint.com/resources/items/esg-report-2024
+  source_party: first-party
+  entity: Check Point Software Technologies Ltd.
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+Palo Alto Networks:
+  year: 2005
+  country: United States
+  source: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-global-identity-operations-faq
+  source_party: first-party
+  entity: Palo Alto Networks, Inc.
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+ESET:
+  year: 1992
+  country: Slovakia
+  source: https://www.eset.com/sg/about/newsroom/press-releases1/awards/celebrating-30-years-of-continuous-progress-and-innovation/
+  source_party: first-party
+  entity: ESET, spol. s r.o.
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+Elastic:
+  year: 2012
+  country: Netherlands
+  source: https://www.sec.gov/Archives/edgar/data/1707753/000170775323000039/annualreport-fiscalyear2023.pdf#page=18
+  source_party: third-party
+  entity: Elastic N.V.
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+Netskope:
+  year: 2012
+  country: United States
+  source: https://investors.netskope.com/shareholder-services/investor-faqs
+  source_party: first-party
+  country_source: https://investors.netskope.com/static-files/54a65179-cc5a-430a-a084-38ce61f283ac
+  country_source_party: first-party
+  entity: Netskope, Inc.
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+Forcepoint:
+  year: 2016
+  country: United States
+  source: https://www.forcepoint.com/newsroom/2016/raytheonwebsense-now-forcepoint
+  source_party: first-party
+  fact_scope: organization
+  entity: Forcepoint brand created from Raytheon|Websense; predecessor Websense dates to 1994
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Wazuh:
+  year: 2015
+  country: United States
+  source: https://wazuh.com/about-us/
+  source_party: first-party
+  country_source: https://wazuh.com/docs/legal-resources/Wazuh_Cloud_Terms_March_2025.pdf
+  country_source_party: first-party
+  entity: Wazuh Inc.
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+osquery Foundation:
+  year: 2019
+  country: United States
+  source: https://www.linuxfoundation.org/press/press-release/the-linux-foundation-announces-intent-to-form-new-foundation-to-support-osquery-community
+  source_party: first-party
+  fact_scope: project
+  entity: osquery Foundation; osquery software originated at Facebook in 2014
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Bitdefender SRL:
+  year: 2001
+  country: Romania
+  source: https://download.bitdefender.com/resources/media/materials/datasheets/en/The-Complex-Relationship-between-Consumers-and-Cybersecurity-and-How-it-Can-Impact-Telco-Revenues.pdf
+  source_party: first-party
+  fact_scope: organization
+  entity: Bitdefender SRL
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Avast Software s.r.o. (Gen Digital):
+  year: 1988
+  country: Czech Republic
+  source: https://www.avast.com/en-us/about
+  source_party: first-party
+  fact_scope: organization
+  entity: Avast (founded in Prague, then Czechoslovakia)
+  reviewed_utc: '2026-12-10T16:27:00Z'
+AVG Technologies (Gen Digital):
+  year: 1991
+  country: Czech Republic
+  source: https://www.avg.com/en-dk/affiliate/become-an-avg-affiliate
+  source_party: first-party
+  country_source: https://community.avg.com/t/is-country-of-origin-for-avg-changed/249411
+  country_source_party: third-party
+  fact_scope: organization
+  entity: AVG (founded in Czechoslovakia; source year conflict noted in brief)
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Gen Digital Inc. (Norton):
+  year: 1982
+  country: United States
+  source: https://filecache.mediaroom.com/mr5mr_nortonlifelock/178867/download/Gen-Digital-Fact-Sheet-Final.pdf
+  source_party: first-party
+  fact_scope: product
+  entity: Norton (brand origin, not Gen Digital corporate founding)
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Huntress Labs Incorporated:
+  year: 2015
+  country: United States
+  source: https://www.huntress.com/company/our-story
+  source_party: first-party
+  country_source: https://www.huntress.com/privacy-policy
+  country_source_party: first-party
+  fact_scope: organization
+  entity: Huntress Labs Incorporated
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Code42:
+  year: 2001
+  country: United States
+  source: https://www.mimecast.com/newsroom/mimecast-announces-acquisition-of-code42/
+  source_party: first-party
+  entity: Code42 Software, Inc.; acquired by Mimecast in July 2024
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+Symantec:
+  year: 1982
+  country: United States
+  source: https://www.sec.gov/Archives/edgar/data/849399/000089161800003551/e10-k.txt
+  source_party: first-party
+  entity: Symantec Corporation historic company; enterprise security business acquired
+    by Broadcom in 2019
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+Fortra:
+  year: 1982
+  country: United States
+  source: https://www.fortra.com/helpsystems
+  source_party: first-party
+  country_source: https://www.fortra.com/ai-info
+  country_source_party: first-party
+  entity: Fortra, LLC; originally Help/38, renamed from HelpSystems in 2022
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+Cyberhaven:
+  year: 2015
+  country: Switzerland
+  source: https://www.epfl.ch/about/overview/wp-content/uploads/2018/11/EPFL-annual-report-2016.pdf
+  source_party: third-party
+  fact_scope: project
+  entity: Cyberhaven founded by EPFL researchers in Lausanne; later headquarters in
+    California
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Trellix:
+  year: 2022
+  country: United States
+  source: https://www.trellix.com/news/press-releases/symphony-technology-group-announces-the-launch-of-extended-detection-and-response-provider-trellix/
+  source_party: first-party
+  fact_scope: organization
+  entity: Trellix launched in San Jose from McAfee Enterprise and FireEye products
+  reviewed_utc: '2026-12-10T16:27:00Z'
+ThreatLocker:
+  year: 2017
+  country: United States
+  source: https://www.threatlocker.com/company
+  source_party: first-party
+  country_source: https://www.threatlocker.com/press-release/threatlocker-ceo-danny-jenkins-receives-objs-most-influential-leader-award
+  country_source_party: first-party
+  entity: ThreatLocker, Inc.; founded in Orlando
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+WithSecure:
+  year: 1988
+  country: Finland
+  source: https://www.withsecure.com/en/about-us/
+  source_party: first-party
+  entity: WithSecure Corporation (F-Secure B2B business rebranded in 2022)
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+G DATA:
+  year: 1985
+  country: Germany
+  source: https://www.gdata.de/en/who-we-are
+  source_party: first-party
+  entity: G DATA CyberDefense AG
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+Kaspersky:
+  year: 1997
+  country: Russia
+  source: https://www.kaspersky.com/about
+  source_party: first-party
+  country_source: https://media.kaspersky.com/en/business-security/take-10-minutes-insight-on-big-decisions-for-small-businesses.PDF
+  country_source_party: first-party
+  fact_scope: organization
+  entity: Kaspersky Lab, founded in Moscow; current regional contracting entities
+    vary
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Avira Operations GmbH (Gen Digital):
+  year: 1986
+  country: Germany
+  source: https://www.avira.com/en/adware-removal
+  source_party: first-party
+  fact_scope: organization
+  entity: Avira brand origin; current legal publisher is a Gen Digital group entity
+  reviewed_utc: '2026-12-10T16:27:00Z'
+F-Secure Corporation:
+  year: 1988
+  country: Finland
+  source: https://company.f-secure.com/en/careers
+  source_party: first-party
+  country_source: https://company.f-secure.com/en/contact-us
+  country_source_party: first-party
+  fact_scope: organization
+  entity: F-Secure brand, founded as Data Fellows in 1988; current consumer company
+    listed separately in 2022
+  reviewed_utc: '2026-12-10T16:27:00Z'
+CyberArk:
+  year: 1999
+  country: Israel
+  source: https://www.sec.gov/Archives/edgar/data/1598110/000117891325000811/zk2532806.htm
+  source_party: first-party
+  entity: CyberArk Software Ltd.; acquired by Palo Alto Networks in February 2026
+    and marketed as Idira
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:27:00Z'
+BeyondTrust:
+  year: 1985
+  country: United States
+  source: https://www.beyondtrust.com/blog/entry/a-fresh-look-at-beyondtrust
+  source_party: first-party
+  entity: BeyondTrust lineage through Symark International, which acquired the BeyondTrust
+    brand in 2009
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Delinea:
+  year: 2021
+  country: United States
+  source: https://delinea.com/news/thycoticcentrify-is-now-delinea
+  source_party: first-party
+  entity: Delinea formed from Thycotic and Centrify in April 2021; current brand announced
+    in 2022
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:27:00Z'
+FastTrack Software:
+  year: 2006
+  country: Denmark
+  source: https://www.fasttracksoftware.com/About.aspx
+  source_party: first-party
+  entity: FastTrack Software, publisher of Admin By Request
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Ivanti:
+  year: 2017
+  country: United States
+  source: https://www.ivanti.com/en-gb/company/press-releases/2017/landesk-and-heat-are-now-ivanti
+  source_party: first-party
+  entity: Ivanti corporate name formed through LANDESK and HEAT merger
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:27:00Z'
+ClamAV Project:
+  year: 2002
+  country: Poland
+  source: https://blog.clamav.net/2022/05/celebrating-20-years-of-clamav.html
+  source_party: first-party
+  entity: Open-source ClamAV project, now maintained under Cisco Talos; year and country describe the original project, not Cisco incorporation
+  fact_scope: project
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Cybereason:
+  year: 2012
+  country: Israel
+  source: https://cyberindex.com/vendors/cybereason
+  source_party: third-party
+  entity: Cybereason; acquired by LevelBlue in 2025
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+WatchGuard:
+  year: 1996
+  country: United States
+  source: https://www.watchguard.com/wgrd-news/press-releases/vector-capital-acquires-majority-ownership-watchguard-technologies
+  source_party: first-party
+  entity: WatchGuard Technologies
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+Deep Instinct:
+  year: 2015
+  country: Israel
+  source: https://www.deepinstinct.com/about-us
+  source_party: first-party
+  entity: Deep Instinct
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+Webroot:
+  year: 1997
+  country: United States
+  source: https://www.webroot.com/blog/does-it-matter-if-your-antivirus-is-american-made/
+  source_party: first-party
+  entity: Webroot; OpenText owner of business endpoint product
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+Emsisoft:
+  year: 2003
+  country: Austria
+  source: https://www.emsisoft.com/en/blog/32277/from-an-anti-trojan-tool-to-a-full-anti-malware-solution-15-years-of-emsisoft-anti-malware/
+  source_party: first-party
+  entity: Emsisoft; present base in New Zealand
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+Heimdal:
+  year: 2014
+  country: Denmark
+  source: https://heimdalsecuritymedia.blob.core.windows.net/trust-portal/Heimdal%20Security%20Compliance%20Whitepaper.pdf#page=2
+  source_party: first-party
+  entity: Heimdal Security
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+Carbon Black:
+  year: 2002
+  country: United States
+  source: https://www.sec.gov/Archives/edgar/data/1124610/000119312519239864/d785248dex99a1a.htm
+  source_party: third-party
+  entity: Bit9/Carbon Black lineage; current Broadcom owner
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+Cylance:
+  year: 2012
+  country: United States
+  source: https://www.blackberry.com/content/dam/blackberry-com/Documents/pdf/investors/BlackBerry-acquisition-of-Cylance-Fact-Sheet.pdf#page=1
+  source_party: first-party
+  entity: Cylance; current Arctic Wolf owner
+  reviewed_utc: '2026-12-10T16:27:00Z'
+  fact_scope: organization
+Cybereason / LevelBlue:
+  year: 2012
+  country: Israel
+  source: https://cyberindex.com/vendors/cybereason
+  source_party: third-party
+  entity: Cybereason founding lineage; current LevelBlue ownership is separate
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:27:00Z'
+OpenText / Webroot:
+  year: 1997
+  country: United States
+  source: https://www.webroot.com/blog/does-it-matter-if-your-antivirus-is-american-made/
+  source_party: first-party
+  entity: Webroot founding lineage; current OpenText ownership is separate
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Broadcom / VMware Carbon Black:
+  year: 2002
+  country: United States
+  source: https://www.sec.gov/Archives/edgar/data/1124610/000119312519239864/d785248dex99a1a.htm
+  source_party: third-party
+  entity: Bit9 and Carbon Black founding lineage; current Broadcom ownership is separate
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Arctic Wolf / Cylance:
+  year: 2012
+  country: United States
+  source: https://www.blackberry.com/content/dam/blackberry-com/Documents/pdf/investors/BlackBerry-acquisition-of-Cylance-Fact-Sheet.pdf#page=1
+  source_party: first-party
+  entity: Cylance founding lineage; current Arctic Wolf ownership is separate
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Xcitium / Comodo:
+  year: null
+  country: United States
+  source: https://www.xcitium.com/repository/xcitium-eula-17062026/
+  source_party: first-party
+  entity: Current Xcitium Inc is a Delaware company; 2022 rebrand year is not a verified incorporation date
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Quick Heal Technologies Limited:
+  year: 1995
+  country: India
+  source: https://www.quickheal.com/blogs/about/
+  source_party: first-party
+  fact_scope: organization
+  entity: Quick Heal corporate organization reports a 1995 founding; earlier product/technology journey begins in
+    1993
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Trend Micro Inc.:
+  year: 1988
+  country: United States
+  source: https://www.trendmicro.com/content/dam/trendmicro/global/en/global/docs/misc/ds-corporate-company-fact-sheet.pdf
+  source_party: first-party
+  fact_scope: organization
+  entity: Trend Micro origin in the United States; current corporate headquarters in Tokyo, Japan
+  reviewed_utc: '2026-12-10T16:27:00Z'
+VIPRE Security Group:
+  year: 2013
+  country: United States
+  source: https://www.vipreantivirus.com/about-vipre
+  source_party: first-party
+  country_source: https://www.gartner.com/reviews/product/vipre-endpoint-security
+  country_source_party: third-party
+  fact_scope: organization
+  entity: ThreatTrack Security founded 2013, renamed VIPRE Security in 2017; predecessor Sunbelt Software dates
+    to 1994 and VIPRE brand to 2008
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Total Security Limited:
+  year: 2016
+  country: United Kingdom
+  source: https://find-and-update.company-information.service.gov.uk/company/10161957
+  source_party: third-party
+  fact_scope: organization
+  entity: UK legal company 10161957, formerly SS Protect Limited and Protected.net Group Limited; trading as TotalAV
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Fortect Ltd.:
+  year: 2022
+  country: Israel
+  source: https://israeli-companies.com/hevra/%D7%9E%D7%99%D7%93%D7%A2-%D7%A2%D7%9C-%D7%A4%D7%95%D7%A8%D7%98%D7%A7%D7%98-%D7%91%D7%A2%D7%9E/
+  source_party: third-party
+  country_source: https://www.fortect.com/company/about/
+  country_source_party: first-party
+  fact_scope: organization
+  entity: Fortect Ltd. Israeli company registration 516572070; official site lists Tel Aviv, Germany and Philippines
+    offices
+  reviewed_utc: '2026-12-10T16:27:00Z'
+K7 Computing Pvt Ltd:
+  year: 1991
+  country: India
+  source: https://www.k7computing.com/in/pdf/K7-IMS-Brochure.pdf
+  source_party: first-party
+  country_source: https://www.k7computing.com/in/pdf/K7-InfiniShield-Brochure.pdf
+  country_source_party: first-party
+  fact_scope: organization
+  entity: K7 Computing product/company lineage, founded in India
+  reviewed_utc: '2026-12-10T16:27:00Z'
+G DATA CyberDefense AG:
+  year: 1985
+  country: Germany
+  source: https://www.gdata-software.com/fileadmin/web/en/documents/whitepaper/G_DATA_PC_Malware_Report_Jul-Dec_2015_English.pdf
+  source_party: first-party
+  fact_scope: organization
+  entity: G DATA company lineage founded in Bochum; earlier sources name G DATA Software AG
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Intego:
+  year: 1997
+  country: France
+  source: https://www.intego.com/about-us
+  source_party: first-party
+  country_source: https://origin.intego.com/fr/node/6004
+  country_source_party: first-party
+  fact_scope: organization
+  entity: Intego Mac security brand, with long-standing Paris office; verify current contracting entity
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Doctor Web, Ltd.:
+  year: 2003
+  country: Russia
+  source: https://company.drweb.com/history/?lng=en
+  source_party: first-party
+  country_source: https://st.drweb.com/static/new-www/files/2012/20_years_270x210mm_en.pdf
+  country_source_party: first-party
+  fact_scope: organization
+  entity: Doctor Web company founded by Igor Danilov; headquarters documented in Moscow
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Canimaan Software Ltd:
+  year: 2015
+  country: United Kingdom
+  source: https://find-and-update.company-information.service.gov.uk/company/SC500971
+  source_party: third-party
+  fact_scope: organization
+  entity: Legal company incorporated in Scotland in 2015; ClamXAV product began in 2004
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Zscaler:
+  year: 2007
+  country: United States
+  source: https://ir.zscaler.com/node/15206/ixbrl-viewer
+  source_party: first-party
+  entity: Zscaler, Inc. (originally SafeChannel, Inc.), Delaware incorporation
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Cloudflare:
+  year: 2009
+  country: United States
+  source: https://www.sec.gov/Archives/edgar/data/1477333/000147733324000013/cloud-20231231.htm
+  source_party: first-party
+  entity: Cloudflare, Inc., Delaware incorporation
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:27:00Z'
+DNSFilter:
+  year: 2015
+  country: United States
+  source: https://www.cbinsights.com/company/dnsfilter
+  source_party: third-party
+  entity: DNSFilter, Inc.
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Netwrix:
+  year: 2006
+  country: United States
+  source: https://www.prnewswire.com/news-releases/netwrix-corporation-reports-record-2009-with-171-percent-growth-86192467.html
+  source_party: first-party
+  entity: NetWrix Corporation, reported 2006 inception and New Jersey headquarters in its 2009 release
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Safetica:
+  year: 2007
+  country: Czech Republic
+  source: https://brnotechregion.eu/en/news/velikani-kyberneticke-bezpecnosti
+  source_party: third-party
+  entity: Safetica project founded by Jakub Mahdal in Brno
+  fact_scope: project
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Proofpoint:
+  year: 2002
+  country: United States
+  source: https://www.sec.gov/Archives/edgar/data/1212458/000156459019003699/pfpt-10k_20181231.htm
+  source_party: first-party
+  entity: Proofpoint, Inc., Delaware incorporation
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Skyhigh Security:
+  year: 2022
+  country: United States
+  source: https://www.skyhighsecurity.com/wp-content/uploads/2025/11/Skyhigh_Security_Corporate_Brochure.pdf
+  source_party: first-party
+  entity: Skyhigh Security formed from McAfee Enterprise SSE business
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Arctic Wolf:
+  year: 2012
+  country: United States
+  source: https://research.contrary.com/company/arctic-wolf
+  source_party: third-party
+  entity: Arctic Wolf Networks
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:27:00Z'
+MicroWorld Technologies:
+  year: 1993
+  country: United States
+  source: https://escanav.com/en/about-us/escan-aboutus.asp
+  source_party: first-party
+  fact_scope: organization
+  entity: MicroWorld Technologies Inc., incorporated in the USA; eScan operating teams also work in India
+  reviewed_utc: '2026-12-10T16:27:00Z'
+SenseOn:
+  year: 2017
+  country: United Kingdom
+  source: https://www.senseon.io/about-us
+  source_party: first-party
+  country_source: https://www.senseon.io/online-customer-license-agreement-uk
+  country_source_party: first-party
+  fact_scope: organization
+  entity: SenseOn Group / SenseOn Tech Ltd (UK); SenseOn Inc. (US) is a related entity
+  reviewed_utc: '2026-12-10T16:27:00Z'
+PC Matic:
+  year: 1999
+  country: United States
+  source: https://www.pcmatic.com/news/password_report/Password_Report_Web.pdf#page=19
+  source_party: first-party
+  fact_scope: organization
+  entity: PC Matic, Inc. (formerly PC Pitstop)
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Cynet Security:
+  year: 2015
+  country: Israel
+  source: https://www.cynet.com/wp-content/uploads/2017/02/Press-Release-Cynet-Lazarus-Investment.pdf#page=1
+  source_party: first-party
+  fact_scope: organization
+  entity: Cynet Security, founded in Tel Aviv; current U.S. office does not change origin
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Trend Micro:
+  year: 1988
+  country: United States
+  source: https://www.trendmicro.com/content/dam/trendmicro/global/en/global/docs/misc/ds-corporate-company-fact-sheet.pdf#page=2
+  source_party: first-party
+  fact_scope: organization
+  entity: Trend Micro, founded in the United States; now headquartered in Tokyo, Japan
+  reviewed_utc: '2026-12-10T16:27:00Z'
+HarfangLab:
+  year: 2018
+  country: France
+  source: https://harfanglab.io/about/
+  source_party: first-party
+  country_source: https://harfanglab.io/career/
+  country_source_party: first-party
+  fact_scope: organization
+  entity: HarfangLab SAS, founded in France and based in Paris
+  reviewed_utc: '2026-12-10T16:27:00Z'
+AhnLab:
+  year: 1995
+  country: South Korea
+  source: https://company.ahnlab.com/en/company/summary.do
+  source_party: first-party
+  fact_scope: organization
+  entity: AhnLab, Inc.
+  reviewed_utc: '2026-12-10T16:27:00Z'
+Tenable:
+  year: 2002
+  country: United States
+  source: https://www.tenable.com/sites/drupal.dmz.tenablesecurity.com/files/Tenable-Corporate-FactSheet-080519.pdf
+  source_party: first-party
+  entity: Tenable Network Security predecessor, Columbia, Maryland
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:17:40Z'
+Broadcom:
+  year: 2018
+  country: United States
+  source: https://www.sec.gov/Archives/edgar/data/1730168/000173016818000084/avgo-11042018x10k.htm
+  source_party: first-party
+  entity: Broadcom Inc., Delaware legal successor of Broadcom Limited and Avago Technologies
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:17:40Z'
+Illumio:
+  year: 2013
+  country: United States
+  source: https://www.illumio.com/company/about-illumio?type=company
+  source_party: first-party
+  country_source: https://www.linkedin.com/company/illumio/
+  country_source_party: third-party
+  entity: Illumio, Inc.
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:17:40Z'
+Akamai:
+  year: 1998
+  country: United States
+  source: https://akamai.gcs-web.com/investor-faqs
+  source_party: first-party
+  entity: Akamai Technologies, Inc., Delaware incorporation and Cambridge headquarters
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:17:40Z'
+TitanHQ:
+  year: 1999
+  country: Ireland
+  source: https://www.titanhq.com/about/company-history/
+  source_party: first-party
+  country_source: https://www.titanhq.com/careers/
+  country_source_party: first-party
+  entity: CopperFasten Technologies lineage rebranded SpamTitan Technologies and then TitanHQ
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:17:40Z'
+Todyl:
+  year: 2015
+  country: United States
+  source: https://www.bbb.org/us/ny/new-york/profile/network-security/todyl-inc-0121-169310
+  source_party: third-party
+  entity: Todyl, Inc.
+  fact_scope: organization
+  reviewed_utc: '2026-12-10T16:17:40Z'
+EnigmaSoft Limited:
+  year: 2017
+  country: Ireland
+  source: https://companycheck.ie/company/597114
+  source_party: third-party
+  fact_scope: organization
+  entity: Irish legal company 597114, incorporated 24 January 2017; older Enigma Software Group branding has a separate
+    history.
+  reviewed_utc: '2026-12-10T16:25:43Z'
+Qihoo 360:
+  year: 2005
+  country: China
+  source: https://www.360.cn/about/index_eng.html
+  source_party: first-party
+  fact_scope: organization
+  entity: Qihoo 360/360 Security Center company lineage founded in China in December 2005.
+  reviewed_utc: '2026-12-10T16:25:43Z'
+Clario Tech FZCO:
+  year: 2019
+  country: United Kingdom
+  source: https://www.prnewswire.com/news-releases/clario-to-disrupt-digital-security-market-with-fusion-of-personalized-features-and-human-intelligence-300971769.html
+  source_party: first-party
+  country_source: https://www.prnewswire.com/news-releases/clario-to-disrupt-digital-security-market-with-fusion-of-personalized-features-and-human-intelligence-300971769.html
+  country_source_party: first-party
+  fact_scope: project
+  entity: Clario Tech Limited launched in London in 2019 and acquired MacKeeper; the current Clario Tech FZCO operator is based in Dubai, UAE, with an unverified legal incorporation date.
+  reviewed_utc: '2026-12-10T16:25:43Z'
+IObit:
+  year: 2004
+  country: China
+  source: https://jp.iobit.com/about.html
+  source_party: first-party
+  country_source: https://ised-isde.canada.ca/cipo/trademark-search/pdf/1444508?lang=eng
+  country_source_party: third-party
+  fact_scope: organization
+  entity: IObit Information Technology founding in 2004; official Japanese page lists a San Francisco business address
+    and trademark record provides Chinese country evidence.
+  reviewed_utc: '2026-12-10T16:25:43Z'
+Gridinsoft LLC:
+  year: 2008
+  country: Ukraine
+  source: https://gridinsoft.com/about-us
+  source_party: first-party
+  fact_scope: organization
+  entity: Gridinsoft registered company in 2008 with Ukrainian office in Kyiv; predecessor home business began 2003.
+  reviewed_utc: '2026-12-10T16:25:43Z'
+RealDefense LLC:
+  year: 2017
+  country: United States
+  source: https://pitchbook.com/profiles/company/223866-28
+  source_party: third-party
+  country_source: https://www.superantispyware.com/company
+  country_source_party: first-party
+  fact_scope: organization
+  entity: RealDefense current owner of SUPERAntiSpyware since 2023; SUPERAntiSpyware product originated in 2004.
+  reviewed_utc: '2026-12-10T16:25:43Z'
+AhnLab, Inc.:
+  year: 1995
+  country: South Korea
+  source: https://company.ahnlab.com/en/company/summary.do
+  source_party: first-party
+  fact_scope: organization
+  entity: AhnLab cybersecurity company founded in 1995 and headquartered in South Korea.
+  reviewed_utc: '2026-12-10T16:25:43Z'
+Safer-Networking Ltd.:
+  year: 2003
+  country: Ireland
+  source: https://www.solocheck.ie/Irish-Company/Safer-Networking-Limited-377893
+  source_party: third-party
+  fact_scope: organization
+  entity: Irish company 377893 incorporated 10 November 2003; Spybot prototype dates to 1999.
+  reviewed_utc: '2026-12-10T16:25:43Z'
+NANO Security:
+  year: 2009
+  country: Russia
+  source: https://nanoav.pro/en/about/contacts.html
+  source_party: first-party
+  country_source: https://nanoav.pro/en/index.html
+  country_source_party: first-party
+  fact_scope: organization
+  entity: NANO Security company founded 2009 in Russia after team work dating to 2003.
+  reviewed_utc: '2026-12-10T16:25:43Z'
+
+Morphisec:
+  year: 2014
+  country: Israel
+  source: https://www.morphisec.com/blog/newsroom-cyber-security-innovator-morphisec-raises-7m-series-a-funding-round/
+  source_party: first-party
+  country_source: https://en.checkid.co.il/company/MORPHISEC%2BINFORMATION%2BSECURITY%2B2014%2BLTD-0O35lJb-515095651
+  country_source_party: third-party
+  fact_scope: organization
+  entity: Morphisec Information Security 2014 Ltd., incorporated in Israel; current global headquarters is in New York
+  reviewed_utc: '2026-12-10T16:26:42Z'

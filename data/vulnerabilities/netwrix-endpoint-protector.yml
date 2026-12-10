@@ -1,0 +1,13 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:cososys:endpoint_protector:5.1.0.2:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Netwrix%20Endpoint%20Protector
+  scope_note: This is an older exact-version CoSoSys CPE, not a blanket identity for current Netwrix 2601+ clients.
+    Current version mapping and product-specific six-month count remain unverified.
+cves: []
+checked_utc: '2026-12-10T16:05:28Z'
+window_start_utc: '2026-06-10'
+count_status: unknown
+count_note: A complete six-month NVD association count was not established for the OS- and version-scoped CPE family
+  in this review.

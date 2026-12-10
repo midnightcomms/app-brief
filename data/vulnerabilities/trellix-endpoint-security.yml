@@ -1,0 +1,10 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Trellix%20Endpoint%20Security
+  scope_note: The exact current ENS 10.7/26.x suite CPE was not established. NVD's Trellix endpoint_security 35.x/endpoint_security_agent
+    36.x records describe a separate HX-line agent, while endpoint_security_web_control is only an ENS module. Legacy
+    McAfee ENS CPEs require OS and version review.
+cves: []
+checked_utc: '2026-12-10T15:50:53Z'
+window_start_utc: '2026-06-10'

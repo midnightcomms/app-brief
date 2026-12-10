@@ -1,0 +1,21 @@
+title: Netskope Client macOS Process Presence
+id: aed63324-420a-5f56-aaa9-4ffcace2e7e5
+description: Finds macOS processes associated with Netskope Client; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://netskope-techdocs.github.io/doc-stage/en/exceptions-for-anti-virus-applications.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /com.netskope.client.Netskope-Client.NetskopeClientMacAppProxy
+  condition: selection

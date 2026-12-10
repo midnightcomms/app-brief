@@ -1,0 +1,12 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Huntress%20Agent
+  scope_note: >-
+    NVD CPE searches for Huntress Agent and Huntress EDR returned no exact
+    endpoint-agent product identifier at review time. Huntress is also a CVE
+    Numbering Authority, so a CVE assigned or researched by Huntress is not
+    necessarily a vulnerability in the Huntress agent.
+cves: []
+checked_utc: '2026-12-10T15:44:46Z'
+window_start_utc: '2026-06-10'

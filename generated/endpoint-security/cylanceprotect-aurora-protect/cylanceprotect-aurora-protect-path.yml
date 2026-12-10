@@ -1,0 +1,24 @@
+title: CylancePROTECT / Aurora Protect Desktop Application Path Presence
+id: 6d21d5cf-8e44-5230-b34a-ecdbc6aab34d
+description: Finds CylancePROTECT / Aurora Protect Desktop process images in documented
+  installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.arcticwolf.com/en/aurora-endpoint-security/aurora-endpoint-security-setup/aurora-endpoint-security-setup-guide/set-up-aurora-protect-desktop/device-policy-settings/device-policy-malware-protection-settings
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \CylanceSvc.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Cylance\Desktop\
+  condition: selection_name and selection_path

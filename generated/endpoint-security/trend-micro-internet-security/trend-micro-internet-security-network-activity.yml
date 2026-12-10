@@ -1,0 +1,24 @@
+title: Trend Micro Internet Security Process Network Activity
+id: 4b44abbb-7eb4-5004-ba93-098dc49a188e
+description: Finds network connections by Windows processes associated with Trend
+  Micro Internet Security; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/Trend-Micro-Internet-Security-164babe702568a8cb48d9c48c97ea783-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \uiWinMgr.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Trend Micro\Titanium\UIFramework\
+  condition: selection_name and selection_path

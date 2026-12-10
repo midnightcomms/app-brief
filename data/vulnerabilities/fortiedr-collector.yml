@@ -1,0 +1,18 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:fortinet:fortiedr:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=FortiEDR
+  scope_note: >-
+    NVD contains older FortiEDR suite CPEs through the 5.x line and a separate
+    FortiEDR Manager CPE. It does not identify the current 6.x or 7.x endpoint
+    Collector as a separate CPE. Do not apply suite or manager findings to an
+    installed Collector without a product-specific affected-version statement.
+cves: []
+count_status: unknown
+count_note: >-
+  No CVE published in the six-month window matched the older FortiEDR CPE
+  family in the reviewed NVD query, but current Collector versions lack an
+  exact CPE mapping; a product-specific count is therefore not established.
+checked_utc: '2026-12-10T15:35:16Z'
+window_start_utc: '2026-06-10'

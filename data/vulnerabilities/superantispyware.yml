@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=SUPERAntiSpyware
+  scope_note: NVD has historical edition-specific identifiers, but no exact current X/Free family mapping or complete
+    recent count was verified.
+cves: []
+checked_utc: '2026-12-10T16:25:09Z'
+window_start_utc: '2026-06-10'

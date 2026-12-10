@@ -1,0 +1,27 @@
+title: Illumio Virtual Enforcement Node (VEN) Process Network Activity
+id: a988c0e1-4467-5691-a507-567d7c4995eb
+description: Finds network connections by Windows processes associated with Illumio
+  Virtual Enforcement Node (VEN); review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://product-docs-repo.illumio.com/Tech-Docs/Core/24.2/Admin/out/en/ven-administration-guide/overview-of-ven-administration/useful-ven-and-os-commands.html
+- https://product-docs-repo.illumio.com/Tech-Docs/Core/26.1/Admin/out/en/ven-administration-guide/overview-of-ven-administration/useful-ven-and-os-commands.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \venAgentMgr.exe
+    - \venPlatformHandler.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Illumio\venAgentMgr.exe
+    - C:\Program Files\Illumio\venPlatformHandler.exe
+  condition: selection_name and selection_path

@@ -1,0 +1,25 @@
+title: Fortinet FortiEDR Collector Process Network Activity
+id: 1fda699d-3582-5aa7-abf9-ad3d477a9b4a
+description: Finds network connections by Windows processes associated with Fortinet
+  FortiEDR Collector; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://community.fortinet.com/fortiedr-20/technical-tip-paths-to-exclude-antivirus-exceptions-in-3rd-party-antivirus-100482
+- https://community.fortinet.com/fortiendpoint-71/technical-tip-what-to-provide-when-opening-a-fortiendpoint-ticket-with-tac-224416
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \FortiEDRCollectorService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Fortinet\FortiEDR\
+  condition: selection_name and selection_path

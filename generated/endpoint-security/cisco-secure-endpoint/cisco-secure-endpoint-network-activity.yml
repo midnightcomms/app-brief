@@ -1,0 +1,26 @@
+title: Cisco Secure Endpoint Process Network Activity
+id: 4b0924d7-885c-5d53-8093-4432f4f4afd3
+description: Finds network connections by Windows processes associated with Cisco
+  Secure Endpoint; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.amp.cisco.com/SecureEndpointPCConsoleUserGuide.pdf
+- https://docs.amp.cisco.com/en/SecureEndpoint/Secure%20Endpoint%20User%20Guide.pdf
+- https://www.cisco.com/c/en/us/support/docs/security/sourcefire-amp-appliances/118121-technote-sourcefire-00.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \sfc.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Cisco\AMP\
+  condition: selection_name and selection_path

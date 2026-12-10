@@ -1,0 +1,25 @@
+title: 360 Total Security Application Path Presence
+id: af122ec7-0819-5423-990d-13778c4a32da
+description: Finds 360 Total Security process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/360-Total-Security-4c495684047f08aa0086a193ab52e6a7-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \QHSafeMain.exe
+    - \QHActiveDefense.exe
+    - \QHSafeTray.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\360\Total Security\
+  condition: selection_name and selection_path

@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Digital%20Guardian%20Agent
+  scope_note: No exact NVD CPE for the Digital Guardian endpoint agent was established; DLP platform and server
+    issues must not be transferred to the agent.
+cves: []
+checked_utc: '2026-12-10T15:44:34Z'
+window_start_utc: '2026-06-10'

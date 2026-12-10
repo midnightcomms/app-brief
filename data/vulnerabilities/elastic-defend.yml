@@ -1,0 +1,13 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:elastic:endpoint_security:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Elastic%20Endpoint%20Security
+  scope_note: NVD has an Elastic Endpoint Security application family. Kibana and Elasticsearch management-plane
+    vulnerabilities are separate CPEs even when their features operate on Elastic Defend data or response actions.
+cves: []
+checked_utc: '2026-12-10T15:40:12Z'
+window_start_utc: '2026-06-10'
+count_status: unknown
+count_note: The endpoint-security CPE-specific NVD query timed out. Product keyword results in the six-month window
+  referenced Kibana authorization flaws, not a confirmed vulnerability in the endpoint executable.

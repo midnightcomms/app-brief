@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Carbon%20Black%20Cloud%20Sensor
+  scope_note: Only historical Carbon Black Cloud sensor CPEs were surfaced; no exact current product/version CPE
+    was established. Do not map on-prem Carbon Black EDR records.
+cves: []
+checked_utc: '2026-12-10T16:01:32Z'
+window_start_utc: '2026-06-10'

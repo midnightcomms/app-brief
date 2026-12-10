@@ -1,0 +1,7 @@
+// Application: Netskope Client
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("com.netskope.client.Netskope-Client.NetskopeClientMacAppProxy") and (FolderPath startswith "/Applications/Netskope Client.app/Contents/Library/SystemExtensions/com.netskope.client.Netskope-Client.NetskopeClientMacAppProxy.systemextension/Contents/MacOS/com.netskope.client.Netskope-Client.NetskopeClientMacAppProxy")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

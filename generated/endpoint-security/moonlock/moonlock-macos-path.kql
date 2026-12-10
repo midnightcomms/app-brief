@@ -1,0 +1,7 @@
+// Application: Moonlock
+// Category: endpoint-security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("MoonlockHelper") and (FolderPath startswith "/Applications/Moonlock.app/Contents/Library/LaunchAgents/MoonlockHelper.app/Contents/MacOS/MoonlockHelper")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

@@ -1,0 +1,21 @@
+title: Bitdefender Security (Consumer) macOS Process Presence
+id: 8f3cba57-ffd3-5292-a644-1b24151e8483
+description: Finds macOS processes associated with Bitdefender Security (Consumer);
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.bitdefender.com/consumer/support/answer/1728/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /BDLDaemon
+  condition: selection

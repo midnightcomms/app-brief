@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Moonlock
+  scope_note: No standalone Moonlock application CPE was established; CleanMyMac and engine references are different
+    scope.
+cves: []
+checked_utc: '2026-12-10T16:25:09Z'
+window_start_utc: '2026-06-10'

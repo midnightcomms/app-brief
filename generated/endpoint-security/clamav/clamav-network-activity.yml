@@ -1,0 +1,29 @@
+title: ClamAV Antivirus Engine Process Network Activity
+id: 0c8503f3-02f3-581f-bc51-365c0868d557
+description: Finds network connections by Windows processes associated with ClamAV
+  Antivirus Engine; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.clamav.net/appendix/Terminology.html
+- https://docs.clamav.net/faq/faq-troubleshoot.html
+- https://docs.clamav.net/manual/Usage/Configuration.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \clamd.exe
+    - \clamscan.exe
+    - \freshclam.exe
+    - \clamdscan.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\ClamAV\
+  condition: selection_name and selection_path

@@ -3,7 +3,7 @@ id: 9c7e398d-0dd8-564a-b4f1-f216aedde729
 description: Finds Microsoft Defender process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-10'
 references:
 - https://www.winhelponline.com/blog/microsoftsecurityapp-exe-defender-app/
 falsepositives:

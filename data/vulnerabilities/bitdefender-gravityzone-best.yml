@@ -1,0 +1,13 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:bitdefender:endpoint_security_tools:*:*:*:*:*:windows:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Bitdefender%20Endpoint%20Security%20Tools
+  scope_note: NVD names Endpoint Security Tools for Windows. This CPE does not establish Linux or macOS vulnerability
+    coverage, and GravityZone console/server issues are separate.
+cves: []
+checked_utc: '2026-12-10T15:40:12Z'
+window_start_utc: '2026-06-10'
+count_status: unknown
+count_note: The six-month CPE-specific NVD API query could not be completed in this review; a product keyword query
+  returned no in-window results, but that does not establish a zero CPE count.

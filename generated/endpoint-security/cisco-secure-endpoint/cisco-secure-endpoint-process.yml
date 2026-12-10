@@ -1,0 +1,26 @@
+title: Cisco Secure Endpoint Application Process Presence
+id: 6f86f954-2643-54bf-952a-6462b948114c
+description: Finds Windows processes associated with Cisco Secure Endpoint for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.amp.cisco.com/SecureEndpointPCConsoleUserGuide.pdf
+- https://docs.amp.cisco.com/en/SecureEndpoint/Secure%20Endpoint%20User%20Guide.pdf
+- https://www.cisco.com/c/en/us/support/docs/security/sourcefire-amp-appliances/118121-technote-sourcefire-00.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \sfc.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Cisco\AMP\
+  condition: selection_name and selection_path

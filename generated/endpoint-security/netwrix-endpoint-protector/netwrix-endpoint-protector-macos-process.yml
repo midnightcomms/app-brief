@@ -1,0 +1,21 @@
+title: Netwrix Endpoint Protector macOS Process Presence
+id: 03f6a324-d60a-5926-aa56-186e57d7c9bc
+description: Finds macOS processes associated with Netwrix Endpoint Protector; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.netwrix.com/docs/endpointprotector/requirements/client
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /EppClient
+  condition: selection

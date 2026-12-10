@@ -1,0 +1,28 @@
+title: Akamai Guardicore Platform Agent Application Path Presence
+id: bf41ecdd-0551-5010-8902-586d9c0f655b
+description: Finds Akamai Guardicore Platform Agent process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://techdocs.akamai.com/guardicore-platform-agent/docs/prepare-for-ztc-setup
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \gpaservice.exe
+    - \gpawatchdog.exe
+    - \apaservice.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Guardicore Platform Agent\client\gpaservice.exe
+    - C:\Program Files\Guardicore Platform Agent\client\gpawatchdog.exe
+    - C:\Program Files\Guardicore Platform Agent\client\apaservice.exe
+  condition: selection_name and selection_path

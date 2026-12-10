@@ -1,0 +1,24 @@
+title: Velociraptor Client Process Network Activity
+id: fd0680ce-ed67-52a5-81e8-f751f3fd734a
+description: Finds network connections by Windows processes associated with Velociraptor
+  Client; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.velociraptor.app/docs/troubleshooting/deployment/client/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Velociraptor.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Velociraptor\
+  condition: selection_name and selection_path

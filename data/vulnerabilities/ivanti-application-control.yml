@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Ivanti%20Application%20Control
+  scope_note: Historical NVD CPE rows exist for named 2023.x Application Control versions, but a current version-agnostic
+    product CPE was not independently confirmed in the accessible NVD dictionary. No six-month count is asserted.
+cves: []
+checked_utc: '2026-12-10T15:55:48Z'
+window_start_utc: '2026-06-10'

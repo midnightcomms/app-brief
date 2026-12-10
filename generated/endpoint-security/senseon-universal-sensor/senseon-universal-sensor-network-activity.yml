@@ -1,0 +1,25 @@
+title: SenseOn Universal Sensor Process Network Activity
+id: a7a6afb6-ae19-5104-9550-c959ad1d702d
+description: Finds network connections by Windows processes associated with SenseOn
+  Universal Sensor; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.senseon.io/en/latest/endpoint_requirements/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \senseon-seed.exe
+    - \senseon-broker.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\senseon-see\
+  condition: selection_name and selection_path

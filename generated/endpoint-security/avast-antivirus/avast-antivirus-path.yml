@@ -1,0 +1,27 @@
+title: Avast Antivirus and Avast One Application Path Presence
+id: 34fb5eed-d0a9-54ba-b193-90f9816271ec
+description: Finds Avast Antivirus and Avast One process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://analysepc.malekal.com/en/software/avast/
+- https://support.avast.com/en-ww/article/56/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \AvastSvc.exe
+    - \aswEngSrv.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Avast Software\Avast\
+    - C:\Program Files\Avast Software\Suite\
+  condition: selection_name and selection_path

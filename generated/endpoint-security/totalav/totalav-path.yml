@@ -1,0 +1,24 @@
+title: TotalAV Application Path Presence
+id: 1c8e7410-3abe-5b6a-af19-a68538bee0a2
+description: Finds TotalAV process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/TotalAV-10b9e2713a3ce066eb18d380de019499-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \TotalAV.exe
+    - \SecurityService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\TotalAV\
+  condition: selection_name and selection_path

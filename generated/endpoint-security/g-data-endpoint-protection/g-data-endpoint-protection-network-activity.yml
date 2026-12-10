@@ -1,0 +1,24 @@
+title: G DATA Endpoint Protection Business Process Network Activity
+id: 2de9c9c9-6d91-5beb-a733-a0d3bac29cd1
+description: Finds network connections by Windows processes associated with G DATA
+  Endpoint Protection Business; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.trojaner-board.de/209517-trojan-generickd-72880600-engine-a-lokalen-benutzerdaten-gefunden-windows-server-2016-a.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \GdAgentSrv.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\G Data\AVKClient\
+  condition: selection_name and selection_path
