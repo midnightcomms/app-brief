@@ -251,6 +251,22 @@ Mozilla:
   source: https://blog.mozilla.org/press/2003/07/mozilla-org-announces-launch-of-the-mozilla-foundation-to-lead-open-source-browser-efforts/
   source_party: first-party
   entity: Mozilla Foundation
+Thunderbird Technologies Corporation:
+  year: 2019
+  country: United States
+  source: https://www.bizprofile.net/ca/san-francisco/mzla-technologies-corporation
+  source_party: third-party
+  entity: MZLA Technologies Corporation, California entity renamed Thunderbird Technologies Corporation in December 2026
+  fact_scope: organization
+  scope: Corporate filing year; Thunderbird began as an earlier Mozilla project and moved to this entity in 2020.
+Adblock Inc.:
+  year: 2009
+  country: United States
+  source: https://helpcenter.getadblock.com/adblock-help-center/who-made-adblock
+  source_party: first-party
+  entity: AdBlock project and later Adblock Inc.; joined eyeo's Adblock Plus group in 2021
+  fact_scope: project
+  scope: Project founding year and founder location, not Adblock Inc. incorporation date.
 Nextcloud:
   year: 2016
   country: Germany
@@ -2748,3 +2764,603 @@ Rippling:
   source_party: third-party
   fact_scope: organization
   entity: Rippling
+Bogdan Pătrăucean:
+  year: 2023
+  country: Romania
+  source: https://ro.linkedin.com/in/bogdan-patraucean
+  source_party: first-party
+  country_source: https://github.com/bogdan-patraucean
+  country_source_party: first-party
+  fact_scope: project
+  entity: Wintoys by Bogdan Pătrăucean
+  scope: April 2023 is the developer's listed project start, not a company incorporation date; the developer profile lists Cluj-Napoca, Romania.
+CotEditor Project:
+  year: 2004
+  country: Not established
+  source: https://coteditor.com/contact
+  source_party: first-party
+  fact_scope: project
+  entity: CotEditor Project
+  scope: CotEditor began as a 2004 project; the legal country of origin for the current open-source team is not established.
+Pinterest, Inc.:
+  year: 2008
+  country: United States
+  source: https://investor.pinterestinc.com/resources/
+  source_party: first-party
+  fact_scope: organization
+  entity: Pinterest, Inc. (originally Cold Brew Labs Inc.)
+  scope: company founding; public Pinterest service launched in 2010
+The Walt Disney Company:
+  year: 1923
+  country: United States
+  source: https://thewaltdisneycompany.com/news/disney100-anniversary-disney-contract/
+  source_party: first-party
+  fact_scope: organization
+  scope: ''
+ibis inc.:
+  year: 2000
+  country: Japan
+  source: https://www.ibis.ne.jp/en/ir/faq/
+  source_party: first-party
+  country_source: https://www.jpx.co.jp/english/listing/stocks/new/dreu2500000015iu-att/03ibis-OutlineEN.pdf
+  country_source_party: third-party
+  fact_scope: organization
+  entity: ibis inc.
+TradingView, Inc.:
+  year: 2011
+  country: United States
+  source: https://kase.kz/files/press/en/12_12_2016_site_KASE_TradingView_eng.pdf
+  source_party: third-party
+  fact_scope: organization
+  entity: TradingView, Inc.
+  scope: organization; 2016 historical claim
+CrossLoop Inc.:
+  year: 2006
+  country: United States
+  source: https://app.dealroom.co/companies/crossloop
+  source_party: third-party
+  entity: CrossLoop Inc., Monterey, California remote-support company
+EMCO Software:
+  year: 2001
+  country: Iceland
+  source: https://emcosoftware.com/about-us
+  source_party: first-party
+  entity: EMCO ehf. (EMCO Software)
+PotomacSoft Inc.:
+  year: null
+  country: Not established
+  source: https://processchecker.com/file/pstlaunch.exe.html
+  source_party: third-party
+  entity: PotomacSoft Inc.; founding year and jurisdiction not independently established
+NTRglobal:
+  year: 2000
+  country: Spain
+  source: https://www.ntrsupport.jp/docs/Press_Release_Billing_Capabilities_en.pdf#page=2
+  source_party: first-party
+  entity: NTRglobal, Barcelona remote-support company
+Snapview GmbH:
+  year: 2004
+  country: Germany
+  source: https://www.ypog.law/hubfs/YPOG%20Press%20Release%20BSI%2029.%20Nov%202021.pdf#page=1
+  source_party: third-party
+  entity: Snapview GmbH, originally BeamYourScreen GmbH; Mikogo product launched later
+Wyse Technology:
+  year: 1981
+  country: United States
+  source: https://www.cbinsights.com/company/wyse-technology
+  source_party: third-party
+  entity: Wyse Technology, California desktop-computing company acquired by Dell in 2012
+Tomsk Inc.:
+  year: null
+  country: United States
+  source: https://www.bizprofile.net/ca/cupertino/tomsk-inc
+  source_party: third-party
+  entity: Tomsk Inc., California company identified as SkyFex operator in its service terms; incorporation year
+    not verified
+LG Uplus Corp.:
+  year: 1996
+  country: South Korea
+  source: https://image.uplus.co.kr/images/pe/down/pdf/LG_Uplus_FY15_YE_Non-Consolidated_final.pdf#page=12
+  source_party: first-party
+  entity: LG Uplus Corp.; LG Dacom merged into it in 2010
+Netviewer AG:
+  year: 2001
+  country: Germany
+  source: https://www.pressebox.de/pressemitteilung/netviewer-gmbh/citrix-schliet-die-netviewer-bernahme-ab/boxid/405215
+  source_party: first-party
+  entity: Netviewer AG, Karlsruhe remote-support and collaboration company acquired by Citrix in 2011
+Echogent Systems, Inc.:
+  year: null
+  country: United States
+  source: https://sourceforge.net/p/echovnc/news/2005/11/echoware-remote-support-system-now-available/
+  source_party: first-party
+  entity: Palo Alto, California EchoWare Remote Support System publisher; founding year unverified
+Pilixo Corporation:
+  year: 2013
+  country: United States
+  source: https://www.linkedin.com/company/pilixo
+  source_party: first-party
+  entity: Pilixo Corporation, Delaware company with Coral Springs headquarters; separately incorporated Pilixo Limited
+    in Ireland appears on historical signatures
+Aleric Technology, Inc.:
+  year: null
+  country: United States
+  source: https://uspto.report/TM/76560596/
+  source_party: third-party
+  entity: Cupertino, California company named in the IVO remote-desktop trademark; founding year unverified
+William Gustafson:
+  year: 2014
+  country: Not established
+  source: https://github.com/x74353/SaveAmphetamine
+  source_party: first-party
+  fact_scope: project
+  entity: William Gustafson
+  scope: app project; current developer location only, founding country not independently established
+  country_source: https://github.com/x74353
+  country_source_party: first-party
+GeoGebra GmbH:
+  year: 2001
+  country: Austria
+  source: https://www.wipo.int/amc/en/domains/decisions/text/2016/d2016-1419.html
+  source_party: third-party
+  fact_scope: project
+  entity: GeoGebra GmbH
+  scope: GeoGebra project founding, not GmbH incorporation
+  country_source: https://www.geogebra.org/tos
+  country_source_party: first-party
+ILOVEPDF S.L.:
+  year: 2010
+  country: Spain
+  source: https://www.ilovepdf.com/help/about
+  source_party: first-party
+  fact_scope: organization
+  entity: ILOVEPDF S.L.
+  scope: company/web product origin; desktop launched 2018
+certSIGN S.A.:
+  year: 2006
+  country: Romania
+  source: https://www.certsign.ro/en/about-us/our-story/
+  source_party: first-party
+  fact_scope: organization
+  entity: certSIGN S.A.
+  scope: company origin
+Inkscape Project:
+  year: 2003
+  country: Not established
+  source: https://wiki.inkscape.org/wiki/InkscapeHistory
+  source_party: first-party
+  fact_scope: project
+  entity: Inkscape Project
+  scope: open-source project origin; no single country of incorporation
+WireGuard Development Team:
+  year: 2015
+  country: Not established
+  source: https://www.wireguard.com/
+  source_party: first-party
+  fact_scope: project
+  entity: WireGuard Development Team
+  scope: project origin; country not established
+Dolby Laboratories:
+  year: 1965
+  country: United Kingdom
+  source: https://investor.dolby.com/resources/investor-faqs/default.aspx
+  source_party: first-party
+  fact_scope: organization
+  entity: Dolby Laboratories
+  scope: company founding in London, not application launch
+  country_source: https://professional.dolby.com/siteassets/cinema/cie-innovation-tech/cie-innovation-tech-dolby.pdf#page=5
+  country_source_party: first-party
+Trello, Inc. (Atlassian):
+  year: 2011
+  country: United States
+  source: https://trello.com/about
+  source_party: first-party
+  fact_scope: product
+  entity: Trello, Inc. (Atlassian)
+  scope: Trello product launch and original Fog Creek New York origin; Trello Inc spin-off 2014; Atlassian acquired
+    2017
+  country_source: https://blog.glitch.com/post/congratulations-trello-/
+  country_source_party: third-party
+Global Delight Technologies Private Limited:
+  year: 2008
+  country: India
+  source: https://www.mca.gov.in/Ministry/pdf/llpreg_2008.pdf
+  source_party: third-party
+  fact_scope: organization
+  entity: Global Delight Technologies Private Limited
+  scope: Indian company registration
+Nous Research Inc.:
+  year: 2023
+  country: United States
+  source: https://nousresearch.com/a-note-on-our-fundraise
+  source_party: first-party
+  fact_scope: organization
+  entity: Nous Research Inc.
+  scope: company formation and California corporate filing
+  country_source: https://www.bizprofile.net/ca/saratoga/nous-research-inc
+  country_source_party: third-party
+Trend Micro, Incorporated:
+  year: 1988
+  country: United States
+  source: https://www.trendmicro.com/content/dam/trendmicro/global/en/global/docs/misc/ds-corporate-company-fact-sheet.pdf
+  source_party: first-party
+  fact_scope: organization
+  entity: Trend Micro, Incorporated
+  scope: company founding origin, not current headquarters
+BeXCool:
+  year: null
+  country: Czech Republic
+  source: https://www.bexcool.com/about_us
+  source_party: first-party
+  fact_scope: organization
+  entity: BeXCool
+  scope: studio country; founding year not established
+FirstOrder.AI:
+  year: null
+  country: China
+  source: https://authenticator.firstorder.ai/privacy-policy-authenticator
+  source_party: first-party
+  fact_scope: organization
+  entity: FirstOrder.AI
+  scope: privacy-policy named Shanghai FirstOrder Technology Co., Ltd.; current contracting entity to verify
+Faugus:
+  year: null
+  country: Not established
+  source: https://github.com/Faugus/faugus-launcher
+  source_party: first-party
+  fact_scope: project
+  entity: Faugus
+  scope: Independent open-source Faugus project; incorporated company, founding date and jurisdiction not independently verified
+晓栋 周:
+  year: null
+  country: Not established
+  source: https://apps.apple.com/us/app/iwallpaper-live-wallpaper/id1552826194
+  source_party: third-party
+  fact_scope: organization
+  entity: 晓栋 周
+  scope: Individual publisher shown by Apple; macosgame studio product site, corporate identity and jurisdiction not established
+Reincubate:
+  year: 2008
+  country: United Kingdom
+  source: https://camo.com/about
+  source_party: first-party
+  fact_scope: organization
+  entity: Reincubate
+  scope: company founding and origin, not the Camo Store app launch
+Istituto Poligrafico e Zecca dello Stato Spa:
+  year: 1928
+  country: Italy
+  source: https://www.ipzs.it/
+  source_party: first-party
+  fact_scope: organization
+  entity: Istituto Poligrafico e Zecca dello Stato Spa
+  scope: government-owned publisher founding, not app release
+FIPLAB Ltd:
+  year: 2009
+  country: United Kingdom
+  source: https://find-and-update.company-information.service.gov.uk/company/06848544
+  source_party: third-party
+  fact_scope: organization
+  entity: FIPLAB Ltd
+  scope: UK incorporation on 16 March 2009; matches the studio history at https://fiplab.com/aboutus
+Micro-Star International Co., Ltd.:
+  year: 1986
+  country: Taiwan
+  source: https://www.msi.com/about/brandStory
+  source_party: first-party
+  fact_scope: organization
+  entity: Micro-Star International Co., Ltd.
+  scope: Company founded in Taiwan on 4 August 1986, not MSI Center application launch.
+  country_source: https://findbiz.nat.gov.tw/fts/company/22178368?fhl=en
+  country_source_party: third-party
+AgileBits Inc.:
+  year: 2005
+  country: Canada
+  source: https://1password.com/files/modern-slavery-transparency-statement.pdf
+  source_party: first-party
+  fact_scope: organization
+  entity: AgileBits Inc.
+  scope: corporate establishment year and Toronto registered office; may already exist in shared facts
+wherewhere / Paving-Base:
+  year: null
+  country: China
+  source: https://github.com/Paving-Base
+  source_party: first-party
+  fact_scope: organization
+  entity: wherewhere / Paving-Base
+  scope: developer organization self-listed location; no legal founding year established
+WunderApps GmbH:
+  year: 2017
+  country: Germany
+  source: https://openregister.de/company/DE-HRB-F1103-251510
+  source_party: first-party
+  fact_scope: organization
+  entity: WunderApps GmbH
+  scope: developer company founding and registered German office; Store publishing identity is Tim Grabinat
+Softdeluxe:
+  year: null
+  country: Not established
+  source: https://vulndetect.org/topic/863/solved-free-download-manager-no-longer-detected-new-vendor/
+  source_party: third-party
+  fact_scope: organization
+  entity: Softdeluxe
+  scope: Softdeluxe publisher of current FDM binary; product documented since 2004, but incorporation year and current jurisdiction
+    not independently verified
+MAXON Computer GmbH:
+  year: 1986
+  country: Germany
+  source: https://www.compliancecoc.nemetschek.com/en/brand/maxon
+  source_party: third-party
+  fact_scope: organization
+  entity: MAXON Computer GmbH
+  scope: German 3D software company founded 1986; parent Nemetschek brand profile, not Swiss maxon motor group
+Xander Frangos:
+  year: null
+  country: Not established
+  source: https://github.com/xanderfrangos/twinkle-tray/blob/master/package.json
+  source_party: first-party
+  fact_scope: organization
+  entity: Xander Frangos
+  scope: Individual Twinkle Tray author and Store publisher; repository copyright 2020 is product history, not company incorporation
+    date
+Arduino SA:
+  year: 2005
+  country: Italy
+  source: https://www.europarl.europa.eu/RegData/etudes/STUD/2019/634440/EPRS_STU%282019%29634440_EN.pdf
+  source_party: third-party
+  fact_scope: project
+  entity: Arduino
+  scope: Arduino project founding in Ivrea; not SA incorporation.
+Red Hat, Inc.:
+  year: 1993
+  country: United States
+  source: https://www.redhat.com/en/about
+  source_party: first-party
+  fact_scope: organization
+  entity: Red Hat, Inc.
+  scope: Company year and origin, not Podman Desktop launch.
+BrowserWorks Ltd:
+  year: 2023
+  country: United Kingdom
+  source: https://find-and-update.company-information.service.gov.uk/company/14843353
+  source_party: third-party
+  fact_scope: organization
+  entity: BrowserWorks Ltd
+  scope: UK incorporation 3 May 2023; Waterfox product began in 2011.
+Gleb Smirnov:
+  year: null
+  country: Not established
+  source: https://gitlab.com/liferooter/textpieces
+  source_party: first-party
+  fact_scope: product
+  entity: Text Pieces
+  scope: Individual developer; no company incorporation claimed.
+DBeaver Corporation:
+  year: 2017
+  country: United States
+  source: https://dbeaver.com/company/
+  source_party: first-party
+  fact_scope: organization
+  scope: corporation opening year; project began 2010
+Google LLC:
+  year: 1998
+  country: United States
+  source: https://about.google/company-info/our-story/
+  source_party: first-party
+  fact_scope: organization
+  scope: Google incorporation and Menlo Park, California origin
+Readdle Technologies Limited:
+  year: 2007
+  country: Ukraine
+  source: https://readdle.com/about
+  source_party: first-party
+  fact_scope: organization
+  scope: Readdle brand founding year and country; verify legal entity chronology if
+    needed
+db-mobile / Dennis Blümer:
+  year: null
+  country: Not established
+  source: https://flathub.org/apps/io.github.db_mobile.resonance
+  source_party: third-party
+  fact_scope: product
+  entity: Resonance API client
+  scope: named individual developer; no legal company origin established
+mpv player contributors:
+  year: null
+  country: Not established
+  source: https://github.com/mpv-player/mpv
+  source_party: first-party
+  fact_scope: project
+  entity: mpv
+  scope: community project, not an incorporated publisher
+Jan project:
+  year: null
+  country: Not established
+  source: https://github.com/janhq/jan
+  source_party: first-party
+  fact_scope: project
+  entity: Jan
+  scope: Project identity; no incorporated publisher founding date or country established.
+Mattermost, Inc.:
+  year: 2015
+  country: United States
+  source: https://mattermost.com/wp-content/uploads/2025/11/About-Mattermost-Datasheet.pdf
+  source_party: first-party
+  entity: Mattermost, Inc.
+  scope: Mattermost, Inc. US software company; founding year from its 2025 company
+    datasheet, US office from official company page
+  fact_scope: organization
+Alexander Vanhee:
+  year: null
+  country: Belgium
+  source: https://github.com/alexandervanhee
+  source_party: first-party
+  entity: Gradia
+  scope: Individual developer of Gradia; Belgium listed on public developer profile,
+    incorporation year not established
+  fact_scope: product
+Hari Rana:
+  year: null
+  country: Not established
+  source: https://flathub.org/apps/page.tesk.Refine
+  source_party: third-party
+  entity: Refine
+  fact_scope: product
+  scope: Refine GNOME settings application by individual author Hari Rana; no incorporated
+    publisher or founding date established
+UnknownSKL:
+  year: null
+  country: Not established
+  source: https://github.com/unknownskl/greenlight
+  source_party: first-party
+  entity: Greenlight
+  fact_scope: product
+  scope: Greenlight Xbox streaming project by UnknownSKL; no incorporated publisher
+    or origin country established
+GitHub, Inc.:
+  year: 2008
+  country: United States
+  source: https://github-media-downloads.s3.amazonaws.com/GitHub.Quick.Facts.pdf
+  source_party: first-party
+  entity: GitHub, Inc.
+  fact_scope: organization
+  scope: GitHub, Inc. official Windows/macOS publisher; Linux chart item is community
+    packaging of a shiftkey fork
+Ankitects Pty Ltd:
+  year: 2014
+  country: Australia
+  source: https://abr.business.gov.au/ABN/View/75602942227
+  source_party: third-party
+  country_source: https://abr.business.gov.au/ABN/View/75602942227
+  country_source_party: third-party
+  fact_scope: organization
+  entity: Ankitects Pty Ltd
+  scope: Australian private company active from 19 Nov 2014; Anki product predates
+    this legal entity
+Kovid Goyal and calibre contributors:
+  year: 2006
+  country: India
+  source: https://calibre-ebook.com/about
+  source_party: first-party
+  country_source: https://calibre-ebook.com/about
+  country_source_party: first-party
+  fact_scope: project
+  entity: calibre
+  scope: calibre project started 31 Oct 2006 and primary developer is based in Mumbai;
+    no incorporated company established
+Shiny Frog Ltd.:
+  year: 2017
+  country: Ireland
+  source: https://companycheck.ie/company/609924
+  source_party: third-party
+  country_source: https://companycheck.ie/company/609924
+  country_source_party: third-party
+  fact_scope: organization
+  entity: Shiny Frog Ltd.
+  scope: Irish legal entity incorporation; Bear product began 2016 with Italian founding
+    team
+Friendly, Inc.:
+  year: 2006
+  country: United States
+  source: https://friendly.io/
+  source_party: first-party
+  country_source: https://friendly.io/
+  country_source_party: first-party
+  fact_scope: organization
+  entity: Friendly, Inc.
+  scope: publisher site says Friendly team began in 2006 and operates from California
+    and Texas
+Logseq, Inc.:
+  year: 2020
+  country: United States
+  source: https://www.cbinsights.com/company/logseq
+  source_party: third-party
+  fact_scope: organization
+Zed Industries, Inc.:
+  year: 2021
+  country: United States
+  source: https://careers.redpoint.com/companies/zed-industries-2
+  source_party: third-party
+  fact_scope: organization
+Xournal++ contributors:
+  year: 2013
+  country: Not established
+  source: https://starmanac.com/repos/xournalpp/xournalpp
+  source_party: third-party
+  fact_scope: project
+AgileBits Inc. (1Password):
+  year: 2005
+  country: Canada
+  source: https://1password.com/files/modern-slavery-transparency-statement.pdf
+  source_party: first-party
+  fact_scope: organization
+  entity: AgileBits Inc.
+  scope: 1Password corporate statement identifies AgileBits establishment in 2005
+    and Toronto registered office.
+Azahar Emulator Developers:
+  year: 2025
+  country: Not established
+  source: https://github.com/azahar-emu/azahar/discussions/759
+  source_party: first-party
+  fact_scope: product
+  entity: Azahar
+  scope: First stable Azahar release; not a legal company founding date.
+Betterbird Project:
+  year: 2021
+  country: Not established
+  source: https://blog.betterbird.eu/2025/09/betterbird-is-listening-to-its-users-and-fast
+  source_party: first-party
+  fact_scope: project
+  entity: Betterbird
+  scope: Project start year; no incorporated publisher or single origin country established.
+Chan Software Solutions:
+  year: null
+  country: Not established
+  source: https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRDQFBT?market=US&languages=en-US
+  source_party: third-party
+  fact_scope: organization
+  entity: Chan Software Solutions
+  scope: Store publisher identity; a similarly named California company incorporated
+    in 2021 but exact legal-entity match was not established.
+Elliptic Phenomena:
+  year: null
+  country: Not established
+  source: https://onephotoviewer.com/
+  source_party: first-party
+  fact_scope: organization
+  entity: Elliptic Phenomena
+  scope: Publisher brand; corporate founding year and country not established.
+File-New-Project:
+  year: null
+  country: Not established
+  source: https://github.com/File-New-Project/EarTrumpet
+  source_party: first-party
+  fact_scope: project
+  entity: EarTrumpet
+  scope: Open-source developer group; no verified incorporation or origin country.
+Simon Knuth:
+  year: null
+  country: Not established
+  source: https://github.com/simon-knuth/scanner
+  source_party: first-party
+  fact_scope: product
+  entity: Scanner
+  scope: Individual developer; no company-incorporation facts assigned.
+Superfly Inc.:
+  year: null
+  country: Not established
+  source: https://github.com/Superfly-Inc/ShowKeyPlus
+  source_party: first-party
+  fact_scope: organization
+  entity: Superfly Inc.
+  scope: Project publisher brand; legally verified company founding year and country
+    not established.
+aandrew-me:
+  year: null
+  country: Not established
+  source: https://github.com/aandrew-me/ytDownloader
+  source_party: first-party
+  fact_scope: project
+  entity: ytDownloader
+  scope: GitHub maintainer identity; no legally verified company founding year or
+    country.

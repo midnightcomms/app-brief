@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 
-from ranked_catalog import COUNTRIES, LOCALES, STORE_ID, chart_url, write_markdown
+from ranked_catalog import COUNTRIES, IDENTITY_KEYS, LOCALES, STORE_ID, chart_url, load_exclusions, write_markdown
 from safe_fetch import fetch_bytes, fetch_curl_bytes, require_source_url
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,6 +112,7 @@ def is_windows_desktop(product: dict) -> bool:
 
 
 def windows_snapshot(as_of: str) -> dict:
+    exclusions = load_exclusions()
     jobs = [(country, 0) for country in COUNTRIES]
     jobs += [(country, offset) for country in DEEP_PC_MARKETS for offset in range(50, 1000, 50)]
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
@@ -147,6 +148,8 @@ def windows_snapshot(as_of: str) -> dict:
     selected = []
     names = set()
     for product_id in ordered:
+        if ("windows", product_id) in exclusions:
+            continue
         product = verified.get(product_id)
         if not product or not is_windows_desktop(product):
             continue
@@ -210,6 +213,7 @@ def mac_lookup(job: tuple[str, list[str]]) -> dict[str, dict]:
 
 
 def mac_snapshot(as_of: str) -> dict:
+    exclusions = load_exclusions()
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         pages = dict(pool.map(mac_page, COUNTRIES))
     by_id: dict[str, dict] = {}
@@ -240,6 +244,8 @@ def mac_snapshot(as_of: str) -> dict:
             looked_up.update(result)
     selected = []
     for product_id in ordered:
+        if ("macos", product_id) in exclusions:
+            continue
         product = looked_up.get(product_id)
         if not product or product.get("kind") != "mac-software":
             continue
@@ -281,13 +287,15 @@ def linux_appstream(job: tuple[int, dict]) -> dict | None:
 
 
 def linux_snapshot(as_of: str) -> dict:
+    exclusions = load_exclusions()
     collection = json.loads(get(FLATHUB_URL, "flathub.org"))
     hits = collection.get("hits", [])
     if (collection.get("page") != 1 or collection.get("hitsPerPage") != 250
             or len(hits) != 250 or collection.get("totalHits", 0) < 250):
         raise ValueError("Flathub popular collection is incomplete")
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-        records = [item for item in pool.map(linux_appstream, enumerate(hits, 1)) if item]
+        records = [item for item in pool.map(linux_appstream, enumerate(hits, 1))
+                   if item and ("linux", item["app_id"]) not in exclusions]
     if len(records) < 200 or len({item["app_id"] for item in records}) != len(records):
         raise ValueError(f"only {len(records)} distinct Flathub desktop applications")
     print(f"Verified {len(records)} Flathub desktop apps", flush=True)
@@ -298,6 +306,7 @@ def linux_snapshot(as_of: str) -> dict:
 
 def desktop_snapshot(as_of: str, windows: dict, macos: dict, linux: dict) -> dict:
     sources = {"windows": windows, "macos": macos, "linux": linux}
+    exclusions = load_exclusions(sources)
     queues = {name: iter(snapshot["applications"]) for name, snapshot in sources.items()}
     selected = []
     names = set()
@@ -306,6 +315,8 @@ def desktop_snapshot(as_of: str, windows: dict, macos: dict, linux: dict) -> dic
         for name in ("windows", "windows", "macos", "linux"):
             record = next(queues[name], None)
             if record is None:
+                continue
+            if (name, str(record[IDENTITY_KEYS[name]])) in exclusions:
                 continue
             identity = record["name"].casefold().strip()
             if identity in names:
@@ -358,16 +369,26 @@ def web_snapshot(as_of: str) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--kind", choices=("all", "desktop", "workplace", "web"), default="all")
+    parser.add_argument("--from-snapshots", action="store_true",
+                        help="reselect desktop cards from existing verified platform snapshots without network access")
     args = parser.parse_args()
+    if args.from_snapshots and args.kind != "desktop":
+        parser.error("--from-snapshots requires --kind desktop")
     OUT.mkdir(parents=True, exist_ok=True)
     as_of = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     if args.kind in ("all", "desktop"):
-        windows = windows_snapshot(as_of)
-        macos = mac_snapshot(as_of)
-        linux = linux_snapshot(as_of)
+        if args.from_snapshots:
+            sources = {kind: json.loads((OUT / f"{kind}.json").read_text(encoding="utf-8"))
+                       for kind in ("windows", "macos", "linux")}
+            windows, macos, linux = (sources[kind] for kind in ("windows", "macos", "linux"))
+        else:
+            windows = windows_snapshot(as_of)
+            macos = mac_snapshot(as_of)
+            linux = linux_snapshot(as_of)
         desktop = desktop_snapshot(as_of, windows, macos, linux)
-        for kind, payload in (("windows", windows), ("macos", macos), ("linux", linux),
-                              ("desktop", desktop)):
+        outputs = (("desktop", desktop),) if args.from_snapshots else (
+            ("windows", windows), ("macos", macos), ("linux", linux), ("desktop", desktop))
+        for kind, payload in outputs:
             (OUT / f"{kind}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             print(f"Wrote {kind} ranking snapshot", flush=True)
         write_markdown(desktop)

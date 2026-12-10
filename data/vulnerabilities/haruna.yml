@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Haruna+media+player
+  scope_note: >-
+    NVD exact Haruna media player keyword search returned zero CPEs on
+    2026-12-10. The mpv playback engine and KDE runtime have separate
+    vulnerability identities and must not be counted as Haruna CVEs.
+cves: []
+checked_utc: '2026-12-10T13:54:40Z'
+window_start_utc: '2026-06-10'

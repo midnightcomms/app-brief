@@ -1,0 +1,26 @@
+title: Python 3.12 Process Network Activity
+id: a37a1790-e863-5d85-b7bd-09707d7b479e
+description: Finds network connections by Windows processes associated with Python
+  3.12; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/Nuitka/Nuitka/issues/3656
+- https://pip.pypa.io/en/stable/cli/pip_install/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \python3.12.exe
+    - \python.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_
+  condition: selection_name and selection_path

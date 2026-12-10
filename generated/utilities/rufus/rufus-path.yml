@@ -1,0 +1,24 @@
+title: Rufus Application Path Presence
+id: 6e97461b-593a-5be2-8020-8c19c51e8384
+description: Finds Rufus process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/pbatard/rufus/blob/master/res/appstore/RufusAppxManifest.xml
+- https://www.bleepingcomputer.com/forums/t/803058/logs-from-desktop-computer-as-requested-by-dennis-l/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \rufus.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\19453.net.Rufus_
+  condition: selection_name and selection_path

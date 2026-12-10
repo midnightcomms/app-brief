@@ -1,0 +1,7 @@
+// Application: Software CIE
+// Category: digital-identity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where (FileName =~ "CIEToken" and ProcessCommandLine contains "/Contents/PlugIns/CIEToken.appex/Contents/MacOS/CIEToken")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

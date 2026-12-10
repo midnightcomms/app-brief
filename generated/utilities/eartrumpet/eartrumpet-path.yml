@@ -1,0 +1,23 @@
+title: EarTrumpet Application Path Presence
+id: bb245ecc-7bd7-562e-921c-a1f64a986820
+description: Finds EarTrumpet process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://ksanhonsan.com/eartrumpet-howtouse/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \EarTrumpet.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\40459File-New-Project.EarTrumpet_
+  condition: selection_name and selection_path

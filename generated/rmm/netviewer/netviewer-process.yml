@@ -1,0 +1,31 @@
+title: Netviewer Application Process Presence
+id: 69085fb1-bf26-5ecd-9ec7-788db759343f
+description: Finds Windows processes associated with Netviewer for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://amth.de/components/com_jshopping/files/demo_products/operating_instruction_flatcom.pdf#page=43
+- https://apiqual.fr/docComm/Netviewer_one2one_4.1_Short_manual_participant_tcm26-636.pdf#page=1
+- https://ausape.org/documentos/Archivo/1-Presentaciones/Noticias/2015SAPStatement_onNetviewer_one2meet_Migration.pdf#page=3
+- https://help.sap.com/doc/3509be71b370475c98631d0e68d6540b/100/en-US/Operations_Guide_SAP_IT_Infrastructure_ManagementE.PDF#page=55
+- https://www.herdprotect.com/netviewer.exe-5f1b0ca14fc0400fb43fb83cbeaa718d7fa29d8d.aspx
+- https://www.herdprotect.com/netviewer_support.exe-eee5d6539fd293d960ea641e6895aa99999ea35f.aspx
+- https://www.processchecker.com/file/nvRemoteHost.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \nvRemoteHost.exe
+    - \NV_o2o_Participant_EN.exe
+    - \NV_o2o_Consultant_EN.exe
+    - \netviewerK.exe
+    - \netviewer_support.exe
+  condition: selection

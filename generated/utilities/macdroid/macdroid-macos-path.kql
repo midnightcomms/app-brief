@@ -1,0 +1,7 @@
+// Application: MacDroid
+// Category: utilities
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("MacDroid") and (FolderPath startswith "/Applications/MacDroid.app/")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

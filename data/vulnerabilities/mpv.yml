@@ -1,0 +1,18 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:mpv:mpv:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=mpv
+  scope_note: Upstream mpv application family; Flatpak io.mpv.Mpv is a packaging channel and version must be checked separately. Product-specific 2026 CVE is recorded from OSV and VulnCheck.
+cves:
+- id: CVE-2026-123095
+  published_utc: '2026-11-05'
+  summary: Crafted playlist URLs containing newlines can bypass ytdl_hook checks in mpv versions before 0.42.0 and permit local-file reads or code execution in the player's user context.
+  score: 7.7
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://osv.dev/vulnerability/CVE-2026-123095
+  scope_note: Affects mpv 0.29.0 through versions before 0.42.0; ranked Flathub manifest currently pins 0.42.0, so verify deployed version.
+checked_utc: '2026-12-10T13:54:00Z'
+window_start_utc: '2026-06-10'
+cve_basis: product-mention

@@ -1,0 +1,24 @@
+title: Snipping Tool Application Process Presence
+id: bee871cd-93a8-509e-8581-26fa4a78f7e8
+description: Finds Windows processes associated with Snipping Tool for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://learn.microsoft.com/en-gb/answers/questions/2202377/recent-issues-for-many-of-our-users-using-snipping
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SnippingTool.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Microsoft.ScreenSketch_
+  condition: selection_name and selection_path

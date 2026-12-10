@@ -3,7 +3,7 @@ id: cc9682ab-f915-522f-9a1e-8eb26dc43e35
 description: Finds Sweet Home 3D process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-10'
 references:
 - https://www.sweethome3d.com/support/forum/viewthread_thread%2C10427_lastpage%2Cyes
 falsepositives:

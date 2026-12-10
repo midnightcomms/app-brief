@@ -1,0 +1,21 @@
+title: Azahar Linux Process Presence
+id: 755b92d7-9b20-5a38-90ea-696943304927
+description: Finds Linux processes associated with Azahar; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/flathub/org.azahar_emu.Azahar/blob/master/azahar-launcher.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /azahar
+  condition: selection

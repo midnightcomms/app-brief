@@ -8,8 +8,9 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9P8LTPGCBZXD?market=ES&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
-status: in-progress
+updated_utc: '2026-12-10T13:24:05Z'
+status: completed
+research_brief: wintoys
 store_id: 9P8LTPGCBZXD
 ---
 
@@ -36,5 +37,5 @@ France | 94 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/t
 
 ## Status
 
-**In progress.**
-This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.
+**Completed.**
+A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/wintoys/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. Developer links this exact Store product and names the 11413PtruceanBogdan.Wintoys MSIX family; independent inventory observes its WindowsApps path. Wintoys.exe is sample-level evidence, so corroborate the installed package and signature. The chart position is a popularity signal, not evidence of use on a particular endpoint.

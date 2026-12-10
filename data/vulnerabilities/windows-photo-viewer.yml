@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft%20Photos
+  historical_only: true
+  scope_note: NVD returns older Microsoft Photos CPE versions, but no current mapping to the reworked Microsoft.Windows.Photos Store Viewer was verified.
+cves: []
+checked_utc: '2026-12-10T13:06:00Z'
+window_start_utc: '2026-06-10'

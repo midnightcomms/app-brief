@@ -1,0 +1,30 @@
+title: Mikogo Process Network Activity
+id: 691a8cb3-2d03-5c82-8ada-0da7bd802d5f
+description: Finds network connections by Windows processes associated with Mikogo;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://download.org/windows/mikogo
+- https://forums.malwarebytes.com/topic/226741-virus-using-my-services-and-svchost-process/
+- https://www.ablaketech.com/remote-assistance
+- https://www.advanceduninstaller.com/Mikogo-c03e234eca428e5f40108faed2c3c7f6-application.htm
+- https://www.goodells.net/tutorials/remote-assistance/mikogo.shtml
+- https://www.oit.va.gov/Services/TRM/ToolPage.aspx?tab=2&tid=13604
+- https://www.shouldiremoveit.com/Mikogo-4-17188-program.aspx
+- https://www.shouldiremoveit.com/mikogo-5606-program.aspx
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Mikogo-host.exe
+    - \Mikogo-Service.exe
+    - \mikogo-viewer.exe
+  condition: selection

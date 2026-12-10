@@ -1,0 +1,6 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Pinterest
+  scope_note: No exact NVD CPE was verified for Pinterest's hosted service; third-party clients and Store wrappers are separate components.
+cves: []

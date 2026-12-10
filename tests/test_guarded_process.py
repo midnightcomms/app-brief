@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+import re
 import unittest
 from pathlib import Path
 
@@ -10,11 +11,81 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from catalog import kql, logscale, sigma, validate_windows_path_guard
+from catalog import kql, logscale, posix_image_path_regex, sigma, validate_windows_path_guard
 from lint import logscale_errors
 
 
 class GuardedProcessTests(unittest.TestCase):
+    def test_logscale_macos_bundle_path_matches_child_image_not_similar_bundle(self):
+        image = "/Applications/Unzip One.app/Contents/MacOS/UnzipOneHelper"
+        bundle = posix_image_path_regex("/Applications/Unzip One.app")
+        extension = posix_image_path_regex(
+            "/Applications/Unzip One.app/Contents/PlugIns/UnzipOne.appex")
+        executable = posix_image_path_regex(image)
+        self.assertRegex(image, bundle)
+        self.assertNotRegex("/Applications/Unzip One.appx/Contents/MacOS/UnzipOneHelper", bundle)
+        self.assertNotRegex("/Applications/Other.app/Contents/MacOS/UnzipOneHelper", bundle)
+        self.assertRegex(
+            "/Applications/Unzip One.app/Contents/PlugIns/UnzipOne.appex/Contents/MacOS/UnzipOne",
+            extension,
+        )
+        self.assertNotRegex(
+            "/Applications/Unzip One.app/Contents/PlugIns/UnzipOne.appex-old/Contents/MacOS/UnzipOne",
+            extension,
+        )
+        self.assertRegex(image, executable)
+        self.assertNotRegex(image + "-old", executable)
+
+        profile = {
+            "title": "Unzip One", "slug": "unzip-one", "category": "utilities",
+            "indicators": {"binaries": [], "paths": [], "domains": []},
+            "platform_indicators": {"macOS": {
+                "processes": [{"value": "UnzipOneHelper", "source": "https://example.org/process"}],
+                "paths": [{"value": "/Applications/Unzip One.app", "source": "https://example.org/path"}],
+            }},
+        }
+        query = logscale(profile)["unzip-one-macos-path.logscale"]
+        self.assertIn(bundle, query)
+        self.assertEqual(logscale_errors("unzip-one-macos-path.logscale", query), [])
+        profile["platform_indicators"]["macOS"]["processes"][0].update({
+            "command_line_marker": "/UnzipOneHelper.app/Contents/MacOS/UnzipOneHelper",
+            "require_marker": True,
+        })
+        guarded_query = logscale(profile)["unzip-one-macos-path.logscale"]
+        self.assertIn(bundle, guarded_query)
+
+    def test_windows_user_profile_glob_matches_real_install_paths(self):
+        profile = {
+            "title": "Example Desktop", "slug": "example-desktop", "category": "developer-tools",
+            "updated": "2026-12-10", "windows_process_path_guard": True,
+            "signing_review": {"status": "not-established"},
+            "indicators": {
+                "binaries": [{"value": "Desktop.exe", "source": "https://example.org/binary"}],
+                "paths": [{"value": r"C:\Users\*\AppData\Local\Example\app-*\Desktop.exe",
+                           "source": "https://example.org/path"}],
+                "domains": [], "certificates": [],
+            },
+        }
+        real_image = r"C:\Users\Alice\AppData\Local\Example\app-3.6.1\Desktop.exe"
+        other_image = r"C:\Users\Alice\AppData\Local\Other\app-3.6.1\Desktop.exe"
+
+        query = kql(profile)["example-desktop-path.kql"]
+        self.assertIn('FolderPath startswith "C:\\\\Users\\\\"', query)
+        self.assertIn('FolderPath contains "\\\\AppData\\\\Local\\\\Example\\\\app-"', query)
+        self.assertIn('FolderPath endswith "\\\\Desktop.exe"', query)
+        self.assertNotIn('\\\\*\\\\AppData', query)
+
+        rule = yaml.safe_load(sigma(profile)["example-desktop-path.yml"])
+        expression = rule["detection"]["selection_path"]["Image|re"][0]
+        self.assertRegex(real_image, expression)
+        self.assertNotRegex(other_image, expression)
+
+        logscale_query = logscale(profile)["example-desktop-path.logscale"]
+        expression = logscale_query.split("ImageFileName=/^(?:", 1)[1].split(")/i", 1)[0]
+        self.assertRegex(real_image, "^" + expression)
+        self.assertNotRegex(other_image, "^" + expression)
+        self.assertEqual(logscale_errors("example-desktop-path.logscale", logscale_query), [])
+
     def test_query_generators_reject_multiline_comment_metadata(self):
         profile = {
             "title": "Example App",

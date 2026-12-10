@@ -1,0 +1,25 @@
+title: Wyse PocketCloud Process Network Activity
+id: 4f422c47-3e90-5d89-8672-59d42b58898a
+description: Finds network connections by Windows processes associated with Wyse PocketCloud;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://i.dell.com/sites/content/corporate/secure/en/Documents/Presentation%20-%20Final.pdf
+- https://www.advanceduninstaller.com/PocketCloud-Windows-Companion-985ee1be442a70d7e9137988d4905244-application.htm
+- https://www.spywareremove.com/wysepocketcloudwindowscompanion/files/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \WyseRemoteAccess.exe
+    - \PocketCloudService.exe
+    - \WyseBrowser.exe
+  condition: selection

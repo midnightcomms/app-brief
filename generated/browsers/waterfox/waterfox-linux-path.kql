@@ -1,0 +1,7 @@
+// Application: Waterfox
+// Category: browsers
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("waterfox") and (FolderPath startswith "/app/opt/waterfox/waterfox")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

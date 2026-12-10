@@ -4,5 +4,5 @@
 // Purpose: presence hunting, not a maliciousness verdict.
 #event_simpleName=ProcessRollup2
 | event_platform=Mac
-| ImageFileName=/(?:^\/Applications\/FastClient\.app$|^\/Applications\/FastMaster\.app$)/i
+| ImageFileName=/(?:^\/Applications\/FastClient\.app\/|^\/Applications\/FastMaster\.app\/)/i
 | table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

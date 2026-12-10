@@ -1,0 +1,7 @@
+// Application: WireGuard
+// Category: vpn
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("WireGuard") and (FolderPath startswith "/Applications/WireGuard.app/Contents/MacOS/WireGuard")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

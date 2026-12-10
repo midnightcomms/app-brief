@@ -1,0 +1,28 @@
+title: Pilixo Connector Application Process Presence
+id: f1a41266-f040-5b06-99f1-08fd8ceff2b0
+description: Finds Windows processes associated with Pilixo Connector for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://lolrmm.io/tools/pilixo/
+- https://www.advanceduninstaller.com/Pilixo-Connector-c8d10b632d3cf7f8b15718dd49f2efee-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Mascarpone.exe
+    - \connector.exe
+    - \connector.ui.exe
+    - \connector.wss.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Pilixo\
+  condition: selection_name and selection_path

@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ShowKeyPlus
+  scope_note: >-
+    NVD ShowKeyPlus CPE and CVE keyword searches returned zero matches on
+    2026-12-10. No product-specific six-month CVE count can be established
+    from these keyword results alone.
+cves: []
+checked_utc: '2026-12-10T13:33:05Z'
+window_start_utc: '2026-06-10'

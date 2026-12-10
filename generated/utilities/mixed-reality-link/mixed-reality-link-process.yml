@@ -1,0 +1,28 @@
+title: Mixed Reality Link Application Process Presence
+id: 5e6a3f93-5545-545b-8947-6f3a1adb109c
+description: Finds Windows processes associated with Mixed Reality Link for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://forum.viry.cz/viewtopic.php?p=1561443
+- https://github.com/Raphire/Win11Debloat/issues/210
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \MixedRealityLink.exe
+    - \MixedRealityLinkSvc.exe
+    - \MrBackgroundHost.exe
+    - \MixedRealityPairingHelper.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Microsoft.MixedRealityLink_
+  condition: selection_name and selection_path

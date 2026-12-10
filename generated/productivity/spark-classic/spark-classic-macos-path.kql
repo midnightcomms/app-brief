@@ -1,0 +1,7 @@
+// Application: Spark Classic – Email App
+// Category: productivity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Spark") and (FolderPath startswith "/Applications/Spark.app/Contents/MacOS/Spark")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

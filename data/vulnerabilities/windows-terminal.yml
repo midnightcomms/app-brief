@@ -1,0 +1,28 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Windows%20Terminal
+  scope_note: >-
+    The application CPE criteria occur in NVD's Microsoft CNA CVE configuration,
+    but an exact current application CPE dictionary entry was not returned by
+    keyword search. Confirm the stable Store build and affected versions.
+cve_basis: vendor-advisory
+cves:
+- id: CVE-2026-54124
+  published_utc: '2026-07-14'
+  summary: Integer overflow or wraparound in Windows Terminal can allow local code execution with user interaction; Microsoft lists app versions before 1.24.11321.0 as affected.
+  evidence_url: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-54124
+  scope_note: Microsoft advisory for Windows Terminal App, versions before 1.24.11321.0; correlate the installed stable Store package and version.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-59117
+  published_utc: '2026-07-16'
+  summary: Integer overflow or wraparound in Windows Terminal can allow code execution over a network with user interaction; Microsoft lists app versions before 1.24.11321.0 as affected.
+  evidence_url: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-59117
+  scope_note: Microsoft advisory for Windows Terminal App, versions before 1.24.11321.0; correlate the installed stable Store package and version.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+checked_utc: '2026-12-10T13:52:23Z'
+window_start_utc: '2026-06-10'

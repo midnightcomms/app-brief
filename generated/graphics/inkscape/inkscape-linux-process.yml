@@ -1,0 +1,21 @@
+title: Inkscape Linux Process Presence
+id: c5f15ea9-87fc-53d6-b409-0d9f2427f9fb
+description: Finds Linux processes associated with Inkscape; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://wiki.inkscape.org/wiki/Using_the_Command_Line
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /inkscape
+  condition: selection

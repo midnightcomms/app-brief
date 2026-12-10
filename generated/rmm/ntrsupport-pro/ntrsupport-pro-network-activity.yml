@@ -1,0 +1,22 @@
+title: NTRsupport Pro Process Network Activity
+id: e578e93d-58a2-5be8-8742-22e3c40daa59
+description: Finds network connections by Windows processes associated with NTRsupport
+  Pro; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://misp-galaxy.org/rmm-tool/
+- https://ntrsupport.en.softonic.com/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \NTRsupportPro_EN.exe
+  condition: selection

@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Azahar
+  scope_note: >-
+    Exact Azahar CPE search returned no entries on 2026-12-10. An October 2026
+    project GHSA without a CVE is tracked separately from the NVD CVE table;
+    predecessor Citra and Lime3DS CPEs are not product substitutes.
+cves: []
+checked_utc: '2026-12-10T13:54:35Z'
+window_start_utc: '2026-06-10'

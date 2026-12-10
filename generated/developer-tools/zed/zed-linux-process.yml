@@ -1,0 +1,21 @@
+title: Zed Linux Process Presence
+id: 7e04a131-6671-5959-acb8-975171e097ef
+description: Finds Linux processes associated with Zed; corroborate with package and
+  path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://raw.githubusercontent.com/flathub/dev.zed.Zed/master/dev.zed.Zed.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /zed
+  condition: selection

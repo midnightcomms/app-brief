@@ -1,0 +1,7 @@
+// Application: Parallels Access
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("prl_deskctl_agent") and (FolderPath startswith "/Applications/Parallels Access.app/Contents/MacOS/Parallels Access Agent.app/Contents/MacOS/prl_deskctl_agent")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

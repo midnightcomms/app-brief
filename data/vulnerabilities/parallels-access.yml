@@ -1,0 +1,10 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:parallels:parallels_access:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Parallels%20Access
+  scope_note: NVD lists two version-specific 6.5.4 builds of Parallels Access; this family does not establish coverage of older 3.x, 6.0, or 7.0 agents. Parallels Desktop and RAS are separate products.
+cves: []
+count_status: verified
+checked_utc: '2026-12-10T13:09:02Z'
+window_start_utc: '2026-06-10'

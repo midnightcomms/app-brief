@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-12-06T13:37:22Z",
+  "as_of_utc": "2026-12-10T14:11:30Z",
   "source": "Desktop application charts",
   "selection": "two Windows PC chart entries, one Mac chart entry, and one Flathub entry per round, deduplicated by title; source positions remain separate",
   "sources": {
@@ -4377,86 +4377,6 @@
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
-      "store_id": "9NSWT3NTD9L1",
-      "store_url": "https://www.microsoft.com/en-us/p/winter-holiday-glow/9nswt3ntd9l1",
-      "country_ranks": {
-        "us": {
-          "free": 28
-        },
-        "be": {
-          "free": 46
-        },
-        "bg": {
-          "free": 16
-        },
-        "hr": {
-          "free": 17
-        },
-        "cy": {
-          "free": 35
-        },
-        "cz": {
-          "free": 40
-        },
-        "dk": {
-          "free": 41
-        },
-        "gr": {
-          "free": 18
-        },
-        "hu": {
-          "free": 25
-        },
-        "ie": {
-          "free": 38
-        },
-        "it": {
-          "free": 39
-        },
-        "lv": {
-          "free": 45
-        },
-        "lt": {
-          "free": 25
-        },
-        "mt": {
-          "free": 34
-        },
-        "ro": {
-          "free": 26
-        },
-        "sk": {
-          "free": 45
-        },
-        "si": {
-          "free": 18
-        },
-        "se": {
-          "free": 37
-        },
-        "gb": {
-          "free": 65
-        },
-        "de": {
-          "free": 68
-        },
-        "fr": {
-          "free": 63
-        }
-      },
-      "name": "Winter Holiday Glow",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NSWT3NTD9L1?market=US&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
       "app_store_id": "6809808298",
       "name": "AI Chatbot – KI Code Deutsch",
       "publisher": "Nighat Begum",
@@ -5181,71 +5101,6 @@
       "platform_evidence": "flatpak-desktop",
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.mattjakeman.ExtensionManager",
       "source_type": "linux",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
-      "store_id": "9MX1JCND7WKM",
-      "store_url": "https://www.microsoft.com/en-gb/p/hp-smart-printer-add-printer/9mx1jcnd7wkm",
-      "country_ranks": {
-        "gb": {
-          "free": 47
-        },
-        "at": {
-          "free": 44
-        },
-        "be": {
-          "free": 28
-        },
-        "dk": {
-          "free": 31
-        },
-        "fr": {
-          "free": 41
-        },
-        "de": {
-          "free": 44
-        },
-        "gr": {
-          "free": 23
-        },
-        "it": {
-          "free": 20
-        },
-        "lu": {
-          "free": 49
-        },
-        "mt": {
-          "free": 22
-        },
-        "nl": {
-          "free": 37
-        },
-        "pt": {
-          "free": 23
-        },
-        "sk": {
-          "free": 32
-        },
-        "si": {
-          "free": 44
-        },
-        "es": {
-          "free": 43
-        },
-        "us": {
-          "free": 58
-        }
-      },
-      "name": "HP-Smart Printer: Add Printer",
-      "publisher": "Dorado Impex",
-      "category": "Utilities & tools",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9MX1JCND7WKM?market=GB&languages=en-US",
-      "source_type": "windows",
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
@@ -6719,59 +6574,6 @@
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
-      "store_id": "9PMTSN7BVFS3",
-      "store_url": "https://www.microsoft.com/de-at/p/nyan-cat-official-theme/9pmtsn7bvfs3",
-      "country_ranks": {
-        "at": {
-          "free": 48
-        },
-        "bg": {
-          "free": 40
-        },
-        "cy": {
-          "free": 37
-        },
-        "cz": {
-          "free": 28
-        },
-        "lv": {
-          "free": 36
-        },
-        "lt": {
-          "free": 43
-        },
-        "pl": {
-          "free": 41
-        },
-        "sk": {
-          "free": 36
-        },
-        "us": {
-          "free": 112
-        },
-        "gb": {
-          "free": 109
-        },
-        "de": {
-          "free": 83
-        },
-        "fr": {
-          "free": 113
-        }
-      },
-      "name": "Nyan Cat Official Theme",
-      "publisher": "Nyan Cat",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PMTSN7BVFS3?market=AT&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
       "store_id": "9N92MC09DB30",
       "store_url": "https://www.microsoft.com/de-at/p/goodnotes-ki-notizen-doks/9n92mc09db30",
       "country_ranks": {
@@ -7997,59 +7799,6 @@
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
-      "store_id": "9NC3260BPBJ0",
-      "store_url": "https://www.microsoft.com/nl-be/p/forza-horizon-6-official-theme/9nc3260bpbj0",
-      "country_ranks": {
-        "be": {
-          "free": 45
-        },
-        "bg": {
-          "free": 45
-        },
-        "hr": {
-          "free": 46
-        },
-        "cz": {
-          "free": 41
-        },
-        "fr": {
-          "free": 48
-        },
-        "lt": {
-          "free": 46
-        },
-        "mt": {
-          "free": 47
-        },
-        "ro": {
-          "free": 33
-        },
-        "si": {
-          "free": 47
-        },
-        "us": {
-          "free": 72
-        },
-        "gb": {
-          "free": 81
-        },
-        "de": {
-          "free": 70
-        }
-      },
-      "name": "Forza Horizon 6 Official Theme",
-      "publisher": "Microsoft Studios",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NC3260BPBJ0?market=BE&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
       "app_store_id": "6667100978",
       "name": "paperLESS vTOKEN",
       "publisher": "certSIGN S.A.",
@@ -9057,38 +8806,6 @@
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
-      "store_id": "9MZS9LDFJ2ZL",
-      "store_url": "https://www.microsoft.com/bg-bg/p/ski-paradise/9mzs9ldfj2zl",
-      "country_ranks": {
-        "bg": {
-          "free": 39
-        },
-        "us": {
-          "free": 159
-        },
-        "gb": {
-          "free": 302
-        },
-        "de": {
-          "free": 161
-        },
-        "fr": {
-          "free": 268
-        }
-      },
-      "name": "Ski Paradise",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9MZS9LDFJ2ZL?market=BG&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
       "app_store_id": "1402042596",
       "name": "AdBlock for Safari & VPN",
       "publisher": "Adblock Inc.",
@@ -9360,79 +9077,6 @@
       "platform_evidence": "flatpak-desktop",
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/app.xemu.xemu",
       "source_type": "linux",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
-      "store_id": "9P5TNM4TNGFV",
-      "store_url": "https://www.microsoft.com/bg-bg/p/warm-winter-nights/9p5tnm4tngfv",
-      "country_ranks": {
-        "bg": {
-          "free": 42
-        },
-        "hr": {
-          "free": 47
-        },
-        "gr": {
-          "free": 42
-        },
-        "hu": {
-          "free": 43
-        },
-        "us": {
-          "free": 74
-        },
-        "gb": {
-          "free": 105
-        },
-        "de": {
-          "free": 72
-        },
-        "fr": {
-          "free": 116
-        }
-      },
-      "name": "Warm Winter Nights",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9P5TNM4TNGFV?market=BG&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
-      "store_id": "9P8SWK1JMFB4",
-      "store_url": "https://www.microsoft.com/hr-hr/p/world-national-parks/9p8swk1jmfb4",
-      "country_ranks": {
-        "hr": {
-          "free": 42
-        },
-        "us": {
-          "free": 97
-        },
-        "gb": {
-          "free": 121
-        },
-        "de": {
-          "free": 106
-        },
-        "fr": {
-          "free": 102
-        }
-      },
-      "name": "World National Parks",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9P8SWK1JMFB4?market=HR&languages=en-US",
-      "source_type": "windows",
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
@@ -9858,38 +9502,6 @@
       "platform_evidence": "flatpak-desktop",
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.ktechpit.whatsie",
       "source_type": "linux",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
-      "store_id": "9PHQ7885T3S9",
-      "store_url": "https://www.microsoft.com/bg-bg/p/mountain-dwellings/9phq7885t3s9",
-      "country_ranks": {
-        "bg": {
-          "free": 44
-        },
-        "us": {
-          "free": 108
-        },
-        "gb": {
-          "free": 148
-        },
-        "de": {
-          "free": 125
-        },
-        "fr": {
-          "free": 85
-        }
-      },
-      "name": "Mountain Dwellings",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PHQ7885T3S9?market=BG&languages=en-US",
-      "source_type": "windows",
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
@@ -12776,35 +12388,6 @@
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
-      "store_id": "9N0GXK81FHD5",
-      "store_url": "https://www.microsoft.com/en-us/p/call-of-duty-modern-warfare-4-official-theme/9n0gxk81fhd5",
-      "country_ranks": {
-        "us": {
-          "free": 103
-        },
-        "gb": {
-          "free": 115
-        },
-        "de": {
-          "free": 146
-        },
-        "fr": {
-          "free": 97
-        }
-      },
-      "name": "Call of Duty: Modern Warfare 4 Official Theme",
-      "publisher": "Activision Publishing Inc.",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9N0GXK81FHD5?market=US&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
       "store_id": "9NZJNDTLVKR1",
       "store_url": "https://www.microsoft.com/en-us/p/record-screen-video-audio-recorder/9nzjndtlvkr1",
       "country_ranks": {
@@ -13502,35 +13085,6 @@
       "platform_evidence": "flatpak-desktop",
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/ru.linux_gaming.PortProton",
       "source_type": "linux",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
-      "store_id": "9NHQ6H339XRV",
-      "store_url": "https://www.microsoft.com/en-us/p/minecraft-dungeons-ii-official-theme/9nhq6h339xrv",
-      "country_ranks": {
-        "us": {
-          "free": 138
-        },
-        "gb": {
-          "free": 155
-        },
-        "de": {
-          "free": 115
-        },
-        "fr": {
-          "free": 148
-        }
-      },
-      "name": "Minecraft Dungeons II Official Theme",
-      "publisher": "Microsoft Studios",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NHQ6H339XRV?market=US&languages=en-US",
-      "source_type": "windows",
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
@@ -14399,35 +13953,6 @@
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
-      "store_id": "9P483R5WCP4Q",
-      "store_url": "https://www.microsoft.com/en-us/p/pusheen-barista-official-theme/9p483r5wcp4q",
-      "country_ranks": {
-        "us": {
-          "free": 148
-        },
-        "gb": {
-          "free": 180
-        },
-        "de": {
-          "free": 127
-        },
-        "fr": {
-          "free": 154
-        }
-      },
-      "name": "Pusheen Barista Official Theme",
-      "publisher": "Pusheen Corp",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9P483R5WCP4Q?market=US&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
       "app_store_id": "933627574",
       "name": "Silicio: Widgets + Mini Player",
       "publisher": "Jan Bolz",
@@ -14468,64 +13993,6 @@
       "platform_evidence": "flatpak-desktop",
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Calculator",
       "source_type": "linux",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
-      "store_id": "9PC7QF6RFZ1D",
-      "store_url": "https://www.microsoft.com/en-us/p/mclaren-senna-track-day/9pc7qf6rfz1d",
-      "country_ranks": {
-        "us": {
-          "free": 140
-        },
-        "gb": {
-          "free": 165
-        },
-        "de": {
-          "free": 137
-        },
-        "fr": {
-          "free": 128
-        }
-      },
-      "name": "McLaren Senna Track Day",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PC7QF6RFZ1D?market=US&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
-      "store_id": "9NG5S6HW7PJ1",
-      "store_url": "https://www.microsoft.com/en-us/p/night-skies/9ng5s6hw7pj1",
-      "country_ranks": {
-        "us": {
-          "free": 160
-        },
-        "gb": {
-          "free": 182
-        },
-        "de": {
-          "free": 128
-        },
-        "fr": {
-          "free": 153
-        }
-      },
-      "name": "Night Skies",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NG5S6HW7PJ1?market=US&languages=en-US",
-      "source_type": "windows",
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
@@ -15475,35 +14942,6 @@
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
-      "store_id": "9N80PTL2HDCC",
-      "store_url": "https://www.microsoft.com/en-us/p/cosmic-beauty/9n80ptl2hdcc",
-      "country_ranks": {
-        "us": {
-          "free": 145
-        },
-        "gb": {
-          "free": 171
-        },
-        "de": {
-          "free": 155
-        },
-        "fr": {
-          "free": 169
-        }
-      },
-      "name": "Cosmic Beauty",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9N80PTL2HDCC?market=US&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
       "app_store_id": "6763884375",
       "name": "Original for Netflix",
       "publisher": "Poulami Das",
@@ -15584,35 +15022,6 @@
       ],
       "platform_evidence": "Windows.Desktop",
       "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PPPSM6Q21Q6?market=US&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
-      "store_id": "9N2FKXWQHDWD",
-      "store_url": "https://www.microsoft.com/en-us/p/luminous-flow/9n2fkxwqhdwd",
-      "country_ranks": {
-        "us": {
-          "free": 146
-        },
-        "gb": {
-          "free": 167
-        },
-        "de": {
-          "free": 147
-        },
-        "fr": {
-          "free": 147
-        }
-      },
-      "name": "Luminous Flow",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9N2FKXWQHDWD?market=US&languages=en-US",
       "source_type": "windows",
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
@@ -16753,35 +16162,6 @@
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
-      "store_id": "9NH73TMXP81C",
-      "store_url": "https://www.microsoft.com/en-us/p/stars-at-night/9nh73tmxp81c",
-      "country_ranks": {
-        "us": {
-          "free": 169
-        },
-        "gb": {
-          "free": 198
-        },
-        "de": {
-          "free": 191
-        },
-        "fr": {
-          "free": 214
-        }
-      },
-      "name": "Stars at Night",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NH73TMXP81C?market=US&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
       "store_id": "9P7ZXVWM3R8X",
       "store_url": "https://www.microsoft.com/en-us/p/heic/9p7zxvwm3r8x",
       "country_ranks": {
@@ -16980,35 +16360,6 @@
       ],
       "platform_evidence": "Windows.Desktop",
       "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NKFRH2NSG42?market=US&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
-      "store_id": "9P13V2R39STS",
-      "store_url": "https://www.microsoft.com/en-us/p/dogs-in-winter/9p13v2r39sts",
-      "country_ranks": {
-        "us": {
-          "free": 174
-        },
-        "gb": {
-          "free": 223
-        },
-        "de": {
-          "free": 361
-        },
-        "fr": {
-          "free": 533
-        }
-      },
-      "name": "Dogs in Winter",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9P13V2R39STS?market=US&languages=en-US",
       "source_type": "windows",
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
@@ -17940,35 +17291,6 @@
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
-      "store_id": "9NJPL2T9Z473",
-      "store_url": "https://www.microsoft.com/en-us/p/asphalt-legends-official-theme/9njpl2t9z473",
-      "country_ranks": {
-        "us": {
-          "free": 241
-        },
-        "gb": {
-          "free": 233
-        },
-        "de": {
-          "free": 306
-        },
-        "fr": {
-          "free": 186
-        }
-      },
-      "name": "Asphalt Legends Official Theme",
-      "publisher": "Gameloft SE",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NJPL2T9Z473?market=US&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
       "app_store_id": "1028905953",
       "name": "Betternet VPN—Best WiFi Proxy",
       "publisher": "Betternet LLC",
@@ -18028,35 +17350,6 @@
       ],
       "platform_evidence": "Windows.Desktop",
       "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9N621DM2LVHQ?market=US&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
-      "store_id": "9P8Z7DT3N2GN",
-      "store_url": "https://www.microsoft.com/en-us/p/japanese-islands/9p8z7dt3n2gn",
-      "country_ranks": {
-        "us": {
-          "free": 301
-        },
-        "gb": {
-          "free": 338
-        },
-        "de": {
-          "free": 385
-        },
-        "fr": {
-          "free": 188
-        }
-      },
-      "name": "Japanese Islands",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9P8Z7DT3N2GN?market=US&languages=en-US",
       "source_type": "windows",
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
@@ -18391,35 +17684,6 @@
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
-      "store_id": "9PNH0ZZR7KTW",
-      "store_url": "https://www.microsoft.com/en-us/p/sun-and-sand/9pnh0zzr7ktw",
-      "country_ranks": {
-        "us": {
-          "free": 273
-        },
-        "gb": {
-          "free": 305
-        },
-        "de": {
-          "free": 205
-        },
-        "fr": {
-          "free": 196
-        }
-      },
-      "name": "Sun and Sand",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PNH0ZZR7KTW?market=US&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
       "app_store_id": "6781336266",
       "name": "AI Chatbot Nederlands 6.1",
       "publisher": "Ahsan Ali",
@@ -18479,35 +17743,6 @@
       ],
       "platform_evidence": "Windows.Desktop",
       "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NNX2GP8VPKC?market=US&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
-      "store_id": "9PG292SCN0CS",
-      "store_url": "https://www.microsoft.com/en-us/p/near-side-of-the-moon/9pg292scn0cs",
-      "country_ranks": {
-        "us": {
-          "free": 198
-        },
-        "gb": {
-          "free": 260
-        },
-        "de": {
-          "free": 215
-        },
-        "fr": {
-          "free": 208
-        }
-      },
-      "name": "Near Side of the Moon",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PG292SCN0CS?market=US&languages=en-US",
       "source_type": "windows",
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
@@ -18581,35 +17816,6 @@
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
-      "store_id": "9PPJ5WZD6V5T",
-      "store_url": "https://www.microsoft.com/en-us/p/snow-sculptures/9ppj5wzd6v5t",
-      "country_ranks": {
-        "us": {
-          "free": 199
-        },
-        "gb": {
-          "free": 448
-        },
-        "de": {
-          "free": 466
-        },
-        "fr": {
-          "free": 596
-        }
-      },
-      "name": "Snow Sculptures",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PPJ5WZD6V5T?market=US&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
       "app_store_id": "1594552558",
       "name": "EZVIZ for Computer",
       "publisher": "EZVIZ Inc.",
@@ -18641,35 +17847,6 @@
       "platform_evidence": "flatpak-desktop",
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/ai.lmstudio.lm-studio",
       "source_type": "linux",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
-      "store_id": "9NHCL8JHFNBJ",
-      "store_url": "https://www.microsoft.com/en-us/p/hitting-the-road/9nhcl8jhfnbj",
-      "country_ranks": {
-        "us": {
-          "free": 233
-        },
-        "gb": {
-          "free": 261
-        },
-        "de": {
-          "free": 201
-        },
-        "fr": {
-          "free": 251
-        }
-      },
-      "name": "Hitting the Road",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NHCL8JHFNBJ?market=US&languages=en-US",
-      "source_type": "windows",
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
@@ -19057,35 +18234,6 @@
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
-      "store_id": "9P28DLKPHL3X",
-      "store_url": "https://www.microsoft.com/en-us/p/a-moment-of-hygge/9p28dlkphl3x",
-      "country_ranks": {
-        "us": {
-          "free": 209
-        },
-        "gb": {
-          "free": 393
-        },
-        "de": {
-          "free": 268
-        },
-        "fr": {
-          "free": 306
-        }
-      },
-      "name": "A Moment of Hygge",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9P28DLKPHL3X?market=US&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
       "store_id": "9PNFH25PJHHW",
       "store_url": "https://www.microsoft.com/en-us/p/dvd-and-blu-ray-plus/9pnfh25pjhhw",
       "country_ranks": {
@@ -19170,35 +18318,6 @@
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
-      "store_id": "9N6H5DBTC7TT",
-      "store_url": "https://www.microsoft.com/en-us/p/pusheen-gamer-official-theme/9n6h5dbtc7tt",
-      "country_ranks": {
-        "us": {
-          "free": 211
-        },
-        "gb": {
-          "free": 266
-        },
-        "de": {
-          "free": 304
-        },
-        "fr": {
-          "free": 225
-        }
-      },
-      "name": "Pusheen Gamer Official Theme",
-      "publisher": "Pusheen Corp",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9N6H5DBTC7TT?market=US&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
       "store_id": "9PLJWWSV01LK",
       "store_url": "https://www.microsoft.com/en-us/p/twinkle-tray-brightness-slider/9pljwwsv01lk",
       "country_ranks": {
@@ -19265,35 +18384,6 @@
       "platform_evidence": "flatpak-desktop",
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.NetworkDisplays",
       "source_type": "linux",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
-      "store_id": "9MV4HWLT8MHT",
-      "store_url": "https://www.microsoft.com/en-us/p/pusheen-office-official-theme/9mv4hwlt8mht",
-      "country_ranks": {
-        "us": {
-          "free": 212
-        },
-        "gb": {
-          "free": 262
-        },
-        "de": {
-          "free": 238
-        },
-        "fr": {
-          "free": 264
-        }
-      },
-      "name": "Pusheen Office Official Theme",
-      "publisher": "Pusheen Corp",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9MV4HWLT8MHT?market=US&languages=en-US",
-      "source_type": "windows",
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
@@ -20055,35 +19145,6 @@
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
-      "store_id": "9PG64JNLP8CB",
-      "store_url": "https://www.microsoft.com/en-us/p/forest-for-the-trees/9pg64jnlp8cb",
-      "country_ranks": {
-        "us": {
-          "free": 226
-        },
-        "gb": {
-          "free": 274
-        },
-        "de": {
-          "free": 323
-        },
-        "fr": {
-          "free": 309
-        }
-      },
-      "name": "Forest for the Trees",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PG64JNLP8CB?market=US&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
       "store_id": "9MXT89HRQC6P",
       "store_url": "https://www.microsoft.com/en-us/p/wallpaper/9mxt89hrqc6p",
       "country_ranks": {
@@ -20334,35 +19395,6 @@
       "platform_evidence": "flatpak-desktop",
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.mpv.Mpv",
       "source_type": "linux",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
-      "store_id": "9NCXPZF453M6",
-      "store_url": "https://www.microsoft.com/en-us/p/spongebob-squarepants-theme/9ncxpzf453m6",
-      "country_ranks": {
-        "us": {
-          "free": 286
-        },
-        "gb": {
-          "free": 284
-        },
-        "de": {
-          "free": 260
-        },
-        "fr": {
-          "free": 233
-        }
-      },
-      "name": "SpongeBob SquarePants Theme",
-      "publisher": "CBS Interactive Inc.",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NCXPZF453M6?market=US&languages=en-US",
-      "source_type": "windows",
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
@@ -21379,35 +20411,6 @@
       "platform_evidence": "flatpak-desktop",
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.unknownskl.greenlight",
       "source_type": "linux",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
-      "store_id": "9NWVHV0P5RZX",
-      "store_url": "https://www.microsoft.com/en-us/p/rain-in-the-city/9nwvhv0p5rzx",
-      "country_ranks": {
-        "us": {
-          "free": 254
-        },
-        "gb": {
-          "free": 318
-        },
-        "de": {
-          "free": 284
-        },
-        "fr": {
-          "free": 313
-        }
-      },
-      "name": "Rain in the City",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NWVHV0P5RZX?market=US&languages=en-US",
-      "source_type": "windows",
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
@@ -22447,35 +21450,6 @@
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
     {
-      "store_id": "9P0B8XHN7W9V",
-      "store_url": "https://www.microsoft.com/en-us/p/gears-of-war-e-day-official-theme/9p0b8xhn7w9v",
-      "country_ranks": {
-        "us": {
-          "free": 274
-        },
-        "gb": {
-          "free": 298
-        },
-        "de": {
-          "free": 370
-        },
-        "fr": {
-          "free": 273
-        }
-      },
-      "name": "Gears of War: E-Day Official Theme",
-      "publisher": "Microsoft Studios",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9P0B8XHN7W9V?market=US&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
       "store_id": "9MWTMMX7G388",
       "store_url": "https://www.microsoft.com/de-de/p/tk-safe/9mwtmmx7g388",
       "country_ranks": {
@@ -22804,35 +21778,6 @@
       ],
       "platform_evidence": "Windows.Desktop",
       "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9MX4RQJ55NSZ?market=US&languages=en-US",
-      "source_type": "windows",
-      "source_as_of_utc": "2026-12-06T13:37:22Z"
-    },
-    {
-      "store_id": "9N6KKQNW55HK",
-      "store_url": "https://www.microsoft.com/en-us/p/us-national-parks/9n6kkqnw55hk",
-      "country_ranks": {
-        "us": {
-          "free": 284
-        },
-        "gb": {
-          "free": 476
-        },
-        "de": {
-          "free": 420
-        },
-        "fr": {
-          "free": 459
-        }
-      },
-      "name": "US National Parks",
-      "publisher": "Microsoft Corporation",
-      "category": "Personalization",
-      "product_kind": "Application",
-      "supported_os": [
-        "Windows"
-      ],
-      "platform_evidence": "Windows.Desktop",
-      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9N6KKQNW55HK?market=US&languages=en-US",
       "source_type": "windows",
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     },
@@ -29511,6 +28456,742 @@
       "platform_evidence": "Windows.Desktop",
       "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9N93MRMSXBF0?market=US&languages=en-US",
       "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9NBLGGH4V68B",
+      "store_url": "https://www.microsoft.com/en-us/p/fandango-movies-series/9nblggh4v68b",
+      "country_ranks": {
+        "us": {
+          "free": 417
+        }
+      },
+      "name": "Fandango: Movies & Series",
+      "publisher": "VUDU Inc.",
+      "category": "Entertainment",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NBLGGH4V68B?market=US&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "app_store_id": "6761494085",
+      "name": "AI Trading View - Charts Stock",
+      "publisher": "Muhammad Tayyab",
+      "category": "Finance",
+      "store_url": "https://apps.apple.com/hu/app/ai-trading-view-charts-stock/id6761494085",
+      "country_ranks": {
+        "hu": {
+          "free": 89
+        },
+        "ro": {
+          "free": 81
+        }
+      },
+      "supported_os": [
+        "macOS"
+      ],
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=6761494085&country=hu",
+      "source_type": "macos",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9P5KTXV979W2",
+      "store_url": "https://www.microsoft.com/en-us/p/video-downloader-no1/9p5ktxv979w2",
+      "country_ranks": {
+        "us": {
+          "free": 760
+        },
+        "de": {
+          "free": 824
+        },
+        "fr": {
+          "free": 417
+        }
+      },
+      "name": "Video Downloader no.1",
+      "publisher": "Isla Bethany",
+      "category": "Photo & video",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9P5KTXV979W2?market=US&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9PD88QB3BGKN",
+      "store_url": "https://www.microsoft.com/en-us/p/mpc-be/9pd88qb3bgkn",
+      "country_ranks": {
+        "us": {
+          "free": 805
+        },
+        "de": {
+          "free": 419
+        },
+        "fr": {
+          "free": 869
+        }
+      },
+      "name": "MPC-BE",
+      "publisher": "Hauke Hasselberg",
+      "category": "Photo & video",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PD88QB3BGKN?market=US&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "app_store_id": "1335335588",
+      "name": "Final Video Player - MKV & MP4",
+      "publisher": "Cynoble",
+      "category": "Photo & Video",
+      "store_url": "https://apps.apple.com/be/app/final-video-player-mkv-mp4/id1335335588",
+      "country_ranks": {
+        "be": {
+          "free": 84
+        },
+        "bg": {
+          "free": 82
+        },
+        "de": {
+          "free": 82
+        },
+        "it": {
+          "free": 96
+        },
+        "sk": {
+          "free": 97
+        }
+      },
+      "supported_os": [
+        "macOS"
+      ],
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=1335335588&country=be",
+      "source_type": "macos",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9N63DND1JHV0",
+      "store_url": "https://www.microsoft.com/en-us/p/video-converter/9n63dnd1jhv0",
+      "country_ranks": {
+        "us": {
+          "free": 564
+        },
+        "gb": {
+          "free": 420
+        },
+        "de": {
+          "free": 486
+        },
+        "fr": {
+          "free": 553
+        }
+      },
+      "name": "Video Converter‘",
+      "publisher": "FS Tech Media",
+      "category": "Photo & video",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9N63DND1JHV0?market=US&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9MXR15TJSBSL",
+      "store_url": "https://www.microsoft.com/en-us/p/live-clock-wallpaper/9mxr15tjsbsl",
+      "country_ranks": {
+        "us": {
+          "free": 422
+        },
+        "gb": {
+          "free": 657
+        }
+      },
+      "name": "Live Clock Wallpaper",
+      "publisher": "Wuhan Yousigan Technology Co., Ltd",
+      "category": "Photo & video",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9MXR15TJSBSL?market=US&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9PG2CXWTKVB1",
+      "store_url": "https://www.microsoft.com/en-us/p/live-home-3d-house-design/9pg2cxwtkvb1",
+      "country_ranks": {
+        "us": {
+          "free": 617
+        },
+        "gb": {
+          "free": 565
+        },
+        "de": {
+          "free": 551
+        },
+        "fr": {
+          "free": 422
+        }
+      },
+      "name": "Live Home 3D - House Design",
+      "publisher": "BeLight Software 3D USA LLC",
+      "category": "Productivity",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PG2CXWTKVB1?market=US&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9PBPKQQ1FR3M",
+      "store_url": "https://www.microsoft.com/en-us/p/apk-app-installer-for-mobile/9pbpkqq1fr3m",
+      "country_ranks": {
+        "us": {
+          "free": 423
+        },
+        "gb": {
+          "free": 539
+        },
+        "fr": {
+          "free": 461
+        }
+      },
+      "name": "APK App Installer for Mobile",
+      "publisher": "LISAppStudio.com",
+      "category": "Utilities & tools",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PBPKQQ1FR3M?market=US&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "app_store_id": "6447110146",
+      "name": "KeyAutoClicker",
+      "publisher": "Henry Abrahamsen",
+      "category": "Utilities",
+      "store_url": "https://apps.apple.com/lt/app/keyautoclicker/id6447110146",
+      "country_ranks": {
+        "lt": {
+          "free": 82
+        }
+      },
+      "supported_os": [
+        "macOS"
+      ],
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=6447110146&country=lt",
+      "source_type": "macos",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9PDJDJS743XF",
+      "store_url": "https://www.microsoft.com/en-gb/p/microsoft-family-safety/9pdjdjs743xf",
+      "country_ranks": {
+        "gb": {
+          "free": 715
+        },
+        "de": {
+          "free": 423
+        },
+        "fr": {
+          "free": 637
+        }
+      },
+      "name": "Microsoft Family Safety",
+      "publisher": "Microsoft Corp.",
+      "category": "Kids & family",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PDJDJS743XF?market=GB&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9PD7MR55ZVNS",
+      "store_url": "https://www.microsoft.com/en-gb/p/pc-cleaner-for-windows/9pd7mr55zvns",
+      "country_ranks": {
+        "gb": {
+          "free": 424
+        },
+        "de": {
+          "free": 639
+        },
+        "fr": {
+          "free": 663
+        }
+      },
+      "name": "PC Cleaner for Windows",
+      "publisher": "HUXSoft.com",
+      "category": "Productivity",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PD7MR55ZVNS?market=GB&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "app_store_id": "804619114",
+      "name": "Maxthon Web Browser",
+      "publisher": "Maxthon Technology Limited",
+      "category": "Utilities",
+      "store_url": "https://apps.apple.com/mt/app/maxthon-web-browser/id804619114",
+      "country_ranks": {
+        "mt": {
+          "free": 82
+        }
+      },
+      "supported_os": [
+        "macOS"
+      ],
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=804619114&country=mt",
+      "source_type": "macos",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9MWXQK4G0KB9",
+      "store_url": "https://www.microsoft.com/fr-fr/p/smarter-iptv-for-windows-tv-en-direct/9mwxqk4g0kb9",
+      "country_ranks": {
+        "fr": {
+          "free": 425
+        }
+      },
+      "name": "Smarter IPTV for Windows",
+      "publisher": "Discover_App",
+      "category": "Entertainment",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9MWXQK4G0KB9?market=FR&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9NNCB5BS59PH",
+      "store_url": "https://www.microsoft.com/en-us/p/tidal-music-streaming/9nncb5bs59ph",
+      "country_ranks": {
+        "us": {
+          "free": 553
+        },
+        "gb": {
+          "free": 464
+        },
+        "de": {
+          "free": 425
+        },
+        "fr": {
+          "free": 765
+        }
+      },
+      "name": "TIDAL - Music Streaming",
+      "publisher": "TIDAL Music AS",
+      "category": "Music",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NNCB5BS59PH?market=US&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "app_store_id": "6748542679",
+      "name": "Preview Folders",
+      "publisher": "Sergei Saliukov",
+      "category": "Utilities",
+      "store_url": "https://apps.apple.com/lt/app/preview-folders/id6748542679",
+      "country_ranks": {
+        "lt": {
+          "free": 83
+        }
+      },
+      "supported_os": [
+        "macOS"
+      ],
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=6748542679&country=lt",
+      "source_type": "macos",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9MWWMW2KM7H3",
+      "store_url": "https://www.microsoft.com/en-us/p/fonts-library-font-manager-viewer-installer/9mwwmw2km7h3",
+      "country_ranks": {
+        "us": {
+          "free": 426
+        }
+      },
+      "name": "Fonts Library - Font Manager, Viewer & Installer",
+      "publisher": "TechEquator",
+      "category": "Personalization",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9MWWMW2KM7H3?market=US&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9N8DT7V4Z9MS",
+      "store_url": "https://www.microsoft.com/en-us/p/xls-xlsx-editor/9n8dt7v4z9ms",
+      "country_ranks": {
+        "us": {
+          "free": 971
+        },
+        "gb": {
+          "free": 763
+        },
+        "de": {
+          "free": 694
+        },
+        "fr": {
+          "free": 426
+        }
+      },
+      "name": "XLS XLSX Editor",
+      "publisher": "Stargate Software",
+      "category": "Productivity",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9N8DT7V4Z9MS?market=US&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "app_store_id": "6756280836",
+      "name": "Snipit - Snipping Tool",
+      "publisher": "Edusoft Limited",
+      "category": "Utilities",
+      "store_url": "https://apps.apple.com/at/app/snipit-snipping-tool/id6756280836",
+      "country_ranks": {
+        "at": {
+          "free": 84
+        },
+        "bg": {
+          "free": 84
+        }
+      },
+      "supported_os": [
+        "macOS"
+      ],
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=6756280836&country=at",
+      "source_type": "macos",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9NCLGCQT5PG2",
+      "store_url": "https://www.microsoft.com/en-us/p/arcgis-earth/9nclgcqt5pg2",
+      "country_ranks": {
+        "us": {
+          "free": 427
+        },
+        "gb": {
+          "free": 527
+        },
+        "de": {
+          "free": 992
+        },
+        "fr": {
+          "free": 474
+        }
+      },
+      "name": "ArcGIS Earth",
+      "publisher": "Esri, Inc.",
+      "category": "Productivity",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NCLGCQT5PG2?market=US&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9P2G5S05ML29",
+      "store_url": "https://www.microsoft.com/fr-fr/p/tinydock/9p2g5s05ml29",
+      "country_ranks": {
+        "fr": {
+          "free": 427
+        }
+      },
+      "name": "TinyDock",
+      "publisher": "PWA Tecnologia LTDA",
+      "category": "Personalization",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9P2G5S05ML29?market=FR&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "app_store_id": "6479256494",
+      "name": "WING Edit",
+      "publisher": "Empower Tribe Innovations DE GmbH",
+      "category": "Music",
+      "store_url": "https://apps.apple.com/ee/app/wing-edit/id6479256494",
+      "country_ranks": {
+        "ee": {
+          "free": 84
+        },
+        "mt": {
+          "free": 97
+        }
+      },
+      "supported_os": [
+        "macOS"
+      ],
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=6479256494&country=ee",
+      "source_type": "macos",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9NM14HMGZNT8",
+      "store_url": "https://www.microsoft.com/en-gb/p/ods-and-odp-viewer-open-ods-and-odp-files/9nm14hmgznt8",
+      "country_ranks": {
+        "gb": {
+          "free": 939
+        },
+        "de": {
+          "free": 686
+        },
+        "fr": {
+          "free": 429
+        }
+      },
+      "name": "ODS and ODP Viewer: Open ODS and ODP Files",
+      "publisher": "LeDuc Systems LLC",
+      "category": "Productivity",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NM14HMGZNT8?market=GB&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9NHBS49GBNBT",
+      "store_url": "https://www.microsoft.com/de-de/p/mixpad-musikstudio-software/9nhbs49gbnbt",
+      "country_ranks": {
+        "de": {
+          "free": 429
+        }
+      },
+      "name": "MixPad Musikstudio-Software",
+      "publisher": "NCH Software",
+      "category": "Music",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NHBS49GBNBT?market=DE&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "app_store_id": "6452016140",
+      "name": "Picview - Image Viewer",
+      "publisher": "禹友 孔",
+      "category": "Graphics & Design",
+      "store_url": "https://apps.apple.com/lt/app/picview-image-viewer/id6452016140",
+      "country_ranks": {
+        "lt": {
+          "free": 84
+        }
+      },
+      "supported_os": [
+        "macOS"
+      ],
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=6452016140&country=lt",
+      "source_type": "macos",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9MTZ73P8WPHP",
+      "store_url": "https://www.microsoft.com/en-us/p/flowers-in-the-snow/9mtz73p8wphp",
+      "country_ranks": {
+        "us": {
+          "free": 430
+        },
+        "de": {
+          "free": 990
+        }
+      },
+      "name": "Flowers in the Snow",
+      "publisher": "Microsoft Corporation",
+      "category": "Personalization",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9MTZ73P8WPHP?market=US&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9N252NJJQB65",
+      "store_url": "https://www.microsoft.com/de-de/p/onionmedia-videodownloader-und-konverter/9n252njjqb65",
+      "country_ranks": {
+        "de": {
+          "free": 430
+        }
+      },
+      "name": "OnionMedia - Video Downloader and Converter",
+      "publisher": "Onionware",
+      "category": "Utilities & tools",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9N252NJJQB65?market=DE&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "app_store_id": "1220730126",
+      "name": "iDownloader - Fast and Elegant File Downloader",
+      "publisher": "Abhishek Pandey",
+      "category": "Utilities",
+      "store_url": "https://apps.apple.com/gr/app/idownloader-fast-and-elegant-file-downloader/id1220730126",
+      "country_ranks": {
+        "gr": {
+          "free": 92
+        },
+        "mt": {
+          "free": 84
+        }
+      },
+      "supported_os": [
+        "macOS"
+      ],
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=1220730126&country=gr",
+      "source_type": "macos",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9N9KBWP6HVQQ",
+      "store_url": "https://www.microsoft.com/en-us/p/movie-maker-video-editor-pro/9n9kbwp6hvqq",
+      "country_ranks": {
+        "us": {
+          "free": 570
+        },
+        "gb": {
+          "free": 431
+        },
+        "de": {
+          "free": 506
+        },
+        "fr": {
+          "free": 622
+        }
+      },
+      "name": "Movie Maker - Video Editor PRO",
+      "publisher": "AI Photo Editor Lab",
+      "category": "Photo & video",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9N9KBWP6HVQQ?market=US&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "store_id": "9P2QMBVQRCFN",
+      "store_url": "https://www.microsoft.com/en-us/p/youtorrent/9p2qmbvqrcfn",
+      "country_ranks": {
+        "us": {
+          "free": 616
+        },
+        "gb": {
+          "free": 432
+        },
+        "fr": {
+          "free": 591
+        }
+      },
+      "name": "youTorrent",
+      "publisher": "Bit Expert",
+      "category": "Utilities & tools",
+      "product_kind": "Application",
+      "supported_os": [
+        "Windows"
+      ],
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9P2QMBVQRCFN?market=US&languages=en-US",
+      "source_type": "windows",
+      "source_as_of_utc": "2026-12-06T13:37:22Z"
+    },
+    {
+      "app_store_id": "6477835262",
+      "name": "GoPro Webcam",
+      "publisher": "GoPro, Inc.",
+      "category": "Photo & Video",
+      "store_url": "https://apps.apple.com/bg/app/gopro-webcam/id6477835262",
+      "country_ranks": {
+        "bg": {
+          "free": 85
+        }
+      },
+      "supported_os": [
+        "macOS"
+      ],
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=6477835262&country=bg",
+      "source_type": "macos",
       "source_as_of_utc": "2026-12-06T13:37:22Z"
     }
   ]

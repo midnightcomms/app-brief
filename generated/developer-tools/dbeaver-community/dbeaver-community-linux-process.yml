@@ -1,0 +1,21 @@
+title: DBeaver Community Linux Process Presence
+id: 9fd135a9-cfff-5f9d-afc6-a1cbe05b13da
+description: Finds Linux processes associated with DBeaver Community; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://raw.githubusercontent.com/flathub/io.dbeaver.DBeaverCommunity/master/run.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /dbeaver
+  condition: selection

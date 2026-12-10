@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Azure%20VPN%20Client
+  scope_note: NVD exact Azure VPN Client and Microsoft Azure VPN Client CPE searches returned zero records on 2026-12-10. Gateway and unrelated Azure products are excluded.
+cves: []
+checked_utc: '2026-12-10T13:36:35Z'
+window_start_utc: '2026-06-10'

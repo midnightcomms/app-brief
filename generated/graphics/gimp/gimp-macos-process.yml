@@ -4,7 +4,7 @@ description: Finds macOS processes associated with GNU Image Manipulation Progra
   corroborate with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-10'
 references:
 - https://developer.gimp.org/core/debug/debugging-tips/
 falsepositives:

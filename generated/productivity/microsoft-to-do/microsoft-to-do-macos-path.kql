@@ -1,0 +1,7 @@
+// Application: Microsoft To Do
+// Category: productivity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Microsoft To Do") and (FolderPath startswith "/Applications/Microsoft To Do.app/Contents/MacOS/Microsoft To Do")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

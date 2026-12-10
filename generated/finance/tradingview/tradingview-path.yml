@@ -1,0 +1,24 @@
+title: TradingView Application Path Presence
+id: 6dd4e924-e0ba-5e5d-965e-78cf2fe07fc2
+description: Finds TradingView process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/tradesdontlie/tradingview-mcp/issues/42
+- https://www.tradingview.com/about/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \TradingView.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\TradingView.Desktop_
+  condition: selection_name and selection_path

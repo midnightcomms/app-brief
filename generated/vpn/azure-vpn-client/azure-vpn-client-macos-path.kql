@@ -1,0 +1,7 @@
+// Application: Azure VPN Client
+// Category: vpn
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("MacTunnelExtension") and (FolderPath startswith "/Applications/Azure VPN Client.app/Contents/PlugIns/MacTunnelExtension.appex/Contents/MacOS/MacTunnelExtension" or FolderPath startswith "/Applications/Azure VPN Client.app")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

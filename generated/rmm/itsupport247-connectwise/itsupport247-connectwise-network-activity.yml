@@ -1,0 +1,28 @@
+title: ITSupport247 (Continuum / ConnectWise) Process Network Activity
+id: 68c80102-f7a2-5501-b724-74ba0da96b18
+description: Finds network connections by Windows processes associated with ITSupport247
+  (Continuum / ConnectWise); review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.connectwise.com/globalassets/media/documents/legal/connectwise-master-agreement-software--saas-and-education-and-services-addendum--7-23-21-clean.pdf#page=1
+- https://www.file.net/process/saazserverplus.exe.html
+- https://www.herdprotect.com/saazapsc.exe-48e02dc384abc395dd2042537aae9f7db82077cf.aspx
+- https://www.netify.ai/resources/hostnames/agent.service.itsupport247.net
+- https://www.processchecker.com/file/SAAZRemoteSupport.exe.html
+- https://www.systemsupport.com/files/2022/10/Connectwise_End_User_Directions-edited.pdf#page=1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \SAAZapsc.exe
+    - \SAAZServerPlus.exe
+    - \SAAZRemoteSupport.exe
+  condition: selection

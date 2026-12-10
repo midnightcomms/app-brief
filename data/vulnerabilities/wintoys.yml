@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Wintoys
+  scope_note: NVD exact product and developer-name searches returned no CPE for the Wintoys Microsoft Store MSIX package.
+cves: []
+checked_utc: '2026-12-10T13:24:05Z'
+window_start_utc: '2026-06-10'

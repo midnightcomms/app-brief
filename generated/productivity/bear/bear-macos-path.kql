@@ -1,0 +1,7 @@
+// Application: Bear
+// Category: productivity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Bear") and (FolderPath startswith "/Applications/Bear.app/Contents/MacOS/Bear")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

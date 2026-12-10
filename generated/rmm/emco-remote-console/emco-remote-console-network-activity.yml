@@ -1,0 +1,22 @@
+title: EMCO Remote Console Process Network Activity
+id: 63f4d691-4f94-5471-a85a-4c9397ff1111
+description: Finds network connections by Windows processes associated with EMCO Remote
+  Console; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://emcosoftware.com/about-us
+- https://www.advanceduninstaller.com/EMCO-Remote-Console-1_1-0a5ac1193f5fb40c1bff40558b981178-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \RemoteConsole.exe
+  condition: selection

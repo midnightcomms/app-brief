@@ -1,0 +1,10 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=WordPal
+  scope_note: >-
+    Exact WordPal CPE and CVE keyword searches returned no records on
+    2026-12-10. No findings were inferred from unrelated WordPal products.
+cves: []
+checked_utc: '2026-12-10T13:43:03Z'
+window_start_utc: '2026-06-10'

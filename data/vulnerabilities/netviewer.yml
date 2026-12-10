@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Netviewer
+  scope_note: No exact NVD CPE for the historical Netviewer remote-support suite was returned; SAP NetWeaver and unrelated NetViewer products are separate.
+cves: []
+checked_utc: '2026-12-10T13:21:39Z'
+window_start_utc: '2026-06-10'

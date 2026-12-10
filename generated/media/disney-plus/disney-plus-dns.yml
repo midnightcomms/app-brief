@@ -1,0 +1,21 @@
+title: Disney+ DNS Presence
+id: 24fbadd5-f4c5-5f1b-863a-48068d51ff2f
+description: Finds DNS lookups for documented Disney+ destinations; corroborate with
+  browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://help.disneyplus.com/article/disneyplus-introduction?redirect=false
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - www.disneyplus.com
+  condition: selection_exact

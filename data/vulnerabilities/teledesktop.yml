@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=PotomacSoft%20TeleDesktop
+  scope_note: No exact TeleDesktop host/client CPE was verified.
+cves: []
+checked_utc: '2026-12-10T13:09:02Z'
+window_start_utc: '2026-06-10'

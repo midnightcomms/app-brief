@@ -1,0 +1,9 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:gnome:gnome-maps:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=GNOME%20Maps
+  scope_note: Historical NVD CVE uses this CPE family, although current exact-name dictionary search returned no enumerated entries; verify version mapping.
+cves: []
+checked_utc: '2026-12-10T13:57:00Z'
+window_start_utc: '2026-06-10'

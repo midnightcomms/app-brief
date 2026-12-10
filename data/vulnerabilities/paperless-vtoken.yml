@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=paperLESS%20vTOKEN
+  scope_note: >-
+    The NVD CPE API returned zero candidates for "paperLESS vTOKEN" on 2026-12-10.
+    The NVD CVE keyword search also returned zero results. certSIGN trust
+    services are separate scope; this is not proof of no vulnerabilities.
+cves: []
+checked_utc: '2026-12-10T13:09:07Z'
+window_start_utc: '2026-06-10'

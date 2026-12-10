@@ -1,0 +1,27 @@
+title: Camo Studio Application Process Presence
+id: 27b764f3-a5ab-5690-a248-0fc29a82ab16
+description: Finds Windows processes associated with Camo Studio for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://addremoveprograms.com/application/camostudio/
+- https://addremoveprograms.com/files/app/camostudio/
+- https://www.bleepingcomputer.com/forums/t/808124/something-running-at-start/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \CamoStudio.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\ReincubateLtd.CamoStudio_
+    - C:\Program Files (x86)\Camo Studio\
+  condition: selection_name and selection_path

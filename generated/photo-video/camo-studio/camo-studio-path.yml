@@ -1,0 +1,26 @@
+title: Camo Studio Application Path Presence
+id: af73164c-9959-5ced-aec9-87ae81ed57c2
+description: Finds Camo Studio process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://addremoveprograms.com/application/camostudio/
+- https://addremoveprograms.com/files/app/camostudio/
+- https://www.bleepingcomputer.com/forums/t/808124/something-running-at-start/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \CamoStudio.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\ReincubateLtd.CamoStudio_
+    - C:\Program Files (x86)\Camo Studio\
+  condition: selection_name and selection_path

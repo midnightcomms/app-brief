@@ -1,0 +1,21 @@
+title: iWallpaper - Live Wallpaper macOS Process Presence
+id: 62865beb-8c6c-5bf4-8823-2f1e0ddc9a2e
+description: Finds macOS processes associated with iWallpaper - Live Wallpaper; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://mole.fit/tested-apps/iwallpaper
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /iwallpaperhelper
+  condition: selection

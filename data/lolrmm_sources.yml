@@ -4,8 +4,8 @@ source_license: https://github.com/magicsword-io/LOLRMM/blob/main/LICENSE
 source_sha256: 499e61523e25c2f141a435f5e2d7f66333fe0adc143651522f9ec15579dc59ea
 reviewed_utc: '2026-12-08T22:18:28Z'
 source_rmm_record_count: 262
-source_excluded_record_count: 35
-source_admitted_record_count: 26
+source_excluded_record_count: 43
+source_admitted_record_count: 18
 source_unreviewed_record_count: 0
 records:
 - name: GoTo Opener
@@ -117,7 +117,7 @@ records:
   source_last_modified: '2025-11-13'
 - name: Pocket Cloud (Wyse)
   product_slug: pocket-cloud-wyse
-  brief_slug: null
+  brief_slug: wyse-pocketcloud
   source_urls:
   - https://lolrmm.io/tools/pocket-cloud-wyse/
   website: null
@@ -731,7 +731,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: Netviewer
   product_slug: netviewer
-  brief_slug: null
+  brief_slug: netviewer
   source_urls:
   - https://lolrmm.io/tools/netviewer/
   website: null
@@ -764,7 +764,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Parallels Access
   product_slug: parallels-access
-  brief_slug: null
+  brief_slug: parallels-access
   source_urls:
   - https://lolrmm.io/tools/parallels-access/
   website: https://www.parallels.com/
@@ -905,7 +905,7 @@ records:
   source_last_modified: '2025-12-14'
 - name: SkyFex
   product_slug: skyfex
-  brief_slug: null
+  brief_slug: skyfex
   source_urls:
   - https://lolrmm.io/tools/skyfex/
   website: https://deskroll.com/
@@ -994,7 +994,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Neturo
   product_slug: neturo
-  brief_slug: null
+  brief_slug: neturo
   source_urls:
   - https://lolrmm.io/tools/neturo/
   website: null
@@ -1027,7 +1027,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: ITSupport247 (ConnectWise)
   product_slug: itsupport247-connectwise
-  brief_slug: null
+  brief_slug: itsupport247-connectwise
   source_urls:
   - https://lolrmm.io/tools/itsupport247-connectwise/
   website: https://control.itsupport247.net/
@@ -1074,7 +1074,7 @@ records:
   source_last_modified: '2026-09-28'
 - name: CrossLoop
   product_slug: crossloop
-  brief_slug: null
+  brief_slug: crossloop
   source_urls:
   - https://lolrmm.io/tools/crossloop/
   website: https://web.archive.org/web/20140117041805/http://www.crossloop.com/
@@ -1144,7 +1144,7 @@ records:
   source_last_modified: '2026-09-28'
 - name: MyIVO
   product_slug: myivo
-  brief_slug: null
+  brief_slug: myivo
   source_urls:
   - https://lolrmm.io/tools/myivo/
   website: null
@@ -1161,7 +1161,7 @@ records:
   source_last_modified: '2026-06-15'
 - name: EMCO Remote Console
   product_slug: emco-remote-console
-  brief_slug: null
+  brief_slug: emco-remote-console
   source_urls:
   - https://lolrmm.io/tools/emco-remote-console/
   website: https://emcosoftware.com/
@@ -1559,7 +1559,7 @@ records:
   source_last_modified: '2026-10-26'
 - name: TeleDesktop
   product_slug: teledesktop
-  brief_slug: null
+  brief_slug: teledesktop
   source_urls:
   - https://lolrmm.io/tools/teledesktop/
   website: null
@@ -1643,7 +1643,7 @@ records:
   source_last_modified: '2024-08-02'
 - name: Echoware
   product_slug: echoware
-  brief_slug: null
+  brief_slug: echoware
   source_urls:
   - https://lolrmm.io/tools/echoware/
   website: null
@@ -1748,8 +1748,8 @@ records:
   source_os_claims: []
   source_last_modified: '2024-08-02'
 - name: NTR Remote
-  product_slug: ntr-remote
-  brief_slug: null
+  product_slug: ntrsupport-pro
+  brief_slug: ntrsupport-pro
   source_urls:
   - https://lolrmm.io/tools/ntr-remote/
   website: null
@@ -1812,7 +1812,7 @@ records:
   source_last_modified: '2026-09-28'
 - name: Mikogo
   product_slug: mikogo
-  brief_slug: null
+  brief_slug: mikogo
   source_urls:
   - https://lolrmm.io/tools/mikogo/
   website: null
@@ -2004,7 +2004,7 @@ records:
   source_last_modified: '2024-08-03'
 - name: Pilixo
   product_slug: pilixo
-  brief_slug: null
+  brief_slug: pilixo
   source_urls:
   - https://lolrmm.io/tools/pilixo/
   website: null

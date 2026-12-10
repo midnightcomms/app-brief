@@ -1,0 +1,357 @@
+version: 1
+exclusions:
+- source_type: windows
+  source_id: 9NSWT3NTD9L1
+  name: Winter Holiday Glow
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/en-us/p/winter-holiday-glow/9nswt3ntd9l1
+  reason_code: non-application
+  reason: Microsoft's Winter Holiday Glow is a wallpaper-only Windows theme, with no application process to research.
+  evidence_urls:
+  - https://www.windowslatest.com/2017/12/16/microsoft-releases-new-winter-holiday-glow-wallpapers-windows-10/
+  - https://www.microsoft.com/en-us/p/winter-holiday-glow/9nswt3ntd9l1
+  reviewed_utc: '2026-12-10T13:08:05Z'
+- source_type: windows
+  source_id: 9MX1JCND7WKM
+  name: 'HP-Smart Printer: Add Printer'
+  publisher: Dorado Impex
+  store_url: https://www.microsoft.com/en-gb/p/hp-smart-printer-add-printer/9mx1jcnd7wkm
+  reason_code: misleading-publisher
+  reason: This HP-branded listing names Dorado Impex as publisher; HP identifies its official printer app under a different Store ID. Do not conflate the two.
+  evidence_urls:
+  - https://displaycatalog.mp.microsoft.com/v7.0/products/9MX1JCND7WKM?market=GB&languages=en-US
+  - https://h30434.www3.hp.com/t5/Printer-Wireless-Networking-Internet/can-t-download-hp-smart-app-to-laptop/td-p/8043948
+  - https://www.hp.com/us-en/hp-app/overview.html
+  reviewed_utc: '2026-12-10T13:08:05Z'
+- source_type: windows
+  source_id: 9MZS9LDFJ2ZL
+  name: Ski Paradise
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/bg-bg/p/ski-paradise/9mzs9ldfj2zl
+  reason_code: non-application
+  reason: Microsoft distributes Ski Paradise as a Windows wallpaper theme, not a product with an application process.
+  evidence_urls:
+  - https://mspoweruser.com/microsoft-release-three-new-seasonal-wallpaper-packs-for-windows-10/
+  - https://www.microsoft.com/bg-bg/p/ski-paradise/9mzs9ldfj2zl
+  reviewed_utc: '2026-12-10T13:08:05Z'
+- source_type: windows
+  source_id: 9P5TNM4TNGFV
+  name: Warm Winter Nights
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/bg-bg/p/warm-winter-nights/9p5tnm4tngfv
+  reason_code: non-application
+  reason: Microsoft distributes Warm Winter Nights as an 18-image Windows theme, not a product with an application process.
+  evidence_urls:
+  - https://mspoweruser.com/microsoft-release-new-diwali-and-winter-themes-for-windows-10/
+  - https://www.microsoft.com/bg-bg/p/warm-winter-nights/9p5tnm4tngfv
+  reviewed_utc: '2026-12-10T13:08:05Z'
+- source_type: windows
+  source_id: 9P8SWK1JMFB4
+  name: World National Parks
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/hr-hr/p/world-national-parks/9p8swk1jmfb4
+  reason_code: non-application
+  reason: Microsoft identifies World National Parks as a collection of wallpaper and accent-color theme assets, not an application.
+  evidence_urls:
+  - https://blogs.windows.com/windowsexperience/2025/12/11/your-pc-your-personality-new-themes-in-store-for-you/
+  - https://www.microsoft.com/hr-hr/p/world-national-parks/9p8swk1jmfb4
+  reviewed_utc: '2026-12-10T13:08:05Z'
+- source_type: windows
+  source_id: 9PMTSN7BVFS3
+  name: Nyan Cat Official Theme
+  publisher: Nyan Cat
+  store_url: https://www.microsoft.com/de-at/p/nyan-cat-official-theme/9pmtsn7bvfs3
+  reason_code: non-application
+  reason: The exact Store listing is a Windows theme with wallpaper and personalization assets, not a standalone application process.
+  evidence_urls:
+  - https://www.microsoft.com/de-at/p/nyan-cat-official-theme/9pmtsn7bvfs3
+  - https://www.wincore.ru/system-design/8579-nyan-cat-official-theme-oboi-ot-sozdateley-mema.html
+  reviewed_utc: '2026-12-10T13:09:07Z'
+- source_type: windows
+  source_id: 9NC3260BPBJ0
+  name: Forza Horizon 6 Official Theme
+  publisher: Microsoft Studios
+  store_url: https://www.microsoft.com/nl-be/p/forza-horizon-6-official-theme/9nc3260bpbj0
+  reason_code: non-application
+  reason: The exact Store listing is a wallpaper theme for the Forza franchise, not the game or a standalone application process.
+  evidence_urls:
+  - https://www.microsoft.com/nl-be/p/forza-horizon-6-official-theme/9nc3260bpbj0
+  - https://www.microsoft.com/en-na/store/top-free/apps/pc?category=Personalization%5CThemes
+  reviewed_utc: '2026-12-10T13:09:07Z'
+- source_type: windows
+  source_id: 9PHQ7885T3S9
+  name: Mountain Dwellings
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/bg-bg/p/mountain-dwellings/9phq7885t3s9
+  reason_code: non-application
+  reason: Microsoft's Mountain Dwellings is a wallpaper theme pack, not a standalone application with an endpoint process.
+  evidence_urls:
+  - https://blogs.windows.com/windowsexperience/2025/12/11/your-pc-your-personality-new-themes-in-store-for-you/
+  - https://apps.microsoft.com/detail/9phq7885t3s9
+  reviewed_utc: '2026-12-10T13:28:03Z'
+- source_type: windows
+  source_id: 9N0GXK81FHD5
+  name: 'Call of Duty: Modern Warfare 4 Official Theme'
+  publisher: Activision Publishing Inc.
+  store_url: https://www.microsoft.com/en-us/p/call-of-duty-modern-warfare-4-official-theme/9n0gxk81fhd5
+  reason_code: non-application
+  reason: Wallpaper/personalization theme, not an executable application; exact Microsoft Store item is wallpaper assets,
+    not a standalone desktop application.
+  evidence_urls:
+  - https://www.microsoft.com/en-us/p/call-of-duty-modern-warfare-4-official-theme/9n0gxk81fhd5
+  - https://www.microsoft.com/en-us/store/top-free/apps/pc%26category%3Dstrategy?category=Personalization
+  reviewed_utc: '2026-12-10T13:39:20Z'
+- source_type: windows
+  source_id: 9NHQ6H339XRV
+  name: Minecraft Dungeons II Official Theme
+  publisher: Microsoft Studios
+  store_url: https://www.microsoft.com/en-us/p/minecraft-dungeons-ii-official-theme/9nhq6h339xrv
+  reason_code: non-application
+  reason: Wallpaper/personalization theme, not an executable application; exact Microsoft Store item is wallpaper assets,
+    not a standalone desktop application.
+  evidence_urls:
+  - https://www.microsoft.com/en-us/p/minecraft-dungeons-ii-official-theme/9nhq6h339xrv
+  - https://www.microsoft.com/en-gb/store/top-free/apps/pc%26?category=Personalization
+  reviewed_utc: '2026-12-10T13:39:20Z'
+- source_type: windows
+  source_id: 9P483R5WCP4Q
+  name: Pusheen Barista Official Theme
+  publisher: Pusheen Corp
+  store_url: https://www.microsoft.com/en-us/p/pusheen-barista-official-theme/9p483r5wcp4q
+  reason_code: non-application
+  reason: Microsoft catalog says the exact product contains four high-resolution wallpapers, with no standalone executable
+    application.
+  evidence_urls:
+  - https://displaycatalog.mp.microsoft.com/v7.0/products/9P483R5WCP4Q?market=US&languages=en-US
+  - https://www.microsoft.com/en-us/p/pusheen-barista-official-theme/9p483r5wcp4q
+  reviewed_utc: '2026-12-10T13:38:00Z'
+- source_type: windows
+  source_id: 9PC7QF6RFZ1D
+  name: McLaren Senna Track Day
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/en-us/p/mclaren-senna-track-day/9pc7qf6rfz1d
+  reason_code: non-application
+  reason: Microsoft catalog calls the exact product a ten-image Windows theme for desktop wallpaper only.
+  evidence_urls:
+  - https://displaycatalog.mp.microsoft.com/v7.0/products/9PC7QF6RFZ1D?market=US&languages=en-US
+  - https://www.microsoft.com/en-us/p/mclaren-senna-track-day/9pc7qf6rfz1d
+  reviewed_utc: '2026-12-10T13:38:00Z'
+- source_type: windows
+  source_id: 9NG5S6HW7PJ1
+  name: Night Skies
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/en-us/p/night-skies/9ng5s6hw7pj1
+  reason_code: non-application
+  reason: Microsoft catalog calls the exact product 20 wallpaper images for Windows Themes, for desktop wallpaper only.
+  evidence_urls:
+  - https://displaycatalog.mp.microsoft.com/v7.0/products/9NG5S6HW7PJ1?market=US&languages=en-US
+  - https://www.microsoft.com/en-us/p/night-skies/9ng5s6hw7pj1
+  reviewed_utc: '2026-12-10T13:38:00Z'
+- source_type: windows
+  source_id: 9N80PTL2HDCC
+  name: Cosmic Beauty
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/en-us/p/cosmic-beauty/9n80ptl2hdcc
+  reason_code: non-application
+  reason: Microsoft product catalog identifies a 20-image desktop wallpaper theme (com.microsoft.windows.deskthemepack), not
+    an application process. Exclude from application queue and replace with a qualified desktop product.
+  evidence_urls:
+  - https://displaycatalog.mp.microsoft.com/v7.0/products/9N80PTL2HDCC?market=US&languages=en-US
+  reviewed_utc: '2026-12-10T13:40:31Z'
+- source_type: windows
+  source_id: 9N2FKXWQHDWD
+  name: Luminous Flow
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/en-us/p/luminous-flow/9n2fkxwqhdwd
+  reason_code: non-application
+  reason: Microsoft catalog identifies a 4-image desktop wallpaper theme with deskthemepack extension, not an executable application.
+    Exclude and replace.
+  evidence_urls:
+  - https://displaycatalog.mp.microsoft.com/v7.0/products/9N2FKXWQHDWD?market=US&languages=en-US
+  reviewed_utc: '2026-12-10T13:40:31Z'
+- source_type: windows
+  source_id: 9NH73TMXP81C
+  name: Stars at Night
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/en-us/p/stars-at-night/9nh73tmxp81c
+  reason_code: non-application
+  reason: Microsoft product catalog identifies this exact item as a nineteen-image night-sky theme for desktop wallpaper only,
+    with a Windows deskthemepack extension rather than a standalone application process.
+  evidence_urls:
+  - https://displaycatalog.mp.microsoft.com/v7.0/products/9NH73TMXP81C?market=US&languages=en-US
+  - https://www.microsoft.com/en-us/p/stars-at-night/9nh73tmxp81c
+  reviewed_utc: '2026-12-10T13:43:20Z'
+- source_type: windows
+  source_id: 9P13V2R39STS
+  name: Dogs in Winter
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/en-us/p/dogs-in-winter/9p13v2r39sts
+  reason_code: non-application
+  reason: Microsoft product catalog identifies this exact item as a fifteen-image dog wallpaper theme for desktop wallpaper
+    only, with a Windows deskthemepack extension rather than a standalone application process.
+  evidence_urls:
+  - https://displaycatalog.mp.microsoft.com/v7.0/products/9P13V2R39STS?market=US&languages=en-US
+  - https://www.microsoft.com/en-us/p/dogs-in-winter/9p13v2r39sts
+  reviewed_utc: '2026-12-10T13:43:20Z'
+- source_type: windows
+  source_id: 9NJPL2T9Z473
+  name: Asphalt Legends Official Theme
+  publisher: Gameloft SE
+  store_url: https://www.microsoft.com/en-us/p/asphalt-legends-official-theme/9njpl2t9z473
+  reason_code: non-application
+  reason: Exact Microsoft catalog classifies the product as HeadlessApp with AppExtension-com.microsoft.windows.deskthemepack;
+    description identifies car wallpapers, not an application executable.
+  evidence_urls:
+  - https://displaycatalog.mp.microsoft.com/v7.0/products/9NJPL2T9Z473?market=US&languages=en-US
+  reviewed_utc: '2026-12-10T13:48:21Z'
+- source_type: windows
+  source_id: 9P8Z7DT3N2GN
+  name: Japanese Islands
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/en-us/p/japanese-islands/9p8z7dt3n2gn
+  reason_code: non-application
+  reason: Exact Microsoft catalog calls this an 18-image Windows theme for desktop wallpaper only; HeadlessApp deskthemepack
+    extension.
+  evidence_urls:
+  - https://displaycatalog.mp.microsoft.com/v7.0/products/9P8Z7DT3N2GN?market=US&languages=en-US
+  reviewed_utc: '2026-12-10T13:48:21Z'
+- source_type: windows
+  source_id: 9PNH0ZZR7KTW
+  name: Sun and Sand
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/en-us/p/sun-and-sand/9pnh0zzr7ktw
+  reason_code: non-application
+  reason: Exact Microsoft catalog identifies 10-image wallpaper-only Windows theme, HeadlessApp with deskthemepack extension.
+  evidence_urls:
+  - https://displaycatalog.mp.microsoft.com/v7.0/products/9PNH0ZZR7KTW?market=US&languages=en-US
+  reviewed_utc: '2026-12-10T13:48:21Z'
+- source_type: windows
+  source_id: 9PG292SCN0CS
+  name: Near Side of the Moon
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/en-us/p/near-side-of-the-moon/9pg292scn0cs
+  reason_code: non-application
+  reason: Exact Microsoft catalog describes 16-image wallpaper-only moon theme; HeadlessApp deskthemepack extension, no application
+    executable.
+  evidence_urls:
+  - https://displaycatalog.mp.microsoft.com/v7.0/products/9PG292SCN0CS?market=US&languages=en-US
+  reviewed_utc: '2026-12-10T13:48:21Z'
+- source_type: windows
+  source_id: 9PPJ5WZD6V5T
+  name: Snow Sculptures
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/en-us/p/snow-sculptures/9ppj5wzd6v5t
+  reason_code: non-application
+  reason: Exact Microsoft catalog describes 14-image wallpaper-only Windows theme; HeadlessApp deskthemepack extension.
+  evidence_urls:
+  - https://displaycatalog.mp.microsoft.com/v7.0/products/9PPJ5WZD6V5T?market=US&languages=en-US
+  reviewed_utc: '2026-12-10T13:48:21Z'
+- source_type: windows
+  source_id: 9NHCL8JHFNBJ
+  name: Hitting the Road
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/en-us/p/hitting-the-road/9nhcl8jhfnbj
+  reason_code: non-application
+  reason: Microsoft catalog describes an 18-image Windows theme for desktop wallpaper only.
+  evidence_urls:
+  - https://displaycatalog.mp.microsoft.com/v7.0/products/9NHCL8JHFNBJ?market=US&languages=en-US
+  - https://www.microsoft.com/en-us/p/hitting-the-road/9nhcl8jhfnbj
+  reviewed_utc: '2026-12-10T13:45:17Z'
+- source_type: windows
+  source_id: 9P28DLKPHL3X
+  name: A Moment of Hygge
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/en-us/p/a-moment-of-hygge/9p28dlkphl3x
+  reason_code: non-application
+  reason: Microsoft catalog describes a 16-image premium Windows theme for desktop wallpaper only.
+  evidence_urls:
+  - https://displaycatalog.mp.microsoft.com/v7.0/products/9P28DLKPHL3X?market=US&languages=en-US
+  - https://www.microsoft.com/en-us/p/a-moment-of-hygge/9p28dlkphl3x
+  reviewed_utc: '2026-12-10T13:45:17Z'
+- source_type: windows
+  source_id: 9N6H5DBTC7TT
+  name: Pusheen Gamer Official Theme
+  publisher: Pusheen Corp
+  store_url: https://www.microsoft.com/en-us/p/pusheen-gamer-official-theme/9n6h5dbtc7tt
+  reason_code: non-application
+  reason: Microsoft catalog describes four Pusheen gaming wallpapers; it is a theme asset, not a standalone application.
+  evidence_urls:
+  - https://displaycatalog.mp.microsoft.com/v7.0/products/9N6H5DBTC7TT?market=US&languages=en-US
+  - https://www.microsoft.com/en-us/p/pusheen-gamer-official-theme/9n6h5dbtc7tt
+  reviewed_utc: '2026-12-10T13:45:17Z'
+- source_type: windows
+  source_id: 9MV4HWLT8MHT
+  name: Pusheen Office Official Theme
+  publisher: Pusheen Corp
+  store_url: https://www.microsoft.com/en-us/p/pusheen-office-official-theme/9mv4hwlt8mht
+  reason_code: non-application
+  reason: Microsoft catalog describes four Pusheen office wallpapers; it is a theme asset, not a standalone application.
+  evidence_urls:
+  - https://displaycatalog.mp.microsoft.com/v7.0/products/9MV4HWLT8MHT?market=US&languages=en-US
+  - https://www.microsoft.com/en-us/p/pusheen-office-official-theme/9mv4hwlt8mht
+  reviewed_utc: '2026-12-10T13:45:17Z'
+- source_type: windows
+  source_id: 9PG64JNLP8CB
+  name: Forest for the Trees
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/en-us/p/forest-for-the-trees/9pg64jnlp8cb
+  reason_code: non-application
+  reason: Microsoft Store item Forest for the Trees is a Windows wallpaper/theme collection,
+    not an independently executable application.
+  evidence_urls:
+  - https://apps.microsoft.com/detail/9pg64jnlp8cb
+  - https://pureinfotech.com/forest-trees-theme-windows-download/
+  - https://www.microsoft.com/en-us/store/most-popular/apps/pc-?category=Personalization
+  reviewed_utc: '2026-12-10T14:01:49Z'
+- source_type: windows
+  source_id: 9NCXPZF453M6
+  name: SpongeBob SquarePants Theme
+  publisher: CBS Interactive Inc.
+  store_url: https://www.microsoft.com/en-us/p/spongebob-squarepants-theme/9ncxpzf453m6
+  reason_code: non-application
+  reason: Exact Store item SpongeBob SquarePants Theme is a four-wallpaper theme pack,
+    not an independently executable application.
+  evidence_urls:
+  - https://apps.microsoft.com/detail/9ncxpzf453m6
+  - https://www.crxsoso.com/store/detail/9ncxpzf453m6
+  reviewed_utc: '2026-12-10T14:01:49Z'
+- source_type: windows
+  source_id: 9NWVHV0P5RZX
+  name: Rain in the City
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/en-us/p/rain-in-the-city/9nwvhv0p5rzx
+  reason_code: non-application
+  reason: Exact Microsoft catalog classifies this as a 17-image Windows theme whose
+    images are for desktop wallpaper only, not standalone software.
+  evidence_urls:
+  - https://displaycatalog.mp.microsoft.com/v7.0/products/9NWVHV0P5RZX?market=US&languages=en-US
+  - https://www.microsoft.com/en-us/p/rain-in-the-city/9nwvhv0p5rzx
+  reviewed_utc: '2026-12-10T13:56:00Z'
+- source_type: windows
+  source_id: 9P0B8XHN7W9V
+  name: 'Gears of War: E-Day Official Theme'
+  publisher: Microsoft Studios
+  store_url: https://www.microsoft.com/en-us/p/gears-of-war-e-day-official-theme/9p0b8xhn7w9v
+  reason_code: non-application
+  reason: 'Exact Microsoft Store record is Gears of War: E-Day Official Theme in Personalization;
+    the named product is a theme/wallpaper pack, not the Gears of War game or an independently
+    executable application.'
+  evidence_urls:
+  - https://apps.microsoft.com/detail/9p0b8xhn7w9v
+  - https://www.microsoft.com/en-tv/store/top-free/apps/pc?category=Personalization&s=store
+  - https://microsoft-studios-gears-of-war-e-day-official-theme.updatestar.com/
+  reviewed_utc: '2026-12-10T14:09:04Z'
+- source_type: windows
+  source_id: 9N6KKQNW55HK
+  name: US National Parks
+  publisher: Microsoft Corporation
+  store_url: https://www.microsoft.com/en-us/p/us-national-parks/9n6kkqnw55hk
+  reason_code: non-application
+  reason: The exact US National Parks product is described as a 15-image Windows 10
+    desktop theme whose images are desktop wallpaper only; it is not an independently
+    executable application.
+  evidence_urls:
+  - https://apps.microsoft.com/detail/9n6kkqnw55hk
+  - https://appagg.com/windows/personalization/us-national-parks-31365066.html?hl=en
+  - https://www.microsoft.com/en-us/store/top-free/apps/pc?category=Personalization
+  reviewed_utc: '2026-12-10T14:09:04Z'

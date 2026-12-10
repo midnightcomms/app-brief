@@ -1,0 +1,23 @@
+title: Xournal++ Linux Process Presence
+id: 5d78b9c5-8790-5c5d-a374-9280450fafd5
+description: Finds Linux processes associated with Xournal++; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://raw.githubusercontent.com/flathub/com.github.xournalpp.xournalpp/master/com.github.xournalpp.xournalpp.yaml
+- https://raw.githubusercontent.com/xournalpp/xournalpp/v1.3.8/src/CMakeLists.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /xournalpp-wrapper
+    - /xournalpp
+  condition: selection

@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft%20To%20Do
+  scope_note: Exact Mac App Store Microsoft To Do client CPE not established; Office 365 and third-party importer CVEs excluded.
+cves: []
+checked_utc: '2026-12-10T13:57:00Z'
+window_start_utc: '2026-06-10'

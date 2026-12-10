@@ -1,0 +1,26 @@
+title: Scanner - Quick and Easy Document Scanning Process Network Activity
+id: 52855992-3b09-52ca-9a16-077d4956909d
+description: Finds network connections by Windows processes associated with Scanner
+  - Quick and Easy Document Scanning; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/simon-knuth/scanner/blob/main/Scanner.Package/Package.appxmanifest
+- https://www.bleepingcomputer.com/forums/t/808416/please-assist-i-believe-i-have-some-sort-of-malwaretrojanvirus-on-pc/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Scanner.exe
+    - \ImageToPDF.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\9390SimonKnuth.ScannerforWindows10_
+  condition: selection_name and selection_path

@@ -22,14 +22,6 @@ admissions:
     evidence, but no current first-party supported package was confirmed.
   reviewed_utc: '2026-12-08T22:07:11Z'
   evidence_party: third-party
-- source_url: https://lolrmm.io/tools/gatherplace-desktop-sharing/
-  name: GatherPlace-desktop sharing
-  evidence_url: https://www.pottersschool.org/h?id=507073
-  scope: GatherPlace desktop sharing and GP4/GP5 are corroborated by a customer support
-    site, but current first-party distribution and an installed executable path are
-    unverified.
-  reviewed_utc: '2026-12-08T22:07:11Z'
-  evidence_party: third-party
 - source_url: https://lolrmm.io/tools/helpbeam/
   name: HelpBeam
   evidence_url: https://web.archive.org/web/20141223111635/http://www.helpbeam.com/
@@ -53,20 +45,6 @@ admissions:
     first-party distribution and distinct installed endpoint package were not verified.
   reviewed_utc: '2026-12-08T22:07:37Z'
   evidence_party: third-party
-- source_url: https://lolrmm.io/tools/mionet-also-known-as-wd-anywhere-access/
-  name: MioNet (Also known as WD Anywhere Access)
-  evidence_url: https://www.manualowl.com/m/Western%20Digital/WD5000H032/Manual/132134?page=4
-  scope: Historical WD Anywhere Access/MioNet client appears in WD-era manuals, but
-    the service is discontinued and no current supported endpoint package is available.
-  reviewed_utc: '2026-12-08T22:07:37Z'
-  evidence_party: third-party
-- source_url: https://lolrmm.io/tools/mionet-wd-anywhere-access/
-  name: MioNet (WD Anywhere Access)
-  evidence_url: https://www.manualowl.com/m/Western%20Digital/WD5000H032/Manual/132134?page=4
-  scope: Historical WD Anywhere Access/MioNet client appears in WD-era manuals, but
-    the service is discontinued and no current supported endpoint package is available.
-  reviewed_utc: '2026-12-08T22:07:37Z'
-  evidence_party: third-party
 - source_url: https://lolrmm.io/tools/mygreenpc/
   name: MyGreenPC
   evidence_url: https://www.megaleecher.net/Free-Windows-Remote-Desktop-Utility-With-Remote-Power-On-Feature.htm
@@ -88,13 +66,6 @@ admissions:
   evidence_url: https://www.processchecker.com/file/ntrNTService.exe.html
   scope: Historical LG U+ Neturo Windows service is recorded by a process catalog,
     but current vendor distribution and supported package scope were not established.
-  reviewed_utc: '2026-12-08T22:07:37Z'
-  evidence_party: third-party
-- source_url: https://lolrmm.io/tools/netviewer-gotomeet/
-  name: Netviewer (GoToMeet)
-  evidence_url: https://www.sec.gov/Archives/edgar/data/877890/000087789013000016/ctxs12-31x201210xk.htm
-  scope: Historical Netviewer product and GoToMeeting lineage require separation;
-    current endpoint package and exact process scope not verified.
   reviewed_utc: '2026-12-08T22:07:37Z'
   evidence_party: third-party
 - source_url: https://lolrmm.io/tools/netviewer/
@@ -142,22 +113,6 @@ admissions:
     macOS, or Linux endpoint package and support lifecycle were not established.
   reviewed_utc: '2026-12-08T22:07:37Z'
   evidence_party: third-party
-- source_url: https://lolrmm.io/tools/pocket-controller-soti-xsight/
-  name: Pocket Controller (Soti Xsight)
-  evidence_url: https://soti.net/products/soti-pocket-controller/
-  scope: Remove alias to historical pocket-controller. SOTI XSight is a legitimate
-    successor with separate identity; retain an in-progress XSight record pending
-    its own endpoint evidence.
-  reviewed_utc: '2026-12-08T22:03:52Z'
-  evidence_party: first-party
-- source_url: https://lolrmm.io/tools/remobo/
-  name: Remobo
-  evidence_url: https://www.softpedia.com/get/Network-Tools/Misc-Networking-Tools/Remobo.shtml
-  scope: Real AWIT Systems Instant Private Network product, last independently reviewed
-    Windows distribution in 2013. Current vendor distribution, supported OS versions,
-    and endpoint process identity are not established.
-  reviewed_utc: '2026-12-08T22:07:37Z'
-  evidence_party: third-party
 - source_url: https://lolrmm.io/tools/remotepass/
   name: RemotePass
   evidence_url: https://www.getthe.be/images/GERTSMETS_PORTFOLIO_LR.pdf
@@ -174,27 +129,11 @@ admissions:
     not an exact alias.
   reviewed_utc: '2026-12-08T22:07:37Z'
   evidence_party: first-party
-- source_url: https://lolrmm.io/tools/sophos-remote-management-system/
-  name: Sophos-Remote Management System
-  evidence_url: https://support.sophos.com/support/s/article/KBA-000002911?language=en_US
-  scope: Historical component of Sophos Enterprise Console, retired July 2023. Old
-    SEC processes are documented, but this is not a current standalone Sophos RMM
-    product and should not be merged with Sophos Central.
-  reviewed_utc: '2026-12-08T22:07:37Z'
-  evidence_party: first-party
 - source_url: https://lolrmm.io/tools/teledesktop/
   name: TeleDesktop
   evidence_url: https://processchecker.com/file/pstlaunch.exe.html
   scope: Historic TeleDesktop Windows client/host identity and PotomacSoft path appear
     in independent file metadata, but the official PotomacSoft site is dead and product
     lifecycle/publisher sourcing is incomplete.
-  reviewed_utc: '2026-12-08T22:03:52Z'
-  evidence_party: third-party
-- source_url: https://lolrmm.io/tools/weezo/
-  name: Weezo
-  evidence_url: https://sourceforge.net/app/weezo/
-  scope: Historical Windows Weezo remote access/web-server application is independently
-    described by distribution archives and observed process logs; vendor-maintained
-    project page, current status, publisher and package scope need further confirmation.
   reviewed_utc: '2026-12-08T22:03:52Z'
   evidence_party: third-party

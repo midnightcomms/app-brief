@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Boom%203D
+  scope_note: >-
+    Exact Boom 3D CPE and CVE keyword searches returned zero records on
+    2026-12-10. No Microsoft Store edition CPE was established. Adjacent audio
+    drivers and libraries need separate product-scope review.
+cves: []
+checked_utc: '2026-12-10T13:22:23Z'
+window_start_utc: '2026-06-10'

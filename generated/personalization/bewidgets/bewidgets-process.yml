@@ -1,0 +1,25 @@
+title: BeWidgets Application Process Presence
+id: 3375df5f-7742-5a41-9a82-ad64d8eeda3e
+description: Finds Windows processes associated with BeWidgets for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.bleepingcomputer.com/forums/t/773614/potentially-infected-computer/
+- https://www.processchecker.com/file.php?%2F1727=&page=11908
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \BeWidgets.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\55290BeXCool.BeWidgets_
+  condition: selection_name and selection_path

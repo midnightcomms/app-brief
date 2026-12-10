@@ -1,0 +1,21 @@
+title: MacDroid macOS Process Presence
+id: 79377d28-0cbe-595e-8fcb-ea0f4010e5cc
+description: Finds macOS processes associated with MacDroid; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://mole.fit/tested-apps/macdroid
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /MacDroid
+  condition: selection

@@ -1,0 +1,8 @@
+// Application: Azure VPN Client
+// Category: vpn
+// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.
+// Purpose: presence hunting, not a maliciousness verdict.
+#event_simpleName=ProcessRollup2
+| event_platform=Mac
+| ImageFileName=/(?:^\/Applications\/Azure VPN Client\.app\/Contents\/PlugIns\/MacTunnelExtension\.appex\/Contents\/MacOS\/MacTunnelExtension$|^\/Applications\/Azure VPN Client\.app\/)/i
+| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

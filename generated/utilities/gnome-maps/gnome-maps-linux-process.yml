@@ -1,0 +1,21 @@
+title: Maps Linux Process Presence
+id: ccfe658c-548c-56be-9323-569f26e73afa
+description: Finds Linux processes associated with Maps; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/flathub/org.gnome.Maps/blob/master/org.gnome.Maps.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /gnome-maps
+  condition: selection

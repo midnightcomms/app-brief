@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Xournal%2B%2B
+  scope_note: Exact CPE for Flathub com.github.xournalpp.xournalpp v1.3.8 was not verified; dependency CPEs excluded.
+cves: []
+checked_utc: '2026-12-10T14:07:00Z'
+window_start_utc: '2026-06-10'

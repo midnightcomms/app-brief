@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Dolby%20Access
+  scope_note: >-
+    Exact Dolby Access CPE search returned zero candidates on 2026-12-10.
+    The NVD CVE keyword search also returned zero records. Audio drivers,
+    codecs, and OEM components are separate scopes.
+cves: []
+checked_utc: '2026-12-10T13:17:38Z'
+window_start_utc: '2026-06-10'

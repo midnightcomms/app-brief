@@ -1,0 +1,24 @@
+title: One Photo Viewer Process Network Activity
+id: c7e5e087-8c88-5d22-be89-757c9b7eb45e
+description: Finds network connections by Windows processes associated with One Photo
+  Viewer; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/One-Photo-Viewer-32a069b21755eabe428a8700576493f5-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \One Photo Viewer.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\One Photo Viewer\
+  condition: selection_name and selection_path

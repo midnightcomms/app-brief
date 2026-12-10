@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Gradia+screenshot
+  scope_note: >-
+    Exact searches for the Gradia screenshot and image annotation application
+    returned zero NVD CPEs on 2026-12-10. Other Gradia-named products are
+    not equivalent to the reviewed Flatpak.
+cves: []
+checked_utc: '2026-12-10T13:59:55Z'
+window_start_utc: '2026-06-10'

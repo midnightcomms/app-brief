@@ -1,0 +1,7 @@
+// Application: LG Uplus Neturo
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("ntrNTService.exe") and (FolderPath startswith "C:\\Program Files\\LGDacom\\Neturo\\" or FolderPath startswith "C:\\Program Files\\LGU+\\Neturo\\" or FolderPath startswith "C:\\Program Files (x86)\\LGU+\\Neturo\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

@@ -1,0 +1,21 @@
+title: iLovePDF Desktop Process Network Activity
+id: 3cb43446-d120-5956-bab1-8e5db19f7a60
+description: Finds network connections by Windows processes associated with iLovePDF
+  Desktop; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://plataformaeducativauds.com.mx/assets/trabajos/2022/08/62f7f7cc6a3a4/tareas/f1570081153bc0b44682827a1d4dafc9.pdf
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \iLovePDF.exe
+  condition: selection

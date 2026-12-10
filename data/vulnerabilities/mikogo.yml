@@ -1,0 +1,9 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:mikogo:mikogo:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Mikogo
+  scope_note: NVD maps Mikogo desktop application versions, including Windows 5.10.2; the family does not identify an installed OS or variant by itself.
+cves: []
+checked_utc: '2026-12-10T13:12:21Z'
+window_start_utc: '2026-06-10'

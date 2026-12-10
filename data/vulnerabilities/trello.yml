@@ -1,0 +1,13 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Trello
+  historical_only: true
+  scope_note: >-
+    NVD search returned older iPhone OS Trello app CPEs and a different
+    trello-octometric project, but no CPE for Mac App Store desktop client
+    1278508951. Recent Trello keyword CVEs concern other products' importers
+    or integrations and do not establish an affected Mac desktop build.
+cves: []
+checked_utc: '2026-12-10T13:20:42Z'
+window_start_utc: '2026-06-10'

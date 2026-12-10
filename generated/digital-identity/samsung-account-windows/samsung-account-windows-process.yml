@@ -1,0 +1,24 @@
+title: Samsung Account for Windows Application Process Presence
+id: 49e08441-7810-50ce-8812-10c4efdd554e
+description: Finds Windows processes associated with Samsung Account for Windows for
+  application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://forum.viry.cz/viewtopic.php?t=160928
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SAService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\SAMSUNGELECTRONICSCO.LTD.SamsungAccount_
+  condition: selection_name and selection_path

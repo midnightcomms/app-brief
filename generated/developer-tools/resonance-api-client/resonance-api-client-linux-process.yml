@@ -1,0 +1,21 @@
+title: Resonance Linux Process Presence
+id: fa9e2b4d-43f2-56f4-a521-9a0d5d54ea95
+description: Finds Linux processes associated with Resonance; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://raw.githubusercontent.com/flathub/io.github.db_mobile.resonance/master/io.github.db_mobile.resonance.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /resonance
+  condition: selection

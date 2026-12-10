@@ -1,0 +1,25 @@
+title: FirstOrder Authenticator App Application Process Presence
+id: aa0d4394-6a21-5d84-b2c4-966d93df93b4
+description: Finds Windows processes associated with FirstOrder Authenticator App
+  for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://authenticator.firstorder.ai/
+- https://www.file.net/process/authenticator.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Authenticator.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\FirstOrder.AI.AuthenticatorApp_
+  condition: selection_name and selection_path

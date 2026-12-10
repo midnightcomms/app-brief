@@ -1,0 +1,24 @@
+title: Faugus Linux Process Presence
+id: 2a24dc90-33e1-52be-9026-7c0b89c1cd59
+description: Finds Linux processes associated with Faugus; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/flathub/io.github.Faugus.faugus-launcher/blob/master/io.github.Faugus.faugus-launcher.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /faugus-launcher
+  selection_launcher:
+    CommandLine|contains:
+    - /app/bin/faugus-launcher
+  condition: selection or selection_launcher

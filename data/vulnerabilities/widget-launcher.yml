@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Widget%20Launcher
+  scope_note: >-
+    Exact CPE search returned no Chan Software Solutions Widget Launcher
+    candidates on 2026-12-10. CVE-2022-44561 is a same-name keyword hit
+    affecting Huawei EMUI and HarmonyOS, not this Windows application.
+cves: []
+checked_utc: '2026-12-10T13:33:05Z'
+window_start_utc: '2026-06-10'

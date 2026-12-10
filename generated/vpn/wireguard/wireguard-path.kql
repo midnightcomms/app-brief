@@ -1,0 +1,7 @@
+// Application: WireGuard
+// Category: vpn
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("wireguard.exe") and (FolderPath startswith "C:\\Program Files\\WireGuard\\wireguard.exe")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

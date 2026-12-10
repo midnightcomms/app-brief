@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=GNOME%20Calendar
+  scope_note: Exact GNOME Calendar Flatpak CPE not verified; GNOME Shell and Evolution Data Server components excluded.
+cves: []
+checked_utc: '2026-12-10T13:57:00Z'
+window_start_utc: '2026-06-10'

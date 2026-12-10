@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=cinebench
+  scope_note: NVD exact Cinebench keyword search returned zero product CPEs on 2026-12-10; Cinema 4D, Redshift, and graphics drivers are distinct products.
+cves: []
+checked_utc: '2026-12-10T13:46:01Z'
+window_start_utc: '2026-06-10'

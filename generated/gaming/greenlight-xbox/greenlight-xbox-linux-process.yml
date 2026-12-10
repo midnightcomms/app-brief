@@ -1,0 +1,21 @@
+title: Greenlight (Xbox streaming) Linux Process Presence
+id: 0c597c44-5721-5165-a9da-144fa3d88dd4
+description: Finds Linux processes associated with Greenlight (Xbox streaming); corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/flathub/io.github.unknownskl.greenlight/blob/master/io.github.unknownskl.greenlight.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /greenlight-desktop
+  condition: selection

@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=MacDroid
+  scope_note: NVD returned no exact MacDroid CPE on 2026-12-10; unrelated npm package and similarly named GitHub projects are excluded.
+cves: []
+checked_utc: '2026-12-10T13:33:54Z'
+window_start_utc: '2026-06-10'

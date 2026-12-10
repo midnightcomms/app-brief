@@ -1,0 +1,24 @@
+title: One Photo Viewer Application Process Presence
+id: 1642aafd-4c0c-507f-9f80-3ca4fa444c54
+description: Finds Windows processes associated with One Photo Viewer for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/One-Photo-Viewer-32a069b21755eabe428a8700576493f5-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \One Photo Viewer.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\One Photo Viewer\
+  condition: selection_name and selection_path

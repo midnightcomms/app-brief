@@ -1,0 +1,21 @@
+title: Text Pieces Linux Process Presence
+id: ae16efc8-241f-52f6-a17b-d7b246d03755
+description: Finds Linux processes associated with Text Pieces; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/flathub/io.gitlab.liferooter.TextPieces/blob/master/io.gitlab.liferooter.TextPieces.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /textpieces
+  condition: selection

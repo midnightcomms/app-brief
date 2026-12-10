@@ -1,0 +1,21 @@
+title: Software CIE macOS Process Presence
+id: 5eccb607-b8e4-53c3-a195-f36152d63fd4
+description: Finds macOS processes associated with Software CIE; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/italia/cie-middleware-macos/issues/66
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image|endswith: /CIEToken
+    CommandLine|contains: /Contents/PlugIns/CIEToken.appex/Contents/MacOS/CIEToken
+  condition: selection_guarded_1

@@ -1,0 +1,25 @@
+title: ShowKeyPlus Application Process Presence
+id: 712b6a41-8fc7-534d-bf9a-9f9523dbf166
+description: Finds Windows processes associated with ShowKeyPlus for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.bleepingcomputer.com/forums/t/812918/win-10-browser-hijackermalware/
+- https://www.tenforums.com/software-apps/2577-showkeyplus-110.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ShowKeyPlus.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\617231644CE58.ShowKeyPlus_
+  condition: selection_name and selection_path

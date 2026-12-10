@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Android%20Studio
+  scope_note: Exact CPE for community com.google.AndroidStudio Flathub wrapper not verified; Android operating system and SDK component CVEs excluded.
+cves: []
+checked_utc: '2026-12-10T13:56:00Z'
+window_start_utc: '2026-06-10'

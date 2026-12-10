@@ -1,0 +1,23 @@
+title: Dolby Access Application Path Presence
+id: 1648a84c-b021-508b-bf59-0757a5bb619a
+description: Finds Dolby Access process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://learn.microsoft.com/ko-kr/answers/questions/3893511/question-3893511
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \DolbyAccess.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\DolbyLaboratories.DolbyAccess_
+  condition: selection_name and selection_path

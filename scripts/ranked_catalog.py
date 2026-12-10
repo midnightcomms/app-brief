@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "rankings" / "desktop.json"
 MARKDOWN = ROOT / "ranked-apps"
 RESEARCH_LINKS = ROOT / "data" / "chart_research.yml"
+EXCLUSIONS = ROOT / "data" / "chart_exclusions.yml"
 COUNTRIES = {"us": "United States", "gb": "United Kingdom", "at": "Austria", "be": "Belgium",
              "bg": "Bulgaria", "hr": "Croatia", "cy": "Cyprus", "cz": "Czechia", "dk": "Denmark",
              "ee": "Estonia", "fi": "Finland", "fr": "France", "de": "Germany", "gr": "Greece",
@@ -29,6 +30,65 @@ LOCALES = {"us": "en-us", "gb": "en-gb", "at": "de-at", "be": "nl-be", "bg": "bg
            "mt": "en-mt", "nl": "nl-nl", "pl": "pl-pl", "pt": "pt-pt", "ro": "ro-ro",
            "sk": "sk-sk", "si": "sl-si", "es": "es-es", "se": "sv-se"}
 STORE_ID = re.compile(r"^[A-Z0-9]{12}$")
+IDENTITY_KEYS = {"windows": "store_id", "macos": "app_store_id", "linux": "app_id"}
+
+
+def load_exclusions(sources: dict[str, dict] | None = None) -> dict[tuple[str, str], dict]:
+    """Reject reviewed non-applications and misleading exact store identities.
+
+    Source snapshots may retain these rows for provenance. Only the 1,000-card
+    desktop selection and generated chart pages omit them.
+    """
+    payload = yaml.safe_load(EXCLUSIONS.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or payload.get("version") != 1 or not isinstance(payload.get("exclusions"), list):
+        raise ValueError("chart exclusions: expected version 1 and an exclusions list")
+    result = {}
+    for entry in payload["exclusions"]:
+        if not isinstance(entry, dict) or entry.get("source_type") not in IDENTITY_KEYS:
+            raise ValueError("chart exclusions: invalid source type")
+        kind = entry["source_type"]
+        product_id = str(entry.get("source_id", ""))
+        key = (kind, product_id)
+        if key in result or (kind == "windows" and not STORE_ID.fullmatch(product_id)) or (
+                kind == "macos" and not product_id.isdigit()) or (
+                kind == "linux" and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{3,160}", product_id)):
+            raise ValueError("chart exclusions: duplicate or invalid product ID")
+        if entry.get("reason_code") not in {"non-application", "misleading-publisher"}:
+            raise ValueError("chart exclusions: invalid reason code")
+        for field in ("name", "publisher", "reason"):
+            value = entry.get(field)
+            if not isinstance(value, str) or not value.strip() or any(ord(char) < 32 for char in value):
+                raise ValueError(f"chart exclusions: invalid {field}")
+        if len(entry["reason"].strip()) < 25:
+            raise ValueError("chart exclusions: reason needs product-specific detail")
+        store_url = entry.get("store_url")
+        listing = urlsplit(store_url) if isinstance(store_url, str) else None
+        expected_host = {"windows": "www.microsoft.com", "macos": "apps.apple.com",
+                         "linux": "flathub.org"}[kind]
+        if not listing or listing.scheme != "https" or listing.hostname != expected_host or (
+                kind == "windows" and listing.path.lower().split("/")[-1] != product_id.lower()) or (
+                kind == "macos" and not listing.path.endswith(f"/id{product_id}")) or (
+                kind == "linux" and store_url != f"https://flathub.org/apps/{product_id}"):
+            raise ValueError("chart exclusions: store URL does not identify exact product")
+        evidence = entry.get("evidence_urls")
+        if not isinstance(evidence, list) or not evidence or any(
+                not isinstance(url, str) or urlsplit(url).scheme != "https" or not urlsplit(url).hostname
+                for url in evidence):
+            raise ValueError("chart exclusions: evidence URLs must be public HTTPS sources")
+        try:
+            reviewed = datetime.fromisoformat(entry["reviewed_utc"].replace("Z", "+00:00"))
+        except (KeyError, AttributeError, ValueError) as exc:
+            raise ValueError("chart exclusions: invalid UTC review time") from exc
+        if reviewed.tzinfo is None or reviewed.utcoffset().total_seconds() != 0 or reviewed > datetime.now(timezone.utc):
+            raise ValueError("chart exclusions: future or non-UTC review time")
+        if sources and kind in sources:
+            match = next((record for record in sources[kind]["applications"]
+                          if str(record[IDENTITY_KEYS[kind]]) == product_id), None)
+            if match and any(entry[field] != match[source_field] for field, source_field in (
+                    ("name", "name"), ("publisher", "publisher"), ("store_url", "store_url"))):
+                raise ValueError("chart exclusions: exact source identity changed; review again")
+        result[key] = entry
+    return result
 
 
 def slug(value: str) -> str:
@@ -122,14 +182,19 @@ def research_links(records: list[dict]) -> dict[tuple[str, str], dict]:
             and item["scope_note"].strip()
             for item in meta.get("chart_aliases", [])
         )
-        guarded_process = any(isinstance(x, dict) and x.get("detect", True)
-                              and x.get("require_marker") and x.get("command_line_marker")
-                              for x in indicator_list)
+        guarded_markers = {x["command_line_marker"] for x in indicator_list
+                           if isinstance(x, dict) and x.get("detect", True)
+                           and x.get("require_marker") and x.get("command_line_marker")}
         path_evidence = any(isinstance(x, dict)
                             and str(x.get("source", "")).startswith("https://")
                             and (x.get("detect", True) or
-                                 (guarded_process and str(x.get("value", "")).startswith("/app/")
-                                  and key[1].lower() in str(x.get("source", "")).lower()))
+                                 (key[0] == "linux" and guarded_markers
+                                  and str(x.get("value", "")).startswith("/app/")
+                                  and key[1].lower() in str(x["source"]).lower()) or
+                                 (key[0] == "macos" and
+                                  any(str(x.get("value", "")).endswith(marker) for marker in guarded_markers)
+                                  and str(x["value"]).startswith("/Applications/")
+                                  and ".app/Contents/" in str(x["value"])))
                             for x in path_list)
         if ((not same_title and not alias)
                 or meta.get("slug") != slug_value or meta.get("presence_mode", "endpoint") != "endpoint"
@@ -137,7 +202,7 @@ def research_links(records: list[dict]) -> dict[tuple[str, str], dict]:
                 or not any(isinstance(x, dict) and x.get("detect", True) and
                            str(x.get("source", "")).startswith("https://") for x in indicator_list)
                 or (key[0] != "windows" and not path_evidence)):
-            raise ValueError("chart research: brief lacks product and OS-specific endpoint evidence")
+            raise ValueError(f"chart research: {key} / {slug_value}: brief lacks product and OS-specific endpoint evidence")
         if not isinstance(link.get("scope_note"), str) or not link["scope_note"].strip():
             raise ValueError("chart research: source scope note is required")
         review_time = link.get("reviewed_utc", payload["reviewed_utc"])
@@ -230,7 +295,8 @@ def load() -> tuple[dict, list[dict]]:
         raise ValueError("ranked apps: missing platform sources")
     sources = {kind: json.loads((SOURCE.parent / filename).read_text(encoding="utf-8"))
                for kind, filename in source_files.items()}
-    ids = {"windows": "store_id", "macos": "app_store_id", "linux": "app_id"}
+    exclusions = load_exclusions(sources)
+    ids = IDENTITY_KEYS
     source_records = {}
     for kind, source in sources.items():
         expected_info = {"as_of_utc": source["as_of_utc"], "count": len(source["applications"])}
@@ -254,6 +320,8 @@ def load() -> tuple[dict, list[dict]]:
             raise ValueError("ranked apps: duplicate title or empty category")
         names.add(identity)
         product_id = str(record.get(ids[kind], ""))
+        if (kind, product_id) in exclusions:
+            raise ValueError("ranked apps: excluded exact store identity is still selected")
         source_record = source_records[kind].get(product_id)
         if source_record is None or record != {**source_record, "source_type": kind,
                       "source_as_of_utc": sources[kind]["as_of_utc"]}:

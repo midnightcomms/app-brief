@@ -1,4 +1,4 @@
-reviewed_utc: '2026-12-07T03:59:10Z'
+reviewed_utc: '2026-12-10T14:09:47Z'
 links:
 - source_type: windows
   source_id: 9PLM9XGG6VKS
@@ -1275,13 +1275,6 @@ links:
   scope_note: Community-maintained Flathub package com.epicgames.launcher wraps Epic’s native Linux DEB;
     exact manifest installs /app/bin/egl-bin and launcher wrapper.
 - source_type: windows
-  source_id: 9NL0R0JNNZM0
-  brief_slug: irfanview
-  identity_source: https://www.microsoft.com/en-us/p/irfanview/9nl0r0jnnzm0
-  reviewed_utc: '2026-12-07T03:49:24Z'
-  scope_note: A Store installation report records i_view64.exe under 30067IrfanSkiljanIrfanVie.IrfanView64_;
-    historical version 4.6.7 requires current validation.
-- source_type: windows
   source_id: 9N26S50LN705
   brief_slug: windows-file-recovery
   identity_source: https://www.microsoft.com/en-us/p/windows-file-recovery/9n26s50ln705
@@ -1515,3 +1508,548 @@ links:
   scope_note: Exact Store product and Microsoft package name; third-party fault telemetry pairs QuickAssist.exe
     with the MicrosoftCorporationII.QuickAssist_ WindowsApps prefix. Older built-in executable and Mac
     support client excluded.
+- source_type: windows
+  source_id: 9WZDNCRFJBH4
+  brief_slug: windows-photo-viewer
+  identity_source: https://www.microsoft.com/bg-bg/p/windows-photo-viewer/9wzdncrfjbh4
+  reviewed_utc: '2026-12-10T13:14:57Z'
+  scope_note: Microsoft Store Viewer listing is associated with Microsoft.Windows.Photos; the guarded Photos.exe path is observed for that package family. Current package rollout and version must be confirmed on the endpoint.
+- source_type: windows
+  source_id: 9PM860492SZD
+  brief_slug: microsoft-pc-manager
+  identity_source: https://www.microsoft.com/en-us/p/microsoft-pc-manager/9pm860492szd
+  reviewed_utc: '2026-12-10T13:14:57Z'
+  scope_note: Exact PC Manager Store item; third-party sample inventories pair MSPCManager.exe and Microsoft.MicrosoftPCManager_ WindowsApps prefix. Affected CVE versions require separate confirmation.
+- source_type: windows
+  source_id: 9MZ95KL8MR0L
+  brief_slug: snipping-tool
+  identity_source: https://www.microsoft.com/en-us/p/snipping-tool/9mz95kl8mr0l
+  reviewed_utc: '2026-12-10T13:14:57Z'
+  scope_note: Exact Snipping Tool Store item and ScreenSketch package; user event log pairs SnippingTool.exe with Microsoft.ScreenSketch_ WindowsApps prefix. Legacy System32 tool and impostor installer excluded.
+- source_type: windows
+  source_id: 9PGJGD53TN86
+  brief_slug: windbg
+  identity_source: https://www.microsoft.com/et-ee/p/windbg/9pgjgd53tn86
+  reviewed_utc: '2026-12-10T13:14:57Z'
+  scope_note: Exact Microsoft WinDbg Store item; observed DbgX.Shell.exe is guarded by Microsoft.WinDbg_ WindowsApps prefix. Classic SDK WinDbg and launcher aliases excluded.
+- source_type: windows
+  source_id: 9MX7TGVGQFCL
+  brief_slug: mozilla-thunderbird
+  identity_source: https://www.microsoft.com/de-de/p/mozilla-thunderbird/9mx7tgvgqfcl
+  reviewed_utc: '2026-12-10T13:14:57Z'
+  scope_note: Exact Thunderbird Windows Store item; observed thunderbird.exe is guarded by MozillaThunderbird.MZLA_ WindowsApps prefix. Direct MSI and Linux Flatpak packages use other paths.
+- source_type: macos
+  source_id: '1402042596'
+  brief_slug: adblock-for-safari-vpn
+  identity_source: https://apps.apple.com/us/app/adblock-for-safari-vpn/id1402042596
+  reviewed_utc: '2026-12-10T13:20:17Z'
+  scope_note: Exact Mac App Store identity from Adblock Inc.; AdBlock Activity Monitor process and 2026 App Store AdBlock.app bundle are separately observed. Verify current code signature and VPN extension state.
+- source_type: windows
+  source_id: 9P8LTPGCBZXD
+  brief_slug: wintoys
+  identity_source: https://www.microsoft.com/es-es/p/wintoys/9p8ltpgcbzxd
+  reviewed_utc: '2026-12-10T13:24:05Z'
+  scope_note: Developer links this exact Store product and names the 11413PtruceanBogdan.Wintoys MSIX family; independent inventory observes its WindowsApps path. Wintoys.exe is sample-level evidence, so corroborate the installed package and signature.
+- source_type: macos
+  source_id: '1024640650'
+  brief_slug: coteditor
+  identity_source: https://apps.apple.com/hu/app/coteditor/id1024640650
+  reviewed_utc: '2026-12-10T13:33:33Z'
+  scope_note: The project links exact App Store ID and independent Mac observations establish CotEditor process and app-bundle executable. Homebrew and App Store channels share the product path; verify the installed receipt and signature.
+- source_type: windows
+  source_id: 9N7F2SM5D1LR
+  brief_slug: windows-hdr-calibration
+  identity_source: https://www.microsoft.com/en-us/p/windows-hdr-calibration/9n7f2sm5d1lr
+  reviewed_utc: '2026-12-10T13:08:05Z'
+  scope_note: WindowsHDRCalibration.exe and MicrosoftCorporationII.WindowsHDRCalibration_ installed prefix are independently
+    observed for the Store product, but not in the same endpoint record; corroborate process/path/package/signature
+    on a managed host before promotion.
+- source_type: windows
+  source_id: 9NCVDN91XZQP
+  brief_slug: python-3-12
+  identity_source: https://www.microsoft.com/en-us/p/python-312/9ncvdn91xzqp
+  reviewed_utc: '2026-12-10T13:25:16Z'
+  scope_note: Exact Python 3.12 Store ID maps to package family in Microsoft winget issue; third-party report observes
+    python.exe and python3.12.exe in that package. Guard process with WindowsApps package path and validate installed
+    interpreter version.
+- source_type: windows
+  source_id: 9PC3H3V7Q9CH
+  brief_slug: rufus
+  identity_source: https://www.microsoft.com/en-us/p/rufus/9pc3h3v7q9ch
+  reviewed_utc: '2026-12-10T13:25:16Z'
+  scope_note: Maintainer confirms exact Store ID; first-party manifest names rufus.exe and package identity; third-party
+    inventory observes WindowsApps family path. Guard process with package prefix.
+- source_type: windows
+  source_id: 9N438MZHD3ZF
+  brief_slug: simon-knuth-scanner
+  identity_source: https://www.microsoft.com/en-us/p/scanner-quick-and-easy-document-scanning/9n438mzhd3zf
+  reviewed_utc: '2026-12-10T13:25:16Z'
+  scope_note: First-party README links exact Store ID; stable v3 manifest and project identify Scanner.exe and ImageToPDF.exe,
+    with installed WindowsApps family independently observed. v4 preview is separate.
+- source_type: windows
+  source_id: 9PFDF2ZD4Z4N
+  brief_slug: ibis-paint
+  identity_source: https://www.microsoft.com/en-us/p/ibis-paint/9pfdf2zd4z4n
+  reviewed_utc: '2026-12-10T13:25:16Z'
+  scope_note: First-party publisher links Store ID; a file inventory observes IbisPaint.exe in ibisinc.ibisPaint_
+    and an independent endpoint inventory confirms package prefix. Guard process with package path.
+- source_type: windows
+  source_id: 9P98T77876KZ
+  brief_slug: samsung-account-windows
+  identity_source: https://www.microsoft.com/de-at/p/samsung-account/9p98t77876kz
+  reviewed_utc: '2026-12-10T13:09:07Z'
+  scope_note: Samsung official Store install guidance plus independent 2026 FRST service path and separate installed-app
+    inventory identify SAService.exe under the SamsungAccount WindowsApps family; process search is guarded by package
+    prefix. Android CPEs/CVE excluded.
+- source_type: macos
+  source_id: '937984704'
+  brief_slug: amphetamine
+  identity_source: https://apps.apple.com/us/app/amphetamine/id937984704
+  reviewed_utc: '2026-12-10T13:09:07Z'
+  scope_note: Exact App Store identity and first-party developer source check Amphetamine process and /Applications/Amphetamine.app.
+    Confirm local receipt/signature for attribution.
+- source_type: windows
+  source_id: 9PD9BHGLFC7H
+  brief_slug: inkscape
+  identity_source: https://www.microsoft.com/lv-lv/p/inkscape/9pd9bhglfc7h
+  reviewed_utc: '2026-12-10T13:28:03Z'
+  scope_note: 'Vendor-linked exact Store ID and independent Store package process/path observation: inkscape.exe
+    under 25415Inkscape.Inkscape_ WindowsApps prefix.'
+- source_type: windows
+  source_id: 9PMXK8CZC7KR
+  brief_slug: hermes-agent
+  identity_source: https://www.microsoft.com/en-cy/p/hermes-agent/9pmxk8czc7kr
+  reviewed_utc: '2026-12-10T13:28:03Z'
+  scope_note: Exact Nous Research Windows Store ID; observed Hermes Agent.exe and bundled python.exe under NousResearchInc.HermesAgent_
+    package prefix. Product-family CVEs have feature/version caveats.
+- source_type: windows
+  source_id: 9PP81H1NCZS1
+  brief_slug: boom-3d
+  identity_source: https://www.microsoft.com/et-ee/p/boom-3d-audio-enhancer-equalizer-bass/9pp81h1nczs1
+  reviewed_utc: '2026-12-10T13:28:03Z'
+  scope_note: Exact Store ID linked to Boom3D.exe; independent versioned WindowsApps observations establish GlobalDelightTechnologies.Boom3D_
+    package prefix.
+- source_type: macos
+  source_id: '1451685025'
+  brief_slug: wireguard
+  identity_source: https://apps.apple.com/us/app/wireguard/id1451685025
+  reviewed_utc: '2026-12-10T13:28:03Z'
+  scope_note: Exact Apple Store ID, bundle ID, and observed /Applications/WireGuard.app/Contents/MacOS/WireGuard
+    process path.
+- source_type: macos
+  source_id: '1450874784'
+  brief_slug: apple-transporter
+  identity_source: https://apps.apple.com/bg/app/transporter/id1450874784
+  reviewed_utc: '2026-12-10T13:28:03Z'
+  scope_note: Apple release notes link exact Mac Store ID; Apple documents /Applications/Transporter.app and 2025
+    developer trace observes bundled iTMSTransporter helper path. Process hunt requires full bundle path marker.
+- source_type: macos
+  source_id: '1278508951'
+  brief_slug: trello
+  identity_source: https://apps.apple.com/mt/app/trello/id1278508951
+  reviewed_utc: '2026-12-10T13:28:03Z'
+  scope_note: Exact Mac Store ID and Atlassian desktop guide; Atlassian staff publishes /Applications/Trello.app/Contents/MacOS/Trello.
+    NVD iOS CPEs are excluded from Mac.
+- source_type: windows
+  source_id: 9N0866FS04W8
+  brief_slug: dolby-access
+  identity_source: https://www.microsoft.com/fr-lu/p/dolby-access/9n0866fs04w8
+  reviewed_utc: '2026-12-10T13:28:03Z'
+  scope_note: Dolby support links exact Store ID and independent Microsoft Q&A logs observe DolbyAccess.exe under
+    DolbyLaboratories.DolbyAccess_ WindowsApps package prefix.
+- source_type: windows
+  source_id: 9NP355QT2SQB
+  brief_slug: azure-vpn-client
+  identity_source: https://www.microsoft.com/en-us/p/azure-vpn-client/9np355qt2sqb
+  reviewed_utc: '2026-12-10T13:36:35Z'
+  scope_note: Microsoft MSIX engineering examples identify AzVpnAppx.exe and AzVpnSysTrayApp.exe in the exact Microsoft.AzureVpn package family; guard process hits with the WindowsApps package prefix. Mac Store identity is a separate OS distribution.
+- source_type: windows
+  source_id: 9NQ07FG50H2Q
+  brief_slug: bewidgets
+  identity_source: https://www.microsoft.com/en-us/p/bewidgets/9nq07fg50h2q
+  reviewed_utc: '2026-12-10T13:39:20Z'
+  scope_note: Store item exact from BeXCool first-party page; separate third-party observations provide package prefix and
+    BeWidgets.exe. Guard process with WindowsApps prefix; current signed package baseline pending.
+- source_type: macos
+  source_id: '1127253508'
+  brief_slug: unzip-one
+  identity_source: https://apps.apple.com/bg/app/unzip-one-rar-zip-extractor/id1127253508
+  reviewed_utc: '2026-12-10T13:39:20Z'
+  scope_note: Exact Trend Micro Mac App Store item; observed App Store UnzipOne.app and optional UnzipOneHelper login item
+    in EtreCheck. Helper not loaded in observation, so presence hunt is conditional and main image unverified.
+- source_type: linux
+  source_id: io.github.Faugus.faugus-launcher
+  brief_slug: faugus
+  identity_source: https://flathub.org/apps/io.github.Faugus.faugus-launcher
+  reviewed_utc: '2026-12-10T13:31:20Z'
+  scope_note: Exact Flathub Linux desktop Flatpak io.github.Faugus.faugus-launcher; process and /app/bin launch script evidence
+    are scoped to this package; Python handoff and other Linux distributions need separate attribution.
+- source_type: macos
+  source_id: '1476545828'
+  brief_slug: macdroid
+  identity_source: https://apps.apple.com/gb/app/macdroid-manager-for-android/id1476545828
+  reviewed_utc: '2026-12-10T13:33:54Z'
+  scope_note: Exact Mac App Store product 1476545828 by Electronic Team; App Store login item and bundle observed in third-party
+    endpoint diagnostic. Website/Homebrew signer evidence is separately scoped and does not prove Store package signature.
+- source_type: macos
+  source_id: '1552826194'
+  brief_slug: iwallpaper-live-wallpaper
+  identity_source: https://apps.apple.com/us/app/iwallpaper-live-wallpaper/id1552826194
+  reviewed_utc: '2026-12-10T13:35:26Z'
+  scope_note: Exact Mac App Store product 1552826194 by 晓栋 周; version 1.1.3 app bundle, helper process and com.macosgame.iwallpaper
+    container verified by an independent installation test. Distinct from same-name wallpaper apps.
+- source_type: windows
+  source_id: 9PCNZPD0ZW44
+  brief_slug: mixed-reality-link
+  identity_source: https://www.microsoft.com/en-us/p/mixed-reality-link/9pcnzpd0zw44
+  reviewed_utc: '2026-12-10T13:36:49Z'
+  scope_note: Exact Microsoft Store Windows desktop product 9PCNZPD0ZW44, Microsoft.MixedRealityLink_*__8wekyb3d8bbwe package.
+    Four product-scoped executables sourced to endpoint reports; Meta Quest companion app is separate.
+- source_type: macos
+  source_id: '6476510798'
+  brief_slug: software-cie
+  identity_source: https://apps.apple.com/it/app/software-cie/id6476510798
+  reviewed_utc: '2026-12-10T13:40:31Z'
+  scope_note: Official IPZS Mac App Store identity corroborated by official middleware repository; product-scoped CIEToken
+    executable and app-bundle path reviewed. Process detection requires its path suffix in command line.
+- source_type: windows
+  source_id: 9PGM3QB3PDRD
+  brief_slug: camo-studio
+  identity_source: https://www.microsoft.com/en-us/p/camo-studio/9pgm3qb3pdrd
+  reviewed_utc: '2026-12-10T13:40:31Z'
+  scope_note: Exact Reincubate Store identity; Store-family CamoStudio.exe and Mac app process/path are product-scoped with
+    separate installer-channel caveats.
+- source_type: windows
+  source_id: 9WZDNCRDQFBT
+  brief_slug: widget-launcher
+  identity_source: https://www.microsoft.com/en-us/p/widget-launcher/9wzdncrdqfbt
+  reviewed_utc: '2026-12-10T13:40:31Z'
+  scope_note: Exact Store ID tied to a Windows crash report with package-family WindowsWidgets.WinUI.exe at its WindowsApps
+    path; detections use package-specific path context.
+- source_type: windows
+  source_id: 9PKVZCPRX9NV
+  brief_slug: showkeyplus
+  identity_source: https://www.microsoft.com/en-us/p/showkeyplus/9pkvzcprx9nv
+  reviewed_utc: '2026-12-10T13:40:31Z'
+  scope_note: Store links the developer repository, and independent Windows crash evidence identifies ShowKeyPlus.exe in the
+    exact 617231644CE58.ShowKeyPlus WindowsApps family.
+- source_type: macos
+  source_id: '595191960'
+  brief_slug: copyclip
+  identity_source: https://apps.apple.com/ee/app/copyclip-clipboard-history/id595191960
+  reviewed_utc: '2026-12-10T13:41:48Z'
+  scope_note: Exact FIPLAB original Mac App Store ID and 2026 Store-bundle analysis; guarded helper process and application
+    path observed in independent endpoint inventory. Helper is optional and the product is superseded by CopyClip 2.
+- source_type: windows
+  source_id: 9NVMNJCR03XV
+  brief_slug: msi-center
+  identity_source: https://www.microsoft.com/en-us/p/msi-center/9nvmnjcr03xv
+  reviewed_utc: '2026-12-10T13:46:22Z'
+  scope_note: MSI support links exact Store ID; independent FRST path shows DCv2.exe under 9426MICRO-STARINTERNATION.MSICenter_
+    WindowsApps package. Companion services are contextual and separately versioned.
+- source_type: windows
+  source_id: 9NBLGGH516XP
+  brief_slug: eartrumpet
+  identity_source: https://www.microsoft.com/en-us/p/eartrumpet/9nblggh516xp
+  reviewed_utc: '2026-12-10T13:47:41Z'
+  scope_note: Publisher links exact Store item; independent installed observation pairs EarTrumpet.exe with 40459File-New-Project.EarTrumpet_
+    package prefix. Development manifest is corroboration, not leaf signer proof.
+- source_type: windows
+  source_id: 9WZDNCRFJ3PT
+  brief_slug: windows-media-player
+  identity_source: https://www.microsoft.com/en-us/p/windows-media-player/9wzdncrfj3pt
+  reviewed_utc: '2026-12-10T13:47:41Z'
+  scope_note: 2026 Microsoft Q&A pairs exact Store ID with Microsoft.ZuneMusic; a separate 2026 crash record shows Microsoft.Media.Player.exe
+    in that WindowsApps package. Legacy wmplayer.exe is excluded.
+- source_type: windows
+  source_id: 9PJZ3BTL5PV6
+  brief_slug: irfanview
+  identity_source: https://www.microsoft.com/en-us/p/irfanview64/9pjz3btl5pv6
+  reviewed_utc: '2026-12-10T13:47:41Z'
+  scope_note: IrfanView64 exact ID and historical installed i_view64.exe path; distinct IrfanView item 9NL0R0JNNZM0 must not
+    be linked to this brief. Revalidate current version and signer.
+- source_type: windows
+  source_id: 9P2JFQ43FPPG
+  brief_slug: apk-installer-mobile
+  identity_source: https://www.microsoft.com/en-us/p/app-installer-mobile-winui-3/9p2jfq43fppg
+  reviewed_utc: '2026-12-10T13:47:41Z'
+  scope_note: Publisher README directly links exact Store ID; source manifest declares 18184wherewhere.AndroidAppInstaller;
+    user issue in same repository observes APKInstaller.exe inside that WindowsApps package. Guard process with package prefix
+    and revalidate current signature.
+- source_type: macos
+  source_id: '1496833156'
+  brief_slug: swift-playground
+  identity_source: https://apps.apple.com/cy/app/swift-playground/id1496833156
+  reviewed_utc: '2026-12-10T13:48:21Z'
+  scope_note: Apple Mac Store ID, bundle, current desktop version and observed Playgrounds app executable/path are corroborated.
+    Detection requires the product app-bundle suffix because Playgrounds alone is generic. Path observation predates current
+    rebranding; confirm v4.7 locally.
+- source_type: windows
+  source_id: 9NWF1KNSDP2L
+  brief_slug: wordpal
+  identity_source: https://www.microsoft.com/en-us/p/wordpal-write-format/9nwf1knsdp2l
+  reviewed_utc: '2026-12-10T13:48:21Z'
+  scope_note: Exact Microsoft catalog developer WunderApps and publisher Tim Grabinat; a September 2026 Windows report shows
+    a running WordPal.exe and crash path inside Store package 61545TimGrabinat.WordPalWPF_. Strong process/path evidence.
+- source_type: linux
+  source_id: org.gnome.Weather
+  brief_slug: gnome-weather
+  identity_source: https://flathub.org/apps/org.gnome.Weather
+  reviewed_utc: '2026-12-10T13:40:53Z'
+  scope_note: Exact stable Linux Flatpak org.gnome.Weather, launch command gnome-weather and /app/bin path from its manifest;
+    gjs runtime and development/distro packages are separately scoped.
+- source_type: linux
+  source_id: org.freedownloadmanager.Manager
+  brief_slug: free-download-manager
+  identity_source: https://flathub.org/apps/org.freedownloadmanager.Manager
+  reviewed_utc: '2026-12-10T13:43:38Z'
+  scope_note: Exact Linux Flathub Flatpak org.freedownloadmanager.Manager; manifest pins fdm wrapper and vendor payload paths.
+    Windows and macOS endpoint claims are scoped to separately sourced desktop builds; CVE-2026-142777 is Windows-only.
+- source_type: windows
+  source_id: 9PGZKJC81Q7J
+  brief_slug: cinebench
+  identity_source: https://www.microsoft.com/en-us/p/cinebench/9pgzkjc81q7j
+  reviewed_utc: '2026-12-10T13:46:01Z'
+  scope_note: Exact Microsoft Store desktop Cinebench package MAXONComputerGmbH.Cinebench_*__rsne5bsk8s7tj, Cinebench.exe
+    and versioned WindowsApps root observed; historical internal bin layout and Mac website build are separately scoped.
+- source_type: windows
+  source_id: 9P4PNDG7L782
+  brief_slug: hp-pc-hardware-diagnostics-windows
+  identity_source: https://www.microsoft.com/en-us/p/hp-pc-hardware-diagnostics-windows/9p4pndg7l782
+  reviewed_utc: '2026-12-10T13:49:30Z'
+  scope_note: Exact Store desktop diagnostics product; HpHwDiag.exe and AD2F1837.HPPCHardwareDiagnosticsWindows_* package
+    family from product-specific endpoint evidence. SoftPaq and UEFI packages are separate.
+- source_type: windows
+  source_id: 9PLJWWSV01LK
+  brief_slug: twinkle-tray
+  identity_source: https://www.microsoft.com/en-us/p/twinkle-tray-brightness-slider/9pljwwsv01lk
+  reviewed_utc: '2026-12-10T13:50:45Z'
+  scope_note: Developer directly links exact Store ID; build manifest names 38002AlexanderFrangos.TwinkleTray package identity
+    and third-party file observation confirms WindowsApps family and Twinkle Tray.exe. Separate website installer path is
+    outside generated guarded query.
+- source_type: linux
+  source_id: me.proton.Mail
+  brief_slug: proton-mail
+  identity_source: https://flathub.org/apps/me.proton.Mail
+  reviewed_utc: '2026-12-10T13:52:45Z'
+  scope_note: Exact Flatpak me.proton.Mail; manifest command start-proton-mail and executable /app/proton-mail/Proton Mail
+    built from Proton source. Native DEB/RPM and Windows/macOS packages separately scoped. Recent sender spoofing research
+    concerns web UI.
+- source_type: linux
+  source_id: cc.arduino.IDE2
+  brief_slug: arduino-ide-2
+  identity_source: https://flathub.org/apps/cc.arduino.IDE2
+  reviewed_utc: '2026-12-10T13:57:25Z'
+  scope_note: Exact community Flathub ID and bundled vendor IDE 2 executable /app/arduino-ide/arduino-ide; other OS builds
+    are separately scoped.
+- source_type: linux
+  source_id: io.podman_desktop.PodmanDesktop
+  brief_slug: podman-desktop
+  identity_source: https://flathub.org/apps/io.podman_desktop.PodmanDesktop
+  reviewed_utc: '2026-12-10T13:57:25Z'
+  scope_note: Exact Flathub manifest invokes /app/main/podman-desktop through run.sh; engine CLI is separate.
+- source_type: linux
+  source_id: org.gnome.Maps
+  brief_slug: gnome-maps
+  identity_source: https://flathub.org/apps/org.gnome.Maps
+  reviewed_utc: '2026-12-10T13:57:25Z'
+  scope_note: Exact GNOME Maps Flatpak command and /app/bin/gnome-maps; generic maps products excluded.
+- source_type: linux
+  source_id: io.gitlab.liferooter.TextPieces
+  brief_slug: text-pieces
+  identity_source: https://flathub.org/apps/io.gitlab.liferooter.TextPieces
+  reviewed_utc: '2026-12-10T13:57:25Z'
+  scope_note: Exact Text Pieces Flatpak command and /app/bin/textpieces from Meson build; custom scripts are separate actions.
+- source_type: linux
+  source_id: net.waterfox.waterfox
+  brief_slug: waterfox
+  identity_source: https://flathub.org/apps/net.waterfox.waterfox
+  reviewed_utc: '2026-12-10T13:57:25Z'
+  scope_note: Exact Waterfox Flathub ID and manifest symlink to /app/opt/waterfox/waterfox; Windows and macOS paths not asserted.
+- source_type: macos
+  source_id: '897118787'
+  brief_slug: shazam-mac
+  identity_source: https://apps.apple.com/be/app/shazam-identify-songs/id897118787
+  reviewed_utc: '2026-12-10T13:59:28Z'
+  scope_note: Exact Mac App Store identity; 2026 App Store inventory shows ShazamHelper bundle, while historical security
+    inspection supplies guarded executable path. Helper is optional and current leaf must be resampled.
+- source_type: linux
+  source_id: io.dbeaver.DBeaverCommunity
+  brief_slug: dbeaver-community
+  identity_source: https://flathub.org/apps/io.dbeaver.DBeaverCommunity
+  reviewed_utc: '2026-12-10T14:01:49Z'
+  scope_note: Flathub manifest installs /app/bin/dbeaver and wrapper; exact application
+    ID and exec are sourced. Verify installed package version and signer.
+- source_type: macos
+  source_id: '1274495053'
+  brief_slug: microsoft-to-do
+  identity_source: https://apps.apple.com/gb/app/microsoft-to-do/id1274495053
+  reviewed_utc: '2026-12-10T14:01:49Z'
+  scope_note: Mac crash report explicitly pairs App Item ID 1274495053, process Microsoft
+    To Do, bundle com.microsoft.to-do-mac, and executable path. Verify installed package
+    version and signer.
+- source_type: linux
+  source_id: io.github.db_mobile.resonance
+  brief_slug: resonance-api-client
+  identity_source: https://flathub.org/apps/io.github.db_mobile.resonance
+  reviewed_utc: '2026-12-10T14:01:49Z'
+  scope_note: Exact Flathub manifest compiles publisher API client and installs resonance
+    to /app/bin/resonance; distinguish unrelated music player. Verify installed package
+    version and signer.
+- source_type: macos
+  source_id: '1176895641'
+  brief_slug: spark-classic
+  identity_source: https://apps.apple.com/hr/app/spark-classic-email-app/id1176895641
+  reviewed_utc: '2026-12-10T14:01:49Z'
+  scope_note: Historical crash report and App Store metadata pair exact item 1176895641
+    with Spark process and /Applications/Spark.app/Contents/MacOS/Spark; newer Spark
+    Desktop is separate. Verify installed package version and signer.
+- source_type: linux
+  source_id: io.mpv.Mpv
+  brief_slug: mpv
+  identity_source: https://flathub.org/apps/io.mpv.Mpv
+  reviewed_utc: '2026-12-10T14:01:49Z'
+  scope_note: Exact Flathub manifest installs mpv-wrapper, source module builds mpv,
+    and wrapper execs mpv; associate internal /app/bin/mpv path with Flatpak ID. Verify
+    installed package version and signer.
+- source_type: linux
+  source_id: com.google.AndroidStudio
+  brief_slug: android-studio
+  identity_source: https://flathub.org/apps/com.google.AndroidStudio
+  reviewed_utc: '2026-12-10T14:01:49Z'
+  scope_note: Community Flathub wrapper invokes /app/extra/bin/studio from a pinned
+    Google Linux archive; Flatpak is not AOSP-affiliated. Verify installed package
+    version and signer.
+- source_type: linux
+  source_id: org.gnome.Calendar
+  brief_slug: gnome-calendar
+  identity_source: https://flathub.org/apps/org.gnome.Calendar
+  reviewed_utc: '2026-12-10T14:01:49Z'
+  scope_note: Exact Flatpak manifest declares gnome-calendar and independent crash
+    report observes /app/bin/gnome-calendar; GNOME first-party page ties title to
+    Flathub. Verify installed package version and signer.
+- source_type: linux
+  source_id: org.filezillaproject.Filezilla
+  brief_slug: filezilla
+  identity_source: https://flathub.org/apps/org.filezillaproject.Filezilla
+  reviewed_utc: '2026-12-10T14:01:49Z'
+  scope_note: Exact Flathub manifest compiles FileZilla Client source and declares
+    filezilla as Flatpak command in /app; existing brief now has scoped Linux process
+    and path. Verify installed package version and signer.
+- source_type: linux
+  source_id: ai.jan.Jan
+  brief_slug: jan-desktop
+  identity_source: https://flathub.org/apps/ai.jan.Jan
+  reviewed_utc: '2026-12-10T14:03:29Z'
+  scope_note: The exact Flathub manifest declares Jan and installs /app/bin/Jan from
+    the upstream Jan-Desktop build; the upstream DEB and separate jan CLI have different
+    footprints.
+- source_type: linux
+  source_id: org.gnome.font-viewer
+  brief_slug: gnome-font-viewer
+  identity_source: https://flathub.org/apps/org.gnome.font-viewer
+  reviewed_utc: '2026-12-10T14:05:41Z'
+  scope_note: Exact GNOME Fonts Flatpak manifest declares gnome-font-viewer and builds
+    it into /app/bin; verify package ID and version on the endpoint.
+- source_type: macos
+  source_id: '1614666244'
+  brief_slug: mattermost-desktop
+  identity_source: https://apps.apple.com/lt/app/mattermost-desktop/id1614666244
+  reviewed_utc: '2026-12-10T13:58:20Z'
+  scope_note: Exact Mac App Store Mattermost, Inc. desktop client; app bundle and
+    process corroborated by vendor deployment and signing docs. Windows MSI and community
+    Linux Flatpak are distinct package channels. 13 verified six-month Desktop CVEs;
+    one server-only keyword false positive excluded.
+- source_type: linux
+  source_id: io.github.unknownskl.greenlight
+  brief_slug: greenlight-xbox
+  identity_source: https://flathub.org/apps/io.github.unknownskl.greenlight
+  reviewed_utc: '2026-12-10T14:03:11Z'
+  scope_note: Exact Linux Flathub app and manifest; wrapper executes /app/main/greenlight-desktop.
+    Windows/macOS vendor release channels are separate and runtime names unverified.
+- source_type: linux
+  source_id: io.github.shiftey.Desktop
+  brief_slug: github-desktop
+  identity_source: https://flathub.org/apps/io.github.shiftey.Desktop
+  reviewed_utc: '2026-12-10T14:04:57Z'
+  scope_note: Exact Flathub community package, unverified by shiftkey and not GitHub-official
+    Linux support. Manifest executes /app/github-desktop/github-desktop. Brief separately
+    scopes official Windows/macOS.
+- source_type: linux
+  source_id: com.calibre_ebook.calibre
+  brief_slug: calibre
+  identity_source: https://flathub.org/apps/com.calibre_ebook.calibre
+  reviewed_utc: '2026-12-10T14:08:40Z'
+  scope_note: Exact desktop Flatpak manifest command calibre, archive /app/lib/calibre
+    layout, and upstream post-install symlink logic provide a scoped process/path
+    pair. Command-line marker is derived; confirm current Flatpak argv on host. Three
+    NVD product-mention CVEs despite zero CPE-filter results.
+- source_type: macos
+  source_id: '1091189122'
+  brief_slug: bear
+  identity_source: https://apps.apple.com/ee/app/bear-markdown-notes-journal/id1091189122
+  reviewed_utc: '2026-12-10T14:08:40Z'
+  scope_note: Apple Mac Store exact bundle matched to historical crash report with
+    Bear process and /Applications/Bear.app/Contents/MacOS/Bear path; current 3.x
+    host confirmation required. Optional bearcli documented separately.
+- source_type: windows
+  source_id: 9N0DX20HK701
+  brief_slug: windows-terminal
+  identity_source: https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701
+  reviewed_utc: '2026-12-10T14:08:40Z'
+  scope_note: Exact Microsoft Store product ID and stable package family matched to
+    Microsoft issue showing WindowsTerminal.exe under WindowsApps; process/path guard
+    required. Two Microsoft advisory CVEs.
+- source_type: linux
+  source_id: eu.betterbird.Betterbird
+  brief_slug: betterbird
+  identity_source: https://flathub.org/apps/eu.betterbird.Betterbird
+  reviewed_utc: '2026-12-10T14:08:40Z'
+  scope_note: Exact Flathub desktop manifest launches native /app/lib/betterbird/betterbird;
+    Linux-only indicator despite Windows and macOS support.
+- source_type: linux
+  source_id: net.ankiweb.Anki
+  brief_slug: anki
+  identity_source: https://flathub.org/apps/net.ankiweb.Anki
+  reviewed_utc: '2026-12-10T14:08:40Z'
+  scope_note: Exact Flathub manifest command anki and Flathub issue observed /app/bin/anki;
+    guarded Linux detection. Three NVD product-mention CVEs missed by CPE-family filter.
+- source_type: macos
+  source_id: '553245401'
+  brief_slug: friendly-streaming-browser
+  identity_source: https://apps.apple.com/us/app/friendly-streaming-browser/id553245401
+  reviewed_utc: '2026-12-10T14:08:40Z'
+  scope_note: Apple Mac Store ID and bundle match older crash report with Friendly
+    Streaming process and /Applications app-bundle image path; current release path
+    should be rechecked.
+- source_type: linux
+  source_id: io.github.aandrew_me.ytdn
+  brief_slug: ytdownloader
+  identity_source: https://flathub.org/apps/io.github.aandrew_me.ytdn
+  reviewed_utc: '2026-12-10T14:08:40Z'
+  scope_note: Exact Flathub manifest installs wrapper and invokes /app/main/ytdownloader
+    Electron image; guarded Linux process detection for that package.
+- source_type: linux
+  source_id: com.logseq.Logseq
+  brief_slug: logseq
+  identity_source: https://flathub.org/apps/com.logseq.Logseq
+  reviewed_utc: '2026-12-10T14:09:04Z'
+  scope_note: Exact Flathub manifest compiles Logseq 0.10.15 and invokes /app/logseq/Logseq
+    through run.sh; Linux package ID and image path are scoped. Verify installed Flatpak
+    commit/version; do not transfer this Linux link to Windows or macOS editions.
+- source_type: linux
+  source_id: dev.zed.Zed
+  brief_slug: zed
+  identity_source: https://flathub.org/apps/dev.zed.Zed
+  reviewed_utc: '2026-12-10T14:09:04Z'
+  scope_note: Exact Flathub manifest configures zed-wrapper with editor_binary=/app/bin/zed
+    and installs upstream Linux release into /app/bin. Verify installed Flatpak commit/version;
+    do not transfer this Linux link to Windows or macOS editions.
+- source_type: linux
+  source_id: com.github.xournalpp.xournalpp
+  brief_slug: xournalpp
+  identity_source: https://flathub.org/apps/com.github.xournalpp.xournalpp
+  reviewed_utc: '2026-12-10T14:09:04Z'
+  scope_note: Exact Flathub manifest pins upstream v1.3.8 and command xournalpp-wrapper;
+    tagged upstream CMake installs wrapper and xournalpp to bin. Verify installed
+    Flatpak commit/version; do not transfer this Linux link to Windows or macOS editions.

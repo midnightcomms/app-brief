@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft%20Media%20Player%20app
+  scope_note: No exact CPE was verified for Windows Media Player Store item 9WZDNCRFJ3PT and Microsoft.ZuneMusic app.
+cves: []
+checked_utc: '2026-12-10T13:41:42Z'
+window_start_utc: '2026-06-10'

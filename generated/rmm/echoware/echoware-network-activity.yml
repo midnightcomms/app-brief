@@ -1,0 +1,25 @@
+title: EchoWare Remote Support System Process Network Activity
+id: 4443acd0-a717-5919-a9e8-dcd63853253f
+description: Finds network connections by Windows processes associated with EchoWare
+  Remote Support System; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://sourceforge.net/p/echovnc/news/2005/08/echowinvnc-version-10-released/
+- https://sourceforge.net/p/echovnc/news/2005/11/echoware-remote-support-system-now-available/
+- https://sourceforge.net/projects/echovnc/
+- https://sourceforge.net/projects/echovnc/files/OldFiles/
+- https://www.softpedia.com/get/Internet/Servers/Other-Servers/Echogent-EchoServer.shtml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \echoWinVNC.exe
+  condition: selection

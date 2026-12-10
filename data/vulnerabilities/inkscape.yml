@@ -1,0 +1,12 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:inkscape:inkscape:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Inkscape
+  scope_note: >-
+    NVD maps the Inkscape vector editor family. The two bounded
+    virtualMatchString queries returned no CVEs published from 2026-06-10
+    through 2026-12-10 UTC. Extension and library issues are separate scopes.
+cves: []
+checked_utc: '2026-12-10T13:14:34Z'
+window_start_utc: '2026-06-10'

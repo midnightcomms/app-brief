@@ -1,0 +1,7 @@
+// Application: Windows Photo Viewer
+// Category: photo-video
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Photos.exe") and (FolderPath startswith "C:\\Program Files\\WindowsApps\\Microsoft.Windows.Photos_")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

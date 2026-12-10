@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Greenlight+Xbox+Cloud
+  scope_note: >-
+    Exact NVD CPE searches for Greenlight Xbox Cloud, unknownskl Greenlight,
+    and greenlight-desktop returned zero results on 2026-12-10. This does not
+    include the retired Steam Greenlight brand or Xbox/Microsoft components.
+cves: []
+checked_utc: '2026-12-10T14:03:11Z'
+window_start_utc: '2026-06-10'

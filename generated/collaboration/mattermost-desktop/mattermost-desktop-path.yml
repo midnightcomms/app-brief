@@ -1,0 +1,24 @@
+title: Mattermost Desktop Application Path Presence
+id: 70a518c4-c1f1-5ab4-bc76-f461a89a6db8
+description: Finds Mattermost Desktop process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://docs.mattermost.com/deployment-guide/desktop/desktop-msi-installer-and-group-policy-install
+- https://docs.mattermost.com/deployment-guide/desktop/desktop-vdi-deployment
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Mattermost.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Mattermost\
+  condition: selection_name and selection_path

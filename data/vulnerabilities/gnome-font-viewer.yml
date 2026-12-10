@@ -1,0 +1,9 @@
+cpe:
+  status: matched
+  identifiers:
+  - 'cpe:2.3:a:gnome:gnome-font-viewer:3.34.0:*:*:*:*:*:*:*'
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=gnome-font-viewer
+  scope_note: Historical family identity only; NVD's versioned entries stop at 3.34.0 while the reviewed Flathub manifest builds 50.0.
+cves: []
+checked_utc: '2026-12-10T14:05:41Z'
+window_start_utc: '2026-06-10'

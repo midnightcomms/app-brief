@@ -3,7 +3,7 @@ id: 357738bf-e008-5cb4-a6bd-275d6bad728c
 description: Finds IrfanView process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-10'
 references:
 - https://hepokon365.hatenablog.com/entry/2024/04/06/210000
 falsepositives:

@@ -1,0 +1,7 @@
+// Application: Mattermost Desktop
+// Category: collaboration
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("com.Mattermost.Desktop") and (FolderPath startswith "/app/main/com.Mattermost.Desktop" or FolderPath startswith "/app/bin/mattermost-flatpak")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

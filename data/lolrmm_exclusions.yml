@@ -323,3 +323,90 @@ exclusions:
   - https://lolrmm.io/tools/unisystem-rmm/
   - https://xelvarunetio.pro/
   reviewed_utc: '2026-12-08T22:03:52Z'
+- source_url: https://lolrmm.io/tools/netviewer-gotomeet/
+  name: Netviewer (GoToMeet)
+  reason: This composite source label conflates the acquired historical Netviewer product
+    with the separately branded GoToMeeting service. The exact Netviewer source entry
+    remains in research; a second merged card would misstate product identity.
+  checked_urls:
+  - https://lolrmm.io/tools/netviewer-gotomeet/
+  - https://www.sec.gov/Archives/edgar/data/877890/000087789013000016/ctxs12-31x201210xk.htm
+  - https://www.goto.com/meeting/join
+  reviewed_utc: '2026-12-10T13:05:50Z'
+- source_url: https://lolrmm.io/tools/sophos-remote-management-system/
+  name: Sophos-Remote Management System
+  reason: Sophos Remote Management System was a component of the retired Sophos Enterprise
+    Console endpoint-security management stack, not a standalone remote-support or
+    MSP RMM product. Its processes should be researched under the Sophos endpoint
+    security identity rather than shown as a separate RMM card.
+  checked_urls:
+  - https://lolrmm.io/tools/sophos-remote-management-system/
+  - https://support.sophos.com/support/s/article/KBA-000002911?language=en_US
+  - https://community.sophos.com/on-premise-endpoint/f/sophos-endpoint-software/5725/sophos-remote-management-system
+  reviewed_utc: '2026-12-10T13:05:50Z'
+- source_url: https://lolrmm.io/tools/weezo/
+  name: Weezo
+  reason: Weezo was a historical personal file-sharing and remote-content web server,
+    not a managed endpoint or technician remote-support product. Its unrelated
+    present-day namesakes make an RMM card especially ambiguous.
+  checked_urls:
+  - https://lolrmm.io/tools/weezo/
+  - https://alternativeto.net/software/weezo/about/
+  - https://www.itespresso.fr/partage-de-fichiers-les-projets-de-reseaux-communautaires-prives-poussent-20730.html/2?amp=1
+  reviewed_utc: '2026-12-10T13:05:50Z'
+- source_url: https://lolrmm.io/tools/pocket-controller-soti-xsight/
+  name: Pocket Controller (Soti Xsight)
+  reason: This composite row conflates retired SOTI Pocket Controller with its distinct
+    successor XSight and lists WyseBrowser.exe and PocketCloudService.exe from Wyse
+    PocketCloud, an unrelated vendor. Existing SOTI Pocket Controller and Wyse
+    PocketCloud briefs cover their verified products separately. Do not promote
+    this mixed identity to a third RMM card.
+  checked_urls:
+  - https://lolrmm.io/tools/pocket-controller-soti-xsight/
+  - https://soti.net/products/soti-pocket-controller/
+  - https://www.advanceduninstaller.com/PocketCloud-Windows-Companion-985ee1be442a70d7e9137988d4905244-application.htm
+  - https://www.processlibrary.com/en/directory/files/cli/428631/
+  reviewed_utc: '2026-12-10T13:14:18Z'
+- source_url: https://lolrmm.io/tools/mionet-also-known-as-wd-anywhere-access/
+  name: MioNet (Also known as WD Anywhere Access)
+  reason: WD Anywhere Access powered by MioNet was an NAS and remote-file-access
+    client, not a technician remote-control or managed endpoint agent. Withhold
+    from the RMM queue; a separately sourced file-sharing brief can cover it.
+  checked_urls:
+  - https://lolrmm.io/tools/mionet-also-known-as-wd-anywhere-access/
+  - https://manuals.plus/m/e0aeff6c31fd7dc95ac69faa2774af3f0e0f11d3f19cbc626cc8a1fb67ff431b.pdf#page=16
+  - https://manuals.plus/m/56f88f75e5d2931712c772bd8fa138fb8f0cdc925bb661e43e6335aad922781a
+  reviewed_utc: '2026-12-10T13:16:17Z'
+- source_url: https://lolrmm.io/tools/mionet-wd-anywhere-access/
+  name: MioNet (WD Anywhere Access)
+  reason: Duplicate source label for the same WD Anywhere Access/MioNet remote-file
+    product; it has no independently demonstrated RMM agent or desktop-control
+    role. Withhold from the RMM queue pending file-sharing classification.
+  checked_urls:
+  - https://lolrmm.io/tools/mionet-wd-anywhere-access/
+  - https://manuals.plus/m/e0aeff6c31fd7dc95ac69faa2774af3f0e0f11d3f19cbc626cc8a1fb67ff431b.pdf#page=16
+  reviewed_utc: '2026-12-10T13:16:17Z'
+- source_url: https://lolrmm.io/tools/gatherplace-desktop-sharing/
+  name: GatherPlace-desktop sharing
+  reason: This name is a feature-level application-control label for GatherPlace
+    web conferencing, not a separately distributed RMM product. GatherWorks and
+    customer documentation describe one GatherPlace GP4/GP5 meeting client that
+    also supports training and remote assistance. A future collaboration brief
+    should cover the product once its installed package is independently scoped.
+  checked_urls:
+  - https://lolrmm.io/tools/gatherplace-desktop-sharing/
+  - https://www.studyplace.us/about
+  - https://www.pottersschool.org/h?id=507073
+  - https://www.pottersschool.org/kb?id=186549
+  reviewed_utc: '2026-12-10T13:16:17Z'
+- source_url: https://lolrmm.io/tools/remobo/
+  name: Remobo
+  reason: AWIT Systems Remobo was an instant private-network/VPN client for joining
+    peers and sharing files; remote desktop was a use of that network with another
+    service, not a Remobo technician-control agent. Reclassify under VPN if an
+    independently scoped endpoint brief is later completed.
+  checked_urls:
+  - https://lolrmm.io/tools/remobo/
+  - https://www.softpedia.com/get/Network-Tools/Misc-Networking-Tools/Remobo.shtml
+  - https://freewaregenius.com/remobo-instant-vpn-filesharing-and-remote-desktop-control/
+  reviewed_utc: '2026-12-10T13:18:36Z'

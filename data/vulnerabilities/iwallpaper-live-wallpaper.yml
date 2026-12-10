@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=iWallpaper+Live+Wallpaper
+  scope_note: NVD returned no iWallpaper or iWallpaper Live Wallpaper CPE on 2026-12-10; separately published wallpaper apps with similar names are excluded.
+cves: []
+checked_utc: '2026-12-10T13:35:26Z'
+window_start_utc: '2026-06-10'

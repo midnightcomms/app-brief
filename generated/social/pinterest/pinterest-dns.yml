@@ -1,0 +1,21 @@
+title: Pinterest DNS Presence
+id: a567d23e-d54f-57e7-bb4a-e2f1680354a1
+description: Finds DNS lookups for documented Pinterest destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://newsroom.pinterest.com/company/
+falsepositives:
+- Ordinary website visit, preview, or authorized use; corroborate with account and
+  browser records.
+level: informational
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+    - www.pinterest.com
+  condition: selection_exact

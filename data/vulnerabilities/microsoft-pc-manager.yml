@@ -1,0 +1,21 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:microsoft:pc_manager:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft%20PC%20Manager
+  scope_note: NVD PC Manager application family explicitly links to Store ID 9PM860492SZD; affected versions still require per-CVE review.
+cves:
+- id: CVE-2026-58636
+  published_utc: '2026-07-14'
+  summary: Local elevation of privilege through improper link resolution before file access in Microsoft PC Manager; affected versions precede 3.21.6.0.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-50438
+  published_utc: '2026-07-14'
+  summary: Local elevation of privilege through improper link resolution before file access in Microsoft PC Manager; affected versions precede 3.22.1.0.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+checked_utc: '2026-12-10T13:05:20Z'
+window_start_utc: '2026-06-10'

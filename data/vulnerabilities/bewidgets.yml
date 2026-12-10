@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=BeXCool%20BeWidgets
+  scope_note: No exact CPE was verified for BeXCool BeWidgets Microsoft Store item 9NQ07FG50H2Q.
+cves: []
+checked_utc: '2026-12-10T13:30:31Z'
+window_start_utc: '2026-06-10'

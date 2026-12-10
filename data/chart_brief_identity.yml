@@ -1,7 +1,15 @@
 # Identity-only links. The chart records remain in progress; these links do not
 # attribute a brief's endpoint indicators to an exact store package.
-reviewed_utc: '2026-12-07T03:59:10Z'
+reviewed_utc: '2026-12-10T14:21:44Z'
 links:
+- source_type: linux
+  source_id: org.mozilla.thunderbird
+  brief_slug: mozilla-thunderbird
+  identity_source: https://flathub.org/apps/org.mozilla.thunderbird
+  corroboration_source: https://support.mozilla.org/en-US/kb/installing-thunderbird-linux
+  corroboration_party: first-party
+  scope_note: Thunderbird documents this exact current Flathub ID, but the executable path of this package has not been reviewed. The Linux chart remains in progress; older org.mozilla.Thunderbird paths are not assumed to apply.
+  status: in-progress
 - source_type: windows
   source_id: 9MV4LSCDRFLT
   brief_slug: gamma
@@ -61,16 +69,6 @@ links:
   scope_note: QuillBot's Windows app page links this exact Microsoft Store ID for its desktop writing
     widget. It is distinct from the browser extension and Office add-in; no package-specific endpoint
     indicators are reviewed here.
-  status: in-progress
-- source_type: linux
-  source_id: org.filezillaproject.Filezilla
-  brief_slug: filezilla
-  identity_source: https://flathub.org/apps/org.filezillaproject.Filezilla
-  corroboration_source: https://github.com/flathub/org.filezillaproject.Filezilla/blob/master/org.filezillaproject.Filezilla.json
-  corroboration_party: third-party
-  scope_note: The Flathub manifest builds the standard FileZilla client from its source archive, together
-    with dependencies and Flatpak patches; it is not FileZilla Pro. This community package is not verified
-    as vendor-published, and its installed process, paths, and signer remain unreviewed.
   status: in-progress
 - source_type: windows
   source_id: 9PF9RTKMMQ69
@@ -199,15 +197,6 @@ links:
   corroboration_party: first-party
   status: in-progress
 - source_type: windows
-  source_id: 9PC3H3V7Q9CH
-  brief_slug: rufus
-  identity_source: https://www.microsoft.com/en-us/p/rufus/9pc3h3v7q9ch
-  scope_note: The maintainer confirms exact Store ID as his official build; vendor FAQ names rufus.exe
-    but exact current Store image path was not verified.
-  corroboration_source: https://rufus.ie/
-  corroboration_party: first-party
-  status: in-progress
-- source_type: windows
   source_id: 9MVVSZK43QQW
   brief_slug: draw-io-diagrams
   identity_source: https://www.microsoft.com/en-us/p/drawio-diagrams/9mvvszk43qqw
@@ -224,4 +213,99 @@ links:
     and MSIX but a Store package image path is not verified.
   corroboration_source: https://windirstat.net/download
   corroboration_party: first-party
+  status: in-progress
+- source_type: windows
+  source_id: 9NXQXXLFST89
+  brief_slug: disney-plus
+  identity_source: https://www.microsoft.com/en-us/p/disney/9nxqxxlfst89
+  corroboration_source: https://help.disneyplus.com/article/disneyplus-en-il-windows
+  corroboration_party: first-party
+  scope_note: Disney+ confirms a Store app; the new brief is web-service scope and has no current Store executable/path/signature
+  status: in-progress
+- source_type: windows
+  source_id: 9PFHDSF91B9R
+  brief_slug: pinterest
+  identity_source: https://www.microsoft.com/en-us/p/pinterest/9pfhdsf91b9r
+  corroboration_source: https://newsroom.pinterest.com/company/
+  corroboration_party: first-party
+  scope_note: Pinterest web service is official, but the Store PWA package has no current package-specific executable/path/signature
+  status: in-progress
+- source_type: windows
+  source_id: 9NDJWKSTBT25
+  brief_slug: tradingview
+  identity_source: https://www.microsoft.com/en-us/p/tradingview/9ndjwkstbt25
+  corroboration_source: https://www.tradingview.com/desktop/
+  corroboration_party: first-party
+  scope_note: TradingView desktop product and Store listing align by title and publisher, but observed TradingView.Desktop_
+    MSIX may come from direct download; exact Store ID-to-family mapping is unverified.
+  status: in-progress
+- source_type: macos
+  source_id: '1182481622'
+  brief_slug: geogebra-classic-6
+  identity_source: https://apps.apple.com/at/app/geogebra-classic-6/id1182481622
+  corroboration_source: https://geogebra.github.io/docs/reference/en/GeoGebra_Installation/
+  corroboration_party: first-party
+  scope_note: Vendor guide links exact Mac Store ID; sampled Classic 6 Info.plist provides Mac executable and Homebrew
+    records bundle path, but sampled evidence is older/cross-channel. Keep chart in progress pending current Store
+    receipt.
+  status: in-progress
+- source_type: macos
+  source_id: '6667100978'
+  brief_slug: paperless-vtoken
+  identity_source: https://apps.apple.com/ro/app/paperless-vtoken/id6667100978
+  corroboration_source: https://www.certsign.ro/ro/document/paperless-websign-guide/
+  corroboration_party: first-party
+  scope_note: certSIGN 2026 guide links exact Mac Store ID; Mac executable/path not established, so Windows MSI
+    indicators in brief do not complete Mac chart.
+  status: in-progress
+- source_type: windows
+  source_id: 9NLVZBZ2WZ28
+  brief_slug: ilovepdf-desktop
+  identity_source: https://www.microsoft.com/el-gr/p/ilovepdf-pdf-reader-και-editor/9nlvzbz2wz28
+  corroboration_source: https://www.ilovepdf.com/desktop
+  corroboration_party: first-party
+  scope_note: Vendor documents Windows Store edition; reviewed iLovePDF.exe is a separate installer build, so exact
+    Store package remains in progress.
+  status: in-progress
+- source_type: windows
+  source_id: 9N6GL0BVKPHN
+  brief_slug: firstorder-authenticator
+  identity_source: https://www.microsoft.com/en-us/p/authenticator-app-2fa-by-firstorder/9n6gl0bvkphn
+  corroboration_source: https://authenticator.firstorder.ai/
+  corroboration_party: first-party
+  scope_note: Publisher links exact Store item; WindowsApps family and guarded Authenticator.exe observed independently but
+    exact Store ID-to-family manifest mapping is not verified. Direct installer is separate.
+  status: in-progress
+- source_type: windows
+  source_id: 9NZWS5X28P0J
+  brief_slug: onepassword
+  identity_source: https://www.microsoft.com/en-us/p/1password/9nzws5x28p0j
+  corroboration_source: https://www.1password.community/1password-at-home-31/beta-release-new-msix-installer-for-1password-for-windows-21808/index2.html
+  corroboration_party: first-party
+  scope_note: Product brief has Windows/Mac/Linux endpoint indicators, but the Windows Store exact ID-to-package-family mapping
+    has not been proven; leave chart in progress.
+  status: in-progress
+- source_type: linux
+  source_id: org.azahar_emu.Azahar
+  brief_slug: azahar
+  identity_source: https://flathub.org/apps/org.azahar_emu.Azahar
+  corroboration_source: https://github.com/flathub/org.azahar_emu.Azahar/blob/master/org.azahar_emu.Azahar.json
+  corroboration_party: third-party
+  scope_note: The exact Flathub manifest builds Azahar, but the launcher path is contextual and a current installed emulator image path has not been verified. Keep this package chart in progress while retaining one product card.
+  status: in-progress
+- source_type: linux
+  source_id: be.alexandervanhee.gradia
+  brief_slug: gradia
+  identity_source: https://flathub.org/apps/be.alexandervanhee.gradia
+  corroboration_source: https://github.com/flathub/be.alexandervanhee.gradia/blob/master/be.alexandervanhee.gradia.json
+  corroboration_party: third-party
+  scope_note: The exact Flathub manifest declares the Gradia command, but the expected /app/bin path is contextual and has not been observed for an installed package. Keep this chart in progress while retaining one product card.
+  status: in-progress
+- source_type: windows
+  source_id: 9PM6W4F0XW3H
+  brief_slug: one-photo-viewer
+  identity_source: https://www.microsoft.com/en-us/p/one-photo-viewer/9pm6w4f0xw3h
+  corroboration_source: https://onephotoviewer.com/download/
+  corroboration_party: first-party
+  scope_note: The developer links this exact free Microsoft Store item, but the brief's process and guarded path detection cover the separate legacy installer. The Store executable is unverified, so the chart remains in progress.
   status: in-progress

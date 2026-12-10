@@ -1,0 +1,25 @@
+title: Twinkle Tray Application Process Presence
+id: c5f97e24-0d1e-5353-aa96-76960b7a5ca6
+description: Finds Windows processes associated with Twinkle Tray for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/xanderfrangos/twinkle-tray/blob/master/README.md
+- https://www.freefixer.com/library/file/Twinkle%20Tray.exe-319199/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Twinkle Tray.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\38002AlexanderFrangos.TwinkleTray_
+  condition: selection_name and selection_path

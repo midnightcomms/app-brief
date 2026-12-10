@@ -1,0 +1,23 @@
+title: SkyFex Remote Desktop Application Process Presence
+id: a76df7ff-5dfb-51de-a61d-0f09b09059f1
+description: Finds Windows processes associated with SkyFex Remote Desktop for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.shouldiremoveit.com/SkyFex-Remote-Desktop-52163-program.aspx
+- https://www.skyfex.com/terms.php
+- https://www.skyfex.com/tour/downloads.php
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \SkyFexRC.exe
+  condition: selection

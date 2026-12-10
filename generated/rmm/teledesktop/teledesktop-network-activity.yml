@@ -1,0 +1,25 @@
+title: PotomacSoft TeleDesktop Process Network Activity
+id: 98f351bc-4e14-5d69-bc30-5946618624a5
+description: Finds network connections by Windows processes associated with PotomacSoft
+  TeleDesktop; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://lolrmm.io/tools/teledesktop/
+- https://processchecker.com/file/pstlaunch.exe.html
+- https://www.geekstogo.com/forum/topic/147474-annoying-ads-hkt-log/
+- https://www.processlibrary.com/ja/directory/files/ptdskhost/463640/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ptdskhost.exe
+    - \ptdsksrv.exe
+  condition: selection

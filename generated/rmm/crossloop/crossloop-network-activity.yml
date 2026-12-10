@@ -1,0 +1,24 @@
+title: CrossLoop Process Network Activity
+id: 725f0900-61a3-58e6-908b-4474a179648f
+description: Finds network connections by Windows processes associated with CrossLoop;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.shouldiremoveit.com/CrossLoop-88537-program.aspx
+- https://www.theregister.com/off-prem/2014/02/02/another-one-bites-the-dust-avg-kills-its-remote-access-service/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \CrossLoopService.exe
+    - \CrossLoopConnect.exe
+    - \CrossLoop.exe
+  condition: selection

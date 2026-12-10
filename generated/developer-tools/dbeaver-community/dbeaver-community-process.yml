@@ -1,0 +1,27 @@
+title: DBeaver Community Application Process Presence
+id: b02c97c2-453b-54c6-83f8-27b1369e0931
+description: Finds Windows processes associated with DBeaver Community for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/dbeaver/dbeaver/issues/42212
+- https://github.com/dbeaver/dbeaver/wiki/Command-Line
+- https://github.com/orgs/dbeaver/discussions/37282
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \dbeaver.exe
+    - \dbeaverc.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\DBeaver\
+  condition: selection_name and selection_path

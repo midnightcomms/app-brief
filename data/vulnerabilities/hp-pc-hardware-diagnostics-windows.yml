@@ -1,0 +1,12 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:hp:pc_hardware_diagnostics:-:*:*:*:*:windows:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=HP+PC+Hardware+Diagnostics+Windows
+  scope_note: >-
+    NVD identifies the Windows PC Hardware Diagnostics product; its listed CPE
+    records are an unspecified version and version 2.2.0.0. Store package
+    versions and HP SoftPaq builds require their own version assessment.
+cves: []
+checked_utc: '2026-12-10T13:49:30Z'
+window_start_utc: '2026-06-10'

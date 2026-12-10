@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Spark%20Classic%20Readdle
+  scope_note: Exact Spark Classic Mac edition CPE not established; newer Spark Desktop and Ignite Realtime Spark excluded.
+cves: []
+checked_utc: '2026-12-10T13:57:00Z'
+window_start_utc: '2026-06-10'

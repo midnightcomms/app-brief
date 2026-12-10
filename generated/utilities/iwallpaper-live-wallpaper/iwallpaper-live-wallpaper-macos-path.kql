@@ -1,0 +1,7 @@
+// Application: iWallpaper - Live Wallpaper
+// Category: utilities
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("iwallpaperhelper") and (FolderPath startswith "/Applications/iwallpaper.app/")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

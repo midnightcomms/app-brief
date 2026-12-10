@@ -1,0 +1,27 @@
+title: Parallels Access Application Path Presence
+id: f534e8d3-c8e1-5b2a-9717-a0790f7fbd0c
+description: Finds Parallels Access process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/Parallels-Access-7d0d24fc3b1eb55973c37b3c99668e9d-application.htm
+- https://www.advanceduninstaller.com/Parallels-Access-f8187d037ec06dfd521d666e24b73b91-application.htm
+- https://www.parallels.com/about/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \prl_deskctl_agent.exe
+    - \prl_pm_service.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Parallels\Parallels Access\Application\
+    - C:\Program Files\Parallels\Parallels Access\Application\
+  condition: selection_name and selection_path

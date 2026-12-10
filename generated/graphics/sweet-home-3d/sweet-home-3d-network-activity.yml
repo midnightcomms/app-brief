@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Swee
   Home 3D; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-10'
 references:
 - https://www.sweethome3d.com/support/forum/viewthread_thread%2C10427_lastpage%2Cyes
 falsepositives:

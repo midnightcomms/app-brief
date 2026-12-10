@@ -39,7 +39,7 @@ class ChartBriefIdentityTests(unittest.TestCase):
         result = chart_brief_identity.load_links(self.records, {}, {})
         self.assertEqual(len(result), len(self.payload["links"]))
         self.assertNotIn(("macos", "1352778147"), result)
-        self.assertEqual(result[("linux", "org.filezillaproject.Filezilla")]
+        self.assertEqual(result[("windows", "9NBLGGH5L9XT")]
                          ["corroboration_party"], "third-party")
         by_id = {(r["source_type"], r[chart_brief_identity.IDENTITY_KEYS[r["source_type"]]]): r
                  for r in self.records}
@@ -94,8 +94,8 @@ class ChartBriefIdentityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing corroboration or scope"):
             self.load_mutated(lambda data: data["links"][0].update(scope_note=""))
 
-    def test_third_party_manifest_must_name_exact_package(self):
-        product_id = "org.filezillaproject.Filezilla"
+    def test_third_party_source_must_name_exact_package(self):
+        product_id = "9NBLGGH5L9XT"
         def set_manifest(data, source):
             next(item for item in data["links"] if item["source_id"] == product_id).update(
                 corroboration_source=source)
@@ -112,9 +112,9 @@ class ChartBriefIdentityTests(unittest.TestCase):
         ):
             with self.subTest(source=source), self.assertRaisesRegex(ValueError, "identify exact package"):
                 self.load_mutated(lambda data: set_manifest(data, source))
-        links = self.load_mutated(lambda data: set_manifest(data, f"https://flathub.org/apps/{product_id}"))
-        self.assertEqual(links[("linux", product_id)]["corroboration_source"],
-                         f"https://flathub.org/apps/{product_id}")
+        links = self.load_mutated(lambda data: set_manifest(data, f"https://apps.microsoft.com/detail/{product_id}"))
+        self.assertEqual(links[("windows", product_id)]["corroboration_source"],
+                         f"https://apps.microsoft.com/detail/{product_id}")
 
     def test_future_or_malformed_review_timestamp_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "future UTC"):

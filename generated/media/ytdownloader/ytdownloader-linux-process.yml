@@ -1,0 +1,21 @@
+title: ytDownloader Linux Process Presence
+id: cfd60db3-b87a-59e5-bf68-aeab0a8b97ee
+description: Finds Linux processes associated with ytDownloader; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/flathub/io.github.aandrew_me.ytdn/blob/master/io.github.aandrew_me.ytdn.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /ytdownloader
+    CommandLine|contains: /app/main/ytdownloader
+  condition: selection_guarded_1

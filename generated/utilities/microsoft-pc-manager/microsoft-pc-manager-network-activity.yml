@@ -1,0 +1,26 @@
+title: Microsoft PC Manager Process Network Activity
+id: 9b420e65-ec3b-5f8b-962d-e75b1199b231
+description: Finds network connections by Windows processes associated with Microsoft
+  PC Manager; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://analysepc.malekal.com/en/executables/mspcmanager-exe/
+- https://www.file.net/process/mspcmanagerservice.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \MSPCManager.exe
+    - \MSPCManagerService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Microsoft.MicrosoftPCManager_
+  condition: selection_name and selection_path

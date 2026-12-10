@@ -61,6 +61,7 @@ ALIASES = {
     "mionet-wd-anywhere-access": "mionet-wd-anywhere-access",
     # XSight replaced Pocket Controller; its endpoint identity is separate.
     "pocket-controller-soti-xsight": "soti-xsight",
+    "ntr-remote": "ntrsupport-pro",
     "netviewer-gotomeet": "netviewer",
     "quest-kace-agent-formerly-dell-kace": "quest-kace-agent",
     "jump-desktop": "jump-desktop-connect",

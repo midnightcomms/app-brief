@@ -1,0 +1,25 @@
+title: PotomacSoft TeleDesktop Application Process Presence
+id: 3478fb0a-e93e-5b4e-b98f-cc39a424896c
+description: Finds Windows processes associated with PotomacSoft TeleDesktop for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://lolrmm.io/tools/teledesktop/
+- https://processchecker.com/file/pstlaunch.exe.html
+- https://www.geekstogo.com/forum/topic/147474-annoying-ads-hkt-log/
+- https://www.processlibrary.com/ja/directory/files/ptdskhost/463640/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ptdskhost.exe
+    - \ptdsksrv.exe
+  condition: selection

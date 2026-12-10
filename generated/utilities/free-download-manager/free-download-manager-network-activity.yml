@@ -1,0 +1,26 @@
+title: Free Download Manager Process Network Activity
+id: 2771011a-fc59-5b66-94ed-377ecd8b3f7a
+description: Finds network connections by Windows processes associated with Free Download
+  Manager; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://vulndetect.org/topic/863/solved-free-download-manager-no-longer-detected-new-vendor/
+- https://www.advanceduninstaller.com/Free-Download-Manager-All-users--ecbe2524c122bc073a7552440273009e-application.htm
+- https://www.windowstasks.com/company/softdeluxe
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \fdm.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Softdeluxe\Free Download Manager\
+  condition: selection_name and selection_path

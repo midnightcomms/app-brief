@@ -1,0 +1,24 @@
+title: Free Download Manager Linux Process Presence
+id: 111c1561-0c1f-5b41-8bd9-4b0307ab6a0f
+description: Finds Linux processes associated with Free Download Manager; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/flathub/org.freedownloadmanager.Manager/blob/master/org.freedownloadmanager.Manager.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /fdm
+  selection_launcher:
+    CommandLine|contains:
+    - /app/extra/opt/freedownloadmanager/fdm
+  condition: selection or selection_launcher

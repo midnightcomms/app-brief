@@ -4,5 +4,5 @@
 // Purpose: presence hunting, not a maliciousness verdict.
 #event_simpleName=ProcessRollup2
 | event_platform=Win
-| ImageFileName=/\\(?:rufus\.exe)$/i
+| (ImageFileName=/\\(?:rufus\.exe)$/i and ImageFileName=/^(?:C:\\Program Files\\WindowsApps\\19453\.net\.Rufus_)/i)
 | table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

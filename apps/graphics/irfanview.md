@@ -8,18 +8,18 @@ vendor: Irfan Škiljan
 website: https://www.irfanview.com/
 chart_aliases:
 - source_type: windows
-  source_id: 9NL0R0JNNZM0
+  source_id: 9PJZ3BTL5PV6
   name: IrfanView64
-  identity_source: https://www.microsoft.com/en-us/p/irfanview/9nl0r0jnnzm0
-  corroboration_source: https://hepokon365.hatenablog.com/entry/2024/04/06/210000
+  identity_source: https://www.microsoft.com/en-us/p/irfanview64/9pjz3btl5pv6
+  corroboration_source: https://apps.microsoft.com/detail/9pjz3btl5pv6
   scope_note: A Store installation report records i_view64.exe under 30067IrfanSkiljanIrfanVie.IrfanView64_;
     historical version 4.6.7 requires current validation.
-updated: '2026-12-07'
-updated_utc: '2026-12-07T04:00:48Z'
+updated: '2026-12-10'
+updated_utc: '2026-12-10T14:11:34Z'
 supported_os:
 - name: Windows
-  scope: 64-bit Microsoft Store IrfanView64 item 9NL0R0JNNZM0; historical WindowsApps package path.
-  source: https://apps.microsoft.com/detail/9nl0r0jnnzm0
+  scope: 64-bit Microsoft Store IrfanView64 item 9PJZ3BTL5PV6; historical WindowsApps package path. Store item 9NL0R0JNNZM0 is a separate IrfanView listing.
+  source: https://apps.microsoft.com/detail/9pjz3btl5pv6
   source_party: third-party
 indicators:
   binaries:
@@ -42,11 +42,11 @@ windows_process_path_guard: true
 
 ## CPE and vulnerability identity
 
-NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=IrfanView64%20Microsoft%20Store). NVD lists IrfanView x64 CPEs for historical versions, but a distinct Store package CPE and current-version applicability were not verified for item 9NL0R0JNNZM0.
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=IrfanView64%20Microsoft%20Store). NVD lists IrfanView x64 CPEs for historical versions, but a distinct Store package CPE and current-version applicability were not verified for 64-bit Store item 9PJZ3BTL5PV6.
 
 ## Application brief
 
-[IrfanView](https://www.irfanview.com/) is a compact image viewer, editor, and converter with command-line batch processing. The ranked product is the **64-bit Microsoft Store edition**, [item 9NL0R0JNNZM0](https://apps.microsoft.com/detail/9nl0r0jnnzm0). Its viewer executable can also transform files using options such as `/convert`; plugins and non-Store installer distributions have different footprints and should be inventoried separately.
+[IrfanView](https://www.irfanview.com/) is a compact image viewer, editor, and converter with command-line batch processing. The ranked product is the **64-bit Microsoft Store edition**, [item 9PJZ3BTL5PV6](https://apps.microsoft.com/detail/9pjz3btl5pv6). A [2026 winget issue](https://github.com/microsoft/winget-pkgs/issues/388623) lists separate Store products `IrfanView` 9NL0R0JNNZM0 and `IrfanView64` 9PJZ3BTL5PV6; the source for the endpoint footprint below links the latter. Its viewer executable can also transform files using options such as `/convert`; plugins and non-Store installer distributions have different footprints and should be inventoried separately.
 
 ## Operating system support
 
@@ -90,6 +90,7 @@ No verified IrfanView-specific malware or vulnerability research story in the si
 
 - [IrfanView official site](https://www.irfanview.com/) (First party)
 - [IrfanView release history](https://www.irfanview.com/history_old.htm) (First party)
-- [IrfanView64 Store item](https://apps.microsoft.com/detail/9nl0r0jnnzm0) (Third party; platform metadata)
+- [IrfanView64 Store item](https://apps.microsoft.com/detail/9pjz3btl5pv6) (Third party; exact 64-bit identity)
 - [Store installation and exact i_view64.exe path](https://hepokon365.hatenablog.com/entry/2024/04/06/210000) (Third party)
+- [winget issue distinguishing both Store IDs](https://github.com/microsoft/winget-pkgs/issues/388623) (Third party; identity distinction)
 - [NVD IrfanView x64 product family example](https://nvd.nist.gov/vuln/detail/CVE-2024-11514) (Third party; historical family scope)

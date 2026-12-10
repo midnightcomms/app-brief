@@ -1,0 +1,7 @@
+// Application: Jan Desktop
+// Category: ai-tools
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Jan", "jan-llama-worker") and (FolderPath startswith "/app/bin/Jan" or FolderPath startswith "/app/lib/Jan/resources/bin/jan-llama-worker")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

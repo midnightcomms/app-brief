@@ -1,0 +1,9 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:arduino:arduino_ide:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Arduino%20IDE
+  scope_note: Product family includes historical IDE releases; this brief's Flathub v2 and other channels need version comparison.
+cves: []
+checked_utc: '2026-12-10T13:54:00Z'
+window_start_utc: '2026-06-10'

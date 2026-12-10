@@ -1,0 +1,25 @@
+title: FirstOrder Authenticator App Process Network Activity
+id: 2eb0ea26-c0e3-51e6-a77f-08dc0152a916
+description: Finds network connections by Windows processes associated with FirstOrder
+  Authenticator App; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://authenticator.firstorder.ai/
+- https://www.file.net/process/authenticator.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Authenticator.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\FirstOrder.AI.AuthenticatorApp_
+  condition: selection_name and selection_path

@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Refine+GNOME
+  scope_note: >-
+    Exact NVD searches for the GNOME Refine settings app and desktop settings
+    returned zero CPEs on 2026-12-10. Generic uses of the word refine and
+    GNOME/dconf component vulnerabilities are not this product identity.
+cves: []
+checked_utc: '2026-12-10T14:00:50Z'
+window_start_utc: '2026-06-10'

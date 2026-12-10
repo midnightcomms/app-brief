@@ -1,0 +1,37 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:ankiweb:anki:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Anki
+  scope_note: >-
+    Historical NVD dictionary entries name the Ankiweb Anki application family.
+    The family CPE does not establish current Flatpak version mapping, and recent
+    product-specific CVEs are not returned by bounded CPE-family CVE queries.
+cve_basis: product-mention
+cves:
+- id: CVE-2026-64677
+  published_utc: '2026-08-06'
+  summary: Anki local HTTP server path traversal can expose local files through malicious deck scripts or origin-bypass conditions before version 25.09.3.
+  evidence_url: https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-64677
+  scope_note: NVD names Anki; correlate affected version and local HTTP service behavior with the deployed Flatpak build.
+  score: 5.9
+  score_version: '4.0'
+  severity: MEDIUM
+- id: CVE-2026-58266
+  published_utc: '2026-07-07'
+  summary: Iframe user scripts in Anki's editor can access the internal localhost API before version 25.09.4.
+  evidence_url: https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-58266
+  scope_note: NVD names Anki; the API issue requires affected version and adversarial deck or script conditions.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-59153
+  published_utc: '2026-07-07'
+  summary: Insufficient origin validation on Anki's local HTTP server can permit cross-origin requests with side effects before version 25.09.3.
+  evidence_url: https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-59153
+  scope_note: NVD names Anki; this is the NVD v4.0 base score, while the project GHSA uses a different severity label.
+  score: 2.1
+  score_version: '4.0'
+  severity: LOW
+checked_utc: '2026-12-10T14:01:15Z'
+window_start_utc: '2026-06-10'

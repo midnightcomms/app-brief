@@ -4,7 +4,7 @@
 // Product-scoped process and observed signer. Signer names can span products and rotate.
 DeviceProcessEvents
 | where Timestamp > ago(30d)
-| where FileName in~ ("rufus.exe") and isnotempty(SHA1)
+| where FileName in~ ("rufus.exe") and (FolderPath startswith "C:\\Program Files\\WindowsApps\\19453.net.Rufus_") and isnotempty(SHA1)
 | join kind=inner (DeviceFileCertificateInfo
     | where Signer in~ ("Akeo Consulting")
     | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber

@@ -1,0 +1,24 @@
+title: Wintoys Application Path Presence
+id: c9dec6af-1268-5bad-ae22-a6ef7a5c7224
+description: Finds Wintoys process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://bogdan-patraucean.github.io/about/wintoys/offline.html
+- https://threatinfo.net/files/Wintoys.exe-ac92c166d174cb76dc1d819fefe2b1e4
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Wintoys.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\11413PtruceanBogdan.Wintoys_
+  condition: selection_name and selection_path

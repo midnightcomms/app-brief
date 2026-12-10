@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Pilixo
+  scope_note: No exact Pilixo Connector or Remo application CPE was returned; unrelated products with similar names are excluded.
+cves: []
+checked_utc: '2026-12-10T13:26:19Z'
+window_start_utc: '2026-06-10'

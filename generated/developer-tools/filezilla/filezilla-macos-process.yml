@@ -4,7 +4,7 @@ description: Finds macOS processes associated with FileZilla Client; corroborate
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-10'
 references:
 - https://www.hexnode.com/forums/topic/filezilla-from-hexnode-repository-installs-on-macos-but-wont-open-due-to-missing-executable-permission/
 falsepositives:

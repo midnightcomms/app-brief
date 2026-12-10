@@ -1,0 +1,21 @@
+title: Friendly Streaming Browser macOS Process Presence
+id: fdb0ec0d-7c52-58e6-971c-362aa326a15b
+description: Finds macOS processes associated with Friendly Streaming Browser; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://friendly-streaming.macupdate.com/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Friendly Streaming
+  condition: selection

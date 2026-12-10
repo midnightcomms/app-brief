@@ -1,0 +1,10 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Friendly%20Streaming%20Browser
+  scope_note: >-
+    Exact Friendly Streaming Browser CPE search returned no entries on
+    2026-12-10; WebKit and streaming-provider identities are separate.
+cves: []
+checked_utc: '2026-12-10T14:07:21Z'
+window_start_utc: '2026-06-10'

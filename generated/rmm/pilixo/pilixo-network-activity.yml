@@ -1,0 +1,28 @@
+title: Pilixo Connector Process Network Activity
+id: d94431bc-1577-5f59-ae96-ac03691aa3e5
+description: Finds network connections by Windows processes associated with Pilixo
+  Connector; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://lolrmm.io/tools/pilixo/
+- https://www.advanceduninstaller.com/Pilixo-Connector-c8d10b632d3cf7f8b15718dd49f2efee-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Mascarpone.exe
+    - \connector.exe
+    - \connector.ui.exe
+    - \connector.wss.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Pilixo\
+  condition: selection_name and selection_path

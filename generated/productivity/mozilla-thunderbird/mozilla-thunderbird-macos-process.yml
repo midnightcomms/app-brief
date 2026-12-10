@@ -1,0 +1,21 @@
+title: Mozilla Thunderbird macOS Process Presence
+id: af04a4c3-8dd4-571f-946a-0d1283228eb4
+description: Finds macOS processes associated with Mozilla Thunderbird; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://support.mozilla.org/en-US/kb/profile-manager-create-and-remove-thunderbird-profiles
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /thunderbird-bin
+  condition: selection

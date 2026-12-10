@@ -1,0 +1,23 @@
+title: GitHub Desktop Application Path Presence
+id: 0feca07e-fa90-54e3-a80a-f7beca3c763d
+description: Finds GitHub Desktop process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/desktop/desktop/issues/22558
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \GitHubDesktop.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Users\\[^\\]*\\AppData\\Local\\GitHubDesktop\\app\-[^\\]*\\GitHubDesktop\.exe$
+  condition: selection_name and selection_path

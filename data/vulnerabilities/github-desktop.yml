@@ -1,0 +1,12 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=GitHub+Desktop
+  scope_note: >-
+    Exact NVD CPE searches for GitHub Desktop, Shiftkey Desktop, and GitHub
+    Desktop Linux returned zero results on 2026-12-10. The Linux Flatpak is
+    a community packaging of a separate fork; generic Git and GitHub service
+    vulnerabilities are not this package's CVEs.
+cves: []
+checked_utc: '2026-12-10T14:04:57Z'
+window_start_utc: '2026-06-10'

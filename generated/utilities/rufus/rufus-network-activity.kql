@@ -4,5 +4,5 @@
 // Process-attributed network activity; destinations are observations, not vendor IOCs.
 DeviceNetworkEvents
 | where Timestamp > ago(30d)
-| where InitiatingProcessFileName in~ ("rufus.exe")
+| where InitiatingProcessFileName in~ ("rufus.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\WindowsApps\\19453.net.Rufus_")
 | project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

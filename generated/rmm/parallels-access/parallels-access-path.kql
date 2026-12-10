@@ -1,0 +1,7 @@
+// Application: Parallels Access
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("prl_deskctl_agent.exe", "prl_pm_service.exe") and (FolderPath startswith "C:\\Program Files (x86)\\Parallels\\Parallels Access\\Application\\" or FolderPath startswith "C:\\Program Files\\Parallels\\Parallels Access\\Application\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

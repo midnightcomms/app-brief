@@ -1,0 +1,27 @@
+title: Pilixo Connector Application Path Presence
+id: be928263-4d91-519d-8e70-0722ed643f18
+description: Finds Pilixo Connector process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://lolrmm.io/tools/pilixo/
+- https://www.advanceduninstaller.com/Pilixo-Connector-c8d10b632d3cf7f8b15718dd49f2efee-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Mascarpone.exe
+    - \connector.exe
+    - \connector.ui.exe
+    - \connector.wss.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Pilixo\
+  condition: selection_name and selection_path

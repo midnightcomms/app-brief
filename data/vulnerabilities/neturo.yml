@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Neturo
+  scope_note: No exact NVD CPE for LG Uplus Neturo was returned; generic NTR support software is a different product scope.
+cves: []
+checked_utc: '2026-12-10T13:18:36Z'
+window_start_utc: '2026-06-10'

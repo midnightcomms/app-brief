@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=EarTrumpet
+  scope_note: No exact CPE was verified for File-New-Project EarTrumpet Store item 9NBLGGH516XP.
+cves: []
+checked_utc: '2026-12-10T13:40:01Z'
+window_start_utc: '2026-06-10'

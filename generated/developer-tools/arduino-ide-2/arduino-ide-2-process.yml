@@ -1,0 +1,21 @@
+title: Arduino IDE v2 Application Process Presence
+id: 23288279-5d10-53cf-a375-b7a80041a8b1
+description: Finds Windows processes associated with Arduino IDE v2 for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://forum.arduino.cc/t/ide-hangs-on-startup-dial-tcp-lookup-downloads-arduino-cc-no-such-host/1084721
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Arduino IDE.exe
+  condition: selection

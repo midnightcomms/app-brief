@@ -1,0 +1,18 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=DBeaver%20Community%20Flatpak
+  scope_note: Older version-specific DBeaver CPEs exist, but a current exact Flathub Community package CPE was not verified.
+  historical_only: true
+cves:
+- id: CVE-2026-59824
+  published_utc: '2026-12-08'
+  summary: DBeaver XMLPanelEditor in versions through 26.0.5 can resolve external entities from crafted database XML after user interaction with the compact-value setting, possibly reading local files or making unintended requests.
+  score: 3.1
+  score_version: '3.1'
+  severity: LOW
+  evidence_url: https://github.com/dbeaver/dbeaver/security/advisories/GHSA-fjgx-27v4-9fhf
+  scope_note: Publisher advisory posted 2026-12-02; CVE record published 2026-12-08. Fixed in 26.1.0; reviewed Flatpak pins 26.2.5 and is outside affected range.
+checked_utc: '2026-12-10T13:51:00Z'
+window_start_utc: '2026-06-10'
+cve_basis: product-mention

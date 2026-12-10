@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Samsung%20Account
+  scope_note: >-
+    NVD returned Samsung Account Android app versions 10-15 and an account
+    web SDK, but none mapped the Windows Store package family
+    SAMSUNGELECTRONICSCO.LTD.SamsungAccount 1.x. Android CVE-2026-21127 is excluded.
+cves: []
+checked_utc: '2026-12-10T13:12:17Z'
+window_start_utc: '2026-06-10'

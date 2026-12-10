@@ -1,0 +1,2461 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:mozilla:thunderbird:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Mozilla%20Thunderbird
+  scope_note: The NVD application family covers Thunderbird across release channels and operating systems. Each CVE has its
+    own affected-version and platform scope; the Windows Store wrapper and Linux Flatpak may lag or differ.
+cves:
+- id: CVE-2026-147138
+  published_utc: '2026-12-08'
+  summary: 'Denial-of-service in the Networking: HTTP component. This vulnerability was fixed in Firefox 162 and Thunderbird
+    162.'
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-147127
+  published_utc: '2026-12-08'
+  summary: 'Race condition in the Networking: Cache component. This vulnerability was fixed in Firefox 162 and Thunderbird
+    162.'
+  score: 4.2
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-147126
+  published_utc: '2026-12-08'
+  summary: 'Race condition in the Networking: Cache component. This vulnerability was fixed in Firefox 162 and Thunderbird
+    162.'
+  score: 4.2
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-147106
+  published_utc: '2026-12-08'
+  summary: Information disclosure in the Crash Reporting component. This vulnerability was fixed in Firefox 162 and Thunderbird
+    162.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-147104
+  published_utc: '2026-12-08'
+  summary: 'Information disclosure in the Layout: Form Controls component. This vulnerability was fixed in Firefox 162 and
+    Thunderbird 162.'
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-147102
+  published_utc: '2026-12-08'
+  summary: Information disclosure in the Crash Reporting component. This vulnerability was fixed in Firefox 162 and Thunderbird
+    162.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-147095
+  published_utc: '2026-12-08'
+  summary: 'Privilege escalation due to use-after-free in the Machine Learning: On Device component. This vulnerability was
+    fixed in Firefox 162 and Thunderbird 162.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-103500
+  published_utc: '2026-09-30'
+  summary: An attacker could cause a heap buffer overflow by getting a user to open an email that is greater than or equal
+    to 2GB in size. This vulnerability was fixed in Thunderbird 157, Thunderbird 140.17, and Thunderbird 153.4.
+  score: 6.1
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-96869
+  published_utc: '2026-09-29'
+  summary: Information disclosure in the Networking component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, and Firefox ESR 140.17.
+  score: 4.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-100832
+  published_utc: '2026-09-29'
+  summary: 'Use-after-free in the Graphics: Canvas2D component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    140.17, Thunderbird 153.4, Firefox ESR 115.42, and Firefox ESR 140.17.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100831
+  published_utc: '2026-09-29'
+  summary: 'Use-after-free in the DOM: UI Events & Focus Handling component. This vulnerability was fixed in Firefox ESR 153.4,
+    Thunderbird 157, Thunderbird 153.4, and Firefox 157.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100830
+  published_utc: '2026-09-29'
+  summary: 'Mitigation bypass in the DOM: Navigation component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 153.4, and Firefox 157.'
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100829
+  published_utc: '2026-09-29'
+  summary: 'Mitigation bypass in the DOM: Security component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 153.4, and Firefox 157.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100828
+  published_utc: '2026-09-29'
+  summary: Mitigation bypass in the Bookmarks & History component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 153.4, and Firefox 157.
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100826
+  published_utc: '2026-09-29'
+  summary: 'Denial-of-service in the Storage: StorageManager component. This vulnerability was fixed in Firefox ESR 153.4,
+    Thunderbird 157, Thunderbird 153.4, and Firefox 157.'
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-100825
+  published_utc: '2026-09-29'
+  summary: 'Use-after-free in the JavaScript Engine: JIT component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 153.4, and Firefox 157.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100824
+  published_utc: '2026-09-29'
+  summary: Privilege escalation in the Places component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird 157,
+    Thunderbird 153.4, and Firefox 157.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100822
+  published_utc: '2026-09-29'
+  summary: 'Spoofing issue in the Networking: HTTP component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 153.4, and Firefox 157.'
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-100821
+  published_utc: '2026-09-29'
+  summary: Site isolation issue in the Panning and Zooming component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.
+  score: 4.7
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-100820
+  published_utc: '2026-09-29'
+  summary: Privilege escalation in the Address Bar component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, and Firefox ESR 140.17.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100819
+  published_utc: '2026-09-29'
+  summary: Sandbox escape due to incorrect boundary conditions in the XPCOM component. This vulnerability was fixed in Firefox
+    ESR 153.4, Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100818
+  published_utc: '2026-09-29'
+  summary: 'Sandbox escape due to use-after-free in the Widget: Gtk component. This vulnerability was fixed in Firefox ESR
+    153.4, Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, and Firefox ESR 140.17.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100817
+  published_utc: '2026-09-29'
+  summary: 'Other issue in the JavaScript: WebAssembly component. This vulnerability was fixed in Thunderbird 157 and Firefox
+    157.'
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-100816
+  published_utc: '2026-09-29'
+  summary: 'Site isolation issue in the DOM: Networking component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 153.4, and Firefox 157.'
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100815
+  published_utc: '2026-09-29'
+  summary: Use-after-free in the CSS Parsing and Computation component. This vulnerability was fixed in Firefox ESR 153.4,
+    Thunderbird 157, Thunderbird 153.4, and Firefox 157.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100814
+  published_utc: '2026-09-29'
+  summary: 'Incorrect boundary conditions in the JavaScript Engine: JIT component. This vulnerability was fixed in Firefox
+    ESR 153.4, Thunderbird 157, Thunderbird 153.4, and Firefox 157.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100813
+  published_utc: '2026-09-29'
+  summary: 'Invalid pointer in the JavaScript Engine: JIT component. This vulnerability was fixed in Thunderbird 157 and Firefox
+    157.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100812
+  published_utc: '2026-09-29'
+  summary: Denial-of-service in the Graphics component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird 157,
+    Thunderbird 153.4, and Firefox 157.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-100811
+  published_utc: '2026-09-29'
+  summary: 'Sandbox escape due to use-after-free in the DOM: Core & HTML component. This vulnerability was fixed in Firefox
+    ESR 153.4, Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, and Firefox ESR 140.17.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100810
+  published_utc: '2026-09-29'
+  summary: Other issue in the DevTools component. This vulnerability was fixed in Thunderbird 157 and Firefox 157.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100809
+  published_utc: '2026-09-29'
+  summary: Same-origin policy bypass in the DevTools component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 153.4, and Firefox 157.
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100808
+  published_utc: '2026-09-29'
+  summary: 'Mitigation bypass in the DOM: Service Workers component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 153.4, and Firefox 157.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100807
+  published_utc: '2026-09-29'
+  summary: 'Privilege escalation in the DOM: Service Workers component. This vulnerability was fixed in Firefox ESR 153.4,
+    Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, and Firefox ESR 140.17.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100806
+  published_utc: '2026-09-29'
+  summary: 'Uninitialized memory in the Graphics: WebGPU component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 153.4, and Firefox 157.'
+  score: 4.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-100805
+  published_utc: '2026-09-29'
+  summary: Race condition, use-after-free in the Audio/Video component. This vulnerability was fixed in Thunderbird 157 and
+    Firefox 157.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100804
+  published_utc: '2026-09-29'
+  summary: 'Sandbox escape due to use-after-free in the Preferences: Backend component. This vulnerability was fixed in Thunderbird
+    157 and Firefox 157.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100803
+  published_utc: '2026-09-29'
+  summary: Same-origin policy bypass in the WebExtensions component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100802
+  published_utc: '2026-09-29'
+  summary: 'Uninitialized memory in the Graphics: WebGPU component. This vulnerability was fixed in Thunderbird 157 and Firefox
+    157.'
+  score: 4.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-100801
+  published_utc: '2026-09-29'
+  summary: Privilege escalation in the DLL Services component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 159, Firefox ESR 153.6, Thunderbird 159, Thunderbird 153.6, Firefox
+    157, and Firefox ESR 140.17.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100800
+  published_utc: '2026-09-29'
+  summary: Sandbox escape due to use-after-free in the Disability Access APIs component. This vulnerability was fixed in Firefox
+    ESR 153.4, Thunderbird 157, Thunderbird 153.4, and Firefox 157.
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100799
+  published_utc: '2026-09-29'
+  summary: 'Uninitialized memory in the Graphics: WebGPU component. This vulnerability was fixed in Thunderbird 157 and Firefox
+    157.'
+  score: 4.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-100798
+  published_utc: '2026-09-29'
+  summary: 'Cryptography misuse in Storage: Quota Manager component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 153.4, and Firefox 157.'
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100797
+  published_utc: '2026-09-29'
+  summary: 'Privilege escalation due to use-after-free in the Graphics: WebRender component. This vulnerability was fixed
+    in Firefox ESR 153.4, Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox
+    ESR 140.17.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100796
+  published_utc: '2026-09-29'
+  summary: 'Use-after-free in the JavaScript: WebAssembly component. This vulnerability was fixed in Thunderbird 157 and Firefox
+    157.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100795
+  published_utc: '2026-09-29'
+  summary: Denial-of-service in the Networking component. This vulnerability was fixed in Thunderbird 157 and Firefox 157.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-100794
+  published_utc: '2026-09-29'
+  summary: Sandbox escape due to incorrect boundary conditions in the Internationalization component. This vulnerability was
+    fixed in Firefox ESR 153.4, Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, and Firefox ESR 140.17.
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100793
+  published_utc: '2026-09-29'
+  summary: JIT miscompilation in the JavaScript Engine component. This vulnerability was fixed in Thunderbird 157 and Firefox
+    157.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-100792
+  published_utc: '2026-09-29'
+  summary: 'JIT miscompilation in the JavaScript: WebAssembly component. This vulnerability was fixed in Firefox ESR 153.4,
+    Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, and Firefox ESR 140.17.'
+  score: 7.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100791
+  published_utc: '2026-09-29'
+  summary: 'Use-after-free in the DOM: Core & HTML component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100790
+  published_utc: '2026-09-29'
+  summary: Use-after-free in the XSLT component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird 157, Thunderbird
+    140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100789
+  published_utc: '2026-09-29'
+  summary: 'Use-after-free in the Graphics: Canvas2D component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100788
+  published_utc: '2026-09-29'
+  summary: 'Invalid pointer in the JavaScript: WebAssembly component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, and Firefox ESR 140.17.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100787
+  published_utc: '2026-09-29'
+  summary: Sandbox escape in the XUL component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird 157, Thunderbird
+    153.4, and Firefox 157.
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100786
+  published_utc: '2026-09-29'
+  summary: Sandbox escape due to use-after-free in the Graphics component. This vulnerability was fixed in Firefox ESR 153.4,
+    Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100785
+  published_utc: '2026-09-29'
+  summary: 'Use-after-free in the DOM: Core & HTML component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100784
+  published_utc: '2026-09-29'
+  summary: 'Use-after-free in the Layout: Text and Fonts component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100783
+  published_utc: '2026-09-29'
+  summary: Uninitialized memory in the Audio/Video component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.
+  score: 4.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-100782
+  published_utc: '2026-09-29'
+  summary: Privilege escalation due to incorrect boundary conditions in the Graphics component. This vulnerability was fixed
+    in Firefox ESR 153.4, Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox
+    ESR 140.17.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100781
+  published_utc: '2026-09-29'
+  summary: 'Sandbox escape due to incorrect boundary conditions in the Graphics: WebRender component. This vulnerability was
+    fixed in Firefox ESR 153.4, Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and
+    Firefox ESR 140.17.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100780
+  published_utc: '2026-09-29'
+  summary: 'Use-after-free in the DOM: Core & HTML component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100779
+  published_utc: '2026-09-29'
+  summary: Use-after-free in the XSLT component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird 157, Thunderbird
+    140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100778
+  published_utc: '2026-09-29'
+  summary: 'Sandbox escape due to use-after-free in the DOM: Core & HTML component. This vulnerability was fixed in Firefox
+    ESR 153.4, Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100777
+  published_utc: '2026-09-29'
+  summary: 'Use-after-free in the Graphics: Canvas2D component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100776
+  published_utc: '2026-09-29'
+  summary: 'Use-after-free in the JavaScript: WebAssembly component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, and Firefox ESR 140.17.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100775
+  published_utc: '2026-09-29'
+  summary: Sandbox escape in the Graphics component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird 157, Thunderbird
+    140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100774
+  published_utc: '2026-09-29'
+  summary: 'Use-after-free in the DOM: Core & HTML component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100773
+  published_utc: '2026-09-29'
+  summary: 'Use-after-free in the Storage: IndexedDB component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100772
+  published_utc: '2026-09-29'
+  summary: 'Use-after-free in the DOM: Core & HTML component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, and Firefox ESR 140.17.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100771
+  published_utc: '2026-09-29'
+  summary: 'Undefined behavior in the DOM: Streams component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.'
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100770
+  published_utc: '2026-09-29'
+  summary: 'Sandbox escape due to use-after-free in the DOM: Content Processes component. This vulnerability was fixed in
+    Firefox ESR 153.4, Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox
+    ESR 140.17.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100769
+  published_utc: '2026-09-29'
+  summary: 'Use-after-free in the JavaScript: WebAssembly component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, and Firefox ESR 140.17.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100768
+  published_utc: '2026-09-29'
+  summary: 'Use-after-free in the Graphics: WebGPU component. This vulnerability was fixed in Thunderbird 157 and Firefox
+    157.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100767
+  published_utc: '2026-09-29'
+  summary: 'Use-after-free in the Networking: Cache component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100766
+  published_utc: '2026-09-29'
+  summary: 'Information disclosure in the Networking: JAR component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.'
+  score: 4.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-100765
+  published_utc: '2026-09-29'
+  summary: 'Use-after-free in the JavaScript: WebAssembly component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 153.4, and Firefox 157.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100764
+  published_utc: '2026-09-29'
+  summary: 'Privilege escalation due to incorrect boundary conditions in the Graphics: WebGPU component. This vulnerability
+    was fixed in Thunderbird 157 and Firefox 157.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100763
+  published_utc: '2026-09-29'
+  summary: 'Incorrect boundary conditions in the Graphics: WebGPU component. This vulnerability was fixed in Thunderbird 157
+    and Firefox 157.'
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100762
+  published_utc: '2026-09-29'
+  summary: 'Sandbox escape due to use-after-free in the DOM: Content Processes component. This vulnerability was fixed in
+    Firefox ESR 153.4, Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox
+    ESR 140.17.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100761
+  published_utc: '2026-09-29'
+  summary: 'Privilege escalation due to use-after-free in the Graphics: WebGPU component. This vulnerability was fixed in
+    Thunderbird 157 and Firefox 157.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100760
+  published_utc: '2026-09-29'
+  summary: 'Sandbox escape in the Security: Process Sandboxing component. This vulnerability was fixed in Firefox ESR 153.4,
+    Thunderbird 157, Thunderbird 153.4, and Firefox 157.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100759
+  published_utc: '2026-09-29'
+  summary: 'Uninitialized memory in the Storage: Quota Manager component. This vulnerability was fixed in Firefox ESR 153.4,
+    Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.'
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100758
+  published_utc: '2026-09-29'
+  summary: 'Sandbox escape in the DOM: Navigation component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird
+    157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-100757
+  published_utc: '2026-09-29'
+  summary: Use-after-free in the Widget component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird 157, Thunderbird
+    140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-100756
+  published_utc: '2026-09-29'
+  summary: 'Incorrect boundary conditions in the Audio/Video: Playback component. This vulnerability was fixed in Firefox
+    ESR 153.4, Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17.'
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92240
+  published_utc: '2026-09-15'
+  summary: A malicious or compromised IMAP server can trigger an out-of-bounds read in the IMAP response parser by sending
+    an untagged '* ID' response, crashing Thunderbird. The affected parsing path is reachable before authentication. This
+    vulnerability was fixed in Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92239
+  published_utc: '2026-09-15'
+  summary: A maliciously constructed IMAP line could cause an out-of-bounds buffer read. This vulnerability was fixed in Thunderbird
+    156, Thunderbird 140.16, and Thunderbird 153.3.
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92238
+  published_utc: '2026-09-15'
+  summary: A maliciously constructed mail header could lead to multiple fields being parsed as one, or potential memory safety
+    violations. This vulnerability was fixed in Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92079
+  published_utc: '2026-09-15'
+  summary: 'Mitigation bypass in the Widget: Win32 component. This vulnerability was fixed in Firefox 156, Firefox ESR 153.3,
+    Thunderbird 156, and Thunderbird 153.3.'
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92078
+  published_utc: '2026-09-15'
+  summary: Denial-of-service in the Security component. This vulnerability was fixed in Firefox 156, Firefox ESR 153.3, Thunderbird
+    156, and Thunderbird 153.3.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-92077
+  published_utc: '2026-09-15'
+  summary: Denial-of-service in the SVG component. This vulnerability was fixed in Firefox 156, Firefox ESR 153.3, Thunderbird
+    156, and Thunderbird 153.3.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-92076
+  published_utc: '2026-09-15'
+  summary: Incorrect boundary conditions in the Networking component. This vulnerability was fixed in Firefox 156, Firefox
+    ESR 153.3, Thunderbird 156, and Thunderbird 153.3.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92075
+  published_utc: '2026-09-15'
+  summary: Mitigation bypass in the Networking component. This vulnerability was fixed in Firefox 156, Firefox ESR 153.3,
+    Thunderbird 156, and Thunderbird 153.3.
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92074
+  published_utc: '2026-09-15'
+  summary: Mitigation bypass in the Popup Blocker component. This vulnerability was fixed in Firefox 156, Firefox ESR 153.3,
+    Thunderbird 156, and Thunderbird 153.3.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92073
+  published_utc: '2026-09-15'
+  summary: Privilege escalation in the Enterprise Policies component. This vulnerability was fixed in Firefox 156, Firefox
+    ESR 153.3, Thunderbird 156, and Thunderbird 153.3.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92072
+  published_utc: '2026-09-15'
+  summary: Incorrect boundary conditions in the Safe Browsing component. This vulnerability was fixed in Firefox 156, Firefox
+    ESR 153.3, Thunderbird 156, and Thunderbird 153.3.
+  score: 8.0
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92071
+  published_utc: '2026-09-15'
+  summary: 'Sandbox escape due to incorrect boundary conditions in the Widget: Win32 component. This vulnerability was fixed
+    in Firefox 156, Firefox ESR 153.3, Thunderbird 156, and Thunderbird 153.3.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92070
+  published_utc: '2026-09-15'
+  summary: Information disclosure in the Networking component. This vulnerability was fixed in Firefox 156, Firefox ESR 153.3,
+    Thunderbird 156, and Thunderbird 153.3.
+  score: 4.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-92069
+  published_utc: '2026-09-15'
+  summary: 'Spoofing issue in the DOM: Navigation component. This vulnerability was fixed in Firefox 156, Firefox ESR 153.3,
+    Thunderbird 156, and Thunderbird 153.3.'
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-92068
+  published_utc: '2026-09-15'
+  summary: Site isolation issue in the Reader Mode component. This vulnerability was fixed in Firefox 156, Firefox ESR 153.3,
+    Thunderbird 156, and Thunderbird 153.3.
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-92067
+  published_utc: '2026-09-15'
+  summary: 'Use-after-free in the Widget: Gtk component. This vulnerability was fixed in Firefox 156, Firefox ESR 153.3, Thunderbird
+    156, and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92066
+  published_utc: '2026-09-15'
+  summary: Sandbox escape in the Profile Backup component. This vulnerability was fixed in Firefox 156 and Thunderbird 156.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92065
+  published_utc: '2026-09-15'
+  summary: 'Sandbox escape due to incorrect boundary conditions in the Widget: Win32 component. This vulnerability was fixed
+    in Firefox 156, Firefox ESR 153.3, Thunderbird 156, and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92064
+  published_utc: '2026-09-15'
+  summary: 'Sandbox escape due to incorrect boundary conditions in the Widget: Win32 component. This vulnerability was fixed
+    in Firefox 156, Firefox ESR 153.3, Thunderbird 156, and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92063
+  published_utc: '2026-09-15'
+  summary: Denial-of-service in the Audio/Video component. This vulnerability was fixed in Firefox 156 and Thunderbird 156.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-92062
+  published_utc: '2026-09-15'
+  summary: Privilege escalation in the Session Restore component. This vulnerability was fixed in Firefox 156, Firefox ESR
+    153.3, Thunderbird 156, and Thunderbird 153.3.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92061
+  published_utc: '2026-09-15'
+  summary: 'Incorrect boundary conditions in the Security: Process Sandboxing component. This vulnerability was fixed in Firefox
+    156 and Thunderbird 156.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92060
+  published_utc: '2026-09-15'
+  summary: Use-after-free in the Internationalization component. This vulnerability was fixed in Firefox 156, Firefox ESR
+    153.3, Thunderbird 156, and Thunderbird 153.3.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92059
+  published_utc: '2026-09-15'
+  summary: 'Incorrect boundary conditions in the DOM: Editor component. This vulnerability was fixed in Firefox 156, Firefox
+    ESR 153.3, Thunderbird 156, and Thunderbird 153.3.'
+  score: 9.3
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92058
+  published_utc: '2026-09-15'
+  summary: Use-after-free in the Graphics component. This vulnerability was fixed in Firefox 156, Firefox ESR 153.3, Thunderbird
+    156, and Thunderbird 153.3.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92057
+  published_utc: '2026-09-15'
+  summary: Mitigation bypass in the Enterprise Policies component. This vulnerability was fixed in Firefox 156, Firefox ESR
+    153.3, Thunderbird 156, and Thunderbird 153.3.
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92056
+  published_utc: '2026-09-15'
+  summary: 'Use-after-free in the Graphics: Text component. This vulnerability was fixed in Firefox 156, Firefox ESR 153.3,
+    Thunderbird 156, and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92055
+  published_utc: '2026-09-15'
+  summary: Privilege escalation in the DevTools component. This vulnerability was fixed in Firefox 156, Firefox ESR 153.3,
+    Thunderbird 156, and Thunderbird 153.3.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92054
+  published_utc: '2026-09-15'
+  summary: Privilege escalation in the Memory component. This vulnerability was fixed in Firefox 156, Firefox ESR 153.3, Thunderbird
+    156, and Thunderbird 153.3.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92053
+  published_utc: '2026-09-15'
+  summary: 'Privilege escalation in the Graphics: CanvasWebGL component. This vulnerability was fixed in Firefox 156, Firefox
+    ESR 153.3, Thunderbird 156, and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92052
+  published_utc: '2026-09-15'
+  summary: 'Privilege escalation due to uninitialized memory in the Graphics: CanvasWebGL component. This vulnerability was
+    fixed in Firefox 156, Firefox ESR 153.3, Thunderbird 156, and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92051
+  published_utc: '2026-09-15'
+  summary: Spoofing issue due to invalid pointer in the Graphics component. This vulnerability was fixed in Firefox 156 and
+    Thunderbird 156.
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92050
+  published_utc: '2026-09-15'
+  summary: Sandbox escape due to race condition in the XPConnect component. This vulnerability was fixed in Firefox 156 and
+    Thunderbird 156.
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92049
+  published_utc: '2026-09-15'
+  summary: 'Use-after-free in the Widget: Win32 component. This vulnerability was fixed in Firefox 156, Firefox ESR 153.3,
+    Thunderbird 156, and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92048
+  published_utc: '2026-09-15'
+  summary: 'Sandbox escape due to incorrect boundary conditions in the Widget: Win32 component. This vulnerability was fixed
+    in Firefox 156, Firefox ESR 153.3, Thunderbird 156, and Thunderbird 153.3.'
+  score: 9.0
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92047
+  published_utc: '2026-09-15'
+  summary: Privilege escalation in the Crash Reporting component. This vulnerability was fixed in Firefox 156, Firefox ESR
+    153.3, Thunderbird 156, and Thunderbird 153.3.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92046
+  published_utc: '2026-09-15'
+  summary: Use-after-free in the Graphics component. This vulnerability was fixed in Firefox 156, Firefox ESR 153.3, Thunderbird
+    156, and Thunderbird 153.3.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92045
+  published_utc: '2026-09-15'
+  summary: Sandbox escape due to incorrect boundary conditions in the WebRTC component. This vulnerability was fixed in Firefox
+    156, Firefox ESR 153.3, Thunderbird 156, and Thunderbird 153.3.
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92044
+  published_utc: '2026-09-15'
+  summary: 'Information disclosure in the Networking: HTTP component. This vulnerability was fixed in Firefox 156, Firefox
+    ESR 153.3, Thunderbird 156, and Thunderbird 153.3.'
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92043
+  published_utc: '2026-09-15'
+  summary: Privilege escalation due to incorrect boundary conditions in the Audio/Video component. This vulnerability was
+    fixed in Firefox 156, Firefox ESR 153.3, Thunderbird 156, and Thunderbird 153.3.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92042
+  published_utc: '2026-09-15'
+  summary: 'Race condition in the DOM: Content Processes component. This vulnerability was fixed in Firefox 156, Firefox ESR
+    153.3, Thunderbird 156, and Thunderbird 153.3.'
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92041
+  published_utc: '2026-09-15'
+  summary: 'Mitigation bypass in the DOM: Networking component. This vulnerability was fixed in Firefox 156, Firefox ESR 153.3,
+    Thunderbird 156, and Thunderbird 153.3.'
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92040
+  published_utc: '2026-09-15'
+  summary: 'Use-after-free in the JavaScript: WebAssembly component. This vulnerability was fixed in Firefox 156 and Thunderbird
+    156.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92039
+  published_utc: '2026-09-15'
+  summary: 'Mitigation bypass in the DOM: Notifications component. This vulnerability was fixed in Firefox 156, Firefox ESR
+    153.3, Thunderbird 156, and Thunderbird 153.3.'
+  score: 6.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-92038
+  published_utc: '2026-09-15'
+  summary: Mitigation bypass in the Remote Settings Client component. This vulnerability was fixed in Firefox 156, Firefox
+    ESR 153.3, Thunderbird 156, and Thunderbird 153.3.
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92037
+  published_utc: '2026-09-15'
+  summary: 'Incorrect boundary conditions in the DOM: Animation component. This vulnerability was fixed in Firefox 156 and
+    Thunderbird 156.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92036
+  published_utc: '2026-09-15'
+  summary: 'Incorrect boundary conditions in the Networking: HTTP component. This vulnerability was fixed in Firefox 156 and
+    Thunderbird 156.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92035
+  published_utc: '2026-09-15'
+  summary: Sandbox escape due to incorrect boundary conditions in the Graphics component. This vulnerability was fixed in
+    Thunderbird 140.17, Firefox 156, Firefox ESR 153.3, Thunderbird 156, Thunderbird 153.3, Firefox ESR 115.42, and Firefox
+    ESR 140.17.
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92034
+  published_utc: '2026-09-15'
+  summary: Site isolation issue in the Graphics component. This vulnerability was fixed in Firefox 156 and Thunderbird 156.
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92032
+  published_utc: '2026-09-15'
+  summary: Sandbox escape due to invalid pointer in the Graphics component. This vulnerability was fixed in Firefox 156, Firefox
+    ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92031
+  published_utc: '2026-09-15'
+  summary: 'Information disclosure in the Graphics: ImageLib component. This vulnerability was fixed in Firefox 156, Firefox
+    ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.'
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-92030
+  published_utc: '2026-09-15'
+  summary: 'Mitigation bypass in the DOM: Copy & Paste and Drag & Drop component. This vulnerability was fixed in Firefox
+    156, Firefox ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.'
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-92029
+  published_utc: '2026-09-15'
+  summary: Use-after-free in the SVG component. This vulnerability was fixed in Firefox 156, Firefox ESR 115.41, Firefox ESR
+    140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92028
+  published_utc: '2026-09-15'
+  summary: 'Use-after-free in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 156, Firefox ESR 115.41,
+    Firefox ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92027
+  published_utc: '2026-09-15'
+  summary: 'Use-after-free in the DOM: Streams component. This vulnerability was fixed in Firefox 156, Firefox ESR 115.41,
+    Firefox ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92026
+  published_utc: '2026-09-15'
+  summary: Use-after-free in the Networking component. This vulnerability was fixed in Firefox 156, Firefox ESR 140.16, Firefox
+    ESR 153.3, Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92025
+  published_utc: '2026-09-15'
+  summary: 'Use-after-free in the DOM: Navigation component. This vulnerability was fixed in Firefox 156, Firefox ESR 115.41,
+    Firefox ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92024
+  published_utc: '2026-09-15'
+  summary: Use-after-free in the SVG component. This vulnerability was fixed in Firefox 156, Firefox ESR 115.41, Firefox ESR
+    140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92023
+  published_utc: '2026-09-15'
+  summary: Use-after-free in the XML component. This vulnerability was fixed in Firefox 156, Firefox ESR 115.41, Firefox ESR
+    140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92022
+  published_utc: '2026-09-15'
+  summary: 'Use-after-free in the DOM: HTML Parser component. This vulnerability was fixed in Firefox 156, Firefox ESR 115.41,
+    Firefox ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92021
+  published_utc: '2026-09-15'
+  summary: 'Use-after-free in the JavaScript Engine: JIT component. This vulnerability was fixed in Firefox ESR 140.16 and
+    Thunderbird 140.16.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92020
+  published_utc: '2026-09-15'
+  summary: 'Privilege escalation due to incorrect boundary conditions in the Graphics: WebRender component. This vulnerability
+    was fixed in Firefox 156, Firefox ESR 115.41, Firefox ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16,
+    and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92019
+  published_utc: '2026-09-15'
+  summary: Mitigation bypass in the Remote Settings Client component. This vulnerability was fixed in Firefox 156, Firefox
+    ESR 115.41, Firefox ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92018
+  published_utc: '2026-09-15'
+  summary: 'Sandbox escape in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 156, Firefox ESR 115.41,
+    Firefox ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-92017
+  published_utc: '2026-09-15'
+  summary: 'Privilege escalation in the DOM: Service Workers component. This vulnerability was fixed in Firefox 156, Firefox
+    ESR 115.41, Firefox ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92016
+  published_utc: '2026-09-15'
+  summary: Use-after-free in the Disability Access APIs component. This vulnerability was fixed in Firefox 156, Firefox ESR
+    140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92015
+  published_utc: '2026-09-15'
+  summary: Privilege escalation in the WebExtensions component. This vulnerability was fixed in Firefox 156, Firefox ESR 115.41,
+    Firefox ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92014
+  published_utc: '2026-09-15'
+  summary: Privilege escalation due to incorrect boundary conditions in the Graphics component. This vulnerability was fixed
+    in Firefox ESR 115.41, Firefox ESR 140.16, and Thunderbird 140.16.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92013
+  published_utc: '2026-09-15'
+  summary: 'Privilege escalation due to incorrect boundary conditions in the Graphics: CanvasWebGL component. This vulnerability
+    was fixed in Firefox 156, Firefox ESR 115.41, Firefox ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16,
+    and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92012
+  published_utc: '2026-09-15'
+  summary: 'Privilege escalation due to incorrect boundary conditions in the Graphics: CanvasWebGL component. This vulnerability
+    was fixed in Firefox 156, Firefox ESR 115.41, Firefox ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16,
+    and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92011
+  published_utc: '2026-09-15'
+  summary: 'Privilege escalation due to incorrect boundary conditions in the Graphics: CanvasWebGL component. This vulnerability
+    was fixed in Firefox 156, Firefox ESR 115.41, Firefox ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16,
+    and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92010
+  published_utc: '2026-09-15'
+  summary: 'Privilege escalation due to incorrect boundary conditions in the Graphics: CanvasWebGL component. This vulnerability
+    was fixed in Firefox 156, Firefox ESR 115.41, Firefox ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16,
+    and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92009
+  published_utc: '2026-09-15'
+  summary: 'Privilege escalation due to incorrect boundary conditions in the Graphics: CanvasWebGL component. This vulnerability
+    was fixed in Firefox 156, Firefox ESR 115.41, Firefox ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16,
+    and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92008
+  published_utc: '2026-09-15'
+  summary: 'Privilege escalation due to incorrect boundary conditions in the Graphics: CanvasWebGL component. This vulnerability
+    was fixed in Firefox 156, Firefox ESR 115.41, Firefox ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16,
+    and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92007
+  published_utc: '2026-09-15'
+  summary: 'Privilege escalation due to incorrect boundary conditions in the Graphics: CanvasWebGL component. This vulnerability
+    was fixed in Firefox 156, Firefox ESR 115.41, Firefox ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16,
+    and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92006
+  published_utc: '2026-09-15'
+  summary: 'Privilege escalation due to incorrect boundary conditions in the Graphics: CanvasWebGL component. This vulnerability
+    was fixed in Firefox 156, Firefox ESR 115.41, Firefox ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16,
+    and Thunderbird 153.3.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-92005
+  published_utc: '2026-09-15'
+  summary: 'Use-after-free in the Audio/Video: Web Codecs component. This vulnerability was fixed in Firefox 156, Firefox
+    ESR 140.16, Firefox ESR 153.3, Thunderbird 156, Thunderbird 140.16, and Thunderbird 153.3.'
+  score: 5.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-84642
+  published_utc: '2026-09-01'
+  summary: The values of the mail.allowed_attachment_hostnames advanced config setting were used in a regular expression without
+    escaping. For some possible valid hostnames, this could allow certain unintended hostnames to also match and serve remote
+    attachments. This vulnerability was fixed in Thunderbird 155 and Thunderbird 153.2.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-84641
+  published_utc: '2026-09-01'
+  summary: A malicious IMAP server can trigger use-after-free and heap-memory disclosure by sending a crafted ID response.
+    Heap contents can ultimately be persisted to prefs.js. This vulnerability was fixed in Thunderbird 155, Thunderbird 140.15,
+    and Thunderbird 153.2.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-84640
+  published_utc: '2026-09-01'
+  summary: A maliciously constructed mail header could lead to a one byte read past the end of a buffer. This vulnerability
+    was fixed in Thunderbird 155, Thunderbird 140.15, and Thunderbird 153.2.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-84639
+  published_utc: '2026-09-01'
+  summary: Triggering an error condition in certain MIME bodies would cause uninitialized memory to be used. This vulnerability
+    was fixed in Thunderbird 155, Thunderbird 140.15, and Thunderbird 153.2.
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-84637
+  published_utc: '2026-09-01'
+  summary: Malicious calendar invitations could use file URI attachments to launch local or network-hosted executables on
+    Windows, bypassing Thunderbird's normal executable attachment protections. With the new invitation display enabled, the
+    attachment could also appear under a misleading filename. This vulnerability was fixed in Thunderbird 154 and Thunderbird
+    153.2.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-84145
+  published_utc: '2026-09-01'
+  summary: Internally found bugs present in Thunderbird 154, Thunderbird ESR 153.1 and Thunderbird ESR 140.14. Some of these
+    bugs showed evidence of memory corruption or another security-relevant defect and we presume that with enough effort some
+    of these could have been exploited. This vulnerability was fixed in Firefox 155, Firefox ESR 115.40, Firefox ESR 140.15,
+    Firefox ESR 153.2, Thunderbird 155, Thunderbird 140.15, and Thunderbird 153.2.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-84144
+  published_utc: '2026-09-01'
+  summary: Internally found bugs present in Thunderbird 154 and Thunderbird ESR 153.1. Some of these bugs showed evidence
+    of memory corruption or another security-relevant defect and we presume that with enough effort some of these could have
+    been exploited. This vulnerability was fixed in Firefox 155, Firefox ESR 153.2, Thunderbird 155, and Thunderbird 153.2.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-84143
+  published_utc: '2026-09-01'
+  summary: Internally found bugs present in Thunderbird 154, Thunderbird ESR 153.1 and Thunderbird ESR 140.14. Some of these
+    bugs showed evidence of memory corruption or another security-relevant defect and we presume that with enough effort some
+    of these could have been exploited. This vulnerability was fixed in Firefox 155, Firefox ESR 140.15, Firefox ESR 153.2,
+    Thunderbird 155, Thunderbird 140.15, and Thunderbird 153.2.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-84142
+  published_utc: '2026-09-01'
+  summary: Internally found bugs present in Thunderbird 154. Some of these bugs showed evidence of memory corruption or another
+    security-relevant defect and we presume that with enough effort some of these could have been exploited. This vulnerability
+    was fixed in Firefox 155 and Thunderbird 155.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-84141
+  published_utc: '2026-09-01'
+  summary: 'Integer overflow in the Graphics: ImageLib component. This vulnerability was fixed in Firefox 155, Firefox ESR
+    153.2, Thunderbird 155, and Thunderbird 153.2.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-84140
+  published_utc: '2026-09-01'
+  summary: 'Site isolation issue in the DOM: Navigation component. This vulnerability was fixed in Firefox 155, Firefox ESR
+    153.2, Thunderbird 155, and Thunderbird 153.2.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-84139
+  published_utc: '2026-09-01'
+  summary: 'Clickjacking issue in the DOM: Events component. This vulnerability was fixed in Firefox 155, Firefox ESR 153.2,
+    Thunderbird 155, and Thunderbird 153.2.'
+  score: 6.1
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-84138
+  published_utc: '2026-09-01'
+  summary: Denial-of-service in the PDF Viewer component. This vulnerability was fixed in Firefox 155 and Thunderbird 155.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-84137
+  published_utc: '2026-09-01'
+  summary: 'Spoofing issue in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 155, Firefox ESR 153.2,
+    Thunderbird 155, and Thunderbird 153.2.'
+  score: 4.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-84136
+  published_utc: '2026-09-01'
+  summary: 'Other issue in the DOM: Navigation component. This vulnerability was fixed in Firefox 155, Firefox ESR 153.2,
+    Thunderbird 155, and Thunderbird 153.2.'
+  score: 6.1
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-84134
+  published_utc: '2026-09-01'
+  summary: Other issue in the Profile Backup component. This vulnerability was fixed in Firefox 155, Firefox ESR 153.2, Thunderbird
+    155, and Thunderbird 153.2.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-84133
+  published_utc: '2026-09-01'
+  summary: 'Site isolation issue in the DOM: Push Subscriptions component. This vulnerability was fixed in Firefox 155, Firefox
+    ESR 153.2, Thunderbird 155, and Thunderbird 153.2.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-84132
+  published_utc: '2026-09-01'
+  summary: 'Information disclosure in the Networking: HTTP component. This vulnerability was fixed in Firefox 155, Firefox
+    ESR 153.2, Thunderbird 155, and Thunderbird 153.2.'
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-84131
+  published_utc: '2026-09-01'
+  summary: Privilege escalation due to invalid pointer in the Graphics component. This vulnerability was fixed in Firefox
+    155, Firefox ESR 115.40, Firefox ESR 140.15, Firefox ESR 153.2, Thunderbird 155, Thunderbird 140.15, and Thunderbird 153.2.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-84130
+  published_utc: '2026-09-01'
+  summary: 'Information disclosure in the Graphics: WebGPU component. This vulnerability was fixed in Firefox 155, Firefox
+    ESR 153.2, Thunderbird 155, and Thunderbird 153.2.'
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-84129
+  published_utc: '2026-09-01'
+  summary: 'Site isolation issue in the DOM: Navigation component. This vulnerability was fixed in Firefox 155, Firefox ESR
+    153.2, Thunderbird 155, and Thunderbird 153.2.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-84128
+  published_utc: '2026-09-01'
+  summary: Privilege escalation in the WebDriver BiDi component. This vulnerability was fixed in Firefox 155 and Thunderbird
+    155.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-84126
+  published_utc: '2026-09-01'
+  summary: 'Incorrect boundary conditions in the Layout: Grid component. This vulnerability was fixed in Firefox 155 and Thunderbird
+    155.'
+  score: 4.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-84125
+  published_utc: '2026-09-01'
+  summary: 'Use-after-free in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 155, Firefox ESR 153.2,
+    Thunderbird 155, and Thunderbird 153.2.'
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-84124
+  published_utc: '2026-09-01'
+  summary: 'Use-after-free in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 155, Firefox ESR 140.15,
+    Firefox ESR 153.2, Thunderbird 155, Thunderbird 140.15, and Thunderbird 153.2.'
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-84123
+  published_utc: '2026-09-01'
+  summary: 'Privilege escalation due to use-after-free in the Graphics: WebGPU component. This vulnerability was fixed in
+    Firefox 155, Firefox ESR 153.2, Thunderbird 155, and Thunderbird 153.2.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-84122
+  published_utc: '2026-09-01'
+  summary: Use-after-free in the Audio/Video component. This vulnerability was fixed in Firefox 155, Firefox ESR 140.15, Firefox
+    ESR 153.2, Thunderbird 155, Thunderbird 140.15, and Thunderbird 153.2.
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-84121
+  published_utc: '2026-09-01'
+  summary: 'Sandbox escape due to use-after-free in the DOM: Security component. This vulnerability was fixed in Firefox 155,
+    Firefox ESR 115.40, Firefox ESR 140.15, Firefox ESR 153.2, Thunderbird 155, Thunderbird 140.15, and Thunderbird 153.2.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-84120
+  published_utc: '2026-09-01'
+  summary: Use-after-free in the Audio/Video component. This vulnerability was fixed in Firefox 155, Firefox ESR 115.40, Firefox
+    ESR 140.15, Firefox ESR 153.2, Thunderbird 155, Thunderbird 140.15, and Thunderbird 153.2.
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-84119
+  published_utc: '2026-09-01'
+  summary: 'Sandbox escape due to use-after-free in the DOM: Navigation component. This vulnerability was fixed in Firefox
+    155, Firefox ESR 115.40, Firefox ESR 140.15, Firefox ESR 153.2, Thunderbird 155, Thunderbird 140.15, and Thunderbird 153.2.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-84118
+  published_utc: '2026-09-01'
+  summary: 'Use-after-free in the JavaScript: GC component. This vulnerability was fixed in Firefox 155, Firefox ESR 153.2,
+    Thunderbird 155, and Thunderbird 153.2.'
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-75874
+  published_utc: '2026-08-18'
+  summary: Sandbox escape in the Remote Settings Client component. This vulnerability was fixed in Firefox 154, Thunderbird
+    154, Firefox ESR 115.40, Firefox ESR 140.15, Firefox ESR 153.2, Thunderbird 140.15, and Thunderbird 153.2.
+  score: 10.0
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-74990
+  published_utc: '2026-08-18'
+  summary: Internally found bugs present in Firefox ESR 115.38, Firefox ESR 140.13, Firefox ESR 153.0 and Firefox 153. Some
+    of these bugs showed evidence of memory corruption or another security-relevant defect and we presume that with enough
+    effort some of these could have been exploited. This vulnerability was fixed in Firefox 154, Firefox ESR 115.39, Firefox
+    ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-74989
+  published_utc: '2026-08-18'
+  summary: Internally found bugs present in Firefox 153. Some of these bugs showed evidence of memory corruption or another
+    security-relevant defect and we presume that with enough effort some of these could have been exploited. This vulnerability
+    was fixed in Firefox 154 and Thunderbird 154.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-74988
+  published_utc: '2026-08-18'
+  summary: Internally found bugs present in Firefox ESR 153.0 and Firefox 153. Some of these bugs showed evidence of memory
+    corruption or another security-relevant defect and we presume that with enough effort some of these could have been exploited.
+    This vulnerability was fixed in Firefox 154, Firefox ESR 153.1, Thunderbird 154, and Thunderbird 153.1.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-74987
+  published_utc: '2026-08-18'
+  summary: Internally found bugs present in Firefox ESR 140.13, Firefox ESR 153.0 and Firefox 153. Some of these bugs showed
+    evidence of memory corruption or another security-relevant defect and we presume that with enough effort some of these
+    could have been exploited. This vulnerability was fixed in Firefox 154, Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird
+    154, Thunderbird 140.14, and Thunderbird 153.1.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-74986
+  published_utc: '2026-08-18'
+  summary: Site isolation issue in the CSS Parsing and Computation component. This vulnerability was fixed in Firefox 154,
+    Firefox ESR 153.1, Thunderbird 154, and Thunderbird 153.1.
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-74985
+  published_utc: '2026-08-18'
+  summary: Privilege escalation in the Enterprise Policies component. This vulnerability was fixed in Firefox 154, Firefox
+    ESR 153.1, Thunderbird 154, and Thunderbird 153.1.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-74984
+  published_utc: '2026-08-18'
+  summary: Race condition in the JavaScript Engine component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1,
+    Thunderbird 154, and Thunderbird 153.1.
+  score: 6.8
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-74983
+  published_utc: '2026-08-18'
+  summary: Mitigation bypass in the Data Loss Prevention component. This vulnerability was fixed in Firefox 154, Firefox ESR
+    140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74982
+  published_utc: '2026-08-18'
+  summary: Denial-of-service in the Widget component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1, Thunderbird
+    154, and Thunderbird 153.1.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74981
+  published_utc: '2026-08-18'
+  summary: 'Site isolation issue in the Audio/Video: Web Codecs component. This vulnerability was fixed in Firefox 154, Firefox
+    ESR 153.1, Thunderbird 154, and Thunderbird 153.1.'
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74979
+  published_utc: '2026-08-18'
+  summary: Mitigation bypass in the Add-ons Manager component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1,
+    Thunderbird 154, and Thunderbird 153.1.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-74978
+  published_utc: '2026-08-18'
+  summary: Clickjacking issue in the Widget component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1, Thunderbird
+    154, and Thunderbird 153.1.
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74977
+  published_utc: '2026-08-18'
+  summary: Integer overflow in the Graphics component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1, Thunderbird
+    154, and Thunderbird 153.1.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74976
+  published_utc: '2026-08-18'
+  summary: 'JIT miscompilation in the JavaScript Engine: JIT component. This vulnerability was fixed in Firefox 154, Firefox
+    ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-74974
+  published_utc: '2026-08-18'
+  summary: 'Same-origin policy bypass in the Graphics: ImageLib component. This vulnerability was fixed in Firefox 154, Firefox
+    ESR 115.39, Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-74973
+  published_utc: '2026-08-18'
+  summary: Race condition, use-after-free in the Graphics component. This vulnerability was fixed in Firefox 154, Firefox
+    ESR 115.39, Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.
+  score: 4.2
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-74972
+  published_utc: '2026-08-18'
+  summary: 'Information disclosure in the DOM: Push Subscriptions component. This vulnerability was fixed in Firefox 154,
+    Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 4.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-74971
+  published_utc: '2026-08-18'
+  summary: 'Information disclosure in the DOM: UI Events & Focus Handling component. This vulnerability was fixed in Firefox
+    154, Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 4.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-74970
+  published_utc: '2026-08-18'
+  summary: Site isolation issue in the Graphics component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1,
+    Thunderbird 154, and Thunderbird 153.1.
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-74969
+  published_utc: '2026-08-18'
+  summary: 'Race condition, use-after-free in the Layout: Text and Fonts component. This vulnerability was fixed in Firefox
+    154, Firefox ESR 115.39, Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74968
+  published_utc: '2026-08-18'
+  summary: 'Site isolation issue in the Graphics: WebRender component. This vulnerability was fixed in Firefox 154, Firefox
+    ESR 153.1, Thunderbird 154, and Thunderbird 153.1.'
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-74967
+  published_utc: '2026-08-18'
+  summary: 'Same-origin policy bypass in the Audio/Video: Playback component. This vulnerability was fixed in Firefox 154,
+    Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-74966
+  published_utc: '2026-08-18'
+  summary: Information disclosure in the Form Autofill component. This vulnerability was fixed in Firefox 154, Firefox ESR
+    153.1, Thunderbird 154, and Thunderbird 153.1.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74965
+  published_utc: '2026-08-18'
+  summary: Privilege escalation in the Shell Integration component. This vulnerability was fixed in Firefox 154, Firefox ESR
+    140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74964
+  published_utc: '2026-08-18'
+  summary: Integer overflow in the Graphics component. This vulnerability was fixed in Firefox 154, Firefox ESR 140.14, Firefox
+    ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-74963
+  published_utc: '2026-08-18'
+  summary: 'Same-origin policy bypass in the Networking: Cookies component. This vulnerability was fixed in Firefox 154, Firefox
+    ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-74962
+  published_utc: '2026-08-18'
+  summary: 'Site isolation issue in the Networking: Cookies component. This vulnerability was fixed in Firefox 154, Firefox
+    ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74961
+  published_utc: '2026-08-18'
+  summary: Side-channel in the Web Audio component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1, Thunderbird
+    154, and Thunderbird 153.1.
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-74960
+  published_utc: '2026-08-18'
+  summary: Site isolation issue in the WebExtensions component. This vulnerability was fixed in Firefox 154, Firefox ESR 140.14,
+    Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74959
+  published_utc: '2026-08-18'
+  summary: 'Mitigation bypass in the Storage: Cache API component. This vulnerability was fixed in Firefox 154, Firefox ESR
+    140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-74958
+  published_utc: '2026-08-18'
+  summary: Information disclosure in the WebRTC component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1,
+    Thunderbird 154, and Thunderbird 153.1.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74957
+  published_utc: '2026-08-18'
+  summary: Mitigation bypass in the Safe Browsing component. This vulnerability was fixed in Firefox 154, Firefox ESR 140.14,
+    Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74956
+  published_utc: '2026-08-18'
+  summary: 'Same-origin policy bypass in the DOM: Service Workers component. This vulnerability was fixed in Firefox 154,
+    Firefox ESR 153.1, Thunderbird 154, and Thunderbird 153.1.'
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-74955
+  published_utc: '2026-08-18'
+  summary: Privilege escalation in the Request Handling component. This vulnerability was fixed in Firefox 154, Firefox ESR
+    153.1, Thunderbird 154, and Thunderbird 153.1.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74954
+  published_utc: '2026-08-18'
+  summary: 'Information disclosure due to side-channel in the Storage: Cache API component. This vulnerability was fixed in
+    Firefox 154, Firefox ESR 153.1, Thunderbird 154, and Thunderbird 153.1.'
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74953
+  published_utc: '2026-08-18'
+  summary: 'Privilege escalation in the Networking: Cookies component. This vulnerability was fixed in Firefox 154, Firefox
+    ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74952
+  published_utc: '2026-08-18'
+  summary: Privilege escalation in the Application Update component. This vulnerability was fixed in Firefox 154, Thunderbird
+    154, Firefox ESR 153.2, and Thunderbird 153.2.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74950
+  published_utc: '2026-08-18'
+  summary: Privilege escalation in the Downloads API component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1,
+    Thunderbird 154, and Thunderbird 153.1.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74949
+  published_utc: '2026-08-18'
+  summary: 'Use-after-free in the Graphics: Canvas2D component. This vulnerability was fixed in Firefox 154, Firefox ESR 140.14,
+    Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74948
+  published_utc: '2026-08-18'
+  summary: Information disclosure in the Graphics component. This vulnerability was fixed in Firefox 154, Firefox ESR 115.39,
+    Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-74947
+  published_utc: '2026-08-18'
+  summary: Privilege escalation due to invalid pointer in the Graphics component. This vulnerability was fixed in Firefox
+    154, Firefox ESR 153.1, Thunderbird 154, and Thunderbird 153.1.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74946
+  published_utc: '2026-08-18'
+  summary: 'Information disclosure due to incorrect boundary conditions in the Graphics: CanvasWebGL component. This vulnerability
+    was fixed in Firefox 154, Firefox ESR 115.39, Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14,
+    and Thunderbird 153.1.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74945
+  published_utc: '2026-08-18'
+  summary: 'Information disclosure in the Graphics: Text component. This vulnerability was fixed in Firefox 154, Firefox ESR
+    115.39, Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-74944
+  published_utc: '2026-08-18'
+  summary: 'Use-after-free in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 154, Firefox ESR 140.14,
+    Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-74943
+  published_utc: '2026-08-18'
+  summary: 'Use-after-free in the Graphics: ImageLib component. This vulnerability was fixed in Firefox 154, Firefox ESR 115.39,
+    Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-74942
+  published_utc: '2026-08-18'
+  summary: Privilege escalation in the Remote Settings Client component. This vulnerability was fixed in Firefox 154, Firefox
+    ESR 115.39, Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74941
+  published_utc: '2026-08-18'
+  summary: 'Privilege escalation in the Graphics: CanvasWebGL component. This vulnerability was fixed in Firefox 154, Firefox
+    ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74940
+  published_utc: '2026-08-18'
+  summary: 'Use-after-free in the Graphics: Text component. This vulnerability was fixed in Firefox 154, Firefox ESR 115.39,
+    Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-74939
+  published_utc: '2026-08-18'
+  summary: 'Privilege escalation in the DOM: Navigation component. This vulnerability was fixed in Firefox 154, Firefox ESR
+    115.39, Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74938
+  published_utc: '2026-08-18'
+  summary: 'Mitigation bypass in the JavaScript: GC component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1,
+    Thunderbird 154, and Thunderbird 153.1.'
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-74937
+  published_utc: '2026-08-18'
+  summary: 'Use-after-free in the JavaScript: GC component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1,
+    Thunderbird 154, and Thunderbird 153.1.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74936
+  published_utc: '2026-08-18'
+  summary: 'Use-after-free in the JavaScript: WebAssembly component. This vulnerability was fixed in Firefox 154, Firefox
+    ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-74935
+  published_utc: '2026-08-18'
+  summary: 'Privilege escalation in the DOM: Networking component. This vulnerability was fixed in Firefox 154, Firefox ESR
+    115.39, Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-74934
+  published_utc: '2026-08-18'
+  summary: 'Site isolation issue in the Graphics: CanvasWebGL component. This vulnerability was fixed in Firefox 154, Firefox
+    ESR 115.39, Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.'
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-14899
+  published_utc: '2026-07-22'
+  summary: The code to parse MIME headers for display when forwarding a message (if the setting to view all headers was enabled)
+    had an off-by-one error, allowing a single byte to be read from the memory after the buffer for the headers, and potentially
+    crashing Thunderbird. This vulnerability was fixed in Thunderbird 153 and Thunderbird 140.13.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16410
+  published_utc: '2026-07-21'
+  summary: 'JIT miscompilation in the JavaScript Engine: JIT component. This vulnerability was fixed in Firefox 153 and Thunderbird
+    153.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16409
+  published_utc: '2026-07-21'
+  summary: 'Invalid pointer in the Security: PSM component. This vulnerability was fixed in Firefox 153 and Thunderbird 153.'
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16407
+  published_utc: '2026-07-21'
+  summary: 'Mitigation bypass in the DOM: Service Workers component. This vulnerability was fixed in Firefox 153 and Thunderbird
+    153.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16403
+  published_utc: '2026-07-21'
+  summary: Spoofing issue in the Address Bar component. This vulnerability was fixed in Firefox 153 and Thunderbird 153.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-16402
+  published_utc: '2026-07-21'
+  summary: 'Integer overflow in the Graphics: ImageLib component. This vulnerability was fixed in Firefox 153 and Thunderbird
+    153.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16401
+  published_utc: '2026-07-21'
+  summary: Privilege escalation in the Data Loss Prevention component. This vulnerability was fixed in Firefox 153 and Thunderbird
+    153.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16400
+  published_utc: '2026-07-21'
+  summary: 'Information disclosure in the DOM: Security component. This vulnerability was fixed in Firefox 153 and Thunderbird
+    153.'
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16399
+  published_utc: '2026-07-21'
+  summary: 'Site isolation issue in the DOM: Navigation component. This vulnerability was fixed in Firefox 153 and Thunderbird
+    153.'
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16398
+  published_utc: '2026-07-21'
+  summary: Site isolation issue in the Graphics component. This vulnerability was fixed in Firefox 153 and Thunderbird 153.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16396
+  published_utc: '2026-07-21'
+  summary: Privilege escalation in WebExtensions. This vulnerability was fixed in Firefox 153, Firefox ESR 140.13, Thunderbird
+    153, and Thunderbird 140.13.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16393
+  published_utc: '2026-07-21'
+  summary: 'Incorrect boundary conditions in the Graphics: WebGPU component. This vulnerability was fixed in Firefox 153 and
+    Thunderbird 153.'
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16392
+  published_utc: '2026-07-21'
+  summary: 'JIT miscompilation in the JavaScript Engine: JIT component. This vulnerability was fixed in Firefox 153 and Thunderbird
+    153.'
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16391
+  published_utc: '2026-07-21'
+  summary: 'Information disclosure in the Storage: IndexedDB component. This vulnerability was fixed in Firefox 153, Firefox
+    ESR 140.13, Thunderbird 153, and Thunderbird 140.13.'
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16390
+  published_utc: '2026-07-21'
+  summary: Mitigation bypass in the Enterprise Policies component. This vulnerability was fixed in Firefox 153, Firefox ESR
+    140.13, Thunderbird 153, and Thunderbird 140.13.
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16389
+  published_utc: '2026-07-21'
+  summary: Incorrect boundary conditions, integer overflow in the Libraries component in NSS. This vulnerability was fixed
+    in Firefox 153 and Thunderbird 153.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16388
+  published_utc: '2026-07-21'
+  summary: 'Sandbox escape in the DOM: Networking component. This vulnerability was fixed in Firefox 153 and Thunderbird 153.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16387
+  published_utc: '2026-07-21'
+  summary: Site isolation issue in the Networking component. This vulnerability was fixed in Firefox 153, Firefox ESR 140.13,
+    Thunderbird 153, and Thunderbird 140.13.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16386
+  published_utc: '2026-07-21'
+  summary: 'Information disclosure due to uninitialized memory in the Graphics: WebGPU component. This vulnerability was fixed
+    in Firefox 153 and Thunderbird 153.'
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16385
+  published_utc: '2026-07-21'
+  summary: 'Information disclosure due to uninitialized memory in the Graphics: WebGPU component. This vulnerability was fixed
+    in Firefox 153 and Thunderbird 153.'
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16384
+  published_utc: '2026-07-21'
+  summary: 'Information disclosure due to uninitialized memory in the Graphics: WebGPU component. This vulnerability was fixed
+    in Firefox 153 and Thunderbird 153.'
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16383
+  published_utc: '2026-07-21'
+  summary: 'Mitigation bypass in the DOM: Networking component. This vulnerability was fixed in Firefox 153, Firefox ESR 140.13,
+    Thunderbird 153, and Thunderbird 140.13.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16382
+  published_utc: '2026-07-21'
+  summary: 'Mitigation bypass in the DOM: Service Workers component. This vulnerability was fixed in Firefox 153 and Thunderbird
+    153.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16381
+  published_utc: '2026-07-21'
+  summary: 'Same-origin policy bypass in the Networking: DNS component. This vulnerability was fixed in Firefox 153, Firefox
+    ESR 140.13, Thunderbird 153, and Thunderbird 140.13.'
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16380
+  published_utc: '2026-07-21'
+  summary: Mitigation bypass in the Networking component. This vulnerability was fixed in Firefox 153 and Thunderbird 153.
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16379
+  published_utc: '2026-07-21'
+  summary: 'Privilege escalation in the DOM: Content Processes component. This vulnerability was fixed in Firefox 153, Firefox
+    ESR 140.13, Thunderbird 153, and Thunderbird 140.13.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16378
+  published_utc: '2026-07-21'
+  summary: 'Other issue in the DOM: Copy & Paste and Drag & Drop component. This vulnerability was fixed in Firefox 153 and
+    Thunderbird 153.'
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16377
+  published_utc: '2026-07-21'
+  summary: Mitigation bypass in the PDF Viewer component. This vulnerability was fixed in Firefox 153, Firefox ESR 140.13,
+    Thunderbird 153, and Thunderbird 140.13.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16376
+  published_utc: '2026-07-21'
+  summary: 'Denial-of-service in the Graphics: WebGPU component. This vulnerability was fixed in Firefox 153 and Thunderbird
+    153.'
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16375
+  published_utc: '2026-07-21'
+  summary: 'Site isolation issue in the Networking: HTTP component. This vulnerability was fixed in Firefox 153, Firefox ESR
+    140.13, Thunderbird 153, and Thunderbird 140.13.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16374
+  published_utc: '2026-07-21'
+  summary: Information disclosure in the Framework component in DevTools. This vulnerability was fixed in Firefox 153, Firefox
+    ESR 140.13, Thunderbird 153, and Thunderbird 140.13.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16372
+  published_utc: '2026-07-21'
+  summary: 'Privilege escalation in the DOM: Content Processes component. This vulnerability was fixed in Firefox 153 and
+    Thunderbird 153.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16371
+  published_utc: '2026-07-21'
+  summary: 'Privilege escalation in the DOM: Navigation component. This vulnerability was fixed in Firefox 153, Firefox ESR
+    140.13, Thunderbird 153, Thunderbird 140.13, Firefox ESR 140.15, and Thunderbird 140.15.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16370
+  published_utc: '2026-07-21'
+  summary: 'Mitigation bypass in the DOM: Networking component. This vulnerability was fixed in Firefox 153 and Thunderbird
+    153.'
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16369
+  published_utc: '2026-07-21'
+  summary: 'Integer overflow in the JavaScript: WebAssembly component. This vulnerability was fixed in Firefox 153, Firefox
+    ESR 140.13, Thunderbird 153, and Thunderbird 140.13.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16368
+  published_utc: '2026-07-21'
+  summary: 'Incorrect boundary conditions in the JavaScript: WebAssembly component. This vulnerability was fixed in Firefox
+    153, Firefox ESR 140.13, Thunderbird 153, and Thunderbird 140.13.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16367
+  published_utc: '2026-07-21'
+  summary: Sandbox escape due to invalid pointer in the Disability Access APIs component. This vulnerability was fixed in
+    Firefox 153 and Thunderbird 153.
+  score: 10.0
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16366
+  published_utc: '2026-07-21'
+  summary: 'Privilege escalation in the DOM: Navigation component. This vulnerability was fixed in Firefox 153 and Thunderbird
+    153.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16365
+  published_utc: '2026-07-21'
+  summary: 'Privilege escalation in the DOM: Workers component. This vulnerability was fixed in Firefox 153, Thunderbird 153,
+    Firefox ESR 140.15, and Thunderbird 140.15.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16364
+  published_utc: '2026-07-21'
+  summary: 'Incorrect boundary conditions in the Audio/Video: Playback component. This vulnerability was fixed in Firefox
+    153 and Thunderbird 153.'
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16363
+  published_utc: '2026-07-21'
+  summary: 'JIT miscompilation in the JavaScript: WebAssembly component. This vulnerability was fixed in Firefox 153, Firefox
+    ESR 140.13, Thunderbird 153, and Thunderbird 140.13.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16362
+  published_utc: '2026-07-21'
+  summary: 'Use-after-free in the WebRTC: Audio/Video component. This vulnerability was fixed in Firefox 153, Firefox ESR
+    140.13, Thunderbird 153, and Thunderbird 140.13.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16361
+  published_utc: '2026-07-21'
+  summary: Memory safety bugs present in Thunderbird ESR 140.12. Some of these bugs showed evidence of memory corruption and
+    we presume that with enough effort some of these could have been exploited to run arbitrary code. This vulnerability was
+    fixed in Firefox ESR 115.38, Firefox ESR 140.13, and Thunderbird 140.13.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16360
+  published_utc: '2026-07-21'
+  summary: Memory safety bugs present in Thunderbird ESR 140.12 and Thunderbird 152. Some of these bugs showed evidence of
+    memory corruption and we presume that with enough effort some of these could have been exploited to run arbitrary code.
+    This vulnerability was fixed in Firefox 153, Firefox ESR 115.38, Firefox ESR 140.13, Thunderbird 153, and Thunderbird
+    140.13.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16359
+  published_utc: '2026-07-21'
+  summary: 'Incorrect boundary conditions in the Audio/Video: GMP component. This vulnerability was fixed in Firefox 153,
+    Firefox ESR 115.38, Firefox ESR 140.13, Thunderbird 153, and Thunderbird 140.13.'
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16358
+  published_utc: '2026-07-21'
+  summary: 'Site isolation issue in the Graphics: WebRender component. This vulnerability was fixed in Firefox 153, Firefox
+    ESR 115.38, Firefox ESR 140.13, Thunderbird 153, and Thunderbird 140.13.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16357
+  published_utc: '2026-07-21'
+  summary: Incorrect boundary conditions in the Graphics component. This vulnerability was fixed in Firefox 153, Firefox ESR
+    115.38, Firefox ESR 140.13, Thunderbird 153, and Thunderbird 140.13.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16356
+  published_utc: '2026-07-21'
+  summary: Sandbox escape due to use-after-free in the Disability Access APIs component. This vulnerability was fixed in Firefox
+    153, Firefox ESR 115.38, Firefox ESR 140.13, Thunderbird 153, and Thunderbird 140.13.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16355
+  published_utc: '2026-07-21'
+  summary: 'JIT miscompilation in the JavaScript Engine: JIT component. This vulnerability was fixed in Firefox 153, Firefox
+    ESR 115.38, Firefox ESR 140.13, Thunderbird 153, and Thunderbird 140.13.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16354
+  published_utc: '2026-07-21'
+  summary: 'Information disclosure in the Graphics: ImageLib component. This vulnerability was fixed in Firefox 153, Firefox
+    ESR 115.38, Firefox ESR 140.13, Thunderbird 153, and Thunderbird 140.13.'
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-16353
+  published_utc: '2026-07-21'
+  summary: 'Invalid pointer in the DOM: Bindings (WebIDL) component. This vulnerability was fixed in Firefox 153, Firefox
+    ESR 115.38, Firefox ESR 140.13, Thunderbird 153, and Thunderbird 140.13.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16352
+  published_utc: '2026-07-21'
+  summary: Sandbox escape due to use-after-free in the Disability Access APIs component. This vulnerability was fixed in Firefox
+    153, Firefox ESR 115.38, Firefox ESR 140.13, Thunderbird 153, and Thunderbird 140.13.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16351
+  published_utc: '2026-07-21'
+  summary: 'Sandbox escape due to use-after-free in the DOM: Navigation component. This vulnerability was fixed in Firefox
+    153, Firefox ESR 115.38, Firefox ESR 140.13, Thunderbird 153, and Thunderbird 140.13.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16350
+  published_utc: '2026-07-21'
+  summary: 'Incorrect boundary conditions in the Audio/Video: cubeb component. This vulnerability was fixed in Firefox 153,
+    Firefox ESR 115.38, Firefox ESR 140.13, Thunderbird 153, and Thunderbird 140.13.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-16349
+  published_utc: '2026-07-21'
+  summary: 'Same-origin policy bypass in the DOM: Navigation component. This vulnerability was fixed in Firefox 153, Firefox
+    ESR 115.38, Firefox ESR 140.13, Thunderbird 153, and Thunderbird 140.13.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-57963
+  published_utc: '2026-07-01'
+  summary: An attacker who can send HTML chat messages (via Matrix or XMPP) can inject arbitrary styled content, phishing
+    links, and CSS that manipulates the chat UI. This vulnerability was fixed in Thunderbird 152.0.1 and Thunderbird 140.12.1.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-57962
+  published_utc: '2026-07-01'
+  summary: A malicious LDAP server, which a Thunderbird user is configured to query for address-book autocomplete, can stash
+    arbitrarily large amounts of attacker-supplied data into the Thunderbird LDAP client until it crashes due to memory exhaustion.
+    This vulnerability was fixed in Thunderbird 152.0.1 and Thunderbird 140.12.1.
+  score: 5.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12330
+  published_utc: '2026-06-16'
+  summary: Incorrect boundary conditions in the Internationalization component. This vulnerability was fixed in Firefox ESR
+    140.12, Firefox ESR 115.37, and Thunderbird 140.12.
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12329
+  published_utc: '2026-06-16'
+  summary: Memory safety bug fixed in Thunderbird ESR 140.12. This vulnerability was fixed in Firefox ESR 140.12 and Thunderbird
+    140.12.
+  score: 5.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12328
+  published_utc: '2026-06-16'
+  summary: Memory safety bugs present in Firefox ESR 115.36, Firefox ESR 140.11, Thunderbird ESR 140.11, Firefox 151 and Thunderbird
+    151. Some of these bugs showed evidence of memory corruption and we presume that with enough effort some of these could
+    have been exploited to run arbitrary code. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Firefox ESR
+    115.37, Thunderbird 152, and Thunderbird 140.12.
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-12327
+  published_utc: '2026-06-16'
+  summary: Memory safety bugs present in Firefox ESR 140.11, Thunderbird ESR 140.11, Firefox 151 and Thunderbird 151. Some
+    of these bugs showed evidence of memory corruption and we presume that with enough effort some of these could have been
+    exploited to run arbitrary code. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird 152, and
+    Thunderbird 140.12.
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-12326
+  published_utc: '2026-06-16'
+  summary: Memory safety bugs present in Firefox 151 and Thunderbird 151. Some of these bugs showed evidence of memory corruption
+    and we presume that with enough effort some of these could have been exploited to run arbitrary code. This vulnerability
+    was fixed in Firefox 152 and Thunderbird 152.
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-12325
+  published_utc: '2026-06-16'
+  summary: 'Denial-of-service in the Graphics: ImageLib component. This vulnerability was fixed in Firefox 152, Firefox ESR
+    140.12, Firefox ESR 115.37, Thunderbird 152, and Thunderbird 140.12.'
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12324
+  published_utc: '2026-06-16'
+  summary: 'Incorrect boundary conditions in the Graphics: CanvasWebGL component. This vulnerability was fixed in Firefox
+    152, Firefox ESR 140.12, Thunderbird 152, and Thunderbird 140.12.'
+  score: 7.3
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-12323
+  published_utc: '2026-06-16'
+  summary: 'Spoofing issue in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 152 and Thunderbird
+    152.'
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12322
+  published_utc: '2026-06-16'
+  summary: 'Clickjacking issue in the Widget: Gtk component. This vulnerability was fixed in Firefox 152 and Thunderbird 152.'
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12321
+  published_utc: '2026-06-16'
+  summary: 'JIT miscompilation in the JavaScript: WebAssembly component. This vulnerability was fixed in Firefox 152 and Thunderbird
+    152.'
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12320
+  published_utc: '2026-06-16'
+  summary: Information disclosure in the Password Manager component. This vulnerability was fixed in Firefox 152 and Thunderbird
+    152.
+  score: 4.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12319
+  published_utc: '2026-06-16'
+  summary: 'Denial-of-service in the Audio/Video: Playback component. This vulnerability was fixed in Firefox 152 and Thunderbird
+    152.'
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12318
+  published_utc: '2026-06-16'
+  summary: Incorrect boundary conditions in the Libraries component in NSS. This vulnerability was fixed in Firefox 152 and
+    Thunderbird 152.
+  score: 7.3
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-12317
+  published_utc: '2026-06-16'
+  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152 and Thunderbird 152.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-12316
+  published_utc: '2026-06-16'
+  summary: 'Mitigation bypass in the DOM: Security component. This vulnerability was fixed in Firefox 152 and Thunderbird
+    152.'
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-12315
+  published_utc: '2026-06-16'
+  summary: 'Mitigation bypass in the DOM: Security component. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12,
+    Thunderbird 152, and Thunderbird 140.12.'
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-12314
+  published_utc: '2026-06-16'
+  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird
+    152, and Thunderbird 140.12.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-12313
+  published_utc: '2026-06-16'
+  summary: 'Information disclosure, sandbox escape in the Security: Process Sandboxing component. This vulnerability was fixed
+    in Firefox 152, Firefox ESR 140.12, Thunderbird 152, and Thunderbird 140.12.'
+  score: 4.7
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12312
+  published_utc: '2026-06-16'
+  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird
+    152, and Thunderbird 140.12.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-12311
+  published_utc: '2026-06-16'
+  summary: 'Information disclosure, sandbox escape in the Security: Process Sandboxing component. This vulnerability was fixed
+    in Firefox 152, Firefox ESR 140.12, Thunderbird 152, and Thunderbird 140.12.'
+  score: 4.7
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12310
+  published_utc: '2026-06-16'
+  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird
+    152, and Thunderbird 140.12.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-12309
+  published_utc: '2026-06-16'
+  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird
+    152, and Thunderbird 140.12.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12308
+  published_utc: '2026-06-16'
+  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird
+    152, and Thunderbird 140.12.
+  score: 5.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12307
+  published_utc: '2026-06-16'
+  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird
+    152, and Thunderbird 140.12.
+  score: 5.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12306
+  published_utc: '2026-06-16'
+  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird
+    152, and Thunderbird 140.12.
+  score: 5.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12305
+  published_utc: '2026-06-16'
+  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird
+    152, and Thunderbird 140.12.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-12304
+  published_utc: '2026-06-16'
+  summary: 'Same-origin policy bypass in the Networking: Cookies component. This vulnerability was fixed in Firefox 152, Firefox
+    ESR 140.12, Thunderbird 152, and Thunderbird 140.12.'
+  score: 9.1
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-12303
+  published_utc: '2026-06-16'
+  summary: 'Information disclosure due to incorrect boundary conditions in the Graphics: WebGPU component. This vulnerability
+    was fixed in Firefox 152 and Thunderbird 152.'
+  score: 4.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12302
+  published_utc: '2026-06-16'
+  summary: 'Mitigation bypass in the DOM: Security component. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12,
+    Firefox ESR 115.37, Thunderbird 152, and Thunderbird 140.12.'
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12301
+  published_utc: '2026-06-16'
+  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152 and Thunderbird 152.
+  score: 5.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12300
+  published_utc: '2026-06-16'
+  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152 and Thunderbird 152.
+  score: 5.3
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12299
+  published_utc: '2026-06-16'
+  summary: 'JIT miscompilation in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 152, Firefox ESR
+    140.12, Firefox ESR 115.37, Thunderbird 152, and Thunderbird 140.12.'
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12298
+  published_utc: '2026-06-16'
+  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird
+    152, and Thunderbird 140.12.
+  score: 5.4
+  score_version: '3.1'
+  severity: MEDIUM
+- id: CVE-2026-12297
+  published_utc: '2026-06-16'
+  summary: Sandbox escape due to incorrect boundary conditions in the Networking component. This vulnerability was fixed in
+    Firefox 152, Firefox ESR 140.12, Firefox ESR 115.37, Thunderbird 152, and Thunderbird 140.12.
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-12296
+  published_utc: '2026-06-16'
+  summary: 'Sandbox escape in the Security: Process Sandboxing component. This vulnerability was fixed in Firefox 152, Firefox
+    ESR 140.12, Thunderbird 152, and Thunderbird 140.12.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-12295
+  published_utc: '2026-06-16'
+  summary: 'Sandbox escape in the DOM: Navigation component. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12,
+    Firefox ESR 115.37, Thunderbird 152, and Thunderbird 140.12.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-12294
+  published_utc: '2026-06-16'
+  summary: 'Sandbox escape in the DOM: Workers component. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12,
+    Firefox ESR 115.37, Thunderbird 152, and Thunderbird 140.12.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-12293
+  published_utc: '2026-06-16'
+  summary: 'Use-after-free in the Graphics: WebGPU component. This vulnerability was fixed in Firefox 152 and Thunderbird
+    152.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-12292
+  published_utc: '2026-06-16'
+  summary: Incorrect boundary conditions in the Web Audio component. This vulnerability was fixed in Firefox 152, Firefox
+    ESR 140.12, Thunderbird 152, and Thunderbird 140.12.
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-12291
+  published_utc: '2026-06-16'
+  summary: 'Use-after-free in the Networking: HTTP component. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12,
+    Firefox ESR 115.37, Thunderbird 152, and Thunderbird 140.12.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-12290
+  published_utc: '2026-06-16'
+  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Firefox
+    ESR 115.37, Thunderbird 152, and Thunderbird 140.12.
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-12289
+  published_utc: '2026-06-16'
+  summary: 'Privilege escalation in the Graphics: WebRender component. This vulnerability was fixed in Firefox 152, Firefox
+    ESR 140.12, Firefox ESR 115.37, Thunderbird 152, and Thunderbird 140.12.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+checked_utc: '2026-12-10T13:05:20Z'
+window_start_utc: '2026-06-10'

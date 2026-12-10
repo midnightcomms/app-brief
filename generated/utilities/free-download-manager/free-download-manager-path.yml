@@ -1,0 +1,26 @@
+title: Free Download Manager Application Path Presence
+id: ef5069f2-e002-5903-abec-1d3b618caad4
+description: Finds Free Download Manager process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://vulndetect.org/topic/863/solved-free-download-manager-no-longer-detected-new-vendor/
+- https://www.advanceduninstaller.com/Free-Download-Manager-All-users--ecbe2524c122bc073a7552440273009e-application.htm
+- https://www.windowstasks.com/company/softdeluxe
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \fdm.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Softdeluxe\Free Download Manager\
+  condition: selection_name and selection_path

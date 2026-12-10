@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=EchoWare
+  scope_note: No exact EchoWare Remote Support System CPE was returned; EchoVNC, EchoServer, and unrelated EchoWare-branded products must not be conflated.
+cves: []
+checked_utc: '2026-12-10T13:25:06Z'
+window_start_utc: '2026-06-10'

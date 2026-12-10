@@ -1,0 +1,7 @@
+// Application: Camo Studio
+// Category: photo-video
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Camo Studio") and (FolderPath startswith "/Applications/Camo Studio.app/Contents/MacOS/Camo Studio")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

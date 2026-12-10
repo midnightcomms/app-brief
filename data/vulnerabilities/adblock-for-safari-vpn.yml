@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=AdBlock%20for%20Safari
+  scope_note: NVD exact searches for AdBlock for Safari, AdBlock VPN, and AdBlock Inc. returned no product CPE. Other ad blockers and VPN products are separate.
+cves: []
+checked_utc: '2026-12-10T13:20:17Z'
+window_start_utc: '2026-06-10'

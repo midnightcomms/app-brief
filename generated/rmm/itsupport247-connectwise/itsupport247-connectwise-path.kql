@@ -1,0 +1,7 @@
+// Application: ITSupport247 (Continuum / ConnectWise)
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("SAAZapsc.exe", "SAAZServerPlus.exe", "SAAZRemoteSupport.exe") and (FolderPath startswith "C:\\Program Files\\SAAZOD\\zrealtime\\" or FolderPath startswith "C:\\Program Files (x86)\\SAAZOD\\")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

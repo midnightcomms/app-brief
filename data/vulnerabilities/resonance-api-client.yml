@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Resonance%20db-mobile
+  scope_note: Exact CPE for db-mobile Resonance API client Flatpak not verified; similarly named music players excluded.
+cves: []
+checked_utc: '2026-12-10T13:55:00Z'
+window_start_utc: '2026-06-10'

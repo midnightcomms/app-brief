@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Mixed+Reality+Link
+  scope_note: NVD returned no exact Mixed Reality Link CPE on 2026-12-10; former Windows Mixed Reality platform and headset components are distinct.
+cves: []
+checked_utc: '2026-12-10T13:36:49Z'
+window_start_utc: '2026-06-10'

@@ -1,0 +1,25 @@
+title: Boom 3D Process Network Activity
+id: cdc5d6c6-f9b1-51f2-9350-46034763c81e
+description: Finds network connections by Windows processes associated with Boom 3D;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://forum.viry.cz/viewtopic.php?t=160622
+- https://processchecker.com/file/Boom3D.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Boom3D.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\GlobalDelightTechnologies.Boom3D_
+  condition: selection_name and selection_path

@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Waterfox
+  scope_note: No exact Waterfox CPE found on 2026-12-10; Mozilla Firefox engine CVEs require version and component mapping, not transfer to this product count.
+cves: []
+checked_utc: '2026-12-10T13:57:25Z'
+window_start_utc: '2026-06-10'

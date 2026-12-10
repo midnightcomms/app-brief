@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=MyIVO
+  scope_note: No exact Aleric MyIVO product CPE was returned; similarly named IVO and iVi products are unrelated.
+cves: []
+checked_utc: '2026-12-10T13:27:29Z'
+window_start_utc: '2026-06-10'

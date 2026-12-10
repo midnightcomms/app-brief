@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Paving-Base%20APK%20Installer
+  scope_note: No exact CPE verified for Paving-Base APK Installer Microsoft Store item 9P2JFQ43FPPG; do not conflate Microsoft App Installer or other APK installers.
+cves: []
+checked_utc: '2026-12-10T13:48:00Z'
+window_start_utc: '2026-06-10'

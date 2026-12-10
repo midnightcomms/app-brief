@@ -1,0 +1,9 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:microsoft:snipping_tool:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft%20Snipping%20Tool
+  scope_note: NVD has Microsoft Snipping Tool 11.x application CPEs; match them to the modern Store package by version rather than the legacy System32 tool.
+cves: []
+checked_utc: '2026-12-10T13:05:20Z'
+window_start_utc: '2026-06-10'

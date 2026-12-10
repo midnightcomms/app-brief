@@ -491,6 +491,50 @@ def q(value: str) -> str:
     return json.dumps(value, ensure_ascii=True)
 
 
+def windows_path_kql(column: str, path: str) -> str:
+    """Turn an observed Windows path glob into matching KQL string predicates.
+
+    KQL startswith treats '*' literally. Keep each wildcard-delimited fragment
+    as a separate predicate, anchored at the start and, for file paths, end.
+    """
+    if "*" not in path:
+        return f"{column} startswith {q(path)}"
+    parts = path.split("*")
+    clauses = [f"{column} startswith {q(parts[0])}"]
+    for part in parts[1:-1]:
+        if part:
+            clauses.append(f"{column} contains {q(part)}")
+    if parts[-1]:
+        operator = "contains" if path.endswith("\\") else "endswith"
+        clauses.append(f"{column} {operator} {q(parts[-1])}")
+    return "(" + " and ".join(clauses) + ")"
+
+
+def windows_path_regex(path: str) -> str:
+    """Escape a Windows path while preserving '*' as a single-segment glob."""
+    return re.escape(path).replace(r"\*", r"[^\\]*")
+
+
+def sigma_windows_path_selection(paths: list[str]) -> tuple[dict, str]:
+    """Use Sigma regex only for wildcard paths; literal paths stay prefix matches."""
+    literal = [path for path in paths if "*" not in path]
+    globbed = [path for path in paths if "*" in path]
+    if not globbed:
+        return {"selection_path": {"Image|startswith": literal}}, "selection_path"
+    regexes = ["^" + windows_path_regex(path) + ("$" if path.lower().endswith(".exe") else "")
+               for path in globbed]
+    if not literal:
+        return {"selection_path": {"Image|re": regexes}}, "selection_path"
+    selections = {}
+    branches = []
+    if literal:
+        selections["selection_path_prefix"] = {"Image|startswith": literal}
+        branches.append("selection_path_prefix")
+    selections["selection_path_pattern"] = {"Image|re": regexes}
+    branches.append("selection_path_pattern")
+    return selections, " or ".join(branches)
+
+
 def query_comment(label: str, value: str) -> str:
     """Keep profile metadata inside one query comment line, even without validation."""
     if not isinstance(value, str) or QUERY_COMMENT_CONTROL.search(value):
@@ -515,8 +559,8 @@ def kql(meta: dict) -> dict[str, str]:
             f"| where RemoteHost in~ ({host_list})\n"
             "| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType\n"}
     name_list = ", ".join(map(q, names))
-    guarded_paths = " or ".join(f"FolderPath startswith {q(p)}" for p in paths)
-    guarded_network_paths = " or ".join(f"InitiatingProcessFolderPath startswith {q(p)}" for p in paths)
+    guarded_paths = " or ".join(windows_path_kql("FolderPath", p) for p in paths)
+    guarded_network_paths = " or ".join(windows_path_kql("InitiatingProcessFolderPath", p) for p in paths)
     process_filter = f"FileName in~ ({name_list})"
     network_filter = f"InitiatingProcessFileName in~ ({name_list})"
     if meta.get("windows_process_path_guard"):
@@ -567,7 +611,7 @@ def kql(meta: dict) -> dict[str, str]:
             f"| where CertificateSerialNumber in~ ({serial_list})\n"
             "| project Timestamp, DeviceName, SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber\n")
     if paths and names:
-        clauses = " or ".join(f"FolderPath startswith {q(p)}" for p in paths)
+        clauses = " or ".join(windows_path_kql("FolderPath", p) for p in paths)
         out[f"{slug}-path.kql"] = prefix + "DeviceProcessEvents\n| where Timestamp > ago(30d)\n" + f"| where FileName in~ ({name_list}) and ({clauses})\n" + "| project Timestamp, DeviceName, FileName, FolderPath, SHA1\n"
     if domains and names:
         clauses = " or ".join(
@@ -645,13 +689,16 @@ def sigma(meta: dict) -> dict[str, str]:
         "level": "informational",
     }
     path_guard = meta.get("windows_process_path_guard", False)
+    path_selections, path_condition = sigma_windows_path_selection(paths)
+    guarded_condition = (f"selection_name and ({path_condition})" if " or " in path_condition
+                         else f"selection_name and {path_condition}")
     if path_guard:
         common["references"] = sorted(set(common["references"]) | {x["source"] for x in detected(meta, "paths")})
     if names:
         process_detection = (
             {"selection_name": {"Image|endswith": ["\\" + name for name in names]},
-             "selection_path": {"Image|startswith": paths},
-             "condition": "selection_name and selection_path"}
+             **path_selections,
+             "condition": guarded_condition}
             if path_guard else
             {"selection": {"Image|endswith": ["\\" + name for name in names]}, "condition": "selection"}
         )
@@ -682,8 +729,8 @@ def sigma(meta: dict) -> dict[str, str]:
                 "logsource": {"category": "process_creation", "product": "windows"},
                 "detection": {
                     "selection_name": {"Image|endswith": ["\\" + name for name in names]},
-                    "selection_path": {"Image|startswith": paths},
-                    "condition": "selection_name and selection_path",
+                    **path_selections,
+                    "condition": guarded_condition,
                 },
             }
             out[f"{slug}-path.yml"] = yaml.safe_dump(path_rule, sort_keys=False, allow_unicode=True)
@@ -739,6 +786,16 @@ def sigma(meta: dict) -> dict[str, str]:
     return out
 
 
+def posix_image_path_regex(path: str) -> str:
+    """Match an image within a macOS bundle or at an exact POSIX image path."""
+    escaped = re.escape(path).replace("/", r"\/").replace(r"\ ", " ")
+    if path.endswith("/"):
+        return "^" + escaped
+    if path.endswith((".app", ".appex")):
+        return "^" + escaped + r"\/"
+    return "^" + escaped + "$"
+
+
 def logscale(meta: dict) -> dict[str, str]:
     """Generate a bounded CQL subset for Falcon FDR/FLTR parsed events."""
     slug = meta["slug"]
@@ -752,7 +809,7 @@ def logscale(meta: dict) -> dict[str, str]:
     out: dict[str, str] = {}
     if names:
         name_pattern = "|".join(re.escape(name) for name in names)
-        path_pattern = "|".join(re.escape(path).replace(r"\ ", " ") for path in paths)
+        path_pattern = "|".join(windows_path_regex(path).replace(r"\ ", " ") for path in paths)
         image_filter = f"ImageFileName=/\\\\(?:{name_pattern})$/i"
         if meta.get("windows_process_path_guard"):
             image_filter = f"({image_filter} and ImageFileName=/^(?:{path_pattern})/i)"
@@ -802,8 +859,7 @@ def logscale(meta: dict) -> dict[str, str]:
                 "| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)\n")
             guarded_paths = [x["value"] for x in inventory.get("paths", []) if x.get("detect", True)]
             if guarded_paths:
-                path_pattern = "|".join("^" + re.escape(path).replace("/", r"\/").replace(r"\ ", " ")
-                                        + ("" if path.endswith("/") else "$") for path in guarded_paths)
+                path_pattern = "|".join(posix_image_path_regex(path) for path in guarded_paths)
                 out[f"{slug}-{os_slug}-path.logscale"] = (prefix +
                     f"#event_simpleName=ProcessRollup2\n| event_platform={event_platform}\n"
                     f"| ({process_clause}) and ImageFileName=/(?:{path_pattern})/i\n"
@@ -827,7 +883,7 @@ def logscale(meta: dict) -> dict[str, str]:
             "| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)\n")
         posix_paths = [x["value"] for x in inventory.get("paths", []) if x.get("detect", True)]
         if posix_paths:
-            path_pattern = "|".join("^" + re.escape(path).replace("/", r"\/").replace(r"\ ", " ") + ("" if path.endswith("/") else "$") for path in posix_paths)
+            path_pattern = "|".join(posix_image_path_regex(path) for path in posix_paths)
             path_clause = f"ImageFileName=/(?:{path_pattern})/i"
             if launch_markers:
                 path_clause = f"({path_clause} or CommandLine=/(?:{marker_pattern})/i)"

@@ -1,0 +1,7 @@
+// Application: Mikogo
+// Category: rmm
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Mikogo-host.exe", "Mikogo-Service.exe", "mikogo-viewer.exe") and ((FolderPath startswith "C:\\Users\\" and FolderPath contains "\\AppData\\Roaming\\Mikogo\\") or (FolderPath startswith "C:\\Users\\" and FolderPath contains "\\AppData\\Local\\Mikogo\\Viewer\\"))
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

@@ -8,8 +8,9 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/cc.arduino.IDE2
-updated_utc: '2026-12-06T13:37:22Z'
-status: in-progress
+updated_utc: '2026-12-10T13:57:25Z'
+status: completed
+research_brief: arduino-ide-2
 app_id: cc.arduino.IDE2
 ---
 
@@ -30,5 +31,5 @@ Position 144 in the global [Flathub popular collection](https://flathub.org/api/
 
 ## Status
 
-**In progress.**
-This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.
+**Completed.**
+A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/arduino-ide-2/index.html) contains sourced Linux process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. Exact community Flathub ID and bundled vendor IDE 2 executable /app/arduino-ide/arduino-ide; other OS builds are separately scoped. The chart position is a popularity signal, not evidence of use on a particular endpoint.

@@ -1,0 +1,21 @@
+title: Proton Mail macOS Process Presence
+id: 32a488cf-02ef-5777-8a36-675775bddf81
+description: Finds macOS processes associated with Proton Mail; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.1password.community/1password-at-work-58/secure-input-blocking-other-apps-event-taps-25015/index2.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Proton Mail
+  condition: selection

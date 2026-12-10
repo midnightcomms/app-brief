@@ -1,0 +1,23 @@
+title: WireGuard Application Path Presence
+id: f07555a2-80e2-5d11-964f-a5e08c5eaf02
+description: Finds WireGuard process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/WireGuard/wireguard-windows/blob/master/docs/buildrun.md
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \wireguard.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WireGuard\wireguard.exe
+  condition: selection_name and selection_path

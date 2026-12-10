@@ -1,0 +1,21 @@
+title: paperLESS vTOKEN Process Network Activity
+id: a916c650-758f-5d33-a24f-682f49dbed7c
+description: Finds network connections by Windows processes associated with paperLESS
+  vTOKEN; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://www.advanceduninstaller.com/Paperless-vToken-x64--66b94e10a08245d5c16d5aad5d18e89b-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \plvt.exe
+  condition: selection

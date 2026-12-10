@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=gnome+weather
+  scope_note: NVD exact GNOME Weather search returned zero CPEs on 2026-12-10; generic GNOME platform and libgweather dependencies are separate products.
+cves: []
+checked_utc: '2026-12-10T13:40:53Z'
+window_start_utc: '2026-06-10'

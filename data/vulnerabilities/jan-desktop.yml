@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Jan%20AI
+  scope_note: NVD Jan AI keyword hits identify Sierra Wireless hardware and firmware, not this desktop client; checked 2026-12-10.
+cves: []
+checked_utc: '2026-12-10T14:03:29Z'
+window_start_utc: '2026-06-10'

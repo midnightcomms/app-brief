@@ -1,0 +1,7 @@
+// Application: Maps
+// Category: utilities
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("gnome-maps") and (FolderPath startswith "/app/bin/gnome-maps")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

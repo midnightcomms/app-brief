@@ -1,0 +1,24 @@
+title: Cinebench Process Network Activity
+id: 70b57c93-7410-5402-9430-e493257ea8dc
+description: Finds network connections by Windows processes associated with Cinebench;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://processchecker.com/file/Cinebench.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Cinebench.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\MAXONComputerGmbH.Cinebench_
+  condition: selection_name and selection_path

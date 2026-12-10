@@ -1,0 +1,24 @@
+title: Dolby Access Process Network Activity
+id: 007f719c-19f2-5886-bf54-4b39ac84bbd8
+description: Finds network connections by Windows processes associated with Dolby
+  Access; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://learn.microsoft.com/ko-kr/answers/questions/3893511/question-3893511
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \DolbyAccess.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\DolbyLaboratories.DolbyAccess_
+  condition: selection_name and selection_path

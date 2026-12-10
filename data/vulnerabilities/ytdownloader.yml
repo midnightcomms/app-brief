@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ytDownloader
+  scope_note: >-
+    Exact ytDownloader CPE search returned zero dictionary entries on 2026-12-10.
+    Its historical April 2026 CVEs are outside this publication window, and
+    yt-dlp is a separate dependency and product family.
+cves: []
+checked_utc: '2026-12-10T14:02:40Z'
+window_start_utc: '2026-06-10'

@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=SkyFex
+  scope_note: No exact NVD CPE for SkyFex Remote Desktop was returned; the successor DeskRoll is a separate product.
+cves: []
+checked_utc: '2026-12-10T13:16:17Z'
+window_start_utc: '2026-06-10'

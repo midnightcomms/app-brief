@@ -1,0 +1,21 @@
+title: Gradia Linux Process Presence
+id: 4f60e9b5-bcb5-52bc-9a18-4959ac2e54f0
+description: Finds Linux processes associated with Gradia; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/flathub/be.alexandervanhee.gradia/blob/master/be.alexandervanhee.gradia.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /gradia
+  condition: selection

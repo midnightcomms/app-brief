@@ -6,11 +6,11 @@ summary: Open-source raster image editor with layered documents, plug-ins, scrip
   image importers.
 vendor: The GIMP team
 website: https://www.gimp.org/
-updated: '2026-12-07'
-updated_utc: '2026-12-07T03:34:24Z'
+updated: '2026-12-10'
+updated_utc: '2026-12-10T13:08:05Z'
 supported_os:
 - name: Windows
-  scope: Official Windows installer and Microsoft Store builds; the executable name is product-wide, while exact Store item 9PNSJCLXDZ0V package path is unverified.
+  scope: Direct installer supports Windows 10 1903 or newer; current Microsoft Store MSIX requires Windows 11 or Windows Server 2022 build 20348 or newer. The executable name is product-wide; exact Store item 9PNSJCLXDZ0V package path is unverified.
   source: https://www.gimp.org/downloads/
   source_party: first-party
 - name: macOS
@@ -78,13 +78,13 @@ GIMP creates and edits layered raster graphics, XCF projects, masks, filters, co
 
 ## Operating system support
 
-- **Windows:** Official desktop installer and Microsoft Store builds; the [GIMP 3 manual](https://docs.gimp.org/3.0/en/gimp-fire-up.html) names `gimp-3.0.exe`, but no executable path for exact Store item `9PNSJCLXDZ0V` was verified. [Download source](https://www.gimp.org/downloads/) (First party).
+- **Windows:** The [direct installer](https://www.gimp.org/downloads/) supports Windows 10 1903 or newer. The current [Microsoft Store MSIX](https://www.gimp.org/news/2026/05/20/gimp-msix-bump/) requires Windows 11 or Windows Server 2022 build 20348 or newer. The [GIMP 3 manual](https://docs.gimp.org/3.0/en/gimp-fire-up.html) names `gimp-3.0.exe`, but no executable path for exact Store item `9PNSJCLXDZ0V` was verified. (First party.)
 - **macOS:** GIMP macOS GUI image; app bundle may be installed outside /Applications. [Source](https://developer.gimp.org/core/debug/debugging-tips/) (First party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.gimp.GIMP) (third-party).
 
 ## Endpoint footprint
 
-The [official GIMP 3 manual](https://docs.gimp.org/3.0/en/gimp-fire-up.html) names Windows process `gimp-3.0.exe` and the per-user configuration folder `%APPDATA%\GIMP\3.0\`. The [official download page](https://www.gimp.org/downloads/) offers Windows installer and Microsoft Store builds. This executable name applies to the GIMP 3 Windows product family; no observed executable path or package family was tied to ranked Store item `9PNSJCLXDZ0V` in this review. Hunt results from a process-name-only query require package, path, installed version, and signature corroboration before attributing the exact Store edition. The configuration folder is context, not a process-path detector.
+The [official GIMP 3 manual](https://docs.gimp.org/3.0/en/gimp-fire-up.html) names Windows process `gimp-3.0.exe` and the per-user configuration folder `%APPDATA%\GIMP\3.0\`. The [official download page](https://www.gimp.org/downloads/) offers Windows installer and Microsoft Store builds. The [vendor's 2026 packaging note](https://www.gimp.org/news/2026/05/20/gimp-msix-bump/) confirms that the current Store edition uses MSIX and treats `%AppData%\GIMP` differently during updates. This executable name applies to the GIMP 3 Windows product family; no observed executable path or package family was tied to ranked Store item `9PNSJCLXDZ0V` in this review. Hunt results from a process-name-only query require package, path, installed version, and signature corroboration before attributing the exact Store edition. The configuration folder is context, not a process-path detector.
 
 The [GIMP developer debugging guide](https://developer.gimp.org/core/debug/debugging-tips/) names `gimp` at `/Applications/GIMP.app/Contents/MacOS/gimp` for a standard macOS installation. The official macOS build guide separately names `gimp` inside the packaged `GIMP.app`; the Homebrew cask places that bundle in `/Applications`. Match this full GUI image path with package provenance, because older GIMP builds and alternate install locations can use different names. [Build guide](https://gimp-web-devel-f10491.pages.gitlab.gnome.org/core/setup/build/macos/) (First party); [Homebrew cask](https://formulae.brew.sh/cask/gimp) (Third party).
 
@@ -168,6 +168,7 @@ The manifest launches gimp; versioned internal binaries or plug-in subprocesses 
 - [Official platform downloads](https://www.gimp.org/downloads/) (First party)
 - [Official GIMP 3 Windows executable and configuration folder](https://docs.gimp.org/3.0/en/gimp-fire-up.html) (First party)
 - [Ranked Windows Store item 9PNSJCLXDZ0V](https://www.microsoft.com/de-at/p/gimp/9pnsjclxdz0v) (Third party; identity only)
+- [GIMP Store MSIX requirements and upgrade behavior](https://www.gimp.org/news/2026/05/20/gimp-msix-bump/) (First party)
 - [Publisher or project history](https://www.gimp.org/about/prehistory.html) (First party)
 - [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=GIMP) (Third party)
 - [Microsoft Defender advanced hunting schema](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables) (First party)

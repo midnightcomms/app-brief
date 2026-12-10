@@ -1,0 +1,7 @@
+// Application: Unzip One
+// Category: utilities
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("UnzipOneHelper")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

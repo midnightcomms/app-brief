@@ -1,0 +1,7 @@
+// Application: Scanner - Quick and Easy Document Scanning
+// Category: utilities
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Scanner.exe", "ImageToPDF.exe") and (FolderPath startswith "C:\\Program Files\\WindowsApps\\9390SimonKnuth.ScannerforWindows10_")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

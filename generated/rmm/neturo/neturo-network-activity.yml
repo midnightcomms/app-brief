@@ -1,0 +1,29 @@
+title: LG Uplus Neturo Process Network Activity
+id: 04669128-daa0-5b62-a7e9-34b4534a0638
+description: Finds network connections by Windows processes associated with LG Uplus
+  Neturo; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://it.donga.com/2472/
+- https://lolrmm.io/tools/neturo/
+- https://www.processchecker.com/file/ntrNTService.exe.html
+- https://www.processlibrary.com/en/directory/files/ntrntservice/419821/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ntrNTService.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\LGDacom\Neturo\
+    - C:\Program Files\LGU+\Neturo\
+    - C:\Program Files (x86)\LGU+\Neturo\
+  condition: selection_name and selection_path

@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Zed%20Industries%20Zed
+  scope_note: Historical version-specific Zed CPEs exist, but exact current Flathub release 1.31.0 CPE was not verified.
+  historical_only: true
+cves: []
+checked_utc: '2026-12-10T14:07:00Z'
+window_start_utc: '2026-06-10'

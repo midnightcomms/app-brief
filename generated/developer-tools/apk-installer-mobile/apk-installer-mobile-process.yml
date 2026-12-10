@@ -1,0 +1,24 @@
+title: App Installer (Mobile) - WinUI 3 Application Process Presence
+id: 5b5b083f-4472-5215-9e80-dd612c67b11c
+description: Finds Windows processes associated with App Installer (Mobile) - WinUI
+  3 for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/Paving-Base/APK-Installer/issues/335
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \APKInstaller.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\18184wherewhere.AndroidAppInstaller_
+  condition: selection_name and selection_path

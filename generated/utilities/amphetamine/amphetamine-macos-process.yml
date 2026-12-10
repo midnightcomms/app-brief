@@ -1,0 +1,21 @@
+title: Amphetamine macOS Process Presence
+id: 972267a9-0eec-5016-b5ef-df947aa8cf3c
+description: Finds macOS processes associated with Amphetamine; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/x74353/Amphetamine-Enhancer/blob/master/Xcode%20Project/Amphetamine%20Enhancer/Scripts/amphetamine-enhancer-cdmManager.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Amphetamine
+  condition: selection

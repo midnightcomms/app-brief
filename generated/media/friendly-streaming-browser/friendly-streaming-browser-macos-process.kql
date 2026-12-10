@@ -1,0 +1,7 @@
+// Application: Friendly Streaming Browser
+// Category: media
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Friendly Streaming")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

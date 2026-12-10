@@ -1,0 +1,12 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Apple%20Transporter
+  historical_only: true
+  scope_note: >-
+    NVD returned a historical Transporter 1.9.1 CPE, while the current Mac App
+    Store GUI version is 1.4.5. CVE-2016-7666 is outside the window and no
+    affected-product evidence maps it to current Store app ID 1450874784.
+cves: []
+checked_utc: '2026-12-10T13:24:05Z'
+window_start_utc: '2026-06-10'

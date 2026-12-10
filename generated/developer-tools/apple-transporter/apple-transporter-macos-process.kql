@@ -1,0 +1,7 @@
+// Application: Transporter
+// Category: developer-tools
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where (FileName =~ "iTMSTransporter" and ProcessCommandLine contains "/Applications/Transporter.app/Contents/itms/bin/iTMSTransporter")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

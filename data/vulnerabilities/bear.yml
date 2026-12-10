@@ -1,0 +1,10 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Bear%20markdown%20notes
+  scope_note: >-
+    Exact Shiny Frog Bear note-app CPE search returned no entries on 2026-12-10.
+    Generic Bear matches are not product identity evidence.
+cves: []
+checked_utc: '2026-12-10T14:06:35Z'
+window_start_utc: '2026-06-10'

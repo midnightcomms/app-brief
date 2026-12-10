@@ -1,0 +1,8 @@
+// Application: WordPal – Write & Format
+// Category: productivity
+// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.
+// Purpose: presence hunting, not a maliciousness verdict.
+#event_simpleName=ProcessRollup2
+| event_platform=Win
+| (ImageFileName=/\\(?:WordPal\.exe)$/i and ImageFileName=/^(?:C:\\Program Files\\WindowsApps\\61545TimGrabinat\.WordPalWPF_)/i)
+| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

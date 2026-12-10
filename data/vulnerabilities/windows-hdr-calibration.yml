@@ -1,0 +1,6 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Windows%20HDR%20Calibration
+  scope_note: No exact NVD CPE was verified for the standalone Store package; Windows OS and other color tools are distinct.
+cves: []

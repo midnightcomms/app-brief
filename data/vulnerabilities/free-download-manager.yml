@@ -1,0 +1,18 @@
+cpe:
+  status: not-found
+  historical_only: true
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=free+download+manager
+  scope_note: The exact freedownloadmanager:free_download_manager CPE family found on 2026-12-10 lists only legacy 2.x and 3.x versions; it does not establish a match for current 6.x Windows, macOS, or Flathub Linux builds.
+cve_basis: product-mention
+cves:
+- id: CVE-2026-142777
+  published_utc: '2026-12-03'
+  summary: Windows Free Download Manager through 6.26.2.6190 omits Mark-of-the-Web on downloads, allowing downloaded scripts and documents to bypass associated Windows warnings; Linux and macOS editions are not named.
+  score: 4.8
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://www.vulncheck.com/advisories/free-download-manager-for-windows-through-6.26.2.6190-mark-of-the-web-bypass
+  scope_note: Windows versions through 6.26.2.6190 only; no applicability established for current Linux Flatpak or macOS build.
+checked_utc: '2026-12-10T13:43:38Z'
+window_start_utc: '2026-06-10'

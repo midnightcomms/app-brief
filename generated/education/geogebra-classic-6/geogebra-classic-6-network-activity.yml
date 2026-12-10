@@ -1,0 +1,21 @@
+title: GeoGebra Classic 6 Process Network Activity
+id: 3550d74f-4f97-5359-a27c-407ab1619dcb
+description: Finds network connections by Windows processes associated with GeoGebra
+  Classic 6; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://geogebra.github.io/docs/reference/en/GeoGebra_Installation/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \GeoGebra.exe
+  condition: selection

@@ -1,4 +1,4 @@
-reviewed_utc: '2026-12-07T17:09:26Z'
+reviewed_utc: '2026-12-10T14:09:47Z'
 products:
   adot:
     status: not-applicable
@@ -2472,3 +2472,572 @@ products:
     scope: No release-specific Windows or Mac agent signing certificate or signer name
       was verified.
     reviewed_utc: '2026-12-08T22:13:10Z'
+  snipping-tool:
+    status: not-established
+    scope: Microsoft is the Store publisher, but no current Authenticode subject or leaf certificate was verified for the ScreenSketch package executable.
+    reviewed_utc: '2026-12-10T13:14:57Z'
+  microsoft-pc-manager:
+    status: signer-observed
+    signers:
+    - name: Microsoft
+      source: https://www.file.net/process/mspcmanagerservice.exe.html
+      source_party: third-party
+      scope: Third-party Windows sample reports MSPCManagerService.exe signed by Microsoft; the UI executable and current leaf certificate remain unverified.
+    reviewed_utc: '2026-12-10T13:14:57Z'
+  windbg:
+    status: not-established
+    scope: Microsoft publishes the Store package, but the reviewed DbgX.Shell.exe path observation does not verify its current Authenticode signer or leaf certificate.
+    reviewed_utc: '2026-12-10T13:14:57Z'
+  windows-photo-viewer:
+    status: not-established
+    scope: The Microsoft Store publisher and observed Photos.exe path do not verify the current Microsoft.Windows.Photos executable signer or leaf certificate.
+    reviewed_utc: '2026-12-10T13:14:57Z'
+  mozilla-thunderbird:
+    status: signer-observed
+    signers:
+    - name: Mozilla Corporation
+      source: https://strontic.github.io/xcyclopedia/library/thunderbird.exe-3C010B5C2E94A65E8BBCF62C880D9DC4.html
+      source_party: third-party
+      scope: Verified signer of a historical 78.2.0 direct-install thunderbird.exe sample; not verification of the current Microsoft Store wrapper or leaf certificate.
+    reviewed_utc: '2026-12-10T13:14:57Z'
+  adblock-for-safari-vpn:
+    status: not-established
+    scope: Apple developer display name and independent App Store installation labels do not verify the current macOS host-app or VPN extension code-signing subject, Team ID, or leaf certificate.
+    reviewed_utc: '2026-12-10T13:20:17Z'
+  wintoys:
+    status: not-established
+    scope: Store publisher and PE product metadata name Bogdan Pătrăucean, but no current Authenticode certificate subject or fingerprint was verified for the installed MSIX executable.
+    reviewed_utc: '2026-12-10T13:24:05Z'
+  coteditor:
+    status: signer-observed
+    signers:
+    - name: Mineko IMANISHI
+      source: https://desktopinsights.com/apps/coteditor
+      source_party: third-party
+      scope: Sampled macOS direct-distribution Developer ID Application signer and Team ID HT3Z3A72WZ; current Mac App Store leaf certificate is not established.
+    reviewed_utc: '2026-12-10T13:33:33Z'
+  disney-plus:
+    status: not-applicable
+    reviewed_utc: '2026-12-10T13:08:05Z'
+  pinterest:
+    status: not-applicable
+    reviewed_utc: '2026-12-10T13:08:05Z'
+  windows-hdr-calibration:
+    status: not-established
+    scope: Store publisher metadata is not file leaf certificate evidence
+    reviewed_utc: '2026-12-10T13:08:05Z'
+  python-3-12:
+    status: not-established
+    scope: PSF Store publisher metadata does not establish installed python.exe leaf certificate
+    source: https://docs.python.org/3.12/using/windows.html
+    reviewed_utc: '2026-12-10T13:25:16Z'
+  simon-knuth-scanner:
+    status: not-established
+    scope: Manifest Store publisher CN and display name are not current installed executable leaf certificate
+    source: https://github.com/simon-knuth/scanner/blob/main/Scanner.Package/Package.appxmanifest
+    reviewed_utc: '2026-12-10T13:25:16Z'
+  ibis-paint:
+    status: not-established
+    scope: Store developer name and installed-package inventory are not leaf Authenticode evidence
+    source: https://www.bleepingcomputer.com/forums/t/817878/dev7-attack/
+    reviewed_utc: '2026-12-10T13:25:16Z'
+  tradingview:
+    status: not-established
+    scope: Store publisher and direct MSIX family do not establish current package or image signer
+    source: https://www.microsoft.com/en-us/p/tradingview/9ndjwkstbt25
+    reviewed_utc: '2026-12-10T13:25:16Z'
+  parallels-access:
+    status: signer-observed
+    signers:
+    - name: Parallels International GmbH
+      source: https://github.com/redcanaryco/surveyor/blob/master/definitions/remote-admin.json
+      source_party: third-party
+      scope: Remote-administration inventory names this signer for a Parallels Access observation; leaf certificate
+        and exact binary/version remain unverified.
+    reviewed_utc: '2026-12-10T13:09:02Z'
+  crossloop:
+    status: signer-observed
+    signers:
+    - name: CrossLoop, Inc.
+      source: https://download.org/windows/crossloop
+      source_party: third-party
+      scope: Historical Windows installer sample reported as signed by CrossLoop, Inc.; not verification of every
+        deployed child binary.
+    reviewed_utc: '2026-12-10T13:09:02Z'
+  emco-remote-console:
+    status: not-established
+    scope: Third-party installed-file inventory names the EMCO developer but does not verify the Authenticode subject
+      or leaf certificate for RemoteConsole.exe.
+    reviewed_utc: '2026-12-10T13:09:02Z'
+  teledesktop:
+    status: not-established
+    scope: PotomacSoft Inc. appears in launcher file metadata, but no Authenticode subject or leaf certificate was
+      verified for TeleDesktop host, service, or client.
+    reviewed_utc: '2026-12-10T13:09:02Z'
+  ntrsupport-pro:
+    status: not-established
+    scope: A separate NTRsupport session launcher displays NET TRANSMIT & RECEIVE, S.L. as publisher; no signer or
+      leaf certificate was verified for portable NTRsupportPro_EN.exe.
+    reviewed_utc: '2026-12-10T13:09:02Z'
+  mikogo:
+    status: signer-observed
+    signers:
+    - name: BeamYourScreen GmbH
+      source: https://www.shouldiblockit.com/m4-service.exe-45667.aspx
+      source_party: third-party
+      scope: Historical Mikogo 4 M4-Service.exe sample reported Authenticode signed by BeamYourScreen GmbH; not all
+        builds.
+    - name: Mikogo GmbH
+      source: https://download.org/windows/mikogo
+      source_party: third-party
+      scope: Historical 5.1 and 5.2 Windows installer samples; installed host signer unverified.
+    - name: Snapview GmbH
+      source: https://download.org/windows/mikogo
+      source_party: third-party
+      scope: Later starter installer sample listing; reported certificate expiry predates page release date, so revalidate
+        the sample before relying on this claim.
+    reviewed_utc: '2026-12-10T13:12:21Z'
+  wyse-pocketcloud:
+    status: not-established
+    scope: Historical diagnostics mark sampled PocketCloudService.exe and WyseRemoteAccess.exe as unsigned; DELL Inc.
+      file metadata is not an Authenticode signer. No verified leaf certificate for these binaries.
+    reviewed_utc: '2026-12-10T13:14:18Z'
+  skyfex:
+    status: not-established
+    scope: Publisher whitepaper says SkyFex components are Authenticode signed, but no sample-level signer subject
+      or leaf certificate was verified for SkyFexRC.exe or AxSkyFex.dll.
+    reviewed_utc: '2026-12-10T13:16:17Z'
+  neturo:
+    status: signer-observed
+    signers:
+    - name: LG Uplus Corp.
+      source: https://lolrmm.io/tools/neturo/
+      source_party: third-party
+      scope: LOLRMM reports signer for one Neturo-related file hash; no sample-level link to installed ntrNTService.exe
+        and no verified leaf certificate.
+    reviewed_utc: '2026-12-10T13:18:36Z'
+  netviewer:
+    status: signer-observed
+    signers:
+    - name: Netviewer AG
+      source: https://www.herdprotect.com/netviewer.exe-5f1b0ca14fc0400fb43fb83cbeaa718d7fa29d8d.aspx
+      source_party: third-party
+      scope: Historical Netviewer.exe 5.1.1 sample reported with verified Netviewer AG Authenticode/VeriSign chain;
+        other variants and current leaf certificate unverified.
+    reviewed_utc: '2026-12-10T13:21:39Z'
+  itsupport247-connectwise:
+    status: signer-observed
+    signers:
+    - name: Continuum Managed Services, LLC
+      source: https://www.herdprotect.com/saazapsc.exe-48e02dc384abc395dd2042537aae9f7db82077cf.aspx
+      source_party: third-party
+      scope: Historical SAAZapsc.exe 1.0.0.7 Windows service sample with 2012–2014 VeriSign-issued Authenticode certificate;
+        not a claim for all SAAZ builds.
+    reviewed_utc: '2026-12-10T13:23:49Z'
+  echoware:
+    status: not-established
+    scope: No sample-specific Authenticode subject or certificate was verified for echoWinVNC.exe, echoserver.exe,
+      or the Linux relay.
+    reviewed_utc: '2026-12-10T13:25:06Z'
+  pilixo:
+    status: signer-observed
+    signers:
+    - name: Pilixo Limited
+      source: https://www.herdprotect.com/signer-pilixo-limited-0bf866450030d4e6c6a5f8caeff2dfcd.aspx
+      source_party: third-party
+      scope: Historical sampled connector.exe and launcher.temp.exe files linked to DigiCert-issued Pilixo Limited
+        code-signing certificate valid 2016–2018; exact installed version/leaf requires validation.
+    reviewed_utc: '2026-12-10T13:26:19Z'
+  myivo:
+    status: not-established
+    scope: No product-scoped Authenticode signer or certificate verified for myivomgr.exe, myivosrv.exe, or myivodds.exe.
+    reviewed_utc: '2026-12-10T13:27:29Z'
+  amphetamine:
+    status: not-established
+    scope: No exact current package code-signing certificate subject or fingerprint verified.
+    reviewed_utc: '2026-12-10T13:09:07Z'
+  geogebra-classic-6:
+    status: not-established
+    scope: No exact current package code-signing certificate subject or fingerprint verified.
+    reviewed_utc: '2026-12-10T13:09:07Z'
+  ilovepdf-desktop:
+    status: not-established
+    scope: No exact current package code-signing certificate subject or fingerprint verified.
+    reviewed_utc: '2026-12-10T13:09:07Z'
+  paperless-vtoken:
+    status: not-established
+    scope: No exact current package code-signing certificate subject or fingerprint verified.
+    reviewed_utc: '2026-12-10T13:09:07Z'
+  samsung-account-windows:
+    status: not-established
+    scope: No product-specific current SAService.exe leaf certificate or fingerprint verified.
+    reviewed_utc: '2026-12-10T13:09:07Z'
+  inkscape:
+    status: not-established
+    scope: Current Store package certificate not sampled; installer-channel signer inkscape.org cannot be transferred.
+    reviewed_utc: '2026-12-10T13:28:03Z'
+  wireguard:
+    status: not-established
+    scope: Mac Store bundle certificate and Team ID not sampled.
+    reviewed_utc: '2026-12-10T13:28:03Z'
+  dolby-access:
+    status: not-established
+    scope: Store publisher Dolby Laboratories is not a sampled leaf certificate.
+    reviewed_utc: '2026-12-10T13:28:03Z'
+  trello:
+    status: not-established
+    scope: Mac Store publisher Trello Inc. is not a sampled leaf certificate.
+    reviewed_utc: '2026-12-10T13:28:03Z'
+  boom-3d:
+    status: not-established
+    scope: Vendor MSI signer Global Delight Technologies Private Limited observed, but current Store executable certificate
+      not sampled.
+    reviewed_utc: '2026-12-10T13:28:03Z'
+  apple-transporter:
+    status: not-established
+    scope: Apple Store seller identity established; current Transporter 1.4.5 bundle signing metadata not sampled.
+    reviewed_utc: '2026-12-10T13:28:03Z'
+  hermes-agent:
+    status: not-established
+    scope: Store publisher Nous Research Inc. established; current MSIX leaf signer/fingerprint not sampled.
+    reviewed_utc: '2026-12-10T13:28:03Z'
+  azure-vpn-client:
+    status: not-established
+    scope: Microsoft Corporation is the Windows and Mac distribution publisher; current product-scoped certificate subject, serial, and fingerprint not sampled.
+    reviewed_utc: '2026-12-10T13:36:35Z'
+  bewidgets:
+    status: not-established
+    scope: Store publisher inventory does not show BeWidgets.exe leaf signer
+    source: https://www.bleepingcomputer.com/forums/t/773614/potentially-infected-computer/
+    reviewed_utc: '2026-12-10T13:41:48Z'
+  unzip-one:
+    status: not-established
+    scope: App Store label and Trend Micro developer name do not identify Mac leaf certificate or Team ID
+    source: https://www.macfreak.nl/macos-en-osx/kan-grote-bestanden-niet-vinden/
+    reviewed_utc: '2026-12-10T13:41:48Z'
+  firstorder-authenticator:
+    status: not-established
+    scope: FirstOrder.AI display name and process inventory do not provide current Store package signature
+    source: https://www.file.net/process/authenticator.exe.html
+    reviewed_utc: '2026-12-10T13:41:48Z'
+  faugus:
+    status: not-established
+    scope: No executable signing certificate or subject was verified for the reviewed io.github.Faugus.faugus-launcher Flatpak.
+      GitHub and Flathub publisher identities are not code-signing evidence.
+    reviewed_utc: '2026-12-10T13:31:20Z'
+  macdroid:
+    status: signer-observed
+    signers:
+    - name: 'Developer ID Application: Electronic Team, Inc. (XS85JU6YZ3)'
+      source: https://macsoftpark.net/macdroid/
+      source_party: third-party
+      scope: Observed for the website-distributed 2.10 macDroid DMG, not independently for Mac App Store product 1476545828;
+        no leaf fingerprint verified.
+    reviewed_utc: '2026-12-10T13:33:54Z'
+  iwallpaper-live-wallpaper:
+    status: not-established
+    scope: Apple listing identifies developer display name but no product-specific certificate subject, team ID or leaf fingerprint
+      was verified.
+    reviewed_utc: '2026-12-10T13:35:26Z'
+  mixed-reality-link:
+    status: signer-observed
+    signers:
+    - name: Microsoft Corporation
+      source: https://forum.viry.cz/viewtopic.php?p=1561443
+      source_party: third-party
+      scope: Endpoint diagnostic attributes exact Microsoft.MixedRealityLink Store service and background-host executables to
+        Microsoft Corporation; leaf certificate fingerprint and full chain unverified.
+    reviewed_utc: '2026-12-10T13:36:49Z'
+  camo-studio:
+    status: not-established
+    scope: One historical Reincubate installer/sample signer names REINCUBATE LIMITED, but current Store package leaf certificate
+      was not sampled; do not transfer channel.
+    reviewed_utc: '2026-12-10T13:41:48Z'
+  widget-launcher:
+    status: not-established
+    scope: Chan Software Solutions Store publisher is known, but installed leaf signature not sampled.
+    reviewed_utc: '2026-12-10T13:41:48Z'
+  showkeyplus:
+    status: not-established
+    scope: Superfly Inc. Store publisher is known, but installed leaf signature not sampled.
+    reviewed_utc: '2026-12-10T13:41:48Z'
+  software-cie:
+    status: not-established
+    scope: Official issue shows Team ID X3YLHJ3273 for a bundled libcie-pkcs11.dylib in 2024, not current main app leaf certificate.
+    reviewed_utc: '2026-12-10T13:41:48Z'
+  copyclip:
+    status: not-established
+    scope: FIPLAB Ltd is the Mac App Store seller; current original CopyClip app and helper leaf signing certificate not sampled.
+    reviewed_utc: '2026-12-10T13:41:48Z'
+  msi-center:
+    status: signer-observed
+    signers:
+    - name: Micro-Star INT'L CO., LTD.
+      source: https://www.bleepingcomputer.com/forums/t/812659/i-may-be-infected-would-like-to-be-sure/page-2
+      source_party: third-party
+      scope: FRST attributes observed MSI Center WindowsApps DCv2.exe to Micro-Star INT'L CO., LTD.; leaf serial and fingerprint
+        not recorded.
+    reviewed_utc: '2026-12-10T13:46:22Z'
+  eartrumpet:
+    status: not-established
+    scope: Development manifest gives package publisher CN=File-New-Project but not current installed leaf certificate
+    source: https://github.com/microsoft/win32-app-isolation/issues/30
+    reviewed_utc: '2026-12-10T13:50:21Z'
+  windows-media-player:
+    status: not-established
+    scope: Microsoft Store publisher and package identity do not expose current leaf Authenticode details
+    source: https://learn.microsoft.com/en-us/answers/questions/5924416/system-hangs-with-no-dump-creation
+    reviewed_utc: '2026-12-10T13:50:21Z'
+  onepassword:
+    status: not-established
+    scope: AgileBits Store publisher and observed WindowsApps packages do not establish present 1Password.exe leaf certificate
+    source: https://learn.microsoft.com/en-us/answers/questions/5679480/some-of-the-apps-installed-through-the-microsoft-s
+    reviewed_utc: '2026-12-10T13:50:21Z'
+  apk-installer-mobile:
+    status: not-established
+    scope: Source manifest declares publisher GUID CN but current installed Store leaf certificate not verified; historical
+      test bundle instructions are separate
+    source: https://github.com/Paving-Base/APK-Installer/blob/main/APKInstaller/APKInstaller/Package.appxmanifest
+    reviewed_utc: '2026-12-10T13:50:21Z'
+  swift-playground:
+    status: not-established
+    scope: Apple Inc. Store seller is known, but the current installed Mac app leaf certificate, Team ID, serial and fingerprint
+      were not sampled.
+    reviewed_utc: '2026-12-10T13:50:21Z'
+  one-photo-viewer:
+    status: not-established
+    scope: Legacy installer release notes discuss certificate presence/absence across historical versions, but no current Store
+      leaf signature was sampled.
+    reviewed_utc: '2026-12-10T13:50:21Z'
+  wordpal:
+    status: not-established
+    scope: Store publisher Tim Grabinat and developer WunderApps GmbH are documented but current package leaf signature was
+      not sampled.
+    reviewed_utc: '2026-12-10T13:50:21Z'
+  gnome-weather:
+    status: not-established
+    scope: No executable signing certificate or subject was verified for the reviewed org.gnome.Weather Linux Flatpak; Flathub
+      publisher attribution is not code-signing evidence.
+    reviewed_utc: '2026-12-10T13:40:53Z'
+  free-download-manager:
+    status: signer-observed
+    signers:
+    - name: 'Developer ID: Tatyana Livinskaya (8CK79SY7LA)'
+      source: https://macsoftpark.net/free-download-manager/
+      source_party: third-party
+      scope: Observed for both macOS 6.36.0 vendor DMGs; not a Windows or Linux signer, and leaf fingerprint was not independently
+        verified.
+    reviewed_utc: '2026-12-10T13:43:38Z'
+  cinebench:
+    status: signer-observed
+    signers:
+    - name: Maxon Computer GmbH
+      source: https://gridinsoft.com/online-virus-scanner/id/b64face29ff36f7ee88fc1283ea21b2ad98f9043c443a75e4ec9ef05ceae81de
+      source_party: third-party
+      scope: Observed on a product-specific Windows Cinebench executable sample; current Store package leaf and macOS 2026 signer
+        are unverified.
+    reviewed_utc: '2026-12-10T13:46:01Z'
+  hp-pc-hardware-diagnostics-windows:
+    status: signer-observed
+    signers:
+    - name: HP Inc.
+      source: https://www.freefixer.com/library/file/HpHwDiag.exe-300624/
+      source_party: third-party
+      scope: Observed Authenticode subject for product-specific HpHwDiag.exe 1.6.4.0; DigiCert SHA2 High Assurance Code Signing
+        CA issuer and leaf serial 08fcdd9777aebbf84121aac842a6027a are historical, not verified for current Store 3.3.3.0.
+    reviewed_utc: '2026-12-10T13:49:30Z'
+  twinkle-tray:
+    status: not-established
+    scope: A product-specific 1.15.4 Store executable sample reports Twinkle Tray.exe unsigned; AppX publisher display name
+      is not an Authenticode certificate, and current Store/package signatures were not verified.
+    reviewed_utc: '2026-12-10T13:50:45Z'
+  proton-mail:
+    status: signer-observed
+    signers:
+    - name: 'Developer ID Application: Proton AG (2SB5Z68H26)'
+      source: https://addremoveprograms.com/application/protonmail/macos/
+      source_party: third-party
+      scope: Observed Mac 1.16.1 DMG in independent installer analysis; not a Linux Flatpak or current leaf verification.
+    - name: Proton AG
+      source: https://addremoveprograms.com/application/protonmail/
+      source_party: third-party
+      scope: Observed Windows 1.14.0 installer in independent analysis; not a signature for all current builds.
+    reviewed_utc: '2026-12-10T13:52:45Z'
+  arduino-ide-2:
+    status: not-established
+    scope: No current Windows Authenticode or macOS Developer ID leaf certificate sampled; Arduino SA Flathub attribution is
+      not signer evidence.
+    reviewed_utc: '2026-12-10T13:57:25Z'
+  podman-desktop:
+    status: not-established
+    scope: No current Linux Flatpak executable leaf certificate sampled; Red Hat publisher attribution and NVD Linux Foundation
+      CPE vendor are not signers.
+    reviewed_utc: '2026-12-10T13:57:25Z'
+  gnome-maps:
+    status: not-established
+    scope: No current GNOME Maps Linux executable signer subject or certificate sampled.
+    reviewed_utc: '2026-12-10T13:57:25Z'
+  text-pieces:
+    status: not-established
+    scope: No Linux executable signing certificate sampled; Flathub author label is not a leaf signer.
+    reviewed_utc: '2026-12-10T13:57:25Z'
+  waterfox:
+    status: not-established
+    scope: No Windows or macOS current leaf code-signing certificate sampled; Linux repository key and Flatpak remote signatures
+      are distinct.
+    reviewed_utc: '2026-12-10T13:57:25Z'
+  shazam-mac:
+    status: signer-observed
+    signers:
+    - name: Apple Mac OS Application Signing
+      source: https://papers.put.as/papers/macosx/2017/Patrick_Wardle_-_Oversight_-_Exposing_Spies_on_MacOS.pdf
+      source_party: third-party
+      scope: Historical ShazamHelper signer label only; current leaf certificate not verified.
+    reviewed_utc: '2026-12-10T13:59:28Z'
+  dbeaver-community:
+    status: not-established
+    scope: Current executable leaf certificate or platform signing identity not established
+      for the exact ranked package; inspect deployed artifact.
+    source: https://raw.githubusercontent.com/flathub/io.dbeaver.DBeaverCommunity/master/io.dbeaver.DBeaverCommunity.yml
+  microsoft-to-do:
+    status: not-established
+    scope: Current executable leaf certificate or platform signing identity not established
+      for the exact ranked package; inspect deployed artifact.
+    source: https://learn.microsoft.com/en-us/answers/questions/5276170/unable-to-install-the-microsoft-to-do-app-on-macbo
+  resonance-api-client:
+    status: not-established
+    scope: Current executable leaf certificate or platform signing identity not established
+      for the exact ranked package; inspect deployed artifact.
+    source: https://raw.githubusercontent.com/flathub/io.github.db_mobile.resonance/master/io.github.db_mobile.resonance.yml
+  spark-classic:
+    status: not-established
+    scope: Current executable leaf certificate or platform signing identity not established
+      for the exact ranked package; inspect deployed artifact.
+    source: https://discourse.igniterealtime.org/t/spark-crashing-help/42125
+  mpv:
+    status: not-established
+    scope: Current executable leaf certificate or platform signing identity not established
+      for the exact ranked package; inspect deployed artifact.
+    source: https://raw.githubusercontent.com/flathub/io.mpv.Mpv/master/io.mpv.Mpv.yaml
+  android-studio:
+    status: not-established
+    scope: Current executable leaf certificate or platform signing identity not established
+      for the exact ranked package; inspect deployed artifact.
+    source: https://raw.githubusercontent.com/flathub/com.google.AndroidStudio/master/com.google.AndroidStudio.json
+  gnome-calendar:
+    status: not-established
+    scope: Current executable leaf certificate or platform signing identity not established
+      for the exact ranked package; inspect deployed artifact.
+    source: https://raw.githubusercontent.com/flathub/org.gnome.Calendar/master/org.gnome.Calendar.json
+  jan-desktop:
+    status: not-established
+    scope: No current executable leaf signer verified for the Windows, macOS, or Flathub
+      build.
+    source: https://github.com/janhq/jan/releases/tag/v0.8.8
+  gnome-font-viewer:
+    status: not-established
+    scope: No current leaf signing certificate or Flatpak commit signature observed
+      for the exact package.
+    source: https://github.com/flathub/org.gnome.font-viewer/blob/master/org.gnome.font-viewer.json
+  haruna:
+    status: not-established
+    scope: No product-specific Linux executable signer certificate verified; KDE/Flathub
+      project identity is not code signing.
+    reviewed_utc: '2026-12-10T13:54:40Z'
+  mattermost-desktop:
+    status: signer-observed
+    signers:
+    - name: Mattermost, Inc.
+      source: https://addremoveprograms.com/application/mattermostdesktop/
+      source_party: third-party
+      scope: Windows 6.3.0 installer signer observation; not the exact Mac App Store
+        bundle or Linux Flatpak.
+    - name: 'Developer ID Application: Mattermost, Inc.'
+      source: https://kaakaa.github.io/mattermost-developer-documentation/contribute/desktop/code-signing/
+      source_party: third-party
+      scope: Historical DMG-style Mac signing documentation; current Mac App Store leaf/team
+        ID unverified.
+    reviewed_utc: '2026-12-10T13:58:20Z'
+  gradia:
+    status: not-established
+    scope: No product-specific Linux executable certificate or signer subject verified;
+      Flathub origin and GitHub developer attribution are separate from code-signing
+      identity.
+    reviewed_utc: '2026-12-10T13:59:55Z'
+  refine-gnome:
+    status: not-established
+    scope: No product-specific Linux Flatpak executable signer or certificate verified;
+      Flathub app ID and author attribution are not code signing.
+    reviewed_utc: '2026-12-10T14:00:50Z'
+  greenlight-xbox:
+    status: not-established
+    scope: No verified signer subject for Linux Flatpak or Windows/macOS release binaries;
+      verified GitHub commit signature is not executable signing.
+    reviewed_utc: '2026-12-10T14:03:11Z'
+  github-desktop:
+    status: signer-observed
+    signers:
+    - name: GitHub, Inc.
+      source: https://addremoveprograms.com/application/githubdesktop/
+      source_party: third-party
+      scope: 2026 observed official Windows installer only, not Linux Flatpak, macOS
+        bundle, or current leaf certificate.
+    reviewed_utc: '2026-12-10T14:04:57Z'
+  calibre:
+    status: not-established
+    scope: Flathub publisher is not a sampled certificate subject; no current Windows/Mac
+      leaf signature reviewed.
+    source: https://calibre-ebook.com/
+  bear:
+    status: not-established
+    scope: Shiny Frog Store publisher is known but no installed Mac Team ID, leaf subject
+      or fingerprint sampled.
+    source: https://bear.app/
+  azahar:
+    status: not-established
+    scope: Community/Flathub publisher label is not a sampled signing certificate; no
+      OS leaf collected.
+    source: https://www.azahar-emu.org/
+  windows-terminal:
+    status: not-established
+    scope: Microsoft publisher established but no stable Store package leaf/fingerprint
+      sampled.
+    source: https://learn.microsoft.com/windows/terminal/
+  betterbird:
+    status: not-established
+    scope: Project reports Windows Certum certificate since Feb 2026; no leaf subject/fingerprint
+      or Linux signer sampled.
+    source: https://www.betterbird.eu/
+  anki:
+    status: signer-observed
+    signers:
+    - name: Ankitects Pty Ltd
+      source: https://forums.ankiweb.net/t/malwarebytes-flagging-anki-on-windows-11/64002
+      source_party: first-party
+      scope: Vendor forum states Windows release is signed by Ankitects Pty Ltd; not
+        a sampled current certificate leaf and does not apply to Flathub.
+  friendly-streaming-browser:
+    status: not-established
+    scope: Friendly Store publisher known; no current installed Mac Team ID, leaf or
+      fingerprint sampled.
+    source: https://friendly.io/
+  ytdownloader:
+    status: not-established
+    scope: GitHub maintainer identity known, no current installed signing leaf; Mac
+      README historically says unsigned.
+    source: https://github.com/aandrew-me/ytDownloader
+  logseq:
+    status: not-established
+    scope: Current executable leaf certificate or platform signing identity not established
+      for exact ranked Linux Flatpak; inspect deployed artifact.
+    source: https://raw.githubusercontent.com/flathub/com.logseq.Logseq/master/com.logseq.Logseq.yml
+  zed:
+    status: not-established
+    scope: Current executable leaf certificate or platform signing identity not established
+      for exact ranked Linux Flatpak; inspect deployed artifact.
+    source: https://raw.githubusercontent.com/flathub/dev.zed.Zed/master/dev.zed.Zed.yaml
+  xournalpp:
+    status: not-established
+    scope: Current executable leaf certificate or platform signing identity not established
+      for exact ranked Linux Flatpak; inspect deployed artifact.
+    source: https://raw.githubusercontent.com/flathub/com.github.xournalpp.xournalpp/master/com.github.xournalpp.xournalpp.yaml

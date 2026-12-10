@@ -8,8 +8,9 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/dev.zed.Zed
-updated_utc: '2026-12-06T13:37:22Z'
-status: in-progress
+updated_utc: '2026-12-10T14:09:04Z'
+status: completed
+research_brief: zed
 app_id: dev.zed.Zed
 ---
 
@@ -30,5 +31,5 @@ Position 176 in the global [Flathub popular collection](https://flathub.org/api/
 
 ## Status
 
-**In progress.**
-This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.
+**Completed.**
+A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/zed/index.html) contains sourced Linux process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. Exact Flathub manifest configures zed-wrapper with editor\_binary=/app/bin/zed and installs upstream Linux release into /app/bin. Verify installed Flatpak commit/version; do not transfer this Linux link to Windows or macOS editions. The chart position is a popularity signal, not evidence of use on a particular endpoint.

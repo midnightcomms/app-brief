@@ -1,0 +1,24 @@
+title: GitHub Desktop Process Network Activity
+id: 03183b33-d7d7-5298-a0c3-18135c979614
+description: Finds network connections by Windows processes associated with GitHub
+  Desktop; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://github.com/desktop/desktop/issues/22558
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \GitHubDesktop.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Users\\[^\\]*\\AppData\\Local\\GitHubDesktop\\app\-[^\\]*\\GitHubDesktop\.exe$
+  condition: selection_name and selection_path

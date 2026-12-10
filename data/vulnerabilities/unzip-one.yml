@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Trend%20Micro%20Unzip%20One
+  scope_note: No exact CPE was verified for Trend Micro's Unzip One Mac App Store item 1127253508.
+cves: []
+checked_utc: '2026-12-10T13:32:40Z'
+window_start_utc: '2026-06-10'

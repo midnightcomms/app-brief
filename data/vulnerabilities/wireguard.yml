@@ -1,0 +1,12 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=WireGuard
+  historical_only: true
+  scope_note: >-
+    NVD maps an old WireGuard for Windows 0.5.3 CPE, but no exact Mac App Store
+    1.0.16 app CPE was found. Recent keyword CVEs for the Linux kernel, Zephyr,
+    gateways, portals, and other VPN clients do not establish Mac app impact.
+cves: []
+checked_utc: '2026-12-10T13:16:12Z'
+window_start_utc: '2026-06-10'

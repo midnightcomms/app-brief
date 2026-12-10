@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Swift%20Playground
+  scope_note: >-
+    The exact app-name CPE and CVE keyword searches returned zero matches on
+    2026-12-10. Do not transfer Swift language, Xcode, macOS, or iPadOS
+    findings onto this Mac Store product without affected-build evidence.
+cves: []
+checked_utc: '2026-12-10T13:43:03Z'
+window_start_utc: '2026-06-10'

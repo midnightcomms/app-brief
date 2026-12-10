@@ -1,0 +1,25 @@
+title: Boom 3D Application Process Presence
+id: 01b39ba3-9666-5b4b-996c-547729f860db
+description: Finds Windows processes associated with Boom 3D for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://forum.viry.cz/viewtopic.php?t=160622
+- https://processchecker.com/file/Boom3D.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Boom3D.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\GlobalDelightTechnologies.Boom3D_
+  condition: selection_name and selection_path

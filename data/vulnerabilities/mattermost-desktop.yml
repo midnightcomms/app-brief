@@ -1,0 +1,116 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:mattermost:mattermost_desktop:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Mattermost+Desktop
+  scope_note: NVD exact Desktop CPE family is distinct from Mattermost Server and mobile. Eight CVEs
+    were CPE-mapped and five more were verified exact Desktop product mentions in the same six-month
+    window; a server-only record that merely mentioned desktop links was excluded.
+cve_basis: product-mention
+cves:
+- id: CVE-2026-6517
+  published_utc: '2026-06-15'
+  summary: NTLM credentials could be forwarded to attacker-controlled image hosts when a connected
+    Mattermost server lacks the image proxy; affected older Desktop 5.5/6.1 branches.
+  score: 6.3
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-6517
+- id: CVE-2026-8683
+  published_utc: '2026-06-15'
+  summary: A malicious server could crash the Desktop App by causing it to open an extremely long
+    URL.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-8683
+- id: CVE-2026-8075
+  published_utc: '2026-07-17'
+  summary: A malformed embedded-image link missing expected headers could crash other channel members
+    Desktop App clients.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-8075
+- id: CVE-2026-9602
+  published_utc: '2026-07-17'
+  summary: A malicious server could send a malformed web-to-desktop payload and crash the Desktop
+    App.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-9602
+- id: CVE-2026-75587
+  published_utc: '2026-08-17'
+  summary: Desktop diagnostics reports before the 6.2.3 fix could expose a configured pre-auth secret
+    in plaintext to someone with the report or logs.
+  score: 3.6
+  score_version: '3.1'
+  severity: LOW
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-75587
+- id: CVE-2026-75025
+  published_utc: '2026-09-16'
+  summary: Server-rendered content in Desktop 6.2.0-6.2.2 could access local or private network resources;
+    fixed in 6.2.3.
+  score: 4.7
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-75025
+- id: CVE-2026-12284
+  published_utc: '2026-09-17'
+  summary: The Desktop leaveCall IPC handler did not validate the sending server view, allowing a
+    malicious connected server to disconnect another server call.
+  score: 3.7
+  score_version: '3.1'
+  severity: LOW
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-12284
+- id: CVE-2026-75588
+  published_utc: '2026-09-17'
+  summary: The Desktop internal URL check failed to validate the scheme, allowing a network-positioned
+    attacker to downgrade a plugin popout connection.
+  score: 2.6
+  score_version: '3.1'
+  severity: LOW
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-75588
+- id: CVE-2026-85240
+  published_utc: '2026-11-16'
+  summary: A malicious server could trigger a Desktop App crash with a download that causes a filesystem
+    error during finalization.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-85240
+- id: CVE-2026-110941
+  published_utc: '2026-11-16'
+  summary: Secondary Desktop browser windows were omitted from the local-network access filter, allowing
+    an attacker-controlled server to reach private resources.
+  score: 6.8
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-110941
+- id: CVE-2026-121590
+  published_utc: '2026-11-17'
+  summary: An unparseable server SiteURL could make the Desktop App unusable across restarts through
+    an uncaught configuration exception.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-121590
+- id: CVE-2026-121591
+  published_utc: '2026-11-18'
+  summary: An unbounded Calls widget resize IPC message from a configured server could terminate
+    the Desktop process.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-121591
+- id: CVE-2026-118985
+  published_utc: '2026-12-02'
+  summary: Repeated crafted authentication challenges from a connected server could block interaction
+    with the whole Desktop window.
+  score: 3.1
+  score_version: '3.1'
+  severity: LOW
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-118985
+checked_utc: '2026-12-10T13:57:50Z'
+window_start_utc: '2026-06-10'

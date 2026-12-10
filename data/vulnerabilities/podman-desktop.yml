@@ -1,0 +1,9 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:linuxfoundation:podman_desktop:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Podman%20Desktop
+  scope_note: Exact graphical application family; Podman engine and Red Hat Build product identifiers are separate. Current Flathub version exceeds inspected enumerated CPE versions.
+cves: []
+checked_utc: '2026-12-10T13:56:00Z'
+window_start_utc: '2026-06-10'

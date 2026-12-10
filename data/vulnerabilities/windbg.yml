@@ -1,0 +1,9 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:microsoft:windbg:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft%20WinDbg
+  scope_note: NVD has Microsoft WinDbg 1.x application CPEs including Store-era versions; distinguish them from Windows OS and SDK components by version.
+cves: []
+checked_utc: '2026-12-10T13:05:20Z'
+window_start_utc: '2026-06-10'

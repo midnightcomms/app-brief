@@ -1,0 +1,21 @@
+title: Mattermost Desktop macOS Process Presence
+id: 744314b3-032e-57e9-b04c-b3abb0dcf08d
+description: Finds macOS processes associated with Mattermost Desktop; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://kaakaa.github.io/mattermost-developer-documentation/contribute/desktop/code-signing/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Mattermost
+  condition: selection

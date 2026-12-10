@@ -1,0 +1,21 @@
+title: Swift Playground macOS Process Presence
+id: be803a7a-572e-56c5-8e55-a34e3d19e794
+description: Finds macOS processes associated with Swift Playground; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://news.ycombinator.com/item?id=22301652
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image|endswith: /Playgrounds
+    CommandLine|contains: /Playgrounds.app/Contents/MacOS/Playgrounds
+  condition: selection_guarded_1

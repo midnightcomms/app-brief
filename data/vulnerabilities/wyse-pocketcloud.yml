@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Wyse%20PocketCloud
+  scope_note: No exact NVD CPE was returned for the historical Wyse PocketCloud companion; similarly named current products are unrelated.
+cves: []
+checked_utc: '2026-12-10T13:14:18Z'
+window_start_utc: '2026-06-10'

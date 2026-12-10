@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Text%20Pieces
+  scope_note: No exact Gleb Smirnov Text Pieces product CPE found on 2026-12-10.
+cves: []
+checked_utc: '2026-12-10T13:57:25Z'
+window_start_utc: '2026-06-10'

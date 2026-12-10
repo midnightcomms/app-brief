@@ -1419,3 +1419,540 @@ gnome-clocks:
     not substitute GNOME desktop, geocode-glib, libsoup, Fedora package CPEs, or a downstream
     package listing for product-specific vulnerability evidence.
   search_term: GNOME Clocks
+snipping-tool:
+  status: matched
+  families:
+  - a:microsoft:snipping_tool
+  scope_note: NVD lists versioned Microsoft Snipping Tool 11.x application entries. Confirm the modern ScreenSketch package version rather than assigning these to the legacy System32 tool.
+  search_term: Microsoft Snipping Tool
+microsoft-pc-manager:
+  status: matched
+  families:
+  - a:microsoft:pc_manager
+  scope_note: NVD's PC Manager application family links the ranked Store ID and has two product CVEs in the reviewed six-month window; verify vulnerable version bounds.
+  search_term: Microsoft PC Manager
+windbg:
+  status: matched
+  families:
+  - a:microsoft:windbg
+  scope_note: NVD has versioned WinDbg 1.x application entries. Distinguish the Store-era debugger from classic SDK and Windows OS components by installed version and package.
+  search_term: Microsoft WinDbg
+windows-photo-viewer:
+  status: not-found
+  families: []
+  scope_note: NVD returns older Microsoft Photos application entries, but no current CPE mapping to the reworked Microsoft.Windows.Photos Store Viewer was verified.
+  search_term: Microsoft Photos
+mozilla-thunderbird:
+  status: matched
+  families:
+  - a:mozilla:thunderbird
+  scope_note: NVD's application family covers Thunderbird across OS and release channels. Match each CVE's affected versions and platform notes to the installed package.
+  search_term: Mozilla Thunderbird
+adblock-for-safari-vpn:
+  status: not-found
+  families: []
+  scope_note: NVD exact searches for AdBlock for Safari, AdBlock VPN, and AdBlock Inc. returned no product CPE; other blockers and VPNs must not be substituted.
+  search_term: AdBlock for Safari
+wintoys:
+  status: not-found
+  families: []
+  scope_note: NVD exact product and developer-name searches returned no CPE for the Wintoys Microsoft Store MSIX package.
+  search_term: Wintoys
+coteditor:
+  status: not-found
+  families: []
+  scope_note: NVD exact CotEditor and CotEditor Project searches returned no product CPE for the reviewed Mac application.
+  search_term: CotEditor
+disney-plus:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE was verified for the Disney+ hosted service; device clients and the Windows Store
+    package are separate products.
+  search_term: Disney Plus
+windows-hdr-calibration:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE was verified for the standalone Store package; Windows OS and other color tools are
+    distinct.
+  search_term: Windows HDR Calibration
+pinterest:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE was verified for Pinterest's hosted service; third-party clients and Store wrappers
+    are separate components.
+  search_term: Pinterest
+python-3-12:
+  status: not-found
+  families: []
+  scope_note: No exact CPE was verified for Store package PythonSoftwareFoundation.Python.3.12; map upstream CPython
+    CVEs by interpreter version, not the MSIX revision.
+  search_term: Python 3.12
+simon-knuth-scanner:
+  status: not-found
+  families: []
+  scope_note: No exact CPE was verified for the Simon Knuth stable v3 Store application or package family 9390SimonKnuth.ScannerforWindows10.
+  search_term: Simon Knuth Scanner
+ibis-paint:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE was verified for the ibis inc. Windows Store item 9PFDF2ZD4Z4N; component findings
+    require build-level confirmation.
+  search_term: ibisPaint
+tradingview:
+  status: not-found
+  families: []
+  scope_note: No exact CPE was verified for TradingView Desktop Windows MSIX or its Store product 9NDJWKSTBT25.
+  search_term: TradingView Desktop
+parallels-access:
+  status: matched
+  families:
+  - a:parallels:parallels_access
+  scope_note: NVD lists two version-specific 6.5.4 builds of Parallels Access; this family does not establish coverage
+    of older 3.x, 6.0, or 7.0 agents. Parallels Desktop and RAS are separate products.
+  search_term: Parallels Access
+crossloop:
+  status: not-found
+  families: []
+  scope_note: No exact historical CrossLoop desktop-client CPE established.
+emco-remote-console:
+  status: not-found
+  families: []
+  scope_note: No exact EMCO Remote Console 1.1 CPE established; other EMCO products are separate.
+teledesktop:
+  status: not-found
+  families: []
+  scope_note: No exact PotomacSoft TeleDesktop 5.x CPE established.
+ntrsupport-pro:
+  status: not-found
+  families: []
+  scope_note: No exact NTRsupport Pro portable-client CPE established; NTR Cloud and Installable RC are separate.
+mikogo:
+  status: matched
+  families:
+  - a:mikogo:mikogo
+  scope_note: NVD maps Mikogo desktop application versions, including Windows 5.10.2; the family does not identify
+    an installed OS or variant by itself.
+  search_term: Mikogo
+wyse-pocketcloud:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE for historical Wyse PocketCloud Windows or Mac companion; similarly named current
+    hardware is unrelated.
+  search_term: Wyse PocketCloud
+skyfex:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE for SkyFex Remote Desktop; DeskRoll is a separate product.
+  search_term: SkyFex
+neturo:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE for LG Uplus Neturo; generic NTR products are separate.
+  search_term: Neturo
+netviewer:
+  status: not-found
+  families: []
+  scope_note: No exact Netviewer remote-support application CPE; unrelated SAP NetWeaver or NetViewer DVR mappings
+    are excluded.
+itsupport247-connectwise:
+  status: not-found
+  families: []
+  scope_note: No exact ITSupport247/SAAZOD CPE; ConnectWise Control, Automate, and RMM mappings are separate.
+echoware:
+  status: not-found
+  families: []
+  scope_note: No exact EchoWare Remote Support System CPE; separate EchoVNC, EchoServer, and unrelated EchoWare
+    brands excluded.
+pilixo:
+  status: not-found
+  families: []
+  scope_note: No exact Pilixo Connector or Remo application CPE.
+myivo:
+  status: not-found
+  families: []
+  scope_note: No exact Aleric MyIVO application CPE.
+amphetamine:
+  status: not-found
+  families: []
+  scope_note: The NVD CPE API returned zero candidates for "Amphetamine macOS" on 2026-12-10. The NVD CVE keyword
+    search also returned zero results. This is not proof that the client has no vulnerabilities or that similarly
+    named apps share its scope.
+  search_term: Amphetamine macOS
+geogebra-classic-6:
+  status: not-found
+  families: []
+  scope_note: The NVD CPE API returned zero candidates for "GeoGebra Classic 6" on 2026-12-10. The NVD CVE keyword
+    search also returned zero results. Classic 5 and other calculators are separate scopes; this is not proof of
+    no vulnerabilities.
+  search_term: GeoGebra Classic 6
+ilovepdf-desktop:
+  status: not-found
+  families: []
+  scope_note: The NVD CPE API returned zero candidates for "iLovePDF Desktop" on 2026-12-10. The NVD CVE keyword
+    search also returned zero results. Web and mobile variants are excluded; this is not proof of no vulnerabilities.
+  search_term: iLovePDF Desktop
+paperless-vtoken:
+  status: not-found
+  families: []
+  scope_note: The NVD CPE API returned zero candidates for "paperLESS vTOKEN" on 2026-12-10. The NVD CVE keyword
+    search also returned zero results. certSIGN trust services are separate scope; this is not proof of no vulnerabilities.
+  search_term: paperLESS vTOKEN
+samsung-account-windows:
+  status: not-found
+  families: []
+  scope_note: NVD returned Samsung Account Android app versions 10-15 and an account web SDK, but none mapped the
+    Windows Store package family SAMSUNGELECTRONICSCO.LTD.SamsungAccount 1.x. Android CVE-2026-21127 is excluded.
+  search_term: Samsung Account
+inkscape:
+  status: matched
+  families:
+  - a:inkscape:inkscape
+  scope_note: NVD maps the Inkscape vector editor family. The two bounded virtualMatchString queries returned no
+    CVEs published from 2026-06-10 through 2026-12-10 UTC. Extension and library issues are separate scopes.
+  search_term: Inkscape
+hermes-agent:
+  status: not-found
+  families: []
+  scope_note: Exact Nous Research Hermes Agent CPE search returned zero candidates on 2026-12-10. Three NVD CVE
+    descriptions explicitly name the Hermes Agent family, but their feature and version preconditions do not prove
+    that the reviewed Windows Store MSIX build is affected.
+  search_term: Hermes Agent Nous Research
+boom-3d:
+  status: not-found
+  families: []
+  scope_note: Exact Boom 3D CPE and CVE keyword searches returned zero records on 2026-12-10. No Microsoft Store
+    edition CPE was established. Adjacent audio drivers and libraries need separate product-scope review.
+  search_term: Boom 3D
+wireguard:
+  status: not-found
+  families: []
+  scope_note: NVD maps an old WireGuard for Windows 0.5.3 CPE, but no exact Mac App Store 1.0.16 app CPE was found.
+    Recent keyword CVEs for the Linux kernel, Zephyr, gateways, portals, and other VPN clients do not establish
+    Mac app impact.
+  search_term: WireGuard
+apple-transporter:
+  status: not-found
+  families: []
+  scope_note: NVD returned a historical Transporter 1.9.1 CPE, while the current Mac App Store GUI version is 1.4.5.
+    CVE-2016-7666 is outside the window and no affected-product evidence maps it to current Store app ID 1450874784.
+  search_term: Apple Transporter
+trello:
+  status: not-found
+  families: []
+  scope_note: NVD search returned older iPhone OS Trello app CPEs and a different trello-octometric project, but
+    no CPE for Mac App Store desktop client 1278508951. Recent Trello keyword CVEs concern other products' importers
+    or integrations and do not establish an affected Mac desktop build.
+  search_term: Trello
+dolby-access:
+  status: not-found
+  families: []
+  scope_note: Exact Dolby Access CPE search returned zero candidates on 2026-12-10. The NVD CVE keyword search also
+    returned zero records. Audio drivers, codecs, and OEM components are separate scopes.
+  search_term: Dolby Access
+azure-vpn-client:
+  status: not-found
+  families: []
+  scope_note: Exact Azure VPN Client and Microsoft Azure VPN Client CPE searches returned zero records on 2026-12-10. Exact CVE keyword search also returned zero; Gateway and other Azure products are excluded.
+  search_term: Azure VPN Client
+faugus:
+  status: not-found
+  families: []
+  scope_note: NVD exact Faugus Launcher and Faugus CPE keyword searches returned zero records on 2026-12-10; runner dependencies
+    excluded.
+  search_term: Faugus Launcher
+macdroid:
+  status: not-found
+  families: []
+  scope_note: NVD exact MacDroid and Electronic Team MacDroid CPE keyword searches returned zero records on 2026-12-10; unrelated
+    npm and GitHub projects excluded.
+  search_term: MacDroid
+iwallpaper-live-wallpaper:
+  status: not-found
+  families: []
+  scope_note: NVD iWallpaper and iWallpaper Live Wallpaper CPE searches returned zero records on 2026-12-10; similarly named
+    Mac apps excluded.
+  search_term: iWallpaper Live Wallpaper
+mixed-reality-link:
+  status: not-found
+  families: []
+  scope_note: NVD Mixed Reality Link and Microsoft Mixed Reality Link keyword searches returned zero exact CPEs on 2026-12-10;
+    old Windows Mixed Reality platform excluded.
+  search_term: Mixed Reality Link
+camo-studio:
+  status: not-found
+  families: []
+  scope_note: Exact NVD CPE and CVE keyword searches returned zero matches on 2026-12-10.
+  search_term: Camo Studio
+widget-launcher:
+  status: not-found
+  families: []
+  scope_note: No exact Chan Software Solutions product CPE; CVE-2022-44561 keyword hit concerns Huawei systems and is excluded.
+  search_term: Widget Launcher
+showkeyplus:
+  status: not-found
+  families: []
+  scope_note: Exact NVD CPE and CVE keyword searches returned zero matches on 2026-12-10.
+  search_term: ShowKeyPlus
+software-cie:
+  status: not-found
+  families: []
+  scope_note: No exact IPZS CPE; two NVD same-name CVE matches concern Ciena products and are excluded.
+  search_term: Software CIE
+bewidgets:
+  status: not-found
+  families: []
+  scope_note: No exact BeWidgets product CPE established in this batch.
+  search_term: BeWidgets BeXCool
+unzip-one:
+  status: not-found
+  families: []
+  scope_note: No exact Unzip One product CPE established in this batch.
+  search_term: Trend Micro Unzip One
+firstorder-authenticator:
+  status: not-found
+  families: []
+  scope_note: No exact FirstOrder Authenticator product CPE established in this batch.
+  search_term: FirstOrder Authenticator
+copyclip:
+  status: not-found
+  families: []
+  scope_note: Exact FIPLAB CopyClip CPE and CVE searches returned zero records on 2026-12-10; CopyClip 2 and same-name apps
+    excluded.
+  search_term: CopyClip FIPLAB
+msi-center:
+  status: matched
+  families:
+  - a:msi:center
+  scope_note: Two NBFoundation Service CVEs are exact-CPE mapped in NVD; another service CVE and a driver CVE are product-named
+    in independent research. Dragon Center and Center Pro excluded.
+  search_term: MSI Center
+swift-playground:
+  status: not-found
+  families: []
+  scope_note: Exact NVD CPE and CVE keyword searches returned zero records on 2026-12-10; no unrelated product records were
+    transferred.
+  search_term: Swift Playground
+one-photo-viewer:
+  status: not-found
+  families: []
+  scope_note: Exact NVD CPE and CVE keyword searches returned zero records on 2026-12-10; no unrelated product records were
+    transferred.
+  search_term: One Photo Viewer
+wordpal:
+  status: not-found
+  families: []
+  scope_note: Exact NVD CPE and CVE keyword searches returned zero records on 2026-12-10; no unrelated product records were
+    transferred.
+  search_term: WordPal
+eartrumpet:
+  status: not-found
+  families: []
+  scope_note: See reviewed per-product NVD snapshot; this metadata entry does not assert a CPE mapping.
+  search_term: EarTrumpet
+windows-media-player:
+  status: not-found
+  families: []
+  scope_note: See reviewed per-product NVD snapshot; this metadata entry does not assert a CPE mapping.
+  search_term: Windows Media Player
+onepassword:
+  status: not-found
+  families: []
+  scope_note: See reviewed per-product NVD snapshot; this metadata entry does not assert a CPE mapping.
+  search_term: 1Password
+apk-installer-mobile:
+  status: not-found
+  families: []
+  scope_note: See reviewed per-product NVD snapshot; this metadata entry does not assert a CPE mapping.
+  search_term: APK Installer Mobile
+gnome-weather:
+  status: not-found
+  families: []
+  scope_note: NVD exact GNOME Weather CPE keyword search returned zero records on 2026-12-10; GNOME runtime and libgweather
+    dependency records are separate.
+  search_term: gnome weather
+free-download-manager:
+  status: not-found
+  families: []
+  historical_only: true
+  scope_note: NVD freedownloadmanager:free_download_manager entries are legacy 2.x/3.x; none maps current 6.x Windows, Mac,
+    or Linux. CVE-2026-142777 is a separately verified Windows product mention, not current CPE association.
+  search_term: free download manager
+cinebench:
+  status: not-found
+  families: []
+  scope_note: NVD exact Cinebench keyword search returned zero CPEs on 2026-12-10; Cinema 4D and Redshift are separate products.
+  search_term: cinebench
+hp-pc-hardware-diagnostics-windows:
+  status: matched
+  families:
+  - cpe:2.3:a:hp:pc_hardware_diagnostics:-:*:*:*:*:windows:*:*
+  scope_note: NVD has exact HP Windows diagnostics CPEs for unspecified and 2.2.0.0 versions; six-month NVD virtualMatchString
+    query returned zero, so current 3.3.3.0 version applicability is a separate question.
+  search_term: HP PC Hardware Diagnostics Windows
+twinkle-tray:
+  status: matched
+  families:
+  - cpe:2.3:a:twinkletray:twinkle_tray:*:*:*:*:*:*:*:*
+  scope_note: Exact NVD Twinkle Tray CPE version records extend through 1.13.3/beta; CVE-2021-28119 is historical through
+    1.13.3, not a current 1.17/1.18 finding. Six-month mapped query zero.
+  search_term: Twinkle Tray
+proton-mail:
+  status: not-found
+  families: []
+  scope_note: Exact NVD CPE queries Proton Mail desktop and Proton Mail returned zero; Mail Bridge/web service/VPN are separate
+    products.
+  search_term: Proton Mail desktop
+arduino-ide-2:
+  status: matched
+  families:
+  - cpe:2.3:a:arduino:arduino_ide:*:*:*:*:*:*:*:*
+  scope_note: Arduino IDE 2 product family; verified six-month count zero; dependencies separate.
+podman-desktop:
+  status: matched
+  families:
+  - cpe:2.3:a:linuxfoundation:podman_desktop:*:*:*:*:*:*:*:*
+  scope_note: Graphical Podman Desktop CPE, separate from engine and Red Hat Build.
+gnome-maps:
+  status: matched
+  families:
+  - cpe:2.3:a:gnome:gnome-maps:*:*:*:*:*:*:*:*
+  scope_note: Historical NVD CVE contains mapping; exact-name current dictionary search zero.
+text-pieces:
+  status: not-found
+  families: []
+  scope_note: No exact Gleb Smirnov Text Pieces CPE.
+waterfox:
+  status: not-found
+  families: []
+  scope_note: No exact Waterfox product CPE; Mozilla engine issues not assigned automatically.
+shazam-mac:
+  status: not-found
+  families: []
+  scope_note: NVD Shazam CPEs are Android and iPhone OS scoped, not the Mac App Store client.
+dbeaver-community:
+  status: not-found
+  families: []
+  scope_note: See per-slug vulnerability overlay for exact package and edition scope.
+microsoft-to-do:
+  status: not-found
+  families: []
+  scope_note: See per-slug vulnerability overlay for exact package and edition scope.
+resonance-api-client:
+  status: not-found
+  families: []
+  scope_note: See per-slug vulnerability overlay for exact package and edition scope.
+spark-classic:
+  status: not-found
+  families: []
+  scope_note: See per-slug vulnerability overlay for exact package and edition scope.
+mpv:
+  status: matched
+  families:
+  - a:mpv:mpv
+  scope_note: See per-slug vulnerability overlay for exact package and edition scope.
+android-studio:
+  status: not-found
+  families: []
+  scope_note: See per-slug vulnerability overlay for exact package and edition scope.
+gnome-calendar:
+  status: not-found
+  families: []
+  scope_note: See per-slug vulnerability overlay for exact package and edition scope.
+jan-desktop:
+  status: not-found
+  families: []
+  scope_note: No exact Jan Desktop CPE found; NVD keyword hits are unrelated hardware/firmware.
+gnome-font-viewer:
+  status: matched
+  families:
+  - a:gnome:gnome-font-viewer
+  scope_note: Historical versioned NVD CPEs through 3.34.0; reviewed Flathub version
+    50.0 is not listed, so no affected-version conclusion.
+haruna:
+  status: not-found
+  families: []
+  scope_note: NVD exact Haruna media player search returned zero; mpv and KDE runtime
+    are separate dependency identities.
+  search_term: Haruna media player
+mattermost-desktop:
+  status: matched
+  families:
+  - cpe:2.3:a:mattermost:mattermost_desktop:*:*:*:*:*:*:*:*
+  scope_note: NVD exact Desktop CPE family distinct from Server; six-month review
+    found 8 mapped CVEs and 5 more exact Desktop product mentions. CVE-2026-133561
+    is server-only despite mentioning desktop app and was excluded.
+  search_term: Mattermost Desktop
+gradia:
+  status: not-found
+  families: []
+  scope_note: NVD exact Gradia screenshot/image annotation CPE searches returned zero;
+    other Gradia-named products are separate.
+  search_term: Gradia screenshot
+refine-gnome:
+  status: not-found
+  families: []
+  scope_note: Exact NVD searches for Refine GNOME settings app returned zero; GNOME/dconf
+    component vulnerabilities are separate.
+  search_term: Refine GNOME
+greenlight-xbox:
+  status: not-found
+  families: []
+  scope_note: Exact NVD searches for UnknownSKL Greenlight, Greenlight Xbox Cloud,
+    and greenlight-desktop returned zero; unrelated Greenlight products and Xbox components
+    excluded.
+  search_term: Greenlight Xbox Cloud
+github-desktop:
+  status: not-found
+  families: []
+  scope_note: Exact NVD GitHub Desktop and shiftkey Linux fork CPE searches returned
+    zero; Git CLI/service component CVEs are separate.
+  search_term: GitHub Desktop
+calibre:
+  status: matched
+  families:
+  - a:calibre-ebook:calibre
+  scope_note: Historical calibre-ebook:calibre dictionary family; three recent product-mention
+    CVEs not returned by CPE virtualMatchString.
+bear:
+  status: not-found
+  families: []
+  scope_note: No exact Shiny Frog Bear CPE returned; generic Bear terms collide.
+azahar:
+  status: not-found
+  families: []
+  scope_note: No exact Azahar CPE; predecessor Citra/Lime3DS not substituted.
+windows-terminal:
+  status: not-found
+  families: []
+  scope_note: NVD CVE configs have Microsoft terminal criteria but dictionary keyword
+    has no exact current stable entry; two Microsoft advisories.
+betterbird:
+  status: not-found
+  families: []
+  scope_note: No exact Betterbird CPE; Thunderbird is upstream, not equivalent product.
+anki:
+  status: matched
+  families:
+  - a:ankiweb:anki
+  scope_note: Historical ankiweb:anki dictionary family; three recent product-mention
+    CVEs not mapped to bounded CPE query.
+friendly-streaming-browser:
+  status: not-found
+  families: []
+  scope_note: No exact Friendly Streaming Browser CPE.
+ytdownloader:
+  status: not-found
+  families: []
+  scope_note: No exact ytDownloader CPE; April 2026 CVEs outside the six-month window.
+logseq:
+  status: not-found
+  families: []
+  scope_note: See per-slug vulnerability overlay for exact package and edition scope.
+zed:
+  status: not-found
+  families: []
+  scope_note: See per-slug vulnerability overlay for exact package and edition scope.
+xournalpp:
+  status: not-found
+  families: []
+  scope_note: See per-slug vulnerability overlay for exact package and edition scope.

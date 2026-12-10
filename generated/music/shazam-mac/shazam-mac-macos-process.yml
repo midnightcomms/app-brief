@@ -1,0 +1,22 @@
+title: 'Shazam: Identify Songs macOS Process Presence'
+id: 19ce9ba2-7a31-55a0-a88e-5a396364c672
+description: 'Finds macOS processes associated with Shazam: Identify Songs; corroborate
+  with package and path evidence.'
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://papers.put.as/papers/macosx/2017/Patrick_Wardle_-_Oversight_-_Exposing_Spies_on_MacOS.pdf
+- https://www.macuser.de/threads/airplane-mode-bleibt-auch-nach-reboot-noch-aktiv-ja-nein.968259/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /ShazamHelper
+  condition: selection

@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Proton+Mail+desktop
+  scope_note: >-
+    Exact NVD searches for Proton Mail desktop and Proton Mail returned zero CPEs
+    on 2026-12-10. Proton Mail Bridge, web service, and Proton VPN are
+    separate assets and cannot be assigned to this desktop Flatpak by name.
+cves: []
+checked_utc: '2026-12-10T13:52:45Z'
+window_start_utc: '2026-06-10'

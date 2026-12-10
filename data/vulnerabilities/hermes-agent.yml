@@ -1,0 +1,37 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Hermes%20Agent%20Nous%20Research
+  scope_note: >-
+    Exact Nous Research Hermes Agent CPE search returned zero candidates on
+    2026-12-10. Three NVD CVE descriptions explicitly name the Hermes Agent
+    family, but their feature and version preconditions do not prove that the
+    reviewed Windows Store MSIX build is affected.
+cves:
+- id: CVE-2026-114463
+  published_utc: '2026-10-21'
+  summary: Webhook route names containing a colon could resolve a caller's authenticated lower-privilege route to another route's higher-privilege toolsets.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://github.com/NousResearch/hermes-agent/pull/115285
+  scope_note: Requires a configured webhook route and the lower-privilege route HMAC; vendor fix merged 2026-09-18. Exact Store bundled agent version not mapped.
+- id: CVE-2026-130164
+  published_utc: '2026-11-23'
+  summary: A writable Bot Desktop environment file in a supported non-local terminal backend could inject environment variables into agent-machine child processes.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-p22p-9ph6-gmrh
+  scope_note: Conditional on Docker or SSH-style Bot Desktop placement and later browser/computer-use spawn; agent versions 0.21.6-0.23.1, fixed in 0.23.2. Exact Store bundle applicability needs version check.
+- id: CVE-2026-144411
+  published_utc: '2026-12-08'
+  summary: An allowed messaging sender could add a goal quality gate that later executed a shell command with gateway user privileges.
+  score: 7.2
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-8hwc-9vw4-p6q9
+  scope_note: Messaging gateway only on older versions; vendor advisory explicitly says local Desktop users are not affected. Included as Hermes family context, not a Store desktop defect.
+checked_utc: '2026-12-10T13:26:50Z'
+window_start_utc: '2026-06-10'
+cve_basis: product-mention

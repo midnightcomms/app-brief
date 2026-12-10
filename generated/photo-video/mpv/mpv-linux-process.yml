@@ -1,0 +1,22 @@
+title: mpv Linux Process Presence
+id: 038a95cd-e1bb-5e03-990c-520a0acdb601
+description: Finds Linux processes associated with mpv; corroborate with package and
+  path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://raw.githubusercontent.com/flathub/io.mpv.Mpv/master/io.mpv.Mpv.yaml
+- https://raw.githubusercontent.com/flathub/io.mpv.Mpv/master/mpv-wrapper.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /mpv
+  condition: selection

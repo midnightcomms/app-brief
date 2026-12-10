@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=CopyClip%20FIPLAB
+  scope_note: NVD exact FIPLAB CopyClip CPE and CVE searches returned zero records on 2026-12-10. CopyClip 2 and unrelated products with the same name are excluded.
+cves: []
+checked_utc: '2026-12-10T13:39:55Z'
+window_start_utc: '2026-06-10'

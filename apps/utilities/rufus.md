@@ -9,24 +9,28 @@ chart_aliases:
 - source_type: windows
   source_id: 9PC3H3V7Q9CH
   name: Rufus
-  identity_source: https://apps.microsoft.com/detail/9pc3h3v7q9ch
+  identity_source: https://www.microsoft.com/en-us/p/rufus/9pc3h3v7q9ch
   corroboration_source: https://github.com/pbatard/rufus/issues/1735
-  scope_note: The maintainer confirms exact Store ID as his official build; vendor FAQ names rufus.exe but exact
-    current Store image path was not verified.
-updated: '2026-12-07'
-updated_utc: '2026-12-07T03:45:50Z'
+  scope_note: The maintainer confirms exact Store ID as his official build; his Store manifest names
+    rufus\rufus.exe and a third-party endpoint inventory observes the 19453.net.Rufus package path.
+updated: '2026-12-10'
+updated_utc: '2026-12-10T13:14:52Z'
 supported_os:
 - name: Windows
-  scope: Official Rufus Microsoft Store item 9PC3H3V7Q9CH; exact Store executable path not established.
+  scope: Official Rufus Microsoft Store item 9PC3H3V7Q9CH; process and WindowsApps package prefix are scoped to this item.
   source: https://github.com/pbatard/rufus/issues/1735
   source_party: first-party
 indicators:
   binaries:
   - value: rufus.exe
-    role: Vendor-documented unversioned Rufus executable; Microsoft Store folder unverified
-    source: https://github.com/pbatard/rufus/wiki/FAQ
+    role: Store manifest executable inside the 19453.net.Rufus package; pair with installed package prefix
+    source: https://github.com/pbatard/rufus/blob/master/res/appstore/RufusAppxManifest.xml
     source_party: first-party
-  paths: []
+  paths:
+  - value: C:\Program Files\WindowsApps\19453.net.Rufus_
+    role: Version-independent prefix for the observed Akeo Consulting Store package; guard with rufus.exe
+    source: https://www.bleepingcomputer.com/forums/t/803058/logs-from-desktop-computer-as-requested-by-dennis-l/
+    source_party: third-party
   domains: []
   certificates: []
 recent_research:
@@ -38,6 +42,7 @@ recent_research:
   url: https://github.com/pbatard/rufus/security/advisories/GHSA-xh22-8phc-hw8j
   published_utc: '2026-11-05'
   scope_note: Project advisory; affected version must be verified against Store build.
+windows_process_path_guard: true
 ---
 
 # Rufus
@@ -48,7 +53,7 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 
 ## Application brief
 
-[Rufus](https://rufus.ie/) formats removable drives and writes bootable USB media from ISO or disk images. The project’s maintainer [personally confirms](https://github.com/pbatard/rufus/issues/1735) the ranked [Microsoft Store item 9PC3H3V7Q9CH](https://apps.microsoft.com/detail/9pc3h3v7q9ch) as his official listing. This card covers that Store identity, while standalone portable executables and earlier AppX releases have different installation paths.
+[Rufus](https://rufus.ie/) formats removable drives and writes bootable USB media from ISO or disk images. The project’s maintainer [personally confirms](https://github.com/pbatard/rufus/issues/1735) the ranked [Microsoft Store item 9PC3H3V7Q9CH](https://apps.microsoft.com/detail/9pc3h3v7q9ch) as his official listing. His [Store package manifest](https://github.com/pbatard/rufus/blob/master/res/appstore/RufusAppxManifest.xml) names package identity `19453.net.Rufus` and executable `rufus\rufus.exe`. This card covers that Store identity; standalone portable executables have different installation paths.
 
 ## Operating system support
 
@@ -56,7 +61,7 @@ Rufus is a **Windows** utility. The official Store item is a Windows desktop pac
 
 ## Endpoint footprint
 
-The [maintainer’s FAQ](https://github.com/pbatard/rufus/wiki/FAQ) identifies `rufus.exe` and versioned `rufus-#.#.exe` filenames and says update-check preferences are stored under `HKEY_CURRENT_USER\Software\Akeo Consulting\Rufus\`. The [maintainer’s Store confirmation](https://github.com/pbatard/rufus/issues/1735) establishes the exact chart item, but no current executable image path inside its Store package was independently verified. A process-name hit is a product presence lead, not proof of this Store package. Check Store package identity, version, signer, and image path locally before promoting the chart OS to complete.
+The [maintainer’s FAQ](https://github.com/pbatard/rufus/wiki/FAQ) identifies `rufus.exe` and versioned `rufus-#.#.exe` filenames and says update-check preferences are stored under `HKEY_CURRENT_USER\Software\Akeo Consulting\Rufus\`. The [first-party Store manifest](https://github.com/pbatard/rufus/blob/master/res/appstore/RufusAppxManifest.xml) defines `rufus\rufus.exe` as a full-trust application inside `19453.net.Rufus`. A [third-party endpoint inventory](https://www.bleepingcomputer.com/forums/t/803058/logs-from-desktop-computer-as-requested-by-dennis-l/) observes Rufus under `C:\Program Files\WindowsApps\19453.net.Rufus_4.6.2208.0_x64__y8nh7bq2a8dtt` and names Akeo Consulting. The generated process and path searches require `rufus.exe` within that version-independent package prefix. The inventory is historical, so confirm the package family, version, and actual signature on the endpoint. A standalone `rufus-4.x.exe` or unrelated `rufus.exe` is outside this Store-specific selector.
 
 ## Network telemetry
 
@@ -64,7 +69,7 @@ Rufus can check for updates and optionally fetch Windows ISO download scripts or
 
 ## Signing certificates
 
-The [official site](https://rufus.ie/) says release executables should be signed as **Akeo Consulting** for version 1.3.0 onward, with older versions naming Pete Batard. This establishes an expected signer name for official releases, but not a current Store-package leaf certificate, fingerprint, or serial. A [historical Store issue](https://github.com/pbatard/rufus/issues/1690) shows the app checking for the Akeo Consulting signature. Validate the actual installed image’s Authenticode chain.
+The [official site](https://rufus.ie/) says release executables should be signed as **Akeo Consulting** for version 1.3.0 onward, with older versions naming Pete Batard. A [Store-app troubleshooting issue](https://github.com/pbatard/rufus/issues/1690) shows the executable checking for that signer, and an [endpoint package inventory](https://www.bleepingcomputer.com/forums/t/803058/logs-from-desktop-computer-as-requested-by-dennis-l/) labels the installed Store package **Akeo Consulting**. The manifest's `CN=7AC86D13-3E5A-491A-ADD5-80095C212740` is a Store publisher identity, not the actual current leaf certificate subject or fingerprint. Validate the installed image’s Authenticode chain before signer-based enforcement.
 
 ## Company and iconography
 
@@ -97,5 +102,7 @@ Check the installed Store build version before applying either advisory.
 - [Maintainer confirmation of exact Store item](https://github.com/pbatard/rufus/issues/1735) (First party)
 - [Rufus FAQ with process and registry names](https://github.com/pbatard/rufus/wiki/FAQ) (First party)
 - [Rufus Store issue with signature-check log](https://github.com/pbatard/rufus/issues/1690) (First party)
+- [Rufus Store manifest and executable path](https://github.com/pbatard/rufus/blob/master/res/appstore/RufusAppxManifest.xml) (First party)
+- [Observed installed Rufus Store package path](https://www.bleepingcomputer.com/forums/t/803058/logs-from-desktop-computer-as-requested-by-dennis-l/) (Third party)
 - [Akeo Consulting company history](https://akeo.ie/) (First party)
 - [2026 project security advisories](https://github.com/pbatard/rufus/security/advisories/GHSA-877g-r8h5-fq8p) (First party publication; reporter supplied findings)

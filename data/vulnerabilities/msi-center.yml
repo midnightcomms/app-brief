@@ -1,0 +1,42 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:msi:center:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=MSI%20Center
+  scope_note: NVD maps MSI Center under msi:center; Dragon Center and Center Pro are separate CPE families. NBFoundation Service and NTIOLib driver affectedness require installed component versions.
+cves:
+- id: CVE-2026-37452
+  published_utc: '2026-06-25'
+  summary: MSI NBFoundation Service named-pipe commands can let an authenticated low-privilege user run a process with SYSTEM privileges in affected MSI Center installations.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://github.com/LittleSuRii/CVE-2026-MSIAPService
+  scope_note: Researcher reports MSI Center and NBFoundation Service at or below 2.0.2506.1201, fixed in MSI Center 2.0.70.0; NVD does not currently map this ID to the msi:center CPE.
+- id: CVE-2026-37453
+  published_utc: '2026-06-25'
+  summary: An MSI NBFoundation Service named-pipe command exposes physical-memory and I/O-port operations to an authenticated low-privilege user.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://github.com/LittleSuRii/CVE-2026-MSIAPService
+  scope_note: NVD maps this to MSI Center versions before 2.0.70.0; researcher specifies affected NBFoundation Service versions at or below 2.0.2506.1201.
+- id: CVE-2026-37454
+  published_utc: '2026-06-25'
+  summary: An MSI NBFoundation Service named-pipe command exposes privileged registry operations to an authenticated low-privilege user.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://github.com/LittleSuRii/CVE-2026-MSIAPService
+  scope_note: NVD maps this to MSI Center versions before 2.0.70.0; researcher specifies affected NBFoundation Service versions at or below 2.0.2506.1201.
+- id: CVE-2026-6102
+  published_utc: '2026-07-29'
+  summary: Insufficient origin validation in the MSI Center NTIOLib_X64.sys driver can allow local privilege escalation to SYSTEM.
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+  evidence_url: https://www.zerodayinitiative.com/advisories/ZDI-26-430/
+  scope_note: ZDI identifies MSI Center and reports a fix in version 2.0.69.0; exact Store build and installed driver must be checked.
+cve_basis: product-mention
+checked_utc: '2026-12-10T13:45:01Z'
+window_start_utc: '2026-06-10'

@@ -1,0 +1,24 @@
+title: Widget Launcher Process Network Activity
+id: da414b74-7e7f-5117-b2b8-fbc79f66483d
+description: Finds network connections by Windows processes associated with Widget
+  Launcher; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://linustechtips.com/topic/1630355-widget-launcher-startup-error-windows-10-pro-22h2-64-bit/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \WindowsWidgets.WinUI.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\48405AmbientSoftware.WidgetsFree_
+  condition: selection_name and selection_path

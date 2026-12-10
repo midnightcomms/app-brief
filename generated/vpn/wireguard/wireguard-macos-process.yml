@@ -1,0 +1,21 @@
+title: WireGuard macOS Process Presence
+id: 70cb14b4-df63-5990-941b-b521fc9b3fd3
+description: Finds macOS processes associated with WireGuard; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-10'
+references:
+- https://marc.info/?l=wireguard&m=158107465432745&q=p5
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /WireGuard
+  condition: selection

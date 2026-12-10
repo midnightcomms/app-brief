@@ -1,0 +1,10 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Betterbird
+  scope_note: >-
+    Exact Betterbird search returned no NVD CPE dictionary entry on 2026-12-10.
+    Thunderbird is upstream source, not an interchangeable product CPE.
+cves: []
+checked_utc: '2026-12-10T13:52:23Z'
+window_start_utc: '2026-06-10'
