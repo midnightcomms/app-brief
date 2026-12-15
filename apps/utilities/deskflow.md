@@ -5,8 +5,8 @@ category: utilities
 summary: Cross-platform keyboard, mouse, and clipboard sharing across computers.
 vendor: Deskflow Developers
 website: https://deskflow.org/
-updated: '2026-12-07'
-updated_utc: '2026-12-07T03:32:35Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
@@ -147,13 +147,7 @@ The exact Flathub manifest pins Deskflow v1.27.0 and command deskflow. Tagged CM
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 3.** CVEs published from 2026-06-06 through 2026-12-06 UTC and associated with the mapped CPE family; checked 2026-12-06T20:28:18Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
-
-| CVE | Published UTC | What it was | CVSS score |
-| --- | --- | --- | --- |
-| [CVE-2026-65976](https://nvd.nist.gov/vuln/detail/CVE-2026-65976) | 2026-08-17 | A connected Deskflow peer can stream clipboard chunks beyond the configured limit and exhaust receiver memory on client or server. | 6.5 (v3.1, MEDIUM) |
-| [CVE-2026-65832](https://nvd.nist.gov/vuln/detail/CVE-2026-65832) | 2026-08-17 | An attacker-controlled Deskflow server can send a crafted DSOP modifier value that causes an out-of-bounds client read, exposing four bytes of memory or crashing the client. | 8.2 (v3.1, HIGH) |
-| [CVE-2026-63409](https://nvd.nist.gov/vuln/detail/CVE-2026-63409) | 2026-08-17 | A malicious Deskflow server can send an odd-length DSOP options vector that causes the connected client to read beyond the vector and crash. | 8.2 (v3.1, HIGH) |
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

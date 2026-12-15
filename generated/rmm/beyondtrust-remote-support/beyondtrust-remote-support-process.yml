@@ -4,7 +4,7 @@ description: Finds Windows processes associated with BeyondTrust Remote Support 
   application inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://docs.beyondtrust.com/rs/docs/deploy-jump-clients
 - https://docs.beyondtrust.com/rs/v26.1/docs/on-prem-network

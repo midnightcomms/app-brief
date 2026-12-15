@@ -7,12 +7,12 @@ cpe:
 cves:
 - id: CVE-2026-78835
   published_utc: '2026-10-09'
-  summary: Insufficiently protected saved credentials in Rocket Remote Desktop 18.0.8583.1; shared database access
-    can expose other users’ stored credentials.
+  summary: Insufficiently protected saved credentials in Rocket Remote Desktop 18.0.8583.1; shared database
+    access can expose other users’ stored credentials.
   score: 9.8
   score_version: '3.1'
   severity: CRITICAL
   evidence_url: https://www.redteam-pentesting.de/en/advisories/rt-sa-2026-001/
-checked_utc: '2026-12-07T17:02:37Z'
-window_start_utc: '2026-06-07'
+checked_utc: '2026-12-15T20:18:06Z'
+window_start_utc: '2026-06-15'
 cve_basis: product-mention

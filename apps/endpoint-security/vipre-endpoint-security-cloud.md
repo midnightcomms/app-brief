@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Cloud-managed VIPRE business endpoint protection agent with OS-dependent prevention and optional EDR.
 vendor: VIPRE Security Group
 website: https://www.vipreantivirus.com/products/endpoint-security/endpoint-solutions/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:17:00Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:04:59Z'
 supported_os:
 - name: Windows
   scope: VIPRE Cloud business agent; EDR depends on subscription.
@@ -79,7 +79,6 @@ cve_snapshot:
 
 NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=VIPRE%20Endpoint%20Security%20Cloud). No current ESC Cloud Agent CPE was verified. Consumer VIPRE and server-edition CPEs must not be mapped here.
 
-
 ## Application brief
 
 VIPRE Endpoint Security Cloud (ESC) is the centrally managed business prevention client. VIPRE EDR adds forensic telemetry under a separate subscription but uses the Cloud Agent lineage. The [March 2026 Linux release](https://vipre.helpjuice.com/cloud-agent-release-notes/cloud-agent-linux-release-notes-20260309) introduced active protection and optional EDR for supported Linux builds; older third-party reviews predate that release.
@@ -117,7 +116,6 @@ No current Cloud Agent Windows leaf signer, Mac Team ID, or Linux package signin
 ## CVEs published in the past six months
 
 **NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T16:11:23Z. This is not a claim of zero vulnerabilities.
-
 
 ## Threat intelligence and security research
 

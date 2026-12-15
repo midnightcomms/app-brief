@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with What
   review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://www.freefixer.com/library/file/WhatsApp.exe-253006/
 falsepositives:

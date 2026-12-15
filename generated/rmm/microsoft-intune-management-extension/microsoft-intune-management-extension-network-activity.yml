@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Micr
   Intune Management Extension; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://learn.microsoft.com/en-us/intune/device-management/tools/management-extension-windows
 - https://learn.microsoft.com/en-us/intune/fundamentals/endpoints

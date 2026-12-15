@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Cyne
   360 AutoXDR; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://community.fortinet.com/fortidlp-66/technical-tip-common-security-and-it-tool-exclusions-200902
 - https://processchecker.com/file/CynetEPS.exe.html

@@ -3,7 +3,7 @@ id: b191c93e-8c1a-58c9-ad6a-7963d4408465
 description: Finds 7-Zip process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-15'
 references:
 - https://github.com/ScoopInstaller/Main/blob/master/bucket/7zip.json
 - https://github.com/ip7z/7zip/blob/main/DOC/readme.txt

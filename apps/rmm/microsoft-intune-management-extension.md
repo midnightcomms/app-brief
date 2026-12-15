@@ -5,8 +5,8 @@ summary: Windows device-management service that receives Intune app, script, rem
 vendor: Microsoft
 website: https://learn.microsoft.com/en-us/intune/device-management/tools/management-extension-windows
 category: rmm
-updated: '2026-12-07'
-updated_utc: '2026-12-07T17:09:35Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: The Intune Management Extension service installs automatically on eligible Intune-managed Windows devices
@@ -122,7 +122,7 @@ Request the Intune tenant's RBAC and MFA model, approval and audit controls for 
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: not established.** The review window was 2026-06-07 through 2026-12-07 UTC; checked 2026-12-07T16:57:56Z. The product-scoped NVD CVE API request returned HTTP 404 during this review, so the complete six-month count was not verified. This is not a claim of zero vulnerabilities.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

@@ -3,7 +3,7 @@ id: 0bdab7e4-54b5-55ab-aa9a-fd8541361bc5
 description: Finds MyASUS process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://www.bleepingcomputer.com/forums/t/816235/agressive-persistant-household-malware/
 - https://www.freefixer.com/library/file/MyASUS.exe-303786/

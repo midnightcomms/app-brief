@@ -5,8 +5,8 @@ category: digital-identity
 summary: RIA desktop client for Estonian digital signatures, document encryption, and ID-card management.
 vendor: Riigi Infosüsteemi Amet
 website: https://www.id.ee/en/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:29:48Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 chart_aliases:
 - source_type: windows
   source_id: 9PFPFK4DJ1S6
@@ -136,13 +136,15 @@ A process-name hit should be corroborated with signer, installed Store package o
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 3.** These CVEs were published from 2026-06-05 through 2026-12-05 UTC and mention this product explicitly; checked 2026-12-05T22:59:43Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 5.** These CVEs were published from 2026-06-15 through 2026-12-15 UTC and mention this product explicitly; checked 2026-12-15T20:18:06Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
 | [CVE-2026-128979](https://nvd.nist.gov/vuln/detail/CVE-2026-128979) | 2026-11-17 | DigiDoc4 through 4.11.1 may accept a forged OCSP response because responder certificate EKU is insufficiently validated; fixed in 4.11.2. | 6.0 (v4.0, MEDIUM) |
 | [CVE-2026-128978](https://nvd.nist.gov/vuln/detail/CVE-2026-128978) | 2026-11-17 | DigiDoc4 through 4.11.1 may accept a signed ASiC-E container whose document content is not referenced by the cryptographic signature; fixed in 4.11.2. | 6.0 (v4.0, MEDIUM) |
 | [CVE-2026-103902](https://nvd.nist.gov/vuln/detail/CVE-2026-103902) | 2026-10-12 | DigiDoc4 4.6.0 to before 4.11.0 may display forged digital signatures as valid because signature verification is incomplete. | 7.5 (v3.1, HIGH) |
+| [CVE-2026-70383](https://nvd.nist.gov/vuln/detail/CVE-2026-70383) | 2026-08-20 | DigiDoc4 4.0.0 before 4.11.0 has a path traversal vulnerability in the desktop client. | 8.4 (v4.0, HIGH) |
+| [CVE-2026-59112](https://nvd.nist.gov/vuln/detail/CVE-2026-59112) | 2026-08-10 | DigiDoc4 4.7.0 before 4.8.2 can incorrectly verify a digital signature under unusual conditions. | 4.4 (v4.0, MEDIUM) |
 
 ## Threat intelligence and security research
 

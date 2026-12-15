@@ -4,7 +4,7 @@ description: Finds Windows processes associated with SUPERAntiSpyware for applic
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://www2.superantispyware.com/faq/i-receive-the-error-message-there-was-an-error-trying-to-retrieve-definitions
 falsepositives:

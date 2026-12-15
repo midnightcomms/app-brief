@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Apache Guacamole; corroborate
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://guacamole.apache.org/doc/gug/guacamole-architecture.html
 falsepositives:

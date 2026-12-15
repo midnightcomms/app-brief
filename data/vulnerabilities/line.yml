@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=LINE%20Messenger
+  scope_note: The NVD LINE Messenger query returned no CPE for Mac App Store item 539883307; similarly named products and LINE service incidents are excluded.
+checked_utc: '2026-12-15T20:04:31Z'
+window_start_utc: '2026-06-15'
+cves: []

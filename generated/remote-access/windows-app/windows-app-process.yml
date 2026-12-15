@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Windows App for application
   and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://techcommunity.microsoft.com/blog/Windows-ITPro-blog/connect-to-cloud-pcs-from-windows-10-kiosks-using-windows-app/4274384
 falsepositives:

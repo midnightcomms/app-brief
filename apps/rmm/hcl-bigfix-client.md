@@ -43,8 +43,8 @@ recent_research:
   published_utc: '2026-10-24'
   scope_note: CVE-2026-108013 concerns BigFix Platform's stale CA bundle; the client
     applicability depends on the installed bundle and release.
-updated: '2026-12-07'
-updated_utc: '2026-12-07T17:08:56Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 platform_indicators:
   macOS:
     processes:
@@ -141,7 +141,7 @@ The agent can deploy code, patches, and scripts at enterprise scale. Require rel
 
 ## CVEs published in the past six months
 
-**Publisher advisory CVEs: at least 1.** The publisher's linked advisories assign these CVE IDs in the 2026-06-07 through 2026-12-07 UTC publication window; checked 2026-12-07T17:08:56Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
+**Publisher advisory CVEs: at least 1.** The publisher's linked advisories assign these CVE IDs in the 2026-06-15 through 2026-12-15 UTC publication window; checked 2026-12-15T20:18:06Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

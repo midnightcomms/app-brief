@@ -5,8 +5,8 @@ category: endpoint-security
 summary: MicroWorld centrally managed eScan corporate endpoint security with Windows, Mac, and Linux client modules.
 vendor: MicroWorld Technologies
 website: https://www.escanav.com/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:14:14Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:04:59Z'
 supported_os:
 - name: Windows
   scope: eScan Endpoint Security Windows client, version-dependent modules.
@@ -64,7 +64,6 @@ cve_snapshot:
 
 NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=eScan%20Endpoint%20Security). No exact current eScan Endpoint Security CPE was established; eScan consumer and Corporate 360 records require separate product/version review.
 
-
 ## Application brief
 
 MicroWorld eScan Endpoint Security provides centrally managed anti-malware and endpoint policies. The [corporate quick reference](https://download1.mwti.net/marketing/New_Artworks/eScan14/QRG/PDF/eScan-Endpoint-Security-Hybrid.pdf#page=12) separates Windows modules from Linux and Mac client modules; feature parity should be checked by agent build and license.
@@ -102,7 +101,6 @@ The Windows `avpmapp.exe` detector is a product-family lead, not proof of Endpoi
 ## CVEs published in the past six months
 
 **NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T16:11:23Z. This is not a claim of zero vulnerabilities.
-
 
 ## Threat intelligence and security research
 

@@ -3,7 +3,7 @@ id: 4982bdb7-a592-5922-92a8-d21a0b559e07
 description: Finds Zabbix Agent process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://www.zabbix.com/documentation/current/en/manual/installation/install/win_msi
 falsepositives:

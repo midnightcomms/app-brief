@@ -6,8 +6,8 @@ summary: Desktop environment for downloading and running local language models a
   API server.
 vendor: Element Labs Inc.
 website: https://lmstudio.ai/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:15:19Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
@@ -113,7 +113,7 @@ recent_research:
 
 ## CPE and vulnerability identity
 
-NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=LM+Studio). No exact current NVD CPE was returned for the reviewed LM Studio product search; similar names and dependencies are excluded. NVD returned no exact LM Studio CPE. One six-month CVE is indexed as an NVD product mention; five additional product CVE IDs are currently supported by direct ZDI CNA advisories but absent from the NVD CVE API.
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=LM+Studio). No exact current NVD CPE was returned for the reviewed LM Studio product search; similar names and dependencies are excluded. All six listed LM Studio CVEs are now indexed in the NVD CVE API, including five ZDI CNA records indexed on 2026-12-09.
 
 ## Application brief
 
@@ -153,7 +153,7 @@ The exact Flathub manifest has command lmstudio and an inline script exec zypak-
 
 ## CVEs published in the past six months
 
-**CNA advisory CVEs: at least 6.** The linked CNA advisories assign these CVE IDs in the 2026-06-06 through 2026-12-06 UTC publication window; checked 2026-12-06T20:37:50Z. NVD indexed 1 of 6 at review time. Scores and fixed versions come from the linked CNA advisories. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
+**CNA advisory CVEs: at least 6.** The linked CNA advisories assign these CVE IDs in the 2026-06-15 through 2026-12-15 UTC publication window; checked 2026-12-15T20:18:06Z. NVD indexed 6 of 6 at review time. Scores and fixed versions come from the linked CNA advisories. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

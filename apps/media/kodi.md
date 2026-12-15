@@ -5,8 +5,8 @@ category: media
 summary: Open-source media center for local, network, and internet video, music, and pictures.
 vendor: Kodi Foundation / Team Kodi
 website: https://kodi.tv/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:19:34Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
@@ -137,7 +137,7 @@ The Kodi/XBMC project traces to 2002, while the governing XBMC Foundation was es
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-06 through 2026-12-06 UTC and associated with the mapped CPE family; checked 2026-12-06T20:12:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Harf
   EDR (Hurukai); review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://harfanglab.io/medias/2026/04/harfanglab-secure-user-guidance-1.2.pdf#page=8
 falsepositives:

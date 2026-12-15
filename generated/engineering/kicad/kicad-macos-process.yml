@@ -4,7 +4,7 @@ description: Finds macOS processes associated with KiCad; corroborate with packa
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://docs.kicad.org/10.0/en/cli/cli.html
 - https://forum.kicad.info/t/plugins-not-appearing-in-v10-on-macos/71939

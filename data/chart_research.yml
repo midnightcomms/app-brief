@@ -2053,3 +2053,9 @@ links:
   scope_note: Exact Flathub manifest pins upstream v1.3.8 and command xournalpp-wrapper;
     tagged upstream CMake installs wrapper and xournalpp to bin. Verify installed
     Flatpak commit/version; do not transfer this Linux link to Windows or macOS editions.
+- source_type: macos
+  source_id: '539883307'
+  brief_slug: line
+  identity_source: https://apps.apple.com/mt/app/line/id539883307
+  reviewed_utc: '2026-12-15T20:04:31Z'
+  scope_note: The exact App Store ID 539883307 was observed in a Mac receipt inventory as LINE.app, and a separate historical Mac process list records LINE at /Applications/LINE.app/Contents/MacOS/LINE. LINE's official guide routes Mac downloads to the App Store. Confirm the current receipt, bundle, signer, and version; older observations do not establish an identical present build.

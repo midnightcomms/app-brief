@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with AhnL
   V3 Lite; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://ahnlab-v3-lite.software.informer.com/
 falsepositives:

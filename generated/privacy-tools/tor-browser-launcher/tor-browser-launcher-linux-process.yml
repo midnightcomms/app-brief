@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Tor Browser Launcher; corrobo
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://github.com/flathub/org.torproject.torbrowser-launcher/blob/master/org.torproject.torbrowser-launcher.yaml
 falsepositives:

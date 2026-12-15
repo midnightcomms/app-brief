@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with 360 
   Security; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://www.advanceduninstaller.com/360-Total-Security-4c495684047f08aa0086a193ab52e6a7-application.htm
 falsepositives:

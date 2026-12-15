@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Dropbox; corroborate with pac
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://community.dropbox.com/en/discussion/860632/getting-a-message-stating-dropboxupdater-will-not-open-in-a-future-release-of-macos
 falsepositives:

@@ -51,8 +51,8 @@ recent_research:
   url: https://digital.nhs.uk/cyber-alerts/2026/cc-4804
   published_utc: '2026-06-30'
   scope_note: NHS England describes the affected OIDC configurations and notes CISA KEV listing.
-updated: '2026-12-07'
-updated_utc: '2026-12-07T12:59:08Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 platform_indicators:
   macOS:
     processes:
@@ -90,7 +90,7 @@ platform_indicators:
 
 ## CPE and vulnerability identity
 
-NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=SimpleHelp). No exact current product mapping was verified in the reviewed NVD keyword search. Family-name and unrelated-product hits were excluded; recheck the dictionary before treating this as a zero-CVE result.
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=SimpleHelp). No exact current product mapping was verified in the reviewed NVD keyword search. Family-name and unrelated-product hits were excluded; recheck the dictionary before treating this as a zero-CVE result. No product-specific CVE remains within the reviewed six-month window after CVE-2026-48558 aged out on 2026-12-15.
 
 ## Application brief
 
@@ -146,11 +146,7 @@ Request server owner and hosting location, external exposure, authentication arc
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-07 through 2026-12-07 UTC and mention this product explicitly; checked 2026-12-07T12:59:08Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
-
-| CVE | Published UTC | What it was | CVSS score |
-| --- | --- | --- | --- |
-| [CVE-2026-48558](https://nvd.nist.gov/vuln/detail/CVE-2026-48558) | 2026-06-12 | OIDC-enabled SimpleHelp servers through 5.5.15 or 6.0 prereleases before RC2 can accept forged unsigned identity tokens, allowing a remote attacker to obtain technician access. | 9.5 (v4.0, CRITICAL) |
+**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-15 through 2026-12-15 UTC; checked 2026-12-15T20:18:06Z. This is not a claim of zero vulnerabilities.
 
 ## Threat intelligence and security research
 

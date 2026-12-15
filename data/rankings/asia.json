@@ -1,0 +1,1801 @@
+{
+  "as_of_utc": "2026-12-15T20:11:44Z",
+  "source": "Asia desktop application charts",
+  "region": "Asia",
+  "scope": "Official top-free Windows PC and Mac app charts in Japan, South Korea, India, Singapore, Taiwan, and Hong Kong; chart positions are per market and are not installation or market-share estimates.",
+  "selection": "First 50 distinct product titles in chart-rank, market, then Windows/Mac order; exact product IDs must pass Windows.Desktop or mac-software lookup; excluded products are skipped.",
+  "markets": {
+    "jp": {
+      "name": "Japan",
+      "windows_chart_url": "https://www.microsoft.com/ja-jp/store/top-free/apps/pc",
+      "macos_chart_url": "https://itunes.apple.com/jp/rss/topfreemacapps/limit=100/json",
+      "windows_count": 48,
+      "macos_count": 98
+    },
+    "kr": {
+      "name": "South Korea",
+      "windows_chart_url": "https://www.microsoft.com/ko-kr/store/top-free/apps/pc",
+      "macos_chart_url": "https://itunes.apple.com/kr/rss/topfreemacapps/limit=100/json",
+      "windows_count": 47,
+      "macos_count": 98
+    },
+    "in": {
+      "name": "India",
+      "windows_chart_url": "https://www.microsoft.com/en-in/store/top-free/apps/pc",
+      "macos_chart_url": "https://itunes.apple.com/in/rss/topfreemacapps/limit=100/json",
+      "windows_count": 49,
+      "macos_count": 98
+    },
+    "sg": {
+      "name": "Singapore",
+      "windows_chart_url": "https://www.microsoft.com/en-sg/store/top-free/apps/pc",
+      "macos_chart_url": "https://itunes.apple.com/sg/rss/topfreemacapps/limit=100/json",
+      "windows_count": 49,
+      "macos_count": 98
+    },
+    "tw": {
+      "name": "Taiwan",
+      "windows_chart_url": "https://www.microsoft.com/zh-tw/store/top-free/apps/pc",
+      "macos_chart_url": "https://itunes.apple.com/tw/rss/topfreemacapps/limit=100/json",
+      "windows_count": 49,
+      "macos_count": 98
+    },
+    "hk": {
+      "name": "Hong Kong",
+      "windows_chart_url": "https://www.microsoft.com/zh-hk/store/top-free/apps/pc",
+      "macos_chart_url": "https://itunes.apple.com/hk/rss/topfreemacapps/limit=100/json",
+      "windows_count": 49,
+      "macos_count": 98
+    }
+  },
+  "applications": [
+    {
+      "position": 1,
+      "source_type": "windows",
+      "source_id": "9PLM9XGG6VKS",
+      "store_id": "9PLM9XGG6VKS",
+      "name": "ChatGPT",
+      "publisher": "OpenAI",
+      "category": "Developer tools",
+      "store_url": "https://www.microsoft.com/ja-jp/p/chatgpt/9plm9xgg6vks",
+      "selection_market": "jp",
+      "selection_rank": 1,
+      "country_ranks": {
+        "jp": {
+          "free": 1
+        },
+        "kr": {
+          "free": 1
+        },
+        "in": {
+          "free": 1
+        },
+        "sg": {
+          "free": 1
+        },
+        "tw": {
+          "free": 1
+        },
+        "hk": {
+          "free": 1
+        }
+      },
+      "chart_url": "https://www.microsoft.com/ja-jp/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PLM9XGG6VKS?market=JP&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 2,
+      "source_type": "macos",
+      "source_id": "539883307",
+      "app_store_id": "539883307",
+      "name": "LINE",
+      "publisher": "LINE Corporation",
+      "category": "Social Networking",
+      "store_url": "https://apps.apple.com/jp/app/line/id539883307",
+      "selection_market": "jp",
+      "selection_rank": 1,
+      "country_ranks": {
+        "jp": {
+          "free": 1
+        },
+        "kr": {
+          "free": 28
+        },
+        "sg": {
+          "free": 47
+        },
+        "tw": {
+          "free": 1
+        },
+        "hk": {
+          "free": 32
+        }
+      },
+      "chart_url": "https://itunes.apple.com/jp/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=539883307&country=jp",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 3,
+      "source_type": "macos",
+      "source_id": "869223134",
+      "app_store_id": "869223134",
+      "name": "KakaoTalk",
+      "publisher": "Kakao Corp.",
+      "category": "Social Networking",
+      "store_url": "https://apps.apple.com/kr/app/kakaotalk/id869223134",
+      "selection_market": "kr",
+      "selection_rank": 1,
+      "country_ranks": {
+        "jp": {
+          "free": 72
+        },
+        "kr": {
+          "free": 1
+        },
+        "sg": {
+          "free": 85
+        },
+        "tw": {
+          "free": 85
+        }
+      },
+      "chart_url": "https://itunes.apple.com/kr/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=869223134&country=kr",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 4,
+      "source_type": "windows",
+      "source_id": "9PMK584KQVC2",
+      "store_id": "9PMK584KQVC2",
+      "name": "Canon PRINT",
+      "publisher": "Canon Inc.",
+      "category": "Utilities & tools",
+      "store_url": "https://www.microsoft.com/ja-jp/p/canon-print/9pmk584kqvc2",
+      "selection_market": "jp",
+      "selection_rank": 2,
+      "country_ranks": {
+        "jp": {
+          "free": 2
+        },
+        "kr": {
+          "free": 27
+        },
+        "sg": {
+          "free": 38
+        },
+        "hk": {
+          "free": 35
+        }
+      },
+      "chart_url": "https://www.microsoft.com/ja-jp/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PMK584KQVC2?market=JP&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 5,
+      "source_type": "windows",
+      "source_id": "9P6K58THS811",
+      "store_id": "9P6K58THS811",
+      "name": "Claude",
+      "publisher": "Anthropic, PBC",
+      "category": "Productivity",
+      "store_url": "https://www.microsoft.com/ko-kr/p/claude/9p6k58ths811",
+      "selection_market": "kr",
+      "selection_rank": 2,
+      "country_ranks": {
+        "jp": {
+          "free": 4
+        },
+        "kr": {
+          "free": 2
+        },
+        "in": {
+          "free": 2
+        },
+        "sg": {
+          "free": 2
+        },
+        "tw": {
+          "free": 2
+        },
+        "hk": {
+          "free": 3
+        }
+      },
+      "chart_url": "https://www.microsoft.com/ko-kr/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9P6K58THS811?market=KR&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 6,
+      "source_type": "macos",
+      "source_id": "462058435",
+      "app_store_id": "462058435",
+      "name": "Microsoft Excel",
+      "publisher": "Microsoft Corporation",
+      "category": "Productivity",
+      "store_url": "https://apps.apple.com/in/app/microsoft-excel/id462058435",
+      "selection_market": "in",
+      "selection_rank": 2,
+      "country_ranks": {
+        "jp": {
+          "free": 5
+        },
+        "kr": {
+          "free": 4
+        },
+        "in": {
+          "free": 2
+        },
+        "sg": {
+          "free": 5
+        },
+        "tw": {
+          "free": 4
+        },
+        "hk": {
+          "free": 9
+        }
+      },
+      "chart_url": "https://itunes.apple.com/in/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=462058435&country=in",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 7,
+      "source_type": "macos",
+      "source_id": "747648890",
+      "app_store_id": "747648890",
+      "name": "Telegram",
+      "publisher": "Telegram Messenger LLP",
+      "category": "Social Networking",
+      "store_url": "https://apps.apple.com/sg/app/telegram/id747648890",
+      "selection_market": "sg",
+      "selection_rank": 2,
+      "country_ranks": {
+        "jp": {
+          "free": 36
+        },
+        "kr": {
+          "free": 17
+        },
+        "in": {
+          "free": 6
+        },
+        "sg": {
+          "free": 2
+        },
+        "tw": {
+          "free": 17
+        },
+        "hk": {
+          "free": 7
+        }
+      },
+      "chart_url": "https://itunes.apple.com/sg/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=747648890&country=sg",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 8,
+      "source_type": "windows",
+      "source_id": "9NKSQGP7F2NH",
+      "store_id": "9NKSQGP7F2NH",
+      "name": "WhatsApp",
+      "publisher": "WhatsApp Inc.",
+      "category": "Social",
+      "store_url": "https://www.microsoft.com/zh-hk/p/whatsapp/9nksqgp7f2nh",
+      "selection_market": "hk",
+      "selection_rank": 2,
+      "country_ranks": {
+        "in": {
+          "free": 3
+        },
+        "sg": {
+          "free": 3
+        },
+        "tw": {
+          "free": 19
+        },
+        "hk": {
+          "free": 2
+        }
+      },
+      "chart_url": "https://www.microsoft.com/zh-hk/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NKSQGP7F2NH?market=HK&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 9,
+      "source_type": "macos",
+      "source_id": "836500024",
+      "app_store_id": "836500024",
+      "name": "WeChat",
+      "publisher": "Tencent Mobile International Limited",
+      "category": "Social Networking",
+      "store_url": "https://apps.apple.com/hk/app/wechat/id836500024",
+      "selection_market": "hk",
+      "selection_rank": 2,
+      "country_ranks": {
+        "jp": {
+          "free": 32
+        },
+        "kr": {
+          "free": 35
+        },
+        "sg": {
+          "free": 6
+        },
+        "tw": {
+          "free": 13
+        },
+        "hk": {
+          "free": 2
+        }
+      },
+      "chart_url": "https://itunes.apple.com/hk/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=836500024&country=hk",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 10,
+      "source_type": "windows",
+      "source_id": "9NP83LWLPZ9K",
+      "store_id": "9NP83LWLPZ9K",
+      "name": "Apple Devices",
+      "publisher": "Apple Inc.",
+      "category": "Utilities & tools",
+      "store_url": "https://www.microsoft.com/ja-jp/p/appleデバイス/9np83lwlpz9k",
+      "selection_market": "jp",
+      "selection_rank": 3,
+      "country_ranks": {
+        "jp": {
+          "free": 3
+        },
+        "kr": {
+          "free": 11
+        },
+        "in": {
+          "free": 23
+        },
+        "sg": {
+          "free": 6
+        },
+        "tw": {
+          "free": 3
+        },
+        "hk": {
+          "free": 5
+        }
+      },
+      "chart_url": "https://www.microsoft.com/ja-jp/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NP83LWLPZ9K?market=JP&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 11,
+      "source_type": "macos",
+      "source_id": "462054704",
+      "app_store_id": "462054704",
+      "name": "Microsoft Word",
+      "publisher": "Microsoft Corporation",
+      "category": "Productivity",
+      "store_url": "https://apps.apple.com/in/app/microsoft-word/id462054704",
+      "selection_market": "in",
+      "selection_rank": 3,
+      "country_ranks": {
+        "jp": {
+          "free": 7
+        },
+        "kr": {
+          "free": 6
+        },
+        "in": {
+          "free": 3
+        },
+        "sg": {
+          "free": 4
+        },
+        "tw": {
+          "free": 3
+        },
+        "hk": {
+          "free": 10
+        }
+      },
+      "chart_url": "https://itunes.apple.com/in/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=462054704&country=in",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 12,
+      "source_type": "windows",
+      "source_id": "9PM860492SZD",
+      "store_id": "9PM860492SZD",
+      "name": "Microsoft PC Manager",
+      "publisher": "Microsoft Corporation",
+      "category": "Security",
+      "store_url": "https://www.microsoft.com/ko-kr/p/microsoft-pc-manager/9pm860492szd",
+      "selection_market": "kr",
+      "selection_rank": 4,
+      "country_ranks": {
+        "jp": {
+          "free": 13
+        },
+        "kr": {
+          "free": 4
+        },
+        "in": {
+          "free": 35
+        },
+        "sg": {
+          "free": 31
+        },
+        "tw": {
+          "free": 18
+        },
+        "hk": {
+          "free": 8
+        }
+      },
+      "chart_url": "https://www.microsoft.com/ko-kr/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PM860492SZD?market=KR&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 13,
+      "source_type": "windows",
+      "source_id": "9NBLGGH5L9XT",
+      "store_id": "9NBLGGH5L9XT",
+      "name": "Instagram",
+      "publisher": "Instagram",
+      "category": "Social",
+      "store_url": "https://www.microsoft.com/en-in/p/instagram/9nblggh5l9xt",
+      "selection_market": "in",
+      "selection_rank": 4,
+      "country_ranks": {
+        "jp": {
+          "free": 7
+        },
+        "kr": {
+          "free": 7
+        },
+        "in": {
+          "free": 4
+        },
+        "sg": {
+          "free": 9
+        },
+        "tw": {
+          "free": 6
+        },
+        "hk": {
+          "free": 7
+        }
+      },
+      "chart_url": "https://www.microsoft.com/en-in/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NBLGGH5L9XT?market=IN&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 14,
+      "source_type": "windows",
+      "source_id": "9NCBCSZSJRSB",
+      "store_id": "9NCBCSZSJRSB",
+      "name": "Spotify - Music and Podcasts",
+      "publisher": "Spotify AB",
+      "category": "Music",
+      "store_url": "https://www.microsoft.com/en-sg/p/spotify-music-and-podcasts/9ncbcszsjrsb",
+      "selection_market": "sg",
+      "selection_rank": 4,
+      "country_ranks": {
+        "jp": {
+          "free": 15
+        },
+        "kr": {
+          "free": 26
+        },
+        "in": {
+          "free": 7
+        },
+        "sg": {
+          "free": 4
+        },
+        "tw": {
+          "free": 4
+        },
+        "hk": {
+          "free": 15
+        }
+      },
+      "chart_url": "https://www.microsoft.com/en-sg/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NCBCSZSJRSB?market=SG&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 15,
+      "source_type": "windows",
+      "source_id": "9NF8H0H7WMLT",
+      "store_id": "9NF8H0H7WMLT",
+      "name": "NVIDIA Control Panel",
+      "publisher": "NVIDIA Corp.",
+      "category": "Utilities & tools",
+      "store_url": "https://www.microsoft.com/zh-hk/p/nvidia-control-panel/9nf8h0h7wmlt",
+      "selection_market": "hk",
+      "selection_rank": 4,
+      "country_ranks": {
+        "jp": {
+          "free": 29
+        },
+        "kr": {
+          "free": 6
+        },
+        "sg": {
+          "free": 25
+        },
+        "tw": {
+          "free": 9
+        },
+        "hk": {
+          "free": 4
+        }
+      },
+      "chart_url": "https://www.microsoft.com/zh-hk/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NF8H0H7WMLT?market=HK&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 16,
+      "source_type": "windows",
+      "source_id": "9PB2MZ1ZMB1S",
+      "store_id": "9PB2MZ1ZMB1S",
+      "name": "iTunes",
+      "publisher": "Apple Inc.",
+      "category": "Music",
+      "store_url": "https://www.microsoft.com/ja-jp/p/itunes/9pb2mz1zmb1s",
+      "selection_market": "jp",
+      "selection_rank": 5,
+      "country_ranks": {
+        "jp": {
+          "free": 5
+        },
+        "kr": {
+          "free": 42
+        },
+        "in": {
+          "free": 40
+        },
+        "sg": {
+          "free": 12
+        },
+        "tw": {
+          "free": 5
+        },
+        "hk": {
+          "free": 13
+        }
+      },
+      "chart_url": "https://www.microsoft.com/ja-jp/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PB2MZ1ZMB1S?market=JP&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 17,
+      "source_type": "windows",
+      "source_id": "9P98T77876KZ",
+      "store_id": "9P98T77876KZ",
+      "name": "Samsung account",
+      "publisher": "Samsung Electronics Co. Ltd.",
+      "category": "Productivity",
+      "store_url": "https://www.microsoft.com/ko-kr/p/삼성-계정/9p98t77876kz",
+      "selection_market": "kr",
+      "selection_rank": 5,
+      "country_ranks": {
+        "kr": {
+          "free": 5
+        }
+      },
+      "chart_url": "https://www.microsoft.com/ko-kr/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9P98T77876KZ?market=KR&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 18,
+      "source_type": "macos",
+      "source_id": "497799835",
+      "app_store_id": "497799835",
+      "name": "Xcode",
+      "publisher": "Apple",
+      "category": "Developer Tools",
+      "store_url": "https://apps.apple.com/kr/app/xcode/id497799835",
+      "selection_market": "kr",
+      "selection_rank": 5,
+      "country_ranks": {
+        "jp": {
+          "free": 8
+        },
+        "kr": {
+          "free": 5
+        },
+        "in": {
+          "free": 5
+        },
+        "sg": {
+          "free": 10
+        },
+        "tw": {
+          "free": 9
+        },
+        "hk": {
+          "free": 11
+        }
+      },
+      "chart_url": "https://itunes.apple.com/kr/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=497799835&country=kr",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 19,
+      "source_type": "windows",
+      "source_id": "9NBDXK71NK08",
+      "store_id": "9NBDXK71NK08",
+      "name": "WhatsApp Beta",
+      "publisher": "WhatsApp Inc.",
+      "category": "Social",
+      "store_url": "https://www.microsoft.com/en-in/p/whatsapp-beta/9nbdxk71nk08",
+      "selection_market": "in",
+      "selection_rank": 5,
+      "country_ranks": {
+        "in": {
+          "free": 5
+        },
+        "sg": {
+          "free": 11
+        },
+        "hk": {
+          "free": 26
+        }
+      },
+      "chart_url": "https://www.microsoft.com/en-in/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NBDXK71NK08?market=IN&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 20,
+      "source_type": "windows",
+      "source_id": "9PKTQ5699M62",
+      "store_id": "9PKTQ5699M62",
+      "name": "iCloud",
+      "publisher": "Apple Inc.",
+      "category": "Productivity",
+      "store_url": "https://www.microsoft.com/ja-jp/p/icloud/9pktq5699m62",
+      "selection_market": "jp",
+      "selection_rank": 6,
+      "country_ranks": {
+        "jp": {
+          "free": 6
+        },
+        "kr": {
+          "free": 30
+        },
+        "in": {
+          "free": 41
+        },
+        "sg": {
+          "free": 23
+        },
+        "tw": {
+          "free": 11
+        },
+        "hk": {
+          "free": 23
+        }
+      },
+      "chart_url": "https://www.microsoft.com/ja-jp/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PKTQ5699M62?market=JP&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 21,
+      "source_type": "windows",
+      "source_id": "9NTM2QC6QWS7",
+      "store_id": "9NTM2QC6QWS7",
+      "name": "Lively Wallpaper",
+      "publisher": "Sketches SRL",
+      "category": "Personalization",
+      "store_url": "https://www.microsoft.com/en-in/p/lively-wallpaper/9ntm2qc6qws7",
+      "selection_market": "in",
+      "selection_rank": 6,
+      "country_ranks": {
+        "kr": {
+          "free": 36
+        },
+        "in": {
+          "free": 6
+        },
+        "sg": {
+          "free": 29
+        },
+        "tw": {
+          "free": 32
+        },
+        "hk": {
+          "free": 33
+        }
+      },
+      "chart_url": "https://www.microsoft.com/en-in/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NTM2QC6QWS7?market=IN&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 22,
+      "source_type": "macos",
+      "source_id": "462062816",
+      "app_store_id": "462062816",
+      "name": "Microsoft PowerPoint",
+      "publisher": "Microsoft Corporation",
+      "category": "Productivity",
+      "store_url": "https://apps.apple.com/tw/app/microsoft-powerpoint/id462062816",
+      "selection_market": "tw",
+      "selection_rank": 6,
+      "country_ranks": {
+        "jp": {
+          "free": 9
+        },
+        "kr": {
+          "free": 8
+        },
+        "in": {
+          "free": 8
+        },
+        "sg": {
+          "free": 8
+        },
+        "tw": {
+          "free": 6
+        },
+        "hk": {
+          "free": 18
+        }
+      },
+      "chart_url": "https://itunes.apple.com/tw/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=462062816&country=tw",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 23,
+      "source_type": "windows",
+      "source_id": "9N7F2SM5D1LR",
+      "store_id": "9N7F2SM5D1LR",
+      "name": "Windows HDR Calibration",
+      "publisher": "Microsoft Corp.",
+      "category": "Utilities & tools",
+      "store_url": "https://www.microsoft.com/zh-hk/p/windows-hdr-calibration/9n7f2sm5d1lr",
+      "selection_market": "hk",
+      "selection_rank": 6,
+      "country_ranks": {
+        "jp": {
+          "free": 44
+        },
+        "kr": {
+          "free": 41
+        },
+        "sg": {
+          "free": 41
+        },
+        "tw": {
+          "free": 29
+        },
+        "hk": {
+          "free": 6
+        }
+      },
+      "chart_url": "https://www.microsoft.com/zh-hk/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9N7F2SM5D1LR?market=HK&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 24,
+      "source_type": "macos",
+      "source_id": "1437809329",
+      "app_store_id": "1437809329",
+      "name": "Surfshark VPN：既穩定又快速",
+      "publisher": "SURFSHARK LTD",
+      "category": "Utilities",
+      "store_url": "https://apps.apple.com/hk/app/surfshark-vpn-%E6%97%A2%E7%A9%A9%E5%AE%9A%E5%8F%88%E5%BF%AB%E9%80%9F/id1437809329",
+      "selection_market": "hk",
+      "selection_rank": 6,
+      "country_ranks": {
+        "jp": {
+          "free": 61
+        },
+        "kr": {
+          "free": 97
+        },
+        "sg": {
+          "free": 43
+        },
+        "tw": {
+          "free": 25
+        },
+        "hk": {
+          "free": 6
+        }
+      },
+      "chart_url": "https://itunes.apple.com/hk/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=1437809329&country=hk",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 25,
+      "source_type": "macos",
+      "source_id": "416746898",
+      "app_store_id": "416746898",
+      "name": "한컴오피스 한글 Viewer",
+      "publisher": "HANCOM Incorporated",
+      "category": "Productivity",
+      "store_url": "https://apps.apple.com/kr/app/%ED%95%9C%EC%BB%B4%EC%98%A4%ED%94%BC%EC%8A%A4-%ED%95%9C%EA%B8%80-viewer/id416746898",
+      "selection_market": "kr",
+      "selection_rank": 7,
+      "country_ranks": {
+        "kr": {
+          "free": 7
+        }
+      },
+      "chart_url": "https://itunes.apple.com/kr/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=416746898&country=kr",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 26,
+      "source_type": "windows",
+      "source_id": "9WZDNCRFJ3TJ",
+      "store_id": "9WZDNCRFJ3TJ",
+      "name": "Netflix",
+      "publisher": "Netflix, Inc.",
+      "category": "Entertainment",
+      "store_url": "https://www.microsoft.com/en-sg/p/netflix/9wzdncrfj3tj",
+      "selection_market": "sg",
+      "selection_rank": 7,
+      "country_ranks": {
+        "jp": {
+          "free": 10
+        },
+        "kr": {
+          "free": 8
+        },
+        "in": {
+          "free": 12
+        },
+        "sg": {
+          "free": 7
+        },
+        "tw": {
+          "free": 8
+        },
+        "hk": {
+          "free": 19
+        }
+      },
+      "chart_url": "https://www.microsoft.com/en-sg/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFJ3TJ?market=SG&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 27,
+      "source_type": "macos",
+      "source_id": "985367838",
+      "app_store_id": "985367838",
+      "name": "Microsoft Outlook",
+      "publisher": "Microsoft Corporation",
+      "category": "Productivity",
+      "store_url": "https://apps.apple.com/sg/app/microsoft-outlook/id985367838",
+      "selection_market": "sg",
+      "selection_rank": 7,
+      "country_ranks": {
+        "jp": {
+          "free": 15
+        },
+        "kr": {
+          "free": 27
+        },
+        "in": {
+          "free": 10
+        },
+        "sg": {
+          "free": 7
+        },
+        "tw": {
+          "free": 16
+        },
+        "hk": {
+          "free": 14
+        }
+      },
+      "chart_url": "https://itunes.apple.com/sg/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=985367838&country=sg",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 28,
+      "source_type": "windows",
+      "source_id": "9NT1R1C2HH7J",
+      "store_id": "9NT1R1C2HH7J",
+      "name": "ChatGPT Classic",
+      "publisher": "OpenAI",
+      "category": "Productivity",
+      "store_url": "https://www.microsoft.com/zh-tw/p/chatgpt-classic/9nt1r1c2hh7j",
+      "selection_market": "tw",
+      "selection_rank": 7,
+      "country_ranks": {
+        "jp": {
+          "free": 17
+        },
+        "kr": {
+          "free": 9
+        },
+        "in": {
+          "free": 19
+        },
+        "sg": {
+          "free": 28
+        },
+        "tw": {
+          "free": 7
+        }
+      },
+      "chart_url": "https://www.microsoft.com/zh-tw/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NT1R1C2HH7J?market=TW&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 29,
+      "source_type": "windows",
+      "source_id": "9PFHDD62MXS1",
+      "store_id": "9PFHDD62MXS1",
+      "name": "Apple Music",
+      "publisher": "Apple Inc.",
+      "category": "Music",
+      "store_url": "https://www.microsoft.com/ja-jp/p/apple-music/9pfhdd62mxs1",
+      "selection_market": "jp",
+      "selection_rank": 8,
+      "country_ranks": {
+        "jp": {
+          "free": 8
+        },
+        "kr": {
+          "free": 24
+        },
+        "sg": {
+          "free": 33
+        },
+        "tw": {
+          "free": 17
+        },
+        "hk": {
+          "free": 12
+        }
+      },
+      "chart_url": "https://www.microsoft.com/ja-jp/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PFHDD62MXS1?market=JP&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 30,
+      "source_type": "windows",
+      "source_id": "9PCTGDFXVZLJ",
+      "store_id": "9PCTGDFXVZLJ",
+      "name": "Quick Share",
+      "publisher": "Samsung Electronics Co, Ltd.",
+      "category": "Utilities & tools",
+      "store_url": "https://www.microsoft.com/en-in/p/quick-share/9pctgdfxvzlj",
+      "selection_market": "in",
+      "selection_rank": 8,
+      "country_ranks": {
+        "kr": {
+          "free": 16
+        },
+        "in": {
+          "free": 8
+        },
+        "sg": {
+          "free": 40
+        }
+      },
+      "chart_url": "https://www.microsoft.com/en-in/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PCTGDFXVZLJ?market=IN&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 31,
+      "source_type": "windows",
+      "source_id": "9NH2GPH4JZS4",
+      "store_id": "9NH2GPH4JZS4",
+      "name": "TikTok",
+      "publisher": "TikTok Pte. Ltd.",
+      "category": "Entertainment",
+      "store_url": "https://www.microsoft.com/en-sg/p/tiktok/9nh2gph4jzs4",
+      "selection_market": "sg",
+      "selection_rank": 8,
+      "country_ranks": {
+        "jp": {
+          "free": 20
+        },
+        "sg": {
+          "free": 8
+        },
+        "tw": {
+          "free": 22
+        }
+      },
+      "chart_url": "https://www.microsoft.com/en-sg/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NH2GPH4JZS4?market=SG&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 32,
+      "source_type": "macos",
+      "source_id": "6683305962",
+      "app_store_id": "6683305962",
+      "name": "豆包",
+      "publisher": "Beijing Chuntian Zhiyun Technology Co., Ltd.",
+      "category": "Productivity",
+      "store_url": "https://apps.apple.com/hk/app/%E8%B1%86%E5%8C%85/id6683305962",
+      "selection_market": "hk",
+      "selection_rank": 8,
+      "country_ranks": {
+        "hk": {
+          "free": 8
+        }
+      },
+      "chart_url": "https://itunes.apple.com/hk/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=6683305962&country=hk",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 33,
+      "source_type": "macos",
+      "source_id": "6757801838",
+      "app_store_id": "6757801838",
+      "name": "RunCat Neo",
+      "publisher": "Takuto Nakamura",
+      "category": "Utilities",
+      "store_url": "https://apps.apple.com/kr/app/runcat-neo/id6757801838",
+      "selection_market": "kr",
+      "selection_rank": 9,
+      "country_ranks": {
+        "jp": {
+          "free": 24
+        },
+        "kr": {
+          "free": 9
+        },
+        "tw": {
+          "free": 39
+        }
+      },
+      "chart_url": "https://itunes.apple.com/kr/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=6757801838&country=kr",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 34,
+      "source_type": "windows",
+      "source_id": "9NZVDKPMR9RD",
+      "store_id": "9NZVDKPMR9RD",
+      "name": "Mozilla Firefox",
+      "publisher": "Mozilla",
+      "category": "Productivity",
+      "store_url": "https://www.microsoft.com/en-in/p/mozilla-firefox/9nzvdkpmr9rd",
+      "selection_market": "in",
+      "selection_rank": 9,
+      "country_ranks": {
+        "jp": {
+          "free": 23
+        },
+        "in": {
+          "free": 9
+        },
+        "sg": {
+          "free": 10
+        },
+        "tw": {
+          "free": 28
+        },
+        "hk": {
+          "free": 14
+        }
+      },
+      "chart_url": "https://www.microsoft.com/en-in/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NZVDKPMR9RD?market=IN&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 35,
+      "source_type": "macos",
+      "source_id": "1494451650",
+      "app_store_id": "1494451650",
+      "name": "VN: Video Editor",
+      "publisher": "Ubiquiti Labs, LLC",
+      "category": "Photo & Video",
+      "store_url": "https://apps.apple.com/in/app/vn-video-editor/id1494451650",
+      "selection_market": "in",
+      "selection_rank": 9,
+      "country_ranks": {
+        "in": {
+          "free": 9
+        }
+      },
+      "chart_url": "https://itunes.apple.com/in/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=1494451650&country=in",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 36,
+      "source_type": "windows",
+      "source_id": "9PF4KZ2VN4W9",
+      "store_id": "9PF4KZ2VN4W9",
+      "name": "TranslucentTB - Taskbar Customization Tool",
+      "publisher": "Charles Milette",
+      "category": "Personalization",
+      "store_url": "https://www.microsoft.com/zh-hk/p/translucenttb/9pf4kz2vn4w9",
+      "selection_market": "hk",
+      "selection_rank": 9,
+      "country_ranks": {
+        "in": {
+          "free": 20
+        },
+        "sg": {
+          "free": 39
+        },
+        "tw": {
+          "free": 33
+        },
+        "hk": {
+          "free": 9
+        }
+      },
+      "chart_url": "https://www.microsoft.com/zh-hk/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9PF4KZ2VN4W9?market=HK&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 37,
+      "source_type": "macos",
+      "source_id": "6753711999",
+      "app_store_id": "6753711999",
+      "name": "AI Chatbot – 日本語AIチャット&チャットボット",
+      "publisher": "Hira Amin",
+      "category": "Education",
+      "store_url": "https://apps.apple.com/jp/app/ai-chatbot-%E6%97%A5%E6%9C%AC%E8%AA%9Eai%E3%83%81%E3%83%A3%E3%83%83%E3%83%88-%E3%83%81%E3%83%A3%E3%83%83%E3%83%88%E3%83%9C%E3%83%83%E3%83%88/id6753711999",
+      "selection_market": "jp",
+      "selection_rank": 10,
+      "country_ranks": {
+        "jp": {
+          "free": 10
+        },
+        "kr": {
+          "free": 12
+        },
+        "in": {
+          "free": 40
+        },
+        "sg": {
+          "free": 11
+        },
+        "tw": {
+          "free": 10
+        },
+        "hk": {
+          "free": 30
+        }
+      },
+      "chart_url": "https://itunes.apple.com/jp/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=6753711999&country=jp",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 38,
+      "source_type": "windows",
+      "source_id": "9NZTWSQNTD0S",
+      "store_id": "9NZTWSQNTD0S",
+      "name": "Telegram Desktop",
+      "publisher": "Telegram Messenger LLP",
+      "category": "Social",
+      "store_url": "https://www.microsoft.com/en-in/p/telegram-desktop/9nztwsqntd0s",
+      "selection_market": "in",
+      "selection_rank": 10,
+      "country_ranks": {
+        "in": {
+          "free": 10
+        },
+        "sg": {
+          "free": 21
+        },
+        "tw": {
+          "free": 45
+        },
+        "hk": {
+          "free": 29
+        }
+      },
+      "chart_url": "https://www.microsoft.com/en-in/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NZTWSQNTD0S?market=IN&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 39,
+      "source_type": "windows",
+      "source_id": "9MTCFHS560NG",
+      "store_id": "9MTCFHS560NG",
+      "name": "Watt Toolkit",
+      "publisher": "软妹币玩家",
+      "category": "Utilities & tools",
+      "store_url": "https://www.microsoft.com/zh-hk/p/watt-toolkit/9mtcfhs560ng",
+      "selection_market": "hk",
+      "selection_rank": 10,
+      "country_ranks": {
+        "hk": {
+          "free": 10
+        }
+      },
+      "chart_url": "https://www.microsoft.com/zh-hk/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9MTCFHS560NG?market=HK&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 40,
+      "source_type": "windows",
+      "source_id": "9P8JQ0JJSTLL",
+      "store_id": "9P8JQ0JJSTLL",
+      "name": "Amazon Kindle: Reading App",
+      "publisher": "AMZN Kindle",
+      "category": "Books & reference",
+      "store_url": "https://www.microsoft.com/ja-jp/p/amazon-kindle-reading-app/9p8jq0jjstll",
+      "selection_market": "jp",
+      "selection_rank": 11,
+      "country_ranks": {
+        "jp": {
+          "free": 11
+        }
+      },
+      "chart_url": "https://www.microsoft.com/ja-jp/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9P8JQ0JJSTLL?market=JP&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 41,
+      "source_type": "macos",
+      "source_id": "1098211970",
+      "app_store_id": "1098211970",
+      "name": "Polaris Office - HWP & PDF",
+      "publisher": "Polaris Office Corp.",
+      "category": "Productivity",
+      "store_url": "https://apps.apple.com/kr/app/polaris-office-hwp-pdf/id1098211970",
+      "selection_market": "kr",
+      "selection_rank": 11,
+      "country_ranks": {
+        "kr": {
+          "free": 11
+        }
+      },
+      "chart_url": "https://itunes.apple.com/kr/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=1098211970&country=kr",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 42,
+      "source_type": "windows",
+      "source_id": "9NTXR16HNW1T",
+      "store_id": "9NTXR16HNW1T",
+      "name": "Power BI Desktop",
+      "publisher": "Microsoft Corporation",
+      "category": "Business",
+      "store_url": "https://www.microsoft.com/en-in/p/power-bi-desktop/9ntxr16hnw1t",
+      "selection_market": "in",
+      "selection_rank": 11,
+      "country_ranks": {
+        "jp": {
+          "free": 19
+        },
+        "in": {
+          "free": 11
+        },
+        "sg": {
+          "free": 13
+        },
+        "tw": {
+          "free": 16
+        }
+      },
+      "chart_url": "https://www.microsoft.com/en-in/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NTXR16HNW1T?market=IN&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 43,
+      "source_type": "macos",
+      "source_id": "1295203466",
+      "app_store_id": "1295203466",
+      "name": "Windows App",
+      "publisher": "Microsoft Corporation",
+      "category": "Business",
+      "store_url": "https://apps.apple.com/in/app/windows-app/id1295203466",
+      "selection_market": "in",
+      "selection_rank": 11,
+      "country_ranks": {
+        "jp": {
+          "free": 19
+        },
+        "kr": {
+          "free": 31
+        },
+        "in": {
+          "free": 11
+        },
+        "sg": {
+          "free": 14
+        },
+        "tw": {
+          "free": 18
+        },
+        "hk": {
+          "free": 21
+        }
+      },
+      "chart_url": "https://itunes.apple.com/in/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=1295203466&country=in",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 44,
+      "source_type": "macos",
+      "source_id": "6765464979",
+      "app_store_id": "6765464979",
+      "name": "Meto AI - Chat AI Assistant",
+      "publisher": "Muhammad Asim Sharif",
+      "category": "Utilities",
+      "store_url": "https://apps.apple.com/tw/app/meto-ai-chat-ai-assistant/id6765464979",
+      "selection_market": "tw",
+      "selection_rank": 11,
+      "country_ranks": {
+        "jp": {
+          "free": 73
+        },
+        "kr": {
+          "free": 34
+        },
+        "tw": {
+          "free": 11
+        },
+        "hk": {
+          "free": 27
+        }
+      },
+      "chart_url": "https://itunes.apple.com/tw/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=6765464979&country=tw",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 45,
+      "source_type": "windows",
+      "source_id": "9WZDNCRDK3WP",
+      "store_id": "9WZDNCRDK3WP",
+      "name": "Slack",
+      "publisher": "Slack Technologies Inc.",
+      "category": "Business",
+      "store_url": "https://www.microsoft.com/ja-jp/p/slack/9wzdncrdk3wp",
+      "selection_market": "jp",
+      "selection_rank": 12,
+      "country_ranks": {
+        "jp": {
+          "free": 12
+        },
+        "kr": {
+          "free": 28
+        }
+      },
+      "chart_url": "https://www.microsoft.com/ja-jp/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRDK3WP?market=JP&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 46,
+      "source_type": "macos",
+      "source_id": "803453959",
+      "app_store_id": "803453959",
+      "name": "Slack for Desktop",
+      "publisher": "Slack Technologies, Inc.",
+      "category": "Business",
+      "store_url": "https://apps.apple.com/jp/app/slack-for-desktop/id803453959",
+      "selection_market": "jp",
+      "selection_rank": 12,
+      "country_ranks": {
+        "jp": {
+          "free": 12
+        },
+        "kr": {
+          "free": 15
+        },
+        "in": {
+          "free": 23
+        },
+        "sg": {
+          "free": 39
+        },
+        "tw": {
+          "free": 23
+        },
+        "hk": {
+          "free": 74
+        }
+      },
+      "chart_url": "https://itunes.apple.com/jp/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=803453959&country=jp",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 47,
+      "source_type": "windows",
+      "source_id": "9NQ3HDB99VBF",
+      "store_id": "9NQ3HDB99VBF",
+      "name": "Samsung Update",
+      "publisher": "Samsung Electronics Co. Ltd.",
+      "category": "Utilities & tools",
+      "store_url": "https://www.microsoft.com/ko-kr/p/samsung-update/9nq3hdb99vbf",
+      "selection_market": "kr",
+      "selection_rank": 12,
+      "country_ranks": {
+        "kr": {
+          "free": 12
+        }
+      },
+      "chart_url": "https://www.microsoft.com/ko-kr/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9NQ3HDB99VBF?market=KR&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 48,
+      "source_type": "macos",
+      "source_id": "6769354677",
+      "app_store_id": "6769354677",
+      "name": "AI Coding Assistant : Code AI",
+      "publisher": "Poulami Das",
+      "category": "Productivity",
+      "store_url": "https://apps.apple.com/in/app/ai-coding-assistant-code-ai/id6769354677",
+      "selection_market": "in",
+      "selection_rank": 12,
+      "country_ranks": {
+        "in": {
+          "free": 12
+        }
+      },
+      "chart_url": "https://itunes.apple.com/in/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=6769354677&country=in",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 49,
+      "source_type": "macos",
+      "source_id": "6469021132",
+      "app_store_id": "6469021132",
+      "name": "PDFgear: PDF Editor & Reader",
+      "publisher": "PDF GEAR TECH PTE. LTD.",
+      "category": "Business",
+      "store_url": "https://apps.apple.com/sg/app/pdfgear-pdf-editor-reader/id6469021132",
+      "selection_market": "sg",
+      "selection_rank": 12,
+      "country_ranks": {
+        "jp": {
+          "free": 29
+        },
+        "kr": {
+          "free": 33
+        },
+        "in": {
+          "free": 20
+        },
+        "sg": {
+          "free": 12
+        },
+        "tw": {
+          "free": 56
+        },
+        "hk": {
+          "free": 29
+        }
+      },
+      "chart_url": "https://itunes.apple.com/sg/rss/topfreemacapps/limit=100/json",
+      "platform_evidence": "mac-software",
+      "platform_evidence_url": "https://itunes.apple.com/lookup?id=6469021132&country=sg",
+      "supported_os": [
+        "macOS"
+      ],
+      "source_party": "Apple",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    },
+    {
+      "position": 50,
+      "source_type": "windows",
+      "source_id": "9P3CP9G025RM",
+      "store_id": "9P3CP9G025RM",
+      "name": "PDF X: PDF Editor & PDF Reader",
+      "publisher": "NG PDF Lab",
+      "category": "Business",
+      "store_url": "https://www.microsoft.com/zh-tw/p/pdf-x-pdf閱讀器與pdf編輯器/9p3cp9g025rm",
+      "selection_market": "tw",
+      "selection_rank": 12,
+      "country_ranks": {
+        "jp": {
+          "free": 31
+        },
+        "kr": {
+          "free": 21
+        },
+        "in": {
+          "free": 30
+        },
+        "sg": {
+          "free": 16
+        },
+        "tw": {
+          "free": 12
+        },
+        "hk": {
+          "free": 20
+        }
+      },
+      "chart_url": "https://www.microsoft.com/zh-tw/store/top-free/apps/pc",
+      "platform_evidence": "Windows.Desktop",
+      "platform_evidence_url": "https://displaycatalog.mp.microsoft.com/v7.0/products/9P3CP9G025RM?market=TW&languages=en-US",
+      "supported_os": [
+        "Windows"
+      ],
+      "source_party": "Microsoft",
+      "source_as_of_utc": "2026-12-15T20:11:44Z"
+    }
+  ]
+}

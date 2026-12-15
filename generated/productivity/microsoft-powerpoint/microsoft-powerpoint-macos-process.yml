@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Microsoft PowerPoint; corrobo
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://learn.microsoft.com/en-us/answers/questions/5211120/microsoft-powerpoint-quit-unexpectedly-error-messa
 falsepositives:

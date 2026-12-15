@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Windows anti-spyware and immunization application with edition-dependent antivirus and live protection.
 vendor: Safer-Networking Ltd.
 website: https://www.safer-networking.org/products/spybot-free-edition/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:25:09Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:04:59Z'
 supported_os:
 - name: Windows
   scope: Spybot 2.9 Free and paid +Antivirus editions; no supported Mac or Linux app verified.
@@ -46,7 +46,6 @@ recent_research:
 ## CPE and vulnerability identity
 
 NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Spybot%20Search%20Destroy). Historical Spybot identifiers are not assumed to map all Free, Professional and +Antivirus features in current 2.9 builds.
-
 
 ## Application brief
 

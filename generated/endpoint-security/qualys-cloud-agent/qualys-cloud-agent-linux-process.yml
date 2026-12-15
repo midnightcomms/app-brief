@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Qualys Cloud Agent; corrobora
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://www.qualys.com/docs/qualys-cloud-agent-linux-install-guide.pdf#page=19
 falsepositives:

@@ -4,7 +4,7 @@ description: 'Finds macOS processes associated with Adobe Lightroom: Photo Edito
   corroborate with package and path evidence.'
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://community.adobe.com/questions-680/adobe-lightroom-quit-unexpectedly-error-code-922688
 falsepositives:

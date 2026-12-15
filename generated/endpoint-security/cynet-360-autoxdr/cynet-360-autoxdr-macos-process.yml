@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Cynet 360 AutoXDR; corroborat
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://community.fortinet.com/fortidlp-66/technical-tip-common-security-and-it-tool-exclusions-200902
 falsepositives:

@@ -6,8 +6,8 @@ summary: AhnLab endpoint detection and response agent with Windows package evide
   support.
 vendor: AhnLab
 website: https://www.ahnlab.com/en/product/edr
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:11:23Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:04:59Z'
 supported_os:
 - name: Windows
   scope: AhnLab EDR Windows client; first-party install guide names ecs.exe.
@@ -65,7 +65,6 @@ cve_snapshot:
 
 NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=AhnLab%20EDR%20Agent). No exact current AhnLab EDR Agent CPE was established; V3 and EPP management records are different products.
 
-
 ## Application brief
 
 AhnLab EDR correlates process, file, network, and registry events for investigation and response. The [current product page](https://www.ahnlab.com/en/product/edr) states Windows and Mac PC, Windows and Linux server support; it also says EDR can run on-prem or SaaS. OS agent packages and feature sets must be confirmed independently.
@@ -103,7 +102,6 @@ Do not equate AhnLab EPP Management Agent or V3 anti-malware with an EDR license
 ## CVEs published in the past six months
 
 **NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T16:11:23Z. This is not a claim of zero vulnerabilities.
-
 
 ## Threat intelligence and security research
 

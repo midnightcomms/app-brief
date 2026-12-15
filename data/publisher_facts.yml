@@ -4109,3 +4109,32 @@ Morphisec:
   fact_scope: organization
   entity: Morphisec Information Security 2014 Ltd., incorporated in Israel; current global headquarters is in New York
   reviewed_utc: '2026-12-10T16:26:42Z'
+
+Kakao Corp.:
+  year: 2006
+  country: South Korea
+  source: https://www.kakaocorp.com/upload_resources/ir/event/ir_event_20160217065957.pdf
+  source_party: first-party
+  country_source: https://t1.kakaocdn.net/kakaocorp/admin/ir/business-report/6128.pdf
+  country_source_party: first-party
+  fact_scope: organization
+  entity: IWILAB, Kakao Corp. predecessor; KakaoTalk launched in 2010
+  reviewed_utc: '2026-12-15T20:04:31Z'
+
+LINE Corporation:
+  year: 2000
+  country: Japan
+  source: https://www.lycorp.co.jp/en/company/history/line/
+  source_party: first-party
+  fact_scope: organization
+  entity: Hangame Japan Corporation, predecessor of LINE Corporation; LINE brand launched in 2011
+  reviewed_utc: '2026-12-15T20:04:31Z'
+
+Beyond Dimension:
+  year: null
+  country: China
+  source: https://github.com/BeyondDimension
+  source_party: first-party
+  fact_scope: organization
+  entity: 长沙次元超越科技有限公司 (Beyond Dimension project maintainer)
+  reviewed_utc: '2026-12-15T20:06:00Z'

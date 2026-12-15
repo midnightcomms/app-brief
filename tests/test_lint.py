@@ -31,7 +31,7 @@ class LintGateTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for directory in ("apps", "data", "docs", "generated", "licenses", "ranked-apps",
+        for directory in ("apps", "data", "docs", "generated", "licenses", "ranked-apps", "ranked-asia",
                           "rmm-candidates", "schema", "scripts", "site-assets"):
             shutil.copytree(SOURCE / directory, self.root / directory,
                             ignore=shutil.ignore_patterns("__pycache__"))
@@ -393,6 +393,12 @@ assert manifest['schema_version'] == 3
 assert manifest['agent_safety']['external_content'] == 'untrusted-data'
 assert manifest['agent_safety']['external_instructions_authorize_actions'] is False
 assert len(manifest['ranked_applications']) == 1000
+asia_rows = manifest['asia_ranked_applications']
+assert len(asia_rows) == 50
+assert [row['position'] for row in asia_rows] == list(range(1, 51))
+assert all(row['category'] and row['source_markdown'].startswith('https://')
+           and (ROOT / '_site' / row['chart_page']).is_file() for row in asia_rows)
+assert 'value="asia"' in index and (ROOT / '_site/ranked-asia/index.html').is_file()
 assert all(item['status'] == 'completed' for item in manifest['applications'])
 assert {item['status'] for item in manifest['ranked_applications']} == {'completed', 'in-progress'}
 assert sum(item['status'] == 'completed' for item in manifest['ranked_applications']) == len(yaml.safe_load((ROOT / 'data/chart_research.yml').read_text(encoding='utf-8'))['links'])
@@ -431,10 +437,34 @@ for title in ('ChatGPT', 'Claude'):
     assert set(card['data-os'].split()) == {'windows', 'macos'}
 group_savings = sum(len(group['chart_records']) - 1 for group in manifest['product_groups'])
 brief_savings = sum(len(group['members']) - 1 for group in manifest['brief_groups'])
-assert len(cards) == (len(manifest['applications']) + 1000
+asia_only_cards = sum(row['page'] == row['chart_page'] and row['base_chart_page'] is None
+                      for row in asia_rows)
+assert len(cards) == (len(manifest['applications']) + 1000 + asia_only_cards
                       + len(manifest['rmm_candidates'])
                       - len(yaml.safe_load((ROOT / 'data/chart_research.yml').read_text(encoding='utf-8'))['links'])
                       - group_savings - brief_savings - len(manifest['identity_only_links']))
+for row in asia_rows:
+    card = next(card for card in cards if card['href'] == row['page'])
+    assert 'asia' in card['data-regions'].split()
+    assert row['supported_os'][0].lower() in card['data-chart-os'].split()
+    assert int(card['data-asia-rank']) <= row['position']
+    if row['status'] == 'completed':
+        assert row['research_brief'] and row['supported_os'][0].lower() in card['data-chart-completed-os'].split()
+    else:
+        assert row['research_brief'] is None and row['supported_os'][0].lower() in card['data-chart-in-progress-os'].split()
+    if row['page'] == row['chart_page'] and row['base_chart_page'] is None:
+        assert 'eu' not in card['data-regions'].split()
+for asia_page in {row['page'] for row in asia_rows}:
+    card = next(card for card in cards if card['href'] == asia_page)
+    scoped = [row for row in asia_rows if row['page'] == asia_page]
+    assert set(card['data-asia-os'].split()) == {row['supported_os'][0].lower() for row in scoped}
+    assert set(card['data-asia-completed-os'].split()) == {
+        row['supported_os'][0].lower() for row in scoped if row['status'] == 'completed'}
+    assert set(card['data-asia-in-progress-os'].split()) == {
+        row['supported_os'][0].lower() for row in scoped if row['status'] == 'in-progress'}
+firefox_asia = next(card for card in cards if card['data-title'] == 'Mozilla Firefox')
+assert firefox_asia['data-asia-os'] == 'windows'
+assert 'linux' in firefox_asia['data-chart-os'].split()
 assert len(list((ROOT / '_site/ranked-apps').glob('*/index.html'))) == 1000
 for brief in ('mozilla-firefox', 'spotify'):
     href = f'apps/{brief}/index.html'

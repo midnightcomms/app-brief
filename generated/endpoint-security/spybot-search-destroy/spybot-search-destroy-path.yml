@@ -4,7 +4,7 @@ description: Finds Spybot Search & Destroy process images in documented installa
   paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://forums.spybot.info/threads/spybot-2-9-85-5-all-0-entries-are-immunized-firefox-immunization-problem.78304/
 - https://www.advanceduninstaller.com/Spybot---Search-Destroy-acdca719ddb2fcc4b2b405fbaec136b2-application.htm

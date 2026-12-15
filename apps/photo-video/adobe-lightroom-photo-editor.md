@@ -5,8 +5,8 @@ category: photo-video
 summary: Cloud-connected photo and video editor with nondestructive adjustments, AI tools, asset storage, and cross-device synchronization.
 vendor: Adobe
 website: https://www.adobe.com/products/photoshop-lightroom.html
-updated: '2026-12-07'
-updated_utc: '2026-12-07T03:02:20Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: macOS
   scope: Mac App Store application 1451544217 requires macOS 14 or later; the reviewed executable observation is an older version of this exact Store item.
@@ -98,7 +98,21 @@ For application presence, correlate `Adobe Lightroom` with `com.adobe.mas.lightr
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T23:04:51Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 11.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+
+| CVE | Published UTC | What it was | CVSS score |
+| --- | --- | --- | --- |
+| [CVE-2026-48447](https://nvd.nist.gov/vuln/detail/CVE-2026-48447) | 2026-08-11 | Lightroom Classic is affected by an Incorrect Authorization vulnerability that could result in arbitrary code execution in the context of the current user. An attacker could exploit this vulnerability to execute arbitrary code. Exploit depends on conditions beyond the attacker's control. Exploitation of this issue requires user interaction in that a… | 7.7 (v3.1, HIGH) |
+| [CVE-2026-48441](https://nvd.nist.gov/vuln/detail/CVE-2026-48441) | 2026-08-11 | Lightroom Classic is affected by an Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability that could lead to arbitrary file system read. An attacker could exploit this vulnerability to access sensitive files and directories outside the intended access scope. Exploitation of this issue requires user interaction in… | 8.6 (v3.1, HIGH) |
+| [CVE-2026-48410](https://nvd.nist.gov/vuln/detail/CVE-2026-48410) | 2026-08-11 | Lightroom Classic is affected by an out-of-bounds write vulnerability that could result in arbitrary code execution in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a malicious file. | 7.8 (v3.1, HIGH) |
+| [CVE-2026-48409](https://nvd.nist.gov/vuln/detail/CVE-2026-48409) | 2026-08-11 | Lightroom Classic is affected by an out-of-bounds write vulnerability that could result in arbitrary code execution in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a malicious file. | 7.8 (v3.1, HIGH) |
+| [CVE-2026-48408](https://nvd.nist.gov/vuln/detail/CVE-2026-48408) | 2026-08-11 | Lightroom Classic is affected by an out-of-bounds write vulnerability that could result in arbitrary code execution in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a malicious file. | 7.8 (v3.1, HIGH) |
+| [CVE-2026-48407](https://nvd.nist.gov/vuln/detail/CVE-2026-48407) | 2026-08-11 | Lightroom Classic is affected by an out-of-bounds write vulnerability that could result in arbitrary code execution in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a malicious file. | 7.8 (v3.1, HIGH) |
+| [CVE-2026-48406](https://nvd.nist.gov/vuln/detail/CVE-2026-48406) | 2026-08-11 | Lightroom Classic is affected by an out-of-bounds write vulnerability that could result in arbitrary code execution in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a malicious file. | 7.8 (v3.1, HIGH) |
+| [CVE-2026-48405](https://nvd.nist.gov/vuln/detail/CVE-2026-48405) | 2026-08-11 | Lightroom Classic is affected by an out-of-bounds write vulnerability that could result in arbitrary code execution in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a malicious file. | 7.8 (v3.1, HIGH) |
+| [CVE-2026-48404](https://nvd.nist.gov/vuln/detail/CVE-2026-48404) | 2026-08-11 | Lightroom Classic is affected by an out-of-bounds write vulnerability that could result in arbitrary code execution in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a malicious file. | 7.8 (v3.1, HIGH) |
+| [CVE-2026-48397](https://nvd.nist.gov/vuln/detail/CVE-2026-48397) | 2026-08-11 | Lightroom Classic is affected by a Deserialization of Untrusted Data vulnerability that could result in arbitrary code execution in the context of the current user. An attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue requires user interaction in that a victim must open a malicious file. Scope is changed. | 8.6 (v3.1, HIGH) |
+| [CVE-2026-47940](https://nvd.nist.gov/vuln/detail/CVE-2026-47940) | 2026-08-11 | Lightroom Classic is affected by an Integer Overflow or Wraparound vulnerability that could result in arbitrary code execution in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a malicious file. | 7.8 (v3.1, HIGH) |
 
 ## Threat intelligence and security research
 

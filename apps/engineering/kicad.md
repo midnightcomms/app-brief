@@ -6,8 +6,8 @@ summary: Electronic design automation suite for schematics, printed circuit boar
   and fabrication outputs.
 vendor: The KiCad Developers
 website: https://www.kicad.org/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:22:09Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: Official desktop release; Windows paths require separate validation.
@@ -119,12 +119,13 @@ Two November 2026 CVEs concern crafted project archives and plugin packages, so 
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 2.** These CVEs were published from 2026-06-05 through 2026-12-05 UTC and mention this product explicitly; checked 2026-12-05T22:59:43Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 3.** These CVEs were published from 2026-06-15 through 2026-12-15 UTC and mention this product explicitly; checked 2026-12-15T20:18:06Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
 | [CVE-2026-126972](https://nvd.nist.gov/vuln/detail/CVE-2026-126972) | 2026-11-18 | KiCad plugin package path traversal can execute code after user interaction with a malicious package. | 7.8 (v3.0, HIGH) |
 | [CVE-2026-126971](https://nvd.nist.gov/vuln/detail/CVE-2026-126971) | 2026-11-18 | KiCad project archive path traversal can execute code when a user opens a crafted archive. | 7.8 (v3.0, HIGH) |
+| [CVE-2026-126970](https://nvd.nist.gov/vuln/detail/CVE-2026-126970) | 2026-11-18 | A crafted Altium SCHLIB file can trigger an out-of-bounds write and code execution when opened in KiCad. | 7.8 (v3.0, HIGH) |
 
 ## Threat intelligence and security research
 

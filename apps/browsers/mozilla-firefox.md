@@ -8,8 +8,8 @@ vendor: Mozilla
 website: https://www.firefox.com/
 first_party_domains:
 - mozilla.org
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:09:48Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 chart_aliases:
 - source_type: linux
   source_id: org.mozilla.firefox
@@ -127,10 +127,17 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 355.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 362.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
+| [CVE-2026-147138](https://nvd.nist.gov/vuln/detail/CVE-2026-147138) | 2026-12-08 | Denial-of-service in the Networking: HTTP component. This vulnerability was fixed in Firefox 162 and Thunderbird 162. | 6.5 (v3.1, MEDIUM) |
+| [CVE-2026-147127](https://nvd.nist.gov/vuln/detail/CVE-2026-147127) | 2026-12-08 | Race condition in the Networking: Cache component. This vulnerability was fixed in Firefox 162 and Thunderbird 162. | 4.2 (v3.1, MEDIUM) |
+| [CVE-2026-147126](https://nvd.nist.gov/vuln/detail/CVE-2026-147126) | 2026-12-08 | Race condition in the Networking: Cache component. This vulnerability was fixed in Firefox 162 and Thunderbird 162. | 4.2 (v3.1, MEDIUM) |
+| [CVE-2026-147106](https://nvd.nist.gov/vuln/detail/CVE-2026-147106) | 2026-12-08 | Information disclosure in the Crash Reporting component. This vulnerability was fixed in Firefox 162 and Thunderbird 162. | 6.5 (v3.1, MEDIUM) |
+| [CVE-2026-147104](https://nvd.nist.gov/vuln/detail/CVE-2026-147104) | 2026-12-08 | Information disclosure in the Layout: Form Controls component. This vulnerability was fixed in Firefox 162 and Thunderbird 162. | 6.5 (v3.1, MEDIUM) |
+| [CVE-2026-147102](https://nvd.nist.gov/vuln/detail/CVE-2026-147102) | 2026-12-08 | Information disclosure in the Crash Reporting component. This vulnerability was fixed in Firefox 162 and Thunderbird 162. | 6.5 (v3.1, MEDIUM) |
+| [CVE-2026-147095](https://nvd.nist.gov/vuln/detail/CVE-2026-147095) | 2026-12-08 | Privilege escalation due to use-after-free in the Machine Learning: On Device component. This vulnerability was fixed in Firefox 162 and Thunderbird 162. | 8.8 (v3.1, HIGH) |
 | [CVE-2026-106016](https://nvd.nist.gov/vuln/detail/CVE-2026-106016) | 2026-10-06 | Mitigation bypass in the File Handling component. This vulnerability was fixed in Firefox 157.0.1 and Thunderbird 158. | 9.8 (v3.1, CRITICAL) |
 | [CVE-2026-96869](https://nvd.nist.gov/vuln/detail/CVE-2026-96869) | 2026-09-29 | Information disclosure in the Networking component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, and Firefox ESR 140.17. | 4.3 (v3.1, MEDIUM) |
 | [CVE-2026-100832](https://nvd.nist.gov/vuln/detail/CVE-2026-100832) | 2026-09-29 | Use-after-free in the Graphics: Canvas2D component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird 140.17, Thunderbird 153.4, Firefox ESR 115.42, and Firefox ESR 140.17. | 8.8 (v3.1, HIGH) |

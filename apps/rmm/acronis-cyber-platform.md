@@ -5,8 +5,8 @@ category: rmm
 summary: Cloud cyber protection and endpoint management platform with Acronis Windows agents.
 vendor: Acronis
 website: https://www.acronis.com/en-us/products/cloud/cyber-protect/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:17:58Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
   - name: Windows
     scope: "Cyber Protection agent for supported Windows client and Server releases; Windows on ARM has a separate agent with feature limits."
@@ -165,7 +165,7 @@ The generated process and path searches are inventory leads. Confirm the license
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

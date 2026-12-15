@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Windows consumer anti-malware suite with a kernel service, resident monitoring and interactive remediation.
 vendor: EnigmaSoft Limited
 website: https://www.enigmasoftware.com/products/spyhunter/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:25:01Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:04:59Z'
 supported_os:
 - name: Windows
   scope: SpyHunter 5 desktop edition; the separately named SpyHunter for Mac is outside this package.
@@ -50,7 +50,6 @@ recent_research:
 ## CPE and vulnerability identity
 
 NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=SpyHunter%205). An exact NVD CPE for the current SpyHunter 5 branch was not confirmed; older SpyHunter 4 records must not be applied.
-
 
 ## Application brief
 

@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with SUPE
   review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://www2.superantispyware.com/faq/i-receive-the-error-message-there-was-an-error-trying-to-retrieve-definitions
 falsepositives:

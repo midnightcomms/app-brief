@@ -3682,3 +3682,15 @@ products:
       subject or leaf fingerprint. Legal entity Morphisec Information Security 2014 Ltd. is not promoted to a signing
       claim.
     reviewed_utc: '2026-12-10T16:26:42Z'
+  kakaotalk:
+    status: not-established
+    scope: The Mac App Store seller is Kakao Corp., but the sampled App Item ID 869223134 crash report does not establish a current signing subject, Team ID, fingerprint, or chain.
+    reviewed_utc: '2026-12-15T20:04:31Z'
+  line:
+    status: not-established
+    scope: The Mac App Store seller is LINE Corporation; historical process and receipt observations do not establish the current executable signer or leaf certificate.
+    reviewed_utc: '2026-12-15T20:04:31Z'
+  watt-toolkit:
+    status: not-established
+    scope: Store package publisher identity CN=A90E406B-B2D3-4A23-B061-0FA1D65C4F66 is reported by a third-party catalog, but the installed Steam++.exe leaf signing certificate and current signer name have not been verified.
+    reviewed_utc: '2026-12-15T20:06:00Z'

@@ -4,7 +4,7 @@ description: Finds Linux processes associated with AnyDesk; corroborate with pac
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://github.com/flathub/com.anydesk.Anydesk/blob/5a33f9af9dc39142c1975d54b258dd77f31b0b05/com.anydesk.Anydesk.json
 falsepositives:

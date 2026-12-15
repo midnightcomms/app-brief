@@ -3,7 +3,7 @@ id: b1b71055-9b74-5423-b696-f6d6bd7cd7d9
 description: Finds SimpleHelp process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://guides.simple-help.com/kb---removing-the-remote-access-service
 - https://www.processchecker.com/file/SimpleService.exe.html

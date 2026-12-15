@@ -6,8 +6,8 @@ summary: HP Windows endpoint isolation suite component, Sure Click, with optiona
   modules.
 vendor: HP Inc.
 website: https://www.hpwolf.com/en/solutions/sure-click/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:11:23Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:04:59Z'
 supported_os:
 - name: Windows
   scope: HP Sure Click/HP Wolf Security for Business on supported Windows endpoints.
@@ -81,7 +81,6 @@ first_party_domains:
 
 NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=HP%20Wolf%20Security%20/%20Sure%20Click). No exact HP Wolf umbrella CPE was verified; the listed CVE is a vendor-confirmed Sure Click component issue.
 
-
 ## Application brief
 
 HP Wolf Security is an umbrella for hardware and software controls. This card scopes the installed **Sure Click** Windows isolation client, which opens untrusted documents and web sessions in micro-VMs; Sure Sense and controller-only deployments are distinct capabilities. Detection of the Sure Click service cannot establish every Wolf module.
@@ -123,7 +122,6 @@ The October 2026 [HP Sure Click kernel buffer overflow advisory](https://nvd.nis
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
 | [CVE-2026-106177](https://nvd.nist.gov/vuln/detail/CVE-2026-106177) | 2026-10-08 | Kernel buffer overflow in Sure Click before 4.4.33 may permit local privilege escalation or arbitrary code execution. [Vendor confirmation](https://support.hp.com/us-en/document/ish_15759419-15759442-16/hpsbhf04157) | 6.4 (v3.1, MEDIUM) |
-
 
 ## Threat intelligence and security research
 

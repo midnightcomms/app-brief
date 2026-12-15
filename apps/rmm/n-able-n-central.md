@@ -5,8 +5,8 @@ category: rmm
 summary: MSP RMM with classic and modern agents, monitoring, patching, and remote tasks.
 vendor: N-able
 website: https://www.n-able.com/products/n-central
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:15:27Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: Installed endpoint agent; feature support varies by edition and release.
@@ -117,7 +117,7 @@ The generated KQL, Sigma, and LogScale files are application-presence leads. Com
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 3.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 3.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

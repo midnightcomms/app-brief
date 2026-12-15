@@ -20,6 +20,8 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 
 from ranked_catalog import COUNTRIES, IDENTITY_KEYS, LOCALES, STORE_ID, chart_url, load_exclusions, write_markdown
+from asia_catalog import (ASIA_COUNTRIES, ASIA_LOCALES, chart_url as asia_chart_url,
+                          write_markdown as write_asia_markdown)
 from safe_fetch import fetch_bytes, fetch_curl_bytes, require_source_url
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,10 +72,12 @@ def get_pc(url: str, expected_host: str) -> dict:
     raise AssertionError("unreachable")
 
 
-def pc_page(job: tuple[str, int]) -> tuple[str, int, list[dict]]:
+def pc_page(job: tuple[str, int], locales: dict[str, str] = LOCALES) -> tuple[str, int, list[dict]]:
     country, offset = job
-    data = get_pc(chart_url(country, offset + 1), "www.microsoft.com")
-    expected = {"locale": LOCALES[country], "listName": "top-free",
+    locale = locales[country]
+    url = f"https://www.microsoft.com/{locale}/store/top-free/apps/pc"
+    data = get_pc(url + (f"?skipitems={offset}" if offset else ""), "www.microsoft.com")
+    expected = {"locale": locale, "listName": "top-free",
                 "deviceType": "pc", "department": "apps"}
     if (data.get("baseParams") != expected or data.get("offset") != offset
             or data.get("productType") != "apps" or data.get("totalProducts", 0) < 1000
@@ -84,7 +88,7 @@ def pc_page(job: tuple[str, int]) -> tuple[str, int, list[dict]]:
         product_id = str(card.get("productId", "")).upper()
         listing = str(card.get("pdpUri", ""))
         if (not STORE_ID.fullmatch(product_id) or not card.get("title")
-                or not listing.startswith(f"https://www.microsoft.com/{LOCALES[country]}/p/")
+                or not listing.startswith(f"https://www.microsoft.com/{locale}/p/")
                 or listing.lower().split("?", 1)[0].split("/")[-1] != product_id.lower()):
             raise ValueError(f"{country} PC chart at {offset}: invalid product identity")
         rows.append({"store_id": product_id, "name": card["title"],
@@ -339,6 +343,148 @@ def desktop_snapshot(as_of: str, windows: dict, macos: dict, linux: dict) -> dic
             "applications": selected}
 
 
+def asia_snapshot(as_of: str) -> dict:
+    """Select 50 distinct, product-verified desktop listings from Asian charts.
+
+    This cohort is separate from the original 1,000-card US/UK/EU selection.
+    A chart rank is kept in its source market and is not averaged or used as a
+    regional market-share estimate.
+    """
+    markets = tuple(ASIA_COUNTRIES)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        pc_futures = {pool.submit(pc_page, (country, 0), ASIA_LOCALES): country
+                      for country in markets}
+        mac_futures = {pool.submit(mac_page, country): country for country in markets}
+        pc_pages = {country: future.result()[2] for future, country in pc_futures.items()}
+        mac_pages = {country: future.result()[1] for future, country in mac_futures.items()}
+    pages = {"windows": pc_pages, "macos": mac_pages}
+    by_id = {}
+    for kind, feeds in pages.items():
+        identity_key = "store_id" if kind == "windows" else "app_store_id"
+        for country, rows in feeds.items():
+            for row in rows:
+                key = kind, str(row[identity_key])
+                record = by_id.setdefault(key, {"name": row["name"],
+                                               "store_url": row["store_url"],
+                                               "country_ranks": {}})
+                record["country_ranks"][country] = {"free": row["rank"]}
+                if kind == "macos":
+                    record.setdefault("publisher", row["publisher"])
+                    record.setdefault("category", row["category"])
+    ordered = []
+    seen_ids = set()
+    for rank in range(1, 101):
+        for country in markets:
+            for kind in ("windows", "macos"):
+                rows = pages[kind][country]
+                if rank > len(rows):
+                    continue
+                row = rows[rank - 1]
+                product_id = str(row["store_id" if kind == "windows" else "app_store_id"])
+                key = kind, product_id
+                if key in seen_ids:
+                    continue
+                seen_ids.add(key)
+                ordered.append((kind, product_id, country, rank, row))
+    exclusions = load_exclusions()
+    selected = []
+    names = set()
+    for start in range(0, len(ordered), 50):
+        cohort = ordered[start:start + 50]
+        grouped = {}
+        for kind, product_id, country, _, _ in cohort:
+            if (kind, product_id) not in exclusions:
+                grouped.setdefault((kind, country), []).append(product_id)
+        jobs = [(kind, country, ids[index:index + 20])
+                for (kind, country), ids in grouped.items()
+                for index in range(0, len(ids), 20)]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+            futures = {pool.submit(catalog_batch if kind == "windows" else mac_lookup,
+                                   (country, ids)): (kind, country)
+                       for kind, country, ids in jobs}
+            verified = {}
+            for future, (kind, _) in futures.items():
+                verified.update({(kind, product_id): product
+                                 for product_id, product in future.result().items()})
+        for kind, product_id, country, rank, chart_item in cohort:
+            product = verified.get((kind, product_id))
+            if not product:
+                continue
+            if kind == "windows":
+                if not is_windows_desktop(product):
+                    continue
+                properties = product.get("Properties", {})
+                localized = (product.get("LocalizedProperties") or [{}])[0]
+                name = localized.get("ProductTitle")
+                publisher = localized.get("PublisherName")
+                category = properties.get("Category")
+            else:
+                if product.get("kind") != "mac-software":
+                    continue
+                name = chart_item["name"]
+                publisher = chart_item["publisher"]
+                category = chart_item["category"]
+            if not all(isinstance(value, str) and value.strip()
+                       for value in (name, publisher, category)):
+                continue
+            if name.casefold().strip() in names:
+                continue
+            names.add(name.casefold().strip())
+            record = by_id[(kind, product_id)]
+            selected.append({"position": len(selected) + 1,
+                             "source_type": kind, "source_id": product_id,
+                             "store_id" if kind == "windows" else "app_store_id": product_id,
+                             "name": name, "publisher": publisher,
+                             "category": category, "store_url": chart_item["store_url"],
+                             "selection_market": country, "selection_rank": rank,
+                             "country_ranks": record["country_ranks"],
+                             "chart_url": asia_chart_url(kind, country, rank),
+                             "platform_evidence": ("Windows.Desktop" if kind == "windows"
+                                                   else "mac-software"),
+                             "platform_evidence_url": (
+                                 f"{CATALOG_URL}/{product_id}?market={country.upper()}&languages=en-US"
+                                 if kind == "windows" else
+                                 f"https://itunes.apple.com/lookup?id={product_id}&country={country}"),
+                             "supported_os": ["Windows" if kind == "windows" else "macOS"],
+                             "source_party": "Microsoft" if kind == "windows" else "Apple",
+                             "source_as_of_utc": as_of})
+            if len(selected) == 50:
+                break
+        if len(selected) == 50:
+            break
+    if len(selected) != 50:
+        raise ValueError(f"only {len(selected)} distinct verified Asia desktop apps")
+
+    def verify_exact(record: dict) -> None:
+        url = record["platform_evidence_url"]
+        product_id = record["source_id"]
+        if record["source_type"] == "windows":
+            product = get_pc(url, "displaycatalog.mp.microsoft.com").get("Product")
+            if (not product or str(product.get("ProductId", "")).upper() != product_id
+                    or not is_windows_desktop(product)):
+                raise ValueError(f"Asia Windows product evidence changed: {product_id}")
+        else:
+            results = json.loads(get(url, "itunes.apple.com")).get("results", [])
+            if len([item for item in results if str(item.get("trackId")) == product_id
+                    and item.get("kind") == "mac-software"]) != 1:
+                raise ValueError(f"Asia Mac product evidence changed: {product_id}")
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(verify_exact, selected))
+    print("Verified 50 Asian chart desktop identities from 12 official feeds", flush=True)
+    return {"as_of_utc": as_of, "source": "Asia desktop application charts",
+            "region": "Asia",
+            "scope": "Official top-free Windows PC and Mac app charts in Japan, South Korea, India, Singapore, Taiwan, and Hong Kong; chart positions are per market and are not installation or market-share estimates.",
+            "selection": "First 50 distinct product titles in chart-rank, market, then Windows/Mac order; exact product IDs must pass Windows.Desktop or mac-software lookup; excluded products are skipped.",
+            "markets": {country: {"name": ASIA_COUNTRIES[country],
+                                  "windows_chart_url": asia_chart_url("windows", country, 1),
+                                  "macos_chart_url": asia_chart_url("macos", country, 1),
+                                  "windows_count": len(pc_pages[country]),
+                                  "macos_count": len(mac_pages[country])}
+                        for country in markets},
+            "applications": selected}
+
+
 def workplace_snapshot(as_of: str) -> dict:
     source = json.loads(get(TORII_URL, "www.toriihq.com"))
     rows = source["rows"]
@@ -368,7 +514,7 @@ def web_snapshot(as_of: str) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--kind", choices=("all", "desktop", "workplace", "web"), default="all")
+    parser.add_argument("--kind", choices=("all", "desktop", "asia", "workplace", "web"), default="all")
     parser.add_argument("--from-snapshots", action="store_true",
                         help="reselect desktop cards from existing verified platform snapshots without network access")
     args = parser.parse_args()
@@ -392,6 +538,12 @@ def main() -> None:
             (OUT / f"{kind}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             print(f"Wrote {kind} ranking snapshot", flush=True)
         write_markdown(desktop)
+    if args.kind in ("all", "asia"):
+        asia = asia_snapshot(as_of)
+        (OUT / "asia.json").write_text(json.dumps(asia, ensure_ascii=False, indent=2) + "\n",
+                                       encoding="utf-8")
+        write_asia_markdown(asia)
+        print("Wrote Asia ranking snapshot", flush=True)
     for kind, fn in (("workplace", workplace_snapshot), ("web", web_snapshot)):
         if args.kind in ("all", kind):
             payload = fn(as_of)

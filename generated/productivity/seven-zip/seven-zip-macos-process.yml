@@ -4,7 +4,7 @@ description: Finds macOS processes associated with 7-Zip; corroborate with packa
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-15'
 references:
 - https://github.com/Homebrew/homebrew-core/blob/main/Formula/s/sevenzip.rb
 falsepositives:

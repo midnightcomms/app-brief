@@ -5,8 +5,8 @@ category: endpoint-security
 summary: HarfangLab Hurukai endpoint detection and response agent with Windows, macOS, and Linux support.
 vendor: HarfangLab
 website: https://harfanglab.io/edr/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:14:14Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:04:59Z'
 supported_os:
 - name: Windows
   scope: Hurukai EDR agent for Windows.
@@ -68,7 +68,6 @@ cve_snapshot:
 
 NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=HarfangLab%20EDR%20%28Hurukai%29). No exact current Hurukai EDR CPE was established.
 
-
 ## Application brief
 
 HarfangLab EDR collects endpoint events for detection, hunting, and incident response. The [publisher platform page](https://harfanglab.io/edr/) lists Windows, Linux, and macOS. An [ANSSI certification report](https://messervices.cyber.gouv.fr/visas/ANSSI-CSPN-2024-07-rapport.pdf#page=9) independently examined a Windows Hurukai 3.0.4 agent; this is product validation, not proof of current build coverage on every OS.
@@ -106,7 +105,6 @@ The ANSSI result is scoped to Windows Hurukai 3.0.4; the current 5.x inventory e
 ## CVEs published in the past six months
 
 **NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T16:11:23Z. This is not a claim of zero vulnerabilities.
-
 
 ## Threat intelligence and security research
 

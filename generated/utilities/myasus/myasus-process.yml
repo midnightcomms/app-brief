@@ -4,7 +4,7 @@ description: Finds Windows processes associated with MyASUS for application inve
   and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://www.bleepingcomputer.com/forums/t/816235/agressive-persistant-household-malware/
 - https://www.freefixer.com/library/file/MyASUS.exe-303786/

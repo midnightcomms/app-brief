@@ -3,7 +3,7 @@ id: c6bd194a-5a16-5a7e-b271-a81e0639b4a0
 description: Finds SUPERAntiSpyware process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://www2.superantispyware.com/faq/i-receive-the-error-message-there-was-an-error-trying-to-retrieve-definitions
 falsepositives:

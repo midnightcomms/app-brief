@@ -23,6 +23,6 @@ cves:
   severity: CRITICAL
   evidence_url: https://github.com/advisories/GHSA-pw3r-7vg3-gqch
   scope_note: Server reporting endpoint; not a universal agent defect.
-checked_utc: '2026-12-07T13:06:26Z'
-window_start_utc: '2026-06-07'
+checked_utc: '2026-12-15T20:18:06Z'
+window_start_utc: '2026-06-15'
 cve_basis: product-mention

@@ -6,8 +6,8 @@ summary: ASUS Windows device support utility for diagnostics, updates, hardware 
   and service access.
 vendor: ASUSTeK COMPUTER INC.
 website: https://www.asus.com/us/supportonly/myasus/helpdesk_download/
-updated: '2026-12-07'
-updated_utc: '2026-12-07T01:03:00Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: Windows 10 and 11 ASUS PCs; device-specific features depend on ASUS System Control
@@ -80,7 +80,7 @@ The primary executable is a useful inventory lead only when matched to the Store
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

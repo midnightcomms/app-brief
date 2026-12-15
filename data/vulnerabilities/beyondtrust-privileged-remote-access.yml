@@ -33,6 +33,6 @@ cves:
   severity: High
   evidence_url: https://www.beyondtrust.com/trust-center/security-advisories/bt26-03
   scope_note: PRA appliance/server, not Jump Client.
-checked_utc: '2026-12-07T17:00:34Z'
-window_start_utc: '2026-06-07'
+checked_utc: '2026-12-15T20:18:06Z'
+window_start_utc: '2026-06-15'
 cve_basis: vendor-advisory

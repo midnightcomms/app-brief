@@ -5,8 +5,8 @@ category: endpoint-security
 summary: PC Matic Pro business allowlisting and SuperShield real-time endpoint protection with central management.
 vendor: PC Matic
 website: https://www.pcmatic.com/pro/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:14:14Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:04:59Z'
 supported_os:
 - name: Windows
   scope: PC Matic Pro SuperShield for Windows workstation and server.
@@ -63,7 +63,6 @@ cve_snapshot:
 
 NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=PC%20Matic%20Pro). No Pro-edition CPE was verified; PC Matic consumer CPEs cannot establish Pro vulnerability count.
 
-
 ## Application brief
 
 PC Matic Pro is the business-managed edition using SuperShield allowlisting to block unknown execution until approved. The [publisher introduction](https://documentation.pcmatic.com/article/172-introduction-to-pc-matic-pro) lists Windows, macOS, and many Linux Server distributions; it describes the SuperShield tray state specifically for Windows.
@@ -101,7 +100,6 @@ Allowlisting can block legitimate software until a policy decision. Windows engi
 ## CVEs published in the past six months
 
 **NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T16:11:23Z. This is not a claim of zero vulnerabilities.
-
 
 ## Threat intelligence and security research
 

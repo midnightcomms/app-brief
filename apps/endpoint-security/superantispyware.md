@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Windows anti-spyware and malware scanner with Free and Professional editions under one application family.
 vendor: RealDefense LLC
 website: https://www.superantispyware.com/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:25:09Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:04:59Z'
 supported_os:
 - name: Windows
   scope: Free and Professional X Windows editions; real-time protections depend on edition.
@@ -45,7 +45,6 @@ recent_research:
 ## CPE and vulnerability identity
 
 NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=SUPERAntiSpyware). NVD has historical edition-specific identifiers, but no exact current X/Free family mapping or complete recent count was verified.
-
 
 ## Application brief
 

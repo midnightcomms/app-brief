@@ -3,7 +3,7 @@ id: 1194ce11-ddc8-5f74-95c4-92cd7be46cb0
 description: Finds AhnLab EDR Agent process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://help.ahnlab.com/epp/1.0.2/en_us/init_config_agent_for_edr.htm
 - https://www.advanceduninstaller.com/AhnLab-EDR-Agent-f2dd97d1e8cd4c69bad1aedb27e12a3c-application.htm

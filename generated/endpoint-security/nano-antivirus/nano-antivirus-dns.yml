@@ -4,7 +4,7 @@ description: Finds DNS lookups for documented NANO Antivirus destinations; corro
   with browser history and account records.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://nanoav.pro/en/support/faq.html
 falsepositives:

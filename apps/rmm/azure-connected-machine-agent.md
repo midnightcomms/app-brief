@@ -5,8 +5,8 @@ summary: Windows and Linux Azure Arc agent that connects non-Azure servers for i
 vendor: Microsoft
 website: https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-overview
 category: rmm
-updated: '2026-12-07'
-updated_utc: '2026-12-07T17:09:54Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: Agent MSI installs on supported Windows servers outside Azure and exposes the HIMDS, ExtensionService, and GCArcService services.
@@ -128,7 +128,7 @@ windows_process_path_guard: true
 
 ## CPE and vulnerability identity
 
-NVD CPE family: `cpe:2.3:a:microsoft:azure_connected_machine_agent:1.65:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Azure%20Connected%20Machine%20Agent). NVD has a versioned 1.65 CPE. It is a product identity lead, not a claim that current agent 1.70 is vulnerable.
+NVD CPE family: `cpe:2.3:a:microsoft:azure_connected_machine_agent:1.65:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Azure%20Connected%20Machine%20Agent). NVD has a versioned 1.65 CPE. It is a product identity lead, not a claim that current agent 1.70 is vulnerable. Three additional listed CVEs are explicitly vendor-confirmed in bundled PowerShell or Go components of agent 1.70; they are not direct agent-code CVEs.
 
 ## Application brief
 
@@ -183,10 +183,13 @@ Request the subscription and tenant ownership, Azure RBAC and PIM design, onboar
 
 ## CVEs published in the past six months
 
-**Publisher advisory CVEs: at least 1.** The publisher's linked advisories assign these CVE IDs in the 2026-06-07 through 2026-12-07 UTC publication window; checked 2026-12-07T17:04:30Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
+**Publisher advisory CVEs: at least 4.** The publisher's linked advisories assign these CVE IDs in the 2026-06-15 through 2026-12-15 UTC publication window; checked 2026-12-15T20:18:06Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
+| [CVE-2026-114148](https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes) | 2026-10-29 | Incorrect default permissions in bundled PowerShell ASP.NET Core can permit an authorized local attacker to elevate privileges. [Vendor confirmation](https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes) | 7.8 (v3.1, HIGH) |
+| [CVE-2026-111497](https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes) | 2026-10-22 | A buffer overflow in the bundled PowerShell Brotli decoder can disclose memory, cause denial of service, or potentially execute code when processing crafted compressed data. [Vendor confirmation](https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes) | 9.8 (v3.1, CRITICAL) |
+| [CVE-2026-111943](https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes) | 2026-10-21 | Bundled Go crypto/x509 trust handling can continue accepting withdrawn intermediate certificates on hosts whose trust stores were not updated; the agent updates Go in version 1.70. [Vendor confirmation](https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes) | 6.8 (v3.1, MEDIUM) |
 | [CVE-2026-47632](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-47632) | 2026-07-14 | Improper TLS certificate validation may allow adjacent-network privilege escalation on Azure Connected Machine Agent versions before 1.65. [Vendor confirmation](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-47632) | 8.8 (v3.1, High) |
 
 ## Threat intelligence and security research

@@ -3,8 +3,8 @@ cpe:
   identifiers:
   - cpe:2.3:a:glpi-project:glpi_agent:*:*:*:*:*:*:*:*
   source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=GLPI+Agent
-  scope_note: NVD Dictionary maps GLPI Agent as an application family. The product-specific vendor
-    advisories below include optional agent plugins and tasks; check exposure and installed version.
+  scope_note: NVD Dictionary maps GLPI Agent as an application family. The product-specific vendor advisories
+    below include optional agent plugins and tasks; check exposure and installed version.
 cves:
 - id: CVE-2026-40936
   published_utc: '2026-06-23'
@@ -13,8 +13,8 @@ cves:
   score_version: null
   severity: HIGH
   evidence_url: https://www.glpi-project.org/en/glpi-agent-1-18-has-been-released/
-  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had
-    no record for this CVE at review time.
+  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had no
+    record for this CVE at review time.
 - id: CVE-2026-46615
   published_utc: '2026-06-23'
   summary: Database inventory command injection involving MySQL or PostgreSQL credential fields.
@@ -22,8 +22,8 @@ cves:
   score_version: null
   severity: HIGH
   evidence_url: https://www.glpi-project.org/en/glpi-agent-1-18-has-been-released/
-  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had
-    no record for this CVE at review time.
+  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had no
+    record for this CVE at review time.
 - id: CVE-2026-45621
   published_utc: '2026-06-23'
   summary: MongoDB inventory JavaScript injection.
@@ -31,8 +31,8 @@ cves:
   score_version: null
   severity: HIGH
   evidence_url: https://www.glpi-project.org/en/glpi-agent-1-18-has-been-released/
-  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had
-    no record for this CVE at review time.
+  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had no
+    record for this CVE at review time.
 - id: CVE-2026-49285
   published_utc: '2026-06-23'
   summary: Command injection in an unsecured ToolBox Results export path.
@@ -40,8 +40,8 @@ cves:
   score_version: null
   severity: HIGH
   evidence_url: https://www.glpi-project.org/en/glpi-agent-1-18-has-been-released/
-  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had
-    no record for this CVE at review time.
+  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had no
+    record for this CVE at review time.
 - id: CVE-2026-52764
   published_utc: '2026-06-23'
   summary: MSSQL database inventory command injection.
@@ -49,8 +49,8 @@ cves:
   score_version: null
   severity: HIGH
   evidence_url: https://www.glpi-project.org/en/glpi-agent-1-18-has-been-released/
-  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had
-    no record for this CVE at review time.
+  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had no
+    record for this CVE at review time.
 - id: CVE-2026-42187
   published_utc: '2026-06-23'
   summary: Proxy plugin file injection when the uncommon local_store option is enabled.
@@ -58,8 +58,8 @@ cves:
   score_version: null
   severity: MEDIUM
   evidence_url: https://www.glpi-project.org/en/glpi-agent-1-18-has-been-released/
-  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had
-    no record for this CVE at review time.
+  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had no
+    record for this CVE at review time.
 - id: CVE-2026-52765
   published_utc: '2026-06-23'
   summary: Oracle and DB2 inventory injection through server-supplied credentials.
@@ -67,8 +67,8 @@ cves:
   score_version: null
   severity: MEDIUM
   evidence_url: https://www.glpi-project.org/en/glpi-agent-1-18-has-been-released/
-  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had
-    no record for this CVE at review time.
+  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had no
+    record for this CVE at review time.
 - id: CVE-2026-52768
   published_utc: '2026-06-23'
   summary: Deploy task archive extraction path traversal.
@@ -76,8 +76,8 @@ cves:
   score_version: null
   severity: MEDIUM
   evidence_url: https://www.glpi-project.org/en/glpi-agent-1-18-has-been-released/
-  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had
-    no record for this CVE at review time.
+  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had no
+    record for this CVE at review time.
 - id: CVE-2026-63375
   published_utc: '2026-08-04'
   summary: ToolBox base-folder configuration may permit remote code execution.
@@ -85,8 +85,8 @@ cves:
   score_version: null
   severity: HIGH
   evidence_url: https://www.glpi-project.org/en/glpi-agent-1-19-has-been-released/
-  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had
-    no record for this CVE at review time.
+  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had no
+    record for this CVE at review time.
 - id: CVE-2026-63444
   published_utc: '2026-08-04'
   summary: Server-controlled Deploy archive filename may permit remote code execution.
@@ -94,8 +94,8 @@ cves:
   score_version: null
   severity: MEDIUM
   evidence_url: https://www.glpi-project.org/en/glpi-agent-1-19-has-been-released/
-  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had
-    no record for this CVE at review time.
-checked_utc: '2026-12-07T13:00:26Z'
-window_start_utc: '2026-06-07'
+  scope_note: GLPI Agent optional module or task; publisher announcement date used because NVD had no
+    record for this CVE at review time.
+checked_utc: '2026-12-15T20:18:06Z'
+window_start_utc: '2026-06-15'
 cve_basis: vendor-advisory

@@ -1,0 +1,7 @@
+// Application: KakaoTalk
+// Category: collaboration
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("KakaoTalk") and (FolderPath startswith "/Applications/KakaoTalk.app/Contents/MacOS/KakaoTalk")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

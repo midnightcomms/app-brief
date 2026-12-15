@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with iClo
   for Windows; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://github.com/AdguardTeam/CompatibilityIssues/issues/99
 falsepositives:

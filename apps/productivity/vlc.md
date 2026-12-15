@@ -5,8 +5,8 @@ category: productivity
 summary: Media player that opens local files, discs, and network streams across many codecs.
 vendor: VideoLAN
 website: https://www.videolan.org/vlc/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:15:19Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 chart_aliases:
 - source_type: linux
   source_id: org.videolan.VLC
@@ -114,7 +114,7 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

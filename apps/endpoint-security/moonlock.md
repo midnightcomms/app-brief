@@ -5,8 +5,8 @@ category: endpoint-security
 summary: macOS antivirus and security suite with real-time malware, network and system-protection components.
 vendor: MacPaw Way Ltd
 website: https://macpaw.com/moonlock
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:25:09Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:04:59Z'
 supported_os:
 - name: macOS
   scope: Standalone Moonlock Mac application; it is not merely the Moonlock engine inside CleanMyMac.
@@ -54,7 +54,6 @@ platform_indicators:
 ## CPE and vulnerability identity
 
 NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Moonlock). No standalone Moonlock application CPE was established; CleanMyMac and engine references are different scope.
-
 
 ## Application brief
 

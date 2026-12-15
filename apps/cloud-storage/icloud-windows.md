@@ -6,8 +6,8 @@ summary: Apple cloud sync client for photos, files, passwords, bookmarks, contac
   on Windows.
 vendor: Apple Inc.
 website: https://www.apple.com/icloud/
-updated: '2026-12-07'
-updated_utc: '2026-12-07T01:03:00Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: Microsoft Store client for Windows PCs; Apple recommends Windows 11 or later for
@@ -138,7 +138,7 @@ The Store package can run multiple feature helpers. Correlate package family, ex
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

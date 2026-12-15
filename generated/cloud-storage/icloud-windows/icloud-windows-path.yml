@@ -3,7 +3,7 @@ id: 711d437a-3307-51ae-8a31-07f06abbddda
 description: Finds iCloud for Windows process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://github.com/AdguardTeam/CompatibilityIssues/issues/99
 falsepositives:

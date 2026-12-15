@@ -6,8 +6,8 @@ summary: Remote Support (formerly Bomgar) with attended clients and persistent J
 vendor: BeyondTrust Corporation
 website: https://www.beyondtrust.com/products/remote-support
 category: rmm
-updated: '2026-12-07'
-updated_utc: '2026-12-07T13:46:30Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 cpe:
   status: matched
   identifiers:
@@ -190,15 +190,15 @@ Document SaaS versus self-hosted appliance, tenant URL, patch responsibility and
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 5.** CVEs published from 2026-06-07 through 2026-12-07 UTC and associated with the mapped CPE family; checked 2026-12-07T13:46:30Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 5.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
-| [CVE-2026-102764](https://nvd.nist.gov/vuln/detail/CVE-2026-102764) | 2026-10-15 | Improper origin validation permits remote file operations on the Remote Support appliance; versions through 26.2.3. | 9.3 (v4.0, Critical) |
-| [CVE-2026-40141](https://nvd.nist.gov/vuln/detail/CVE-2026-40141) | 2026-07-06 | Authenticated web-component flaw can expose unintended resources under specific permissions. Appliance/server-side scope; RS 25.3.2 and earlier. | 8.5 (v4.0, High) |
-| [CVE-2026-40140](https://nvd.nist.gov/vuln/detail/CVE-2026-40140) | 2026-07-06 | Pre-authentication network input flaw can disrupt appliance availability. Appliance/server-side scope; RS 25.3.2 and earlier. | 8.7 (v4.0, High) |
-| [CVE-2026-40139](https://nvd.nist.gov/vuln/detail/CVE-2026-40139) | 2026-07-06 | Remote Support pre-authentication access-control bypass under a specific configuration. Appliance/server-side scope; RS 25.3.2 and earlier. | 9.2 (v4.0, Critical) |
-| [CVE-2026-40138](https://nvd.nist.gov/vuln/detail/CVE-2026-40138) | 2026-07-06 | Pre-authentication access-control bypass under a specific authentication configuration. Appliance/server-side scope; RS 25.3.2 and earlier. | 9.2 (v4.0, Critical) |
+| [CVE-2026-102764](https://nvd.nist.gov/vuln/detail/CVE-2026-102764) | 2026-10-15 | The vulnerability exists within internal components of BeyondTrust’s Remote Support product. The components did not adequately validate the origin of the messages it received. Under the right conditions, this could allow an attacker to perform file operations on the appliance. | 9.3 (v4.0, CRITICAL) |
+| [CVE-2026-40141](https://nvd.nist.gov/vuln/detail/CVE-2026-40141) | 2026-07-06 | A high-severity vulnerability exists in a web application component of BeyondTrust Remote Support and Privileged Remote Access related to the processing of certain input parameters. Insufficient validation of user-supplied input may allow an authenticated attacker with limited privileges to access unintended resources or data beyond their authorization… | 8.5 (v4.0, HIGH) |
+| [CVE-2026-40140](https://nvd.nist.gov/vuln/detail/CVE-2026-40140) | 2026-07-06 | BeyondTrust Remote Support and Privileged Remote Access contain a high-severity pre-authentication vulnerability in the network communication subsystem. Insufficient validation of client-supplied input may allow an unauthenticated remote attacker to trigger a denial-of-service condition affecting appliance availability. | 8.7 (v4.0, HIGH) |
+| [CVE-2026-40139](https://nvd.nist.gov/vuln/detail/CVE-2026-40139) | 2026-07-06 | A critical pre-authentication vulnerability exists in the authentication subsystem of BeyondTrust Remote Support. Improper processing of authentication requests may allow an unauthenticated remote attacker to bypass access controls and gain unauthorized access to the appliance, including accounts with elevated privileges. Exploitation requires a specific… | 9.2 (v4.0, CRITICAL) |
+| [CVE-2026-40138](https://nvd.nist.gov/vuln/detail/CVE-2026-40138) | 2026-07-06 | A critical pre-authentication vulnerability exists in the authentication subsystem of BeyondTrust Remote Support and Privileged Remote Access. Improper validation of authentication data may allow a network-positioned attacker to bypass access controls and gain unauthorized access to the appliance, including accounts with elevated privileges. Exploitation… | 9.2 (v4.0, CRITICAL) |
 
 ## Threat intelligence and security research
 

@@ -5,8 +5,8 @@ vendor: GlavSoft LLC
 website: https://www.tightvnc.com/
 summary: VNC server and viewer for remote desktop control, with current Windows and legacy Unix editions.
 category: rmm
-updated: '2026-12-07'
-updated_utc: '2026-12-07T17:02:58Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 cpe:
   status: matched
   identifiers:
@@ -102,7 +102,7 @@ Confirm edition, license, current support branch, patch cadence, authentication 
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: not established.** The review window was 2026-06-07 through 2026-12-07 UTC; checked 2026-12-07T17:02:58Z. NVD API access was unavailable during this review; a complete six-month query against the matched TightVNC CPE could not be confirmed. This is not a claim of zero vulnerabilities.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

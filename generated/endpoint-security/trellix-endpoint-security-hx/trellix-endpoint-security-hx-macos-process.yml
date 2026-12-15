@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Trellix Endpoint Security (HX
   corroborate with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://docs.trellix.com/docs/uninstalling-macos-agent-software
 falsepositives:

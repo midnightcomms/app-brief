@@ -3,7 +3,96 @@ cpe:
   identifiers:
   - cpe:2.3:a:adobe:lightroom:*:*:*:*:*:*:*:*
   source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Adobe%20Lightroom
-  scope_note: Generic Adobe Lightroom CPE applies to the Lightroom Desktop product family. Exclude the separate Lightroom Classic edition CPE and its August 2026 advisories when assessing this Mac App Store product.
-cves: []
-checked_utc: '2026-12-05T23:04:51Z'
-window_start_utc: '2026-06-05'
+  scope_note: Generic Adobe Lightroom CPE applies to the Lightroom Desktop product family. Exclude the separate Lightroom
+    Classic edition CPE and its August 2026 advisories when assessing this Mac App Store product.
+cves:
+- id: CVE-2026-48447
+  published_utc: '2026-08-11'
+  summary: Lightroom Classic is affected by an Incorrect Authorization vulnerability that could result in arbitrary code execution
+    in the context of the current user. An attacker could exploit this vulnerability to execute arbitrary code. Exploit depends
+    on conditions beyond the attacker's control. Exploitation of this issue requires user interaction in that a…
+  score: 7.7
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-48441
+  published_utc: '2026-08-11'
+  summary: Lightroom Classic is affected by an Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')
+    vulnerability that could lead to arbitrary file system read. An attacker could exploit this vulnerability to access sensitive
+    files and directories outside the intended access scope. Exploitation of this issue requires user interaction in…
+  score: 8.6
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-48410
+  published_utc: '2026-08-11'
+  summary: Lightroom Classic is affected by an out-of-bounds write vulnerability that could result in arbitrary code execution
+    in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a
+    malicious file.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-48409
+  published_utc: '2026-08-11'
+  summary: Lightroom Classic is affected by an out-of-bounds write vulnerability that could result in arbitrary code execution
+    in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a
+    malicious file.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-48408
+  published_utc: '2026-08-11'
+  summary: Lightroom Classic is affected by an out-of-bounds write vulnerability that could result in arbitrary code execution
+    in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a
+    malicious file.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-48407
+  published_utc: '2026-08-11'
+  summary: Lightroom Classic is affected by an out-of-bounds write vulnerability that could result in arbitrary code execution
+    in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a
+    malicious file.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-48406
+  published_utc: '2026-08-11'
+  summary: Lightroom Classic is affected by an out-of-bounds write vulnerability that could result in arbitrary code execution
+    in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a
+    malicious file.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-48405
+  published_utc: '2026-08-11'
+  summary: Lightroom Classic is affected by an out-of-bounds write vulnerability that could result in arbitrary code execution
+    in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a
+    malicious file.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-48404
+  published_utc: '2026-08-11'
+  summary: Lightroom Classic is affected by an out-of-bounds write vulnerability that could result in arbitrary code execution
+    in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a
+    malicious file.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-48397
+  published_utc: '2026-08-11'
+  summary: Lightroom Classic is affected by a Deserialization of Untrusted Data vulnerability that could result in arbitrary
+    code execution in the context of the current user. An attacker could exploit this vulnerability to execute arbitrary code.
+    Exploitation of this issue requires user interaction in that a victim must open a malicious file. Scope is changed.
+  score: 8.6
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-47940
+  published_utc: '2026-08-11'
+  summary: Lightroom Classic is affected by an Integer Overflow or Wraparound vulnerability that could result in arbitrary
+    code execution in the context of the current user. Exploitation of this issue requires user interaction in that a victim
+    must open a malicious file.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+checked_utc: '2026-12-15T20:09:59Z'
+window_start_utc: '2026-06-15'

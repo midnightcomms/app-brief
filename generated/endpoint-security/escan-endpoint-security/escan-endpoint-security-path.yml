@@ -4,7 +4,7 @@ description: Finds eScan Endpoint Security process images in documented installa
   paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://download1.mwti.net/marketing/New_Artworks/eScan14/UserGuide/eScan-Endpoint-Security-UG.pdf#page=7
 - https://wiki.escanav.com/wiki/index.php/Escan/english/eScan-Troubleshooting/General

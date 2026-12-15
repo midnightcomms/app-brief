@@ -23,7 +23,7 @@
 
   const normalize = (value) => value.normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    .toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
   const distance = (a, b, limit) => {
     if (Math.abs(a.length - b.length) > limit) return limit + 1;
@@ -161,8 +161,15 @@
     const selectedRanking = ranking.value;
     const selectedOs = osFilter.value;
     const selectedRegion = region.value;
+    const asiaScoped = selectedRanking === "asia" || selectedRegion === "asia";
     const statusMatches = (card) => {
       if (!selectedStatus) return true;
+      if (asiaScoped) {
+        const asiaOs = selectedStatus === "completed"
+          ? card.dataset.asiaCompletedOs : card.dataset.asiaInProgressOs;
+        const oses = (asiaOs || "").split(" ").filter(Boolean);
+        return selectedOs ? oses.includes(selectedOs) : oses.length > 0;
+      }
       if (selectedRanking !== "chart") return card.dataset.status === selectedStatus;
       const chartOs = selectedStatus === "completed"
         ? card.dataset.chartCompletedOs : card.dataset.chartInProgressOs;
@@ -172,9 +179,11 @@
     const ranked = cards.map((card) => ({ card, rank: score(card, term) }))
       .filter(({ card, rank }) => rank && (!selected || card.dataset.category === selected)
         && (!selectedRegion || (card.dataset.regions || "").split(" ").includes(selectedRegion))
-        && (!selectedOs || ((selectedRanking === "chart" ? card.dataset.chartOs : card.dataset.os) || "").split(" ").includes(selectedOs))
+        && (!selectedOs || ((asiaScoped ? card.dataset.asiaOs
+          : selectedRanking === "chart" ? card.dataset.chartOs : card.dataset.os) || "").split(" ").includes(selectedOs))
         && statusMatches(card)
         && (!selectedRanking || (selectedRanking === "chart" && card.dataset.chart === "true")
+          || (selectedRanking === "asia" && !!card.dataset.asiaRank)
           || (selectedRanking === "workplace" && !!card.dataset.workplaceRank)
           || (selectedRanking === "web" && !!card.dataset.webRank))
         && (!intelOnly.checked || card.dataset.threatIntel === "true"));
@@ -185,6 +194,10 @@
       if (sort.value === "updated-newest" || sort.value === "updated-oldest") {
         const dates = (a.card.dataset.updated || "").localeCompare(b.card.dataset.updated || "");
         return (sort.value === "updated-newest" ? -dates : dates) || byTitle(a, b);
+      }
+      if (!term && (selectedRanking === "asia" || selectedRegion === "asia")) {
+        const positions = Number(a.card.dataset.asiaRank || Infinity) - Number(b.card.dataset.asiaRank || Infinity);
+        if (positions) return positions;
       }
       if (!term) {
         const priority = (card) => card.dataset.status === "completed" ? 0

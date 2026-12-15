@@ -4,7 +4,7 @@ description: Finds Windows processes associated with PuTTY for application inven
   and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-05'
+date: '2026-12-15'
 references:
 - https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
 falsepositives:

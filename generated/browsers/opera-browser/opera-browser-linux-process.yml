@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Opera Browser; corroborate wi
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://forums.opera.com/topic/89264/opera-crashes-when-trying-to-set-itself-as-the-default-browser-on-fedora-44-kde-flatpak/1?lang=en-GB
 falsepositives:

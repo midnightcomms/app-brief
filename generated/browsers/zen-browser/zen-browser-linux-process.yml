@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Zen; corroborate with package
   path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://github.com/zen-browser/flatpak/blob/main/launch-script.sh
 falsepositives:

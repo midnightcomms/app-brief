@@ -5,8 +5,8 @@ category: productivity
 summary: Microsoft 365 word processor for documents, templates, comments, and collaboration.
 vendor: Microsoft
 website: https://www.microsoft.com/microsoft-365/word
-updated: '2026-12-06'
-updated_utc: '2026-12-06T13:48:00Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: Desktop app; feature and version support follow the linked vendor requirements.
@@ -91,7 +91,7 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 67.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 62.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
@@ -157,11 +157,6 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 | [CVE-2026-55038](https://nvd.nist.gov/vuln/detail/CVE-2026-55038) | 2026-07-14 | Stack-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
 | [CVE-2026-55033](https://nvd.nist.gov/vuln/detail/CVE-2026-55033) | 2026-07-14 | Integer overflow or wraparound in Microsoft Office Word allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
 | [CVE-2026-55032](https://nvd.nist.gov/vuln/detail/CVE-2026-55032) | 2026-07-14 | Use after free in Microsoft Office Word allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
-| [CVE-2026-45649](https://nvd.nist.gov/vuln/detail/CVE-2026-45649) | 2026-06-09 | Improper access control in Office for Android allows an unauthorized attacker to perform spoofing locally. | 7.1 (v3.1, HIGH) |
-| [CVE-2026-45471](https://nvd.nist.gov/vuln/detail/CVE-2026-45471) | 2026-06-09 | Untrusted pointer dereference in Microsoft Office Word allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
-| [CVE-2026-45458](https://nvd.nist.gov/vuln/detail/CVE-2026-45458) | 2026-06-09 | Use after free in Microsoft Office allows an unauthorized attacker to execute code locally. | 8.4 (v3.1, HIGH) |
-| [CVE-2026-44812](https://nvd.nist.gov/vuln/detail/CVE-2026-44812) | 2026-06-09 | Integer overflow or wraparound in Windows Win32K - GRFX allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
-| [CVE-2026-44803](https://nvd.nist.gov/vuln/detail/CVE-2026-44803) | 2026-06-09 | Integer overflow or wraparound in Windows Win32K - GRFX allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
 
 ## Threat intelligence and security research
 

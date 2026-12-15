@@ -5,8 +5,8 @@ category: remote-access
 summary: Microsoft remote desktop client for Windows 365, Azure Virtual Desktop, Dev Box, Remote Desktop Services, and PCs.
 vendor: Microsoft
 website: https://learn.microsoft.com/en-us/windows-app/overview
-updated: '2026-12-07'
-updated_utc: '2026-12-07T02:50:15Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 windows_process_path_guard: true
 supported_os:
 - name: Windows
@@ -14,9 +14,9 @@ supported_os:
   source: https://learn.microsoft.com/en-us/windows-app/overview
   source_party: first-party
 - name: macOS
-  scope: Native Windows App for Mac, distributed through the Mac App Store; not the Windows Store package.
-  source: https://learn.microsoft.com/en-us/windows-app/cli-macos
-  source_party: first-party
+  scope: Native Windows App for Mac, App Store item 1295203466; distinct from Windows Store package 9N1F85V9T8BN.
+  source: https://apps.apple.com/in/app/windows-app/id1295203466
+  source_party: third-party
 indicators:
   binaries:
   - value: Windows365.exe
@@ -63,11 +63,11 @@ NVD CPE family: `cpe:2.3:a:microsoft:windows_app:*:*:*:*:*:windows:*:*`. [NVD CP
 
 Microsoft's [Windows 10 kiosk deployment guide](https://techcommunity.microsoft.com/blog/Windows-ITPro-blog/connect-to-cloud-pcs-from-windows-10-kiosks-using-windows-app/4274384) gives `Windows365.exe` under `%ProgramFiles%\WindowsApps\MicrosoftCorporationII.Windows365_*8wekyb3d8bbwe\`. The generated hunt combines the process with the `MicrosoftCorporationII.Windows365_` package prefix; a standalone `Windows365.exe` filename is a weak identity. The older Win32 `msrdc.exe` client and Windows' built-in `mstsc.exe` are different package identities and are excluded from the primary selector.
 
-For macOS, [Microsoft's CLI documentation](https://learn.microsoft.com/en-us/windows-app/cli-macos) explicitly identifies executable `Windows App` in `/Applications/Windows App.app/Contents/MacOS/`. This is a native Mac footprint, independent of the Store chart. Check code signature, bundle ID, and installed version on the Mac before attribution.
+For macOS, [Microsoft's CLI documentation](https://learn.microsoft.com/en-us/windows-app/cli-macos) explicitly identifies executable `Windows App` in `/Applications/Windows App.app/Contents/MacOS/`. The [Mac App Store item 1295203466](https://apps.apple.com/in/app/windows-app/id1295203466) names Microsoft Corporation as developer and identifies the current Mac client, previously called Microsoft Remote Desktop. The Mac App Store and Windows Store packages have different identities. Check code signature, bundle ID, and installed version on the Mac before attribution.
 
 ## Operating system support
 
-[Microsoft's overview](https://learn.microsoft.com/en-us/windows-app/overview) covers Windows, macOS, iOS/iPadOS, Android, and web access with feature differences. This brief gives native Windows and macOS selectors. A Linux browser session to Windows 365 does not imply a native Linux Windows App process, and no Linux binary is claimed.
+[Microsoft's overview](https://learn.microsoft.com/en-us/windows-app/overview) covers Windows, macOS, iOS/iPadOS, Android, and web access with feature differences. This brief gives native Windows and macOS selectors, with Mac App Store item **1295203466** and Windows Store ID **9N1F85V9T8BN** treated separately. A Linux browser session to Windows 365 does not imply a native Linux Windows App process, and no Linux binary is claimed.
 
 ## Network telemetry
 
@@ -93,14 +93,18 @@ Confirm Store ID **9N1F85V9T8BN**, package family `MicrosoftCorporationII.Window
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 4.** These CVEs were published from 2026-06-05 through 2026-12-05 UTC and mention this product explicitly; checked 2026-12-05T22:59:43Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 8.** These CVEs were published from 2026-06-15 through 2026-12-15 UTC and mention this product explicitly; checked 2026-12-15T20:18:06Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
+| [CVE-2026-122273](https://nvd.nist.gov/vuln/detail/CVE-2026-122273) | 2026-12-08 | Use after free in Windows Remote Desktop allows an unauthorized attacker to execute code over a network. | 7.5 (v3.1, HIGH) |
+| [CVE-2026-121678](https://nvd.nist.gov/vuln/detail/CVE-2026-121678) | 2026-11-10 | Out-of-bounds read in Remote Desktop Client allows an unauthorized attacker to disclose information over a network. | 5.3 (v3.1, MEDIUM) |
+| [CVE-2026-121677](https://nvd.nist.gov/vuln/detail/CVE-2026-121677) | 2026-11-10 | Out-of-bounds read in Remote Desktop Client allows an unauthorized attacker to disclose information over a network. | 6.5 (v3.1, MEDIUM) |
 | [CVE-2026-119932](https://nvd.nist.gov/vuln/detail/CVE-2026-119932) | 2026-11-10 | Null pointer dereference in Windows Remote Desktop could allow network denial of service in Windows App Client for Windows Desktop before 2.0.1489.0. | 7.5 (v3.1, HIGH) |
 | [CVE-2026-119390](https://nvd.nist.gov/vuln/detail/CVE-2026-119390) | 2026-11-10 | Heap-based buffer overflow in Remote Desktop Client could allow local code execution in Windows App Client for Windows Desktop before 2.0.1489.0. | 7.8 (v3.1, HIGH) |
+| [CVE-2026-108419](https://nvd.nist.gov/vuln/detail/CVE-2026-108419) | 2026-11-10 | Out-of-bounds read in Remote Desktop Client allows an unauthorized attacker to disclose information over a network. | 6.5 (v3.1, MEDIUM) |
 | [CVE-2026-108418](https://nvd.nist.gov/vuln/detail/CVE-2026-108418) | 2026-11-10 | Out-of-bounds read in Remote Desktop Client could disclose information over a network in Windows App Client for Windows Desktop before 2.0.1489.0. | 6.5 (v3.1, MEDIUM) |
-| [CVE-2026-44799](https://nvd.nist.gov/vuln/detail/CVE-2026-44799) | 2026-06-09 | Heap-based buffer overflow in Remote Desktop Client could enable network code execution in Windows App Client for Windows Desktop before 2.0.1193.0. | 7.5 (v3.1, HIGH) |
+| [CVE-2026-108417](https://nvd.nist.gov/vuln/detail/CVE-2026-108417) | 2026-11-10 | Out-of-bounds read in Remote Desktop Client allows an unauthorized attacker to disclose information over a network. | 6.5 (v3.1, MEDIUM) |
 
 ## Threat intelligence and security research
 
@@ -111,6 +115,7 @@ Confirm Store ID **9N1F85V9T8BN**, package family `MicrosoftCorporationII.Window
 - [Windows App overview](https://learn.microsoft.com/en-us/windows-app/overview) (First party)
 - [Microsoft kiosk guide with exact Windows executable path](https://techcommunity.microsoft.com/blog/Windows-ITPro-blog/connect-to-cloud-pcs-from-windows-10-kiosks-using-windows-app/4274384) (First party)
 - [Windows App macOS CLI and executable path](https://learn.microsoft.com/en-us/windows-app/cli-macos) (First party)
+- [Mac App Store Windows App item 1295203466](https://apps.apple.com/in/app/windows-app/id1295203466) (Third party; exact Mac Store identity)
 - [Windows App Store listing](https://www.microsoft.com/en-us/p/windows-app/9n1f85v9t8bn) (Third party; Store metadata)
 - [NVD Windows App CPE detail](https://nvd.nist.gov/products/cpe/detail/62355d94-c87f-4b0f-88f9-4af7b521dda5) (Third party)
 - [NVD CVE-2026-119390](https://nvd.nist.gov/vuln/detail/CVE-2026-119390) (Third party)

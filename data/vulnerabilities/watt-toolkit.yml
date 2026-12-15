@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Watt%20Toolkit
+  scope_note: No exact NVD CPE was established for Watt Toolkit Store product 9MTCFHS560NG; similarly named Steam utilities and unrelated SteamTools projects are excluded.
+cves: []
+checked_utc: '2026-12-15T20:06:00Z'
+window_start_utc: '2026-06-15'

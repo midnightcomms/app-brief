@@ -1,0 +1,7 @@
+// Application: LINE
+// Category: collaboration
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("LINE") and (FolderPath startswith "/Applications/LINE.app/Contents/MacOS/LINE")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

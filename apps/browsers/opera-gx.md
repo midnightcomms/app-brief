@@ -5,8 +5,8 @@ category: browsers
 summary: Gaming-focused Chromium browser with resource controls, GX Mods, and integrated services.
 vendor: Opera Limited
 website: https://www.opera.com/gx/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:22:09Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
@@ -139,7 +139,7 @@ Opera was founded in Oslo in 1995 and remains headquartered there; the current l
 
 ## CVEs published in the past six months
 
-**Vendor-confirmed inherited-component CVEs: at least 2.** These NVD CVEs were published from 2026-06-06 through 2026-12-06 UTC; checked 2026-12-06T20:20:13Z. The publisher's linked release notes document fixes in this application, while NVD names the shared component rather than mapping the CVEs to this product. Verify the affected application and component versions before treating an installed build as vulnerable. This is a minimum observed list, not an exhaustive product CVE count.
+**Vendor-confirmed inherited-component CVEs: at least 2.** These NVD CVEs were published from 2026-06-15 through 2026-12-15 UTC; checked 2026-12-15T20:18:06Z. The publisher's linked release notes document fixes in this application, while NVD names the shared component rather than mapping the CVEs to this product. Verify the affected application and component versions before treating an installed build as vulnerable. This is a minimum observed list, not an exhaustive product CVE count.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

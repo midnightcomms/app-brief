@@ -4,7 +4,7 @@ description: Finds macOS processes associated with LocalSend; corroborate with p
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://github.com/localsend/localsend/issues/2387
 falsepositives:

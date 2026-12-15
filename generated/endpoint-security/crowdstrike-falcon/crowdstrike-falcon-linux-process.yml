@@ -4,7 +4,7 @@ description: Finds Linux processes associated with CrowdStrike Falcon Sensor; co
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://github.com/CrowdStrike/falcon-scripts/blob/main/bash/install/falcon-linux-install.sh
 falsepositives:

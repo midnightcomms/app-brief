@@ -4,7 +4,7 @@ description: Finds macOS processes associated with WhatsApp; corroborate with pa
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://manuals.plus/m/0e1870ce0a1628d1534315cb5a0d81d4347f383b1a732a0fa5505f9a116246af.pdf
 falsepositives:

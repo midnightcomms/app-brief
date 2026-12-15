@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Docker Desktop; corroborate w
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://docs.docker.com/desktop/setup/install/mac-permission-requirements/
 - https://github.com/docker/desktop-feedback/issues/725

@@ -4,7 +4,7 @@ description: Finds Linux processes associated with ScummVM; corroborate with pac
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://github.com/flathub/org.scummvm.ScummVM/blob/master/scummvm_wrapper/scummvm_wrapper.py
 falsepositives:

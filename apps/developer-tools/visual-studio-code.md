@@ -5,8 +5,8 @@ category: developer-tools
 summary: Extensible code editor with integrated terminal, debugging, source control, and remote development features.
 vendor: Microsoft
 website: https://code.visualstudio.com/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T21:15:38Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: Desktop editor; feature and version support follow the linked vendor requirements.
@@ -108,7 +108,7 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 58.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 54.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
@@ -125,6 +125,9 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 | [CVE-2026-119985](https://nvd.nist.gov/vuln/detail/CVE-2026-119985) | 2026-11-10 | Incorrect authorization in Visual Studio Code allows an unauthorized attacker to execute code over a network. | 8.3 (v3.1, HIGH) |
 | [CVE-2026-119983](https://nvd.nist.gov/vuln/detail/CVE-2026-119983) | 2026-11-10 | Server-side request forgery (ssrf) in Visual Studio Code allows an unauthorized attacker to bypass a security feature over a network. | 8.8 (v3.1, HIGH) |
 | [CVE-2026-119982](https://nvd.nist.gov/vuln/detail/CVE-2026-119982) | 2026-11-10 | Incorrect authorization in Visual Studio Code allows an unauthorized attacker to bypass a security feature over a network. | 6.5 (v3.1, MEDIUM) |
+| [CVE-2026-119981](https://nvd.nist.gov/vuln/detail/CVE-2026-119981) | 2026-11-10 | Missing authentication for critical function in Visual Studio Code allows an authorized attacker to elevate privileges locally. | 7.0 (v3.1, HIGH) |
+| [CVE-2026-119976](https://nvd.nist.gov/vuln/detail/CVE-2026-119976) | 2026-11-10 | External control of file name or path in Visual Studio Code - GitHub Pull Requests and Issues Extension allows an unauthorized attacker to disclose information over a network. | 6.5 (v3.1, MEDIUM) |
+| [CVE-2026-119975](https://nvd.nist.gov/vuln/detail/CVE-2026-119975) | 2026-11-10 | Improper neutralization of input during web page generation ('cross-site scripting') in Visual Studio Code allows an unauthorized attacker to execute code over a network. | 8.8 (v3.1, HIGH) |
 | [CVE-2026-114171](https://nvd.nist.gov/vuln/detail/CVE-2026-114171) | 2026-11-10 | User interface (ui) misrepresentation of critical information in Visual Studio Code allows an unauthorized attacker to bypass a security feature over a network. | 8.8 (v3.1, HIGH) |
 | [CVE-2026-102236](https://nvd.nist.gov/vuln/detail/CVE-2026-102236) | 2026-11-10 | Improper restriction of rendered ui layers or frames in Visual Studio Code allows an unauthorized attacker to bypass a security feature locally. | 8.6 (v3.1, HIGH) |
 | [CVE-2026-102230](https://nvd.nist.gov/vuln/detail/CVE-2026-102230) | 2026-11-10 | Missing authorization in Visual Studio Code allows an unauthorized attacker to disclose information over a network. | 7.4 (v3.1, HIGH) |
@@ -163,13 +166,6 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 | [CVE-2026-50520](https://nvd.nist.gov/vuln/detail/CVE-2026-50520) | 2026-07-14 | Improper neutralization of special elements used in a command ('command injection') in Visual Studio Code allows an unauthorized attacker to execute code locally. | 8.4 (v3.1, HIGH) |
 | [CVE-2026-47282](https://nvd.nist.gov/vuln/detail/CVE-2026-47282) | 2026-07-14 | Insufficiently protected credentials in GitHub Copilot and Visual Studio Code allows an unauthorized attacker to disclose information over a network. | 6.5 (v3.1, MEDIUM) |
 | [CVE-2026-45496](https://nvd.nist.gov/vuln/detail/CVE-2026-45496) | 2026-07-14 | Improper limitation of a pathname to a restricted directory ('path traversal') in Visual Studio Code allows an unauthorized attacker to bypass a security feature locally. | 5.5 (v3.1, MEDIUM) |
-| [CVE-2026-48569](https://nvd.nist.gov/vuln/detail/CVE-2026-48569) | 2026-06-09 | Improper input validation in Visual Studio Code allows an unauthorized attacker to bypass a security feature locally. | 5.5 (v3.1, MEDIUM) |
-| [CVE-2026-47292](https://nvd.nist.gov/vuln/detail/CVE-2026-47292) | 2026-06-09 | Inclusion of functionality from untrusted control sphere in Visual Studio Code allows an unauthorized attacker to elevate privileges locally. | 7.8 (v3.1, HIGH) |
-| [CVE-2026-47287](https://nvd.nist.gov/vuln/detail/CVE-2026-47287) | 2026-06-09 | Relative path traversal in Visual Studio Code allows an unauthorized attacker to perform tampering over a network. | 6.5 (v3.1, MEDIUM) |
-| [CVE-2026-47284](https://nvd.nist.gov/vuln/detail/CVE-2026-47284) | 2026-06-09 | Exposure of sensitive information to an unauthorized actor in Visual Studio Code allows an unauthorized attacker to disclose information over a network. | 6.5 (v3.1, MEDIUM) |
-| [CVE-2026-47281](https://nvd.nist.gov/vuln/detail/CVE-2026-47281) | 2026-06-09 | Missing authorization in Visual Studio Code allows an unauthorized attacker to elevate privileges over a network. | 9.6 (v3.1, CRITICAL) |
-| [CVE-2026-45482](https://nvd.nist.gov/vuln/detail/CVE-2026-45482) | 2026-06-09 | Improper limitation of a pathname to a restricted directory ('path traversal') in GitHub Copilot and Visual Studio Code allows an unauthorized attacker to bypass a security feature locally. | 8.4 (v3.1, HIGH) |
-| [CVE-2026-40376](https://nvd.nist.gov/vuln/detail/CVE-2026-40376) | 2026-06-09 | Improper input validation in Visual Studio Code allows an unauthorized attacker to elevate privileges over a network. | 8.1 (v3.1, HIGH) |
 
 ## Threat intelligence and security research
 

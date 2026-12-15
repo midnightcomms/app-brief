@@ -4,7 +4,7 @@ description: Finds SenseOn Universal Sensor process images in documented install
   paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://docs.senseon.io/en/latest/endpoint_requirements/
 falsepositives:

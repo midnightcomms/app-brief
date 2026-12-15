@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Windows consumer antivirus with real-time malware protection and lighter feature scope than paid V3 suites.
 vendor: AhnLab, Inc.
 website: https://www.ahnlab.com/ko/product/v3-lite
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:25:09Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:04:59Z'
 supported_os:
 - name: Windows
   scope: V3 Lite 4.x Windows desktop application; V3 Internet Security and business Endpoint Security are separate
@@ -42,7 +42,6 @@ recent_research: []
 ## CPE and vulnerability identity
 
 NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=AhnLab%20V3%20Lite). No current V3 Lite 4.x NVD CPE was confirmed; do not substitute V3 Internet Security or Endpoint Security identifiers.
-
 
 ## Application brief
 

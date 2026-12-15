@@ -4,7 +4,7 @@ description: Finds macOS processes associated with RealVNC Connect (Server); cor
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://help.realvnc.com/hc/en-us/articles/6449870411037-Can-I-launch-RealVNC-Viewer-from-a-link-on-a-web-page-or-program-using-URIs
 falsepositives:

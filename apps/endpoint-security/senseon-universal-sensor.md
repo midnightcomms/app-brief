@@ -6,8 +6,8 @@ summary: SenseOn endpoint sensor for EDR telemetry and, where licensed and suppo
   client.
 vendor: SenseOn
 website: https://www.senseon.io/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:14:14Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:04:59Z'
 supported_os:
 - name: Windows
   scope: Universal Sensor v7+ EDR and optional EPP.
@@ -109,7 +109,6 @@ cve_snapshot:
 
 NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=SenseOn%20Universal%20Sensor). No exact current SenseOn Universal Sensor CPE was established.
 
-
 ## Application brief
 
 SenseOn Universal Sensor v7+ collects process, network, file, and authentication events and brokers them to an analysis platform. The [architecture](https://docs.senseon.io/en/latest/how_universal_sensor_works/) names seed, collector, broker, logger, and bootstrapper roles. The vendor [platform matrix](https://docs.senseon.io/en/latest/endpoint_requirements/) says Linux gets EDR but not EPP; a Windows or Mac EPP claim still requires license and policy review.
@@ -147,7 +146,6 @@ Vendor installation pages contain shell commands; this brief extracts package fa
 ## CVEs published in the past six months
 
 **NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T16:11:23Z. This is not a claim of zero vulnerabilities.
-
 
 ## Threat intelligence and security research
 

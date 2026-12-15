@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Adobe Acrobat Reader; corrobo
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://www.lightroomqueen.com/community/threads/still-trying-to-remove-rosetta-versions-from-mac.55175/
 falsepositives:

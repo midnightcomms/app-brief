@@ -3,7 +3,7 @@ id: 53882102-dcc1-5c65-87c6-dbf72a9d0512
 description: Finds Paint process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://github.com/deepseek-ai/deepseek-harness/discussions/13979
 falsepositives:

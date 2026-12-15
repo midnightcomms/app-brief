@@ -1,0 +1,23 @@
+title: Watt Toolkit Application Path Presence
+id: 3138a39a-f08a-5acb-bdd1-12a22de12d14
+description: Finds Watt Toolkit process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-15'
+references:
+- https://github.com/BeyondDimension/SteamTools/issues/4168
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Steam++.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\4651ED44255E.47979655102CE_
+  condition: selection_name and selection_path

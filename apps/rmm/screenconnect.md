@@ -8,8 +8,8 @@ vendor: ConnectWise
 website: https://www.connectwise.com/platform/screenconnect
 first_party_domains:
 - screenconnect.com
-updated: '2026-12-07'
-updated_utc: '2026-12-07T03:29:05Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: Access agent and control client; feature and version support follow the linked
@@ -185,12 +185,11 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 2.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 1.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
 | [CVE-2026-84869](https://nvd.nist.gov/vuln/detail/CVE-2026-84869) | 2026-09-08 | A condition in the ScreenConnect client may allow files to be transferred and executed through an active remote session without authorization or Host confirmation in certain circumstances. ScreenConnect servers are not impacted. | 9.9 (v3.1, CRITICAL) |
-| [CVE-2026-11596](https://nvd.nist.gov/vuln/detail/CVE-2026-11596) | 2026-06-10 | In ScreenConnect™ versions prior to 26.2, input validation within the Host Pass creation functionality could allow an authenticated user with Host Pass creation privileges the ability to specify a token expiration duration beyond the intended maximum when generating delegated access tokens. | 4.7 (v3.1, MEDIUM) |
 
 ## Threat intelligence and security research
 

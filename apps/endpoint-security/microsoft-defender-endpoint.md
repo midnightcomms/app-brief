@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Endpoint detection and response platform for telemetry, investigation, and automated response.
 vendor: Microsoft
 website: https://www.microsoft.com/security/business/endpoint-security/microsoft-defender-endpoint
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:09:30Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: Endpoint sensor; feature and version support follow the linked vendor requirements.
@@ -152,15 +152,15 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 5.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 5.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
+| [CVE-2026-105726](https://nvd.nist.gov/vuln/detail/CVE-2026-105726) | 2026-10-13 | Out-of-bounds read in Microsoft Defender allows an authorized attacker to disclose information locally. | 5.5 (v3.1, MEDIUM) |
 | [CVE-2026-54123](https://nvd.nist.gov/vuln/detail/CVE-2026-54123) | 2026-08-11 | Exposure of sensitive information to an unauthorized actor in Microsoft Defender for Endpoint allows an authorized attacker to disclose information locally. | 5.5 (v3.1, MEDIUM) |
 | [CVE-2026-56178](https://nvd.nist.gov/vuln/detail/CVE-2026-56178) | 2026-07-14 | Time-of-check time-of-use (toctou) race condition in Microsoft Defender for Endpoint allows an authorized attacker to elevate privileges locally. | 7.0 (v3.1, HIGH) |
 | [CVE-2026-50658](https://nvd.nist.gov/vuln/detail/CVE-2026-50658) | 2026-07-14 | Time-of-check time-of-use (toctou) race condition in Microsoft Defender allows an authorized attacker to elevate privileges locally. | 7.0 (v3.1, HIGH) |
 | [CVE-2026-50657](https://nvd.nist.gov/vuln/detail/CVE-2026-50657) | 2026-07-14 | Exposure of private personal information to an unauthorized actor in Microsoft Defender allows an authorized attacker to disclose information locally. | 5.5 (v3.1, MEDIUM) |
-| [CVE-2026-45647](https://nvd.nist.gov/vuln/detail/CVE-2026-45647) | 2026-06-09 | Time-of-check time-of-use (toctou) race condition in Microsoft Defender for Endpoint allows an authorized attacker to elevate privileges locally. | 7.0 (v3.1, HIGH) |
 
 ## Threat intelligence and security research
 

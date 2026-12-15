@@ -5,8 +5,8 @@ category: developer-tools
 summary: Python Software Foundation's 3.13 CPython interpreter, with the Windows Store package scoped for endpoint hunts.
 vendor: Python Software Foundation
 website: https://www.python.org/downloads/release/python-31316/
-updated: '2026-12-07'
-updated_utc: '2026-12-07T03:02:20Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: Python Software Foundation Microsoft Store desktop package 9PNRBTZXMB4Z on Windows 10 and later; conventional installers use different paths.
@@ -95,7 +95,7 @@ Python is a dual-use runtime. Presence of the Store interpreter does not identif
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 2.** These CVEs were published from 2026-06-07 through 2026-12-07 UTC and mention this product explicitly; checked 2026-12-07T02:50:35Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 2.** These CVEs were published from 2026-06-15 through 2026-12-15 UTC and mention this product explicitly; checked 2026-12-15T20:18:06Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

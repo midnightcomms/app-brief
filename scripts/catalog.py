@@ -27,6 +27,7 @@ from brief_groups import load_groups as load_brief_groups
 from lolrmm_sources import load as load_lolrmm_sources
 from ranked_catalog import (COUNTRIES as RANK_COUNTRIES, load as load_ranked,
                             path_for as ranked_path, research_key, research_links)
+from asia_catalog import ASIA_COUNTRIES, load as load_asia, path_for as asia_path
 
 ROOT = Path(__file__).resolve().parents[1]
 APPS = ROOT / "apps"
@@ -76,6 +77,14 @@ def read_markdown(path: Path) -> tuple[dict, str]:
     if not isinstance(meta, dict) or not isinstance(meta.get("category"), str) or not meta["category"].strip():
         raise ValueError(f"{path}: category is required")
     return meta, parts[1]
+
+
+def vulnerability_review_max_age_days(cpe: dict, snapshot: dict) -> int:
+    """No mapped CPE and no CVE rows need periodic identity review, not weekly count refresh."""
+    if (cpe.get("status") == "not-found" and not snapshot.get("cves")
+            and snapshot.get("cve_basis", "cpe") == "cpe"):
+        return 30
+    return 7
 
 
 def validate_windows_path_guard(path: Path, meta: dict) -> None:
@@ -147,7 +156,7 @@ def validate_profile(path: Path, meta: dict) -> None:
         raise ValueError(f"{path}: invalid CVE snapshot date") from exc
     if checked_at.tzinfo is None or checked_at > datetime.now(timezone.utc):
         raise ValueError(f"{path}: invalid future CVE snapshot")
-    if (datetime.now(timezone.utc) - checked_at).days > 7:
+    if (datetime.now(timezone.utc) - checked_at).days > vulnerability_review_max_age_days(cpe, snapshot):
         raise ValueError(f"{path}: CVE snapshot is stale; refresh NVD before publication")
     if window_start != six_month_cutoff(checked_at.date()):
         raise ValueError(f"{path}: CVE snapshot window must cover six calendar months")
@@ -1391,7 +1400,7 @@ def agent_instructions() -> str:
     return ('<section class="agent-note" aria-labelledby="agent-note-title">'
             '<h2 id="agent-note-title">/* Agent consumption */</h2>'
             '<pre><code>// GET <a href="catalog.json">catalog.json</a> for structured briefs, provenance, and detection links.\n'
-            '// SELECT applications, rmm_candidates, brief_groups, product_groups, or ranked_applications.\n'
+            '// SELECT applications, rmm_candidates, brief_groups, product_groups, ranked_applications, or asia_ranked_applications.\n'
             '// PRIORITIZE rmm_candidates for new research; they have no verified hunts yet.\n'
             '// COUNT product cards, source charts, briefs, and templates separately.\n'
             '// LINK a chart only after product and OS-specific endpoint evidence is reviewed.\n'
@@ -1427,9 +1436,74 @@ def rank_badges(workplace_rank: int | None, web_ranks: dict[str, int]) -> str:
 
 def chart_regions(records: list[dict]) -> list[str]:
     countries = {country for record in records for country in record.get("country_ranks", {})}
+    asia = {"jp", "kr", "in", "sg", "tw", "hk"}
+    europe = set(RANK_COUNTRIES) - {"us", "gb"} - asia
     return [region for region, present in (("us", "us" in countries),
                                             ("gb", "gb" in countries),
-                                            ("eu", bool(countries - {"us", "gb"}))) if present]
+                                            ("eu", bool(countries & europe)),
+                                            ("asia", bool(countries & asia))) if present]
+
+
+def add_asia_card_data(card: str, records: list[tuple[dict, bool]]) -> str:
+    """Attach reviewed Asia chart identities to one existing homepage card."""
+    opening, separator, rest = card.partition(">")
+    if not separator or not opening.startswith("<a "):
+        raise ValueError("Asia card annotation requires a generated anchor")
+    positions = [record["position"] for record, _ in records]
+    if not positions or any(not isinstance(position, int) for position in positions):
+        raise ValueError("Asia card annotation requires selection positions")
+
+    def append_tokens(attribute: str, additions: list[str]) -> None:
+        nonlocal opening
+        pattern = re.compile(rf'\b{attribute}="([^"]*)"')
+        match = pattern.search(opening)
+        if not match:
+            raise ValueError(f"Asia card is missing {attribute}")
+        tokens = list(dict.fromkeys([*match.group(1).split(),
+                                    *[html.escape(value, quote=True) for value in additions]]))
+        opening = opening[:match.start(1)] + " ".join(tokens) + opening[match.end(1):]
+
+    append_tokens("data-regions", ["asia"])
+    append_tokens("data-chart-os", [record["supported_os"][0].lower() for record, _ in records])
+    append_tokens("data-chart-completed-os", [record["supported_os"][0].lower()
+                                               for record, completed in records if completed])
+    append_tokens("data-chart-in-progress-os", [record["supported_os"][0].lower()
+                                                 for record, completed in records if not completed])
+    append_tokens("data-search", ["asia", *[str(record["source_id"]).lower() for record, _ in records],
+                                  *[record["name"].lower() for record, _ in records],
+                                  *[record["publisher"].lower() for record, _ in records]])
+    asia_os = list(dict.fromkeys(record["supported_os"][0].lower() for record, _ in records))
+    asia_completed_os = list(dict.fromkeys(record["supported_os"][0].lower()
+                                              for record, completed in records if completed))
+    asia_pending_os = list(dict.fromkeys(record["supported_os"][0].lower()
+                                            for record, completed in records if not completed))
+    opening += (f' data-asia-os="{html.escape(" ".join(asia_os), quote=True)}"'
+                f' data-asia-completed-os="{html.escape(" ".join(asia_completed_os), quote=True)}"'
+                f' data-asia-in-progress-os="{html.escape(" ".join(asia_pending_os), quote=True)}"')
+    update_match = re.search(r'\bdata-updated="([^"]+)"', opening)
+    if not update_match:
+        raise ValueError("Asia card is missing its UTC update time")
+    card_updated = max(update_match.group(1),
+                       *[record["source_as_of_utc"] for record, _ in records])
+    opening = (opening[:update_match.start(1)] + card_updated
+               + opening[update_match.end(1):])
+    if 'data-chart="false"' in opening:
+        opening = opening.replace('data-chart="false"', 'data-chart="true"', 1)
+    opening += f' data-asia-rank="{min(positions)}"'
+    badge = (f'<span class="rank-badges"><span class="rank-badge">'
+             f'Asia selection #{min(positions)}</span></span>')
+    pending_os = list(dict.fromkeys(record["supported_os"][0] for record, completed in records
+                                    if not completed))
+    if pending_os:
+        badge += (f'<span class="card-chart-note">Asia chart in progress: '
+                  f'{html.escape(", ".join(pending_os))}</span>')
+    rest, updated_labels = re.subn(
+        r'<small>Updated [^<]*? · ([^<]+)</small>',
+        lambda match: (f'{badge}<small>Card updated {card_updated} UTC · '
+                       f'{match.group(1)}</small>'), rest, count=1)
+    if updated_labels != 1:
+        raise ValueError("Asia card needs a visible update label")
+    return opening + separator + rest
 
 
 def chart_rank_note(record: dict) -> str:
@@ -1497,6 +1571,13 @@ def build() -> None:
     linked_chart_research = research_links(ranked_records)
     chart_groups, chart_group_by_member = load_groups(ranked_records, linked_chart_research)
     identity_links = load_chart_identity_links(ranked_records, linked_chart_research, chart_group_by_member)
+    asia_snapshot, asia_records, asia_links = load_asia()
+    base_by_key = {research_key(record): record for record in ranked_records}
+    asia_by_brief: dict[str, list[dict]] = {}
+    for record in asia_records:
+        link = asia_links.get((record["source_type"], str(record["source_id"])))
+        if link:
+            asia_by_brief.setdefault(link["brief_slug"], []).append(record)
     linked_by_brief: dict[str, list[dict]] = {}
     pending_by_brief: dict[str, list[dict]] = {}
     for record in ranked_records:
@@ -1521,6 +1602,7 @@ def build() -> None:
     (SITE / "apps").mkdir(parents=True)
     (SITE / "brief-groups").mkdir(parents=True)
     (SITE / "ranked-apps").mkdir(parents=True)
+    (SITE / "ranked-asia").mkdir(parents=True)
     (SITE / "ranked-products").mkdir(parents=True)
     (SITE / "rmm-candidates").mkdir(parents=True)
     (SITE / "downloads").mkdir(parents=True)
@@ -1532,6 +1614,7 @@ def build() -> None:
     cards = []
     categories = sorted({m["category"] for m, _ in found} |
                         {ranked_path(r).parent.name for r in ranked_records} |
+                        {asia_path(r).parent.name for r in asia_records} |
                         {group["category"] for group in chart_groups} |
                         {group["category"] for group in brief_groups})
     as_of = datetime.now(timezone.utc).date()
@@ -1610,6 +1693,14 @@ def build() -> None:
             ranking_rows.append(f'<li>{html.escape(chart_record["supported_os"][0])} chart identity: '
                                 f'<a href="../../ranked-apps/{chart_page}/index.html">'
                                 f'{html.escape(chart_rank_note(chart_record))}</a> · endpoint research in progress</li>')
+        asia_charts = asia_by_brief.get(slug, [])
+        for asia_record in asia_charts:
+            asia_page = asia_path(asia_record).stem
+            ranking_rows.append(
+                f'<li>Asia desktop selection #{asia_record["position"]}: '
+                f'<a href="../../ranked-asia/{html.escape(asia_page, quote=True)}/index.html">'
+                f'{html.escape(asia_record["supported_os"][0])} chart record</a>. '
+                'The selection position interleaves separate country charts.</li>')
         ranking_panel = ('<section class="rankings"><h2>Popularity rankings</h2><ul>' + ''.join(ranking_rows) + '</ul><p>Source-specific ranks measure different kinds of use. They do not establish endpoint installation.</p></section>') if ranking_rows else ''
         packages_panel = chart_packages_panel(linked_charts, linked_chart_research)
         pending_panel = pending_chart_panel(pending_charts, identity_links)
@@ -1625,10 +1716,11 @@ def build() -> None:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
         review_signers = [item["name"] for item in meta["signing_review"].get("signers", [])]
-        search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *meta["cpe"]["identifiers"], *[x["id"] for x in meta["cve_snapshot"]["cves"]], *[x["name"] for x in meta["supported_os"]], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["value"] for inventory in meta.get("platform_indicators", {}).values() for kind in ("processes", "paths") for x in inventory.get(kind, [])], *[x["subject"] for x in indicators["certificates"]], *review_signers, *[record["name"] for record in linked_charts + pending_charts], *[research_key(record)[1] for record in linked_charts + pending_charts]])
+        search_text = " ".join([meta["title"], meta["vendor"], meta["summary"], *meta["cpe"]["identifiers"], *[x["id"] for x in meta["cve_snapshot"]["cves"]], *[x["name"] for x in meta["supported_os"]], *[x["value"] for kind in ("binaries", "paths", "domains") for x in indicators.get(kind, [])], *[x["value"] for inventory in meta.get("platform_indicators", {}).values() for kind in ("processes", "paths") for x in inventory.get(kind, [])], *[x["subject"] for x in indicators["certificates"]], *review_signers, *[record["name"] for record in linked_charts + pending_charts], *[research_key(record)[1] for record in linked_charts + pending_charts], *[record["name"] for record in asia_charts], *[str(record["source_id"]) for record in asia_charts]])
         profile_card_search[slug] = search_text
         signing_note = signer_card(meta, as_of)
-        agent_entries[-1]["rankings"] = {"workplace_global": workplace_rank, "consumer_web": web_ranks}
+        agent_entries[-1]["rankings"] = {"workplace_global": workplace_rank, "consumer_web": web_ranks,
+                                           "asia_selection_positions": [record["position"] for record in asia_charts]}
         card_os_names = list(dict.fromkeys([item["name"] for item in meta["supported_os"]
                                              if item["name"].lower() in ("windows", "macos", "linux")] +
                                             [record["supported_os"][0] for record in pending_charts]))
@@ -1828,10 +1920,7 @@ def build() -> None:
         source_meta, source_body = read_markdown(source_path)
         app_slug = source_meta["slug"]
         source_url = f"https://github.com/midnightcomms/app-brief/blob/main/{source_path.relative_to(ROOT).as_posix()}"
-        regions = ["us" if "us" in ranks else "",
-                   "gb" if "gb" in ranks else "",
-                   "eu" if any(country not in ("us", "gb") for country in ranks) else ""]
-        regions = [item for item in regions if item]
+        regions = chart_regions([record])
         ranked_entries.append({"source_type": kind, "source_id": source_id, "title": record["name"],
                                "category": source_meta["category"], "publisher": record["publisher"],
                                "supported_os": record["supported_os"],
@@ -1943,6 +2032,113 @@ def build() -> None:
                                       "reviewed_utc": group["reviewed_utc"],
                                       "supported_os": os_names, "identity_evidence": group["identity_evidence"],
                                       "scope_note": group["scope_note"], "chart_records": member_entries})
+    def brief_card_page(brief_slug: str) -> str:
+        group = brief_group_by_slug.get(brief_slug)
+        return (f"brief-groups/{group['slug']}/index.html" if group
+                else f"apps/{brief_slug}/index.html")
+
+    asia_entries = []
+    asia_card_records: dict[str, list[tuple[dict, bool]]] = {}
+    asia_rows = []
+    for record in asia_records:
+        key = (record["source_type"], str(record["source_id"]))
+        link = asia_links.get(key)
+        chart_page = f"ranked-asia/{asia_path(record).stem}/index.html"
+        if link:
+            display_page = brief_card_page(link["brief_slug"])
+        elif key in identity_links:
+            display_page = brief_card_page(identity_links[key]["brief_slug"])
+        elif key in chart_group_by_member:
+            display_page = f"ranked-products/{chart_group_by_member[key]['slug']}/index.html"
+        elif key in base_by_key:
+            display_page = f"ranked-apps/{ranked_path(base_by_key[key]).stem}/index.html"
+        else:
+            display_page = chart_page
+        asia_card_records.setdefault(display_page, []).append((record, bool(link)))
+        source_path = asia_path(record)
+        source_meta, source_body = read_markdown(source_path)
+        source_url = ("https://github.com/midnightcomms/app-brief/blob/main/"
+                      + source_path.relative_to(ROOT).as_posix())
+        status = "completed" if link else "in-progress"
+        asia_entries.append({"position": record["position"], "source_type": key[0],
+                             "source_id": key[1], "title": record["name"],
+                             "category": source_meta["category"], "publisher": record["publisher"],
+                             "supported_os": record["supported_os"],
+                             "country_ranks": record["country_ranks"],
+                             "selection_chart_url": record["chart_url"],
+                             "store_url": record["store_url"],
+                             "platform_evidence_url": record["platform_evidence_url"],
+                             "source_markdown": source_url, "status": status,
+                             "page": display_page, "chart_page": chart_page,
+                             "research_brief": (f"apps/{link['brief_slug']}/index.html" if link else None),
+                             "base_chart_page": (f"ranked-apps/{ranked_path(base_by_key[key]).stem}/index.html"
+                                                 if key in base_by_key else None)})
+        related_link = ('' if display_page == chart_page else
+                        f' · <a href="../../{html.escape(display_page, quote=True)}">'
+                        f'{"Open researched brief" if link else "Open application card"}</a>')
+        detail = (f'<p class="eyebrow">Asia desktop chart · {html.escape(source_meta["category"].replace("-", " "))}</p>'
+                  f'<h1 class="profile-title">{html.escape(record["name"])}</h1>'
+                  f'<span class="status-badge {status}">{"Completed" if link else "In progress"}</span>'
+                  f'<p class="updated">Last updated <time datetime="{source_meta["updated_utc"]}">'
+                  f'{source_meta["updated_utc"]} UTC</time></p>'
+                  f'<article>{MD.render(re.sub(r"^\s*# [^\n]+\n", "", source_body, count=1))}</article>'
+                  f'<p><a href="{html.escape(source_url, quote=True)}">View source Markdown</a>'
+                  f'{related_link}</p>')
+        destination = SITE / "ranked-asia" / source_path.stem
+        destination.mkdir()
+        (destination / "index.html").write_text(page(record["name"], detail, "../../"), encoding="utf-8")
+        market_ranks = ", ".join(f'{ASIA_COUNTRIES[country]} #{values["free"]}'
+                                  for country, values in record["country_ranks"].items())
+        asia_rows.append(
+            f'<tr><td>{record["position"]}</td><td><a href="../{html.escape(chart_page, quote=True)}">'
+            f'{html.escape(record["name"])}</a><br>{html.escape(record["publisher"])}</td>'
+            f'<td>{html.escape(record["supported_os"][0])}</td>'
+            f'<td>{html.escape(market_ranks)}</td>'
+            f'<td><span class="status-badge {status}">{"Completed" if link else "In progress"}</span>'
+            f'<br><a href="../{html.escape(display_page, quote=True)}">Open card</a></td></tr>')
+        if display_page == chart_page:
+            category_label = source_meta["category"].replace("-", " ")
+            cards.append(
+                f'<a class="card chart-card" href="{html.escape(chart_page, quote=True)}" '
+                f'data-status="in-progress" data-record-type="chart" data-chart="true" '
+                f'data-os="{record["supported_os"][0].lower()}" data-chart-os="" '
+                f'data-chart-completed-os="" data-chart-in-progress-os="" '
+                f'data-regions="" data-workplace-rank="" data-web-rank="" '
+                f'data-category="{html.escape(source_meta["category"], quote=True)}" '
+                f'data-title="{html.escape(record["name"], quote=True)}" '
+                f'data-vendor="{html.escape(record["publisher"], quote=True)}" '
+                f'data-updated="{html.escape(source_meta["updated_utc"], quote=True)}" '
+                f'data-threat-intel="false" '
+                f'data-search="{html.escape((record["name"] + " " + record["publisher"] + " " + category_label + " " + key[1]).lower(), quote=True)}">'
+                f'<div class="card-top"><span class="eyebrow">{html.escape(category_label)}</span>'
+                '<span class="status-badge in-progress">In progress</span></div>'
+                f'<strong>{html.escape(record["name"])}</strong>'
+                f'<span>{html.escape(record["publisher"])}</span>'
+                f'<span class="card-platforms"><span>{record["supported_os"][0]}</span></span>'
+                f'<small>Updated {source_meta["updated_utc"]} UTC · Asia chart record</small></a>')
+    seen_asia_cards = set()
+    for index, card in enumerate(cards):
+        match = re.search(r'^<a\b[^>]*\bhref="([^"]+)"', card)
+        if not match:
+            raise ValueError("homepage card lacks a safe href")
+        href = html.unescape(match.group(1))
+        if href in asia_card_records:
+            seen_asia_cards.add(href)
+            cards[index] = add_asia_card_data(card, asia_card_records[href])
+    if seen_asia_cards != set(asia_card_records):
+        raise ValueError("Asia selection has no matching homepage card")
+    asia_body = (
+        '<p class="eyebrow">Desktop chart selection</p><h1 class="profile-title">Asia: first 50</h1>'
+        f'<p>Reviewed {html.escape(asia_snapshot["as_of_utc"])} UTC. These are the first 50 distinct '
+        'desktop listings selected across official PC and Mac charts in Japan, South Korea, India, '
+        'Singapore, Taiwan, and Hong Kong. The numbered position is the selection order across '
+        'separate country charts; each country position is shown independently. A chart listing '
+        'does not establish installation on an endpoint.</p>'
+        '<div class="table-wrap"><table><thead><tr><th>Selection</th><th>Application</th>'
+        '<th>OS</th><th>Country chart positions</th><th>Research</th></tr></thead>'
+        f'<tbody>{"".join(asia_rows)}</tbody></table></div>')
+    (SITE / "ranked-asia" / "index.html").write_text(
+        page("Asia desktop selection", asia_body, "../"), encoding="utf-8")
     options = "".join(f'<option value="{html.escape(c)}">{html.escape(c.upper())}</option>' for c in categories)
     for _, suffix, key in BUNDLE_TYPES:
         write_bundle(bundle_dir / f"{key}-all.zip", {name: content for name, content in all_downloads.items() if name.endswith(suffix)})
@@ -1950,6 +2146,10 @@ def build() -> None:
     completed_card_count = len(found) - sum(len(group["members"]) - 1 for group in brief_groups)
     last_card_updated = latest_card_update(cards)
     home = f'<section class="hero"><p class="eyebrow">APPLICATION PRESENCE CATALOG</p><h1 aria-label="Hunt team .5%">Hunt team <img class="milk-carton" src="assets/milk-carton.webp" alt=""></h1><p>Research-backed briefs and detection hunts.</p></section>{agent_instructions()}<section class="catalog-downloads"><h2>Download detection templates</h2><p>Validated templates for the full catalog, grouped by application in each archive.</p>{bundle_actions(all_downloads, "")}</section><section class="controls"><div class="search-control"><label for="search">Search applications</label><div class="search-shell"><input id="search" type="search" placeholder="Try ChatGPT, remote access, or a domain" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"><div id="suggestions" class="suggestions" role="listbox" hidden></div></div><p class="field-hint">Suggestions appear as you type. Use arrow keys and Enter to open a brief.</p></div><div class="filter-control"><label for="category">Category</label><select id="category"><option value="">All categories</option>{options}</select></div><div class="intel-filter"><label for="intel-only">Threat intelligence</label><label class="intel-toggle" for="intel-only"><input id="intel-only" type="checkbox"><span>Findings only</span></label><p class="field-hint">{intel_count} briefs with linked research from the past six months.</p></div></section><p id="count" class="result-count" role="status"></p><section class="grid" id="cards">{"".join(cards)}</section><nav id="pagination" class="pagination" aria-label="Application pages"></nav><p class="footnote">{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation. <a href="https://github.com/midnightcomms/app-brief/blob/main/docs/selection-methodology.md">Selection methodology</a></p>'
+    home = home.replace('<section class="controls">',
+                        '<p class="cohort-link"><a href="ranked-asia/index.html">'
+                        'Browse the first 50 Asia desktop listings and their country chart positions</a></p>'
+                        '<section class="controls">', 1)
     home = home.replace(
         '<p>Research-backed briefs and detection hunts.</p></section>',
         f'<p class="hero-summary">Research-backed briefs and detection hunts.</p>'
@@ -1959,9 +2159,9 @@ def build() -> None:
     home = home.replace('Research-backed briefs and detection hunts.',
                         f'{completed_card_count} completed cards ({len(found)} briefs) · {kql_count} KQL.')
     home = home.replace('placeholder="Try ChatGPT, remote access, or a domain"', 'placeholder="Search apps, vendors, domains"')
-    home = home.replace('<div class="intel-filter">', '<div class="filter-control"><label for="status">Status</label><select id="status"><option value="">All statuses</option><option value="completed">Completed</option><option value="in-progress">In progress</option></select><p class="field-hint">Charts are completed only after a matching brief has evidence for that operating system. One brief can produce several queries.</p></div><div class="filter-control"><label for="ranking">Ranking</label><select id="ranking"><option value="">All rankings</option><option value="chart">Desktop charts</option><option value="workplace">Workplace adoption</option><option value="web">Consumer web</option></select></div><div class="filter-control"><label for="os">Operating system</label><select id="os"><option value="">All systems</option><option value="windows">Windows</option><option value="macos">macOS</option><option value="linux">Linux</option></select></div><div class="filter-control"><label for="region">Region</label><select id="region"><option value="">All regions</option><option value="us">United States</option><option value="gb">United Kingdom</option><option value="eu">European Union</option></select></div><div class="intel-filter">')
+    home = home.replace('<div class="intel-filter">', '<div class="filter-control"><label for="status">Status</label><select id="status"><option value="">All statuses</option><option value="completed">Completed</option><option value="in-progress">In progress</option></select><p class="field-hint">Charts are completed only after a matching brief has evidence for that operating system. One brief can produce several queries.</p></div><div class="filter-control"><label for="ranking">Ranking</label><select id="ranking"><option value="">All rankings</option><option value="chart">Desktop charts</option><option value="asia">Asia first 50</option><option value="workplace">Workplace adoption</option><option value="web">Consumer web</option></select></div><div class="filter-control"><label for="os">Operating system</label><select id="os"><option value="">All systems</option><option value="windows">Windows</option><option value="macos">macOS</option><option value="linux">Linux</option></select></div><div class="filter-control"><label for="region">Region</label><select id="region"><option value="">All regions</option><option value="us">United States</option><option value="gb">United Kingdom</option><option value="eu">European Union</option><option value="asia">Asia</option></select></div><div class="intel-filter">')
     home = home.replace('<div class="intel-filter">', '<div class="filter-control"><label for="sort">Sort cards</label><select id="sort"><option value="suggested">Suggested</option><option value="az">Name: A–Z</option><option value="updated-newest">Last updated: newest</option><option value="updated-oldest">Last updated: oldest</option></select></div><div class="intel-filter">')
-    home = home.replace(f'{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation.', f'{completed_card_count:,} completed application cards represent {len(found)} completed briefs; product-family cards combine multiple briefs. The catalog also has {len(cards) - completed_card_count:,} in-progress cards and {len(ranked_records):,} source chart records. Of those chart records, {len(linked_chart_research)} are completed and {len(ranked_records) - len(linked_chart_research)} are in progress. A completed chart opens a brief with evidence for that chart’s operating system. Each source chart identity and rank remains available on its product page. Windows PC charts, Mac charts, Flathub, workplace adoption, and web traffic measure different things. A chart entry or web visit does not prove endpoint installation.')
+    home = home.replace(f'{len(found)} application briefs in {len(categories)} categories. The AI web cohort follows a published traffic list; a web visit does not prove software installation.', f'{completed_card_count:,} completed application cards represent {len(found)} completed briefs; product-family cards combine multiple briefs. The catalog also has {len(cards) - completed_card_count:,} in-progress cards and {len(ranked_records):,} source chart records plus 50 reviewed Asia chart records. Of the base chart records, {len(linked_chart_research)} are completed and {len(ranked_records) - len(linked_chart_research)} are in progress. A completed chart opens a brief with evidence for that chart’s operating system. Each source chart identity and rank remains available on its product page. Windows PC charts, Mac charts, the Asia selection, Flathub, workplace adoption, and web traffic measure different things. A chart entry or web visit does not prove endpoint installation.')
     home += ('<section class="credits" aria-labelledby="credits-title"><h2 id="credits-title">Credits and sources</h2>'
              f'<p><a href="https://lolrmm.io/">LOLRMM</a>, a <a href="https://www.magicsword.io/">MagicSword</a> '
              f'community project, supplied {lolrmm_source["source_rmm_record_count"]} RMM-classified research leads. '
@@ -1981,7 +2181,8 @@ def build() -> None:
                 "rmm_candidates": rmm_entries,
                 "rmm_source_matches": [{"name": item["name"], "brief_slug": item["brief_slug"],
                                         "source_urls": item["source_urls"]} for item in lolrmm_matches],
-                "ranked_applications": ranked_entries, "product_groups": product_group_entries,
+                "ranked_applications": ranked_entries, "asia_ranked_applications": asia_entries,
+                "product_groups": product_group_entries,
                 "brief_groups": brief_group_entries,
                 "identity_only_links": [{"source_type": key[0], "source_id": key[1],
                                          **{field: value for field, value in link.items() if field != "record"}}
@@ -1992,12 +2193,13 @@ def build() -> None:
                 "ranking_sources": {**{name: {key: value for key, value in payload.items() if key != "applications"}
                                        for name, payload in desktop_sources.items()},
                                     "desktop": {key: value for key, value in ranked_snapshot.items() if key != "applications"},
+                                    "asia": {key: value for key, value in asia_snapshot.items() if key != "applications"},
                                     "workplace": {key: value for key, value in workplace_snapshot.items() if key != "applications"},
                                     "web": {key: value for key, value in web_snapshot.items() if key != "country_domains"}}}
     (SITE / "catalog.json").write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     shutil.copy2(ROOT / "schema" / "current.json", SITE / "schema-provenance.json")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"Built {len(found)} reviewed briefs and {len(ranked_records)} chart pages")
+    print(f"Built {len(found)} reviewed briefs, {len(ranked_records)} base chart pages, and {len(asia_records)} Asia chart pages")
 
 
 if __name__ == "__main__":

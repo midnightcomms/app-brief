@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Trend Micro Deep Security workload protection agent for Windows and Linux hosts, separate from Apex One.
 vendor: Trend Micro
 website: https://www.trendmicro.com/en_us/business/products/hybrid-cloud/deep-security.html
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:14:14Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:04:59Z'
 supported_os:
 - name: Windows
   scope: Deep Security Agent 20 for Windows hosts.
@@ -67,7 +67,6 @@ cve_snapshot:
 
 NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Trend%20Micro%20Deep%20Security%20Agent). No exact current Deep Security Agent 20 CPE-to-build mapping was verified; manager and agent vulnerabilities are separate.
 
-
 ## Application brief
 
 Deep Security Agent protects servers and cloud workloads with policy-selected anti-malware, intrusion prevention, integrity monitoring, and other modules. Its [version 20 system requirements](https://help.deepsecurity.trendmicro.com/20_0/on-premise/system-requirements.html) list Windows and Linux agents, plus other Unix platforms outside this catalog; macOS is not listed as a supported agent OS.
@@ -105,7 +104,6 @@ Separate this `ds_agent` lineage from Apex One`s `NTRtScan.exe` endpoint client.
 ## CVEs published in the past six months
 
 **NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T16:11:23Z. This is not a claim of zero vulnerabilities.
-
 
 ## Threat intelligence and security research
 

@@ -4,7 +4,7 @@ description: Finds macOS processes associated with DigiDoc4 for Windows; corrobo
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://www.id.ee/en/developer-and-administrator/developers/id-software-architecture
 falsepositives:

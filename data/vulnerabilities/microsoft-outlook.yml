@@ -2,19 +2,97 @@ cpe:
   status: not-found
   identifiers: []
   source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft+Outlook+Mac
-  scope_note: No standalone CPE was verified for both the Mac App Store item and the
-    new Windows Store Microsoft.OutlookForWindows package; Office suite and classic
-    Outlook CPEs require affected-build evidence before assignment.
+  scope_note: No standalone CPE was verified for both the Mac App Store item and the new Windows Store
+    Microsoft.OutlookForWindows package; Office suite and classic Outlook CPEs require affected-build
+    evidence before assignment. Additional NVD-analyzed macOS Microsoft 365 product configurations identify
+    Office Outlook, but do not establish exposure in the new Outlook Windows Store package. The 2026-12-08
+    Office Outlook records lack affected-product configurations and are omitted pending edition review.
 cve_basis: product-mention
 cves:
 - id: CVE-2026-70291
   published_utc: '2026-10-13'
-  summary: A heap-based buffer overflow in Microsoft Office Outlook can permit remote
-    code execution; NVD lists Microsoft Office 365 for Mac before 16.114.26101123
-    among affected products.
+  summary: A heap-based buffer overflow in Microsoft Office Outlook can permit remote code execution;
+    NVD lists Microsoft Office 365 for Mac before 16.114.26101123 among affected products.
   score: 9.8
   score_version: '3.1'
   severity: CRITICAL
   evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-70291
-checked_utc: '2026-12-07T03:40:05Z'
-window_start_utc: '2026-06-07'
+- id: CVE-2026-78509
+  published_utc: '2026-09-08'
+  summary: Heap-based buffer overflow in Microsoft Office Outlook allows an unauthorized attacker to execute
+    code over a network.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-78509
+  scope_note: NVD identifies Microsoft Office Outlook and an affected Microsoft 365 for Mac CPE. This
+    is scoped to the macOS Office edition; it does not establish exposure in the distinct new Outlook
+    for Windows Store package. Confirm installed Mac build.
+- id: CVE-2026-78520
+  published_utc: '2026-09-08'
+  summary: Out-of-bounds read in Microsoft Office Outlook allows an unauthorized attacker to execute code
+    over a network.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-78520
+  scope_note: NVD identifies Microsoft Office Outlook and an affected Microsoft 365 for Mac CPE. This
+    is scoped to the macOS Office edition; it does not establish exposure in the distinct new Outlook
+    for Windows Store package. Confirm installed Mac build.
+- id: CVE-2026-78525
+  published_utc: '2026-09-08'
+  summary: Use after free in Microsoft Office Outlook allows an unauthorized attacker to execute code
+    over a network.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-78525
+  scope_note: NVD identifies Microsoft Office Outlook and an affected Microsoft 365 for Mac CPE. This
+    is scoped to the macOS Office edition; it does not establish exposure in the distinct new Outlook
+    for Windows Store package. Confirm installed Mac build.
+- id: CVE-2026-110068
+  published_utc: '2026-11-10'
+  summary: Use after free in Microsoft Office Outlook allows an unauthorized attacker to execute code
+    over a network.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-110068
+  scope_note: NVD identifies Microsoft Office Outlook and an affected Microsoft 365 for Mac CPE. This
+    is scoped to the macOS Office edition; it does not establish exposure in the distinct new Outlook
+    for Windows Store package. Confirm installed Mac build.
+- id: CVE-2026-88156
+  published_utc: '2026-10-13'
+  summary: Stack-based buffer overflow in Microsoft Office Outlook allows an unauthorized attacker to
+    execute code over a network.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-88156
+  scope_note: NVD identifies Microsoft Office Outlook and an affected Microsoft 365 for Mac CPE. This
+    is scoped to the macOS Office edition; it does not establish exposure in the distinct new Outlook
+    for Windows Store package. Confirm installed Mac build.
+- id: CVE-2026-108448
+  published_utc: '2026-10-15'
+  summary: Heap-based buffer overflow in Microsoft Office Outlook allows an unauthorized attacker to execute
+    code over a network.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-108448
+  scope_note: NVD identifies Microsoft Office Outlook and an affected Microsoft 365 for Mac CPE. This
+    is scoped to the macOS Office edition; it does not establish exposure in the distinct new Outlook
+    for Windows Store package. Confirm installed Mac build.
+- id: CVE-2026-70281
+  published_utc: '2026-10-13'
+  summary: Out-of-bounds read in Microsoft Office Outlook allows an unauthorized attacker to disclose
+    information over a network.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-70281
+  scope_note: NVD identifies Microsoft Office Outlook and an affected Microsoft 365 for Mac CPE. This
+    is scoped to the macOS Office edition; it does not establish exposure in the distinct new Outlook
+    for Windows Store package. Confirm installed Mac build.
+checked_utc: '2026-12-15T20:18:06Z'
+window_start_utc: '2026-06-15'

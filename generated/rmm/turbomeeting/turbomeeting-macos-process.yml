@@ -4,7 +4,7 @@ description: Finds macOS processes associated with TurboMeeting; corroborate wit
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://www.rhubcom.com/user_reference/RHUBUserManual.pdf#page=13
 falsepositives:

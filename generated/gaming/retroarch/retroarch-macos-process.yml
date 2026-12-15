@@ -4,7 +4,7 @@ description: Finds macOS processes associated with RetroArch; corroborate with p
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://github.com/libretro/docs/blob/master/docs/guides/cli-intro.md
 falsepositives:

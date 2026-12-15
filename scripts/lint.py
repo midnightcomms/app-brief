@@ -14,6 +14,7 @@ from pathlib import Path
 import yaml
 
 from catalog import GENERATED, ROOT, expected_files, profiles, publisher_facts, ranking_snapshots, read_markdown
+from asia_catalog import load as load_asia
 from ranked_catalog import load as load_ranked
 from lolrmm_sources import load as load_lolrmm_sources
 from schema_check import REQUIRED
@@ -92,6 +93,10 @@ def lint(schema_path: Path, allow_fixture: bool = False) -> list[str]:
         ranking_snapshots()
     except (OSError, ValueError, KeyError, TypeError) as exc:
         errors.append(f"rankings: {exc}")
+    try:
+        load_asia()
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        errors.append(f"Asia rankings: {exc}")
     schema: dict = {}
     try:
         schema = json.loads(schema_path.read_text(encoding="utf-8"))

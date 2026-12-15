@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Rock
   Remote Desktop; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://forum.visionapp.com/showthread.php?tid=13795
 - https://lolrmm.io/tools/rocket-remote-desktop/

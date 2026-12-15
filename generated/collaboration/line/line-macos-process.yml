@@ -1,0 +1,21 @@
+title: LINE macOS Process Presence
+id: b1b860a2-be79-5bfe-96b9-e9bbd875a5cb
+description: Finds macOS processes associated with LINE; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-15'
+references:
+- https://qiita.com/kaizen_nagoya/items/98e0b60984ceb7bf8507
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /LINE
+  condition: selection

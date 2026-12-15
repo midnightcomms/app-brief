@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Rocket Remote Desktop for a
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://forum.visionapp.com/showthread.php?tid=13795
 - https://lolrmm.io/tools/rocket-remote-desktop/

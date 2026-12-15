@@ -3,7 +3,7 @@ id: bd6c495e-4a84-56b1-a982-350c0329a6f5
 description: Finds Telegram Desktop process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://github.com/ScoopInstaller/Extras/blob/master/bucket/telegram.json
 falsepositives:

@@ -3,7 +3,7 @@ id: 44ee00c1-5c9d-504e-9f7c-0cb581c2a2c9
 description: Finds Python 3.13 process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://github.com/wazuh/wazuh/issues/37440
 - https://pip.pypa.io/en/stable/cli/pip_install/

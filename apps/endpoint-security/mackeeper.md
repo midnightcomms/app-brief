@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Mac-only security and maintenance application combining antivirus, cleanup, privacy and optional VPN features.
 vendor: Clario Tech FZCO
 website: https://mackeeper.com/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:25:09Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:04:59Z'
 supported_os:
 - name: macOS
   scope: MacKeeper 7.8 supports macOS 10.15 and later; no Windows or Linux MacKeeper build.
@@ -49,7 +49,6 @@ platform_indicators:
 ## CPE and vulnerability identity
 
 NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=MacKeeper). Historical MacKeeper records do not establish a current version 7.8 CPE or an exhaustive six-month CVE association.
-
 
 ## Application brief
 

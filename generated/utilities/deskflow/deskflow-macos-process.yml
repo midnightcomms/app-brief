@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Deskflow; corroborate with pa
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://github.com/deskflow/deskflow/issues/9271
 - https://github.com/deskflow/deskflow/wiki/Command-Line/1dd9cf1b85b3ce9539f4d16c83189dbc8b0b3266

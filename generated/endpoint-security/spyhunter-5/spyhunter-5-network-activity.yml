@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with SpyH
   5; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://www.advanceduninstaller.com/SpyHunter-5-86512010e927cd69a5eb0ae8f8460a23-application.htm
 falsepositives:

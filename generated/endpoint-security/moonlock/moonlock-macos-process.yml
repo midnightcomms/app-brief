@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Moonlock; corroborate with pa
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://forums.macrumors.com/threads/how-to-find-memory-hog-37-gb-swap-used-after-boot.2482916/
 falsepositives:

@@ -4,7 +4,7 @@ description: Finds Linux processes associated with LM Studio; corroborate with p
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://github.com/flathub/ai.lmstudio.lm-studio/blob/master/ai.lmstudio.lm-studio.yaml
 falsepositives:

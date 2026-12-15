@@ -4,7 +4,7 @@ description: Finds Windows processes associated with NANO Antivirus for applicat
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://nanoav.pro/en/support/faq.html
 falsepositives:

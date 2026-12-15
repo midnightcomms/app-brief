@@ -3,7 +3,7 @@ id: 4ce4d4bd-4918-512d-a881-e12307c6a8d9
 description: Finds SolarWinds Dameware process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://documentation.solarwinds.com/en/success_center/dameware/content/install-dameware-client-centralized.htm
 - https://lolrmm.io/tools/dameware/

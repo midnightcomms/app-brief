@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Zabbix Agent for applicatio
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://www.zabbix.com/documentation/current/en/manual/installation/install/win_msi
 falsepositives:

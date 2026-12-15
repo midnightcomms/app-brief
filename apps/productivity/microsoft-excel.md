@@ -5,8 +5,8 @@ category: productivity
 summary: Microsoft 365 spreadsheet application for calculations, analysis, and collaboration.
 vendor: Microsoft
 website: https://www.microsoft.com/microsoft-365/excel
-updated: '2026-12-06'
-updated_utc: '2026-12-06T13:48:00Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: Desktop app; feature and version support follow the linked vendor requirements.
@@ -91,7 +91,7 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 97.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 87.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
@@ -182,16 +182,6 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 | [CVE-2026-50675](https://nvd.nist.gov/vuln/detail/CVE-2026-50675) | 2026-07-14 | Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
 | [CVE-2026-50408](https://nvd.nist.gov/vuln/detail/CVE-2026-50408) | 2026-07-14 | Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally. | 5.5 (v3.1, MEDIUM) |
 | [CVE-2026-48580](https://nvd.nist.gov/vuln/detail/CVE-2026-48580) | 2026-07-14 | Untrusted pointer dereference in Microsoft Office Excel allows an unauthorized attacker to disclose information locally. | 5.5 (v3.1, MEDIUM) |
-| [CVE-2026-45649](https://nvd.nist.gov/vuln/detail/CVE-2026-45649) | 2026-06-09 | Improper access control in Office for Android allows an unauthorized attacker to perform spoofing locally. | 7.1 (v3.1, HIGH) |
-| [CVE-2026-45469](https://nvd.nist.gov/vuln/detail/CVE-2026-45469) | 2026-06-09 | Integer underflow (wrap or wraparound) in Microsoft Office Excel allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
-| [CVE-2026-45455](https://nvd.nist.gov/vuln/detail/CVE-2026-45455) | 2026-06-09 | Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally. | 4.3 (v3.1, MEDIUM) |
-| [CVE-2026-44823](https://nvd.nist.gov/vuln/detail/CVE-2026-44823) | 2026-06-09 | Numeric truncation error in Microsoft Office Excel allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
-| [CVE-2026-44822](https://nvd.nist.gov/vuln/detail/CVE-2026-44822) | 2026-06-09 | Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information over a network. | 8.2 (v3.1, HIGH) |
-| [CVE-2026-44820](https://nvd.nist.gov/vuln/detail/CVE-2026-44820) | 2026-06-09 | Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
-| [CVE-2026-44818](https://nvd.nist.gov/vuln/detail/CVE-2026-44818) | 2026-06-09 | Concurrent execution using shared resource with improper synchronization ('race condition') in Microsoft Office Excel allows an unauthorized attacker to execute code locally. | 7.0 (v3.1, HIGH) |
-| [CVE-2026-44817](https://nvd.nist.gov/vuln/detail/CVE-2026-44817) | 2026-06-09 | Access of resource using incompatible type ('type confusion') in Microsoft Office Excel allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
-| [CVE-2026-44812](https://nvd.nist.gov/vuln/detail/CVE-2026-44812) | 2026-06-09 | Integer overflow or wraparound in Windows Win32K - GRFX allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
-| [CVE-2026-44803](https://nvd.nist.gov/vuln/detail/CVE-2026-44803) | 2026-06-09 | Integer overflow or wraparound in Windows Win32K - GRFX allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
 
 ## Threat intelligence and security research
 

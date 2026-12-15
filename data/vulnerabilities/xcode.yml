@@ -3,9 +3,9 @@ cpe:
   identifiers:
   - cpe:2.3:a:apple:xcode:*:*:*:*:*:*:*:*
   source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Xcode
-  scope_note: Apple Xcode IDE family. The rows name Xcode directly in Apple advisories; CoreDevice and Instruments
-    issues are included only where the advisory identifies the Xcode release. SDK, simulator, and macOS-only
-    issues are excluded.
+  scope_note: Apple Xcode IDE family. The rows name Xcode directly in Apple advisories; CoreDevice and
+    Instruments issues are included only where the advisory identifies the Xcode release. SDK, simulator,
+    and macOS-only issues are excluded.
 cves:
 - id: CVE-2026-65393
   published_utc: '2026-09-14'
@@ -17,8 +17,8 @@ cves:
   evidence_url: https://support.apple.com/en-us/149040
 - id: CVE-2026-86948
   published_utc: '2026-10-20'
-  summary: An Xcode library-validation issue could allow a malicious local app to escape its sandbox; fixed
-    in Xcode 27.
+  summary: An Xcode library-validation issue could allow a malicious local app to escape its sandbox;
+    fixed in Xcode 27.
   score: 8.8
   score_version: '3.1'
   severity: HIGH
@@ -33,7 +33,8 @@ cves:
   evidence_url: https://support.apple.com/en-us/149040
 - id: CVE-2026-86875
   published_utc: '2026-10-20'
-  summary: Parsing a malformed binary with Xcode tooling could terminate the application; fixed in Xcode 27.
+  summary: Parsing a malformed binary with Xcode tooling could terminate the application; fixed in Xcode
+    27.
   score: 4.3
   score_version: '3.1'
   severity: MEDIUM
@@ -47,15 +48,16 @@ cves:
   evidence_url: https://support.apple.com/en-us/149040
 - id: CVE-2026-112605
   published_utc: '2026-10-30'
-  summary: A CoreDevice symlink-handling issue in Xcode before 27.2 could permit a malicious app to read arbitrary
-    files.
+  summary: A CoreDevice symlink-handling issue in Xcode before 27.2 could permit a malicious app to read
+    arbitrary files.
   score: 3.3
   score_version: '3.1'
   severity: LOW
   evidence_url: https://support.apple.com/en-us/149589
 - id: CVE-2026-112602
   published_utc: '2026-10-30'
-  summary: An Instruments authorization issue in Xcode before 27.2 could expose sensitive user data to an app.
+  summary: An Instruments authorization issue in Xcode before 27.2 could expose sensitive user data to
+    an app.
   score: 3.3
   score_version: '3.1'
   severity: LOW
@@ -68,3 +70,5 @@ cves:
   severity: HIGH
   evidence_url: https://support.apple.com/en-us/149589
 cve_basis: product-mention
+checked_utc: '2026-12-15T20:18:06Z'
+window_start_utc: '2026-06-15'

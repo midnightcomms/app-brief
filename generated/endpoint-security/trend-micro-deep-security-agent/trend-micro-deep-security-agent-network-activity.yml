@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Tren
   Micro Deep Security Agent; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://help.deepsecurity.trendmicro.com/11_1/azure/KB/Troubleshooting/troubleshooting-high-cpu.html
 - https://help.deepsecurity.trendmicro.com/20_0/on-premise/agent-activate.html

@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Trend Micro Deep Security Age
   corroborate with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://help.deepsecurity.trendmicro.com/20_0/on-premise/agent-offline.html
 falsepositives:

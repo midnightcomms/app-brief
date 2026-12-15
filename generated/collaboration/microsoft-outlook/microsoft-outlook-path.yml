@@ -3,7 +3,7 @@ id: 23b0126e-78af-5a2b-b5c4-49dba5aea360
 description: Finds Microsoft Outlook process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://support.microsoft.com/en-us/office/lifecycle/command-line-switches-for-microsoft-office-products
 falsepositives:

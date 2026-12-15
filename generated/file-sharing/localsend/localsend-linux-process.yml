@@ -4,7 +4,7 @@ description: Finds Linux processes associated with LocalSend; corroborate with p
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://github.com/flathub/org.localsend.localsend_app/blob/master/org.localsend.localsend_app.yml
 falsepositives:

@@ -3,7 +3,7 @@ id: 2ed62e0b-86fc-5949-b726-fbb66b625355
 description: Finds PC Matic Pro process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://documentation.pcmatic.com/article/510-interactive-command-prompt-reference
 falsepositives:

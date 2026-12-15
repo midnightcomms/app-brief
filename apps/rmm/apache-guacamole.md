@@ -31,8 +31,8 @@ cve_snapshot:
   cve_basis: cpe
   count_status: unknown
   count_note: The NVD API rate limit prevented a complete six-month CVE query for this mapped family.
-updated: '2026-12-07'
-updated_utc: '2026-12-07T17:00:34Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 platform_indicators:
   Linux:
     processes:
@@ -93,7 +93,7 @@ For self-hosted use, assess ownership of the gateway, internet exposure, reverse
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: not established.** The review window was 2026-06-07 through 2026-12-07 UTC; checked 2026-12-07T17:00:34Z. The NVD API rate limit prevented a complete six-month CVE query for this mapped family. This is not a claim of zero vulnerabilities.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

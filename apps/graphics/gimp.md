@@ -6,8 +6,8 @@ summary: Open-source raster image editor with layered documents, plug-ins, scrip
   image importers.
 vendor: The GIMP team
 website: https://www.gimp.org/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T13:08:05Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: Direct installer supports Windows 10 1903 or newer; current Microsoft Store MSIX requires Windows 11 or Windows Server 2022 build 20348 or newer. The executable name is product-wide; exact Store item 9PNSJCLXDZ0V package path is unverified.
@@ -116,7 +116,7 @@ The manifest launches gimp; versioned internal binaries or plug-in subprocesses 
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 35.** CVEs published from 2026-06-06 through 2026-12-06 UTC and associated with the mapped CPE family; checked 2026-12-06T18:55:02Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 35.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

@@ -6,8 +6,8 @@ summary: Trellix HX xAgent endpoint detection and response lineage inherited fro
   ENS.
 vendor: Trellix
 website: https://www.trellix.com/en-us/products/endpoint-security.html
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:11:23Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:04:59Z'
 supported_os:
 - name: Windows
   scope: HX xAgent for Windows.
@@ -84,7 +84,6 @@ cve_snapshot:
 
 NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Trellix%20Endpoint%20Security%20%28HX%29). No exact current Trellix HX xAgent CPE was established; FireEye historical records need version mapping.
 
-
 ## Application brief
 
 Endpoint Security (HX) is the FireEye-derived Trellix sensor that streams endpoint events and accepts investigation/containment actions from the HX server. The [Trellix architecture](https://docs.trellix.com/docs/the-endpoint-security-hx-platform-1) explicitly separates the HX xAgent from ENS malware-protection products; both can coexist.
@@ -122,7 +121,6 @@ Do not merge HX with Trellix ENS or Trellix Forensics Bridge. Mac agent paths di
 ## CVEs published in the past six months
 
 **NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T16:11:23Z. This is not a claim of zero vulnerabilities.
-
 
 ## Threat intelligence and security research
 

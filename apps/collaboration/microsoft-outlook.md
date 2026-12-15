@@ -6,8 +6,8 @@ summary: Microsoft email, calendar, contacts, and accounts across the new Window
   Store client.
 vendor: Microsoft
 website: https://www.microsoft.com/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook
-updated: '2026-12-07'
-updated_utc: '2026-12-07T04:00:48Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: New Outlook Microsoft Store ID 9NRX63209R7B, package Microsoft.OutlookForWindows_8wekyb3d8bbwe;
@@ -65,7 +65,7 @@ chart_aliases:
 
 ## CPE and vulnerability identity
 
-NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft+Outlook+Mac). No standalone CPE was verified for both the Mac App Store item and the new Windows Store Microsoft.OutlookForWindows package; Office suite and classic Outlook CPEs require affected-build evidence before assignment.
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft+Outlook+Mac). No standalone CPE was verified for both the Mac App Store item and the new Windows Store Microsoft.OutlookForWindows package; Office suite and classic Outlook CPEs require affected-build evidence before assignment. Additional NVD-analyzed macOS Microsoft 365 product configurations identify Office Outlook, but do not establish exposure in the new Outlook Windows Store package. The 2026-12-08 Office Outlook records lack affected-product configurations and are omitted pending edition review.
 
 ## Application brief
 
@@ -105,11 +105,18 @@ A guarded Windows `olk.exe` or Mac Outlook process supports a client presence hy
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-07 through 2026-12-07 UTC and mention this product explicitly; checked 2026-12-07T03:40:05Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 8.** These CVEs were published from 2026-06-15 through 2026-12-15 UTC and mention this product explicitly; checked 2026-12-15T20:18:06Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
+| [CVE-2026-110068](https://nvd.nist.gov/vuln/detail/CVE-2026-110068) | 2026-11-10 | Use after free in Microsoft Office Outlook allows an unauthorized attacker to execute code over a network. | 8.8 (v3.1, HIGH) |
+| [CVE-2026-108448](https://nvd.nist.gov/vuln/detail/CVE-2026-108448) | 2026-10-15 | Heap-based buffer overflow in Microsoft Office Outlook allows an unauthorized attacker to execute code over a network. | 7.5 (v3.1, HIGH) |
+| [CVE-2026-88156](https://nvd.nist.gov/vuln/detail/CVE-2026-88156) | 2026-10-13 | Stack-based buffer overflow in Microsoft Office Outlook allows an unauthorized attacker to execute code over a network. | 9.8 (v3.1, CRITICAL) |
 | [CVE-2026-70291](https://nvd.nist.gov/vuln/detail/CVE-2026-70291) | 2026-10-13 | A heap-based buffer overflow in Microsoft Office Outlook can permit remote code execution; NVD lists Microsoft Office 365 for Mac before 16.114.26101123 among affected products. | 9.8 (v3.1, CRITICAL) |
+| [CVE-2026-70281](https://nvd.nist.gov/vuln/detail/CVE-2026-70281) | 2026-10-13 | Out-of-bounds read in Microsoft Office Outlook allows an unauthorized attacker to disclose information over a network. | 7.5 (v3.1, HIGH) |
+| [CVE-2026-78525](https://nvd.nist.gov/vuln/detail/CVE-2026-78525) | 2026-09-08 | Use after free in Microsoft Office Outlook allows an unauthorized attacker to execute code over a network. | 8.8 (v3.1, HIGH) |
+| [CVE-2026-78520](https://nvd.nist.gov/vuln/detail/CVE-2026-78520) | 2026-09-08 | Out-of-bounds read in Microsoft Office Outlook allows an unauthorized attacker to execute code over a network. | 6.5 (v3.1, MEDIUM) |
+| [CVE-2026-78509](https://nvd.nist.gov/vuln/detail/CVE-2026-78509) | 2026-09-08 | Heap-based buffer overflow in Microsoft Office Outlook allows an unauthorized attacker to execute code over a network. | 9.8 (v3.1, CRITICAL) |
 
 ## Threat intelligence and security research
 

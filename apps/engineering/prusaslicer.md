@@ -5,8 +5,8 @@ category: engineering
 summary: Desktop slicer that prepares 3D models and sends print jobs to compatible printers.
 vendor: Prusa Research a.s.
 website: https://www.prusa3d.com/p/prusaslicer/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T20:37:50Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
@@ -136,7 +136,7 @@ The exact Flathub manifest pins upstream version_2.9.7, sets CMAKE_INSTALL_PREFI
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-06 through 2026-12-06 UTC and associated with the mapped CPE family; checked 2026-12-06T20:37:50Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=KakaoTalk
+  scope_note: NVD search returned historical KakaoTalk 2.7.5.2024 and 2.7.6 CPEs, but neither was tied to Mac App Store item 869223134 or its current release family; no exact macOS CPE is mapped.
+checked_utc: '2026-12-15T20:04:31Z'
+window_start_utc: '2026-06-15'
+cves: []

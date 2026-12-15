@@ -5,8 +5,8 @@ summary: Cross-platform management agent for Systems Manager commands, sessions,
 vendor: Amazon
 website: https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent-technical-details.html
 category: rmm
-updated: '2026-12-07'
-updated_utc: '2026-12-07T17:09:54Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: Windows Server EC2 instances and supported hybrid managed nodes run the AmazonSSMAgent service.
@@ -194,7 +194,7 @@ Request the AWS account and organization structure, IAM least-privilege design f
 
 ## CVEs published in the past six months
 
-**Publisher advisory CVEs: at least 3.** The publisher's linked advisories assign these CVE IDs in the 2026-06-07 through 2026-12-07 UTC publication window; checked 2026-12-07T17:02:00Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
+**Publisher advisory CVEs: at least 3.** The publisher's linked advisories assign these CVE IDs in the 2026-06-15 through 2026-12-15 UTC publication window; checked 2026-12-15T20:18:06Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

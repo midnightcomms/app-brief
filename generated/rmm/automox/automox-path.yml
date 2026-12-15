@@ -3,7 +3,7 @@ id: 1bcdbefa-95ee-5cbc-9249-37d0f384ae4e
 description: Finds Automox process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://docs.automox.com/product/Product_Documentation/Agents/Agent_Requirements/Location_of_Files_Required_By_Automox.htm
 falsepositives:

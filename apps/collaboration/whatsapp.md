@@ -5,8 +5,8 @@ category: collaboration
 summary: End-to-end encrypted messaging and calling client with linked desktop sessions, file transfer, and group communications.
 vendor: WhatsApp Inc.
 website: https://www.whatsapp.com/
-updated: '2026-12-06'
-updated_utc: '2026-12-06T14:49:15Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 supported_os:
 - name: Windows
   scope: WhatsApp Desktop from Microsoft Store on Windows 10 64-bit version 1903 or later; older installers have different paths.
@@ -109,7 +109,7 @@ WhatsApp may be approved for customer or employee communication, but an unmanage
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-05 through 2026-12-05 UTC and mention this product explicitly; checked 2026-12-05T22:59:43Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-15 through 2026-12-15 UTC and mention this product explicitly; checked 2026-12-15T20:18:06Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

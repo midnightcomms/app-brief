@@ -3,7 +3,7 @@ id: 6c7fb24c-5083-57de-b3aa-a0906a453e77
 description: Finds SpyHunter 5 process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://www.advanceduninstaller.com/SpyHunter-5-86512010e927cd69a5eb0ae8f8460a23-application.htm
 falsepositives:

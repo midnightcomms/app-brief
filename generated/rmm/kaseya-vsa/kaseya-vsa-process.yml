@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Kaseya VSA 9 for applicatio
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://lolrmm.io/api/rmm_tools.json
 falsepositives:

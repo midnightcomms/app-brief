@@ -6,8 +6,8 @@ summary: Windows consumer antivirus and system utility suite with local scanning
   modules.
 vendor: Qihoo 360
 website: https://www.360totalsecurity.com/en/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:25:09Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:04:59Z'
 supported_os:
 - name: Windows
   scope: Version 12 desktop suite; no current macOS or Linux build for this product was verified.
@@ -51,7 +51,6 @@ recent_research:
 ## CPE and vulnerability identity
 
 NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=360%20Total%20Security). Older version-specific 360 Total Security identifiers exist, but an exact current version 12 family mapping was not confirmed.
-
 
 ## Application brief
 

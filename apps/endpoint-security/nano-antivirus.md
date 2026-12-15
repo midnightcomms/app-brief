@@ -6,8 +6,8 @@ summary: Windows antivirus with local service and UI components, license verific
   updates.
 vendor: NANO Security
 website: https://nanoav.pro/en/index.html
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:25:09Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:04:59Z'
 supported_os:
 - name: Windows
   scope: Windows 10/11 and Windows Server 2019+; separate Pro license/features do not create a different agent card.
@@ -56,7 +56,6 @@ recent_research:
 ## CPE and vulnerability identity
 
 NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=NANO%20Antivirus). The recent product-named CVE has no independently confirmed current NVD CPE mapping; do not reuse a generic NANO Security identifier.
-
 
 ## Application brief
 

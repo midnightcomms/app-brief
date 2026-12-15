@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Microsoft Defender for Endpoi
   corroborate with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://learn.microsoft.com/en-us/defender-endpoint/linux-support-install
 falsepositives:

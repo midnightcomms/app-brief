@@ -4,7 +4,7 @@ description: 'Finds Adobe Lightroom: Photo Editor process images in documented i
   paths.'
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://community.adobe.com/questions-680/lr-5-5-not-opening-on-win-10-924754
 - https://helpx.adobe.com/business/enterprise/manage-services/configure-services/network-endpoints.html

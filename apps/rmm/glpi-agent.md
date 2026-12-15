@@ -64,8 +64,8 @@ recent_research:
   url: https://www.glpi-project.org/en/glpi-agent-1-19-has-been-released/
   published_utc: '2026-08-04'
   scope_note: Publisher advisory covers ToolBox and Deploy command execution fixes.
-updated: '2026-12-07'
-updated_utc: '2026-12-07T13:00:26Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 ---
 
 # GLPI Agent
@@ -108,7 +108,7 @@ Ask which GLPI server receives inventory and credentials, how agent-to-server tr
 
 ## CVEs published in the past six months
 
-**Publisher advisory CVEs: at least 10.** The publisher's linked advisories assign these CVE IDs in the 2026-06-07 through 2026-12-07 UTC publication window; checked 2026-12-07T13:00:26Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
+**Publisher advisory CVEs: at least 10.** The publisher's linked advisories assign these CVE IDs in the 2026-06-15 through 2026-12-15 UTC publication window; checked 2026-12-15T20:18:06Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

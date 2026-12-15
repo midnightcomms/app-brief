@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Cynet 360 AutoXDR prevention and response agent for managed Windows, macOS, and Linux endpoints.
 vendor: Cynet Security
 website: https://www.cynet.com/platform/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:14:14Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:04:59Z'
 supported_os:
 - name: Windows
   scope: Cynet 360 Windows agent and optional modules.
@@ -88,7 +88,6 @@ cve_snapshot:
 
 NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Cynet%20360%20AutoXDR). No exact current Cynet 360 AutoXDR endpoint-agent CPE was established.
 
-
 ## Application brief
 
 Cynet 360 AutoXDR is an integrated prevention, EDR, and response platform. A [Fortinet interoperability inventory](https://community.fortinet.com/fortidlp-66/technical-tip-common-security-and-it-tool-exclusions-200902) lists Cynet endpoint components by OS; this is third-party operational evidence, not a vendor statement of identical module parity.
@@ -126,7 +125,6 @@ Paths on Mac/Linux are third-party exclusion evidence and should be validated ag
 ## CVEs published in the past six months
 
 **NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T16:11:23Z. This is not a claim of zero vulnerabilities.
-
 
 ## Threat intelligence and security research
 

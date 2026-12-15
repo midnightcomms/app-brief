@@ -4,7 +4,7 @@ description: Finds HarfangLab EDR (Hurukai) process images in documented install
   paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-15'
 references:
 - https://harfanglab.io/medias/2026/04/harfanglab-secure-user-guidance-1.2.pdf#page=8
 falsepositives:

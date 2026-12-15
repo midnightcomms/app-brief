@@ -9,10 +9,18 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from compile_vulnerabilities import vulnerable_families
-from catalog import cve_intro, cve_panel
+from catalog import cve_intro, cve_panel, vulnerability_review_max_age_days
 
 
 class NvdApplicabilityTests(unittest.TestCase):
+    def test_unmapped_empty_cpe_review_has_monthly_cadence_but_cve_rows_stay_weekly(self):
+        self.assertEqual(vulnerability_review_max_age_days(
+            {"status": "not-found"}, {"cve_basis": "cpe", "cves": []}), 30)
+        self.assertEqual(vulnerability_review_max_age_days(
+            {"status": "matched"}, {"cve_basis": "cpe", "cves": []}), 7)
+        self.assertEqual(vulnerability_review_max_age_days(
+            {"status": "not-found"}, {"cve_basis": "vendor-advisory", "cves": [{"id": "CVE-2026-1"}]}), 7)
+
     def test_mapped_cpe_with_rate_limited_count_does_not_claim_zero(self):
         profile = {
             "cpe": {"status": "matched"},

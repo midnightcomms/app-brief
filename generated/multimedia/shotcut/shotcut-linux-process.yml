@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Shotcut; corroborate with pac
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://github.com/mltframework/shotcut/blob/v26.11.15/src/CMakeLists.txt
 falsepositives:

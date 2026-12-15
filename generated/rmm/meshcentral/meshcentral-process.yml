@@ -4,7 +4,7 @@ description: Finds Windows processes associated with MeshCentral for application
   and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://docs.meshcentral.com/meshcentral/agents/
 falsepositives:

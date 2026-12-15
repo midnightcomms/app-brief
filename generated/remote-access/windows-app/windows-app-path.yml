@@ -3,7 +3,7 @@ id: 76a140e3-b363-52f0-98fc-cde70c8f78be
 description: Finds Windows App process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://techcommunity.microsoft.com/blog/Windows-ITPro-blog/connect-to-cloud-pcs-from-windows-10-kiosks-using-windows-app/4274384
 falsepositives:

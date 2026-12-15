@@ -4,7 +4,7 @@ description: Finds macOS processes associated with VLC media player; corroborate
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://objectivebythesea.org/v2/talks/OBTS_v2_Wardle.pdf
 falsepositives:

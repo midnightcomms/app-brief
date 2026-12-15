@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Microsoft Word; corroborate w
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://learn.microsoft.com/en-us/answers/questions/5733355/just-installed-microsoft-365-on-mac-ms-word-excel
 falsepositives:

@@ -5,8 +5,8 @@ category: utilities
 summary: Enterprise Lenovo PC management client for updates, hardware settings, device health, and support workflows.
 vendor: Lenovo
 website: https://docs.lenovocdrt.com/guides/lcv/
-updated: '2026-12-07'
-updated_utc: '2026-12-07T02:50:15Z'
+updated: '2026-12-15'
+updated_utc: '2026-12-15T20:19:36Z'
 windows_process_path_guard: true
 supported_os:
 - name: Windows
@@ -80,12 +80,7 @@ Correlate Store ID **9NR5B8GVVM13**, package family `E046963F.LenovoSettingsforE
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 2.** CVEs published from 2026-06-05 through 2026-12-05 UTC and associated with the mapped CPE family; checked 2026-12-05T22:59:43Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
-
-| CVE | Published UTC | What it was | CVSS score |
-| --- | --- | --- | --- |
-| [CVE-2026-15994](https://nvd.nist.gov/vuln/detail/CVE-2026-15994) | 2026-08-13 | Improper link following in Commercial Vantage could let a local authenticated user execute code with elevated privileges; Commercial Vantage fixed version 20.2026.20.0. | 7.3 (v4.0, HIGH) |
-| [CVE-2026-12036](https://nvd.nist.gov/vuln/detail/CVE-2026-12036) | 2026-08-13 | Improper link following in VantageCoreAddin used by Commercial Vantage could let a local authenticated user delete arbitrary files with elevated privileges; fixed add-in version 1.1.0.51. | 6.9 (v4.0, MEDIUM) |
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

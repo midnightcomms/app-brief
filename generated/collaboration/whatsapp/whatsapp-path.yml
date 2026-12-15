@@ -3,7 +3,7 @@ id: 02607ff3-4d7a-50cf-8fa2-660d1d338ace
 description: Finds WhatsApp process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://www.freefixer.com/library/file/WhatsApp.exe-253006/
 falsepositives:

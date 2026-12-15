@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Postman; corroborate with pac
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://github.com/flathub/com.getpostman.Postman/blob/b3b7fb5e9fc61e0a9a64d453f9bb9fc4046f949e/com.getpostman.Postman.yaml
 falsepositives:

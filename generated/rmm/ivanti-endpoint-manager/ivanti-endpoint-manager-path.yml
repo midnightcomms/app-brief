@@ -4,7 +4,7 @@ description: Finds Ivanti Endpoint Manager (LANDesk) process images in documente
   installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-15'
 references:
 - https://help.ivanti.com/ld/help/en_US/LDMS/10.0/Windows/inv-c-invscan-overview.htm
 - https://help.ivanti.com/ld/help/en_US/LDMS/10.0/Windows/swd-r-custom-scripts.htm

@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Vivaldi; corroborate with pac
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://github.com/flathub/com.vivaldi.Vivaldi/blob/master/cobalt.ini
 falsepositives:

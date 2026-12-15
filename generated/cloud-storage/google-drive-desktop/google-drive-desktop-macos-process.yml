@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Google Drive for desktop; cor
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-06'
+date: '2026-12-15'
 references:
 - https://learn.microsoft.com/en-us/purview/endpoint-dlp-create-policy-auto-quarantine-for-onedrive
 falsepositives:
