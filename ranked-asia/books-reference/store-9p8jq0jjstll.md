@@ -9,9 +9,10 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9P8JQ0JJSTLL?market=JP&languages=en-US
-updated_utc: '2026-12-15T20:11:44Z'
-status: in-progress
+updated_utc: '2026-12-15T20:44:47Z'
+status: completed
 asia_position: 40
+research_brief: amazon-kindle-reading-app
 ---
 
 # Amazon Kindle: Reading App
@@ -34,5 +35,5 @@ Japan | 11 | [Official Windows chart](https://www.microsoft.com/ja-jp/store/top-
 
 ## Status
 
-**In progress.**
-This store-listed desktop application has not yet been linked to a product-specific reviewed brief for this OS. No process, signer, path, network, or detection claim is made here. A chart position does not prove installation on an endpoint.
+**Completed.**
+The product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/amazon-kindle-reading-app/index.html) contains sourced Windows endpoint evidence and detection downloads. Microsoft product ID 9P8JQ0JJSTLL maps to package family AMZNKindle.AmazonKindleReadingApp\_m1sc522ngdk36. A third-party listing of that exact WindowsApps package shows Kindle.exe under KatxopoApp. The guarded image-path prefix distinguishes it from the unsupported legacy Kindle for PC executable. Windows only; Amazon's separate Mac reader is not covered by this chart link. The chart position is a popularity signal, not evidence of use on a particular endpoint.

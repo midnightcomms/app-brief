@@ -1,4 +1,4 @@
-reviewed_utc: '2026-12-10T15:44:46Z'
+reviewed_utc: '2026-12-15T20:44:47Z'
 products:
   adot:
     status: not-applicable
@@ -171,8 +171,7 @@ products:
     - name: Microsoft Corporation
       source: https://techcommunity.microsoft.com/discussions/microsoft-intune/new-teams-and-outlook-not-working-for-my-organization-/4043148
       source_party: third-party
-      scope: Windows ms-teams.exe MSIX publisher reported as CN=Microsoft Corporation; confirm installed
-        build.
+      scope: Windows ms-teams.exe MSIX publisher reported as CN=Microsoft Corporation; confirm installed build.
   signal-desktop:
     status: not-established
     scope: No product-scoped Windows executable signer was confirmed in reviewed sources.
@@ -297,8 +296,8 @@ products:
       scope: Windows notepad++.exe and installer signer noted in a lab analysis.
   seven-zip:
     status: not-established
-    scope: A community report found unsigned 7-Zip 26.02 installers, but that does not establish the signing
-      status of 7zFM.exe or 7zG.exe. Inspect the installed binaries.
+    scope: A community report found unsigned 7-Zip 26.02 installers, but that does not establish the signing status of 7zFM.exe
+      or 7zG.exe. Inspect the installed binaries.
   vlc:
     status: signer-observed
     signers:
@@ -360,8 +359,8 @@ products:
     status: certificate
   n-able-n-central:
     status: not-established
-    scope: The N-sight signer record is not attributable to the N-central classic or MSP Agent packages
-      without a matching sample.
+    scope: The N-sight signer record is not attributable to the N-central classic or MSP Agent packages without a matching
+      sample.
   n-able-n-sight:
     status: certificate
   ninjaone:
@@ -376,41 +375,37 @@ products:
     status: certificate
   sober:
     status: not-established
-    scope: Linux Flatpak executable; no product-specific code-signing certificate subject and fingerprint
-      were verified.
+    scope: Linux Flatpak executable; no product-specific code-signing certificate subject and fingerprint were verified.
   spotify:
     status: signer-observed
     signers:
     - name: Spotify AB
       source: https://www.freefixer.com/library/file/Spotify.exe-323637/
       source_party: third-party
-      scope: Windows standalone Spotify.exe version 1.3.6.1921 sample; Store and later builds require
-        independent validation.
+      scope: Windows standalone Spotify.exe version 1.3.6.1921 sample; Store and later builds require independent validation.
   whatsapp:
     status: signer-observed
     signers:
     - name: WhatsApp, Inc.
       source: https://www.freefixer.com/library/file/WhatsApp.exe-253006/
       source_party: third-party
-      scope: Historical Windows standalone WhatsApp.exe 0.2.2245 sample; current Store package signer
-        requires independent validation.
+      scope: Historical Windows standalone WhatsApp.exe 0.2.2245 sample; current Store package signer requires independent
+        validation.
   bottles:
     status: not-established
-    scope: Linux Flatpak executable; no product-specific code-signing certificate subject and fingerprint
-      were verified.
+    scope: Linux Flatpak executable; no product-specific code-signing certificate subject and fingerprint were verified.
   power-bi-desktop:
     status: signer-observed
     signers:
     - name: Microsoft Corporation
       source: https://addremoveprograms.com/application/power-bi-desktop/
       source_party: third-party
-      scope: Direct-download Power BI Desktop 2.157.1354.0 Windows installer only; the installed PBIDesktop.exe
-        and Store package need separate signature validation.
+      scope: Direct-download Power BI Desktop 2.157.1354.0 Windows installer only; the installed PBIDesktop.exe and Store
+        package need separate signature validation.
   chatgpt-windows:
     status: not-established
-    scope: OpenAI publishes the Store-signed MSIX, but a certificate subject and fingerprint for the installed
-      ChatGPT.exe were not independently verified; a research report observes OpenAI-signed Setup.exe
-      in a separate sideloading campaign.
+    scope: OpenAI publishes the Store-signed MSIX, but a certificate subject and fingerprint for the installed ChatGPT.exe
+      were not independently verified; a research report observes OpenAI-signed Setup.exe in a separate sideloading campaign.
   chatgpt-macos:
     status: signer-observed
     reviewed_utc: '2026-12-06T21:34:32Z'
@@ -418,16 +413,16 @@ products:
     - name: OpenAI OpCo, LLC
       source: https://help.openai.com/en/articles/20001159-how-to-add-openai-apps-to-your-macos-application-allowlist
       source_party: first-party
-      scope: Current macOS Developer ID organization and Team ID 2DC432GLL2 for OpenAI apps; certificate
-        SHA-256 is published, but issuer, serial, and expiry remain unverified.
+      scope: Current macOS Developer ID organization and Team ID 2DC432GLL2 for OpenAI apps; certificate SHA-256 is published,
+        but issuer, serial, and expiry remain unverified.
   claude-desktop-windows:
     status: signer-observed
     signers:
     - name: Anthropic, PBC
       source: https://github.com/anthropics/claude-code/issues/106712
       source_party: third-party
-      scope: User-submitted 2026-11-02 report of official Windows MSIX and bootstrapper signing; current
-        Store build and installed Claude.exe require local validation.
+      scope: User-submitted 2026-11-02 report of official Windows MSIX and bootstrapper signing; current Store build and installed
+        Claude.exe require local validation.
   claude-desktop-macos:
     status: signer-observed
     reviewed_utc: '2026-12-06T21:35:16Z'
@@ -435,561 +430,485 @@ products:
     - name: Anthropic PBC
       source: https://github.com/anthropics/claude-code/issues/54908
       source_party: third-party
-      scope: User-submitted Mac Desktop report of Developer ID Application signing with Team ID Q6L2SF6YDW;
-        current PKG, DMG, and helpers require local validation.
+      scope: User-submitted Mac Desktop report of Developer ID Application signing with Team ID Q6L2SF6YDW; current PKG, DMG,
+        and helpers require local validation.
   digidoc4-windows:
     status: signer-observed
     signers:
     - name: Riigi Infosüsteemi Amet
       source: https://addremoveprograms.com/application/eidsoftware/
       source_party: third-party
-      scope: RIA ID software 26.8.27 Windows installer sample only; installed DigiDoc4 executable and
-        current Store package require separate verification.
+      scope: RIA ID software 26.8.27 Windows installer sample only; installed DigiDoc4 executable and current Store package
+        require separate verification.
   minder:
     status: not-established
-    scope: Reviewed Linux Flatpak package io.github.phase1geo.minder; no product-specific signing certificate
-      subject or fingerprint was verified.
+    scope: Reviewed Linux Flatpak package io.github.phase1geo.minder; no product-specific signing certificate subject or fingerprint
+      was verified.
   obs-studio:
     status: not-established
-    scope: Reviewed Linux Flatpak package com.obsproject.Studio; no product-specific signing certificate
-      subject or fingerprint was verified.
+    scope: Reviewed Linux Flatpak package com.obsproject.Studio; no product-specific signing certificate subject or fingerprint
+      was verified.
   heroic:
     status: not-established
-    scope: Reviewed Linux Flatpak package com.heroicgameslauncher.hgl; no product-specific signing certificate
-      subject or fingerprint was verified.
+    scope: Reviewed Linux Flatpak package com.heroicgameslauncher.hgl; no product-specific signing certificate subject or
+      fingerprint was verified.
   onlyoffice-desktop-editors:
     status: not-established
-    scope: Reviewed Linux Flatpak package org.onlyoffice.desktopeditors; no product-specific signing certificate
-      subject or fingerprint was verified.
+    scope: Reviewed Linux Flatpak package org.onlyoffice.desktopeditors; no product-specific signing certificate subject or
+      fingerprint was verified.
   kicad:
     status: not-established
-    scope: Reviewed Linux Flatpak package org.kicad.KiCad; no product-specific signing certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak package org.kicad.KiCad; no product-specific signing certificate subject or fingerprint
+      was verified.
   prism-launcher:
     status: not-established
-    scope: Reviewed Linux Flatpak package org.prismlauncher.PrismLauncher; no product-specific signing
-      certificate subject or fingerprint was verified.
+    scope: Reviewed Linux Flatpak package org.prismlauncher.PrismLauncher; no product-specific signing certificate subject
+      or fingerprint was verified.
   obsidian:
     status: not-established
-    scope: Reviewed Linux Flatpak package md.obsidian.Obsidian; no product-specific signing certificate
-      subject or fingerprint was verified.
+    scope: Reviewed Linux Flatpak package md.obsidian.Obsidian; no product-specific signing certificate subject or fingerprint
+      was verified.
   ppsspp:
     status: not-established
-    scope: Reviewed Linux Flatpak package org.ppsspp.PPSSPP; no product-specific signing certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak package org.ppsspp.PPSSPP; no product-specific signing certificate subject or fingerprint
+      was verified.
   qbittorrent:
     status: not-established
-    scope: Reviewed Linux Flatpak package org.qbittorrent.qBittorrent; no product-specific signing certificate
-      subject or fingerprint was verified.
+    scope: Reviewed Linux Flatpak package org.qbittorrent.qBittorrent; no product-specific signing certificate subject or
+      fingerprint was verified.
   librewolf:
     status: not-established
-    scope: Reviewed Linux Flatpak package io.gitlab.librewolf-community; no product-specific signing certificate
-      subject or fingerprint was verified.
+    scope: Reviewed Linux Flatpak package io.gitlab.librewolf-community; no product-specific signing certificate subject or
+      fingerprint was verified.
   retroarch:
     status: not-established
     reviewed_utc: '2026-12-06T18:55:02Z'
-    scope: Reviewed Linux Flatpak org.libretro.RetroArch; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.libretro.RetroArch; no product-specific certificate subject or fingerprint was verified.
   gimp:
     status: not-established
     reviewed_utc: '2026-12-06T18:55:02Z'
-    scope: Reviewed Linux Flatpak org.gimp.GIMP; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.gimp.GIMP; no product-specific certificate subject or fingerprint was verified.
   stremio:
     status: not-established
     reviewed_utc: '2026-12-06T18:55:02Z'
-    scope: Reviewed Linux Flatpak com.stremio.Stremio; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak com.stremio.Stremio; no product-specific certificate subject or fingerprint was verified.
   kdenlive:
     status: not-established
     reviewed_utc: '2026-12-06T18:55:02Z'
-    scope: Reviewed Linux Flatpak org.kde.kdenlive; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.kde.kdenlive; no product-specific certificate subject or fingerprint was verified.
   melonds:
     status: not-established
     reviewed_utc: '2026-12-06T18:55:02Z'
-    scope: Reviewed Linux Flatpak net.kuribo64.melonDS; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak net.kuribo64.melonDS; no product-specific certificate subject or fingerprint was verified.
   krita:
     status: not-established
     reviewed_utc: '2026-12-06T18:55:02Z'
-    scope: Reviewed Linux Flatpak org.kde.krita; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.kde.krita; no product-specific certificate subject or fingerprint was verified.
   freecad:
     status: not-established
     reviewed_utc: '2026-12-06T18:55:02Z'
-    scope: Reviewed Linux Flatpak org.freecad.FreeCAD; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.freecad.FreeCAD; no product-specific certificate subject or fingerprint was verified.
   handbrake:
     status: not-established
     reviewed_utc: '2026-12-06T18:55:02Z'
-    scope: Reviewed Linux Flatpak fr.handbrake.ghb; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak fr.handbrake.ghb; no product-specific certificate subject or fingerprint was verified.
   audacity:
     status: not-established
     reviewed_utc: '2026-12-06T18:55:02Z'
-    scope: Reviewed Linux Flatpak org.audacityteam.Audacity; no product-specific certificate subject or
-      fingerprint was verified.
+    scope: Reviewed Linux Flatpak org.audacityteam.Audacity; no product-specific certificate subject or fingerprint was verified.
   gnome-calculator:
     status: not-established
     reviewed_utc: '2026-12-06T18:55:02Z'
-    scope: Reviewed Linux Flatpak org.gnome.Calculator; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.gnome.Calculator; no product-specific certificate subject or fingerprint was verified.
   bazaar:
     status: not-established
     reviewed_utc: '2026-12-06T19:18:02Z'
-    scope: Reviewed Linux Flatpak io.github.kolunmi.Bazaar; no product-specific certificate subject or
-      fingerprint was verified.
+    scope: Reviewed Linux Flatpak io.github.kolunmi.Bazaar; no product-specific certificate subject or fingerprint was verified.
   steam:
     status: not-established
     reviewed_utc: '2026-12-06T19:18:02Z'
-    scope: Reviewed Linux Flatpak com.valvesoftware.Steam; no product-specific certificate subject or
-      fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.valvesoftware.Steam; no product-specific certificate subject or fingerprint was verified.
   flatseal:
     status: not-established
     reviewed_utc: '2026-12-06T19:18:02Z'
-    scope: Reviewed Linux Flatpak com.github.tchx84.Flatseal; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.github.tchx84.Flatseal; no product-specific certificate subject or fingerprint was verified.
   gear-lever:
     status: not-established
     reviewed_utc: '2026-12-06T19:18:02Z'
-    scope: Reviewed Linux Flatpak it.mijorus.gearlever; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak it.mijorus.gearlever; no product-specific certificate subject or fingerprint was verified.
   localsend:
     status: not-established
     reviewed_utc: '2026-12-06T19:18:02Z'
-    scope: Reviewed Linux Flatpak org.localsend.localsend_app; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak org.localsend.localsend_app; no product-specific certificate subject or fingerprint was
+      verified.
   extension-manager:
     status: not-established
     reviewed_utc: '2026-12-06T19:18:02Z'
-    scope: Reviewed Linux Flatpak com.mattjakeman.ExtensionManager; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.mattjakeman.ExtensionManager; no product-specific certificate subject or fingerprint
+      was verified.
   protonup-qt:
     status: not-established
     reviewed_utc: '2026-12-06T19:18:02Z'
-    scope: Reviewed Linux Flatpak net.davidotek.pupgui2; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak net.davidotek.pupgui2; no product-specific certificate subject or fingerprint was verified.
   lutris:
     status: not-established
     reviewed_utc: '2026-12-06T19:18:02Z'
-    scope: Reviewed Linux Flatpak net.lutris.Lutris; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak net.lutris.Lutris; no product-specific certificate subject or fingerprint was verified.
   dolphin-emulator:
     status: not-established
     reviewed_utc: '2026-12-06T19:18:02Z'
-    scope: Reviewed Linux Flatpak org.DolphinEmu.dolphin-emu; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak org.DolphinEmu.dolphin-emu; no product-specific certificate subject or fingerprint was verified.
   chromium-web-browser:
     status: not-established
     reviewed_utc: '2026-12-06T19:18:02Z'
-    scope: Reviewed Linux Flatpak org.chromium.Chromium; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.chromium.Chromium; no product-specific certificate subject or fingerprint was verified.
   proton-vpn:
     status: not-established
     reviewed_utc: '2026-12-06T19:30:42Z'
-    scope: Reviewed Linux Flatpak com.protonvpn.www; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak com.protonvpn.www; no product-specific certificate subject or fingerprint was verified.
   zen-browser:
     status: not-established
     reviewed_utc: '2026-12-06T19:30:42Z'
-    scope: Reviewed Linux Flatpak app.zen_browser.zen; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak app.zen_browser.zen; no product-specific certificate subject or fingerprint was verified.
   protonplus:
     status: not-established
     reviewed_utc: '2026-12-06T19:30:42Z'
-    scope: Reviewed Linux Flatpak com.vysp3r.ProtonPlus; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak com.vysp3r.ProtonPlus; no product-specific certificate subject or fingerprint was verified.
   mission-center:
     status: not-established
     reviewed_utc: '2026-12-06T19:30:42Z'
-    scope: Reviewed Linux Flatpak io.missioncenter.MissionCenter; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak io.missioncenter.MissionCenter; no product-specific certificate subject or fingerprint was
+      verified.
   bitwarden-password-manager:
     status: not-established
     reviewed_utc: '2026-12-06T19:30:42Z'
-    scope: Reviewed Linux Flatpak com.bitwarden.desktop; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak com.bitwarden.desktop; no product-specific certificate subject or fingerprint was verified.
   protontricks:
     status: not-established
     reviewed_utc: '2026-12-06T19:30:42Z'
-    scope: Reviewed Linux Flatpak com.github.Matoking.protontricks; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.github.Matoking.protontricks; no product-specific certificate subject or fingerprint
+      was verified.
   fcitx-5:
     status: not-established
     reviewed_utc: '2026-12-06T19:30:42Z'
-    scope: Reviewed Linux Flatpak org.fcitx.Fcitx5; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.fcitx.Fcitx5; no product-specific certificate subject or fingerprint was verified.
   freetube:
     status: not-established
     reviewed_utc: '2026-12-06T19:30:42Z'
-    scope: Reviewed Linux Flatpak io.freetubeapp.FreeTube; no product-specific certificate subject or
-      fingerprint was verified.
+    scope: Reviewed Linux Flatpak io.freetubeapp.FreeTube; no product-specific certificate subject or fingerprint was verified.
   vesktop:
     status: not-established
     reviewed_utc: '2026-12-06T19:30:42Z'
-    scope: Reviewed Linux Flatpak dev.vencord.Vesktop; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak dev.vencord.Vesktop; no product-specific certificate subject or fingerprint was verified.
   xemu:
     status: not-established
     reviewed_utc: '2026-12-06T19:30:42Z'
-    scope: Reviewed Linux Flatpak app.xemu.xemu; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak app.xemu.xemu; no product-specific certificate subject or fingerprint was verified.
   fedora-media-writer:
     status: not-established
     reviewed_utc: '2026-12-06T19:54:41Z'
-    scope: Reviewed Linux Flatpak org.fedoraproject.MediaWriter; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak org.fedoraproject.MediaWriter; no product-specific certificate subject or fingerprint was
+      verified.
   bambu-studio:
     status: not-established
     reviewed_utc: '2026-12-06T19:54:41Z'
-    scope: Reviewed Linux Flatpak com.bambulab.BambuStudio; no product-specific certificate subject or
-      fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.bambulab.BambuStudio; no product-specific certificate subject or fingerprint was verified.
   whatsie:
     status: not-established
     reviewed_utc: '2026-12-06T19:54:41Z'
-    scope: Reviewed Linux Flatpak com.ktechpit.whatsie; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak com.ktechpit.whatsie; no product-specific certificate subject or fingerprint was verified.
   keepassxc:
     status: not-established
     reviewed_utc: '2026-12-06T19:54:41Z'
-    scope: Reviewed Linux Flatpak org.keepassxc.KeePassXC; no product-specific certificate subject or
-      fingerprint was verified.
+    scope: Reviewed Linux Flatpak org.keepassxc.KeePassXC; no product-specific certificate subject or fingerprint was verified.
   tor-browser-launcher:
     status: not-established
     reviewed_utc: '2026-12-06T19:54:41Z'
-    scope: Reviewed Linux Flatpak org.torproject.torbrowser-launcher; no product-specific certificate
-      subject or fingerprint was verified.
+    scope: Reviewed Linux Flatpak org.torproject.torbrowser-launcher; no product-specific certificate subject or fingerprint
+      was verified.
   peazip:
     status: not-established
     reviewed_utc: '2026-12-06T19:54:41Z'
-    scope: Reviewed Linux Flatpak io.github.peazip.PeaZip; no product-specific certificate subject or
-      fingerprint was verified.
+    scope: Reviewed Linux Flatpak io.github.peazip.PeaZip; no product-specific certificate subject or fingerprint was verified.
   primehack:
     status: not-established
     reviewed_utc: '2026-12-06T19:54:41Z'
-    scope: Reviewed Linux Flatpak io.github.shiiion.primehack; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak io.github.shiiion.primehack; no product-specific certificate subject or fingerprint was
+      verified.
   scummvm:
     status: not-established
     reviewed_utc: '2026-12-06T19:54:41Z'
-    scope: Reviewed Linux Flatpak org.scummvm.ScummVM; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.scummvm.ScummVM; no product-specific certificate subject or fingerprint was verified.
   orcaslicer:
     status: not-established
     reviewed_utc: '2026-12-06T19:54:41Z'
-    scope: Reviewed Linux Flatpak com.orcaslicer.OrcaSlicer; no product-specific certificate subject or
-      fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.orcaslicer.OrcaSlicer; no product-specific certificate subject or fingerprint was verified.
   moonlight:
     status: not-established
     reviewed_utc: '2026-12-06T19:54:41Z'
-    scope: Reviewed Linux Flatpak com.moonlight_stream.Moonlight; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.moonlight_stream.Moonlight; no product-specific certificate subject or fingerprint was
+      verified.
   supermodel:
     status: not-established
     reviewed_utc: '2026-12-06T20:00:05Z'
-    scope: Reviewed Linux Flatpak com.supermodel3.Supermodel; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.supermodel3.Supermodel; no product-specific certificate subject or fingerprint was verified.
   easy-effects:
     status: not-established
     reviewed_utc: '2026-12-06T20:00:05Z'
-    scope: Reviewed Linux Flatpak com.github.wwmm.easyeffects; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.github.wwmm.easyeffects; no product-specific certificate subject or fingerprint was
+      verified.
   resources-system-monitor:
     status: not-established
     reviewed_utc: '2026-12-06T20:00:05Z'
-    scope: Reviewed Linux Flatpak net.nokyan.Resources; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak net.nokyan.Resources; no product-specific certificate subject or fingerprint was verified.
   fightcade:
     status: not-established
     reviewed_utc: '2026-12-06T20:00:05Z'
-    scope: Reviewed Linux Flatpak com.fightcade.Fightcade; no product-specific certificate subject or
-      fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.fightcade.Fightcade; no product-specific certificate subject or fingerprint was verified.
   chiaki-ng:
     status: not-established
     reviewed_utc: '2026-12-06T20:00:05Z'
-    scope: Reviewed Linux Flatpak io.github.streetpea.Chiaki4deck; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak io.github.streetpea.Chiaki4deck; no product-specific certificate subject or fingerprint
+      was verified.
   zapzap:
     status: not-established
     reviewed_utc: '2026-12-06T20:00:05Z'
-    scope: Reviewed Linux Flatpak com.rtosta.zapzap; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak com.rtosta.zapzap; no product-specific certificate subject or fingerprint was verified.
   video-downloader:
     status: not-established
     reviewed_utc: '2026-12-06T20:00:05Z'
-    scope: Reviewed Linux Flatpak com.github.unrud.VideoDownloader; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.github.unrud.VideoDownloader; no product-specific certificate subject or fingerprint
+      was verified.
   jellyfin-desktop:
     status: not-established
     reviewed_utc: '2026-12-06T20:00:05Z'
-    scope: Reviewed Linux Flatpak org.jellyfin.JellyfinDesktop; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak org.jellyfin.JellyfinDesktop; no product-specific certificate subject or fingerprint was
+      verified.
   impression:
     status: not-established
     reviewed_utc: '2026-12-06T20:00:05Z'
-    scope: Reviewed Linux Flatpak io.gitlab.adhami3310.Impression; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak io.gitlab.adhami3310.Impression; no product-specific certificate subject or fingerprint
+      was verified.
   gnome-loupe:
     status: not-established
     reviewed_utc: '2026-12-06T20:00:05Z'
-    scope: Reviewed Linux Flatpak org.gnome.Loupe; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.gnome.Loupe; no product-specific certificate subject or fingerprint was verified.
   portproton:
     status: not-established
     reviewed_utc: '2026-12-06T20:05:38Z'
-    scope: Reviewed Linux Flatpak ru.linux_gaming.PortProton; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak ru.linux_gaming.PortProton; no product-specific certificate subject or fingerprint was verified.
   gnome-snapshot:
     status: not-established
     reviewed_utc: '2026-12-06T20:05:38Z'
-    scope: Reviewed Linux Flatpak org.gnome.Snapshot; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.gnome.Snapshot; no product-specific certificate subject or fingerprint was verified.
   vscodium:
     status: not-established
     reviewed_utc: '2026-12-06T20:05:38Z'
-    scope: Reviewed Linux Flatpak com.vscodium.codium; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak com.vscodium.codium; no product-specific certificate subject or fingerprint was verified.
   vinegar:
     status: not-established
     reviewed_utc: '2026-12-06T20:05:38Z'
-    scope: Reviewed Linux Flatpak org.vinegarhq.Vinegar; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.vinegarhq.Vinegar; no product-specific certificate subject or fingerprint was verified.
   pcsx2:
     status: not-established
     reviewed_utc: '2026-12-06T20:05:38Z'
-    scope: Reviewed Linux Flatpak net.pcsx2.PCSX2; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak net.pcsx2.PCSX2; no product-specific certificate subject or fingerprint was verified.
   minecraft-bedrock-launcher:
     status: not-established
     reviewed_utc: '2026-12-06T20:05:38Z'
-    scope: Reviewed Linux Flatpak io.mrarm.mcpelauncher; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak io.mrarm.mcpelauncher; no product-specific certificate subject or fingerprint was verified.
   warehouse:
     status: not-established
     reviewed_utc: '2026-12-06T20:05:38Z'
-    scope: Reviewed Linux Flatpak io.github.flattool.Warehouse; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak io.github.flattool.Warehouse; no product-specific certificate subject or fingerprint was
+      verified.
   sunshine:
     status: not-established
     reviewed_utc: '2026-12-06T20:05:38Z'
-    scope: Reviewed Linux Flatpak dev.lizardbyte.app.Sunshine; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak dev.lizardbyte.app.Sunshine; no product-specific certificate subject or fingerprint was
+      verified.
   minecraft-launcher:
     status: not-established
     reviewed_utc: '2026-12-06T20:05:38Z'
-    scope: Reviewed Linux Flatpak com.mojang.Minecraft; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak com.mojang.Minecraft; no product-specific certificate subject or fingerprint was verified.
   shortwave:
     status: not-established
     reviewed_utc: '2026-12-06T20:05:38Z'
-    scope: Reviewed Linux Flatpak de.haeckerfelix.Shortwave; no product-specific certificate subject or
-      fingerprint was verified.
+    scope: Reviewed Linux Flatpak de.haeckerfelix.Shortwave; no product-specific certificate subject or fingerprint was verified.
   pinta:
     status: not-established
     reviewed_utc: '2026-12-06T20:12:59Z'
-    scope: Reviewed Linux Flatpak com.github.PintaProject.Pinta; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.github.PintaProject.Pinta; no product-specific certificate subject or fingerprint was
+      verified.
   hidamari:
     status: not-established
     reviewed_utc: '2026-12-06T20:12:59Z'
-    scope: Reviewed Linux Flatpak io.github.jeffshee.Hidamari; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak io.github.jeffshee.Hidamari; no product-specific certificate subject or fingerprint was
+      verified.
   curseforge:
     status: not-established
     reviewed_utc: '2026-12-06T20:12:59Z'
-    scope: Reviewed Linux Flatpak com.overwolf.curseforge; no product-specific certificate subject or
-      fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.overwolf.curseforge; no product-specific certificate subject or fingerprint was verified.
   disk-usage-analyzer:
     status: not-established
     reviewed_utc: '2026-12-06T20:12:59Z'
-    scope: Reviewed Linux Flatpak org.gnome.baobab; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.gnome.baobab; no product-specific certificate subject or fingerprint was verified.
   pdf-arranger:
     status: not-established
     reviewed_utc: '2026-12-06T20:12:59Z'
-    scope: Reviewed Linux Flatpak com.github.jeromerobert.pdfarranger; no product-specific certificate
-      subject or fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.github.jeromerobert.pdfarranger; no product-specific certificate subject or fingerprint
+      was verified.
   gnome-papers:
     status: not-established
     reviewed_utc: '2026-12-06T20:12:59Z'
-    scope: Reviewed Linux Flatpak org.gnome.Papers; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.gnome.Papers; no product-specific certificate subject or fingerprint was verified.
   lact:
     status: not-established
     reviewed_utc: '2026-12-06T20:12:59Z'
-    scope: Reviewed Linux Flatpak io.github.ilya_zlobintsev.LACT; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak io.github.ilya_zlobintsev.LACT; no product-specific certificate subject or fingerprint was
+      verified.
   remmina:
     status: not-established
     reviewed_utc: '2026-12-06T20:12:59Z'
-    scope: Reviewed Linux Flatpak org.remmina.Remmina; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.remmina.Remmina; no product-specific certificate subject or fingerprint was verified.
   kodi:
     status: not-established
     reviewed_utc: '2026-12-06T20:12:59Z'
-    scope: Reviewed Linux Flatpak tv.kodi.Kodi; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak tv.kodi.Kodi; no product-specific certificate subject or fingerprint was verified.
   modrinth-app:
     status: not-established
     reviewed_utc: '2026-12-06T20:12:59Z'
-    scope: Reviewed Linux Flatpak com.modrinth.ModrinthApp; no product-specific certificate subject or
-      fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.modrinth.ModrinthApp; no product-specific certificate subject or fingerprint was verified.
   gnome-showtime:
     status: not-established
     reviewed_utc: '2026-12-06T20:20:13Z'
-    scope: Reviewed Linux Flatpak org.gnome.Showtime; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.gnome.Showtime; no product-specific certificate subject or fingerprint was verified.
   gnome-boxes:
     status: not-established
     reviewed_utc: '2026-12-06T20:20:13Z'
-    scope: Reviewed Linux Flatpak org.gnome.Boxes; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.gnome.Boxes; no product-specific certificate subject or fingerprint was verified.
   vacuumtube:
     status: not-established
     reviewed_utc: '2026-12-06T20:20:13Z'
-    scope: Reviewed Linux Flatpak rocks.shy.VacuumTube; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak rocks.shy.VacuumTube; no product-specific certificate subject or fingerprint was verified.
   parabolic:
     status: not-established
     reviewed_utc: '2026-12-06T20:20:13Z'
-    scope: Reviewed Linux Flatpak org.nickvision.tubeconverter; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak org.nickvision.tubeconverter; no product-specific certificate subject or fingerprint was
+      verified.
   opera-gx:
     status: not-established
     reviewed_utc: '2026-12-06T20:20:13Z'
-    scope: Reviewed Linux Flatpak com.opera.opera-gx; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak com.opera.opera-gx; no product-specific certificate subject or fingerprint was verified.
   clamui:
     status: not-established
     reviewed_utc: '2026-12-06T20:20:13Z'
-    scope: Reviewed Linux Flatpak io.github.linx_systems.ClamUI; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak io.github.linx_systems.ClamUI; no product-specific certificate subject or fingerprint was
+      verified.
   gpu-screen-recorder:
     status: not-established
     reviewed_utc: '2026-12-06T20:20:13Z'
-    scope: Reviewed Linux Flatpak com.dec05eba.gpu_screen_recorder; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.dec05eba.gpu_screen_recorder; no product-specific certificate subject or fingerprint
+      was verified.
   wps-office:
     status: not-established
     reviewed_utc: '2026-12-06T20:20:13Z'
-    scope: Reviewed Linux Flatpak com.wps.Office; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak com.wps.Office; no product-specific certificate subject or fingerprint was verified.
   teams-for-linux:
     status: not-established
     reviewed_utc: '2026-12-06T20:20:13Z'
-    scope: Reviewed Linux Flatpak com.github.IsmaelMartinez.teams_for_linux; no product-specific certificate
-      subject or fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.github.IsmaelMartinez.teams_for_linux; no product-specific certificate subject or fingerprint
+      was verified.
   vivaldi:
     status: not-established
     reviewed_utc: '2026-12-06T20:20:13Z'
-    scope: Reviewed Linux Flatpak com.vivaldi.Vivaldi; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak com.vivaldi.Vivaldi; no product-specific certificate subject or fingerprint was verified.
   okular:
     status: not-established
     reviewed_utc: '2026-12-06T20:28:18Z'
-    scope: Reviewed Linux Flatpak org.kde.okular; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.kde.okular; no product-specific certificate subject or fingerprint was verified.
   gnome-document-scanner:
     status: not-established
     reviewed_utc: '2026-12-06T20:28:18Z'
-    scope: Reviewed Linux Flatpak org.gnome.SimpleScan; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.gnome.SimpleScan; no product-specific certificate subject or fingerprint was verified.
   openrgb:
     status: not-established
     reviewed_utc: '2026-12-06T20:28:18Z'
-    scope: Reviewed Linux Flatpak org.openrgb.OpenRGB; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.openrgb.OpenRGB; no product-specific certificate subject or fingerprint was verified.
   jdownloader:
     status: not-established
     reviewed_utc: '2026-12-06T20:28:18Z'
-    scope: Reviewed Linux Flatpak org.jdownloader.JDownloader; no product-specific certificate subject
-      or fingerprint was verified.
+    scope: Reviewed Linux Flatpak org.jdownloader.JDownloader; no product-specific certificate subject or fingerprint was
+      verified.
   konsole:
     status: not-established
     reviewed_utc: '2026-12-06T20:28:18Z'
-    scope: Reviewed Linux Flatpak org.kde.konsole; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.kde.konsole; no product-specific certificate subject or fingerprint was verified.
   shotcut:
     status: not-established
     reviewed_utc: '2026-12-06T20:28:18Z'
-    scope: Reviewed Linux Flatpak org.shotcut.Shotcut; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.shotcut.Shotcut; no product-specific certificate subject or fingerprint was verified.
   deskflow:
     status: not-established
     reviewed_utc: '2026-12-06T20:28:18Z'
-    scope: Reviewed Linux Flatpak org.deskflow.deskflow; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.deskflow.deskflow; no product-specific certificate subject or fingerprint was verified.
   kde-dolphin:
     status: not-established
     reviewed_utc: '2026-12-06T20:28:18Z'
-    scope: Reviewed Linux Flatpak org.kde.dolphin; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.kde.dolphin; no product-specific certificate subject or fingerprint was verified.
   mocktail:
     status: not-established
     reviewed_utc: '2026-12-06T20:28:18Z'
-    scope: Reviewed Linux Flatpak space.bigrat.mocktail; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak space.bigrat.mocktail; no product-specific certificate subject or fingerprint was verified.
   rufin:
     status: not-established
     reviewed_utc: '2026-12-06T20:28:18Z'
-    scope: Reviewed Linux Flatpak app.rufin.rufin; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak app.rufin.rufin; no product-specific certificate subject or fingerprint was verified.
   gnome-text-editor:
     status: not-established
     reviewed_utc: '2026-12-06T20:37:50Z'
-    scope: Reviewed Linux Flatpak org.gnome.TextEditor; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.gnome.TextEditor; no product-specific certificate subject or fingerprint was verified.
   kde-iso-image-writer:
     status: not-established
     reviewed_utc: '2026-12-06T20:37:50Z'
-    scope: Reviewed Linux Flatpak org.kde.isoimagewriter; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.kde.isoimagewriter; no product-specific certificate subject or fingerprint was verified.
   flameshot:
     status: not-established
     reviewed_utc: '2026-12-06T20:37:50Z'
-    scope: Reviewed Linux Flatpak org.flameshot.Flameshot; no product-specific certificate subject or
-      fingerprint was verified.
+    scope: Reviewed Linux Flatpak org.flameshot.Flameshot; no product-specific certificate subject or fingerprint was verified.
   gnome-firmware:
     status: not-established
     reviewed_utc: '2026-12-06T20:37:50Z'
-    scope: Reviewed Linux Flatpak org.gnome.Firmware; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.gnome.Firmware; no product-specific certificate subject or fingerprint was verified.
   retrodeck:
     status: not-established
     reviewed_utc: '2026-12-06T20:37:50Z'
-    scope: Reviewed Linux Flatpak net.retrodeck.retrodeck; no product-specific certificate subject or
-      fingerprint was verified.
+    scope: Reviewed Linux Flatpak net.retrodeck.retrodeck; no product-specific certificate subject or fingerprint was verified.
   alpaca-jeffser:
     status: not-established
     reviewed_utc: '2026-12-06T20:37:50Z'
-    scope: Reviewed Linux Flatpak com.jeffser.Alpaca; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak com.jeffser.Alpaca; no product-specific certificate subject or fingerprint was verified.
   distroshelf:
     status: not-established
     reviewed_utc: '2026-12-06T20:37:50Z'
-    scope: Reviewed Linux Flatpak com.ranfdev.DistroShelf; no product-specific certificate subject or
-      fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.ranfdev.DistroShelf; no product-specific certificate subject or fingerprint was verified.
   prusaslicer:
     status: not-established
     reviewed_utc: '2026-12-06T20:37:50Z'
-    scope: Reviewed Linux Flatpak com.prusa3d.PrusaSlicer; no product-specific certificate subject or
-      fingerprint was verified.
+    scope: Reviewed Linux Flatpak com.prusa3d.PrusaSlicer; no product-specific certificate subject or fingerprint was verified.
   lm-studio:
     status: not-established
     reviewed_utc: '2026-12-06T20:37:50Z'
-    scope: Reviewed Linux Flatpak ai.lmstudio.lm-studio; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak ai.lmstudio.lm-studio; no product-specific certificate subject or fingerprint was verified.
   gnome-clocks:
     status: not-established
     reviewed_utc: '2026-12-06T20:37:50Z'
-    scope: Reviewed Linux Flatpak org.gnome.clocks; no product-specific certificate subject or fingerprint
-      was verified.
+    scope: Reviewed Linux Flatpak org.gnome.clocks; no product-specific certificate subject or fingerprint was verified.
   whatsapp-beta:
     status: not-established
     reviewed_utc: '2026-12-07T00:49:12Z'
-    scope: The Beta package family was observed, but an executable code-signing subject and certificate
-      fingerprint for that installed build were not verified.
+    scope: The Beta package family was observed, but an executable code-signing subject and certificate fingerprint for that
+      installed build were not verified.
   microsoft-outlook:
     status: signer-observed
     reviewed_utc: '2026-12-07T00:49:12Z'
@@ -997,36 +916,36 @@ products:
     - name: Microsoft Corporation (Team ID UBF8T346G9)
       source: https://talos.talosintelligence.com/vulnerability_reports/TALOS-2024-1972
       source_party: third-party
-      scope: Cisco Talos reports codesign TeamIdentifier UBF8T346G9 for a 2024 Microsoft Outlook.app build;
-        the exact current Mac App Store leaf certificate and fingerprint were not sampled.
+      scope: Cisco Talos reports codesign TeamIdentifier UBF8T346G9 for a 2024 Microsoft Outlook.app build; the exact current
+        Mac App Store leaf certificate and fingerprint were not sampled.
   facebook:
     status: not-established
     reviewed_utc: '2026-12-07T00:49:12Z'
-    scope: The Windows Store package family and process were observed historically, but no current product-specific
-      executable signer or certificate fingerprint was verified.
+    scope: The Windows Store package family and process were observed historically, but no current product-specific executable
+      signer or certificate fingerprint was verified.
   snapchat:
     status: not-applicable
     reviewed_utc: '2026-12-07T00:49:12Z'
-    scope: The brief covers confirmed web access; the separate Windows Store package has no verified executable
-      signer and remains in-progress chart research.
+    scope: The brief covers confirmed web access; the separate Windows Store package has no verified executable signer and
+      remains in-progress chart research.
   pdf-x:
     status: not-established
     reviewed_utc: '2026-12-07T00:49:12Z'
-    scope: The Store publisher name NG PDF Lab is not an observed executable signer; no PDF X binary certificate
-      subject or fingerprint was verified.
+    scope: The Store publisher name NG PDF Lab is not an observed executable signer; no PDF X binary certificate subject or
+      fingerprint was verified.
   tiktok:
     status: not-applicable
   netflix:
     status: not-applicable
   web-eid-safari:
     status: not-established
-    scope: RIA source specifies a distribution signing command but leaves the certificate identity parameterized;
-      no installed Store-build leaf subject or fingerprint was observed.
+    scope: RIA source specifies a distribution signing command but leaves the certificate identity parameterized; no installed
+      Store-build leaf subject or fingerprint was observed.
     source: https://github.com/web-eid/web-eid-app/blob/main/src/mac/CMakeLists.txt
   lenovo-vantage:
     status: not-established
-    scope: Lenovo is the Store package publisher; a separate VantageService.exe sample reports signer
-      Lenovo, but no main LenovoVantage.exe certificate subject or fingerprint was verified.
+    scope: Lenovo is the Store package publisher; a separate VantageService.exe sample reports signer Lenovo, but no main
+      LenovoVantage.exe certificate subject or fingerprint was verified.
     source: https://www.freefixer.com/library/file/LenovoVantageService.exe-303312/
   xcode:
     status: signer-observed
@@ -1034,20 +953,20 @@ products:
     - name: Apple
       source: https://developer.apple.com/library/archive/qa/qa1900/_index.html
       source_party: first-party
-      scope: Apple says official Mac App Store and Developer-site Xcode are signed by Apple; exact installed
-        Store-build leaf certificate was not sampled.
+      scope: Apple says official Mac App Store and Developer-site Xcode are signed by Apple; exact installed Store-build leaf
+        certificate was not sampled.
   snowhush:
     status: not-established
     reviewed_utc: '2026-12-07T00:48:19Z'
-    scope: The first-party release guide says Microsoft signs the Store MSIX, the direct Windows setup
-      is unsigned, and the macOS DMG is Developer ID signed and notarized. The current installed Store
-      executable signer and Developer ID subject/fingerprint were not verified. These are separate distributions.
+    scope: The first-party release guide says Microsoft signs the Store MSIX, the direct Windows setup is unsigned, and the
+      macOS DMG is Developer ID signed and notarized. The current installed Store executable signer and Developer ID subject/fingerprint
+      were not verified. These are separate distributions.
     source: https://github.com/mbezruchko/Snowhush/blob/main/RELEASING.md
   apple-devices:
     status: not-established
     reviewed_utc: '2026-12-07T00:48:19Z'
-    scope: The Store names Apple Inc. as publisher, but no product-specific Authenticode signer name,
-      certificate subject, serial, or fingerprint was verified for AppleDevices.exe or the installed MSIX.
+    scope: The Store names Apple Inc. as publisher, but no product-specific Authenticode signer name, certificate subject,
+      serial, or fingerprint was verified for AppleDevices.exe or the installed MSIX.
     source: https://www.microsoft.com/en-us/p/apple-devices/9np83lwlpz9k
   chatgpt-classic:
     status: unsigned-observed
@@ -1055,18 +974,17 @@ products:
     version: 1.2026.190.0
     source: https://www.freefixer.com/library/file/ChatGPT%20Classic.exe-323470/
     source_party: third-party
-    scope: A third-party file inventory reports this observed ChatGPT Classic.exe file unsigned. This
-      is a file-level observation only; it does not establish the Store container signature or signing
-      state of other releases.
+    scope: A third-party file inventory reports this observed ChatGPT Classic.exe file unsigned. This is a file-level observation
+      only; it does not establish the Store container signature or signing state of other releases.
   instagram:
     status: not-applicable
     reviewed_utc: '2026-12-07T00:48:19Z'
   python-install-manager:
     status: not-established
     reviewed_utc: '2026-12-07T00:48:19Z'
-    scope: The Python docs identify a Python Software Foundation signing subject for runtime-index catalog
-      files, not the installed Store executable. The package-specific Authenticode signer, certificate,
-      and fingerprint were not independently verified.
+    scope: The Python docs identify a Python Software Foundation signing subject for runtime-index catalog files, not the
+      installed Store executable. The package-specific Authenticode signer, certificate, and fingerprint were not independently
+      verified.
     source: https://docs.python.org/3/using/windows.html
   translucenttb:
     reviewed_utc: '2026-12-07T00:52:55Z'
@@ -1075,13 +993,12 @@ products:
     - name: Charles Milette
       source: https://translucenttb.dev/download/
       source_party: third-party
-      scope: Third-party inspection of 2026.2 portable TranslucentTB.exe only; Store package signature
-        uses a different identity and should be checked locally.
+      scope: Third-party inspection of 2026.2 portable TranslucentTB.exe only; Store package signature uses a different identity
+        and should be checked locally.
   lively-wallpaper:
     reviewed_utc: '2026-12-07T00:52:55Z'
     status: not-established
-    scope: No current executable certificate subject or fingerprint established for the Sketches SRL Microsoft
-      Store build.
+    scope: No current executable certificate subject or fingerprint established for the Sketches SRL Microsoft Store build.
   telegram-macos:
     reviewed_utc: '2026-12-07T00:52:55Z'
     status: signer-observed
@@ -1089,8 +1006,8 @@ products:
     - name: TELEGRAM MESSENGER LLP (Team ID 6N38VWS5BX)
       source: https://appcatalog.cloud/apps/telegram
       source_party: third-party
-      scope: The deployment catalog records the designated signing requirement for ru.keepcoder.Telegram
-        with Team ID 6N38VWS5BX; the current Mac App Store leaf certificate and fingerprint were not sampled.
+      scope: The deployment catalog records the designated signing requirement for ru.keepcoder.Telegram with Team ID 6N38VWS5BX;
+        the current Mac App Store leaf certificate and fingerprint were not sampled.
   icloud-windows:
     reviewed_utc: '2026-12-07T00:52:55Z'
     status: signer-observed
@@ -1098,8 +1015,8 @@ products:
     - name: Apple Inc.
       source: https://www.trojaner-board.de/log-analyse-auswertung/220920-windows11-sicherheitswarnungen-vor-einem-trojaner-von-modzilla-firefox-print.html
       source_party: third-party
-      scope: Observed iCloud for Windows 15.7 Store package executable signer; current 15.10 release and
-        individual components require local validation.
+      scope: Observed iCloud for Windows 15.7 Store package executable signer; current 15.10 release and individual components
+        require local validation.
   myasus:
     reviewed_utc: '2026-12-07T00:52:55Z'
     status: signer-observed
@@ -1107,43 +1024,38 @@ products:
     - name: ASUSTeK COMPUTER INC.
       source: https://www.bleepingcomputer.com/forums/t/816235/agressive-persistant-household-malware/
       source_party: third-party
-      scope: Observed AsusMyASUS.exe in B9ECED6F.ASUSPCAssistant Store package version 4.0.66.0; validate
-        current version and chain.
+      scope: Observed AsusMyASUS.exe in B9ECED6F.ASUSPCAssistant Store package version 4.0.66.0; validate current version
+        and chain.
   threecx-windows-softphone:
     status: not-established
-    scope: Store publisher 3CX Software DMCC is known; the installed 3CXSoftphone.exe leaf certificate
-      was not sampled.
+    scope: Store publisher 3CX Software DMCC is known; the installed 3CXSoftphone.exe leaf certificate was not sampled.
   tailscale:
     status: not-established
-    scope: Vendor MDM guidance identifies Team ID W5364U7YZB for the App Store bundle, but no observed
-      signer subject or current leaf certificate was sampled.
+    scope: Vendor MDM guidance identifies Team ID W5364U7YZB for the App Store bundle, but no observed signer subject or current
+      leaf certificate was sampled.
   microsoft-onenote:
     status: not-established
-    scope: Historic Microsoft Team ID UBF8T346G9 observed by Cisco Talos for OneNote 16.83; current leaf
-      subject and fingerprint not sampled.
+    scope: Historic Microsoft Team ID UBF8T346G9 observed by Cisco Talos for OneNote 16.83; current leaf subject and fingerprint
+      not sampled.
   davinci-resolve:
     status: not-established
-    scope: Blackmagic App Store developer identified; no current leaf signer or Team ID sampled for the
-      free Mac App Store bundle.
+    scope: Blackmagic App Store developer identified; no current leaf signer or Team ID sampled for the free Mac App Store
+      bundle.
   collabora-office-desktop:
     status: not-established
-    scope: Collabora Productivity Store publisher identified; no current leaf signer sampled for the Windows
-      Store executable.
+    scope: Collabora Productivity Store publisher identified; no current leaf signer sampled for the Windows Store executable.
   minecraft-education:
     status: not-established
     reviewed_utc: '2026-12-07T02:50:15Z'
-    scope: Microsoft Store package publisher and family known; no leaf certificate for Minecraft.Windows.exe
-      verified.
+    scope: Microsoft Store package publisher and family known; no leaf certificate for Minecraft.Windows.exe verified.
   canon-print:
     status: not-established
     reviewed_utc: '2026-12-07T02:50:15Z'
-    scope: Canon Inc. appears as software publisher in package inventory; no leaf certificate for SmartConnect.exe
-      verified.
+    scope: Canon Inc. appears as software publisher in package inventory; no leaf certificate for SmartConnect.exe verified.
   windows-app:
     status: not-established
     reviewed_utc: '2026-12-07T02:50:15Z'
-    scope: Microsoft Store publisher known; no leaf certificate for Windows365.exe or Mac Windows App
-      verified.
+    scope: Microsoft Store publisher known; no leaf certificate for Windows365.exe or Mac Windows App verified.
   lenovo-commercial-vantage:
     status: not-established
     reviewed_utc: '2026-12-07T02:50:15Z'
@@ -1151,45 +1063,43 @@ products:
   prime-video:
     status: not-established
     reviewed_utc: '2026-12-07T02:50:15Z'
-    scope: Amazon Development Centre (London) Ltd package publisher in diagnostic inventory; no leaf certificate
-      for PrimeVideo.exe verified.
+    scope: Amazon Development Centre (London) Ltd package publisher in diagnostic inventory; no leaf certificate for PrimeVideo.exe
+      verified.
   adobe-lightroom-photo-editor:
     status: not-established
-    scope: The exact Mac App Store build certificate was not verified. A third-party inventory names Developer
-      ID Application Adobe Inc. (JQ525L2MZD) for a separate Creative Cloud Mac build; do not apply it
-      to the Store package.
+    scope: The exact Mac App Store build certificate was not verified. A third-party inventory names Developer ID Application
+      Adobe Inc. (JQ525L2MZD) for a separate Creative Cloud Mac build; do not apply it to the Store package.
     reviewed_utc: '2026-12-07T02:56:02Z'
   itunes-windows:
     status: not-established
-    scope: Apple Inc. is the publisher, but no Authenticode certificate subject or fingerprint was verified
-      for the observed AppleInc.iTunes_ Store package.
+    scope: Apple Inc. is the publisher, but no Authenticode certificate subject or fingerprint was verified for the observed
+      AppleInc.iTunes_ Store package.
     reviewed_utc: '2026-12-07T02:56:02Z'
   xbox-pc-app:
     status: not-established
-    scope: Microsoft is the publisher, but no package or PE certificate subject and fingerprint was verified
-      for the observed Microsoft.GamingApp_ builds.
+    scope: Microsoft is the publisher, but no package or PE certificate subject and fingerprint was verified for the observed
+      Microsoft.GamingApp_ builds.
     reviewed_utc: '2026-12-07T02:56:02Z'
   eduvpn-client:
     status: not-established
-    scope: The current SURF B.V. Mac App Store certificate was not verified. An archived 2020 predecessor
-      repo names historical SURFnet B.V. Developer ID signing, which cannot establish the current Store
-      build.
+    scope: The current SURF B.V. Mac App Store certificate was not verified. An archived 2020 predecessor repo names historical
+      SURFnet B.V. Developer ID signing, which cannot establish the current Store build.
     reviewed_utc: '2026-12-07T02:56:02Z'
   pdfgear-pdf-editor-reader:
     status: not-established
     reviewed_utc: '2026-12-07T02:56:02Z'
-    scope: An exact Mac App Store 2.9 crash report observed codeSigningTeamID HFJS6TAVDF, but no current
-      leaf certificate subject, serial, or fingerprint was established. The Store seller is PDF GEAR TECH
-      PTE. LTD.; Windows helper signing is a separate package scope.
+    scope: An exact Mac App Store 2.9 crash report observed codeSigningTeamID HFJS6TAVDF, but no current leaf certificate
+      subject, serial, or fingerprint was established. The Store seller is PDF GEAR TECH PTE. LTD.; Windows helper signing
+      is a separate package scope.
   nvidia-control-panel:
     status: not-established
-    scope: Store publisher NVIDIA Corp. was verified, but no product-specific nvcplui.exe certificate
-      or signer observation was verified.
+    scope: Store publisher NVIDIA Corp. was verified, but no product-specific nvcplui.exe certificate or signer observation
+      was verified.
     reviewed_utc: '2026-12-07T02:50:35Z'
   microsoft-clipchamp:
     status: not-established
-    scope: Store publisher Microsoft Corp. was verified, but no product-specific Clipchamp.exe certificate
-      or signer observation was verified.
+    scope: Store publisher Microsoft Corp. was verified, but no product-specific Clipchamp.exe certificate or signer observation
+      was verified.
     reviewed_utc: '2026-12-07T02:50:35Z'
   the-unarchiver:
     status: signer-observed
@@ -1197,13 +1107,13 @@ products:
     - name: MacPaw Way Ltd
       source: https://desktopinsights.com/apps/the-unarchiver?platform=macos
       source_party: third-party
-      scope: Developer ID Application signer with team ID S8EX82NJP6 in a third-party product-binary analysis;
-        the analyzed sample's distribution channel is not established as Mac App Store.
+      scope: Developer ID Application signer with team ID S8EX82NJP6 in a third-party product-binary analysis; the analyzed
+        sample's distribution channel is not established as Mac App Store.
     reviewed_utc: '2026-12-07T02:50:35Z'
   python-3-13:
     status: not-established
-    scope: PSF is the Store publisher, but a certificate subject or fingerprint for the exact Store packaged
-      python.exe was not verified.
+    scope: PSF is the Store publisher, but a certificate subject or fingerprint for the exact Store packaged python.exe was
+      not verified.
     reviewed_utc: '2026-12-07T02:50:35Z'
   apple-music:
     status: signer-observed
@@ -1211,55 +1121,45 @@ products:
     - name: Apple Inc.
       source: https://www.bleepingcomputer.com/forums/t/816936/one-friend-has-unknown-rootkit-infection/
       source_party: third-party
-      scope: Apple Inc. signature column in a June 2026 FRST firewall-rule diagnostic for AppleMusic.exe
-        and AMPLibraryAgent.exe under AppleInc.AppleMusicWin_; no certificate thumbprint or chain was
-        reported.
+      scope: Apple Inc. signature column in a June 2026 FRST firewall-rule diagnostic for AppleMusic.exe and AMPLibraryAgent.exe
+        under AppleInc.AppleMusicWin_; no certificate thumbprint or chain was reported.
     reviewed_utc: '2026-12-07T02:50:35Z'
   hp-app:
     status: not-established
     reviewed_utc: '2026-12-07T03:49:24Z'
-    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart
-      package.
+    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart package.
   parallels-desktop:
     status: not-established
     reviewed_utc: '2026-12-07T03:49:24Z'
-    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart
-      package.
+    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart package.
   epic-games-launcher:
     status: not-established
     reviewed_utc: '2026-12-07T03:49:24Z'
-    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart
-      package.
+    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart package.
   irfanview:
     status: not-established
     reviewed_utc: '2026-12-07T03:49:24Z'
-    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart
-      package.
+    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart package.
   windows-file-recovery:
     status: not-established
     reviewed_utc: '2026-12-07T03:49:24Z'
-    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart
-      package.
+    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart package.
   windows-calculator:
     status: not-established
     reviewed_utc: '2026-12-07T03:49:24Z'
-    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart
-      package.
+    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart package.
   apple-configurator:
     status: not-established
     reviewed_utc: '2026-12-07T03:49:24Z'
-    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart
-      package.
+    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart package.
   scratch:
     status: not-established
     reviewed_utc: '2026-12-07T03:49:24Z'
-    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart
-      package.
+    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart package.
   windows-camera:
     status: not-established
     reviewed_utc: '2026-12-07T03:49:24Z'
-    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart
-      package.
+    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart package.
   rufus:
     status: signer-observed
     reviewed_utc: '2026-12-07T03:49:24Z'
@@ -1267,23 +1167,20 @@ products:
     - name: Akeo Consulting
       source: https://rufus.ie/
       source_party: first-party
-      scope: Expected signer for official Rufus releases since 1.3.0; current Microsoft Store leaf certificate
-        not verified.
+      scope: Expected signer for official Rufus releases since 1.3.0; current Microsoft Store leaf certificate not verified.
   draw-io-diagrams:
     status: not-established
     reviewed_utc: '2026-12-07T03:49:24Z'
-    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart
-      package.
+    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart package.
   windirstat:
     status: not-established
     reviewed_utc: '2026-12-07T03:49:24Z'
-    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart
-      package.
+    scope: No product-scoped leaf signing certificate or signer observation verified for the exact chart package.
   breezip:
     status: not-established
     reviewed_utc: '2026-12-07T03:39:48Z'
-    scope: Microsoft Store publisher for ZIP RAR & 7Z was verified, but an executable leaf certificate
-      or signer name was not independently verified.
+    scope: Microsoft Store publisher for ZIP RAR & 7Z was verified, but an executable leaf certificate or signer name was
+      not independently verified.
   apple-tv:
     status: signer-observed
     reviewed_utc: '2026-12-07T03:39:48Z'
@@ -1291,73 +1188,73 @@ products:
     - name: Apple Inc.
       source: https://www.bleepingcomputer.com/forums/t/816936/one-friend-has-unknown-rootkit-infection/
       source_party: third-party
-      scope: Signer name reported in FRST firewall-rule entry for AppleTV.exe under AppleInc.AppleTVWin_;
-        no fingerprint or chain verified.
+      scope: Signer name reported in FRST firewall-rule entry for AppleTV.exe under AppleInc.AppleTVWin_; no fingerprint or
+        chain verified.
   torrent-plus:
     status: not-established
     reviewed_utc: '2026-12-07T03:39:48Z'
-    scope: Microsoft Store publisher for Torrent+ was verified, but an executable leaf certificate or
-      signer name was not independently verified.
+    scope: Microsoft Store publisher for Torrent+ was verified, but an executable leaf certificate or signer name was not
+      independently verified.
   move-mouse:
     status: not-established
     reviewed_utc: '2026-12-07T03:39:48Z'
-    scope: Microsoft Store publisher for Move Mouse was verified, but an executable leaf certificate or
-      signer name was not independently verified.
+    scope: Microsoft Store publisher for Move Mouse was verified, but an executable leaf certificate or signer name was not
+      independently verified.
   samsung-quick-share:
     status: not-established
     reviewed_utc: '2026-12-07T03:39:48Z'
-    scope: Microsoft Store publisher for Quick Share was verified, but an executable leaf certificate
-      or signer name was not independently verified.
+    scope: Microsoft Store publisher for Quick Share was verified, but an executable leaf certificate or signer name was not
+      independently verified.
   amazon-music:
     status: not-established
     reviewed_utc: '2026-12-07T03:47:28Z'
-    scope: The Store publisher or seller was identified, but an exact executable signer subject, current
-      certificate fingerprint, and chain were not independently verified.
+    scope: The Store publisher or seller was identified, but an exact executable signer subject, current certificate fingerprint,
+      and chain were not independently verified.
   blackmagic-disk-speed-test:
     status: not-established
     reviewed_utc: '2026-12-07T03:47:28Z'
-    scope: The Store publisher or seller was identified, but an exact executable signer subject, current
-      certificate fingerprint, and chain were not independently verified.
+    scope: The Store publisher or seller was identified, but an exact executable signer subject, current certificate fingerprint,
+      and chain were not independently verified.
   adobe-express-photos:
     status: not-established
     reviewed_utc: '2026-12-07T03:47:28Z'
-    scope: The Store publisher or seller was identified, but an exact executable signer subject, current
-      certificate fingerprint, and chain were not independently verified.
+    scope: The Store publisher or seller was identified, but an exact executable signer subject, current certificate fingerprint,
+      and chain were not independently verified.
   wechat:
     status: not-established
     reviewed_utc: '2026-12-07T03:47:28Z'
-    scope: The Store publisher or seller was identified, but an exact executable signer subject, current
-      certificate fingerprint, and chain were not independently verified.
+    scope: The Store publisher or seller was identified, but an exact executable signer subject, current certificate fingerprint,
+      and chain were not independently verified.
   surfshark-vpn:
     status: not-established
     reviewed_utc: '2026-12-07T03:47:28Z'
-    scope: The Store publisher or seller was identified, but an exact executable signer subject, current
-      certificate fingerprint, and chain were not independently verified.
+    scope: The Store publisher or seller was identified, but an exact executable signer subject, current certificate fingerprint,
+      and chain were not independently verified.
   autocad-dwg-viewer:
     status: not-established
     reviewed_utc: '2026-12-07T03:47:28Z'
-    scope: The Store publisher or seller was identified, but an exact executable signer subject, current
-      certificate fingerprint, and chain were not independently verified.
+    scope: The Store publisher or seller was identified, but an exact executable signer subject, current certificate fingerprint,
+      and chain were not independently verified.
   ubuntu-wsl:
     status: not-established
     reviewed_utc: '2026-12-07T03:47:28Z'
-    scope: The Store publisher or seller was identified, but an exact executable signer subject, current
-      certificate fingerprint, and chain were not independently verified.
+    scope: The Store publisher or seller was identified, but an exact executable signer subject, current certificate fingerprint,
+      and chain were not independently verified.
   adguard-for-safari:
     status: not-established
     reviewed_utc: '2026-12-07T03:47:28Z'
-    scope: The Store publisher or seller was identified, but an exact executable signer subject, current
-      certificate fingerprint, and chain were not independently verified.
+    scope: The Store publisher or seller was identified, but an exact executable signer subject, current certificate fingerprint,
+      and chain were not independently verified.
   onepassword-for-safari:
     status: not-established
     reviewed_utc: '2026-12-07T03:47:28Z'
-    scope: A historical diagnostic reports Team ID 2BUA8C4S2C for this exact Mac App Store item; current
-      signer subject, certificate fingerprint, and chain were not independently verified.
+    scope: A historical diagnostic reports Team ID 2BUA8C4S2C for this exact Mac App Store item; current signer subject, certificate
+      fingerprint, and chain were not independently verified.
   samsung-notes:
     status: not-established
     reviewed_utc: '2026-12-07T03:36:56Z'
-    scope: Samsung Store publisher and package publisher identity were verified; no leaf signer for the
-      installed SamsungNotes.exe was verified.
+    scope: Samsung Store publisher and package publisher identity were verified; no leaf signer for the installed SamsungNotes.exe
+      was verified.
   windows-notepad:
     status: not-established
     reviewed_utc: '2026-12-07T03:36:56Z'
@@ -1365,8 +1262,7 @@ products:
   jasp:
     status: not-established
     reviewed_utc: '2026-12-07T03:36:56Z'
-    scope: Store publisher JASP verified, but no Store JASPDesktop.exe leaf certificate or signer was
-      verified.
+    scope: Store publisher JASP verified, but no Store JASPDesktop.exe leaf certificate or signer was verified.
   thorium-reader:
     status: not-established
     reviewed_utc: '2026-12-07T03:36:56Z'
@@ -1378,13 +1274,12 @@ products:
     - name: Microsoft Corporation
       source: https://www.winhelponline.com/blog/microsoftsecurityapp-exe-defender-app/
       source_party: third-party
-      scope: Verified signature/publisher reported for a 2023 consumer Store MicrosoftSecurityApp.exe
-        sample; current leaf certificate not established.
+      scope: Verified signature/publisher reported for a 2023 consumer Store MicrosoftSecurityApp.exe sample; current leaf
+        certificate not established.
   paint:
     status: not-established
     reviewed_utc: '2026-12-07T03:36:56Z'
-    scope: Microsoft is Store publisher; a current Store PaintApp/mspaint.exe leaf certificate was not
-      verified.
+    scope: Microsoft is Store publisher; a current Store PaintApp/mspaint.exe leaf certificate was not verified.
   deezer-music:
     status: signer-observed
     reviewed_utc: '2026-12-07T03:36:56Z'
@@ -1392,28 +1287,26 @@ products:
     - name: DEEZER SA
       source: https://threatinfo.net/files/Deezer.exe-621a9a0df2ba8b0379d5fb0d05e9fe06
       source_party: third-party
-      scope: Third-party valid-signature observation for historical 5.30.570.0 Store Deezer.exe; current
-        certificate not established.
+      scope: Third-party valid-signature observation for historical 5.30.570.0 Store Deezer.exe; current certificate not established.
   taprecord:
     status: not-established
     reviewed_utc: '2026-12-07T03:36:56Z'
-    scope: Mac App Store channel observed for TapRecorderHelper, but Vidline leaf signer/team/certificate
-      not verified.
+    scope: Mac App Store channel observed for TapRecorderHelper, but Vidline leaf signer/team/certificate not verified.
   trio-office:
     status: not-established
     reviewed_utc: '2026-12-07T03:42:04Z'
-    scope: Store package identity exposes GUID CN and GT Office PDF Studio publisher label, but FileWatcher.exe
-      leaf signer not verified.
+    scope: Store package identity exposes GUID CN and GT Office PDF Studio publisher label, but FileWatcher.exe leaf signer
+      not verified.
   sweet-home-3d:
     status: not-established
     reviewed_utc: '2026-12-07T03:42:04Z'
-    scope: Historical eTeks Store package and current Space Mushrooms legal publisher verified; installed
-      SweetHome3D.exe leaf signer not verified.
+    scope: Historical eTeks Store package and current Space Mushrooms legal publisher verified; installed SweetHome3D.exe
+      leaf signer not verified.
   seelen-ui:
     status: not-established
     reviewed_utc: '2026-12-07T03:42:04Z'
-    scope: First-party README says packages are signed and manifest has GUID CN publisher identity, but
-      leaf signer/certificate not verified.
+    scope: First-party README says packages are signed and manifest has GUID CN publisher identity, but leaf signer/certificate
+      not verified.
   affinity-by-canva:
     status: not-established
     reviewed_utc: '2026-12-07T03:42:04Z'
@@ -1421,28 +1314,25 @@ products:
   foliate:
     status: not-established
     reviewed_utc: '2026-12-07T03:41:49Z'
-    scope: Exact Flathub package and launch process verified; no leaf binary signer subject or certificate
-      established.
+    scope: Exact Flathub package and launch process verified; no leaf binary signer subject or certificate established.
   gnome-network-displays:
     status: not-established
     reviewed_utc: '2026-12-07T03:41:49Z'
-    scope: Exact Flathub package and launch process verified; no leaf binary signer subject or certificate
-      established.
+    scope: Exact Flathub package and launch process verified; no leaf binary signer subject or certificate established.
   quick-assist:
     status: not-established
     reviewed_utc: '2026-12-07T03:45:40Z'
-    scope: Store publisher Microsoft verified; no leaf certificate subject or thumbprint for observed
-      QuickAssist.exe verified.
+    scope: Store publisher Microsoft verified; no leaf certificate subject or thumbprint for observed QuickAssist.exe verified.
   go-mini-rmm:
     status: not-established
     reviewed_utc: '2026-12-07T03:54:22Z'
-    scope: No agent binary signature or product-specific signer established; Windows agent.exe is a generic
-      name guarded by install path.
+    scope: No agent binary signature or product-specific signer established; Windows agent.exe is a generic name guarded by
+      install path.
   obliance:
     status: not-established
     reviewed_utc: '2026-12-07T03:54:22Z'
-    scope: Publisher claims signed agents, but no leaf certificate or signer observation was verified.
-      MSI Manufacturer text is not signer evidence.
+    scope: Publisher claims signed agents, but no leaf certificate or signer observation was verified. MSI Manufacturer text
+      is not signer evidence.
   roster:
     status: not-established
     reviewed_utc: '2026-12-07T03:54:22Z'
@@ -1450,8 +1340,8 @@ products:
   stifler-2pint:
     status: not-established
     reviewed_utc: '2026-12-07T03:52:01Z'
-    scope: Vendor and Windows executable are known, but no product-scoped signer subject or complete certificate
-      was independently verified.
+    scope: Vendor and Windows executable are known, but no product-scoped signer subject or complete certificate was independently
+      verified.
   vicarius-vrx:
     status: signer-observed
     reviewed_utc: '2026-12-07T03:52:01Z'
@@ -1459,8 +1349,8 @@ products:
     - name: VICARIUS LTD
       source: https://lolrmm.io/tools/vicarius-vrx/
       source_party: third-party
-      scope: LOLRMM sampled one Windows vRx file; SHA-1 thumbprint is historical and does not establish
-        the currently installed leaf certificate.
+      scope: LOLRMM sampled one Windows vRx file; SHA-1 thumbprint is historical and does not establish the currently installed
+        leaf certificate.
   gorelo-rmm:
     status: signer-observed
     reviewed_utc: '2026-12-07T03:52:01Z'
@@ -1476,8 +1366,8 @@ products:
     - name: MOONWHITE TECHNOLOGIES PRIVATE LIMITED
       source: https://lolrmm.io/tools/meshcentral/
       source_party: third-party
-      scope: One LOLRMM-observed sample only; MeshCentral supports tenant-specific self-signing or external
-        signing, so this is not a global publisher allowlist.
+      scope: One LOLRMM-observed sample only; MeshCentral supports tenant-specific self-signing or external signing, so this
+        is not a global publisher allowlist.
   ping32:
     status: signer-observed
     reviewed_utc: '2026-12-07T03:54:39Z'
@@ -1485,14 +1375,13 @@ products:
     - name: Shandong Anzai Information Technology CO.,Ltd
       source: https://www.seqrite.com/blog/indian-income-tax-themed-phishing-campaign-targets-local-businesses/
       source_party: third-party
-      scope: Signed Ping32 installer in an analyzed 2025 malicious-delivery chain; current NSecRTS.exe
-        leaf certificate not independently verified.
+      scope: Signed Ping32 installer in an analyzed 2025 malicious-delivery chain; current NSecRTS.exe leaf certificate not
+        independently verified.
   proxiport:
     status: not-established
     reviewed_utc: '2026-12-07T03:57:09Z'
-    scope: No current product-wide Windows Authenticode signer, macOS Developer ID, or agent leaf certificate
-      was established from the reviewed release and installation documentation; verify the installed binary
-      locally.
+    scope: No current product-wide Windows Authenticode signer, macOS Developer ID, or agent leaf certificate was established
+      from the reviewed release and installation documentation; verify the installed binary locally.
   quest-kace-agent:
     status: signer-observed
     signers:
@@ -1520,12 +1409,10 @@ products:
       scope: Historical Windows JumpConnect.exe sample; current release unverified.
   aspia-host:
     status: not-established
-    scope: No product-scoped Aspia Host signing identity or complete certificate confirmed in reviewed
-      sources.
+    scope: No product-scoped Aspia Host signing identity or complete certificate confirmed in reviewed sources.
   netlock-rmm:
     status: not-established
-    scope: Vendor documents signed scripts but no product-scoped installed agent signer name or complete
-      certificate was confirmed.
+    scope: Vendor documents signed scripts but no product-scoped installed agent signer name or complete certificate was confirmed.
   nezha:
     status: not-established
     scope: No product-wide Windows leaf certificate or signer verified from reviewed installer/source.
@@ -1536,8 +1423,7 @@ products:
     reviewed_utc: '2026-12-07T13:06:32Z'
   glpi-agent:
     status: not-established
-    scope: Mac package signing is documented, but no specific Windows agent signer/leaf certificate was
-      verified.
+    scope: Mac package signing is documented, but no specific Windows agent signer/leaf certificate was verified.
     reviewed_utc: '2026-12-07T13:06:32Z'
   borealis:
     status: not-established
@@ -1573,8 +1459,7 @@ products:
     - name: ZECURIT TECHNOLOGIES PRIVATE LIMITED
       source: https://zerobec.com/blog/zecurit-rmm-abuse-docusign-phishing
       source_party: third-party
-      scope: Validated signed Windows installer observed in a September 2026 phishing chain; approval
-        of enrollment is separate.
+      scope: Validated signed Windows installer observed in a September 2026 phishing chain; approval of enrollment is separate.
     reviewed_utc: '2026-12-07T13:06:32Z'
   rg-system-rg-supervision:
     status: signer-observed
@@ -1594,8 +1479,7 @@ products:
     reviewed_utc: '2026-12-07T13:06:32Z'
   tactical-rmm:
     status: not-established
-    scope: Signed and unsigned agent delivery depend on edition and deployment; no universal current signer
-      was verified.
+    scope: Signed and unsigned agent delivery depend on edition and deployment; no universal current signer was verified.
   controlr:
     status: signer-observed
     signers:
@@ -1622,12 +1506,11 @@ products:
     - name: Techinline Ltd
       source: https://lolrmm.io/tools/setme-pro/
       source_party: third-party
-      scope: Reviewed SetMe Windows client sample with certificate listed through October 2026; current
-        installed certificate may differ.
+      scope: Reviewed SetMe Windows client sample with certificate listed through October 2026; current installed certificate
+        may differ.
   fixme-it:
     status: not-established
-    scope: File company metadata names Techinline, but a signature-specific record for current client
-      was not verified.
+    scope: File company metadata names Techinline, but a signature-specific record for current client was not verified.
   ninite-agent:
     status: signer-observed
     signers:
@@ -1637,8 +1520,7 @@ products:
       scope: Sampled NiniteAgent.exe version 0.1.1.1183; verify the installed release.
   ultraviewer:
     status: not-established
-    scope: Current UltraViewer executable signature was not verified from a product-specific certificate
-      record.
+    scope: Current UltraViewer executable signature was not verified from a product-specific certificate record.
   teramind:
     status: not-established
     scope: Current Teramind revealed and hidden agent signer/certificate records were not verified.
@@ -1651,8 +1533,7 @@ products:
       scope: Reviewed RMMmaxAgentService.exe Windows sample; verify current release.
   lunixar:
     status: not-established
-    scope: Vendor states installers are EV-signed, but current agent signer identity was not independently
-      verified.
+    scope: Vendor states installers are EV-signed, but current agent signer identity was not independently verified.
   allocentra:
     status: not-established
     scope: One inspected Windows sample was unsigned; current release signing status is not established.
@@ -1699,8 +1580,8 @@ products:
     - name: RemSupp Michał Zarach
       source: https://lolrmm.io/tools/remsupp/
       source_party: third-party
-      scope: LOLRMM reports a Windows installer signed through Microsoft Trusted Signing; ephemeral leaf
-        changes per signing event.
+      scope: LOLRMM reports a Windows installer signed through Microsoft Trusted Signing; ephemeral leaf changes per signing
+        event.
   monitic:
     status: signer-observed
     signers:
@@ -1710,16 +1591,15 @@ products:
       scope: Reviewed Windows MoniticInstaller, agent, and watchdog samples; verify installed build.
   invgate-assets:
     status: not-established
-    scope: Historical InvGate.net client path was verified, but current Asset Management client signer
-      was not.
+    scope: Historical InvGate.net client path was verified, but current Asset Management client signer was not.
   getscreen:
     status: signer-observed
     signers:
     - name: POINT B LTD
       source: https://lolrmm.io/tools/getscreen/
       source_party: third-party
-      scope: LOLRMM reports Getscreen.me Windows 3.5.0+ product builds; a separate Kopetra-signed search
-        sample is not a canonical publisher.
+      scope: LOLRMM reports Getscreen.me Windows 3.5.0+ product builds; a separate Kopetra-signed search sample is not a canonical
+        publisher.
   freshservice-discovery-agent:
     status: signer-observed
     signers:
@@ -1733,24 +1613,21 @@ products:
     - name: Faronics Corporation
       source: https://lolrmm.io/tools/faronics-insight/
       source_party: third-party
-      scope: Reviewed Windows workstation or student agent sample for this Faronics product; verify installed
-        build.
+      scope: Reviewed Windows workstation or student agent sample for this Faronics product; verify installed build.
   faronics-deep-freeze:
     status: signer-observed
     signers:
     - name: Faronics Corporation
       source: https://lolrmm.io/tools/faronics-deep-freeze/
       source_party: third-party
-      scope: Reviewed Windows workstation or student agent sample for this Faronics product; verify installed
-        build.
+      scope: Reviewed Windows workstation or student agent sample for this Faronics product; verify installed build.
   faronics-core:
     status: signer-observed
     signers:
     - name: Faronics Corporation
       source: https://lolrmm.io/tools/faronics-core/
       source_party: third-party
-      scope: Reviewed Windows workstation or student agent sample for this Faronics product; verify installed
-        build.
+      scope: Reviewed Windows workstation or student agent sample for this Faronics product; verify installed build.
   zoho-assist:
     status: signer-observed
     signers:
@@ -1767,8 +1644,8 @@ products:
     - name: ImmyBot LLC
       source: https://www.immy.bot/documentation/frequently-asked-questions/faq/
       source_party: first-party
-      scope: Vendor states current ImmyAgent binaries and installers use this signer since February 2025;
-        earlier Immense Networks signatures remain valid.
+      scope: Vendor states current ImmyAgent binaries and installers use this signer since February 2025; earlier Immense
+        Networks signatures remain valid.
   hoptodesk:
     status: signer-observed
     signers:
@@ -1791,12 +1668,11 @@ products:
     scope: No current Net Monitor Agent signer was verified; customer-customized agent names can vary.
   vizor:
     status: not-established
-    scope: Vector Networks Limited appears as PE company metadata for historical CLBOOT32.EXE; Authenticode
-      signer was not verified.
+    scope: Vector Networks Limited appears as PE company metadata for historical CLBOOT32.EXE; Authenticode signer was not
+      verified.
   zabbix-agent:
     status: not-established
-    scope: LOLRMM Zabbix SIA certificate samples are for Agent 2, not the classic zabbix_agentd component
-      scoped here.
+    scope: LOLRMM Zabbix SIA certificate samples are for Agent 2, not the classic zabbix_agentd component scoped here.
   rudesktop:
     status: not-established
     scope: No product-specific current signer or leaf certificate verified; unrelated LOLRMM names excluded.
@@ -1914,16 +1790,16 @@ products:
       scope: Historical Tsdservice.exe sample; current release certificate unverified.
   todesk:
     status: not-established
-    scope: No product-specific current executable signer or full leaf certificate was verified; inspect
-      the installed build locally.
+    scope: No product-specific current executable signer or full leaf certificate was verified; inspect the installed build
+      locally.
   syspectr:
     status: not-established
-    scope: No product-specific current executable signer or full leaf certificate was verified; inspect
-      the installed build locally.
+    scope: No product-specific current executable signer or full leaf certificate was verified; inspect the installed build
+      locally.
   sysaid:
     status: not-established
-    scope: No product-specific current executable signer or full leaf certificate was verified; inspect
-      the installed build locally.
+    scope: No product-specific current executable signer or full leaf certificate was verified; inspect the installed build
+      locally.
   sunlogin:
     status: signer-observed
     signers:
@@ -1944,12 +1820,12 @@ products:
       scope: Observed Site24x7 Windows sample; current leaf certificate unverified.
   senso-cloud:
     status: not-established
-    scope: No product-specific current executable signer or full leaf certificate was verified; inspect
-      the installed build locally.
+    scope: No product-specific current executable signer or full leaf certificate was verified; inspect the installed build
+      locally.
   screenmeet:
     status: not-established
-    scope: No product-specific current executable signer or full leaf certificate was verified; inspect
-      the installed build locally.
+    scope: No product-specific current executable signer or full leaf certificate was verified; inspect the installed build
+      locally.
   rport:
     status: signer-observed
     signers:
@@ -1973,16 +1849,16 @@ products:
       scope: Observed RemotePC Windows samples; current certificate unverified.
   remoteview:
     status: not-established
-    scope: No product-specific current executable signer or full leaf certificate was verified; inspect
-      the installed build locally.
+    scope: No product-specific current executable signer or full leaf certificate was verified; inspect the installed build
+      locally.
   remotecall:
     status: not-established
-    scope: No product-specific current executable signer or full leaf certificate was verified; inspect
-      the installed build locally.
+    scope: No product-specific current executable signer or full leaf certificate was verified; inspect the installed build
+      locally.
   remote-it:
     status: not-established
-    scope: No product-specific current executable signer or full leaf certificate was verified; inspect
-      the installed build locally.
+    scope: No product-specific current executable signer or full leaf certificate was verified; inspect the installed build
+      locally.
   remote-utilities:
     status: signer-observed
     signers:
@@ -1993,12 +1869,12 @@ products:
     - name: Remote Utilities LLC
       source: https://www.remoteutilities.com/support/kb/rfusclient-exe-and-rutserv-exe-what-are-they/
       source_party: first-party
-      scope: Vendor support article identifies this EV signing subject for Host/Agent files; current installed
-        release not independently verified.
+      scope: Vendor support article identifies this EV signing subject for Host/Agent files; current installed release not
+        independently verified.
   panorama9:
     status: not-established
-    scope: No product-specific current executable signer or full leaf certificate was verified; inspect
-      the installed build locally.
+    scope: No product-specific current executable signer or full leaf certificate was verified; inspect the installed build
+      locally.
   turbomeeting:
     status: signer-observed
     signers:
@@ -2098,18 +1974,18 @@ products:
     scope: Current Addigy Agent macOS leaf certificate and Team ID not verified.
   ammyy-admin:
     status: not-established
-    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
-      identity is not a signing observation.
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher identity
+      is not a signing observation.
     reviewed_utc: '2026-12-07T17:07:25Z'
   ericom-connect:
     status: not-established
-    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
-      identity is not a signing observation.
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher identity
+      is not a signing observation.
     reviewed_utc: '2026-12-07T17:07:25Z'
   ezhelp:
     status: not-established
-    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
-      identity is not a signing observation.
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher identity
+      is not a signing observation.
     reviewed_utc: '2026-12-07T17:07:25Z'
   endar:
     status: not-established
@@ -2117,43 +1993,42 @@ products:
     reviewed_utc: '2026-12-07T17:07:25Z'
   devolutions-remote-desktop-manager:
     status: not-established
-    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
-      identity is not a signing observation.
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher identity
+      is not a signing observation.
     reviewed_utc: '2026-12-07T17:07:25Z'
   devolutions-gateway:
     status: not-established
-    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
-      identity is not a signing observation.
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher identity
+      is not a signing observation.
     reviewed_utc: '2026-12-07T17:07:25Z'
   apache-guacamole:
     status: not-established
-    scope: Java WAR/server package; a current code-signing identity or artifact attestation was not independently
-      verified.
+    scope: Java WAR/server package; a current code-signing identity or artifact attestation was not independently verified.
     reviewed_utc: '2026-12-07T17:07:25Z'
   beyondtrust-privileged-remote-access:
     status: not-established
-    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
-      identity is not a signing observation.
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher identity
+      is not a signing observation.
     reviewed_utc: '2026-12-07T17:07:25Z'
   medulla:
     status: not-established
-    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
-      identity is not a signing observation.
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher identity
+      is not a signing observation.
     reviewed_utc: '2026-12-07T17:07:25Z'
   devolutions-agent:
     status: not-established
-    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
-      identity is not a signing observation.
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher identity
+      is not a signing observation.
     reviewed_utc: '2026-12-07T17:07:25Z'
   jamf-pro:
     status: not-established
-    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
-      identity is not a signing observation.
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher identity
+      is not a signing observation.
     reviewed_utc: '2026-12-07T17:07:25Z'
   iru-endpoint:
     status: not-established
-    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher
-      identity is not a signing observation.
+    scope: No current exact product binary or bundle signer and certificate was independently verified; publisher identity
+      is not a signing observation.
     reviewed_utc: '2026-12-07T17:07:25Z'
   instant-housecall:
     status: not-established
@@ -2239,8 +2114,8 @@ products:
       scope: Vendor-documented Windows MSI/EXE/DLL code-signing identity; no release-specific leaf thumbprint
   pandora-rc-ehorus:
     status: not-established
-    scope: Vendor documents an unsigned current Windows installer; installed agent executable signing identity and
-      certificate were not verified.
+    scope: Vendor documents an unsigned current Windows installer; installed agent executable signing identity and certificate
+      were not verified.
   remotepulse:
     status: signer-observed
     signers:
@@ -2290,15 +2165,14 @@ products:
     scope: No product-specific signed Reins agent release was verified.
   routineops:
     status: not-established
-    scope: Update-manifest signing is documented, but OS package signer identities were not verified; README describes
-      macOS PKG as unsigned.
+    scope: Update-manifest signing is documented, but OS package signer identities were not verified; README describes macOS
+      PKG as unsigned.
   roster-rmm:
     status: not-established
     scope: No Roster agent Authenticode or Developer ID signer verified.
   godseye-rmm:
     status: not-established
-    scope: First-party guide states Windows Agent 2.4.5 Setup and MSI are unsigned; no signer exists for that scoped
-      release.
+    scope: First-party guide states Windows Agent 2.4.5 Setup and MSI are unsigned; no signer exists for that scoped release.
   realvnc-connect:
     status: not-established
     scope: Current RealVNC Server code-signing certificate was not verified.
@@ -2314,8 +2188,8 @@ products:
     scope: No product-specific Sandpolis executable signing identity was verified.
   aws-systems-manager-agent:
     status: not-established
-    scope: Linux installer packages have documented signatures; current Windows executable leaf and macOS Team ID
-      were not verified.
+    scope: Linux installer packages have documented signatures; current Windows executable leaf and macOS Team ID were not
+      verified.
   azure-connected-machine-agent:
     status: not-established
     scope: Current himds.exe Authenticode leaf signer and certificate were not verified for the deployed build.
@@ -2328,8 +2202,8 @@ products:
     - name: Microsoft Corporation
       source: https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/configure-authorized-apps-deployed-with-a-managed-installer
       source_party: first-party
-      scope: Microsoft App Control FilePublisherRule for the IntuneWindowsAgent.exe executable at the cited version;
-        confirm deployed build.
+      scope: Microsoft App Control FilePublisherRule for the IntuneWindowsAgent.exe executable at the cited version; confirm
+        deployed build.
   fleetd:
     status: signer-observed
     signers:
@@ -2340,13 +2214,13 @@ products:
     reviewed_utc: '2026-12-08T21:59:40Z'
   filewave-client:
     status: not-established
-    scope: A July 2026 vendor bulletin identifies former macOS Team ID UWMR88SA8G on affected Kiosk-related
-      code and a replacement signing certificate, but neither a current leaf signer nor fingerprint was verified.
+    scope: A July 2026 vendor bulletin identifies former macOS Team ID UWMR88SA8G on affected Kiosk-related code and a replacement
+      signing certificate, but neither a current leaf signer nor fingerprint was verified.
     reviewed_utc: '2026-12-08T22:05:09Z'
   acronis-cyber-protect-connect:
     status: not-established
-    scope: No leaf code-signing certificate or sample-scoped signing subject was verified
-      for exact Cyber Protect Connect agent binaries.
+    scope: No leaf code-signing certificate or sample-scoped signing subject was verified for exact Cyber Protect Connect
+      agent binaries.
     reviewed_utc: '2026-12-08T22:03:52Z'
   any-support:
     status: signer-observed
@@ -2354,23 +2228,21 @@ products:
     - name: KOINO Co.,Ltd.
       source: https://www.herdprotect.com/koinohost.exe-e4301669e8e52baf91e7e3306d11185f91d8f549.aspx
       source_party: third-party
-      scope: Historical Windows KoinoHost.exe version 4 sample with expired 2009–2010
-        VeriSign-issued certificate; current signer unverified.
+      scope: Historical Windows KoinoHost.exe version 4 sample with expired 2009–2010 VeriSign-issued certificate; current
+        signer unverified.
     reviewed_utc: '2026-12-08T22:07:11Z'
   auvik:
     status: not-established
-    scope: Current Auvik Collector Windows code-signing subject and leaf certificate
-      were not verified.
+    scope: Current Auvik Collector Windows code-signing subject and leaf certificate were not verified.
     reviewed_utc: '2026-12-08T22:07:11Z'
   barracuda-rmm:
     status: not-established
-    scope: Barracuda Networks, Inc. is shown as file publisher for historical MWExpertSystem.exe;
-      an Authenticode signer subject was not verified.
+    scope: Barracuda Networks, Inc. is shown as file publisher for historical MWExpertSystem.exe; an Authenticode signer subject
+      was not verified.
     reviewed_utc: '2026-12-08T22:07:11Z'
   deskroll:
     status: not-established
-    scope: No product-scoped Windows or macOS signing certificate or signer name was
-      verified.
+    scope: No product-scoped Windows or macOS signing certificate or signer name was verified.
     reviewed_utc: '2026-12-08T22:07:37Z'
   eset-remote-administrator:
     status: not-established
@@ -2390,18 +2262,15 @@ products:
     - name: KHELPDESK TECHNOLOGY LTDA
       source: https://lolrmm.io/tools/khelpdesk/
       source_party: third-party
-      scope: LOLRMM Windows sample signer observation; exact release and white-label
-        variant require local validation.
+      scope: LOLRMM Windows sample signer observation; exact release and white-label variant require local validation.
     - name: Maicon Luis Ferreira
       source: https://lolrmm.io/tools/khelpdesk/
       source_party: third-party
-      scope: Historical second Windows sample signer observation; do not assume current
-        builds use this signer.
+      scope: Historical second Windows sample signer observation; do not assume current builds use this signer.
     reviewed_utc: '2026-12-08T22:03:52Z'
   kickidler:
     status: not-established
-    scope: Legal vendor identity is documented; no product-scoped endpoint signing certificate
-      or signer name was verified.
+    scope: Legal vendor identity is documented; no product-scoped endpoint signing certificate or signer name was verified.
     reviewed_utc: '2026-12-08T22:07:37Z'
   logmein-pro:
     status: signer-observed
@@ -2409,13 +2278,13 @@ products:
     - name: GoTo Technologies USA, LLC
       source: https://download.org/windows/logmein
       source_party: third-party
-      scope: Third-party September 2026 LogMeIn installer sample only; Pro host executable
-        and release-specific leaf certificate not verified.
+      scope: Third-party September 2026 LogMeIn installer sample only; Pro host executable and release-specific leaf certificate
+        not verified.
     reviewed_utc: '2026-12-08T22:07:37Z'
   pocket-controller:
     status: not-established
-    scope: Historical file metadata names SOTI Inc. as vendor, but no verified signing
-      certificate or signer was established for PocketController.exe.
+    scope: Historical file metadata names SOTI Inc. as vendor, but no verified signing certificate or signer was established
+      for PocketController.exe.
     reviewed_utc: '2026-12-08T22:03:52Z'
   remmon:
     status: not-established
@@ -2423,28 +2292,26 @@ products:
     reviewed_utc: '2026-12-08T22:07:37Z'
   remote-ripple:
     status: not-established
-    scope: No product-specific signer or leaf certificate for a current Windows RemoteRipple.exe
-      sample was verified.
+    scope: No product-specific signer or leaf certificate for a current Windows RemoteRipple.exe sample was verified.
     reviewed_utc: '2026-12-08T22:03:52Z'
   controlup-for-desktops:
     status: not-established
-    scope: SIP Agent publisher metadata is not an authenticated code-signing subject;
-      Agent ONE signing statements cannot be assigned to SIPAgent.exe.
+    scope: SIP Agent publisher metadata is not an authenticated code-signing subject; Agent ONE signing statements cannot
+      be assigned to SIPAgent.exe.
     reviewed_utc: '2026-12-08T22:14:15Z'
   ivanti-neurons-agent:
     status: not-established
-    scope: Ivanti publisher identity and a third-party Neurons installed-file census
-      do not verify the current STAgent.exe Authenticode subject.
+    scope: Ivanti publisher identity and a third-party Neurons installed-file census do not verify the current STAgent.exe
+      Authenticode subject.
     reviewed_utc: '2026-12-08T22:14:15Z'
   meraki-systems-manager-agent:
     status: not-established
-    scope: A historical PCC Agent signature complaint does not verify the current m_agent_service.exe
-      signer or certificate.
+    scope: A historical PCC Agent signature complaint does not verify the current m_agent_service.exe signer or certificate.
     reviewed_utc: '2026-12-08T22:14:15Z'
   cfengine-agent:
     status: not-established
-    scope: No current product-specific Windows Authenticode subject or leaf certificate
-      was verified for CFEngine Enterprise MSI/agent.
+    scope: No current product-specific Windows Authenticode subject or leaf certificate was verified for CFEngine Enterprise
+      MSI/agent.
     reviewed_utc: '2026-12-08T22:15:13Z'
   munki:
     status: signer-observed
@@ -2452,29 +2319,26 @@ products:
     - name: MacAdmins Open Source (Team ID T4SK8ZXCXG)
       source: https://github.com/munki/munki/wiki/PPPC-Privacy-permissions
       source_party: first-party
-      scope: Publisher documentation gives code requirement for MacAdmins-signed Munki
-        6/7 managedsoftwareupdate. Other distributions and self-built packages can differ;
-        no leaf certificate fingerprint verified.
+      scope: Publisher documentation gives code requirement for MacAdmins-signed Munki 6/7 managedsoftwareupdate. Other distributions
+        and self-built packages can differ; no leaf certificate fingerprint verified.
     reviewed_utc: '2026-12-08T22:15:13Z'
   salt-minion:
     status: not-established
-    scope: No release-specific Windows or macOS signer/certificate was verified for
-      current Salt Minion packages.
+    scope: No release-specific Windows or macOS signer/certificate was verified for current Salt Minion packages.
     reviewed_utc: '2026-12-08T22:15:13Z'
   hexnode-uem:
     status: not-established
-    scope: No release-specific Windows Authenticode signer or Mac certificate subject
-      was verified. Publisher documents Apple Team ID BX6L6CPUN8 for the Mac daemon,
-      which is a team identifier rather than a certificate.
+    scope: No release-specific Windows Authenticode signer or Mac certificate subject was verified. Publisher documents Apple
+      Team ID BX6L6CPUN8 for the Mac daemon, which is a team identifier rather than a certificate.
     reviewed_utc: '2026-12-08T22:13:10Z'
   rippling-device-management:
     status: not-established
-    scope: No release-specific Windows or Mac agent signing certificate or signer name
-      was verified.
+    scope: No release-specific Windows or Mac agent signing certificate or signer name was verified.
     reviewed_utc: '2026-12-08T22:13:10Z'
   snipping-tool:
     status: not-established
-    scope: Microsoft is the Store publisher, but no current Authenticode subject or leaf certificate was verified for the ScreenSketch package executable.
+    scope: Microsoft is the Store publisher, but no current Authenticode subject or leaf certificate was verified for the
+      ScreenSketch package executable.
     reviewed_utc: '2026-12-10T13:14:57Z'
   microsoft-pc-manager:
     status: signer-observed
@@ -2482,15 +2346,18 @@ products:
     - name: Microsoft
       source: https://www.file.net/process/mspcmanagerservice.exe.html
       source_party: third-party
-      scope: Third-party Windows sample reports MSPCManagerService.exe signed by Microsoft; the UI executable and current leaf certificate remain unverified.
+      scope: Third-party Windows sample reports MSPCManagerService.exe signed by Microsoft; the UI executable and current
+        leaf certificate remain unverified.
     reviewed_utc: '2026-12-10T13:14:57Z'
   windbg:
     status: not-established
-    scope: Microsoft publishes the Store package, but the reviewed DbgX.Shell.exe path observation does not verify its current Authenticode signer or leaf certificate.
+    scope: Microsoft publishes the Store package, but the reviewed DbgX.Shell.exe path observation does not verify its current
+      Authenticode signer or leaf certificate.
     reviewed_utc: '2026-12-10T13:14:57Z'
   windows-photo-viewer:
     status: not-established
-    scope: The Microsoft Store publisher and observed Photos.exe path do not verify the current Microsoft.Windows.Photos executable signer or leaf certificate.
+    scope: The Microsoft Store publisher and observed Photos.exe path do not verify the current Microsoft.Windows.Photos executable
+      signer or leaf certificate.
     reviewed_utc: '2026-12-10T13:14:57Z'
   mozilla-thunderbird:
     status: signer-observed
@@ -2498,15 +2365,18 @@ products:
     - name: Mozilla Corporation
       source: https://strontic.github.io/xcyclopedia/library/thunderbird.exe-3C010B5C2E94A65E8BBCF62C880D9DC4.html
       source_party: third-party
-      scope: Verified signer of a historical 78.2.0 direct-install thunderbird.exe sample; not verification of the current Microsoft Store wrapper or leaf certificate.
+      scope: Verified signer of a historical 78.2.0 direct-install thunderbird.exe sample; not verification of the current
+        Microsoft Store wrapper or leaf certificate.
     reviewed_utc: '2026-12-10T13:14:57Z'
   adblock-for-safari-vpn:
     status: not-established
-    scope: Apple developer display name and independent App Store installation labels do not verify the current macOS host-app or VPN extension code-signing subject, Team ID, or leaf certificate.
+    scope: Apple developer display name and independent App Store installation labels do not verify the current macOS host-app
+      or VPN extension code-signing subject, Team ID, or leaf certificate.
     reviewed_utc: '2026-12-10T13:20:17Z'
   wintoys:
     status: not-established
-    scope: Store publisher and PE product metadata name Bogdan Pătrăucean, but no current Authenticode certificate subject or fingerprint was verified for the installed MSIX executable.
+    scope: Store publisher and PE product metadata name Bogdan Pătrăucean, but no current Authenticode certificate subject
+      or fingerprint was verified for the installed MSIX executable.
     reviewed_utc: '2026-12-10T13:24:05Z'
   coteditor:
     status: signer-observed
@@ -2514,7 +2384,8 @@ products:
     - name: Mineko IMANISHI
       source: https://desktopinsights.com/apps/coteditor
       source_party: third-party
-      scope: Sampled macOS direct-distribution Developer ID Application signer and Team ID HT3Z3A72WZ; current Mac App Store leaf certificate is not established.
+      scope: Sampled macOS direct-distribution Developer ID Application signer and Team ID HT3Z3A72WZ; current Mac App Store
+        leaf certificate is not established.
     reviewed_utc: '2026-12-10T13:33:33Z'
   disney-plus:
     status: not-applicable
@@ -2552,8 +2423,8 @@ products:
     - name: Parallels International GmbH
       source: https://github.com/redcanaryco/surveyor/blob/master/definitions/remote-admin.json
       source_party: third-party
-      scope: Remote-administration inventory names this signer for a Parallels Access observation; leaf certificate
-        and exact binary/version remain unverified.
+      scope: Remote-administration inventory names this signer for a Parallels Access observation; leaf certificate and exact
+        binary/version remain unverified.
     reviewed_utc: '2026-12-10T13:09:02Z'
   crossloop:
     status: signer-observed
@@ -2561,23 +2432,23 @@ products:
     - name: CrossLoop, Inc.
       source: https://download.org/windows/crossloop
       source_party: third-party
-      scope: Historical Windows installer sample reported as signed by CrossLoop, Inc.; not verification of every
-        deployed child binary.
+      scope: Historical Windows installer sample reported as signed by CrossLoop, Inc.; not verification of every deployed
+        child binary.
     reviewed_utc: '2026-12-10T13:09:02Z'
   emco-remote-console:
     status: not-established
-    scope: Third-party installed-file inventory names the EMCO developer but does not verify the Authenticode subject
-      or leaf certificate for RemoteConsole.exe.
+    scope: Third-party installed-file inventory names the EMCO developer but does not verify the Authenticode subject or leaf
+      certificate for RemoteConsole.exe.
     reviewed_utc: '2026-12-10T13:09:02Z'
   teledesktop:
     status: not-established
-    scope: PotomacSoft Inc. appears in launcher file metadata, but no Authenticode subject or leaf certificate was
-      verified for TeleDesktop host, service, or client.
+    scope: PotomacSoft Inc. appears in launcher file metadata, but no Authenticode subject or leaf certificate was verified
+      for TeleDesktop host, service, or client.
     reviewed_utc: '2026-12-10T13:09:02Z'
   ntrsupport-pro:
     status: not-established
-    scope: A separate NTRsupport session launcher displays NET TRANSMIT & RECEIVE, S.L. as publisher; no signer or
-      leaf certificate was verified for portable NTRsupportPro_EN.exe.
+    scope: A separate NTRsupport session launcher displays NET TRANSMIT & RECEIVE, S.L. as publisher; no signer or leaf certificate
+      was verified for portable NTRsupportPro_EN.exe.
     reviewed_utc: '2026-12-10T13:09:02Z'
   mikogo:
     status: signer-observed
@@ -2585,8 +2456,7 @@ products:
     - name: BeamYourScreen GmbH
       source: https://www.shouldiblockit.com/m4-service.exe-45667.aspx
       source_party: third-party
-      scope: Historical Mikogo 4 M4-Service.exe sample reported Authenticode signed by BeamYourScreen GmbH; not all
-        builds.
+      scope: Historical Mikogo 4 M4-Service.exe sample reported Authenticode signed by BeamYourScreen GmbH; not all builds.
     - name: Mikogo GmbH
       source: https://download.org/windows/mikogo
       source_party: third-party
@@ -2599,13 +2469,13 @@ products:
     reviewed_utc: '2026-12-10T13:12:21Z'
   wyse-pocketcloud:
     status: not-established
-    scope: Historical diagnostics mark sampled PocketCloudService.exe and WyseRemoteAccess.exe as unsigned; DELL Inc.
-      file metadata is not an Authenticode signer. No verified leaf certificate for these binaries.
+    scope: Historical diagnostics mark sampled PocketCloudService.exe and WyseRemoteAccess.exe as unsigned; DELL Inc. file
+      metadata is not an Authenticode signer. No verified leaf certificate for these binaries.
     reviewed_utc: '2026-12-10T13:14:18Z'
   skyfex:
     status: not-established
-    scope: Publisher whitepaper says SkyFex components are Authenticode signed, but no sample-level signer subject
-      or leaf certificate was verified for SkyFexRC.exe or AxSkyFex.dll.
+    scope: Publisher whitepaper says SkyFex components are Authenticode signed, but no sample-level signer subject or leaf
+      certificate was verified for SkyFexRC.exe or AxSkyFex.dll.
     reviewed_utc: '2026-12-10T13:16:17Z'
   neturo:
     status: signer-observed
@@ -2613,8 +2483,8 @@ products:
     - name: LG Uplus Corp.
       source: https://lolrmm.io/tools/neturo/
       source_party: third-party
-      scope: LOLRMM reports signer for one Neturo-related file hash; no sample-level link to installed ntrNTService.exe
-        and no verified leaf certificate.
+      scope: LOLRMM reports signer for one Neturo-related file hash; no sample-level link to installed ntrNTService.exe and
+        no verified leaf certificate.
     reviewed_utc: '2026-12-10T13:18:36Z'
   netviewer:
     status: signer-observed
@@ -2622,8 +2492,8 @@ products:
     - name: Netviewer AG
       source: https://www.herdprotect.com/netviewer.exe-5f1b0ca14fc0400fb43fb83cbeaa718d7fa29d8d.aspx
       source_party: third-party
-      scope: Historical Netviewer.exe 5.1.1 sample reported with verified Netviewer AG Authenticode/VeriSign chain;
-        other variants and current leaf certificate unverified.
+      scope: Historical Netviewer.exe 5.1.1 sample reported with verified Netviewer AG Authenticode/VeriSign chain; other
+        variants and current leaf certificate unverified.
     reviewed_utc: '2026-12-10T13:21:39Z'
   itsupport247-connectwise:
     status: signer-observed
@@ -2636,8 +2506,8 @@ products:
     reviewed_utc: '2026-12-10T13:23:49Z'
   echoware:
     status: not-established
-    scope: No sample-specific Authenticode subject or certificate was verified for echoWinVNC.exe, echoserver.exe,
-      or the Linux relay.
+    scope: No sample-specific Authenticode subject or certificate was verified for echoWinVNC.exe, echoserver.exe, or the
+      Linux relay.
     reviewed_utc: '2026-12-10T13:25:06Z'
   pilixo:
     status: signer-observed
@@ -2645,8 +2515,8 @@ products:
     - name: Pilixo Limited
       source: https://www.herdprotect.com/signer-pilixo-limited-0bf866450030d4e6c6a5f8caeff2dfcd.aspx
       source_party: third-party
-      scope: Historical sampled connector.exe and launcher.temp.exe files linked to DigiCert-issued Pilixo Limited
-        code-signing certificate valid 2016–2018; exact installed version/leaf requires validation.
+      scope: Historical sampled connector.exe and launcher.temp.exe files linked to DigiCert-issued Pilixo Limited code-signing
+        certificate valid 2016–2018; exact installed version/leaf requires validation.
     reviewed_utc: '2026-12-10T13:26:19Z'
   myivo:
     status: not-established
@@ -2703,7 +2573,8 @@ products:
     reviewed_utc: '2026-12-10T13:28:03Z'
   azure-vpn-client:
     status: not-established
-    scope: Microsoft Corporation is the Windows and Mac distribution publisher; current product-scoped certificate subject, serial, and fingerprint not sampled.
+    scope: Microsoft Corporation is the Windows and Mac distribution publisher; current product-scoped certificate subject,
+      serial, and fingerprint not sampled.
     reviewed_utc: '2026-12-10T13:36:35Z'
   bewidgets:
     status: not-established
@@ -2745,8 +2616,8 @@ products:
     - name: Microsoft Corporation
       source: https://forum.viry.cz/viewtopic.php?p=1561443
       source_party: third-party
-      scope: Endpoint diagnostic attributes exact Microsoft.MixedRealityLink Store service and background-host executables to
-        Microsoft Corporation; leaf certificate fingerprint and full chain unverified.
+      scope: Endpoint diagnostic attributes exact Microsoft.MixedRealityLink Store service and background-host executables
+        to Microsoft Corporation; leaf certificate fingerprint and full chain unverified.
     reviewed_utc: '2026-12-10T13:36:49Z'
   camo-studio:
     status: not-established
@@ -2806,8 +2677,8 @@ products:
     reviewed_utc: '2026-12-10T13:50:21Z'
   one-photo-viewer:
     status: not-established
-    scope: Legacy installer release notes discuss certificate presence/absence across historical versions, but no current Store
-      leaf signature was sampled.
+    scope: Legacy installer release notes discuss certificate presence/absence across historical versions, but no current
+      Store leaf signature was sampled.
     reviewed_utc: '2026-12-10T13:50:21Z'
   wordpal:
     status: not-established
@@ -2834,8 +2705,8 @@ products:
     - name: Maxon Computer GmbH
       source: https://gridinsoft.com/online-virus-scanner/id/b64face29ff36f7ee88fc1283ea21b2ad98f9043c443a75e4ec9ef05ceae81de
       source_party: third-party
-      scope: Observed on a product-specific Windows Cinebench executable sample; current Store package leaf and macOS 2026 signer
-        are unverified.
+      scope: Observed on a product-specific Windows Cinebench executable sample; current Store package leaf and macOS 2026
+        signer are unverified.
     reviewed_utc: '2026-12-10T13:46:01Z'
   hp-pc-hardware-diagnostics-windows:
     status: signer-observed
@@ -2865,8 +2736,8 @@ products:
     reviewed_utc: '2026-12-10T13:52:45Z'
   arduino-ide-2:
     status: not-established
-    scope: No current Windows Authenticode or macOS Developer ID leaf certificate sampled; Arduino SA Flathub attribution is
-      not signer evidence.
+    scope: No current Windows Authenticode or macOS Developer ID leaf certificate sampled; Arduino SA Flathub attribution
+      is not signer evidence.
     reviewed_utc: '2026-12-10T13:57:25Z'
   podman-desktop:
     status: not-established
@@ -2896,53 +2767,50 @@ products:
     reviewed_utc: '2026-12-10T13:59:28Z'
   dbeaver-community:
     status: not-established
-    scope: Current executable leaf certificate or platform signing identity not established
-      for the exact ranked package; inspect deployed artifact.
+    scope: Current executable leaf certificate or platform signing identity not established for the exact ranked package;
+      inspect deployed artifact.
     source: https://raw.githubusercontent.com/flathub/io.dbeaver.DBeaverCommunity/master/io.dbeaver.DBeaverCommunity.yml
   microsoft-to-do:
     status: not-established
-    scope: Current executable leaf certificate or platform signing identity not established
-      for the exact ranked package; inspect deployed artifact.
+    scope: Current executable leaf certificate or platform signing identity not established for the exact ranked package;
+      inspect deployed artifact.
     source: https://learn.microsoft.com/en-us/answers/questions/5276170/unable-to-install-the-microsoft-to-do-app-on-macbo
   resonance-api-client:
     status: not-established
-    scope: Current executable leaf certificate or platform signing identity not established
-      for the exact ranked package; inspect deployed artifact.
+    scope: Current executable leaf certificate or platform signing identity not established for the exact ranked package;
+      inspect deployed artifact.
     source: https://raw.githubusercontent.com/flathub/io.github.db_mobile.resonance/master/io.github.db_mobile.resonance.yml
   spark-classic:
     status: not-established
-    scope: Current executable leaf certificate or platform signing identity not established
-      for the exact ranked package; inspect deployed artifact.
+    scope: Current executable leaf certificate or platform signing identity not established for the exact ranked package;
+      inspect deployed artifact.
     source: https://discourse.igniterealtime.org/t/spark-crashing-help/42125
   mpv:
     status: not-established
-    scope: Current executable leaf certificate or platform signing identity not established
-      for the exact ranked package; inspect deployed artifact.
+    scope: Current executable leaf certificate or platform signing identity not established for the exact ranked package;
+      inspect deployed artifact.
     source: https://raw.githubusercontent.com/flathub/io.mpv.Mpv/master/io.mpv.Mpv.yaml
   android-studio:
     status: not-established
-    scope: Current executable leaf certificate or platform signing identity not established
-      for the exact ranked package; inspect deployed artifact.
+    scope: Current executable leaf certificate or platform signing identity not established for the exact ranked package;
+      inspect deployed artifact.
     source: https://raw.githubusercontent.com/flathub/com.google.AndroidStudio/master/com.google.AndroidStudio.json
   gnome-calendar:
     status: not-established
-    scope: Current executable leaf certificate or platform signing identity not established
-      for the exact ranked package; inspect deployed artifact.
+    scope: Current executable leaf certificate or platform signing identity not established for the exact ranked package;
+      inspect deployed artifact.
     source: https://raw.githubusercontent.com/flathub/org.gnome.Calendar/master/org.gnome.Calendar.json
   jan-desktop:
     status: not-established
-    scope: No current executable leaf signer verified for the Windows, macOS, or Flathub
-      build.
+    scope: No current executable leaf signer verified for the Windows, macOS, or Flathub build.
     source: https://github.com/janhq/jan/releases/tag/v0.8.8
   gnome-font-viewer:
     status: not-established
-    scope: No current leaf signing certificate or Flatpak commit signature observed
-      for the exact package.
+    scope: No current leaf signing certificate or Flatpak commit signature observed for the exact package.
     source: https://github.com/flathub/org.gnome.font-viewer/blob/master/org.gnome.font-viewer.json
   haruna:
     status: not-established
-    scope: No product-specific Linux executable signer certificate verified; KDE/Flathub
-      project identity is not code signing.
+    scope: No product-specific Linux executable signer certificate verified; KDE/Flathub project identity is not code signing.
     reviewed_utc: '2026-12-10T13:54:40Z'
   mattermost-desktop:
     status: signer-observed
@@ -2950,29 +2818,26 @@ products:
     - name: Mattermost, Inc.
       source: https://addremoveprograms.com/application/mattermostdesktop/
       source_party: third-party
-      scope: Windows 6.3.0 installer signer observation; not the exact Mac App Store
-        bundle or Linux Flatpak.
+      scope: Windows 6.3.0 installer signer observation; not the exact Mac App Store bundle or Linux Flatpak.
     - name: 'Developer ID Application: Mattermost, Inc.'
       source: https://kaakaa.github.io/mattermost-developer-documentation/contribute/desktop/code-signing/
       source_party: third-party
-      scope: Historical DMG-style Mac signing documentation; current Mac App Store leaf/team
-        ID unverified.
+      scope: Historical DMG-style Mac signing documentation; current Mac App Store leaf/team ID unverified.
     reviewed_utc: '2026-12-10T13:58:20Z'
   gradia:
     status: not-established
-    scope: No product-specific Linux executable certificate or signer subject verified;
-      Flathub origin and GitHub developer attribution are separate from code-signing
-      identity.
+    scope: No product-specific Linux executable certificate or signer subject verified; Flathub origin and GitHub developer
+      attribution are separate from code-signing identity.
     reviewed_utc: '2026-12-10T13:59:55Z'
   refine-gnome:
     status: not-established
-    scope: No product-specific Linux Flatpak executable signer or certificate verified;
-      Flathub app ID and author attribution are not code signing.
+    scope: No product-specific Linux Flatpak executable signer or certificate verified; Flathub app ID and author attribution
+      are not code signing.
     reviewed_utc: '2026-12-10T14:00:50Z'
   greenlight-xbox:
     status: not-established
-    scope: No verified signer subject for Linux Flatpak or Windows/macOS release binaries;
-      verified GitHub commit signature is not executable signing.
+    scope: No verified signer subject for Linux Flatpak or Windows/macOS release binaries; verified GitHub commit signature
+      is not executable signing.
     reviewed_utc: '2026-12-10T14:03:11Z'
   github-desktop:
     status: signer-observed
@@ -2980,33 +2845,27 @@ products:
     - name: GitHub, Inc.
       source: https://addremoveprograms.com/application/githubdesktop/
       source_party: third-party
-      scope: 2026 observed official Windows installer only, not Linux Flatpak, macOS
-        bundle, or current leaf certificate.
+      scope: 2026 observed official Windows installer only, not Linux Flatpak, macOS bundle, or current leaf certificate.
     reviewed_utc: '2026-12-10T14:04:57Z'
   calibre:
     status: not-established
-    scope: Flathub publisher is not a sampled certificate subject; no current Windows/Mac
-      leaf signature reviewed.
+    scope: Flathub publisher is not a sampled certificate subject; no current Windows/Mac leaf signature reviewed.
     source: https://calibre-ebook.com/
   bear:
     status: not-established
-    scope: Shiny Frog Store publisher is known but no installed Mac Team ID, leaf subject
-      or fingerprint sampled.
+    scope: Shiny Frog Store publisher is known but no installed Mac Team ID, leaf subject or fingerprint sampled.
     source: https://bear.app/
   azahar:
     status: not-established
-    scope: Community/Flathub publisher label is not a sampled signing certificate; no
-      OS leaf collected.
+    scope: Community/Flathub publisher label is not a sampled signing certificate; no OS leaf collected.
     source: https://www.azahar-emu.org/
   windows-terminal:
     status: not-established
-    scope: Microsoft publisher established but no stable Store package leaf/fingerprint
-      sampled.
+    scope: Microsoft publisher established but no stable Store package leaf/fingerprint sampled.
     source: https://learn.microsoft.com/windows/terminal/
   betterbird:
     status: not-established
-    scope: Project reports Windows Certum certificate since Feb 2026; no leaf subject/fingerprint
-      or Linux signer sampled.
+    scope: Project reports Windows Certum certificate since Feb 2026; no leaf subject/fingerprint or Linux signer sampled.
     source: https://www.betterbird.eu/
   anki:
     status: signer-observed
@@ -3014,41 +2873,41 @@ products:
     - name: Ankitects Pty Ltd
       source: https://forums.ankiweb.net/t/malwarebytes-flagging-anki-on-windows-11/64002
       source_party: first-party
-      scope: Vendor forum states Windows release is signed by Ankitects Pty Ltd; not
-        a sampled current certificate leaf and does not apply to Flathub.
+      scope: Vendor forum states Windows release is signed by Ankitects Pty Ltd; not a sampled current certificate leaf and
+        does not apply to Flathub.
   friendly-streaming-browser:
     status: not-established
-    scope: Friendly Store publisher known; no current installed Mac Team ID, leaf or
-      fingerprint sampled.
+    scope: Friendly Store publisher known; no current installed Mac Team ID, leaf or fingerprint sampled.
     source: https://friendly.io/
   ytdownloader:
     status: not-established
-    scope: GitHub maintainer identity known, no current installed signing leaf; Mac
-      README historically says unsigned.
+    scope: GitHub maintainer identity known, no current installed signing leaf; Mac README historically says unsigned.
     source: https://github.com/aandrew-me/ytDownloader
   logseq:
     status: not-established
-    scope: Current executable leaf certificate or platform signing identity not established
-      for exact ranked Linux Flatpak; inspect deployed artifact.
+    scope: Current executable leaf certificate or platform signing identity not established for exact ranked Linux Flatpak;
+      inspect deployed artifact.
     source: https://raw.githubusercontent.com/flathub/com.logseq.Logseq/master/com.logseq.Logseq.yml
   zed:
     status: not-established
-    scope: Current executable leaf certificate or platform signing identity not established
-      for exact ranked Linux Flatpak; inspect deployed artifact.
+    scope: Current executable leaf certificate or platform signing identity not established for exact ranked Linux Flatpak;
+      inspect deployed artifact.
     source: https://raw.githubusercontent.com/flathub/dev.zed.Zed/master/dev.zed.Zed.yaml
   xournalpp:
     status: not-established
-    scope: Current executable leaf certificate or platform signing identity not established
-      for exact ranked Linux Flatpak; inspect deployed artifact.
+    scope: Current executable leaf certificate or platform signing identity not established for exact ranked Linux Flatpak;
+      inspect deployed artifact.
     source: https://raw.githubusercontent.com/flathub/com.github.xournalpp.xournalpp/master/com.github.xournalpp.xournalpp.yaml
   cisco-secure-endpoint:
     status: not-established
-    scope: Cisco connector documentation establishes product identity and executable paths, but no current Windows Authenticode subject, Mac Team ID, or package-signing leaf was sampled.
+    scope: Cisco connector documentation establishes product identity and executable paths, but no current Windows Authenticode
+      subject, Mac Team ID, or package-signing leaf was sampled.
     source: https://docs.amp.cisco.com/en/SecureEndpoint/Secure%20Endpoint%20User%20Guide.pdf
     reviewed_utc: '2026-12-10T16:28:36Z'
   fortiedr-collector:
     status: not-established
-    scope: Fortinet's support inventory identifies Collector paths across Windows, macOS, and Linux but does not expose a current leaf signer, Team ID, or fingerprint.
+    scope: Fortinet's support inventory identifies Collector paths across Windows, macOS, and Linux but does not expose a
+      current leaf signer, Team ID, or fingerprint.
     source: https://community.fortinet.com/fortiendpoint-71/technical-tip-what-to-provide-when-opening-a-fortiendpoint-ticket-with-tac-224416
     reviewed_utc: '2026-12-10T16:28:36Z'
   trend-micro-apex-one:
@@ -3057,7 +2916,8 @@ products:
     - name: Trend Micro Apple Team ID E8P47U2H32
       source: https://success.trendmicro.com/en-us/solution/ka-0011072
       source_party: first-party
-      scope: Publisher Mac MDM profile documents the Team ID with Apex One (Mac) bundle ID com.trendmicro.tmsm.MainUI and shared iCore extensions; no current leaf fingerprint or Windows Authenticode subject established.
+      scope: Publisher Mac MDM profile documents the Team ID with Apex One (Mac) bundle ID com.trendmicro.tmsm.MainUI and
+        shared iCore extensions; no current leaf fingerprint or Windows Authenticode subject established.
       queryable: false
     reviewed_utc: '2026-12-10T16:28:36Z'
   bitdefender-gravityzone-best:
@@ -3066,8 +2926,8 @@ products:
     - name: Bitdefender SRL
       source: https://www.freefixer.com/library/file/epsecurityservice.exe-286495/
       source_party: third-party
-      scope: Historical Windows EPSecurityService.exe sample, version 6.6.1.35; current BEST signer and leaf certificate
-        require verification.
+      scope: Historical Windows EPSecurityService.exe sample, version 6.6.1.35; current BEST signer and leaf certificate require
+        verification.
     reviewed_utc: '2026-12-10T16:28:36Z'
   checkpoint-harmony-endpoint:
     status: signer-observed
@@ -3075,13 +2935,12 @@ products:
     - name: Check Point Software Technologies Ltd.
       source: https://www.herdprotect.com/cpda.exe-38818de91dd04f717227f8cb3d543e19c2cc7b8c.aspx
       source_party: third-party
-      scope: Historical Windows Endpoint Security cpda.exe sample; current client signer and leaf certificate require
-        verification.
+      scope: Historical Windows Endpoint Security cpda.exe sample; current client signer and leaf certificate require verification.
     reviewed_utc: '2026-12-10T16:28:36Z'
   palo-alto-cortex-xdr:
     status: not-established
-    scope: Current Windows cyserver.exe signer was not established. Vendor MDM documentation identifies macOS Team
-      ID PXPZ95SK77, but this is not a Windows certificate subject.
+    scope: Current Windows cyserver.exe signer was not established. Vendor MDM documentation identifies macOS Team ID PXPZ95SK77,
+      but this is not a Windows certificate subject.
     reviewed_utc: '2026-12-10T16:28:36Z'
   eset-endpoint-security:
     status: signer-observed
@@ -3089,8 +2948,8 @@ products:
     - name: ESET, spol. s r.o.
       source: https://analysepc.malekal.com/en/software/eset/
       source_party: third-party
-      scope: Windows ekrn.exe signed sample under ESET Security directory; ekrn.exe is shared across ESET editions
-        and does not uniquely prove Endpoint Security.
+      scope: Windows ekrn.exe signed sample under ESET Security directory; ekrn.exe is shared across ESET editions and does
+        not uniquely prove Endpoint Security.
     reviewed_utc: '2026-12-10T16:28:36Z'
   elastic-defend:
     status: signer-observed
@@ -3098,8 +2957,8 @@ products:
     - name: Elasticsearch, Inc.
       source: https://www.elastic.co/guide/en/security/8.19/release-notes-header-8.1.0.html
       source_party: first-party
-      scope: Elastic Endpoint Security 8.1 release note names the new primary signer of Windows elastic-endpoint.exe;
-        verify the deployed version.
+      scope: Elastic Endpoint Security 8.1 release note names the new primary signer of Windows elastic-endpoint.exe; verify
+        the deployed version.
     - name: ELASTICSEARCH B.V.
       source: https://www.elastic.co/guide/en/security/8.19/release-notes-header-8.1.0.html
       source_party: first-party
@@ -3131,8 +2990,8 @@ products:
     reviewed_utc: '2026-12-10T16:28:36Z'
   velociraptor-client:
     status: not-established
-    scope: Publisher documentation says official binaries are signed but does not establish a current Windows signer
-      subject or certificate fingerprint for the client package.
+    scope: Publisher documentation says official binaries are signed but does not establish a current Windows signer subject
+      or certificate fingerprint for the client package.
     reviewed_utc: '2026-12-10T16:28:36Z'
   osquery:
     status: signer-observed
@@ -3148,8 +3007,7 @@ products:
     - name: Bitdefender SRL
       source: https://analysepc.malekal.com/software/bitdefender/
       source_party: third-party
-      scope: Windows consumer Bitdefender sample in a 2026 endpoint inventory; current certificate fingerprint not
-        established.
+      scope: Windows consumer Bitdefender sample in a 2026 endpoint inventory; current certificate fingerprint not established.
     reviewed_utc: '2026-12-10T16:28:36Z'
   avast-antivirus:
     status: signer-observed
@@ -3181,7 +3039,8 @@ products:
     - name: Huntress Labs Inc.
       source: https://www.geekstogo.com/forum/topic/377753-the-computer-has-been-slowing-down-online-for-the-last-several-months-306/
       source_party: third-party
-      scope: 2026 Windows service log records HuntressAgent.exe as signed by this publisher; current leaf fingerprint not established.
+      scope: 2026 Windows service log records HuntressAgent.exe as signed by this publisher; current leaf fingerprint not
+        established.
     - name: Huntress Labs Inc (7W6HQ9J9XA)
       source: https://downloads.lib.utah.edu/media_streaming_presentation_documents/pdf/mac_mgrs/20250319_mm/misEducation_-_MacAdmins_2025.pdf#page=63
       source_party: third-party
@@ -3190,9 +3049,8 @@ products:
     reviewed_utc: '2026-12-10T16:28:36Z'
   code42-incydr-endpoint-agent:
     status: not-established
-    scope: Mimecast says the Windows insider-risk agent is Authenticode signed and macOS
-      is signed/notarized, but does not state a signer subject, Team ID, or current
-      certificate fingerprint.
+    scope: Mimecast says the Windows insider-risk agent is Authenticode signed and macOS is signed/notarized, but does not
+      state a signer subject, Team ID, or current certificate fingerprint.
     reviewed_utc: '2026-12-10T16:28:36Z'
   symantec-dlp-endpoint-agent:
     status: signer-observed
@@ -3200,19 +3058,17 @@ products:
     - name: Symantec Corporation
       source: https://www.freefixer.com/library/file/edpa.exe-189737/
       source_party: third-party
-      scope: Windows edpa.exe 12.5.1000.01038 historical sample; current Broadcom-signed
-        builds may differ.
+      scope: Windows edpa.exe 12.5.1000.01038 historical sample; current Broadcom-signed builds may differ.
     reviewed_utc: '2026-12-10T16:28:36Z'
   fortra-digital-guardian-agent:
     status: not-established
-    scope: Fortra says all agent components are signed but a current signer subject
-      or certificate fingerprint was not established. Digital Guardian, Inc. in driver
-      provider metadata is not a signature.
+    scope: Fortra says all agent components are signed but a current signer subject or certificate fingerprint was not established.
+      Digital Guardian, Inc. in driver provider metadata is not a signature.
     reviewed_utc: '2026-12-10T16:28:36Z'
   cyberhaven-endpoint-agent:
     status: not-established
-    scope: Cyberhaven says Windows and Mac sensor packages are code-signed, but no verified
-      signer subject, Apple Team ID, or fingerprint was established.
+    scope: Cyberhaven says Windows and Mac sensor packages are code-signed, but no verified signer subject, Apple Team ID,
+      or fingerprint was established.
     reviewed_utc: '2026-12-10T16:28:36Z'
   trellix-dlp-endpoint:
     status: signer-observed
@@ -3220,12 +3076,12 @@ products:
     - name: McAfee, Inc.
       source: https://www.freefixer.com/library/file/fcag.exe-302297/
       source_party: third-party
-      scope: Historical Windows fcag.exe 11.0.500 build; current Trellix-branded build
-        signer requires verification.
+      scope: Historical Windows fcag.exe 11.0.500 build; current Trellix-branded build signer requires verification.
     reviewed_utc: '2026-12-10T16:28:36Z'
   threatlocker-agent:
     status: not-established
-    scope: Product-scoped Windows signer, Mac Team ID, Linux package signer, and current certificate fingerprint were not established from reviewed sources.
+    scope: Product-scoped Windows signer, Mac Team ID, Linux package signer, and current certificate fingerprint were not
+      established from reviewed sources.
     reviewed_utc: '2026-12-10T16:28:36Z'
   trellix-endpoint-security:
     status: signer-observed
@@ -3233,8 +3089,7 @@ products:
     - name: McAfee, Inc.
       source: https://www.freefixer.com/library/file/mfetp.exe-287626/
       source_party: third-party
-      scope: Historical Windows mfetp.exe sample from ENS predecessor branding; current
-        Trellix certificate unverified.
+      scope: Historical Windows mfetp.exe sample from ENS predecessor branding; current Trellix certificate unverified.
     reviewed_utc: '2026-12-10T16:28:36Z'
   symantec-endpoint-security:
     status: signer-observed
@@ -3242,18 +3097,17 @@ products:
     - name: Broadcom
       source: https://softwaretested.com/file-library/file/ccsvchst.exe-broadcom/
       source_party: third-party
-      scope: Older ccSvcHst.exe sample under Symantec Endpoint Protection 14.3; shared
-        SEP/SES client, current certificate unverified.
+      scope: Older ccSvcHst.exe sample under Symantec Endpoint Protection 14.3; shared SEP/SES client, current certificate
+        unverified.
     - name: Symantec Corporation
       source: https://www.bleepingcomputer.com/forums/t/682407/w97downloader-help/
       source_party: third-party
-      scope: Historical SEP ccSvcHst.exe service signature; enterprise business changed
-        ownership in 2019.
+      scope: Historical SEP ccSvcHst.exe service signature; enterprise business changed ownership in 2019.
     reviewed_utc: '2026-12-10T16:28:36Z'
   withsecure-elements-endpoint-protection:
     status: not-established
-    scope: Current Elements EPP code signer/leaf certificate not verified for Windows,
-      macOS, or Linux packages. Legacy F-Secure naming is not certificate evidence.
+    scope: Current Elements EPP code signer/leaf certificate not verified for Windows, macOS, or Linux packages. Legacy F-Secure
+      naming is not certificate evidence.
     reviewed_utc: '2026-12-10T16:28:36Z'
   acronis-cyber-protect:
     status: signer-observed
@@ -3261,8 +3115,7 @@ products:
     - name: Acronis International GmbH
       source: https://www.bleepingcomputer.com/forums/t/773185/help-with-someone-hacking-into-my-computer/
       source_party: third-party
-      scope: Historical Windows adp-agent.exe observation; shared Acronis agent, not
-        proof of a Cyber Protect 17 certificate.
+      scope: Historical Windows adp-agent.exe observation; shared Acronis agent, not proof of a Cyber Protect 17 certificate.
     reviewed_utc: '2026-12-10T16:28:36Z'
   g-data-endpoint-protection:
     status: signer-observed
@@ -3270,8 +3123,8 @@ products:
     - name: G DATA CyberDefense AG
       source: https://www.trojaner-board.de/209517-trojan-generickd-72880600-engine-a-lokalen-benutzerdaten-gefunden-windows-server-2016-a.html
       source_party: third-party
-      scope: Windows GdAgentSrv.exe service in a May 2024 host log, under G DATA Security
-        Client root; current leaf certificate unverified.
+      scope: Windows GdAgentSrv.exe service in a May 2024 host log, under G DATA Security Client root; current leaf certificate
+        unverified.
     reviewed_utc: '2026-12-10T16:28:36Z'
   kaspersky-premium:
     status: signer-observed
@@ -3279,8 +3132,8 @@ products:
     - name: Kaspersky Labs GmbH
       source: https://analysepc.malekal.com/software/kaspersky/
       source_party: third-party
-      scope: Windows Kaspersky Antivirus 21.26 avp.exe sample in 2026 inventory; no
-        Premium entitlement or Mac/Linux signer assertion.
+      scope: Windows Kaspersky Antivirus 21.26 avp.exe sample in 2026 inventory; no Premium entitlement or Mac/Linux signer
+        assertion.
     reviewed_utc: '2026-12-10T16:28:36Z'
   avira-prime:
     status: signer-observed
@@ -3288,8 +3141,8 @@ products:
     - name: Avira Operations GmbH
       source: https://analysepc.malekal.com/en/software/avira/
       source_party: third-party
-      scope: 2026 Avira-branded Windows antivirus inventory; the core engine can appear
-        in other vendors' products and does not identify Prime entitlement.
+      scope: 2026 Avira-branded Windows antivirus inventory; the core engine can appear in other vendors' products and does
+        not identify Prime entitlement.
     reviewed_utc: '2026-12-10T16:28:36Z'
   sophos-home:
     status: signer-observed
@@ -3297,14 +3150,13 @@ products:
     - name: Sophos Ltd
       source: https://www.bleepingcomputer.com/forums/t/816032/i-need-some-help-removing-a-infostealer/
       source_party: third-party
-      scope: Windows Sophos Home UI process attribution in a product-labeled endpoint
-        log; no certificate fingerprint or Mac team ID.
+      scope: Windows Sophos Home UI process attribution in a product-labeled endpoint log; no certificate fingerprint or Mac
+        team ID.
     reviewed_utc: '2026-12-10T16:28:36Z'
   f-secure-total:
     status: not-established
-    scope: A current Authenticode signer for the Total-branded endpointprotection.exe
-      sample was not verified; F-Secure Corporation is observed as app publisher, not
-      necessarily the Avira-powered component signer.
+    scope: A current Authenticode signer for the Total-branded endpointprotection.exe sample was not verified; F-Secure Corporation
+      is observed as app publisher, not necessarily the Avira-powered component signer.
     reviewed_utc: '2026-12-10T16:28:36Z'
   malwarebytes-premium:
     status: signer-observed
@@ -3312,8 +3164,8 @@ products:
     - name: Malwarebytes Inc
       source: https://analysepc.malekal.com/en/software/malwarebytes/
       source_party: third-party
-      scope: 2026 Windows Malwarebytes version 5 file inventory; not a certificate fingerprint,
-        Mac signing assertion or Premium entitlement proof.
+      scope: 2026 Windows Malwarebytes version 5 file inventory; not a certificate fingerprint, Mac signing assertion or Premium
+        entitlement proof.
     reviewed_utc: '2026-12-10T16:28:36Z'
   jamf-protect:
     status: signer-observed
@@ -3321,14 +3173,14 @@ products:
     - name: Jamf Apple Team ID 483DWKW443
       source: https://learn.jamf.com/r/en-US/jamf-protect-documentation/Creating_an_Exception_Set
       source_party: first-party
-      scope: Jamf's Protect signing-ID example gives the developer Team ID and com.jamf.protect.daemon app ID; current leaf certificate fingerprint not established.
+      scope: Jamf's Protect signing-ID example gives the developer Team ID and com.jamf.protect.daemon app ID; current leaf
+        certificate fingerprint not established.
       queryable: false
     reviewed_utc: '2026-12-10T16:28:36Z'
   cyberark-endpoint-privilege-manager:
     status: not-established
-    scope: Apple Team ID DF8U2CCCD8 is documented for the CyberArk EPM macOS system
-      extension, but current Windows Authenticode subject and full certificate fingerprints
-      were not established.
+    scope: Apple Team ID DF8U2CCCD8 is documented for the CyberArk EPM macOS system extension, but current Windows Authenticode
+      subject and full certificate fingerprints were not established.
     reviewed_utc: '2026-12-10T16:28:36Z'
   beyondtrust-endpoint-privilege-management:
     status: signer-observed
@@ -3336,79 +3188,78 @@ products:
     - name: Avecto Ltd
       source: https://www.herdprotect.com/defendpointservice.exe-1ce202f88862bc51effebafcd4e44509eb83ffd8.aspx
       source_party: third-party
-      scope: Historical DefendpointService.exe Windows sample, version 4.0.247; not
-        proof of current BeyondTrust-signed agents.
+      scope: Historical DefendpointService.exe Windows sample, version 4.0.247; not proof of current BeyondTrust-signed agents.
     reviewed_utc: '2026-12-10T16:28:36Z'
   delinea-privilege-manager:
     status: not-established
-    scope: Apple Team ID UJDHBB2D6Q is documented for the Delinea/Thycotic macOS system
-      extension, but no full certificate fingerprint or current Windows signer subject
-      was established.
+    scope: Apple Team ID UJDHBB2D6Q is documented for the Delinea/Thycotic macOS system extension, but no full certificate
+      fingerprint or current Windows signer subject was established.
     reviewed_utc: '2026-12-10T16:28:36Z'
   admin-by-request:
     status: not-established
-    scope: Apple Team ID AU2ALARPUP appears in publisher macOS code requirements, but
-      no full certificate fingerprint, Windows signer subject, or Linux package-signing
-      key was established.
+    scope: Apple Team ID AU2ALARPUP appears in publisher macOS code requirements, but no full certificate fingerprint, Windows
+      signer subject, or Linux package-signing key was established.
     reviewed_utc: '2026-12-10T16:28:36Z'
   ivanti-application-control:
     status: not-established
-    scope: Third-party file metadata names Ivanti/AppSense as publisher of older AMAgent.exe
-      builds but was not a verified Authenticode certificate review.
+    scope: Third-party file metadata names Ivanti/AppSense as publisher of older AMAgent.exe builds but was not a verified
+      Authenticode certificate review.
     reviewed_utc: '2026-12-10T16:28:36Z'
   clamav:
     status: not-established
     reviewed_utc: '2026-12-10T16:02:42Z'
-    scope: Publisher installation guide shows Cisco Talos GPG signatures for release archives, but this is not an installed executable code signer; no current Windows Authenticode subject, Apple Developer ID, or full certificate fingerprint was established.
+    scope: Publisher installation guide shows Cisco Talos GPG signatures for release archives, but this is not an installed
+      executable code signer; no current Windows Authenticode subject, Apple Developer ID, or full certificate fingerprint
+      was established.
   kaspersky-endpoint-security-business:
-      status: not-established
-      scope: No current product-specific signing subject or certificate fingerprint established.
-      reviewed_utc: '2026-12-10T16:01:32Z'
+    status: not-established
+    scope: No current product-specific signing subject or certificate fingerprint established.
+    reviewed_utc: '2026-12-10T16:01:32Z'
   cybereason-defense-platform:
-      status: not-established
-      scope: No current product-specific signing subject or certificate fingerprint established.
-      reviewed_utc: '2026-12-10T16:01:32Z'
+    status: not-established
+    scope: No current product-specific signing subject or certificate fingerprint established.
+    reviewed_utc: '2026-12-10T16:01:32Z'
   watchguard-endpoint-security-360:
-      status: not-established
-      scope: No current product-specific signing subject or certificate fingerprint established.
-      reviewed_utc: '2026-12-10T16:01:32Z'
+    status: not-established
+    scope: No current product-specific signing subject or certificate fingerprint established.
+    reviewed_utc: '2026-12-10T16:01:32Z'
   deep-instinct-prevention:
-      status: not-established
-      scope: No current product-specific signing subject or certificate fingerprint established.
-      reviewed_utc: '2026-12-10T16:01:32Z'
+    status: not-established
+    scope: No current product-specific signing subject or certificate fingerprint established.
+    reviewed_utc: '2026-12-10T16:01:32Z'
   webroot-business-endpoint-protection:
-      status: signer-observed
-      signers:
-      - name: Webroot Inc.
-        source: https://www.herdprotect.com/wrsa.exe-823d72364d824d2582932e36d4b15b26194b233f.aspx
-        source_party: third-party
-        scope: Historical Windows WRSA sample only; current OpenText package not verified.
-      reviewed_utc: '2026-12-10T16:01:32Z'
+    status: signer-observed
+    signers:
+    - name: Webroot Inc.
+      source: https://www.herdprotect.com/wrsa.exe-823d72364d824d2582932e36d4b15b26194b233f.aspx
+      source_party: third-party
+      scope: Historical Windows WRSA sample only; current OpenText package not verified.
+    reviewed_utc: '2026-12-10T16:01:32Z'
   emsisoft-enterprise-security:
-      status: not-established
-      scope: No current product-specific signing subject or certificate fingerprint established.
-      reviewed_utc: '2026-12-10T16:01:32Z'
+    status: not-established
+    scope: No current product-specific signing subject or certificate fingerprint established.
+    reviewed_utc: '2026-12-10T16:01:32Z'
   heimdal-endpoint-detection-response:
-      status: not-established
-      scope: No current product-specific signing subject or certificate fingerprint established.
-      reviewed_utc: '2026-12-10T16:01:32Z'
+    status: not-established
+    scope: No current product-specific signing subject or certificate fingerprint established.
+    reviewed_utc: '2026-12-10T16:01:32Z'
   carbon-black-cloud-sensor:
-      status: signer-observed
-      signers:
-      - name: Carbon Black, Inc.
-        source: https://knowledge.broadcom.com/external/article/284917/carbon-black-cloud-how-to-view-digital-s.html
-        source_party: first-party
-        scope: Historical Carbon Black Cloud signing guidance, not a verified current leaf certificate.
-      reviewed_utc: '2026-12-10T16:01:32Z'
+    status: signer-observed
+    signers:
+    - name: Carbon Black, Inc.
+      source: https://knowledge.broadcom.com/external/article/284917/carbon-black-cloud-how-to-view-digital-s.html
+      source_party: first-party
+      scope: Historical Carbon Black Cloud signing guidance, not a verified current leaf certificate.
+    reviewed_utc: '2026-12-10T16:01:32Z'
   cylanceprotect-aurora-protect:
-      status: signer-observed
-      signers:
-      - name: Cylance, Inc.
-        source: https://docs.arcticwolf.com/en/aurora-endpoint-security/aurora-endpoint-security-setup/aurora-protect-desktop-upgrade/upgrade-the-aurora-protect-agent-to-version-3.x/troubleshoot-aurora-protect-agent-3.x
-        source_party: first-party
-        scope: First-party Mac system-extension identity; current Windows leaf certificate not established.
-        queryable: false
-      reviewed_utc: '2026-12-10T16:01:32Z'
+    status: signer-observed
+    signers:
+    - name: Cylance, Inc.
+      source: https://docs.arcticwolf.com/en/aurora-endpoint-security/aurora-endpoint-security-setup/aurora-protect-desktop-upgrade/upgrade-the-aurora-protect-agent-to-version-3.x/troubleshoot-aurora-protect-agent-3.x
+      source_party: first-party
+      scope: First-party Mac system-extension identity; current Windows leaf certificate not established.
+      queryable: false
+    reviewed_utc: '2026-12-10T16:01:32Z'
   quick-heal-total-security:
     status: not-established
     scope: Version 26 package publisher is Quick Heal Technologies Ltd.; a current Total Security executable Authenticode
@@ -3420,8 +3271,8 @@ products:
     - name: Trend Micro, Inc.
       source: https://www.freefixer.com/library/file/uiWinMgr.exe-75974/
       source_party: third-party
-      scope: Historical signed uiWinMgr.exe Titanium UI sample; current Internet Security 17.9 signer and certificate
-        chain require validation.
+      scope: Historical signed uiWinMgr.exe Titanium UI sample; current Internet Security 17.9 signer and certificate chain
+        require validation.
     reviewed_utc: '2026-12-10T16:05:02Z'
   vipre-advanced-security:
     status: not-established
@@ -3444,8 +3295,8 @@ products:
     - name: Fortect LTD
       source: https://www.pcsystemfix.com/reviews/fortect/
       source_party: third-party
-      scope: Independent October 2026 Windows PC Suite installer signature observation; no current endpoint binary
-        certificate fingerprint.
+      scope: Independent October 2026 Windows PC Suite installer signature observation; no current endpoint binary certificate
+        fingerprint.
       queryable: false
     reviewed_utc: '2026-12-10T16:05:02Z'
   k7-total-security:
@@ -3454,23 +3305,23 @@ products:
     - name: K7 Computing Pvt Ltd
       source: https://www.herdprotect.com/signer-k7-computing-pvt-ltd-093f6320f02a758f911aaa408c245b99.aspx
       source_party: third-party
-      scope: Historical K7TSMain.exe signed-file collection; its listed certificates expired before the current 17.x
-        patch era.
+      scope: Historical K7TSMain.exe signed-file collection; its listed certificates expired before the current 17.x patch
+        era.
     reviewed_utc: '2026-12-10T16:05:02Z'
   g-data-total-security:
     status: not-established
-    scope: Historical GDSC.exe signer and present package publisher differ in name; current 25.5 installed executable
-      signature was not confirmed.
+    scope: Historical GDSC.exe signer and present package publisher differ in name; current 25.5 installed executable signature
+      was not confirmed.
     reviewed_utc: '2026-12-10T16:05:02Z'
   intego-one:
     status: not-established
-    scope: Current publisher daemon names were reviewed, but the ONE macOS Developer ID, Team ID and certificate chain
-      were not verified.
+    scope: Current publisher daemon names were reviewed, but the ONE macOS Developer ID, Team ID and certificate chain were
+      not verified.
     reviewed_utc: '2026-12-10T16:05:02Z'
   drweb-security-space:
     status: not-established
-    scope: Product-labeled Windows endpoint log provides file publisher, not an Authenticode signature proof; current
-      Mac and Linux signer identity was not verified.
+    scope: Product-labeled Windows endpoint log provides file publisher, not an Authenticode signature proof; current Mac
+      and Linux signer identity was not verified.
     reviewed_utc: '2026-12-10T16:05:02Z'
   clamxav:
     status: not-established
@@ -3478,8 +3329,8 @@ products:
     reviewed_utc: '2026-12-10T16:05:02Z'
   zscaler-client-connector:
     status: not-established
-    scope: Exact Windows Authenticode subject, Mac Developer ID, and Linux package signing key were not verified;
-      com.zscaler.zscaler is a bundle identifier only.
+    scope: Exact Windows Authenticode subject, Mac Developer ID, and Linux package signing key were not verified; com.zscaler.zscaler
+      is a bundle identifier only.
     reviewed_utc: '2026-12-10T16:05:55Z'
   cloudflare-one-client:
     status: not-established
@@ -3492,8 +3343,8 @@ products:
     reviewed_utc: '2026-12-10T16:05:55Z'
   netwrix-endpoint-protector:
     status: not-established
-    scope: CoSoSys-to-Netwrix signing transition is documented, but a current exact Authenticode subject or certificate
-      fingerprint was not verified.
+    scope: CoSoSys-to-Netwrix signing transition is documented, but a current exact Authenticode subject or certificate fingerprint
+      was not verified.
     reviewed_utc: '2026-12-10T16:05:55Z'
   safetica-client:
     status: signer-observed
@@ -3501,19 +3352,19 @@ products:
     - name: 'Developer ID Installer: Safetica Technologies s.r.o (BY965YU8ZP)'
       source: https://support.safetica.com/en/knowledge-base/set-up-exceptions-for-safetica-client-in-antivirus
       source_party: first-party
-      scope: Publisher identifies notarized macOS installer-package signer; current installed Mac binary and Windows
-        Authenticode subjects remain unverified.
+      scope: Publisher identifies notarized macOS installer-package signer; current installed Mac binary and Windows Authenticode
+        subjects remain unverified.
       queryable: false
     reviewed_utc: '2026-12-10T16:05:55Z'
   proofpoint-endpoint-dlp-agent:
     status: not-established
-    scope: Current shared SaaS PEA agent signer subjects and certificate fingerprints were not established for any
-      desktop OS.
+    scope: Current shared SaaS PEA agent signer subjects and certificate fingerprints were not established for any desktop
+      OS.
     reviewed_utc: '2026-12-10T16:05:55Z'
   skyhigh-security-client-proxy:
     status: not-established
-    scope: Current Skyhigh Client Proxy Authenticode and Mac Developer ID identities were not verified; legacy McAfee
-      paths do not establish signer.
+    scope: Current Skyhigh Client Proxy Authenticode and Mac Developer ID identities were not verified; legacy McAfee paths
+      do not establish signer.
     reviewed_utc: '2026-12-10T16:05:55Z'
   arctic-wolf-agent:
     status: not-established
@@ -3521,13 +3372,13 @@ products:
     reviewed_utc: '2026-12-10T16:05:55Z'
   forticlient:
     status: not-established
-    scope: Exact current Windows Authenticode subject, Mac Developer ID, and Linux package signing key were not verified
-      in this review.
+    scope: Exact current Windows Authenticode subject, Mac Developer ID, and Linux package signing key were not verified in
+      this review.
     reviewed_utc: '2026-12-10T16:05:55Z'
   fortidlp-agent:
     status: not-established
-    scope: Fortinet says Windows agents are signed and Mac agents use Apple Developer ID, but the public guide reviewed
-      did not give exact subject or fingerprint.
+    scope: Fortinet says Windows agents are signed and Mac agents use Apple Developer ID, but the public guide reviewed did
+      not give exact subject or fingerprint.
     reviewed_utc: '2026-12-10T16:05:55Z'
   vipre-endpoint-security-cloud:
     status: not-established
@@ -3571,8 +3422,8 @@ products:
     reviewed_utc: '2026-12-10T16:11:23Z'
   tenable-nessus-agent:
     status: not-established
-    scope: Current Agent Authenticode, Mac Developer ID, and Linux package-signing identities were not verified;
-      Tenable ownership is not certificate evidence.
+    scope: Current Agent Authenticode, Mac Developer ID, and Linux package-signing identities were not verified; Tenable ownership
+      is not certificate evidence.
     reviewed_utc: '2026-12-10T16:17:40Z'
   carbon-black-app-control:
     status: not-established
@@ -3588,23 +3439,22 @@ products:
     reviewed_utc: '2026-12-10T16:17:40Z'
   cisco-secure-workload-agent:
     status: not-established
-    scope: Cisco 3.10 agent process and directory table does not identify exact Authenticode or Linux package-signing
-      key.
+    scope: Cisco 3.10 agent process and directory table does not identify exact Authenticode or Linux package-signing key.
     reviewed_utc: '2026-12-10T16:17:40Z'
   symantec-data-center-security-agent:
     status: not-established
-    scope: Broadcom DCS agent docs provide process/service names and paths but no verified signer certificate or
-      Linux package key.
+    scope: Broadcom DCS agent docs provide process/service names and paths but no verified signer certificate or Linux package
+      key.
     reviewed_utc: '2026-12-10T16:17:40Z'
   webtitan-otg:
     status: not-established
-    scope: Current OTG 2 Windows and Mac package signing identities were not established; WebTitan OTG 1 path is
-      disabled as a detector.
+    scope: Current OTG 2 Windows and Mac package signing identities were not established; WebTitan OTG 1 path is disabled
+      as a detector.
     reviewed_utc: '2026-12-10T16:17:40Z'
   todyl-sgn-connect-agent:
     status: not-established
-    scope: Todyl SGN Connect 5.7.31 package inventory identifies binaries but not their Authenticode subject; Mac
-      signer remains unverified.
+    scope: Todyl SGN Connect 5.7.31 package inventory identifies binaries but not their Authenticode subject; Mac signer remains
+      unverified.
     reviewed_utc: '2026-12-10T16:17:40Z'
   microsoft-defender-antivirus:
     status: signer-observed
@@ -3612,14 +3462,13 @@ products:
     - name: Microsoft Windows Publisher
       source: https://www.freefixer.com/library/file/MsMpEng.exe-321263/
       source_party: third-party
-      scope: Observed Authenticode signer on MsMpEng.exe version 4.18.25030.2; exact installed version and current
-        certificate must be checked.
+      scope: Observed Authenticode signer on MsMpEng.exe version 4.18.25030.2; exact installed version and current certificate
+        must be checked.
       queryable: true
     reviewed_utc: '2026-12-10T16:25:37Z'
   spyhunter-5:
     status: not-established
-    scope: Current 5.23 package publisher is EnigmaSoft Limited, but no installed executable Authenticode signature
-      was verified.
+    scope: Current 5.23 package publisher is EnigmaSoft Limited, but no installed executable Authenticode signature was verified.
     reviewed_utc: '2026-12-10T16:25:43Z'
   qihoo-360-total-security:
     status: not-established
@@ -3631,14 +3480,13 @@ products:
     - name: MacPaw Way Ltd
       source: https://forums.macrumors.com/threads/how-to-find-memory-hog-37-gb-swap-used-after-boot.2482916/
       source_party: third-party
-      scope: May 2026 EtreCheck product app, system extension and MoonlockHelper attribution; no leaf certificate
-        fingerprint.
+      scope: May 2026 EtreCheck product app, system extension and MoonlockHelper attribution; no leaf certificate fingerprint.
       queryable: false
     reviewed_utc: '2026-12-10T16:25:43Z'
   mackeeper:
     status: not-established
-    scope: Clario Tech FZCO is the developer; a current MacKeeper 7.8 helper signature was not verified and one
-      residual copy was reported unsigned.
+    scope: Clario Tech FZCO is the developer; a current MacKeeper 7.8 helper signature was not verified and one residual copy
+      was reported unsigned.
     reviewed_utc: '2026-12-10T16:25:43Z'
   iobit-malware-fighter:
     status: signer-observed
@@ -3646,8 +3494,7 @@ products:
     - name: IObit Co., Ltd.
       source: https://addremoveprograms.com/application/iobit-malware-fighter/
       source_party: third-party
-      scope: Examined November 2026 version 14.0.0.1766 installer signature only; no IMF.exe or IMFsrv.exe certificate
-        verified.
+      scope: Examined November 2026 version 14.0.0.1766 installer signature only; no IMF.exe or IMFsrv.exe certificate verified.
       queryable: false
     reviewed_utc: '2026-12-10T16:25:43Z'
   gridinsoft-anti-malware:
@@ -3660,8 +3507,7 @@ products:
     reviewed_utc: '2026-12-10T16:25:43Z'
   superantispyware:
     status: not-established
-    scope: Current owner and executable names are verified, but no current SUPERANTISPYWARE.EXE Authenticode signer
-      was inspected.
+    scope: Current owner and executable names are verified, but no current SUPERANTISPYWARE.EXE Authenticode signer was inspected.
     reviewed_utc: '2026-12-10T16:25:43Z'
   ahnlab-v3-lite:
     status: not-established
@@ -3675,22 +3521,34 @@ products:
     status: not-established
     scope: Current 1.0.358.704 nanosvc.exe/nanoav.exe and nanokrn64.sys certificate subjects were not verified.
     reviewed_utc: '2026-12-10T16:25:43Z'
-
   morphisec-protector:
     status: not-established
     scope: Current 8.8.0 Windows inventory identifies Morphisec as software publisher but exposes no verified Authenticode
-      subject or leaf fingerprint. Legal entity Morphisec Information Security 2014 Ltd. is not promoted to a signing
-      claim.
+      subject or leaf fingerprint. Legal entity Morphisec Information Security 2014 Ltd. is not promoted to a signing claim.
     reviewed_utc: '2026-12-10T16:26:42Z'
   kakaotalk:
     status: not-established
-    scope: The Mac App Store seller is Kakao Corp., but the sampled App Item ID 869223134 crash report does not establish a current signing subject, Team ID, fingerprint, or chain.
+    scope: The Mac App Store seller is Kakao Corp., but the sampled App Item ID 869223134 crash report does not establish
+      a current signing subject, Team ID, fingerprint, or chain.
     reviewed_utc: '2026-12-15T20:04:31Z'
   line:
     status: not-established
-    scope: The Mac App Store seller is LINE Corporation; historical process and receipt observations do not establish the current executable signer or leaf certificate.
+    scope: The Mac App Store seller is LINE Corporation; historical process and receipt observations do not establish the
+      current executable signer or leaf certificate.
     reviewed_utc: '2026-12-15T20:04:31Z'
   watt-toolkit:
     status: not-established
-    scope: Store package publisher identity CN=A90E406B-B2D3-4A23-B061-0FA1D65C4F66 is reported by a third-party catalog, but the installed Steam++.exe leaf signing certificate and current signer name have not been verified.
+    scope: Store package publisher identity CN=A90E406B-B2D3-4A23-B061-0FA1D65C4F66 is reported by a third-party catalog,
+      but the installed Steam++.exe leaf signing certificate and current signer name have not been verified.
     reviewed_utc: '2026-12-15T20:06:00Z'
+  runcat-neo:
+    status: not-established
+    scope: First-party project declares DEVELOPMENT_TEAM VJ5N2X84K8 and Store seller is Takuto Nakamura, but no current App
+      Store leaf certificate subject, issuer, or fingerprint was observed.
+    reviewed_utc: '2026-12-15T20:42:17Z'
+  amazon-kindle-reading-app:
+    status: not-established
+    scope: Microsoft Store lists AMZN Kindle and package publisher identity CN=0FFC96E0-F797-4E94-87FB-CA2F8265EC08 for product
+      9P8JQ0JJSTLL, but no current Kindle.exe Authenticode leaf certificate or signer name was verified. Do not treat the
+      package identity as the executable certificate.
+    reviewed_utc: '2026-12-15T20:44:47Z'

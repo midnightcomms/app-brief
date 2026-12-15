@@ -1515,8 +1515,7 @@ Surfshark:
   country: Lithuania
   source: https://surfshark.com/press
   source_party: first-party
-  entity: Original Surfshark organization; VPN service now offered by Netherlands-registered Surfshark
-    B.V.
+  entity: Original Surfshark organization; VPN service now offered by Netherlands-registered Surfshark B.V.
 Autodesk:
   year: 1982
   country: United States
@@ -2726,8 +2725,8 @@ ControlUp Technologies Ltd.:
   source_party: first-party
   fact_scope: organization
   entity: ControlUp Technologies Ltd.
-  scope_note: Recent first-party history states January 2008 in Israel; an older 2016
-    ControlUp brochure says 2009. Israeli legal entity corroborated by https://www.controlup.com/saas-agreement/.
+  scope_note: Recent first-party history states January 2008 in Israel; an older 2016 ControlUp brochure says 2009. Israeli
+    legal entity corroborated by https://www.controlup.com/saas-agreement/.
 Northern.tech:
   year: 2008
   country: Norway
@@ -2745,8 +2744,8 @@ Salt Project (Broadcom):
   source_party: first-party
   country_source: https://www.prnewswire.com/news-releases/mercato-partners-traverse-fund-portfolio-company-saltstack-acquired-by-vmware-301140275.html
   country_source_party: third-party
-  scope: Project started in 2011; SaltStack commercial company founded 2012 in Utah.
-    The US country is tied to the company origin, not independently to a project incorporation.
+  scope: Project started in 2011; SaltStack commercial company founded 2012 in Utah. The US country is tied to the company
+    origin, not independently to a project incorporation.
 The Munki Project:
   year: 2009
   country: United States
@@ -2756,8 +2755,7 @@ The Munki Project:
   source_party: third-party
   country_source: https://github.com/munki/munki
   country_source_party: first-party
-  scope: Project, not a standalone publisher company; originated at Walt Disney Animation
-    Studios in the US.
+  scope: Project, not a standalone publisher company; originated at Walt Disney Animation Studios in the US.
 Mitsogo Inc.:
   year: 2013
   country: United States
@@ -2781,7 +2779,8 @@ Bogdan Pătrăucean:
   country_source_party: first-party
   fact_scope: project
   entity: Wintoys by Bogdan Pătrăucean
-  scope: April 2023 is the developer's listed project start, not a company incorporation date; the developer profile lists Cluj-Napoca, Romania.
+  scope: April 2023 is the developer's listed project start, not a company incorporation date; the developer profile lists
+    Cluj-Napoca, Romania.
 CotEditor Project:
   year: 2004
   country: Not established
@@ -2863,8 +2862,7 @@ Tomsk Inc.:
   country: United States
   source: https://www.bizprofile.net/ca/cupertino/tomsk-inc
   source_party: third-party
-  entity: Tomsk Inc., California company identified as SkyFex operator in its service terms; incorporation year
-    not verified
+  entity: Tomsk Inc., California company identified as SkyFex operator in its service terms; incorporation year not verified
 LG Uplus Corp.:
   year: 1996
   country: South Korea
@@ -2888,8 +2886,8 @@ Pilixo Corporation:
   country: United States
   source: https://www.linkedin.com/company/pilixo
   source_party: first-party
-  entity: Pilixo Corporation, Delaware company with Coral Springs headquarters; separately incorporated Pilixo Limited
-    in Ireland appears on historical signatures
+  entity: Pilixo Corporation, Delaware company with Coral Springs headquarters; separately incorporated Pilixo Limited in
+    Ireland appears on historical signatures
 Aleric Technology, Inc.:
   year: null
   country: United States
@@ -2965,8 +2963,7 @@ Trello, Inc. (Atlassian):
   source_party: first-party
   fact_scope: product
   entity: Trello, Inc. (Atlassian)
-  scope: Trello product launch and original Fog Creek New York origin; Trello Inc spin-off 2014; Atlassian acquired
-    2017
+  scope: Trello product launch and original Fog Creek New York origin; Trello Inc spin-off 2014; Atlassian acquired 2017
   country_source: https://blog.glitch.com/post/congratulations-trello-/
   country_source_party: third-party
 Global Delight Technologies Private Limited:
@@ -3163,8 +3160,7 @@ Readdle Technologies Limited:
   source: https://readdle.com/about
   source_party: first-party
   fact_scope: organization
-  scope: Readdle brand founding year and country; verify legal entity chronology if
-    needed
+  scope: Readdle brand founding year and country; verify legal entity chronology if needed
 db-mobile / Dennis Blümer:
   year: null
   country: Not established
@@ -3195,8 +3191,8 @@ Mattermost, Inc.:
   source: https://mattermost.com/wp-content/uploads/2025/11/About-Mattermost-Datasheet.pdf
   source_party: first-party
   entity: Mattermost, Inc.
-  scope: Mattermost, Inc. US software company; founding year from its 2025 company
-    datasheet, US office from official company page
+  scope: Mattermost, Inc. US software company; founding year from its 2025 company datasheet, US office from official company
+    page
   fact_scope: organization
 Alexander Vanhee:
   year: null
@@ -3204,8 +3200,7 @@ Alexander Vanhee:
   source: https://github.com/alexandervanhee
   source_party: first-party
   entity: Gradia
-  scope: Individual developer of Gradia; Belgium listed on public developer profile,
-    incorporation year not established
+  scope: Individual developer of Gradia; Belgium listed on public developer profile, incorporation year not established
   fact_scope: product
 Hari Rana:
   year: null
@@ -3214,8 +3209,7 @@ Hari Rana:
   source_party: third-party
   entity: Refine
   fact_scope: product
-  scope: Refine GNOME settings application by individual author Hari Rana; no incorporated
-    publisher or founding date established
+  scope: Refine GNOME settings application by individual author Hari Rana; no incorporated publisher or founding date established
 UnknownSKL:
   year: null
   country: Not established
@@ -3223,8 +3217,7 @@ UnknownSKL:
   source_party: first-party
   entity: Greenlight
   fact_scope: product
-  scope: Greenlight Xbox streaming project by UnknownSKL; no incorporated publisher
-    or origin country established
+  scope: Greenlight Xbox streaming project by UnknownSKL; no incorporated publisher or origin country established
 GitHub, Inc.:
   year: 2008
   country: United States
@@ -3232,8 +3225,7 @@ GitHub, Inc.:
   source_party: first-party
   entity: GitHub, Inc.
   fact_scope: organization
-  scope: GitHub, Inc. official Windows/macOS publisher; Linux chart item is community
-    packaging of a shiftkey fork
+  scope: GitHub, Inc. official Windows/macOS publisher; Linux chart item is community packaging of a shiftkey fork
 Ankitects Pty Ltd:
   year: 2014
   country: Australia
@@ -3243,8 +3235,7 @@ Ankitects Pty Ltd:
   country_source_party: third-party
   fact_scope: organization
   entity: Ankitects Pty Ltd
-  scope: Australian private company active from 19 Nov 2014; Anki product predates
-    this legal entity
+  scope: Australian private company active from 19 Nov 2014; Anki product predates this legal entity
 Kovid Goyal and calibre contributors:
   year: 2006
   country: India
@@ -3254,8 +3245,7 @@ Kovid Goyal and calibre contributors:
   country_source_party: first-party
   fact_scope: project
   entity: calibre
-  scope: calibre project started 31 Oct 2006 and primary developer is based in Mumbai;
-    no incorporated company established
+  scope: calibre project started 31 Oct 2006 and primary developer is based in Mumbai; no incorporated company established
 Shiny Frog Ltd.:
   year: 2017
   country: Ireland
@@ -3265,8 +3255,7 @@ Shiny Frog Ltd.:
   country_source_party: third-party
   fact_scope: organization
   entity: Shiny Frog Ltd.
-  scope: Irish legal entity incorporation; Bear product began 2016 with Italian founding
-    team
+  scope: Irish legal entity incorporation; Bear product began 2016 with Italian founding team
 Friendly, Inc.:
   year: 2006
   country: United States
@@ -3276,8 +3265,7 @@ Friendly, Inc.:
   country_source_party: first-party
   fact_scope: organization
   entity: Friendly, Inc.
-  scope: publisher site says Friendly team began in 2006 and operates from California
-    and Texas
+  scope: publisher site says Friendly team began in 2006 and operates from California and Texas
 Logseq, Inc.:
   year: 2020
   country: United States
@@ -3303,8 +3291,7 @@ AgileBits Inc. (1Password):
   source_party: first-party
   fact_scope: organization
   entity: AgileBits Inc.
-  scope: 1Password corporate statement identifies AgileBits establishment in 2005
-    and Toronto registered office.
+  scope: 1Password corporate statement identifies AgileBits establishment in 2005 and Toronto registered office.
 Azahar Emulator Developers:
   year: 2025
   country: Not established
@@ -3328,8 +3315,8 @@ Chan Software Solutions:
   source_party: third-party
   fact_scope: organization
   entity: Chan Software Solutions
-  scope: Store publisher identity; a similarly named California company incorporated
-    in 2021 but exact legal-entity match was not established.
+  scope: Store publisher identity; a similarly named California company incorporated in 2021 but exact legal-entity match
+    was not established.
 Elliptic Phenomena:
   year: null
   country: Not established
@@ -3361,8 +3348,7 @@ Superfly Inc.:
   source_party: first-party
   fact_scope: organization
   entity: Superfly Inc.
-  scope: Project publisher brand; legally verified company founding year and country
-    not established.
+  scope: Project publisher brand; legally verified company founding year and country not established.
 aandrew-me:
   year: null
   country: Not established
@@ -3370,8 +3356,7 @@ aandrew-me:
   source_party: first-party
   fact_scope: project
   entity: ytDownloader
-  scope: GitHub maintainer identity; no legally verified company founding year or
-    country.
+  scope: GitHub maintainer identity; no legally verified company founding year or country.
 Bitdefender:
   year: 2001
   country: Romania
@@ -3505,8 +3490,7 @@ Symantec:
   country: United States
   source: https://www.sec.gov/Archives/edgar/data/849399/000089161800003551/e10-k.txt
   source_party: first-party
-  entity: Symantec Corporation historic company; enterprise security business acquired
-    by Broadcom in 2019
+  entity: Symantec Corporation historic company; enterprise security business acquired by Broadcom in 2019
   reviewed_utc: '2026-12-10T16:27:00Z'
   fact_scope: organization
 Fortra:
@@ -3525,8 +3509,7 @@ Cyberhaven:
   source: https://www.epfl.ch/about/overview/wp-content/uploads/2018/11/EPFL-annual-report-2016.pdf
   source_party: third-party
   fact_scope: project
-  entity: Cyberhaven founded by EPFL researchers in Lausanne; later headquarters in
-    California
+  entity: Cyberhaven founded by EPFL researchers in Lausanne; later headquarters in California
   reviewed_utc: '2026-12-10T16:27:00Z'
 Trellix:
   year: 2022
@@ -3570,8 +3553,7 @@ Kaspersky:
   country_source: https://media.kaspersky.com/en/business-security/take-10-minutes-insight-on-big-decisions-for-small-businesses.PDF
   country_source_party: first-party
   fact_scope: organization
-  entity: Kaspersky Lab, founded in Moscow; current regional contracting entities
-    vary
+  entity: Kaspersky Lab, founded in Moscow; current regional contracting entities vary
   reviewed_utc: '2026-12-10T16:27:00Z'
 Avira Operations GmbH (Gen Digital):
   year: 1986
@@ -3589,16 +3571,14 @@ F-Secure Corporation:
   country_source: https://company.f-secure.com/en/contact-us
   country_source_party: first-party
   fact_scope: organization
-  entity: F-Secure brand, founded as Data Fellows in 1988; current consumer company
-    listed separately in 2022
+  entity: F-Secure brand, founded as Data Fellows in 1988; current consumer company listed separately in 2022
   reviewed_utc: '2026-12-10T16:27:00Z'
 CyberArk:
   year: 1999
   country: Israel
   source: https://www.sec.gov/Archives/edgar/data/1598110/000117891325000811/zk2532806.htm
   source_party: first-party
-  entity: CyberArk Software Ltd.; acquired by Palo Alto Networks in February 2026
-    and marketed as Idira
+  entity: CyberArk Software Ltd.; acquired by Palo Alto Networks in February 2026 and marketed as Idira
   fact_scope: organization
   reviewed_utc: '2026-12-10T16:27:00Z'
 BeyondTrust:
@@ -3606,8 +3586,7 @@ BeyondTrust:
   country: United States
   source: https://www.beyondtrust.com/blog/entry/a-fresh-look-at-beyondtrust
   source_party: first-party
-  entity: BeyondTrust lineage through Symark International, which acquired the BeyondTrust
-    brand in 2009
+  entity: BeyondTrust lineage through Symark International, which acquired the BeyondTrust brand in 2009
   fact_scope: organization
   reviewed_utc: '2026-12-10T16:27:00Z'
 Delinea:
@@ -3615,8 +3594,7 @@ Delinea:
   country: United States
   source: https://delinea.com/news/thycoticcentrify-is-now-delinea
   source_party: first-party
-  entity: Delinea formed from Thycotic and Centrify in April 2021; current brand announced
-    in 2022
+  entity: Delinea formed from Thycotic and Centrify in April 2021; current brand announced in 2022
   fact_scope: organization
   reviewed_utc: '2026-12-10T16:27:00Z'
 FastTrack Software:
@@ -3640,7 +3618,8 @@ ClamAV Project:
   country: Poland
   source: https://blog.clamav.net/2022/05/celebrating-20-years-of-clamav.html
   source_party: first-party
-  entity: Open-source ClamAV project, now maintained under Cisco Talos; year and country describe the original project, not Cisco incorporation
+  entity: Open-source ClamAV project, now maintained under Cisco Talos; year and country describe the original project, not
+    Cisco incorporation
   fact_scope: project
   reviewed_utc: '2026-12-10T16:27:00Z'
 Cybereason:
@@ -3753,8 +3732,7 @@ Quick Heal Technologies Limited:
   source: https://www.quickheal.com/blogs/about/
   source_party: first-party
   fact_scope: organization
-  entity: Quick Heal corporate organization reports a 1995 founding; earlier product/technology journey begins in
-    1993
+  entity: Quick Heal corporate organization reports a 1995 founding; earlier product/technology journey begins in 1993
   reviewed_utc: '2026-12-10T16:27:00Z'
 Trend Micro Inc.:
   year: 1988
@@ -3772,8 +3750,8 @@ VIPRE Security Group:
   country_source: https://www.gartner.com/reviews/product/vipre-endpoint-security
   country_source_party: third-party
   fact_scope: organization
-  entity: ThreatTrack Security founded 2013, renamed VIPRE Security in 2017; predecessor Sunbelt Software dates
-    to 1994 and VIPRE brand to 2008
+  entity: ThreatTrack Security founded 2013, renamed VIPRE Security in 2017; predecessor Sunbelt Software dates to 1994 and
+    VIPRE brand to 2008
   reviewed_utc: '2026-12-10T16:27:00Z'
 Total Security Limited:
   year: 2016
@@ -3791,8 +3769,7 @@ Fortect Ltd.:
   country_source: https://www.fortect.com/company/about/
   country_source_party: first-party
   fact_scope: organization
-  entity: Fortect Ltd. Israeli company registration 516572070; official site lists Tel Aviv, Germany and Philippines
-    offices
+  entity: Fortect Ltd. Israeli company registration 516572070; official site lists Tel Aviv, Germany and Philippines offices
   reviewed_utc: '2026-12-10T16:27:00Z'
 K7 Computing Pvt Ltd:
   year: 1991
@@ -4022,8 +3999,7 @@ EnigmaSoft Limited:
   source: https://companycheck.ie/company/597114
   source_party: third-party
   fact_scope: organization
-  entity: Irish legal company 597114, incorporated 24 January 2017; older Enigma Software Group branding has a separate
-    history.
+  entity: Irish legal company 597114, incorporated 24 January 2017; older Enigma Software Group branding has a separate history.
   reviewed_utc: '2026-12-10T16:25:43Z'
 Qihoo 360:
   year: 2005
@@ -4041,7 +4017,8 @@ Clario Tech FZCO:
   country_source: https://www.prnewswire.com/news-releases/clario-to-disrupt-digital-security-market-with-fusion-of-personalized-features-and-human-intelligence-300971769.html
   country_source_party: first-party
   fact_scope: project
-  entity: Clario Tech Limited launched in London in 2019 and acquired MacKeeper; the current Clario Tech FZCO operator is based in Dubai, UAE, with an unverified legal incorporation date.
+  entity: Clario Tech Limited launched in London in 2019 and acquired MacKeeper; the current Clario Tech FZCO operator is
+    based in Dubai, UAE, with an unverified legal incorporation date.
   reviewed_utc: '2026-12-10T16:25:43Z'
 IObit:
   year: 2004
@@ -4051,8 +4028,8 @@ IObit:
   country_source: https://ised-isde.canada.ca/cipo/trademark-search/pdf/1444508?lang=eng
   country_source_party: third-party
   fact_scope: organization
-  entity: IObit Information Technology founding in 2004; official Japanese page lists a San Francisco business address
-    and trademark record provides Chinese country evidence.
+  entity: IObit Information Technology founding in 2004; official Japanese page lists a San Francisco business address and
+    trademark record provides Chinese country evidence.
   reviewed_utc: '2026-12-10T16:25:43Z'
 Gridinsoft LLC:
   year: 2008
@@ -4098,7 +4075,6 @@ NANO Security:
   fact_scope: organization
   entity: NANO Security company founded 2009 in Russia after team work dating to 2003.
   reviewed_utc: '2026-12-10T16:25:43Z'
-
 Morphisec:
   year: 2014
   country: Israel
@@ -4109,7 +4085,6 @@ Morphisec:
   fact_scope: organization
   entity: Morphisec Information Security 2014 Ltd., incorporated in Israel; current global headquarters is in New York
   reviewed_utc: '2026-12-10T16:26:42Z'
-
 Kakao Corp.:
   year: 2006
   country: South Korea
@@ -4120,7 +4095,6 @@ Kakao Corp.:
   fact_scope: organization
   entity: IWILAB, Kakao Corp. predecessor; KakaoTalk launched in 2010
   reviewed_utc: '2026-12-15T20:04:31Z'
-
 LINE Corporation:
   year: 2000
   country: Japan
@@ -4129,7 +4103,6 @@ LINE Corporation:
   fact_scope: organization
   entity: Hangame Japan Corporation, predecessor of LINE Corporation; LINE brand launched in 2011
   reviewed_utc: '2026-12-15T20:04:31Z'
-
 Beyond Dimension:
   year: null
   country: China
@@ -4138,3 +4111,10 @@ Beyond Dimension:
   fact_scope: organization
   entity: 长沙次元超越科技有限公司 (Beyond Dimension project maintainer)
   reviewed_utc: '2026-12-15T20:06:00Z'
+Takuto Nakamura:
+  year: 2026
+  country: Not established
+  source: https://apps.apple.com/us/app/runcat-neo/id6757801838
+  source_party: third-party
+  fact_scope: project
+  entity: RunCat Neo release history, not the individual publisher's founding date

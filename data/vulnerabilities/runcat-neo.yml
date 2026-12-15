@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=RunCat%20Neo
+  scope_note: No exact RunCat Neo Mac application CPE was verified; original RunCat and other similarly named products are excluded.
+checked_utc: '2026-12-15T20:42:17Z'
+window_start_utc: '2026-06-15'
+cves: []

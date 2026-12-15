@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  historical_only: true
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Amazon+Kindle+Reading+App&resultsPerPage=20
+  scope_note: The current Microsoft Store package AMZNKindle.AmazonKindleReadingApp_m1sc522ngdk36 has no exact reviewed CPE. NVD Kindle for PC hits are versioned legacy application identities and are excluded from this Store package.
+cves: []
+checked_utc: '2026-12-15T20:44:47Z'
+window_start_utc: '2026-06-15'

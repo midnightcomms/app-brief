@@ -1,0 +1,24 @@
+title: 'Amazon Kindle: Reading App Application Path Presence'
+id: a5f7f6fd-d0b6-5734-ad09-7d7fcdae9af9
+description: 'Finds Amazon Kindle: Reading App process images in documented installation
+  paths.'
+status: experimental
+author: AppBrief
+date: '2026-12-15'
+references:
+- https://www.reddit.com/r/Calibre/comments/1xkdqfi/latest_dedrm_plugin_seems_to_be_failing_with/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Kindle.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\AMZNKindle.AmazonKindleReadingApp_
+  condition: selection_name and selection_path

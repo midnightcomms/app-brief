@@ -1,0 +1,7 @@
+// Application: RunCat Neo
+// Category: system-monitoring
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("RunCatNeo") and (FolderPath startswith "/Applications/RunCat Neo.app/Contents/MacOS/RunCatNeo")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1
