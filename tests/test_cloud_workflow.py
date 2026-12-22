@@ -30,6 +30,9 @@ class CloudWorkflowTests(unittest.TestCase):
         jobs = self.workflow["jobs"]
         self.assertEqual(self.workflow["permissions"], {"contents": "read"})
         self.assertEqual(jobs["publish"]["permissions"], {"contents": "write"})
+        for name in ("refresh", "publish"):
+            self.assertEqual(jobs[name]["env"]["APPBRIEF_SCHEMA_PATH"],
+                             "${{ runner.temp }}/appbrief-defender-schema.json")
         self.assertEqual(jobs["deploy"]["permissions"],
                          {"contents": "read", "pages": "write", "id-token": "write"})
         self.assertEqual(jobs["deploy"]["needs"], ["refresh", "publish"])
@@ -45,6 +48,7 @@ class CloudWorkflowTests(unittest.TestCase):
                         "scripts/lint.py --ranking-only", "scripts/catalog.py build --ranking-only",
                         "KqlLint/KqlLint.csproj", "sigma check --fail-on-error --fail-on-issues"):
             self.assertIn(command, refresh)
+        self.assertIn('scripts/schema_check.py --output "$APPBRIEF_SCHEMA_PATH"', refresh)
         publish = "\n".join(step.get("run", "") for step in jobs["publish"]["steps"])
         self.assertIn("scripts/ranking_only_gate.py", publish)
         self.assertIn("git add -A -- data/rankings ranked-apps ranked-asia", publish)

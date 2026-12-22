@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import uuid
@@ -175,7 +176,8 @@ def lint(schema_path: Path, allow_fixture: bool = False, *, ranking_only: bool =
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    cli.add_argument("--schema", type=Path, default=ROOT / "schema" / "current.json")
+    cli.add_argument("--schema", type=Path, default=Path(os.environ.get(
+        "APPBRIEF_SCHEMA_PATH", ROOT / "schema" / "current.json")))
     cli.add_argument("--allow-fixture", action="store_true", help="Local tests only; never use for publishing")
     cli.add_argument("--ranking-only", action="store_true",
                      help="Allow dated CVE reviews only for Git changes limited to ranking files")
