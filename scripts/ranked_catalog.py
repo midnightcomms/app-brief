@@ -7,7 +7,7 @@ import hashlib
 import re
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 import yaml
 
@@ -129,6 +129,47 @@ def mac_chart_url(country: str) -> str:
     return f"https://itunes.apple.com/{country}/rss/topfreemacapps/limit=100/json"
 
 
+def _store_url_identifies(kind: str, product_id: str, value: object) -> bool:
+    """Match a Store listing by its pinned host, path type, and immutable ID.
+
+    Locale and marketing slug can change between chart snapshots. Neither is
+    sufficient to establish product identity; the Store ID is.
+    """
+    if not isinstance(value, str) or "?" in value or "#" in value:
+        return False
+    try:
+        listing = urlsplit(value)
+    except ValueError:
+        return False
+    host = {"windows": "www.microsoft.com", "macos": "apps.apple.com",
+            "linux": "flathub.org"}.get(kind)
+    if not host or listing.scheme != "https" or listing.netloc.lower() != host:
+        return False
+    if kind == "linux":
+        return (bool(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{3,160}", product_id))
+                and listing.path == f"/apps/{product_id}")
+    if kind == "windows":
+        if not STORE_ID.fullmatch(product_id):
+            return False
+        match = re.fullmatch(r"/([a-z]{2}-[a-z]{2})/p/([^/]+)/([a-z0-9]{12})",
+                             listing.path, re.IGNORECASE)
+        if not match or match[3].upper() != product_id:
+            return False
+    else:
+        if not product_id.isdigit():
+            return False
+        match = re.fullmatch(r"/([a-z]{2})/app/([^/]+)/id([0-9]+)", listing.path,
+                             re.IGNORECASE)
+        if not match or match[3] != product_id:
+            return False
+    marketing_slug = match[2]
+    if re.search(r"%(?![0-9a-fA-F]{2})", marketing_slug):
+        return False
+    decoded = unquote(marketing_slug)
+    return bool(decoded and decoded not in {".", ".."} and
+                all(ord(char) >= 32 and char not in "/\\" for char in decoded))
+
+
 def research_links(records: list[dict]) -> dict[tuple[str, str], dict]:
     """Allow a chart card to cite a brief only when its own OS has endpoint evidence."""
     payload = yaml.safe_load(RESEARCH_LINKS.read_text(encoding="utf-8"))
@@ -140,20 +181,36 @@ def research_links(records: list[dict]) -> dict[tuple[str, str], dict]:
         raise ValueError("chart research: invalid review timestamp") from exc
     if checked.tzinfo is None or checked > datetime.now(timezone.utc):
         raise ValueError("chart research: future or naive review timestamp")
-    identity_keys = {"windows": "store_id", "macos": "app_store_id", "linux": "app_id"}
-    by_id = {(item["source_type"], str(item[identity_keys[item["source_type"]]])): item
+    by_id = {(item["source_type"], str(item[IDENTITY_KEYS[item["source_type"]]])): item
              for item in records}
     result = {}
+    seen = set()
     for link in payload["links"]:
-        if not isinstance(link, dict) or link.get("source_type") not in identity_keys:
+        if not isinstance(link, dict) or link.get("source_type") not in IDENTITY_KEYS:
             raise ValueError("chart research: invalid source type")
         key = (link["source_type"], str(link.get("source_id", "")))
-        record = by_id.get(key)
-        if key in result or record is None or link.get("identity_source") != record["store_url"]:
+        if key in seen or not _store_url_identifies(*key, link.get("identity_source")):
             raise ValueError("chart research: unknown, duplicate, or mismatched product identity")
+        seen.add(key)
         slug_value = link.get("brief_slug")
         if not isinstance(slug_value, str) or not re.fullmatch(r"[a-z][a-z0-9-]*", slug_value):
             raise ValueError("chart research: invalid brief slug")
+        if not isinstance(link.get("scope_note"), str) or not link["scope_note"].strip():
+            raise ValueError("chart research: source scope note is required")
+        review_time = link.get("reviewed_utc", payload["reviewed_utc"])
+        try:
+            review_date = datetime.fromisoformat(review_time.replace("Z", "+00:00"))
+        except (AttributeError, ValueError) as exc:
+            raise ValueError("chart research: invalid per-link review timestamp") from exc
+        if review_date.tzinfo is None or review_date > datetime.now(timezone.utc):
+            raise ValueError("chart research: future or naive per-link review timestamp")
+        record = by_id.get(key)
+        if record is None:
+            # Reviewed research may outlive a product's place in the top 1,000.
+            # It cannot promote any current card until this exact ID reappears.
+            continue
+        if not _store_url_identifies(*key, record.get("store_url")):
+            raise ValueError("chart research: current Store URL does not identify pinned product")
         paths = list((ROOT / "apps").rglob(f"{slug_value}.md"))
         if len(paths) != 1:
             raise ValueError("chart research: reviewed brief must exist exactly once")
@@ -166,12 +223,17 @@ def research_links(records: list[dict]) -> dict[tuple[str, str], dict]:
                      else meta.get("platform_indicators", {}).get(os_name, {}).get("paths", []))
         same_title = meta.get("title", "").casefold() == record["name"].casefold()
         party_hosts = {urlsplit(meta.get("website", "")).hostname, *meta.get("first_party_domains", [])}
+        matching_name_aliases = [item for item in meta.get("chart_aliases", [])
+                                 if isinstance(item, dict) and item.get("source_type") == key[0]
+                                 and item.get("name") == record["name"]]
         alias = any(
             isinstance(item, dict)
-            and item.get("source_type") == key[0]
             and str(item.get("source_id")) == key[1]
-            and item.get("name") == record["name"]
-            and item.get("identity_source") == record["store_url"]
+            and _store_url_identifies(*key, item.get("identity_source"))
+            and (item["identity_source"] == record["store_url"] or
+                 (item["identity_source"] == link["identity_source"] and
+                  slug(item["name"]) == slug(unquote(
+                      urlsplit(link["identity_source"]).path.split("/")[-2]))))
             and isinstance(item.get("corroboration_source"), str)
             and urlsplit(item["corroboration_source"]).scheme == "https"
             and (key[1].lower() in item["corroboration_source"].lower()
@@ -180,8 +242,14 @@ def research_links(records: list[dict]) -> dict[tuple[str, str], dict]:
                         for host in party_hosts))
             and isinstance(item.get("scope_note"), str)
             and item["scope_note"].strip()
-            for item in meta.get("chart_aliases", [])
+            for item in matching_name_aliases
         )
+        if not same_title and not alias:
+            if matching_name_aliases:
+                raise ValueError(f"chart research: {key} / {slug_value}: brief lacks product and OS-specific endpoint evidence")
+            # A localized or changed chart title needs a newly reviewed alias.
+            # The card remains visible, but cannot claim completed research.
+            continue
         guarded_markers = {x["command_line_marker"] for x in indicator_list
                            if isinstance(x, dict) and x.get("detect", True)
                            and x.get("require_marker") and x.get("command_line_marker")}
@@ -196,22 +264,12 @@ def research_links(records: list[dict]) -> dict[tuple[str, str], dict]:
                                   and str(x["value"]).startswith("/Applications/")
                                   and ".app/Contents/" in str(x["value"])))
                             for x in path_list)
-        if ((not same_title and not alias)
-                or meta.get("slug") != slug_value or meta.get("presence_mode", "endpoint") != "endpoint"
+        if (meta.get("slug") != slug_value or meta.get("presence_mode", "endpoint") != "endpoint"
                 or not any(x.get("name") == os_name for x in meta.get("supported_os", []))
                 or not any(isinstance(x, dict) and x.get("detect", True) and
                            str(x.get("source", "")).startswith("https://") for x in indicator_list)
                 or (key[0] != "windows" and not path_evidence)):
             raise ValueError(f"chart research: {key} / {slug_value}: brief lacks product and OS-specific endpoint evidence")
-        if not isinstance(link.get("scope_note"), str) or not link["scope_note"].strip():
-            raise ValueError("chart research: source scope note is required")
-        review_time = link.get("reviewed_utc", payload["reviewed_utc"])
-        try:
-            review_date = datetime.fromisoformat(review_time.replace("Z", "+00:00"))
-        except (AttributeError, ValueError) as exc:
-            raise ValueError("chart research: invalid per-link review timestamp") from exc
-        if review_date.tzinfo is None or review_date > datetime.now(timezone.utc):
-            raise ValueError("chart research: future or naive per-link review timestamp")
         result[key] = {**link, "reviewed_utc": review_time}
     return result
 
@@ -231,7 +289,7 @@ def markdown(record: dict, as_of: str, links: dict | None = None) -> str:
                 "source_type": kind, "supported_os": record["supported_os"],
                 "platform_evidence": record["platform_evidence"],
                 "platform_evidence_url": record["platform_evidence_url"],
-                "updated_utc": link["reviewed_utc"] if link else as_of,
+                "updated_utc": max(as_of, link["reviewed_utc"]) if link else as_of,
                 "status": "completed" if link else "in-progress"}
     if link:
         metadata["research_brief"] = link["brief_slug"]

@@ -60,10 +60,35 @@ class ChartGroupTests(unittest.TestCase):
     def test_wrong_store_url_or_id_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "mismatched product identity"):
             self.load_mutated(lambda data: data["groups"][0]["members"][0]
-                              .update(identity_source="https://www.microsoft.com/en-us/p/other/9mwf2dws5z9n"))
+                              .update(identity_source="https://www.microsoft.com/en-us/p/other/9mwf2dws5z9x"))
         with self.assertRaisesRegex(ValueError, "mismatched product identity"):
             self.load_mutated(lambda data: data["groups"][0]["members"][0]
                               .update(source_id="9MWF2DWS5Z9X"))
+
+    def test_locale_change_keeps_same_store_group(self):
+        records = copy.deepcopy(self.records)
+        mac = next(record for record in records if record.get("app_store_id") == "585829637")
+        mac["store_url"] = "https://apps.apple.com/de/app/todoist-aufgaben/id585829637"
+        groups, by_member = chart_groups.load_groups(records, {})
+        self.assertEqual(len(groups), 6)
+        self.assertEqual(by_member[("macos", "585829637")]["slug"], "todoist")
+
+    def test_dropped_storefront_leaves_group_dormant(self):
+        records = [record for record in self.records
+                   if record.get("app_store_id") != "414781829"]
+        groups, by_member = chart_groups.load_groups(records, {})
+        self.assertEqual(len(groups), 5)
+        self.assertNotIn(("windows", "9N040SRQ0S8C"), by_member)
+        self.assertNotIn(("macos", "414781829"), by_member)
+        payload = copy.deepcopy(self.payload)
+        payload["groups"][1]["members"][1]["identity_source"] = \
+            "https://apps.apple.com/us/app/impostor/id414781828"
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "groups.yml"
+            source.write_text(yaml.safe_dump(payload), encoding="utf-8")
+            with patch.object(chart_groups, "GROUPS", source):
+                with self.assertRaisesRegex(ValueError, "mismatched product identity"):
+                    chart_groups.load_groups(records, {})
 
     def test_duplicate_membership_is_rejected(self):
         def duplicate(data):

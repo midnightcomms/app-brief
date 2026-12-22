@@ -14,6 +14,8 @@ from urllib.parse import unquote, urlsplit
 
 import yaml
 
+from ranked_catalog import _store_url_identifies
+
 
 ROOT = Path(__file__).resolve().parents[1]
 LINKS = ROOT / "data" / "chart_brief_identity.yml"
@@ -147,6 +149,7 @@ def load_links(records: list[dict], reviewed_links: dict[tuple[str, str], dict],
         by_id[key] = record
 
     result: dict[tuple[str, str], dict] = {}
+    seen_keys: set[tuple[str, str]] = set()
     seen_ids: set[str] = set()
     for item in payload["links"]:
         if not isinstance(item, dict) or set(item) != LINK_FIELDS:
@@ -156,12 +159,14 @@ def load_links(records: list[dict], reviewed_links: dict[tuple[str, str], dict],
             raise ValueError("chart brief identity: invalid link source identity")
         key = kind, source_id
         record = by_id.get(key)
-        if (record is None or item["identity_source"] != record["store_url"]
-                or not _https_url(item["identity_source"])):
+        if (not _https_url(item["identity_source"])
+                or not _store_url_identifies(kind, source_id, item["identity_source"])
+                or (record is not None and not _store_url_identifies(
+                    kind, source_id, record["store_url"]))):
             raise ValueError("chart brief identity: unknown or mismatched store URL")
-        if key in result or source_id in seen_ids:
+        if key in seen_keys or source_id in seen_ids:
             raise ValueError("chart brief identity: duplicate link identity")
-        if key in reviewed_links or key in chart_group_by_member:
+        if record is not None and (key in reviewed_links or key in chart_group_by_member):
             raise ValueError("chart brief identity: link overlaps completed research or product group")
         if item["status"] != "in-progress":
             raise ValueError("chart brief identity: identity-only chart must remain in-progress")
@@ -178,6 +183,8 @@ def load_links(records: list[dict], reviewed_links: dict[tuple[str, str], dict],
             raise ValueError("chart brief identity: first-party source does not match brief vendor")
         if party == "third-party" and not _third_party_package_source(corroboration, kind, source_id):
             raise ValueError("chart brief identity: third-party source must identify exact package")
-        result[key] = {**item, "reviewed_utc": reviewed_utc}
+        seen_keys.add(key)
         seen_ids.add(source_id)
+        if record is not None:
+            result[key] = {**item, "reviewed_utc": reviewed_utc}
     return result

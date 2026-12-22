@@ -28,6 +28,7 @@ from lolrmm_sources import load as load_lolrmm_sources
 from ranked_catalog import (COUNTRIES as RANK_COUNTRIES, load as load_ranked,
                             path_for as ranked_path, research_key, research_links)
 from asia_catalog import ASIA_COUNTRIES, load as load_asia, path_for as asia_path
+from ranking_only_gate import assert_ranking_only_changes
 
 ROOT = Path(__file__).resolve().parents[1]
 APPS = ROOT / "apps"
@@ -102,7 +103,7 @@ def validate_windows_path_guard(path: Path, meta: dict) -> None:
             raise ValueError(f"{path}: {binary} has no matching Windows path guard")
 
 
-def validate_profile(path: Path, meta: dict) -> None:
+def validate_profile(path: Path, meta: dict, *, allow_stale_cve: bool = False) -> None:
     for key in ("title", "slug", "category", "summary", "vendor", "website", "updated", "updated_utc"):
         if not isinstance(meta.get(key), str) or not meta[key].strip():
             raise ValueError(f"{path}: {key} is required")
@@ -156,7 +157,8 @@ def validate_profile(path: Path, meta: dict) -> None:
         raise ValueError(f"{path}: invalid CVE snapshot date") from exc
     if checked_at.tzinfo is None or checked_at > datetime.now(timezone.utc):
         raise ValueError(f"{path}: invalid future CVE snapshot")
-    if (datetime.now(timezone.utc) - checked_at).days > vulnerability_review_max_age_days(cpe, snapshot):
+    if (not allow_stale_cve and
+            (datetime.now(timezone.utc) - checked_at).days > vulnerability_review_max_age_days(cpe, snapshot)):
         raise ValueError(f"{path}: CVE snapshot is stale; refresh NVD before publication")
     if window_start != six_month_cutoff(checked_at.date()):
         raise ValueError(f"{path}: CVE snapshot window must cover six calendar months")
@@ -403,7 +405,9 @@ def vulnerability_snapshot() -> dict:
     return vulnerability_data
 
 
-def profiles() -> list[tuple[dict, str]]:
+def profiles(*, allow_stale_cve: bool = False) -> list[tuple[dict, str]]:
+    if allow_stale_cve:
+        assert_ranking_only_changes(ROOT)
     found = []
     seen_slugs: set[str] = set()
     vulnerability_data = vulnerability_snapshot()
@@ -423,7 +427,7 @@ def profiles() -> list[tuple[dict, str]]:
         for key in ("count_status", "count_note"):
             if key in product_vulns:
                 meta["cve_snapshot"][key] = product_vulns[key]
-        validate_profile(path, meta)
+        validate_profile(path, meta, allow_stale_cve=allow_stale_cve)
         if meta["slug"] in seen_slugs:
             raise ValueError(f"{path}: duplicate slug {meta['slug']}")
         seen_slugs.add(meta["slug"])
@@ -1561,9 +1565,12 @@ def pending_chart_panel(records: list[dict], links: dict) -> str:
             '</table></div></section>')
 
 
-def build() -> None:
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "lint.py")], check=True)
-    found = profiles()
+def build(*, ranking_only: bool = False) -> None:
+    if ranking_only:
+        assert_ranking_only_changes(ROOT)
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "lint.py"),
+                    *(["--ranking-only"] if ranking_only else [])], check=True)
+    found = profiles(allow_stale_cve=ranking_only)
     lolrmm_source, lolrmm_candidates, lolrmm_matches = load_lolrmm_sources({meta["slug"] for meta, _ in found})
     publishers = publisher_facts()
     brief_groups, brief_group_by_slug = load_brief_groups(found)
@@ -2205,5 +2212,9 @@ def build() -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("action", choices=("generate", "build"))
+    parser.add_argument("--ranking-only", action="store_true",
+                        help="Build with dated CVE reviews only when Git changes are ranking files")
     args = parser.parse_args()
-    (generate if args.action == "generate" else build)()
+    if args.ranking_only and args.action != "build":
+        parser.error("--ranking-only is only valid with build")
+    (generate() if args.action == "generate" else build(ranking_only=args.ranking_only))

@@ -25,6 +25,29 @@ ASIA_LOCALES = {"jp": "ja-jp", "kr": "ko-kr", "in": "en-in",
 IDENTITY_KEYS = {"windows": "store_id", "macos": "app_store_id"}
 
 
+def _same_store_product(kind: str, product_id: str, *urls: str) -> bool:
+    """Compare stable Store IDs; chart links can switch locale or title slug."""
+    if kind not in IDENTITY_KEYS or not product_id:
+        return False
+    for url in urls:
+        if not isinstance(url, str):
+            return False
+        listing = urlsplit(url)
+        if listing.scheme != "https" or listing.query or listing.fragment:
+            return False
+        parts = listing.path.strip("/").split("/")
+        if kind == "windows":
+            if (listing.netloc != "www.microsoft.com" or not STORE_ID.fullmatch(product_id)
+                    or len(parts) < 4 or parts[1] != "p"
+                    or parts[-1].upper() != product_id):
+                return False
+        elif (listing.netloc != "apps.apple.com" or not product_id.isdigit()
+              or len(parts) < 4 or parts[1] != "app"
+              or parts[-1] != f"id{product_id}"):
+            return False
+    return True
+
+
 def _utc(value: str, label: str) -> datetime:
     if not isinstance(value, str):
         raise ValueError(f"Asia rankings: missing {label}")
@@ -60,10 +83,11 @@ def path_for(record: dict) -> Path:
 
 
 def _brief_link(record: dict, link: dict) -> dict:
-    """Require an exact store identity and a reviewed process for its OS."""
+    """Require the same Store product ID and a reviewed process for its OS."""
     if (link.get("source_type") != record["source_type"]
             or str(link.get("source_id")) != record["source_id"]
-            or link.get("identity_source") != record["store_url"]):
+            or not _same_store_product(record["source_type"], record["source_id"],
+                                       link.get("identity_source"), record["store_url"])):
         raise ValueError("Asia chart research: identity source differs from cohort")
     slug = link.get("brief_slug")
     if not isinstance(slug, str) or not re.fullmatch(r"[a-z][a-z0-9-]*", slug):
@@ -87,7 +111,8 @@ def _brief_link(record: dict, link: dict) -> dict:
         and item.get("source_type") == kind
         and str(item.get("source_id")) == record["source_id"]
         and item.get("name") == record["name"]
-        and item.get("identity_source") == record["store_url"]
+        and _same_store_product(kind, record["source_id"],
+                                item.get("identity_source"), record["store_url"])
         and isinstance(item.get("scope_note"), str) and item["scope_note"].strip()
         and isinstance(item.get("corroboration_source"), str)
         and urlsplit(item["corroboration_source"]).scheme == "https"
@@ -128,12 +153,23 @@ def research_links_for(records: list[dict]) -> dict[tuple[str, str], dict]:
     base_records = json.loads(BASE_SOURCE.read_text(encoding="utf-8"))["applications"]
     inherited = research_links(base_records)
     result = {key: link for key, link in inherited.items() if key in by_id}
+    for key, link in result.items():
+        record = by_id[key]
+        if not _same_store_product(key[0], key[1], link.get("identity_source"), record["store_url"]):
+            raise ValueError("Asia chart research: inherited product ID differs from cohort")
+    seen = set(result)
     for link in payload["links"]:
         if not isinstance(link, dict) or link.get("source_type") not in IDENTITY_KEYS:
             raise ValueError("Asia chart research: invalid source type")
         key = link["source_type"], str(link.get("source_id", ""))
-        if key not in by_id or key in result:
-            raise ValueError("Asia chart research: unknown or duplicate source identity")
+        if key in seen or not _same_store_product(key[0], key[1], link.get("identity_source")):
+            raise ValueError("Asia chart research: invalid or duplicate source identity")
+        seen.add(key)
+        if key not in by_id:
+            # A reviewed product can leave the top 50. Keep its source review
+            # dormant; _brief_link runs again if that exact Store ID returns.
+            _utc(link.get("reviewed_utc", payload["reviewed_utc"]), "link review time")
+            continue
         result[key] = _brief_link(by_id[key], {**link,
                          "reviewed_utc": link.get("reviewed_utc", payload["reviewed_utc"])})
     return result

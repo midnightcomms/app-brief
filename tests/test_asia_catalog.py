@@ -11,6 +11,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -41,6 +43,44 @@ class AsiaCatalogTests(unittest.TestCase):
         self.assertEqual(len({(record["source_type"], record["source_id"])
                               for record in records}), 50)
         self.assertGreater(len(links), 0)
+
+    def test_reviewed_link_survives_store_locale_change(self) -> None:
+        records = copy.deepcopy(self.snapshot["applications"])
+        record = next(item for item in records if item["source_id"] == "869223134")
+        record["store_url"] = record["store_url"].replace("/kr/", "/jp/")
+        links = asia_catalog.research_links_for(records)
+        self.assertEqual(links[("macos", "869223134")]["brief_slug"], "kakaotalk")
+
+    def test_reviewed_link_rejects_another_store_id(self) -> None:
+        record = next(item for item in self.snapshot["applications"]
+                      if item["source_id"] == "869223134")
+        link = next(item for item in yaml.safe_load(
+            asia_catalog.RESEARCH_LINKS.read_text(encoding="utf-8"))["links"]
+            if str(item["source_id"]) == "869223134")
+        changed = {**record, "store_url": record["store_url"].replace("id869223134", "id869223135")}
+        with self.assertRaisesRegex(ValueError, "identity source differs"):
+            asia_catalog._brief_link(changed, link)
+
+    def test_reviewed_alias_accepts_same_id_with_different_store_locale(self) -> None:
+        record = next(item for item in self.snapshot["applications"]
+                      if item["source_id"] == "9PF4KZ2VN4W9")
+        link = next(item for item in yaml.safe_load(
+            (ROOT / "data" / "chart_research.yml").read_text(encoding="utf-8"))["links"]
+            if str(item["source_id"]) == "9PF4KZ2VN4W9")
+        self.assertEqual(asia_catalog._brief_link(record, link)["brief_slug"], "translucenttb")
+
+    def test_reviewed_product_leaving_top_fifty_becomes_dormant(self) -> None:
+        records = [item for item in self.snapshot["applications"]
+                   if item["source_id"] != "869223134"]
+        links = asia_catalog.research_links_for(records)
+        self.assertNotIn(("macos", "869223134"), links)
+
+    def test_inherited_link_rejects_different_store_product(self) -> None:
+        records = copy.deepcopy(self.snapshot["applications"])
+        record = next(item for item in records if item["source_id"] == "9PB2MZ1ZMB1S")
+        record["store_url"] = record["store_url"].replace("9pb2mz1zmb1s", "9pb2mz1zmb1t")
+        with self.assertRaisesRegex(ValueError, "inherited product ID differs"):
+            asia_catalog.research_links_for(records)
 
     def test_duplicate_exact_store_identity_fails(self) -> None:
         snapshot = copy.deepcopy(self.snapshot)

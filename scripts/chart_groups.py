@@ -14,6 +14,8 @@ from urllib.parse import unquote, urlsplit
 
 import yaml
 
+from ranked_catalog import _store_url_identifies
+
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = ROOT / "data" / "chart_product_groups.yml"
@@ -128,6 +130,7 @@ def load_groups(records: list[dict], linked_chart_research: dict[tuple[str, str]
 
     result: list[dict] = []
     by_member: dict[tuple[str, str], dict] = {}
+    declared_keys: set[tuple[str, str]] = set()
     slugs: set[str] = set()
     for item in payload["groups"]:
         if not isinstance(item, dict):
@@ -160,14 +163,16 @@ def load_groups(records: list[dict], linked_chart_research: dict[tuple[str, str]
                 raise ValueError("chart groups: missing member source ID")
             key = kind, source_id
             record = by_id.get(key)
-            if (record is None or member.get("identity_source") != record.get("store_url")
-                    or not _https_url(member.get("identity_source"))):
+            if (not _https_url(member.get("identity_source"))
+                    or not _store_url_identifies(kind, source_id, member.get("identity_source"))
+                    or (record is not None and not _store_url_identifies(
+                        kind, source_id, record.get("store_url")))):
                 raise ValueError("chart groups: unknown or mismatched product identity")
             if kind in seen_os:
                 raise ValueError("chart groups: multiple members for one OS")
-            if key in by_member:
+            if key in declared_keys:
                 raise ValueError("chart groups: duplicate membership")
-            if key in linked_chart_research:
+            if record is not None and key in linked_chart_research:
                 raise ValueError("chart groups: completed chart already links to a brief")
             if (not _https_url(member.get("corroboration_source"))
                     or member.get("corroboration_party") not in {"first-party", "third-party"}
@@ -177,11 +182,17 @@ def load_groups(records: list[dict], linked_chart_research: dict[tuple[str, str]
                     and not _first_party_url(member["corroboration_source"], group_slug)):
                 raise ValueError("chart groups: first-party corroboration outside reviewed product hosts")
             seen_os.add(kind)
-            keys.append(key)
-            members.append(record)
-            member_evidence[key] = {"corroboration_source": member["corroboration_source"],
-                                    "corroboration_party": member["corroboration_party"],
-                                    "scope_note": member["scope_note"]}
+            declared_keys.add(key)
+            if record is not None:
+                keys.append(key)
+                members.append(record)
+                member_evidence[key] = {"corroboration_source": member["corroboration_source"],
+                                        "corroboration_party": member["corroboration_party"],
+                                        "scope_note": member["scope_note"]}
+        if len(members) < 2:
+            # Preserve reviewed group evidence while one storefront drops out
+            # of the rolling top 1,000. Remaining cards stay independent.
+            continue
         group = {key: item[key] for key in
                  ("slug", "title", "category", "publisher", "identity_evidence", "scope_note")}
         group["members"] = members

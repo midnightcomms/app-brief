@@ -58,6 +58,31 @@ class ChartBriefIdentityTests(unittest.TestCase):
             self.load_mutated(lambda data: data["links"][0]
                               .update(source_id="9MV4LSCDRFLX"))
 
+    def test_locale_change_keeps_identity_only_link(self):
+        records = copy.deepcopy(self.records)
+        record = next(item for item in records if item.get("store_id") == "9PF9RTKMMQ69")
+        record["store_url"] = "https://www.microsoft.com/nl-be/p/snapchat/9pf9rtkmmq69"
+        links = chart_brief_identity.load_links(records, {}, {})
+        self.assertIn(("windows", "9PF9RTKMMQ69"), links)
+        self.assertEqual(links[("windows", "9PF9RTKMMQ69")]["status"], "in-progress")
+
+    def test_dropped_link_is_dormant_but_pinned_identity_is_checked(self):
+        records = [record for record in self.records
+                   if record.get("store_id") != "9P9FXCGV0C9G"]
+        links = chart_brief_identity.load_links(records, {}, {})
+        self.assertNotIn(("windows", "9P9FXCGV0C9G"), links)
+        self.assertEqual(len(links), len(self.payload["links"]) - 1)
+        payload = copy.deepcopy(self.payload)
+        next(item for item in payload["links"]
+             if item["source_id"] == "9P9FXCGV0C9G")["identity_source"] = \
+            "https://www.microsoft.com/en-us/p/other/9p9fxcgv0c9x"
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "identity.yml"
+            source.write_text(yaml.safe_dump(payload), encoding="utf-8")
+            with patch.object(chart_brief_identity, "LINKS", source):
+                with self.assertRaisesRegex(ValueError, "mismatched store URL"):
+                    chart_brief_identity.load_links(records, {}, {})
+
     def test_overlaps_with_completed_research_or_group_are_rejected(self):
         key = ("windows", "9P9XG917PWCJ")
         with self.assertRaisesRegex(ValueError, "overlaps completed research"):

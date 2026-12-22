@@ -18,6 +18,7 @@ from asia_catalog import load as load_asia
 from ranked_catalog import load as load_ranked
 from lolrmm_sources import load as load_lolrmm_sources
 from schema_check import REQUIRED
+from ranking_only_gate import assert_ranking_only_changes
 
 KQL_WORDS = {"where", "ago", "in", "and", "or", "join", "kind", "leftouter", "inner", "on",
              "project", "extend", "startswith", "endswith", "contains", "iff",
@@ -86,8 +87,13 @@ def kql_field_errors(name: str, content: str, schema: dict) -> list[str]:
     return [f"{name}: fields or operators absent from Microsoft schema: {', '.join(sorted(unknown))}"] if unknown else []
 
 
-def lint(schema_path: Path, allow_fixture: bool = False) -> list[str]:
+def lint(schema_path: Path, allow_fixture: bool = False, *, ranking_only: bool = False) -> list[str]:
     errors: list[str] = []
+    if ranking_only:
+        try:
+            assert_ranking_only_changes(ROOT)
+        except ValueError as exc:
+            return [f"ranking-only: {exc}"]
     try:
         load_ranked()
         ranking_snapshots()
@@ -124,7 +130,7 @@ def lint(schema_path: Path, allow_fixture: bool = False) -> list[str]:
             errors.append(str(exc))
 
     try:
-        found = profiles()
+        found = profiles(allow_stale_cve=ranking_only)
         if not found:
             errors.append("apps: no profiles")
         load_lolrmm_sources({meta["slug"] for meta, _ in found})
@@ -171,8 +177,10 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--schema", type=Path, default=ROOT / "schema" / "current.json")
     cli.add_argument("--allow-fixture", action="store_true", help="Local tests only; never use for publishing")
+    cli.add_argument("--ranking-only", action="store_true",
+                     help="Allow dated CVE reviews only for Git changes limited to ranking files")
     args = cli.parse_args()
-    issues = lint(args.schema, args.allow_fixture)
+    issues = lint(args.schema, args.allow_fixture, ranking_only=args.ranking_only)
     for issue in issues:
         print(f"ERROR: {issue}", file=sys.stderr)
     if issues:
