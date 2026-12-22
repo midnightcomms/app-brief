@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/com.bitwarden.desktop
-updated_utc: '2026-12-06T19:30:42Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: completed
 research_brief: bitwarden-password-manager
 app_id: com.bitwarden.desktop
@@ -23,7 +23,7 @@ app_id: com.bitwarden.desktop
 - **Store product ID:** `com.bitwarden.desktop`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/com.bitwarden.desktop) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/com.bitwarden.desktop)
-- **Collection snapshot:** 2026-12-06T13:37:22Z UTC
+- **Collection snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Popularity signal
 

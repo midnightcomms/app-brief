@@ -8,7 +8,7 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9P5KTXV979W2?market=US&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 store_id: 9P5KTXV979W2
 ---
@@ -22,15 +22,15 @@ store_id: 9P5KTXV979W2
 - **Store product ID:** `9P5KTXV979W2`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9P5KTXV979W2?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/video-downloader-no1/9p5ktxv979w2)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 760 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=750)
-Germany | 824 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=800)
-France | 417 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=400)
+United States | 527 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=500)
+Germany | 626 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=600)
+France | 271 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=250)
 
 ## Status
 

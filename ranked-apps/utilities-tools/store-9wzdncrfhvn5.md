@@ -8,7 +8,7 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFHVN5?market=US&languages=en-US
-updated_utc: '2026-12-07T03:49:24Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: completed
 research_brief: windows-calculator
 store_id: 9WZDNCRFHVN5
@@ -23,16 +23,16 @@ store_id: 9WZDNCRFHVN5
 - **Store product ID:** `9WZDNCRFHVN5`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFHVN5?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/windows-calculator/9wzdncrfhvn5)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 131 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=100)
-United Kingdom | 116 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=100)
-Germany | 164 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=150)
-France | 202 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=200)
+United States | 105 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=100)
+United Kingdom | 101 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=100)
+Germany | 144 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=100)
+France | 181 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=150)
 
 ## Status
 

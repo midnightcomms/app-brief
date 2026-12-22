@@ -7,8 +7,8 @@ source_type: windows
 supported_os:
 - Windows
 platform_evidence: Windows.Desktop
-platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NLVZBZ2WZ28?market=GR&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
+platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NLVZBZ2WZ28?market=FR&languages=en-US
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 store_id: 9NLVZBZ2WZ28
 ---
@@ -17,26 +17,25 @@ store_id: 9NLVZBZ2WZ28
 
 ## Application identity
 
-- **Publisher or developer display name:** ILOVEPDF S.L. ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9NLVZBZ2WZ28?market=GR&languages=en-US); first-party store source)
+- **Publisher or developer display name:** ILOVEPDF S.L. ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9NLVZBZ2WZ28?market=FR&languages=en-US); first-party store source)
 - **Store category:** Productivity
 - **Store product ID:** `9NLVZBZ2WZ28`
-- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9NLVZBZ2WZ28?market=GR&languages=en-US) lists an application package targeting `Windows.Desktop`.
-- **Product listing:** [Microsoft Store](https://www.microsoft.com/el-gr/p/ilovepdf-pdf-reader-και-editor/9nlvzbz2wz28)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9NLVZBZ2WZ28?market=FR&languages=en-US) lists an application package targeting `Windows.Desktop`.
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/fr-fr/p/ilovepdf-lecteur-et-editeur-de-pdf/9nlvzbz2wz28)
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-Greece | 44 | [Microsoft Store PC chart](https://www.microsoft.com/el-gr/store/top-free/apps/pc)
-Italy | 40 | [Microsoft Store PC chart](https://www.microsoft.com/it-it/store/top-free/apps/pc)
-Malta | 41 | [Microsoft Store PC chart](https://www.microsoft.com/en-mt/store/top-free/apps/pc)
-Portugal | 44 | [Microsoft Store PC chart](https://www.microsoft.com/pt-pt/store/top-free/apps/pc)
-Spain | 33 | [Microsoft Store PC chart](https://www.microsoft.com/es-es/store/top-free/apps/pc)
-United States | 119 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=100)
-United Kingdom | 143 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=100)
-Germany | 313 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=300)
-France | 58 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=50)
+France | 47 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc)
+Greece | 34 | [Microsoft Store PC chart](https://www.microsoft.com/el-gr/store/top-free/apps/pc)
+Italy | 28 | [Microsoft Store PC chart](https://www.microsoft.com/it-it/store/top-free/apps/pc)
+Portugal | 32 | [Microsoft Store PC chart](https://www.microsoft.com/pt-pt/store/top-free/apps/pc)
+Spain | 30 | [Microsoft Store PC chart](https://www.microsoft.com/es-es/store/top-free/apps/pc)
+United States | 98 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=50)
+United Kingdom | 123 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=100)
+Germany | 274 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=250)
 
 ## Status
 

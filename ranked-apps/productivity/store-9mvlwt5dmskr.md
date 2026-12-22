@@ -8,7 +8,7 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9MVLWT5DMSKR?market=US&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 store_id: 9MVLWT5DMSKR
 ---
@@ -22,16 +22,16 @@ store_id: 9MVLWT5DMSKR
 - **Store product ID:** `9MVLWT5DMSKR`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9MVLWT5DMSKR?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/lenovo-pen-settings/9mvlwt5dmskr)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 475 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=450)
-United Kingdom | 340 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=300)
-Germany | 149 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=100)
-France | 589 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=550)
+United States | 411 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=400)
+United Kingdom | 264 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=250)
+Germany | 136 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=100)
+France | 373 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=350)
 
 ## Status
 

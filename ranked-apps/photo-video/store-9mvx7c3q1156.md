@@ -8,7 +8,7 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9MVX7C3Q1156?market=US&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 store_id: 9MVX7C3Q1156
 ---
@@ -22,16 +22,16 @@ store_id: 9MVX7C3Q1156
 - **Store product ID:** `9MVX7C3Q1156`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9MVX7C3Q1156?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/iptv-expert-player-m3u-epg/9mvx7c3q1156)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 795 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=750)
-United Kingdom | 645 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=600)
-Germany | 433 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=400)
-France | 204 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=200)
+United States | 769 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=750)
+United Kingdom | 614 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=600)
+Germany | 411 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=400)
+France | 139 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=100)
 
 ## Status
 

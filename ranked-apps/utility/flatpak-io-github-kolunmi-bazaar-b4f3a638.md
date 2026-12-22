@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/io.github.kolunmi.Bazaar
-updated_utc: '2026-12-06T19:18:02Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: completed
 research_brief: bazaar
 app_id: io.github.kolunmi.Bazaar
@@ -23,11 +23,11 @@ app_id: io.github.kolunmi.Bazaar
 - **Store product ID:** `io.github.kolunmi.Bazaar`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/io.github.kolunmi.Bazaar) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/io.github.kolunmi.Bazaar)
-- **Collection snapshot:** 2026-12-06T13:37:22Z UTC
+- **Collection snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Popularity signal
 
-Position 8 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 7 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

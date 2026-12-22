@@ -8,7 +8,7 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9PBL2KQXQ47K?market=US&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 store_id: 9PBL2KQXQ47K
 ---
@@ -22,15 +22,16 @@ store_id: 9PBL2KQXQ47K
 - **Store product ID:** `9PBL2KQXQ47K`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9PBL2KQXQ47K?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/coreldraw-microsoft-store-edition/9pbl2kqxq47k)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 220 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=200)
-United Kingdom | 345 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=300)
-Germany | 734 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=700)
+United States | 201 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=200)
+United Kingdom | 278 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=250)
+Germany | 419 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=400)
+France | 618 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=600)
 
 ## Status
 

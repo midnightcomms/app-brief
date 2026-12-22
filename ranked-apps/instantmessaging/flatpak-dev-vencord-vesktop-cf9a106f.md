@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/dev.vencord.Vesktop
-updated_utc: '2026-12-06T19:30:42Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: completed
 research_brief: vesktop
 app_id: dev.vencord.Vesktop
@@ -23,11 +23,11 @@ app_id: dev.vencord.Vesktop
 - **Store product ID:** `dev.vencord.Vesktop`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/dev.vencord.Vesktop) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/dev.vencord.Vesktop)
-- **Collection snapshot:** 2026-12-06T13:37:22Z UTC
+- **Collection snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Popularity signal
 
-Position 45 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 49 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

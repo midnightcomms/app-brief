@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/org.videolan.VLC
-updated_utc: '2026-12-06T14:14:29Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: completed
 research_brief: vlc
 app_id: org.videolan.VLC
@@ -23,7 +23,7 @@ app_id: org.videolan.VLC
 - **Store product ID:** `org.videolan.VLC`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/org.videolan.VLC) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/org.videolan.VLC)
-- **Collection snapshot:** 2026-12-06T13:37:22Z UTC
+- **Collection snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Popularity signal
 

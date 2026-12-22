@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/dev.zed.Zed
-updated_utc: '2026-12-10T14:09:04Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: completed
 research_brief: zed
 app_id: dev.zed.Zed
@@ -23,11 +23,11 @@ app_id: dev.zed.Zed
 - **Store product ID:** `dev.zed.Zed`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/dev.zed.Zed) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/dev.zed.Zed)
-- **Collection snapshot:** 2026-12-06T13:37:22Z UTC
+- **Collection snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Popularity signal
 
-Position 176 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 174 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

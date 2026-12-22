@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/io.mpv.Mpv
-updated_utc: '2026-12-10T14:01:49Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: completed
 research_brief: mpv
 app_id: io.mpv.Mpv
@@ -23,11 +23,11 @@ app_id: io.mpv.Mpv
 - **Store product ID:** `io.mpv.Mpv`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/io.mpv.Mpv) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/io.mpv.Mpv)
-- **Collection snapshot:** 2026-12-06T13:37:22Z UTC
+- **Collection snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Popularity signal
 
-Position 151 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 146 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

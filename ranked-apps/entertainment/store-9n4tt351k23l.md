@@ -1,5 +1,5 @@
 ---
-title: Twitch TV Streaming
+title: TW Streaming TV
 slug: store-9n4tt351k23l
 category: entertainment
 publisher: G Elena
@@ -8,12 +8,12 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9N4TT351K23L?market=US&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 store_id: 9N4TT351K23L
 ---
 
-# Twitch TV Streaming
+# TW Streaming TV
 
 ## Application identity
 
@@ -21,17 +21,17 @@ store_id: 9N4TT351K23L
 - **Store category:** Entertainment
 - **Store product ID:** `9N4TT351K23L`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9N4TT351K23L?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
-- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/twitch-tv-streaming/9n4tt351k23l)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/tw-streaming-tv/9n4tt351k23l)
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 296 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=250)
-United Kingdom | 215 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=200)
-Germany | 173 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=150)
-France | 159 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=150)
+United States | 225 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=200)
+United Kingdom | 203 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=200)
+Germany | 59 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=50)
+France | 141 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=100)
 
 ## Status
 

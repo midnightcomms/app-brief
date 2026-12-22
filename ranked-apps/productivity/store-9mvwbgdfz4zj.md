@@ -1,5 +1,5 @@
 ---
-title: DocX View & Edit
+title: Docs - AI word processing
 slug: store-9mvwbgdfz4zj
 category: productivity
 publisher: YTDApp
@@ -8,12 +8,12 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9MVWBGDFZ4ZJ?market=US&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 store_id: 9MVWBGDFZ4ZJ
 ---
 
-# DocX View & Edit
+# Docs - AI word processing
 
 ## Application identity
 
@@ -21,17 +21,17 @@ store_id: 9MVWBGDFZ4ZJ
 - **Store category:** Productivity
 - **Store product ID:** `9MVWBGDFZ4ZJ`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9MVWBGDFZ4ZJ?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
-- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/docx-view-edit/9mvwbgdfz4zj)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/docs-ai-word-processing/9mvwbgdfz4zj)
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 439 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=400)
-United Kingdom | 186 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=150)
-Germany | 318 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=300)
-France | 221 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=200)
+United States | 772 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=750)
+United Kingdom | 316 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=300)
+Germany | 773 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=750)
+France | 674 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=650)
 
 ## Status
 

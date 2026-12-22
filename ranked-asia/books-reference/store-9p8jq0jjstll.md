@@ -9,9 +9,9 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9P8JQ0JJSTLL?market=JP&languages=en-US
-updated_utc: '2026-12-15T20:44:47Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: completed
-asia_position: 40
+asia_position: 25
 research_brief: amazon-kindle-reading-app
 ---
 
@@ -19,19 +19,19 @@ research_brief: amazon-kindle-reading-app
 
 ## Application identity
 
-- **Asia cohort position:** 40 of 50. This is a selection order, not a regional market-share rank.
+- **Asia cohort position:** 25 of 50. This is a selection order, not a regional market-share rank.
 - **Publisher display name:** AMZN Kindle ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9P8JQ0JJSTLL?market=JP&languages=en-US); official store source for chart and package identity)
 - **Store category:** Books & reference
 - **Store product ID:** `9P8JQ0JJSTLL`
 - **Supported OS:** Windows ([product-specific platform evidence](https://displaycatalog.mp.microsoft.com/v7.0/products/9P8JQ0JJSTLL?market=JP&languages=en-US); Windows.Desktop).
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/ja-jp/p/amazon-kindle-reading-app/9p8jq0jjstll)
-- **Chart snapshot:** 2026-12-15T20:11:44Z UTC
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Asian market chart positions
 
 Market | Top Free desktop apps | Chart source
 --- | ---: | ---
-Japan | 11 | [Official Windows chart](https://www.microsoft.com/ja-jp/store/top-free/apps/pc)
+Japan | 7 | [Official Windows chart](https://www.microsoft.com/ja-jp/store/top-free/apps/pc)
 
 ## Status
 

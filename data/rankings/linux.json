@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-12-06T13:37:22Z",
+  "as_of_utc": "2026-12-22T19:28:10Z",
   "source": "Flathub popular desktop applications",
   "source_url": "https://flathub.org/api/v2/collection/popular",
   "scope": "global Flathub collection, not a country ranking",
@@ -44,30 +44,30 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.google.Chrome"
     },
     {
-      "app_id": "com.discordapp.Discord",
-      "name": "Discord",
-      "publisher": "Discord Inc.",
-      "category": "InstantMessaging",
-      "store_url": "https://flathub.org/apps/com.discordapp.Discord",
-      "popularity_position": 4,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.discordapp.Discord"
-    },
-    {
       "app_id": "com.brave.Browser",
       "name": "Brave",
       "publisher": "Brave Software",
       "category": "Network",
       "store_url": "https://flathub.org/apps/com.brave.Browser",
-      "popularity_position": 5,
+      "popularity_position": 4,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.brave.Browser"
+    },
+    {
+      "app_id": "com.discordapp.Discord",
+      "name": "Discord",
+      "publisher": "Discord Inc.",
+      "category": "InstantMessaging",
+      "store_url": "https://flathub.org/apps/com.discordapp.Discord",
+      "popularity_position": 5,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.discordapp.Discord"
     },
     {
       "app_id": "com.usebottles.bottles",
@@ -83,30 +83,30 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.usebottles.bottles"
     },
     {
-      "app_id": "com.spotify.Client",
-      "name": "Spotify",
-      "publisher": "Spotify",
-      "category": "Audio",
-      "store_url": "https://flathub.org/apps/com.spotify.Client",
-      "popularity_position": 7,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.spotify.Client"
-    },
-    {
       "app_id": "io.github.kolunmi.Bazaar",
       "name": "Bazaar",
       "publisher": "The Bazaar Contributors",
       "category": "Utility",
       "store_url": "https://flathub.org/apps/io.github.kolunmi.Bazaar",
-      "popularity_position": 8,
+      "popularity_position": 7,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.kolunmi.Bazaar"
+    },
+    {
+      "app_id": "com.spotify.Client",
+      "name": "Spotify",
+      "publisher": "Spotify",
+      "category": "Audio",
+      "store_url": "https://flathub.org/apps/com.spotify.Client",
+      "popularity_position": 8,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.spotify.Client"
     },
     {
       "app_id": "org.videolan.VLC",
@@ -122,17 +122,17 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.videolan.VLC"
     },
     {
-      "app_id": "io.github.phase1geo.minder",
-      "name": "Minder",
-      "publisher": "Trevor Williams",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/io.github.phase1geo.minder",
+      "app_id": "com.heroicgameslauncher.hgl",
+      "name": "Heroic",
+      "publisher": "Heroic Games Launcher",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/com.heroicgameslauncher.hgl",
       "popularity_position": 10,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.phase1geo.minder"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.heroicgameslauncher.hgl"
     },
     {
       "app_id": "com.valvesoftware.Steam",
@@ -161,25 +161,12 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.telegram.desktop"
     },
     {
-      "app_id": "com.github.tchx84.Flatseal",
-      "name": "Flatseal",
-      "publisher": "Martin Abente Lahaye",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/com.github.tchx84.Flatseal",
-      "popularity_position": 13,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.tchx84.Flatseal"
-    },
-    {
       "app_id": "com.obsproject.Studio",
       "name": "OBS Studio",
       "publisher": "OBS Project",
       "category": "AudioVideo",
       "store_url": "https://flathub.org/apps/com.obsproject.Studio",
-      "popularity_position": 14,
+      "popularity_position": 13,
       "supported_os": [
         "Linux"
       ],
@@ -187,17 +174,30 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.obsproject.Studio"
     },
     {
-      "app_id": "com.heroicgameslauncher.hgl",
-      "name": "Heroic",
-      "publisher": "Heroic Games Launcher",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/com.heroicgameslauncher.hgl",
+      "app_id": "com.github.tchx84.Flatseal",
+      "name": "Flatseal",
+      "publisher": "Martin Abente Lahaye",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/com.github.tchx84.Flatseal",
+      "popularity_position": 14,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.tchx84.Flatseal"
+    },
+    {
+      "app_id": "it.mijorus.gearlever",
+      "name": "Gear Lever",
+      "publisher": "Lorenzo Paderi",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/it.mijorus.gearlever",
       "popularity_position": 15,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.heroicgameslauncher.hgl"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/it.mijorus.gearlever"
     },
     {
       "app_id": "org.onlyoffice.desktopeditors",
@@ -213,25 +213,12 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.onlyoffice.desktopeditors"
     },
     {
-      "app_id": "it.mijorus.gearlever",
-      "name": "Gear Lever",
-      "publisher": "Lorenzo Paderi",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/it.mijorus.gearlever",
-      "popularity_position": 17,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/it.mijorus.gearlever"
-    },
-    {
       "app_id": "org.localsend.localsend_app",
       "name": "LocalSend",
       "publisher": "Tien Do Nam",
-      "category": "Utility",
+      "category": "Network",
       "store_url": "https://flathub.org/apps/org.localsend.localsend_app",
-      "popularity_position": 18,
+      "popularity_position": 17,
       "supported_os": [
         "Linux"
       ],
@@ -239,25 +226,12 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.localsend.localsend_app"
     },
     {
-      "app_id": "org.kicad.KiCad",
-      "name": "KiCad",
-      "publisher": "The KiCad Developers",
-      "category": "Electronics",
-      "store_url": "https://flathub.org/apps/org.kicad.KiCad",
-      "popularity_position": 19,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kicad.KiCad"
-    },
-    {
       "app_id": "com.mattjakeman.ExtensionManager",
       "name": "Extension Manager",
       "publisher": "Matthew Jakeman",
       "category": "Utility",
       "store_url": "https://flathub.org/apps/com.mattjakeman.ExtensionManager",
-      "popularity_position": 20,
+      "popularity_position": 18,
       "supported_os": [
         "Linux"
       ],
@@ -270,7 +244,7 @@
       "publisher": "Prism Launcher Contributors",
       "category": "Game",
       "store_url": "https://flathub.org/apps/org.prismlauncher.PrismLauncher",
-      "popularity_position": 21,
+      "popularity_position": 19,
       "supported_os": [
         "Linux"
       ],
@@ -283,7 +257,7 @@
       "publisher": "The Document Foundation",
       "category": "Office",
       "store_url": "https://flathub.org/apps/org.libreoffice.LibreOffice",
-      "popularity_position": 22,
+      "popularity_position": 20,
       "supported_os": [
         "Linux"
       ],
@@ -291,38 +265,12 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.libreoffice.LibreOffice"
     },
     {
-      "app_id": "com.visualstudio.code",
-      "name": "Visual Studio Code",
-      "publisher": "Microsoft Corporation",
-      "category": "TextEditor",
-      "store_url": "https://flathub.org/apps/com.visualstudio.code",
-      "popularity_position": 23,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.visualstudio.code"
-    },
-    {
-      "app_id": "md.obsidian.Obsidian",
-      "name": "Obsidian",
-      "publisher": "Obsidian",
-      "category": "Office",
-      "store_url": "https://flathub.org/apps/md.obsidian.Obsidian",
-      "popularity_position": 24,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/md.obsidian.Obsidian"
-    },
-    {
       "app_id": "org.ppsspp.PPSSPP",
       "name": "PPSSPP",
       "publisher": "Henrik Rydgård",
       "category": "Game",
       "store_url": "https://flathub.org/apps/org.ppsspp.PPSSPP",
-      "popularity_position": 25,
+      "popularity_position": 21,
       "supported_os": [
         "Linux"
       ],
@@ -330,25 +278,12 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.ppsspp.PPSSPP"
     },
     {
-      "app_id": "org.libretro.RetroArch",
-      "name": "RetroArch",
-      "publisher": "libretro",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/org.libretro.RetroArch",
-      "popularity_position": 26,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.libretro.RetroArch"
-    },
-    {
       "app_id": "org.qbittorrent.qBittorrent",
       "name": "qBittorrent",
       "publisher": "The qBittorrent Project",
       "category": "Network",
       "store_url": "https://flathub.org/apps/org.qbittorrent.qBittorrent",
-      "popularity_position": 27,
+      "popularity_position": 22,
       "supported_os": [
         "Linux"
       ],
@@ -356,12 +291,25 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.qbittorrent.qBittorrent"
     },
     {
+      "app_id": "md.obsidian.Obsidian",
+      "name": "Obsidian",
+      "publisher": "Obsidian",
+      "category": "Office",
+      "store_url": "https://flathub.org/apps/md.obsidian.Obsidian",
+      "popularity_position": 23,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/md.obsidian.Obsidian"
+    },
+    {
       "app_id": "net.davidotek.pupgui2",
       "name": "ProtonUp-Qt",
       "publisher": "DavidoTek",
       "category": "Game",
       "store_url": "https://flathub.org/apps/net.davidotek.pupgui2",
-      "popularity_position": 28,
+      "popularity_position": 24,
       "supported_os": [
         "Linux"
       ],
@@ -369,17 +317,17 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.davidotek.pupgui2"
     },
     {
-      "app_id": "net.lutris.Lutris",
-      "name": "Lutris",
-      "publisher": "Lutris Team",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/net.lutris.Lutris",
-      "popularity_position": 29,
+      "app_id": "io.github.phase1geo.minder",
+      "name": "Minder",
+      "publisher": "Trevor Williams",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/io.github.phase1geo.minder",
+      "popularity_position": 25,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.lutris.Lutris"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.phase1geo.minder"
     },
     {
       "app_id": "org.gimp.GIMP",
@@ -387,12 +335,64 @@
       "publisher": "The GIMP team",
       "category": "Graphics",
       "store_url": "https://flathub.org/apps/org.gimp.GIMP",
-      "popularity_position": 30,
+      "popularity_position": 26,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gimp.GIMP"
+    },
+    {
+      "app_id": "com.visualstudio.code",
+      "name": "Visual Studio Code",
+      "publisher": "Microsoft Corporation",
+      "category": "TextEditor",
+      "store_url": "https://flathub.org/apps/com.visualstudio.code",
+      "popularity_position": 27,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.visualstudio.code"
+    },
+    {
+      "app_id": "org.kicad.KiCad",
+      "name": "KiCad",
+      "publisher": "The KiCad Developers",
+      "category": "Electronics",
+      "store_url": "https://flathub.org/apps/org.kicad.KiCad",
+      "popularity_position": 28,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kicad.KiCad"
+    },
+    {
+      "app_id": "org.libretro.RetroArch",
+      "name": "RetroArch",
+      "publisher": "libretro",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/org.libretro.RetroArch",
+      "popularity_position": 29,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.libretro.RetroArch"
+    },
+    {
+      "app_id": "net.lutris.Lutris",
+      "name": "Lutris",
+      "publisher": "Lutris Team",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/net.lutris.Lutris",
+      "popularity_position": 30,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.lutris.Lutris"
     },
     {
       "app_id": "io.gitlab.librewolf-community",
@@ -408,43 +408,43 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.gitlab.librewolf-community"
     },
     {
-      "app_id": "org.DolphinEmu.dolphin-emu",
-      "name": "Dolphin Emulator",
-      "publisher": "Dolphin Emulator Project",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/org.DolphinEmu.dolphin-emu",
+      "app_id": "io.missioncenter.MissionCenter",
+      "name": "Mission Center",
+      "publisher": "Mission Center Developers",
+      "category": "System",
+      "store_url": "https://flathub.org/apps/io.missioncenter.MissionCenter",
       "popularity_position": 32,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.DolphinEmu.dolphin-emu"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.missioncenter.MissionCenter"
     },
     {
-      "app_id": "org.chromium.Chromium",
-      "name": "Chromium Web Browser",
-      "publisher": "The Chromium Authors",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/org.chromium.Chromium",
+      "app_id": "com.vysp3r.ProtonPlus",
+      "name": "ProtonPlus",
+      "publisher": "Vysp3r",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/com.vysp3r.ProtonPlus",
       "popularity_position": 33,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.chromium.Chromium"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.vysp3r.ProtonPlus"
     },
     {
-      "app_id": "com.protonvpn.www",
-      "name": "Proton VPN",
-      "publisher": "Proton AG",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/com.protonvpn.www",
+      "app_id": "org.DolphinEmu.dolphin-emu",
+      "name": "Dolphin Emulator",
+      "publisher": "Dolphin Emulator Project",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/org.DolphinEmu.dolphin-emu",
       "popularity_position": 34,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.protonvpn.www"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.DolphinEmu.dolphin-emu"
     },
     {
       "app_id": "app.zen_browser.zen",
@@ -460,30 +460,30 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/app.zen_browser.zen"
     },
     {
-      "app_id": "com.vysp3r.ProtonPlus",
-      "name": "ProtonPlus",
-      "publisher": "Vysp3r",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/com.vysp3r.ProtonPlus",
+      "app_id": "com.protonvpn.www",
+      "name": "Proton VPN",
+      "publisher": "Proton AG",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/com.protonvpn.www",
       "popularity_position": 36,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.vysp3r.ProtonPlus"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.protonvpn.www"
     },
     {
-      "app_id": "io.missioncenter.MissionCenter",
-      "name": "Mission Center",
-      "publisher": "Mission Center Developers",
-      "category": "System",
-      "store_url": "https://flathub.org/apps/io.missioncenter.MissionCenter",
+      "app_id": "org.chromium.Chromium",
+      "name": "Chromium Web Browser",
+      "publisher": "The Chromium Authors",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/org.chromium.Chromium",
       "popularity_position": 37,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.missioncenter.MissionCenter"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.chromium.Chromium"
     },
     {
       "app_id": "com.bitwarden.desktop",
@@ -499,25 +499,12 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.bitwarden.desktop"
     },
     {
-      "app_id": "com.stremio.Stremio",
-      "name": "Stremio",
-      "publisher": "Stremio",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/com.stremio.Stremio",
-      "popularity_position": 39,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.stremio.Stremio"
-    },
-    {
       "app_id": "com.github.Matoking.protontricks",
       "name": "Protontricks",
       "publisher": "Janne Pulkkinen",
       "category": "Utility",
       "store_url": "https://flathub.org/apps/com.github.Matoking.protontricks",
-      "popularity_position": 40,
+      "popularity_position": 39,
       "supported_os": [
         "Linux"
       ],
@@ -525,30 +512,43 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.Matoking.protontricks"
     },
     {
-      "app_id": "org.fcitx.Fcitx5",
-      "name": "Fcitx 5",
-      "publisher": "The Fcitx Team",
-      "category": "System",
-      "store_url": "https://flathub.org/apps/org.fcitx.Fcitx5",
+      "app_id": "com.stremio.Stremio",
+      "name": "Stremio",
+      "publisher": "Stremio",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/com.stremio.Stremio",
+      "popularity_position": 40,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.stremio.Stremio"
+    },
+    {
+      "app_id": "com.bambulab.BambuStudio",
+      "name": "Bambu Studio",
+      "publisher": "Bambu Lab",
+      "category": "Graphics",
+      "store_url": "https://flathub.org/apps/com.bambulab.BambuStudio",
       "popularity_position": 41,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.fcitx.Fcitx5"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.bambulab.BambuStudio"
     },
     {
-      "app_id": "net.kuribo64.melonDS",
-      "name": "melonDS",
-      "publisher": "Arisotura",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/net.kuribo64.melonDS",
+      "app_id": "io.freetubeapp.FreeTube",
+      "name": "FreeTube",
+      "publisher": "FreeTube Team",
+      "category": "AudioVideo",
+      "store_url": "https://flathub.org/apps/io.freetubeapp.FreeTube",
       "popularity_position": 42,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.kuribo64.melonDS"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.freetubeapp.FreeTube"
     },
     {
       "app_id": "org.kde.kdenlive",
@@ -564,17 +564,69 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kde.kdenlive"
     },
     {
-      "app_id": "io.freetubeapp.FreeTube",
-      "name": "FreeTube",
-      "publisher": "FreeTube Team",
-      "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/io.freetubeapp.FreeTube",
+      "app_id": "com.ktechpit.whatsie",
+      "name": "Whatsie",
+      "publisher": "Keshav Bhatt",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/com.ktechpit.whatsie",
       "popularity_position": 44,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.freetubeapp.FreeTube"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.ktechpit.whatsie"
+    },
+    {
+      "app_id": "net.kuribo64.melonDS",
+      "name": "melonDS",
+      "publisher": "Arisotura",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/net.kuribo64.melonDS",
+      "popularity_position": 45,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.kuribo64.melonDS"
+    },
+    {
+      "app_id": "org.fedoraproject.MediaWriter",
+      "name": "Fedora Media Writer",
+      "publisher": "Jan Grulich",
+      "category": "System",
+      "store_url": "https://flathub.org/apps/org.fedoraproject.MediaWriter",
+      "popularity_position": 46,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.fedoraproject.MediaWriter"
+    },
+    {
+      "app_id": "com.rustdesk.RustDesk",
+      "name": "RustDesk",
+      "publisher": "RustDesk",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/com.rustdesk.RustDesk",
+      "popularity_position": 47,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.rustdesk.RustDesk"
+    },
+    {
+      "app_id": "com.epicgames.launcher",
+      "name": "Epic Games Launcher",
+      "publisher": "Epic Games, Inc.",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/com.epicgames.launcher",
+      "popularity_position": 48,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.epicgames.launcher"
     },
     {
       "app_id": "dev.vencord.Vesktop",
@@ -582,7 +634,7 @@
       "publisher": "Vencord Contributors",
       "category": "InstantMessaging",
       "store_url": "https://flathub.org/apps/dev.vencord.Vesktop",
-      "popularity_position": 45,
+      "popularity_position": 49,
       "supported_os": [
         "Linux"
       ],
@@ -595,7 +647,7 @@
       "publisher": "xemu project",
       "category": "Game",
       "store_url": "https://flathub.org/apps/app.xemu.xemu",
-      "popularity_position": 46,
+      "popularity_position": 50,
       "supported_os": [
         "Linux"
       ],
@@ -603,82 +655,30 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/app.xemu.xemu"
     },
     {
-      "app_id": "org.fedoraproject.MediaWriter",
-      "name": "Fedora Media Writer",
-      "publisher": "Jan Grulich",
-      "category": "System",
-      "store_url": "https://flathub.org/apps/org.fedoraproject.MediaWriter",
-      "popularity_position": 47,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.fedoraproject.MediaWriter"
-    },
-    {
-      "app_id": "com.bambulab.BambuStudio",
-      "name": "Bambu Studio",
-      "publisher": "Bambu Lab",
-      "category": "Graphics",
-      "store_url": "https://flathub.org/apps/com.bambulab.BambuStudio",
-      "popularity_position": 48,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.bambulab.BambuStudio"
-    },
-    {
-      "app_id": "com.ktechpit.whatsie",
-      "name": "Whatsie",
-      "publisher": "Keshav Bhatt",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/com.ktechpit.whatsie",
-      "popularity_position": 49,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.ktechpit.whatsie"
-    },
-    {
-      "app_id": "com.rustdesk.RustDesk",
-      "name": "RustDesk",
-      "publisher": "RustDesk",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/com.rustdesk.RustDesk",
-      "popularity_position": 50,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.rustdesk.RustDesk"
-    },
-    {
-      "app_id": "org.mozilla.thunderbird",
-      "name": "Thunderbird",
-      "publisher": "MZLA Technologies, part of the Mozilla Foundation",
-      "category": "Calendar",
-      "store_url": "https://flathub.org/apps/org.mozilla.thunderbird",
-      "popularity_position": 51,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.mozilla.thunderbird"
-    },
-    {
       "app_id": "org.kde.krita",
       "name": "Krita",
       "publisher": "Krita Foundation",
       "category": "Graphics",
       "store_url": "https://flathub.org/apps/org.kde.krita",
-      "popularity_position": 52,
+      "popularity_position": 51,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kde.krita"
+    },
+    {
+      "app_id": "org.freecad.FreeCAD",
+      "name": "FreeCAD",
+      "publisher": "The FreeCAD Team",
+      "category": "Graphics",
+      "store_url": "https://flathub.org/apps/org.freecad.FreeCAD",
+      "popularity_position": 52,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.freecad.FreeCAD"
     },
     {
       "app_id": "org.torproject.torbrowser-launcher",
@@ -694,90 +694,12 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.torproject.torbrowser-launcher"
     },
     {
-      "app_id": "io.github.peazip.PeaZip",
-      "name": "PeaZip",
-      "publisher": "Giorgio Tani",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/io.github.peazip.PeaZip",
-      "popularity_position": 54,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.peazip.PeaZip"
-    },
-    {
-      "app_id": "com.microsoft.Edge",
-      "name": "Microsoft Edge",
-      "publisher": "Microsoft Corporation",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/com.microsoft.Edge",
-      "popularity_position": 55,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.microsoft.Edge"
-    },
-    {
-      "app_id": "org.freecad.FreeCAD",
-      "name": "FreeCAD",
-      "publisher": "The FreeCAD Team",
-      "category": "Graphics",
-      "store_url": "https://flathub.org/apps/org.freecad.FreeCAD",
-      "popularity_position": 56,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.freecad.FreeCAD"
-    },
-    {
-      "app_id": "io.github.shiiion.primehack",
-      "name": "PrimeHack",
-      "publisher": "Shiiion, SirMangler",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/io.github.shiiion.primehack",
-      "popularity_position": 57,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.shiiion.primehack"
-    },
-    {
-      "app_id": "org.scummvm.ScummVM",
-      "name": "ScummVM",
-      "publisher": "The ScummVM Team",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/org.scummvm.ScummVM",
-      "popularity_position": 58,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.scummvm.ScummVM"
-    },
-    {
-      "app_id": "com.orcaslicer.OrcaSlicer",
-      "name": "OrcaSlicer",
-      "publisher": "SoftFever",
-      "category": "Graphics",
-      "store_url": "https://flathub.org/apps/com.orcaslicer.OrcaSlicer",
-      "popularity_position": 59,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.orcaslicer.OrcaSlicer"
-    },
-    {
       "app_id": "com.moonlight_stream.Moonlight",
       "name": "Moonlight",
       "publisher": "Moonlight Game Streaming Team",
       "category": "Game",
       "store_url": "https://flathub.org/apps/com.moonlight_stream.Moonlight",
-      "popularity_position": 60,
+      "popularity_position": 54,
       "supported_os": [
         "Linux"
       ],
@@ -785,17 +707,43 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.moonlight_stream.Moonlight"
     },
     {
-      "app_id": "com.supermodel3.Supermodel",
-      "name": "Supermodel",
-      "publisher": "The Supermodel Team",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/com.supermodel3.Supermodel",
-      "popularity_position": 61,
+      "app_id": "org.mozilla.thunderbird",
+      "name": "Thunderbird",
+      "publisher": "MZLA Technologies, part of the Mozilla Foundation",
+      "category": "Calendar",
+      "store_url": "https://flathub.org/apps/org.mozilla.thunderbird",
+      "popularity_position": 55,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.supermodel3.Supermodel"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.mozilla.thunderbird"
+    },
+    {
+      "app_id": "io.github.peazip.PeaZip",
+      "name": "PeaZip",
+      "publisher": "Giorgio Tani",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/io.github.peazip.PeaZip",
+      "popularity_position": 56,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.peazip.PeaZip"
+    },
+    {
+      "app_id": "org.fcitx.Fcitx5",
+      "name": "Fcitx 5",
+      "publisher": "The Fcitx Team",
+      "category": "System",
+      "store_url": "https://flathub.org/apps/org.fcitx.Fcitx5",
+      "popularity_position": 57,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.fcitx.Fcitx5"
     },
     {
       "app_id": "org.keepassxc.KeePassXC",
@@ -803,7 +751,7 @@
       "publisher": "KeePassXC Team",
       "category": "Utility",
       "store_url": "https://flathub.org/apps/org.keepassxc.KeePassXC",
-      "popularity_position": 62,
+      "popularity_position": 58,
       "supported_os": [
         "Linux"
       ],
@@ -811,12 +759,25 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.keepassxc.KeePassXC"
     },
     {
+      "app_id": "com.microsoft.Edge",
+      "name": "Microsoft Edge",
+      "publisher": "Microsoft Corporation",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/com.microsoft.Edge",
+      "popularity_position": 59,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.microsoft.Edge"
+    },
+    {
       "app_id": "com.github.wwmm.easyeffects",
       "name": "Easy Effects",
       "publisher": "Wellington Wallace",
       "category": "AudioVideo",
       "store_url": "https://flathub.org/apps/com.github.wwmm.easyeffects",
-      "popularity_position": 63,
+      "popularity_position": 60,
       "supported_os": [
         "Linux"
       ],
@@ -824,376 +785,12 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.wwmm.easyeffects"
     },
     {
-      "app_id": "net.nokyan.Resources",
-      "name": "Resources",
-      "publisher": "nokyan",
-      "category": "System",
-      "store_url": "https://flathub.org/apps/net.nokyan.Resources",
-      "popularity_position": 64,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.nokyan.Resources"
-    },
-    {
-      "app_id": "com.fightcade.Fightcade",
-      "name": "Fightcade",
-      "publisher": "Fightcade",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/com.fightcade.Fightcade",
-      "popularity_position": 65,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.fightcade.Fightcade"
-    },
-    {
-      "app_id": "io.github.streetpea.Chiaki4deck",
-      "name": "chiaki-ng",
-      "publisher": "Street Pea",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/io.github.streetpea.Chiaki4deck",
-      "popularity_position": 66,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.streetpea.Chiaki4deck"
-    },
-    {
-      "app_id": "com.rtosta.zapzap",
-      "name": "ZapZap",
-      "publisher": "Rafael Tosta",
-      "category": "Chat",
-      "store_url": "https://flathub.org/apps/com.rtosta.zapzap",
-      "popularity_position": 67,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.rtosta.zapzap"
-    },
-    {
-      "app_id": "org.blender.Blender",
-      "name": "Blender",
-      "publisher": "Blender Foundation",
-      "category": "Graphics",
-      "store_url": "https://flathub.org/apps/org.blender.Blender",
-      "popularity_position": 68,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.blender.Blender"
-    },
-    {
-      "app_id": "org.signal.Signal",
-      "name": "Signal Desktop",
-      "publisher": "Signal Foundation",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/org.signal.Signal",
-      "popularity_position": 69,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.signal.Signal"
-    },
-    {
-      "app_id": "com.github.unrud.VideoDownloader",
-      "name": "Video Downloader",
-      "publisher": "Unrud",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/com.github.unrud.VideoDownloader",
-      "popularity_position": 70,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.unrud.VideoDownloader"
-    },
-    {
-      "app_id": "fr.handbrake.ghb",
-      "name": "HandBrake",
-      "publisher": "HandBrake Team",
-      "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/fr.handbrake.ghb",
-      "popularity_position": 71,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/fr.handbrake.ghb"
-    },
-    {
-      "app_id": "us.zoom.Zoom",
-      "name": "Zoom",
-      "publisher": "zoom.us",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/us.zoom.Zoom",
-      "popularity_position": 72,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/us.zoom.Zoom"
-    },
-    {
-      "app_id": "org.jellyfin.JellyfinDesktop",
-      "name": "Jellyfin Desktop",
-      "publisher": "Jellyfin",
-      "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/org.jellyfin.JellyfinDesktop",
-      "popularity_position": 73,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.jellyfin.JellyfinDesktop"
-    },
-    {
-      "app_id": "io.gitlab.adhami3310.Impression",
-      "name": "Impression",
-      "publisher": "Khaleel Al-Adhami",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/io.gitlab.adhami3310.Impression",
-      "popularity_position": 75,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.gitlab.adhami3310.Impression"
-    },
-    {
-      "app_id": "org.mozilla.thunderbird_esr",
-      "name": "Thunderbird ESR",
-      "publisher": "MZLA Technologies, part of the Mozilla Foundation",
-      "category": "Calendar",
-      "store_url": "https://flathub.org/apps/org.mozilla.thunderbird_esr",
-      "popularity_position": 76,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.mozilla.thunderbird_esr"
-    },
-    {
-      "app_id": "com.epicgames.launcher",
-      "name": "Epic Games Launcher",
-      "publisher": "Epic Games, Inc.",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/com.epicgames.launcher",
-      "popularity_position": 77,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.epicgames.launcher"
-    },
-    {
-      "app_id": "org.gnome.Loupe",
-      "name": "Image Viewer",
-      "publisher": "The GNOME Project",
-      "category": "Graphics",
-      "store_url": "https://flathub.org/apps/org.gnome.Loupe",
-      "popularity_position": 78,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Loupe"
-    },
-    {
-      "app_id": "org.vinegarhq.Vinegar",
-      "name": "Vinegar",
-      "publisher": "VinegarHQ",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/org.vinegarhq.Vinegar",
-      "popularity_position": 79,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.vinegarhq.Vinegar"
-    },
-    {
-      "app_id": "net.pcsx2.PCSX2",
-      "name": "PCSX2",
-      "publisher": "PCSX2 Team",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/net.pcsx2.PCSX2",
-      "popularity_position": 80,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.pcsx2.PCSX2"
-    },
-    {
-      "app_id": "io.mrarm.mcpelauncher",
-      "name": "Minecraft Bedrock Launcher",
-      "publisher": "minecraft-linux",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/io.mrarm.mcpelauncher",
-      "popularity_position": 81,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.mrarm.mcpelauncher"
-    },
-    {
-      "app_id": "ru.linux_gaming.PortProton",
-      "name": "PortProton",
-      "publisher": "Mikhail Tergoev",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/ru.linux_gaming.PortProton",
-      "popularity_position": 82,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/ru.linux_gaming.PortProton"
-    },
-    {
-      "app_id": "org.gnome.Snapshot",
-      "name": "Camera",
-      "publisher": "The GNOME Project",
-      "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/org.gnome.Snapshot",
-      "popularity_position": 83,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Snapshot"
-    },
-    {
-      "app_id": "com.vscodium.codium",
-      "name": "VSCodium",
-      "publisher": "The VSCodium team",
-      "category": "TextEditor",
-      "store_url": "https://flathub.org/apps/com.vscodium.codium",
-      "popularity_position": 84,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.vscodium.codium"
-    },
-    {
-      "app_id": "io.github.flattool.Warehouse",
-      "name": "Warehouse",
-      "publisher": "Heliguy",
-      "category": "System",
-      "store_url": "https://flathub.org/apps/io.github.flattool.Warehouse",
-      "popularity_position": 85,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.flattool.Warehouse"
-    },
-    {
-      "app_id": "dev.lizardbyte.app.Sunshine",
-      "name": "Sunshine",
-      "publisher": "LizardByte",
-      "category": "RemoteAccess",
-      "store_url": "https://flathub.org/apps/dev.lizardbyte.app.Sunshine",
-      "popularity_position": 86,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/dev.lizardbyte.app.Sunshine"
-    },
-    {
-      "app_id": "org.audacityteam.Audacity",
-      "name": "Audacity",
-      "publisher": "Muse Group",
-      "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/org.audacityteam.Audacity",
-      "popularity_position": 87,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.audacityteam.Audacity"
-    },
-    {
-      "app_id": "org.inkscape.Inkscape",
-      "name": "Inkscape",
-      "publisher": "The Inkscape Community",
-      "category": "Graphics",
-      "store_url": "https://flathub.org/apps/org.inkscape.Inkscape",
-      "popularity_position": 88,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.inkscape.Inkscape"
-    },
-    {
-      "app_id": "com.mojang.Minecraft",
-      "name": "Minecraft Launcher",
-      "publisher": "Mojang AB",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/com.mojang.Minecraft",
-      "popularity_position": 89,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.mojang.Minecraft"
-    },
-    {
-      "app_id": "de.haeckerfelix.Shortwave",
-      "name": "Shortwave",
-      "publisher": "Felix Häcker",
-      "category": "Audio",
-      "store_url": "https://flathub.org/apps/de.haeckerfelix.Shortwave",
-      "popularity_position": 90,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/de.haeckerfelix.Shortwave"
-    },
-    {
-      "app_id": "org.gnome.Calculator",
-      "name": "Calculator",
-      "publisher": "The GNOME Project",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/org.gnome.Calculator",
-      "popularity_position": 91,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Calculator"
-    },
-    {
-      "app_id": "com.overwolf.curseforge",
-      "name": "CurseForge",
-      "publisher": "Overwolf",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/com.overwolf.curseforge",
-      "popularity_position": 92,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.overwolf.curseforge"
-    },
-    {
       "app_id": "org.gnome.baobab",
       "name": "Disk Usage Analyzer",
       "publisher": "The GNOME Project",
       "category": "System",
       "store_url": "https://flathub.org/apps/org.gnome.baobab",
-      "popularity_position": 93,
+      "popularity_position": 61,
       "supported_os": [
         "Linux"
       ],
@@ -1201,17 +798,238 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.baobab"
     },
     {
-      "app_id": "io.github.Faugus.faugus-launcher",
-      "name": "Faugus",
-      "publisher": "Faugus",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/io.github.Faugus.faugus-launcher",
-      "popularity_position": 94,
+      "app_id": "com.orcaslicer.OrcaSlicer",
+      "name": "OrcaSlicer",
+      "publisher": "SoftFever",
+      "category": "Graphics",
+      "store_url": "https://flathub.org/apps/com.orcaslicer.OrcaSlicer",
+      "popularity_position": 62,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.Faugus.faugus-launcher"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.orcaslicer.OrcaSlicer"
+    },
+    {
+      "app_id": "org.blender.Blender",
+      "name": "Blender",
+      "publisher": "Blender Foundation",
+      "category": "Graphics",
+      "store_url": "https://flathub.org/apps/org.blender.Blender",
+      "popularity_position": 63,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.blender.Blender"
+    },
+    {
+      "app_id": "com.rtosta.zapzap",
+      "name": "ZapZap",
+      "publisher": "Rafael Tosta",
+      "category": "Chat",
+      "store_url": "https://flathub.org/apps/com.rtosta.zapzap",
+      "popularity_position": 64,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.rtosta.zapzap"
+    },
+    {
+      "app_id": "com.github.unrud.VideoDownloader",
+      "name": "Video Downloader",
+      "publisher": "Unrud",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/com.github.unrud.VideoDownloader",
+      "popularity_position": 65,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.unrud.VideoDownloader"
+    },
+    {
+      "app_id": "org.scummvm.ScummVM",
+      "name": "ScummVM",
+      "publisher": "The ScummVM Team",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/org.scummvm.ScummVM",
+      "popularity_position": 66,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.scummvm.ScummVM"
+    },
+    {
+      "app_id": "io.github.shiiion.primehack",
+      "name": "PrimeHack",
+      "publisher": "Shiiion, SirMangler",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/io.github.shiiion.primehack",
+      "popularity_position": 67,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.shiiion.primehack"
+    },
+    {
+      "app_id": "org.vinegarhq.Vinegar",
+      "name": "Vinegar",
+      "publisher": "VinegarHQ",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/org.vinegarhq.Vinegar",
+      "popularity_position": 68,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.vinegarhq.Vinegar"
+    },
+    {
+      "app_id": "org.gnome.Loupe",
+      "name": "Image Viewer",
+      "publisher": "The GNOME Project",
+      "category": "Graphics",
+      "store_url": "https://flathub.org/apps/org.gnome.Loupe",
+      "popularity_position": 69,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Loupe"
+    },
+    {
+      "app_id": "com.supermodel3.Supermodel",
+      "name": "Supermodel",
+      "publisher": "The Supermodel Team",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/com.supermodel3.Supermodel",
+      "popularity_position": 70,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.supermodel3.Supermodel"
+    },
+    {
+      "app_id": "org.signal.Signal",
+      "name": "Signal Desktop",
+      "publisher": "Signal Foundation",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/org.signal.Signal",
+      "popularity_position": 71,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.signal.Signal"
+    },
+    {
+      "app_id": "fr.handbrake.ghb",
+      "name": "HandBrake",
+      "publisher": "HandBrake Team",
+      "category": "AudioVideo",
+      "store_url": "https://flathub.org/apps/fr.handbrake.ghb",
+      "popularity_position": 73,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/fr.handbrake.ghb"
+    },
+    {
+      "app_id": "net.nokyan.Resources",
+      "name": "Resources",
+      "publisher": "nokyan",
+      "category": "System",
+      "store_url": "https://flathub.org/apps/net.nokyan.Resources",
+      "popularity_position": 74,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.nokyan.Resources"
+    },
+    {
+      "app_id": "org.gnome.Snapshot",
+      "name": "Camera",
+      "publisher": "The GNOME Project",
+      "category": "AudioVideo",
+      "store_url": "https://flathub.org/apps/org.gnome.Snapshot",
+      "popularity_position": 75,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Snapshot"
+    },
+    {
+      "app_id": "org.gnome.Calculator",
+      "name": "Calculator",
+      "publisher": "The GNOME Project",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/org.gnome.Calculator",
+      "popularity_position": 76,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Calculator"
+    },
+    {
+      "app_id": "us.zoom.Zoom",
+      "name": "Zoom",
+      "publisher": "zoom.us",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/us.zoom.Zoom",
+      "popularity_position": 77,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/us.zoom.Zoom"
+    },
+    {
+      "app_id": "io.github.streetpea.Chiaki4deck",
+      "name": "chiaki-ng",
+      "publisher": "Street Pea",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/io.github.streetpea.Chiaki4deck",
+      "popularity_position": 78,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.streetpea.Chiaki4deck"
+    },
+    {
+      "app_id": "com.fightcade.Fightcade",
+      "name": "Fightcade",
+      "publisher": "Fightcade",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/com.fightcade.Fightcade",
+      "popularity_position": 79,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.fightcade.Fightcade"
+    },
+    {
+      "app_id": "org.jellyfin.JellyfinDesktop",
+      "name": "Jellyfin Desktop",
+      "publisher": "Jellyfin",
+      "category": "AudioVideo",
+      "store_url": "https://flathub.org/apps/org.jellyfin.JellyfinDesktop",
+      "popularity_position": 80,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.jellyfin.JellyfinDesktop"
     },
     {
       "app_id": "com.github.PintaProject.Pinta",
@@ -1219,7 +1037,7 @@
       "publisher": "Jonathan Pobst",
       "category": "Graphics",
       "store_url": "https://flathub.org/apps/com.github.PintaProject.Pinta",
-      "popularity_position": 95,
+      "popularity_position": 81,
       "supported_os": [
         "Linux"
       ],
@@ -1227,43 +1045,69 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.PintaProject.Pinta"
     },
     {
-      "app_id": "io.github.jeffshee.Hidamari",
-      "name": "Hidamari",
-      "publisher": "Jeff Shee",
-      "category": "GTK",
-      "store_url": "https://flathub.org/apps/io.github.jeffshee.Hidamari",
-      "popularity_position": 96,
+      "app_id": "org.mozilla.thunderbird_esr",
+      "name": "Thunderbird ESR",
+      "publisher": "MZLA Technologies, part of the Mozilla Foundation",
+      "category": "Calendar",
+      "store_url": "https://flathub.org/apps/org.mozilla.thunderbird_esr",
+      "popularity_position": 82,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.jeffshee.Hidamari"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.mozilla.thunderbird_esr"
     },
     {
-      "app_id": "io.github.ungoogled_software.ungoogled_chromium",
-      "name": "Ungoogled Chromium",
-      "publisher": "Ungoogled Software",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/io.github.ungoogled_software.ungoogled_chromium",
-      "popularity_position": 97,
+      "app_id": "io.mrarm.mcpelauncher",
+      "name": "Minecraft Bedrock Launcher",
+      "publisher": "minecraft-linux",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/io.mrarm.mcpelauncher",
+      "popularity_position": 83,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.ungoogled_software.ungoogled_chromium"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.mrarm.mcpelauncher"
     },
     {
-      "app_id": "com.github.jeromerobert.pdfarranger",
-      "name": "PDF Arranger",
-      "publisher": "The PDF Arranger team",
-      "category": "Office",
-      "store_url": "https://flathub.org/apps/com.github.jeromerobert.pdfarranger",
-      "popularity_position": 98,
+      "app_id": "io.gitlab.adhami3310.Impression",
+      "name": "Impression",
+      "publisher": "Khaleel Al-Adhami",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/io.gitlab.adhami3310.Impression",
+      "popularity_position": 84,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.jeromerobert.pdfarranger"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.gitlab.adhami3310.Impression"
+    },
+    {
+      "app_id": "org.audacityteam.Audacity",
+      "name": "Audacity",
+      "publisher": "Muse Group",
+      "category": "AudioVideo",
+      "store_url": "https://flathub.org/apps/org.audacityteam.Audacity",
+      "popularity_position": 85,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.audacityteam.Audacity"
+    },
+    {
+      "app_id": "org.gnome.Showtime",
+      "name": "Video Player",
+      "publisher": "The GNOME Project",
+      "category": "AudioVideo",
+      "store_url": "https://flathub.org/apps/org.gnome.Showtime",
+      "popularity_position": 86,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Showtime"
     },
     {
       "app_id": "org.gnome.Papers",
@@ -1271,7 +1115,7 @@
       "publisher": "The GNOME Project",
       "category": "Office",
       "store_url": "https://flathub.org/apps/org.gnome.Papers",
-      "popularity_position": 99,
+      "popularity_position": 87,
       "supported_os": [
         "Linux"
       ],
@@ -1279,12 +1123,155 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Papers"
     },
     {
+      "app_id": "net.pcsx2.PCSX2",
+      "name": "PCSX2",
+      "publisher": "PCSX2 Team",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/net.pcsx2.PCSX2",
+      "popularity_position": 88,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.pcsx2.PCSX2"
+    },
+    {
+      "app_id": "org.inkscape.Inkscape",
+      "name": "Inkscape",
+      "publisher": "The Inkscape Community",
+      "category": "Graphics",
+      "store_url": "https://flathub.org/apps/org.inkscape.Inkscape",
+      "popularity_position": 89,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.inkscape.Inkscape"
+    },
+    {
+      "app_id": "dev.lizardbyte.app.Sunshine",
+      "name": "Sunshine",
+      "publisher": "LizardByte",
+      "category": "RemoteAccess",
+      "store_url": "https://flathub.org/apps/dev.lizardbyte.app.Sunshine",
+      "popularity_position": 90,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/dev.lizardbyte.app.Sunshine"
+    },
+    {
+      "app_id": "io.github.flattool.Warehouse",
+      "name": "Warehouse",
+      "publisher": "Heliguy",
+      "category": "System",
+      "store_url": "https://flathub.org/apps/io.github.flattool.Warehouse",
+      "popularity_position": 91,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.flattool.Warehouse"
+    },
+    {
+      "app_id": "de.haeckerfelix.Shortwave",
+      "name": "Shortwave",
+      "publisher": "Felix Häcker",
+      "category": "Audio",
+      "store_url": "https://flathub.org/apps/de.haeckerfelix.Shortwave",
+      "popularity_position": 92,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/de.haeckerfelix.Shortwave"
+    },
+    {
+      "app_id": "app.ryujinx.Ryujinx",
+      "name": "Ryujinx (Ryubing)",
+      "publisher": "Ryujinx team",
+      "category": "Emulator",
+      "store_url": "https://flathub.org/apps/app.ryujinx.Ryujinx",
+      "popularity_position": 93,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/app.ryujinx.Ryujinx"
+    },
+    {
+      "app_id": "com.vscodium.codium",
+      "name": "VSCodium",
+      "publisher": "The VSCodium team",
+      "category": "TextEditor",
+      "store_url": "https://flathub.org/apps/com.vscodium.codium",
+      "popularity_position": 94,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.vscodium.codium"
+    },
+    {
+      "app_id": "com.github.jeromerobert.pdfarranger",
+      "name": "PDF Arranger",
+      "publisher": "The PDF Arranger team",
+      "category": "Office",
+      "store_url": "https://flathub.org/apps/com.github.jeromerobert.pdfarranger",
+      "popularity_position": 95,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.jeromerobert.pdfarranger"
+    },
+    {
+      "app_id": "ru.linux_gaming.PortProton",
+      "name": "PortProton",
+      "publisher": "Mikhail Tergoev",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/ru.linux_gaming.PortProton",
+      "popularity_position": 96,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/ru.linux_gaming.PortProton"
+    },
+    {
+      "app_id": "com.mojang.Minecraft",
+      "name": "Minecraft Launcher",
+      "publisher": "Mojang AB",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/com.mojang.Minecraft",
+      "popularity_position": 97,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.mojang.Minecraft"
+    },
+    {
+      "app_id": "io.github.jeffshee.Hidamari",
+      "name": "Hidamari",
+      "publisher": "Jeff Shee",
+      "category": "GTK",
+      "store_url": "https://flathub.org/apps/io.github.jeffshee.Hidamari",
+      "popularity_position": 98,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.jeffshee.Hidamari"
+    },
+    {
       "app_id": "io.github.ilya_zlobintsev.LACT",
       "name": "LACT",
       "publisher": "Ilya Zlobintsev",
       "category": "System",
       "store_url": "https://flathub.org/apps/io.github.ilya_zlobintsev.LACT",
-      "popularity_position": 100,
+      "popularity_position": 99,
       "supported_os": [
         "Linux"
       ],
@@ -1292,17 +1279,56 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.ilya_zlobintsev.LACT"
     },
     {
-      "app_id": "org.remmina.Remmina",
-      "name": "Remmina",
-      "publisher": "Hiroyuki_Tanaka",
+      "app_id": "io.github.linx_systems.ClamUI",
+      "name": "ClamUI",
+      "publisher": "ClamUI Contributors",
+      "category": "System",
+      "store_url": "https://flathub.org/apps/io.github.linx_systems.ClamUI",
+      "popularity_position": 100,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.linx_systems.ClamUI"
+    },
+    {
+      "app_id": "io.github.ungoogled_software.ungoogled_chromium",
+      "name": "Ungoogled Chromium",
+      "publisher": "Ungoogled Software",
       "category": "Network",
-      "store_url": "https://flathub.org/apps/org.remmina.Remmina",
+      "store_url": "https://flathub.org/apps/io.github.ungoogled_software.ungoogled_chromium",
       "popularity_position": 101,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.remmina.Remmina"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.ungoogled_software.ungoogled_chromium"
+    },
+    {
+      "app_id": "io.github.Faugus.faugus-launcher",
+      "name": "Faugus",
+      "publisher": "Faugus",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/io.github.Faugus.faugus-launcher",
+      "popularity_position": 102,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.Faugus.faugus-launcher"
+    },
+    {
+      "app_id": "app.rufin.rufin",
+      "name": "Rufin",
+      "publisher": "screwy",
+      "category": "AudioVideo",
+      "store_url": "https://flathub.org/apps/app.rufin.rufin",
+      "popularity_position": 103,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/app.rufin.rufin"
     },
     {
       "app_id": "com.wps.Office",
@@ -1310,7 +1336,7 @@
       "publisher": "Kingsoft Office Corporation",
       "category": "Office",
       "store_url": "https://flathub.org/apps/com.wps.Office",
-      "popularity_position": 102,
+      "popularity_position": 104,
       "supported_os": [
         "Linux"
       ],
@@ -1323,7 +1349,7 @@
       "publisher": "Team Kodi",
       "category": "AudioVideo",
       "store_url": "https://flathub.org/apps/tv.kodi.Kodi",
-      "popularity_position": 103,
+      "popularity_position": 105,
       "supported_os": [
         "Linux"
       ],
@@ -1331,12 +1357,25 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/tv.kodi.Kodi"
     },
     {
+      "app_id": "org.remmina.Remmina",
+      "name": "Remmina",
+      "publisher": "Hiroyuki_Tanaka",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/org.remmina.Remmina",
+      "popularity_position": 106,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.remmina.Remmina"
+    },
+    {
       "app_id": "com.modrinth.ModrinthApp",
       "name": "Modrinth App",
       "publisher": "Rinth, Inc",
       "category": "Game",
       "store_url": "https://flathub.org/apps/com.modrinth.ModrinthApp",
-      "popularity_position": 104,
+      "popularity_position": 107,
       "supported_os": [
         "Linux"
       ],
@@ -1344,77 +1383,12 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.modrinth.ModrinthApp"
     },
     {
-      "app_id": "org.gnome.Showtime",
-      "name": "Video Player",
-      "publisher": "The GNOME Project",
-      "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/org.gnome.Showtime",
-      "popularity_position": 105,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Showtime"
-    },
-    {
-      "app_id": "com.github.IsmaelMartinez.teams_for_linux",
-      "name": "Portal for Teams",
-      "publisher": "Ismael Martinez",
-      "category": "Chat",
-      "store_url": "https://flathub.org/apps/com.github.IsmaelMartinez.teams_for_linux",
-      "popularity_position": 106,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.IsmaelMartinez.teams_for_linux"
-    },
-    {
-      "app_id": "com.vivaldi.Vivaldi",
-      "name": "Vivaldi",
-      "publisher": "Vivaldi Technologies",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/com.vivaldi.Vivaldi",
-      "popularity_position": 107,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.vivaldi.Vivaldi"
-    },
-    {
-      "app_id": "org.gnome.Boxes",
-      "name": "Boxes",
-      "publisher": "The GNOME Project",
-      "category": "System",
-      "store_url": "https://flathub.org/apps/org.gnome.Boxes",
-      "popularity_position": 108,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Boxes"
-    },
-    {
-      "app_id": "rocks.shy.VacuumTube",
-      "name": "VacuumTube",
-      "publisher": "shy",
-      "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/rocks.shy.VacuumTube",
-      "popularity_position": 109,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/rocks.shy.VacuumTube"
-    },
-    {
       "app_id": "org.nickvision.tubeconverter",
       "name": "Parabolic",
       "publisher": "Nickvision",
       "category": "AudioVideo",
       "store_url": "https://flathub.org/apps/org.nickvision.tubeconverter",
-      "popularity_position": 110,
+      "popularity_position": 108,
       "supported_os": [
         "Linux"
       ],
@@ -1422,51 +1396,12 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.nickvision.tubeconverter"
     },
     {
-      "app_id": "com.anydesk.Anydesk",
-      "name": "AnyDesk",
-      "publisher": "AnyDesk Software GmbH",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/com.anydesk.Anydesk",
-      "popularity_position": 111,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.anydesk.Anydesk"
-    },
-    {
-      "app_id": "com.opera.opera-gx",
-      "name": "Opera GX",
-      "publisher": "Opera",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/com.opera.opera-gx",
-      "popularity_position": 112,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.opera.opera-gx"
-    },
-    {
-      "app_id": "io.github.linx_systems.ClamUI",
-      "name": "ClamUI",
-      "publisher": "ClamUI Contributors",
-      "category": "System",
-      "store_url": "https://flathub.org/apps/io.github.linx_systems.ClamUI",
-      "popularity_position": 113,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.linx_systems.ClamUI"
-    },
-    {
       "app_id": "com.dec05eba.gpu_screen_recorder",
       "name": "GPU Screen Recorder",
       "publisher": "dec05eba",
       "category": "AudioVideo",
       "store_url": "https://flathub.org/apps/com.dec05eba.gpu_screen_recorder",
-      "popularity_position": 114,
+      "popularity_position": 109,
       "supported_os": [
         "Linux"
       ],
@@ -1474,17 +1409,30 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.dec05eba.gpu_screen_recorder"
     },
     {
-      "app_id": "org.jdownloader.JDownloader",
-      "name": "JDownloader",
-      "publisher": "Appwork GmbH",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/org.jdownloader.JDownloader",
-      "popularity_position": 115,
+      "app_id": "org.gnome.Boxes",
+      "name": "Boxes",
+      "publisher": "The GNOME Project",
+      "category": "System",
+      "store_url": "https://flathub.org/apps/org.gnome.Boxes",
+      "popularity_position": 110,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.jdownloader.JDownloader"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Boxes"
+    },
+    {
+      "app_id": "com.github.IsmaelMartinez.teams_for_linux",
+      "name": "Portal for Teams",
+      "publisher": "Ismael Martinez",
+      "category": "Chat",
+      "store_url": "https://flathub.org/apps/com.github.IsmaelMartinez.teams_for_linux",
+      "popularity_position": 111,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.IsmaelMartinez.teams_for_linux"
     },
     {
       "app_id": "org.kde.okular",
@@ -1492,7 +1440,7 @@
       "publisher": "KDE",
       "category": "Graphics",
       "store_url": "https://flathub.org/apps/org.kde.okular",
-      "popularity_position": 116,
+      "popularity_position": 112,
       "supported_os": [
         "Linux"
       ],
@@ -1500,17 +1448,186 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kde.okular"
     },
     {
-      "app_id": "org.gnome.SimpleScan",
-      "name": "Document Scanner",
+      "app_id": "org.jdownloader.JDownloader",
+      "name": "JDownloader",
+      "publisher": "Appwork GmbH",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/org.jdownloader.JDownloader",
+      "popularity_position": 113,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.jdownloader.JDownloader"
+    },
+    {
+      "app_id": "org.gnome.Firmware",
+      "name": "Firmware",
+      "publisher": "Richard Hughes",
+      "category": "System",
+      "store_url": "https://flathub.org/apps/org.gnome.Firmware",
+      "popularity_position": 114,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Firmware"
+    },
+    {
+      "app_id": "com.vivaldi.Vivaldi",
+      "name": "Vivaldi",
+      "publisher": "Vivaldi Technologies",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/com.vivaldi.Vivaldi",
+      "popularity_position": 115,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.vivaldi.Vivaldi"
+    },
+    {
+      "app_id": "org.gnome.TextEditor",
+      "name": "Text Editor",
       "publisher": "The GNOME Project",
-      "category": "Graphics",
-      "store_url": "https://flathub.org/apps/org.gnome.SimpleScan",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/org.gnome.TextEditor",
+      "popularity_position": 116,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.TextEditor"
+    },
+    {
+      "app_id": "org.shotcut.Shotcut",
+      "name": "Shotcut",
+      "publisher": "Meltytech, LLC",
+      "category": "AudioVideo",
+      "store_url": "https://flathub.org/apps/org.shotcut.Shotcut",
       "popularity_position": 117,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.SimpleScan"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.shotcut.Shotcut"
+    },
+    {
+      "app_id": "rocks.shy.VacuumTube",
+      "name": "VacuumTube",
+      "publisher": "shy",
+      "category": "AudioVideo",
+      "store_url": "https://flathub.org/apps/rocks.shy.VacuumTube",
+      "popularity_position": 118,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/rocks.shy.VacuumTube"
+    },
+    {
+      "app_id": "com.opera.opera-gx",
+      "name": "Opera GX",
+      "publisher": "Opera",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/com.opera.opera-gx",
+      "popularity_position": 119,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.opera.opera-gx"
+    },
+    {
+      "app_id": "org.gnome.Weather",
+      "name": "Weather",
+      "publisher": "The GNOME Project",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/org.gnome.Weather",
+      "popularity_position": 120,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Weather"
+    },
+    {
+      "app_id": "com.logseq.Logseq",
+      "name": "Logseq",
+      "publisher": "Logseq, Inc.",
+      "category": "Office",
+      "store_url": "https://flathub.org/apps/com.logseq.Logseq",
+      "popularity_position": 121,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.logseq.Logseq"
+    },
+    {
+      "app_id": "org.gnome.clocks",
+      "name": "Clocks",
+      "publisher": "The GNOME Project",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/org.gnome.clocks",
+      "popularity_position": 122,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.clocks"
+    },
+    {
+      "app_id": "com.anydesk.Anydesk",
+      "name": "AnyDesk",
+      "publisher": "AnyDesk Software GmbH",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/com.anydesk.Anydesk",
+      "popularity_position": 123,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.anydesk.Anydesk"
+    },
+    {
+      "app_id": "com.ranfdev.DistroShelf",
+      "name": "DistroShelf",
+      "publisher": "Lorenzo Miglietta",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/com.ranfdev.DistroShelf",
+      "popularity_position": 124,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.ranfdev.DistroShelf"
+    },
+    {
+      "app_id": "com.github.johnfactotum.Foliate",
+      "name": "Foliate",
+      "publisher": "John Factotum",
+      "category": "Office",
+      "store_url": "https://flathub.org/apps/com.github.johnfactotum.Foliate",
+      "popularity_position": 125,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.johnfactotum.Foliate"
+    },
+    {
+      "app_id": "io.github.alainm23.planify",
+      "name": "Planify",
+      "publisher": "Alain",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/io.github.alainm23.planify",
+      "popularity_position": 126,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.alainm23.planify"
     },
     {
       "app_id": "org.openrgb.OpenRGB",
@@ -1518,7 +1635,7 @@
       "publisher": "Adam Honse, OpenRGB Team",
       "category": "Utility",
       "store_url": "https://flathub.org/apps/org.openrgb.OpenRGB",
-      "popularity_position": 118,
+      "popularity_position": 127,
       "supported_os": [
         "Linux"
       ],
@@ -1531,7 +1648,7 @@
       "publisher": "KDE",
       "category": "System",
       "store_url": "https://flathub.org/apps/org.kde.konsole",
-      "popularity_position": 119,
+      "popularity_position": 128,
       "supported_os": [
         "Linux"
       ],
@@ -1539,181 +1656,12 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kde.konsole"
     },
     {
-      "app_id": "org.shotcut.Shotcut",
-      "name": "Shotcut",
-      "publisher": "Meltytech, LLC",
-      "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/org.shotcut.Shotcut",
-      "popularity_position": 120,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.shotcut.Shotcut"
-    },
-    {
-      "app_id": "org.deskflow.deskflow",
-      "name": "Deskflow",
-      "publisher": "Deskflow Developers",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/org.deskflow.deskflow",
-      "popularity_position": 121,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.deskflow.deskflow"
-    },
-    {
-      "app_id": "org.kde.dolphin",
-      "name": "Dolphin",
-      "publisher": "KDE",
-      "category": "System",
-      "store_url": "https://flathub.org/apps/org.kde.dolphin",
-      "popularity_position": 122,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kde.dolphin"
-    },
-    {
-      "app_id": "space.bigrat.mocktail",
-      "name": "Mocktail",
-      "publisher": "Mocktail Project Authors",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/space.bigrat.mocktail",
-      "popularity_position": 123,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/space.bigrat.mocktail"
-    },
-    {
-      "app_id": "app.rufin.rufin",
-      "name": "Rufin",
-      "publisher": "screwy",
-      "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/app.rufin.rufin",
-      "popularity_position": 124,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/app.rufin.rufin"
-    },
-    {
-      "app_id": "org.gnome.TextEditor",
-      "name": "Text Editor",
-      "publisher": "The GNOME Project",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/org.gnome.TextEditor",
-      "popularity_position": 125,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.TextEditor"
-    },
-    {
-      "app_id": "com.belmoussaoui.Authenticator",
-      "name": "Authenticator",
-      "publisher": "Bilal Elmoussaoui",
-      "category": "Security",
-      "store_url": "https://flathub.org/apps/com.belmoussaoui.Authenticator",
-      "popularity_position": 126,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.belmoussaoui.Authenticator"
-    },
-    {
-      "app_id": "org.kde.isoimagewriter",
-      "name": "ISO Image Writer",
-      "publisher": "KDE",
-      "category": "System",
-      "store_url": "https://flathub.org/apps/org.kde.isoimagewriter",
-      "popularity_position": 127,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kde.isoimagewriter"
-    },
-    {
-      "app_id": "com.opera.Opera",
-      "name": "Opera",
-      "publisher": "Opera",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/com.opera.Opera",
-      "popularity_position": 128,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.opera.Opera"
-    },
-    {
-      "app_id": "org.gnome.Firmware",
-      "name": "Firmware",
-      "publisher": "Richard Hughes",
-      "category": "System",
-      "store_url": "https://flathub.org/apps/org.gnome.Firmware",
-      "popularity_position": 129,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Firmware"
-    },
-    {
-      "app_id": "net.retrodeck.retrodeck",
-      "name": "RetroDECK",
-      "publisher": "RetroDECK Team",
-      "category": "Emulator",
-      "store_url": "https://flathub.org/apps/net.retrodeck.retrodeck",
-      "popularity_position": 130,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.retrodeck.retrodeck"
-    },
-    {
-      "app_id": "com.jeffser.Alpaca",
-      "name": "Alpaca",
-      "publisher": "Jeffry Samuel Eduarte Rojas",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/com.jeffser.Alpaca",
-      "popularity_position": 131,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.jeffser.Alpaca"
-    },
-    {
-      "app_id": "com.ranfdev.DistroShelf",
-      "name": "DistroShelf",
-      "publisher": "Lorenzo Miglietta",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/com.ranfdev.DistroShelf",
-      "popularity_position": 132,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.ranfdev.DistroShelf"
-    },
-    {
       "app_id": "com.prusa3d.PrusaSlicer",
       "name": "PrusaSlicer",
       "publisher": "Prusa Research a.s",
       "category": "Graphics",
       "store_url": "https://flathub.org/apps/com.prusa3d.PrusaSlicer",
-      "popularity_position": 133,
+      "popularity_position": 129,
       "supported_os": [
         "Linux"
       ],
@@ -1721,108 +1669,43 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.prusa3d.PrusaSlicer"
     },
     {
-      "app_id": "ai.lmstudio.lm-studio",
-      "name": "LM Studio",
-      "publisher": "Element Labs, Inc.",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/ai.lmstudio.lm-studio",
-      "popularity_position": 134,
+      "app_id": "com.overwolf.curseforge",
+      "name": "CurseForge",
+      "publisher": "Overwolf",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/com.overwolf.curseforge",
+      "popularity_position": 130,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/ai.lmstudio.lm-studio"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.overwolf.curseforge"
     },
     {
-      "app_id": "org.gnome.clocks",
-      "name": "Clocks",
-      "publisher": "The GNOME Project",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/org.gnome.clocks",
-      "popularity_position": 135,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.clocks"
-    },
-    {
-      "app_id": "org.flameshot.Flameshot",
-      "name": "Flameshot",
-      "publisher": "Flameshot Developers",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/org.flameshot.Flameshot",
-      "popularity_position": 136,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.flameshot.Flameshot"
-    },
-    {
-      "app_id": "org.gnome.Weather",
-      "name": "Weather",
-      "publisher": "The GNOME Project",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/org.gnome.Weather",
-      "popularity_position": 137,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Weather"
-    },
-    {
-      "app_id": "com.github.johnfactotum.Foliate",
-      "name": "Foliate",
-      "publisher": "John Factotum",
-      "category": "Office",
-      "store_url": "https://flathub.org/apps/com.github.johnfactotum.Foliate",
-      "popularity_position": 138,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.johnfactotum.Foliate"
-    },
-    {
-      "app_id": "org.freedownloadmanager.Manager",
-      "name": "Free Download Manager",
-      "publisher": "FreeDownloadManager Team",
+      "app_id": "com.opera.Opera",
+      "name": "Opera",
+      "publisher": "Opera",
       "category": "Network",
-      "store_url": "https://flathub.org/apps/org.freedownloadmanager.Manager",
-      "popularity_position": 139,
+      "store_url": "https://flathub.org/apps/com.opera.Opera",
+      "popularity_position": 131,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.freedownloadmanager.Manager"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.opera.Opera"
     },
     {
-      "app_id": "org.gnome.NetworkDisplays",
-      "name": "GNOME Network Displays",
-      "publisher": "Benjamin Berg, Christian Glombek",
-      "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/org.gnome.NetworkDisplays",
-      "popularity_position": 140,
+      "app_id": "com.jeffser.Alpaca",
+      "name": "Alpaca",
+      "publisher": "Jeffry Samuel Eduarte Rojas",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/com.jeffser.Alpaca",
+      "popularity_position": 132,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.NetworkDisplays"
-    },
-    {
-      "app_id": "me.proton.Mail",
-      "name": "Proton Mail",
-      "publisher": "Proton AG",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/me.proton.Mail",
-      "popularity_position": 141,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/me.proton.Mail"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.jeffser.Alpaca"
     },
     {
       "app_id": "org.gnome.Maps",
@@ -1830,7 +1713,7 @@
       "publisher": "The GNOME Project",
       "category": "Utility",
       "store_url": "https://flathub.org/apps/org.gnome.Maps",
-      "popularity_position": 142,
+      "popularity_position": 133,
       "supported_os": [
         "Linux"
       ],
@@ -1838,134 +1721,17 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Maps"
     },
     {
-      "app_id": "de.schmidhuberj.DieBahn",
-      "name": "Railway",
-      "publisher": "Julian Schmidhuber",
-      "category": "Maps",
-      "store_url": "https://flathub.org/apps/de.schmidhuberj.DieBahn",
-      "popularity_position": 143,
+      "app_id": "org.kde.isoimagewriter",
+      "name": "ISO Image Writer",
+      "publisher": "KDE",
+      "category": "System",
+      "store_url": "https://flathub.org/apps/org.kde.isoimagewriter",
+      "popularity_position": 134,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/de.schmidhuberj.DieBahn"
-    },
-    {
-      "app_id": "cc.arduino.IDE2",
-      "name": "Arduino IDE v2",
-      "publisher": "Arduino SA",
-      "category": "Development",
-      "store_url": "https://flathub.org/apps/cc.arduino.IDE2",
-      "popularity_position": 144,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/cc.arduino.IDE2"
-    },
-    {
-      "app_id": "io.podman_desktop.PodmanDesktop",
-      "name": "Podman Desktop",
-      "publisher": "Red Hat, Inc.",
-      "category": "Development",
-      "store_url": "https://flathub.org/apps/io.podman_desktop.PodmanDesktop",
-      "popularity_position": 145,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.podman_desktop.PodmanDesktop"
-    },
-    {
-      "app_id": "io.github.cosmic_utils.camera",
-      "name": "Camera",
-      "publisher": "Frederic Laing",
-      "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/io.github.cosmic_utils.camera",
-      "popularity_position": 146,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.cosmic_utils.camera"
-    },
-    {
-      "app_id": "io.gitlab.liferooter.TextPieces",
-      "name": "Text Pieces",
-      "publisher": "Gleb Smirnov",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/io.gitlab.liferooter.TextPieces",
-      "popularity_position": 147,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.gitlab.liferooter.TextPieces"
-    },
-    {
-      "app_id": "net.waterfox.waterfox",
-      "name": "Waterfox",
-      "publisher": "BrowserWorks",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/net.waterfox.waterfox",
-      "popularity_position": 148,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.waterfox.waterfox"
-    },
-    {
-      "app_id": "io.dbeaver.DBeaverCommunity",
-      "name": "DBeaver Community",
-      "publisher": "DBeaver Corporation",
-      "category": "IDE",
-      "store_url": "https://flathub.org/apps/io.dbeaver.DBeaverCommunity",
-      "popularity_position": 149,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.dbeaver.DBeaverCommunity"
-    },
-    {
-      "app_id": "io.github.db_mobile.resonance",
-      "name": "Resonance",
-      "publisher": "Dennis Blümer",
-      "category": "Development",
-      "store_url": "https://flathub.org/apps/io.github.db_mobile.resonance",
-      "popularity_position": 150,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.db_mobile.resonance"
-    },
-    {
-      "app_id": "io.mpv.Mpv",
-      "name": "mpv",
-      "publisher": "The mpv player contributors",
-      "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/io.mpv.Mpv",
-      "popularity_position": 151,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.mpv.Mpv"
-    },
-    {
-      "app_id": "com.google.AndroidStudio",
-      "name": "Android Studio",
-      "publisher": "Android Open Source Project",
-      "category": "Development",
-      "store_url": "https://flathub.org/apps/com.google.AndroidStudio",
-      "popularity_position": 152,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.google.AndroidStudio"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kde.isoimagewriter"
     },
     {
       "app_id": "org.gnome.Calendar",
@@ -1973,7 +1739,7 @@
       "publisher": "The GNOME Project",
       "category": "Office",
       "store_url": "https://flathub.org/apps/org.gnome.Calendar",
-      "popularity_position": 153,
+      "popularity_position": 135,
       "supported_os": [
         "Linux"
       ],
@@ -1981,160 +1747,82 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Calendar"
     },
     {
-      "app_id": "org.filezillaproject.Filezilla",
-      "name": "FileZilla",
-      "publisher": "Tim Kosse",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/org.filezillaproject.Filezilla",
-      "popularity_position": 154,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.filezillaproject.Filezilla"
-    },
-    {
-      "app_id": "com.calibre_ebook.calibre",
-      "name": "calibre",
-      "publisher": "Kovid Goyal",
-      "category": "Office",
-      "store_url": "https://flathub.org/apps/com.calibre_ebook.calibre",
-      "popularity_position": 155,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.calibre_ebook.calibre"
-    },
-    {
-      "app_id": "org.azahar_emu.Azahar",
-      "name": "Azahar",
-      "publisher": "Azahar Emulator Developers",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/org.azahar_emu.Azahar",
-      "popularity_position": 156,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.azahar_emu.Azahar"
-    },
-    {
-      "app_id": "eu.betterbird.Betterbird",
-      "name": "Betterbird",
-      "publisher": "Betterbird Project",
-      "category": "Calendar",
-      "store_url": "https://flathub.org/apps/eu.betterbird.Betterbird",
-      "popularity_position": 157,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/eu.betterbird.Betterbird"
-    },
-    {
-      "app_id": "net.ankiweb.Anki",
-      "name": "Anki",
-      "publisher": "Damien Elmes",
-      "category": "Education",
-      "store_url": "https://flathub.org/apps/net.ankiweb.Anki",
-      "popularity_position": 158,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.ankiweb.Anki"
-    },
-    {
-      "app_id": "io.github.aandrew_me.ytdn",
-      "name": "ytDownloader",
-      "publisher": "Andrew",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/io.github.aandrew_me.ytdn",
-      "popularity_position": 159,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.aandrew_me.ytdn"
-    },
-    {
-      "app_id": "io.github.thetumultuousunicornofdarkness.cpu-x",
-      "name": "CPU-X",
-      "publisher": "The Tumultuous Unicorn Of Darkness",
+      "app_id": "org.kde.dolphin",
+      "name": "Dolphin",
+      "publisher": "KDE",
       "category": "System",
-      "store_url": "https://flathub.org/apps/io.github.thetumultuousunicornofdarkness.cpu-x",
-      "popularity_position": 160,
+      "store_url": "https://flathub.org/apps/org.kde.dolphin",
+      "popularity_position": 136,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.thetumultuousunicornofdarkness.cpu-x"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kde.dolphin"
     },
     {
-      "app_id": "io.github.giantpinkrobots.bootqt",
-      "name": "Bootqt",
-      "publisher": "Giant Pink Robots!",
+      "app_id": "net.retrodeck.retrodeck",
+      "name": "RetroDECK",
+      "publisher": "RetroDECK Team",
+      "category": "Emulator",
+      "store_url": "https://flathub.org/apps/net.retrodeck.retrodeck",
+      "popularity_position": 137,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.retrodeck.retrodeck"
+    },
+    {
+      "app_id": "ai.lmstudio.lm-studio",
+      "name": "LM Studio",
+      "publisher": "Element Labs, Inc.",
       "category": "Utility",
-      "store_url": "https://flathub.org/apps/io.github.giantpinkrobots.bootqt",
-      "popularity_position": 161,
+      "store_url": "https://flathub.org/apps/ai.lmstudio.lm-studio",
+      "popularity_position": 138,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.giantpinkrobots.bootqt"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/ai.lmstudio.lm-studio"
     },
     {
-      "app_id": "page.tesk.Refine",
-      "name": "Refine",
-      "publisher": "Hari Rana (TheEvilSkeleton)",
+      "app_id": "org.deskflow.deskflow",
+      "name": "Deskflow",
+      "publisher": "Deskflow Developers",
       "category": "Utility",
-      "store_url": "https://flathub.org/apps/page.tesk.Refine",
-      "popularity_position": 162,
+      "store_url": "https://flathub.org/apps/org.deskflow.deskflow",
+      "popularity_position": 139,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/page.tesk.Refine"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.deskflow.deskflow"
     },
     {
-      "app_id": "io.github.unknownskl.greenlight",
-      "name": "Greenlight",
-      "publisher": "UnknownSKL",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/io.github.unknownskl.greenlight",
-      "popularity_position": 163,
+      "app_id": "org.gnome.SimpleScan",
+      "name": "Document Scanner",
+      "publisher": "The GNOME Project",
+      "category": "Graphics",
+      "store_url": "https://flathub.org/apps/org.gnome.SimpleScan",
+      "popularity_position": 140,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.unknownskl.greenlight"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.SimpleScan"
     },
     {
-      "app_id": "org.kde.haruna",
-      "name": "Haruna",
-      "publisher": "George Florea Bănuș",
+      "app_id": "org.gnome.NetworkDisplays",
+      "name": "GNOME Network Displays",
+      "publisher": "Benjamin Berg, Christian Glombek",
       "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/org.kde.haruna",
-      "popularity_position": 164,
+      "store_url": "https://flathub.org/apps/org.gnome.NetworkDisplays",
+      "popularity_position": 141,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kde.haruna"
-    },
-    {
-      "app_id": "io.github.shiftey.Desktop",
-      "name": "GitHub Desktop",
-      "publisher": "shiftkey",
-      "category": "Development",
-      "store_url": "https://flathub.org/apps/io.github.shiftey.Desktop",
-      "popularity_position": 165,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.shiftey.Desktop"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.NetworkDisplays"
     },
     {
       "app_id": "be.alexandervanhee.gradia",
@@ -2142,7 +1830,7 @@
       "publisher": "Alexander Vanhee",
       "category": "Graphics",
       "store_url": "https://flathub.org/apps/be.alexandervanhee.gradia",
-      "popularity_position": 166,
+      "popularity_position": 142,
       "supported_os": [
         "Linux"
       ],
@@ -2150,17 +1838,30 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/be.alexandervanhee.gradia"
     },
     {
-      "app_id": "ai.opencode.opencode",
-      "name": "OpenCode",
-      "publisher": "Anomaly Innovations Inc.",
-      "category": "Development",
-      "store_url": "https://flathub.org/apps/ai.opencode.opencode",
-      "popularity_position": 167,
+      "app_id": "net.waterfox.waterfox",
+      "name": "Waterfox",
+      "publisher": "BrowserWorks",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/net.waterfox.waterfox",
+      "popularity_position": 143,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/ai.opencode.opencode"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.waterfox.waterfox"
+    },
+    {
+      "app_id": "org.flameshot.Flameshot",
+      "name": "Flameshot",
+      "publisher": "Flameshot Developers",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/org.flameshot.Flameshot",
+      "popularity_position": 144,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.flameshot.Flameshot"
     },
     {
       "app_id": "org.gnome.font-viewer",
@@ -2168,7 +1869,7 @@
       "publisher": "The GNOME Project",
       "category": "Utility",
       "store_url": "https://flathub.org/apps/org.gnome.font-viewer",
-      "popularity_position": 168,
+      "popularity_position": 145,
       "supported_os": [
         "Linux"
       ],
@@ -2176,108 +1877,147 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.font-viewer"
     },
     {
-      "app_id": "ai.jan.Jan",
-      "name": "Jan",
-      "publisher": "Menlo Research Pte. Ltd.",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/ai.jan.Jan",
-      "popularity_position": 169,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/ai.jan.Jan"
-    },
-    {
-      "app_id": "net.rpcs3.RPCS3",
-      "name": "RPCS3",
-      "publisher": "RPCS3 Developers",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/net.rpcs3.RPCS3",
-      "popularity_position": 170,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.rpcs3.RPCS3"
-    },
-    {
-      "app_id": "com.slack.Slack",
-      "name": "Slack",
-      "publisher": "Slack Technologies Inc.",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/com.slack.Slack",
-      "popularity_position": 171,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.slack.Slack"
-    },
-    {
-      "app_id": "com.makemkv.MakeMKV",
-      "name": "MakeMKV",
-      "publisher": "GuinpinSoft inc",
+      "app_id": "io.mpv.Mpv",
+      "name": "mpv",
+      "publisher": "The mpv player contributors",
       "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/com.makemkv.MakeMKV",
-      "popularity_position": 172,
+      "store_url": "https://flathub.org/apps/io.mpv.Mpv",
+      "popularity_position": 146,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.makemkv.MakeMKV"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.mpv.Mpv"
     },
     {
-      "app_id": "io.github.alainm23.planify",
-      "name": "Planify",
-      "publisher": "Alain",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/io.github.alainm23.planify",
-      "popularity_position": 173,
+      "app_id": "io.github.cosmic_utils.camera",
+      "name": "Camera",
+      "publisher": "Frederic Laing",
+      "category": "AudioVideo",
+      "store_url": "https://flathub.org/apps/io.github.cosmic_utils.camera",
+      "popularity_position": 147,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.alainm23.planify"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.cosmic_utils.camera"
     },
     {
-      "app_id": "com.ktechpit.ultimate-media-downloader",
-      "name": "Ultimate Media Downloader",
-      "publisher": "Keshav Bhatt",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/com.ktechpit.ultimate-media-downloader",
-      "popularity_position": 174,
+      "app_id": "net.ankiweb.Anki",
+      "name": "Anki",
+      "publisher": "Damien Elmes",
+      "category": "Education",
+      "store_url": "https://flathub.org/apps/net.ankiweb.Anki",
+      "popularity_position": 148,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.ktechpit.ultimate-media-downloader"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.ankiweb.Anki"
     },
     {
-      "app_id": "com.logseq.Logseq",
-      "name": "Logseq",
-      "publisher": "Logseq, Inc.",
+      "app_id": "me.proton.Mail",
+      "name": "Proton Mail",
+      "publisher": "Proton AG",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/me.proton.Mail",
+      "popularity_position": 149,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/me.proton.Mail"
+    },
+    {
+      "app_id": "org.freedownloadmanager.Manager",
+      "name": "Free Download Manager",
+      "publisher": "FreeDownloadManager Team",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/org.freedownloadmanager.Manager",
+      "popularity_position": 150,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.freedownloadmanager.Manager"
+    },
+    {
+      "app_id": "com.belmoussaoui.Authenticator",
+      "name": "Authenticator",
+      "publisher": "Bilal Elmoussaoui",
+      "category": "Security",
+      "store_url": "https://flathub.org/apps/com.belmoussaoui.Authenticator",
+      "popularity_position": 151,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.belmoussaoui.Authenticator"
+    },
+    {
+      "app_id": "com.calibre_ebook.calibre",
+      "name": "calibre",
+      "publisher": "Kovid Goyal",
       "category": "Office",
-      "store_url": "https://flathub.org/apps/com.logseq.Logseq",
-      "popularity_position": 175,
+      "store_url": "https://flathub.org/apps/com.calibre_ebook.calibre",
+      "popularity_position": 152,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.logseq.Logseq"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.calibre_ebook.calibre"
     },
     {
-      "app_id": "dev.zed.Zed",
-      "name": "Zed",
-      "publisher": "Zed Industries, Inc.",
-      "category": "Development",
-      "store_url": "https://flathub.org/apps/dev.zed.Zed",
-      "popularity_position": 176,
+      "app_id": "io.github.aandrew_me.ytdn",
+      "name": "ytDownloader",
+      "publisher": "Andrew",
+      "category": "AudioVideo",
+      "store_url": "https://flathub.org/apps/io.github.aandrew_me.ytdn",
+      "popularity_position": 153,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/dev.zed.Zed"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.aandrew_me.ytdn"
+    },
+    {
+      "app_id": "io.dbeaver.DBeaverCommunity",
+      "name": "DBeaver Community",
+      "publisher": "DBeaver Corporation",
+      "category": "IDE",
+      "store_url": "https://flathub.org/apps/io.dbeaver.DBeaverCommunity",
+      "popularity_position": 154,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.dbeaver.DBeaverCommunity"
+    },
+    {
+      "app_id": "space.bigrat.mocktail",
+      "name": "Mocktail",
+      "publisher": "Mocktail Project Authors",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/space.bigrat.mocktail",
+      "popularity_position": 155,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/space.bigrat.mocktail"
+    },
+    {
+      "app_id": "com.google.AndroidStudio",
+      "name": "Android Studio",
+      "publisher": "Android Open Source Project",
+      "category": "Development",
+      "store_url": "https://flathub.org/apps/com.google.AndroidStudio",
+      "popularity_position": 156,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.google.AndroidStudio"
     },
     {
       "app_id": "com.github.xournalpp.xournalpp",
@@ -2285,7 +2025,7 @@
       "publisher": "Xournalpp Developers",
       "category": "Office",
       "store_url": "https://flathub.org/apps/com.github.xournalpp.xournalpp",
-      "popularity_position": 177,
+      "popularity_position": 157,
       "supported_os": [
         "Linux"
       ],
@@ -2293,95 +2033,251 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.xournalpp.xournalpp"
     },
     {
-      "app_id": "com.github.Rosalie241.RMG",
-      "name": "Rosalie's Mupen GUI",
-      "publisher": "Rosalie",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/com.github.Rosalie241.RMG",
-      "popularity_position": 178,
+      "app_id": "org.kde.haruna",
+      "name": "Haruna",
+      "publisher": "George Florea Bănuș",
+      "category": "AudioVideo",
+      "store_url": "https://flathub.org/apps/org.kde.haruna",
+      "popularity_position": 158,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.Rosalie241.RMG"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kde.haruna"
     },
     {
-      "app_id": "io.github.amit9838.mousam",
-      "name": "Mousam",
-      "publisher": "Amit Chaudhary",
+      "app_id": "com.makemkv.MakeMKV",
+      "name": "MakeMKV",
+      "publisher": "GuinpinSoft inc",
+      "category": "AudioVideo",
+      "store_url": "https://flathub.org/apps/com.makemkv.MakeMKV",
+      "popularity_position": 159,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.makemkv.MakeMKV"
+    },
+    {
+      "app_id": "org.gnome.Decibels",
+      "name": "Audio Player",
+      "publisher": "The GNOME Project",
+      "category": "Music",
+      "store_url": "https://flathub.org/apps/org.gnome.Decibels",
+      "popularity_position": 160,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Decibels"
+    },
+    {
+      "app_id": "org.gnome.Characters",
+      "name": "Characters",
+      "publisher": "The GNOME Project",
       "category": "Utility",
-      "store_url": "https://flathub.org/apps/io.github.amit9838.mousam",
-      "popularity_position": 179,
+      "store_url": "https://flathub.org/apps/org.gnome.Characters",
+      "popularity_position": 161,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.amit9838.mousam"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Characters"
     },
     {
-      "app_id": "org.virt_manager.virt-manager",
-      "name": "Virtual Machine Manager",
-      "publisher": "The Virtual Machine Manager contributors",
+      "app_id": "org.filezillaproject.Filezilla",
+      "name": "FileZilla",
+      "publisher": "Tim Kosse",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/org.filezillaproject.Filezilla",
+      "popularity_position": 162,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.filezillaproject.Filezilla"
+    },
+    {
+      "app_id": "ai.opencode.opencode",
+      "name": "OpenCode",
+      "publisher": "Anomaly Innovations Inc.",
+      "category": "Development",
+      "store_url": "https://flathub.org/apps/ai.opencode.opencode",
+      "popularity_position": 163,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/ai.opencode.opencode"
+    },
+    {
+      "app_id": "cc.arduino.IDE2",
+      "name": "Arduino IDE v2",
+      "publisher": "Arduino SA",
+      "category": "Development",
+      "store_url": "https://flathub.org/apps/cc.arduino.IDE2",
+      "popularity_position": 164,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/cc.arduino.IDE2"
+    },
+    {
+      "app_id": "eu.betterbird.Betterbird",
+      "name": "Betterbird",
+      "publisher": "Betterbird Project",
+      "category": "Calendar",
+      "store_url": "https://flathub.org/apps/eu.betterbird.Betterbird",
+      "popularity_position": 165,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/eu.betterbird.Betterbird"
+    },
+    {
+      "app_id": "org.gnome.Logs",
+      "name": "Logs",
+      "publisher": "The GNOME Project",
       "category": "System",
-      "store_url": "https://flathub.org/apps/org.virt_manager.virt-manager",
-      "popularity_position": 180,
+      "store_url": "https://flathub.org/apps/org.gnome.Logs",
+      "popularity_position": 166,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.virt_manager.virt-manager"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Logs"
     },
     {
-      "app_id": "com.nextcloud.desktopclient.nextcloud",
-      "name": "Nextcloud Desktop Client",
-      "publisher": "Nextcloud GmbH",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/com.nextcloud.desktopclient.nextcloud",
-      "popularity_position": 181,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.nextcloud.desktopclient.nextcloud"
-    },
-    {
-      "app_id": "dev.eden_emu.eden",
-      "name": "Eden",
-      "publisher": "Eden Contributors",
+      "app_id": "org.azahar_emu.Azahar",
+      "name": "Azahar",
+      "publisher": "Azahar Emulator Developers",
       "category": "Game",
-      "store_url": "https://flathub.org/apps/dev.eden_emu.eden",
-      "popularity_position": 182,
+      "store_url": "https://flathub.org/apps/org.azahar_emu.Azahar",
+      "popularity_position": 167,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/dev.eden_emu.eden"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.azahar_emu.Azahar"
     },
     {
-      "app_id": "com.warlordsoftwares.youtube-downloader-4ktube",
-      "name": "4KTUBE",
-      "publisher": "Warlord Softwares",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/com.warlordsoftwares.youtube-downloader-4ktube",
-      "popularity_position": 183,
+      "app_id": "io.github.thetumultuousunicornofdarkness.cpu-x",
+      "name": "CPU-X",
+      "publisher": "The Tumultuous Unicorn Of Darkness",
+      "category": "System",
+      "store_url": "https://flathub.org/apps/io.github.thetumultuousunicornofdarkness.cpu-x",
+      "popularity_position": 168,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.warlordsoftwares.youtube-downloader-4ktube"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.thetumultuousunicornofdarkness.cpu-x"
     },
     {
-      "app_id": "me.proton.Pass",
-      "name": "Proton Pass",
-      "publisher": "Proton AG",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/me.proton.Pass",
-      "popularity_position": 184,
+      "app_id": "io.podman_desktop.PodmanDesktop",
+      "name": "Podman Desktop",
+      "publisher": "Red Hat, Inc.",
+      "category": "Development",
+      "store_url": "https://flathub.org/apps/io.podman_desktop.PodmanDesktop",
+      "popularity_position": 169,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/me.proton.Pass"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.podman_desktop.PodmanDesktop"
+    },
+    {
+      "app_id": "org.duckstation.DuckStation",
+      "name": "DuckStation",
+      "publisher": "Stenzek",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/org.duckstation.DuckStation",
+      "popularity_position": 170,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.duckstation.DuckStation"
+    },
+    {
+      "app_id": "ai.jan.Jan",
+      "name": "Jan",
+      "publisher": "Menlo Research Pte. Ltd.",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/ai.jan.Jan",
+      "popularity_position": 171,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/ai.jan.Jan"
+    },
+    {
+      "app_id": "io.github.giantpinkrobots.bootqt",
+      "name": "Bootqt",
+      "publisher": "Giant Pink Robots!",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/io.github.giantpinkrobots.bootqt",
+      "popularity_position": 172,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.giantpinkrobots.bootqt"
+    },
+    {
+      "app_id": "org.gnome.DejaDup",
+      "name": "Déjà Dup Backups",
+      "publisher": "Michael Terry",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/org.gnome.DejaDup",
+      "popularity_position": 173,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.DejaDup"
+    },
+    {
+      "app_id": "dev.zed.Zed",
+      "name": "Zed",
+      "publisher": "Zed Industries, Inc.",
+      "category": "Development",
+      "store_url": "https://flathub.org/apps/dev.zed.Zed",
+      "popularity_position": 174,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/dev.zed.Zed"
+    },
+    {
+      "app_id": "org.gnome.Contacts",
+      "name": "Contacts",
+      "publisher": "The GNOME Project",
+      "category": "Office",
+      "store_url": "https://flathub.org/apps/org.gnome.Contacts",
+      "popularity_position": 175,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Contacts"
+    },
+    {
+      "app_id": "com.ktechpit.ultimate-media-downloader",
+      "name": "Ultimate Media Downloader",
+      "publisher": "Keshav Bhatt",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/com.ktechpit.ultimate-media-downloader",
+      "popularity_position": 176,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.ktechpit.ultimate-media-downloader"
     },
     {
       "app_id": "org.strawberrymusicplayer.strawberry",
@@ -2389,12 +2285,116 @@
       "publisher": "Jonas Kvinge",
       "category": "AudioVideo",
       "store_url": "https://flathub.org/apps/org.strawberrymusicplayer.strawberry",
-      "popularity_position": 185,
+      "popularity_position": 177,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.strawberrymusicplayer.strawberry"
+    },
+    {
+      "app_id": "org.virt_manager.virt-manager",
+      "name": "Virtual Machine Manager",
+      "publisher": "The Virtual Machine Manager contributors",
+      "category": "System",
+      "store_url": "https://flathub.org/apps/org.virt_manager.virt-manager",
+      "popularity_position": 178,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.virt_manager.virt-manager"
+    },
+    {
+      "app_id": "com.warlordsoftwares.youtube-downloader-4ktube",
+      "name": "4KTUBE",
+      "publisher": "Warlord Softwares",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/com.warlordsoftwares.youtube-downloader-4ktube",
+      "popularity_position": 179,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.warlordsoftwares.youtube-downloader-4ktube"
+    },
+    {
+      "app_id": "xyz.xclicker.xclicker",
+      "name": "XClicker",
+      "publisher": "Elliot (Robiot)",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/xyz.xclicker.xclicker",
+      "popularity_position": 180,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/xyz.xclicker.xclicker"
+    },
+    {
+      "app_id": "de.schmidhuberj.DieBahn",
+      "name": "Railway",
+      "publisher": "Julian Schmidhuber",
+      "category": "Maps",
+      "store_url": "https://flathub.org/apps/de.schmidhuberj.DieBahn",
+      "popularity_position": 181,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/de.schmidhuberj.DieBahn"
+    },
+    {
+      "app_id": "net.rpcs3.RPCS3",
+      "name": "RPCS3",
+      "publisher": "RPCS3 Developers",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/net.rpcs3.RPCS3",
+      "popularity_position": 182,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.rpcs3.RPCS3"
+    },
+    {
+      "app_id": "com.nextcloud.desktopclient.nextcloud",
+      "name": "Nextcloud Desktop Client",
+      "publisher": "Nextcloud GmbH",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/com.nextcloud.desktopclient.nextcloud",
+      "popularity_position": 183,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.nextcloud.desktopclient.nextcloud"
+    },
+    {
+      "app_id": "org.godotengine.Godot",
+      "name": "Godot Engine",
+      "publisher": "The Godot Engine Community",
+      "category": "Development",
+      "store_url": "https://flathub.org/apps/org.godotengine.Godot",
+      "popularity_position": 184,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.godotengine.Godot"
+    },
+    {
+      "app_id": "com.github.k4zmu2a.spacecadetpinball",
+      "name": "Space Cadet Pinball",
+      "publisher": "Andrey Muzychenko",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/com.github.k4zmu2a.spacecadetpinball",
+      "popularity_position": 185,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.k4zmu2a.spacecadetpinball"
     },
     {
       "app_id": "net.mkiol.SpeechNote",
@@ -2410,56 +2410,30 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.mkiol.SpeechNote"
     },
     {
-      "app_id": "org.gnome.Characters",
-      "name": "Characters",
-      "publisher": "The GNOME Project",
+      "app_id": "org.gnome.FileRoller",
+      "name": "File Roller",
+      "publisher": "Paolo Bacchilega",
       "category": "Utility",
-      "store_url": "https://flathub.org/apps/org.gnome.Characters",
+      "store_url": "https://flathub.org/apps/org.gnome.FileRoller",
       "popularity_position": 187,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Characters"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.FileRoller"
     },
     {
-      "app_id": "io.github.ryubing.Ryujinx",
-      "name": "Ryujinx (Ryubing)",
-      "publisher": "Ryubing",
-      "category": "Emulator",
-      "store_url": "https://flathub.org/apps/io.github.ryubing.Ryujinx",
+      "app_id": "me.proton.Pass",
+      "name": "Proton Pass",
+      "publisher": "Proton AG",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/me.proton.Pass",
       "popularity_position": 188,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.ryubing.Ryujinx"
-    },
-    {
-      "app_id": "org.godotengine.Godot",
-      "name": "Godot Engine",
-      "publisher": "The Godot Engine Community",
-      "category": "Development",
-      "store_url": "https://flathub.org/apps/org.godotengine.Godot",
-      "popularity_position": 189,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.godotengine.Godot"
-    },
-    {
-      "app_id": "org.gnome.Logs",
-      "name": "Logs",
-      "publisher": "The GNOME Project",
-      "category": "System",
-      "store_url": "https://flathub.org/apps/org.gnome.Logs",
-      "popularity_position": 190,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Logs"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/me.proton.Pass"
     },
     {
       "app_id": "com.valvesoftware.SteamLink",
@@ -2467,12 +2441,38 @@
       "publisher": "Valve Corporation",
       "category": "Game",
       "store_url": "https://flathub.org/apps/com.valvesoftware.SteamLink",
-      "popularity_position": 191,
+      "popularity_position": 189,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.valvesoftware.SteamLink"
+    },
+    {
+      "app_id": "io.github.flattool.Ignition",
+      "name": "Ignition",
+      "publisher": "Heliguy",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/io.github.flattool.Ignition",
+      "popularity_position": 190,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.flattool.Ignition"
+    },
+    {
+      "app_id": "io.github.db_mobile.resonance",
+      "name": "Resonance",
+      "publisher": "Dennis Blümer",
+      "category": "Development",
+      "store_url": "https://flathub.org/apps/io.github.db_mobile.resonance",
+      "popularity_position": 191,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.db_mobile.resonance"
     },
     {
       "app_id": "net.mullvad.MullvadBrowser",
@@ -2488,225 +2488,69 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.mullvad.MullvadBrowser"
     },
     {
-      "app_id": "net.cozic.joplin_desktop",
-      "name": "Joplin",
-      "publisher": "laurent22",
-      "category": "Office",
-      "store_url": "https://flathub.org/apps/net.cozic.joplin_desktop",
+      "app_id": "io.gitlab.liferooter.TextPieces",
+      "name": "Text Pieces",
+      "publisher": "Gleb Smirnov",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/io.gitlab.liferooter.TextPieces",
       "popularity_position": 193,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.cozic.joplin_desktop"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.gitlab.liferooter.TextPieces"
     },
     {
-      "app_id": "tv.plex.PlexDesktop",
-      "name": "Plex",
-      "publisher": "Plex",
-      "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/tv.plex.PlexDesktop",
+      "app_id": "io.github.unknownskl.greenlight",
+      "name": "Greenlight",
+      "publisher": "UnknownSKL",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/io.github.unknownskl.greenlight",
       "popularity_position": 194,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/tv.plex.PlexDesktop"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.unknownskl.greenlight"
     },
     {
-      "app_id": "org.upscayl.Upscayl",
-      "name": "Upscayl",
-      "publisher": "Upscayl",
-      "category": "ImageProcessing",
-      "store_url": "https://flathub.org/apps/org.upscayl.Upscayl",
+      "app_id": "com.slack.Slack",
+      "name": "Slack",
+      "publisher": "Slack Technologies Inc.",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/com.slack.Slack",
       "popularity_position": 195,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.upscayl.Upscayl"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.slack.Slack"
     },
     {
-      "app_id": "org.jellyfin.JellyfinServer",
-      "name": "Jellyfin Server",
-      "publisher": "Jellyfin",
-      "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/org.jellyfin.JellyfinServer",
+      "app_id": "org.gnome.Connections",
+      "name": "Connections",
+      "publisher": "The GNOME Project",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/org.gnome.Connections",
       "popularity_position": 196,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.jellyfin.JellyfinServer"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Connections"
     },
     {
-      "app_id": "io.github.seadve.Kooha",
-      "name": "Kooha",
-      "publisher": "Dave Patrick Caberto",
+      "app_id": "io.github.amit9838.mousam",
+      "name": "Mousam",
+      "publisher": "Amit Chaudhary",
       "category": "Utility",
-      "store_url": "https://flathub.org/apps/io.github.seadve.Kooha",
+      "store_url": "https://flathub.org/apps/io.github.amit9838.mousam",
       "popularity_position": 197,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.seadve.Kooha"
-    },
-    {
-      "app_id": "org.gnome.DejaDup",
-      "name": "Déjà Dup Backups",
-      "publisher": "Michael Terry",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/org.gnome.DejaDup",
-      "popularity_position": 198,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.DejaDup"
-    },
-    {
-      "app_id": "com.surfshark.Surfshark",
-      "name": "Surfshark",
-      "publisher": "Surfshark B.V",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/com.surfshark.Surfshark",
-      "popularity_position": 199,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.surfshark.Surfshark"
-    },
-    {
-      "app_id": "xyz.xclicker.xclicker",
-      "name": "XClicker",
-      "publisher": "Elliot (Robiot)",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/xyz.xclicker.xclicker",
-      "popularity_position": 200,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/xyz.xclicker.xclicker"
-    },
-    {
-      "app_id": "org.duckstation.DuckStation",
-      "name": "DuckStation",
-      "publisher": "Stenzek",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/org.duckstation.DuckStation",
-      "popularity_position": 201,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.duckstation.DuckStation"
-    },
-    {
-      "app_id": "com.getpostman.Postman",
-      "name": "Postman",
-      "publisher": "Postman Inc.",
-      "category": "Development",
-      "store_url": "https://flathub.org/apps/com.getpostman.Postman",
-      "popularity_position": 202,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.getpostman.Postman"
-    },
-    {
-      "app_id": "org.flycast.Flycast",
-      "name": "Flycast",
-      "publisher": "Flyinghead",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/org.flycast.Flycast",
-      "popularity_position": 203,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.flycast.Flycast"
-    },
-    {
-      "app_id": "im.riot.Riot",
-      "name": "Element",
-      "publisher": "Element Creations Ltd",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/im.riot.Riot",
-      "popularity_position": 204,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/im.riot.Riot"
-    },
-    {
-      "app_id": "org.kde.filelight",
-      "name": "Filelight",
-      "publisher": "KDE",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/org.kde.filelight",
-      "popularity_position": 205,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kde.filelight"
-    },
-    {
-      "app_id": "org.kde.kate",
-      "name": "Kate",
-      "publisher": "KDE",
-      "category": "Development",
-      "store_url": "https://flathub.org/apps/org.kde.kate",
-      "popularity_position": 206,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kde.kate"
-    },
-    {
-      "app_id": "org.gnome.Contacts",
-      "name": "Contacts",
-      "publisher": "The GNOME Project",
-      "category": "Office",
-      "store_url": "https://flathub.org/apps/org.gnome.Contacts",
-      "popularity_position": 207,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Contacts"
-    },
-    {
-      "app_id": "org.gnome.World.PikaBackup",
-      "name": "Pika Backup",
-      "publisher": "Small Mammal Collective",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/org.gnome.World.PikaBackup",
-      "popularity_position": 208,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.World.PikaBackup"
-    },
-    {
-      "app_id": "info.cemu.Cemu",
-      "name": "Cemu",
-      "publisher": "Cemu Project",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/info.cemu.Cemu",
-      "popularity_position": 209,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/info.cemu.Cemu"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.amit9838.mousam"
     },
     {
       "app_id": "org.kde.gwenview",
@@ -2714,7 +2558,7 @@
       "publisher": "KDE",
       "category": "Graphics",
       "store_url": "https://flathub.org/apps/org.kde.gwenview",
-      "popularity_position": 210,
+      "popularity_position": 198,
       "supported_os": [
         "Linux"
       ],
@@ -2722,17 +2566,95 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kde.gwenview"
     },
     {
-      "app_id": "ru.yandex.Browser",
-      "name": "Yandex Browser",
-      "publisher": "Yandex",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/ru.yandex.Browser",
-      "popularity_position": 211,
+      "app_id": "org.quadrahq.Quadra",
+      "name": "Quadra",
+      "publisher": "aubree.wtf",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/org.quadrahq.Quadra",
+      "popularity_position": 199,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/ru.yandex.Browser"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.quadrahq.Quadra"
+    },
+    {
+      "app_id": "io.github.seadve.Kooha",
+      "name": "Kooha",
+      "publisher": "Dave Patrick Caberto",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/io.github.seadve.Kooha",
+      "popularity_position": 200,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.seadve.Kooha"
+    },
+    {
+      "app_id": "tv.plex.PlexDesktop",
+      "name": "Plex",
+      "publisher": "Plex",
+      "category": "AudioVideo",
+      "store_url": "https://flathub.org/apps/tv.plex.PlexDesktop",
+      "popularity_position": 201,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/tv.plex.PlexDesktop"
+    },
+    {
+      "app_id": "com.surfshark.Surfshark",
+      "name": "Surfshark",
+      "publisher": "Surfshark B.V",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/com.surfshark.Surfshark",
+      "popularity_position": 202,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.surfshark.Surfshark"
+    },
+    {
+      "app_id": "page.tesk.Refine",
+      "name": "Refine",
+      "publisher": "Hari Rana (TheEvilSkeleton)",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/page.tesk.Refine",
+      "popularity_position": 203,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/page.tesk.Refine"
+    },
+    {
+      "app_id": "org.upscayl.Upscayl",
+      "name": "Upscayl",
+      "publisher": "Upscayl",
+      "category": "ImageProcessing",
+      "store_url": "https://flathub.org/apps/org.upscayl.Upscayl",
+      "popularity_position": 204,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.upscayl.Upscayl"
+    },
+    {
+      "app_id": "com.github.Rosalie241.RMG",
+      "name": "Rosalie's Mupen GUI",
+      "publisher": "Rosalie",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/com.github.Rosalie241.RMG",
+      "popularity_position": 205,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.Rosalie241.RMG"
     },
     {
       "app_id": "com.xnview.XnViewMP",
@@ -2740,7 +2662,7 @@
       "publisher": "Pierre-e Gougelet",
       "category": "Graphics",
       "store_url": "https://flathub.org/apps/com.xnview.XnViewMP",
-      "popularity_position": 212,
+      "popularity_position": 206,
       "supported_os": [
         "Linux"
       ],
@@ -2748,30 +2670,30 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.xnview.XnViewMP"
     },
     {
-      "app_id": "com.github.k4zmu2a.spacecadetpinball",
-      "name": "Space Cadet Pinball",
-      "publisher": "Andrey Muzychenko",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/com.github.k4zmu2a.spacecadetpinball",
-      "popularity_position": 213,
+      "app_id": "org.kde.filelight",
+      "name": "Filelight",
+      "publisher": "KDE",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/org.kde.filelight",
+      "popularity_position": 207,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.k4zmu2a.spacecadetpinball"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kde.filelight"
     },
     {
-      "app_id": "com.jgraph.drawio.desktop",
-      "name": "draw.io",
-      "publisher": "JGraph",
-      "category": "Graphics",
-      "store_url": "https://flathub.org/apps/com.jgraph.drawio.desktop",
-      "popularity_position": 214,
+      "app_id": "net.cozic.joplin_desktop",
+      "name": "Joplin",
+      "publisher": "laurent22",
+      "category": "Office",
+      "store_url": "https://flathub.org/apps/net.cozic.joplin_desktop",
+      "popularity_position": 208,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.jgraph.drawio.desktop"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.cozic.joplin_desktop"
     },
     {
       "app_id": "one.ablaze.floorp",
@@ -2779,7 +2701,7 @@
       "publisher": "Ablaze",
       "category": "Network",
       "store_url": "https://flathub.org/apps/one.ablaze.floorp",
-      "popularity_position": 215,
+      "popularity_position": 209,
       "supported_os": [
         "Linux"
       ],
@@ -2787,56 +2709,17 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/one.ablaze.floorp"
     },
     {
-      "app_id": "ch.tlaun.TL",
-      "name": "Legacy Launcher",
-      "publisher": "Legacy Launcher Team",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/ch.tlaun.TL",
-      "popularity_position": 216,
+      "app_id": "org.kde.kate",
+      "name": "Kate",
+      "publisher": "KDE",
+      "category": "Development",
+      "store_url": "https://flathub.org/apps/org.kde.kate",
+      "popularity_position": 210,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/ch.tlaun.TL"
-    },
-    {
-      "app_id": "io.github.celluloid_player.Celluloid",
-      "name": "Celluloid",
-      "publisher": "The Celluloid Developers",
-      "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/io.github.celluloid_player.Celluloid",
-      "popularity_position": 217,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.celluloid_player.Celluloid"
-    },
-    {
-      "app_id": "org.gnome.Decibels",
-      "name": "Audio Player",
-      "publisher": "The GNOME Project",
-      "category": "Music",
-      "store_url": "https://flathub.org/apps/org.gnome.Decibels",
-      "popularity_position": 218,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Decibels"
-    },
-    {
-      "app_id": "com.transmissionbt.Transmission",
-      "name": "Transmission",
-      "publisher": "The Transmission Project",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/com.transmissionbt.Transmission",
-      "popularity_position": 219,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.transmissionbt.Transmission"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kde.kate"
     },
     {
       "app_id": "net.supertuxkart.SuperTuxKart",
@@ -2844,7 +2727,7 @@
       "publisher": "SuperTuxKart Team",
       "category": "Game",
       "store_url": "https://flathub.org/apps/net.supertuxkart.SuperTuxKart",
-      "popularity_position": 220,
+      "popularity_position": 211,
       "supported_os": [
         "Linux"
       ],
@@ -2852,30 +2735,43 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/net.supertuxkart.SuperTuxKart"
     },
     {
-      "app_id": "org.darktable.Darktable",
-      "name": "darktable",
-      "publisher": "darktable developers",
-      "category": "Graphics",
-      "store_url": "https://flathub.org/apps/org.darktable.Darktable",
-      "popularity_position": 221,
+      "app_id": "io.github.celluloid_player.Celluloid",
+      "name": "Celluloid",
+      "publisher": "The Celluloid Developers",
+      "category": "AudioVideo",
+      "store_url": "https://flathub.org/apps/io.github.celluloid_player.Celluloid",
+      "popularity_position": 212,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.darktable.Darktable"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.celluloid_player.Celluloid"
     },
     {
-      "app_id": "dev.deedles.Trayscale",
-      "name": "Trayscale",
-      "publisher": "DeedleFake",
-      "category": "System",
-      "store_url": "https://flathub.org/apps/dev.deedles.Trayscale",
-      "popularity_position": 222,
+      "app_id": "org.gnome.World.PikaBackup",
+      "name": "Pika Backup",
+      "publisher": "Small Mammal Collective",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/org.gnome.World.PikaBackup",
+      "popularity_position": 213,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/dev.deedles.Trayscale"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.World.PikaBackup"
+    },
+    {
+      "app_id": "org.jellyfin.JellyfinServer",
+      "name": "Jellyfin Server",
+      "publisher": "Jellyfin",
+      "category": "AudioVideo",
+      "store_url": "https://flathub.org/apps/org.jellyfin.JellyfinServer",
+      "popularity_position": 214,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.jellyfin.JellyfinServer"
     },
     {
       "app_id": "io.github.benjamimgois.goverlay",
@@ -2883,7 +2779,7 @@
       "publisher": "Benjamim Gois",
       "category": "Game",
       "store_url": "https://flathub.org/apps/io.github.benjamimgois.goverlay",
-      "popularity_position": 223,
+      "popularity_position": 215,
       "supported_os": [
         "Linux"
       ],
@@ -2891,12 +2787,25 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.benjamimgois.goverlay"
     },
     {
+      "app_id": "org.flycast.Flycast",
+      "name": "Flycast",
+      "publisher": "Flyinghead",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/org.flycast.Flycast",
+      "popularity_position": 216,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.flycast.Flycast"
+    },
+    {
       "app_id": "no.mifi.losslesscut",
       "name": "LosslessCut",
       "publisher": "Mikael Finstad",
       "category": "AudioVideo",
       "store_url": "https://flathub.org/apps/no.mifi.losslesscut",
-      "popularity_position": 224,
+      "popularity_position": 217,
       "supported_os": [
         "Linux"
       ],
@@ -2904,56 +2813,121 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/no.mifi.losslesscut"
     },
     {
-      "app_id": "com.adobe.Reader",
-      "name": "Adobe Reader",
-      "publisher": "Adobe Inc.",
-      "category": "Office",
-      "store_url": "https://flathub.org/apps/com.adobe.Reader",
+      "app_id": "com.ktechpit.red",
+      "name": "Red",
+      "publisher": "Keshav Bhatt",
+      "category": "AudioVideo",
+      "store_url": "https://flathub.org/apps/com.ktechpit.red",
+      "popularity_position": 218,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.ktechpit.red"
+    },
+    {
+      "app_id": "app.fluxer.Fluxer",
+      "name": "Fluxer",
+      "publisher": "Fluxer",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/app.fluxer.Fluxer",
+      "popularity_position": 219,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/app.fluxer.Fluxer"
+    },
+    {
+      "app_id": "dev.eden_emu.eden",
+      "name": "Eden",
+      "publisher": "Eden Contributors",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/dev.eden_emu.eden",
+      "popularity_position": 220,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/dev.eden_emu.eden"
+    },
+    {
+      "app_id": "com.jgraph.drawio.desktop",
+      "name": "draw.io",
+      "publisher": "JGraph",
+      "category": "Graphics",
+      "store_url": "https://flathub.org/apps/com.jgraph.drawio.desktop",
+      "popularity_position": 221,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.jgraph.drawio.desktop"
+    },
+    {
+      "app_id": "im.riot.Riot",
+      "name": "Element",
+      "publisher": "Element Creations Ltd",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/im.riot.Riot",
+      "popularity_position": 222,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/im.riot.Riot"
+    },
+    {
+      "app_id": "dev.deedles.Trayscale",
+      "name": "Trayscale",
+      "publisher": "DeedleFake",
+      "category": "System",
+      "store_url": "https://flathub.org/apps/dev.deedles.Trayscale",
+      "popularity_position": 223,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/dev.deedles.Trayscale"
+    },
+    {
+      "app_id": "org.darktable.Darktable",
+      "name": "darktable",
+      "publisher": "darktable developers",
+      "category": "Graphics",
+      "store_url": "https://flathub.org/apps/org.darktable.Darktable",
+      "popularity_position": 224,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.darktable.Darktable"
+    },
+    {
+      "app_id": "ru.yandex.Browser",
+      "name": "Yandex Browser",
+      "publisher": "Yandex",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/ru.yandex.Browser",
       "popularity_position": 225,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.adobe.Reader"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/ru.yandex.Browser"
     },
     {
-      "app_id": "io.gitlab.secu_design.usb-imager",
-      "name": "USB Imager",
-      "publisher": "Secu-Design®",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/io.gitlab.secu_design.usb-imager",
+      "app_id": "com.transmissionbt.Transmission",
+      "name": "Transmission",
+      "publisher": "The Transmission Project",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/com.transmissionbt.Transmission",
       "popularity_position": 226,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.gitlab.secu_design.usb-imager"
-    },
-    {
-      "app_id": "dev.edfloreshz.CosmicTweaks",
-      "name": "Tweaks",
-      "publisher": "edfloreshz",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/dev.edfloreshz.CosmicTweaks",
-      "popularity_position": 227,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/dev.edfloreshz.CosmicTweaks"
-    },
-    {
-      "app_id": "org.mozilla.vpn",
-      "name": "Mozilla VPN",
-      "publisher": "Mozilla Corporation",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/org.mozilla.vpn",
-      "popularity_position": 228,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.mozilla.vpn"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.transmissionbt.Transmission"
     },
     {
       "app_id": "io.github.diegopvlk.Cine",
@@ -2961,12 +2935,38 @@
       "publisher": "Diego Povliuk",
       "category": "AudioVideo",
       "store_url": "https://flathub.org/apps/io.github.diegopvlk.Cine",
-      "popularity_position": 229,
+      "popularity_position": 227,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.diegopvlk.Cine"
+    },
+    {
+      "app_id": "com.getpostman.Postman",
+      "name": "Postman",
+      "publisher": "Postman Inc.",
+      "category": "Development",
+      "store_url": "https://flathub.org/apps/com.getpostman.Postman",
+      "popularity_position": 228,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.getpostman.Postman"
+    },
+    {
+      "app_id": "org.waywallen.waywallen",
+      "name": "waywallen",
+      "publisher": "hypengw",
+      "category": "Graphics",
+      "store_url": "https://flathub.org/apps/org.waywallen.waywallen",
+      "popularity_position": 229,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.waywallen.waywallen"
     },
     {
       "app_id": "org.raspberrypi.rpi-imager",
@@ -2982,64 +2982,12 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.raspberrypi.rpi-imager"
     },
     {
-      "app_id": "com.geeks3d.furmark",
-      "name": "FurMark",
-      "publisher": "Geeks3D",
-      "category": "System",
-      "store_url": "https://flathub.org/apps/com.geeks3d.furmark",
-      "popularity_position": 231,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.geeks3d.furmark"
-    },
-    {
-      "app_id": "org.waywallen.waywallen",
-      "name": "waywallen",
-      "publisher": "hypengw",
-      "category": "System",
-      "store_url": "https://flathub.org/apps/org.waywallen.waywallen",
-      "popularity_position": 232,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.waywallen.waywallen"
-    },
-    {
-      "app_id": "org.gnome.FileRoller",
-      "name": "File Roller",
-      "publisher": "Paolo Bacchilega",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/org.gnome.FileRoller",
-      "popularity_position": 233,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.FileRoller"
-    },
-    {
-      "app_id": "io.github.flattool.Ignition",
-      "name": "Ignition",
-      "publisher": "Heliguy",
-      "category": "Utility",
-      "store_url": "https://flathub.org/apps/io.github.flattool.Ignition",
-      "popularity_position": 234,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.flattool.Ignition"
-    },
-    {
       "app_id": "sh.ppy.osu",
       "name": "osu!",
       "publisher": "ppy Pty Ltd",
       "category": "Game",
       "store_url": "https://flathub.org/apps/sh.ppy.osu",
-      "popularity_position": 235,
+      "popularity_position": 231,
       "supported_os": [
         "Linux"
       ],
@@ -3047,108 +2995,43 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/sh.ppy.osu"
     },
     {
-      "app_id": "org.gnome.Extensions",
-      "name": "Extensions",
-      "publisher": "The GNOME Project",
+      "app_id": "io.gitlab.secu_design.usb-imager",
+      "name": "USB Imager",
+      "publisher": "Secu-Design®",
       "category": "Utility",
-      "store_url": "https://flathub.org/apps/org.gnome.Extensions",
-      "popularity_position": 236,
+      "store_url": "https://flathub.org/apps/io.gitlab.secu_design.usb-imager",
+      "popularity_position": 232,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Extensions"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.gitlab.secu_design.usb-imager"
     },
     {
-      "app_id": "com.rafaelmardojai.Blanket",
-      "name": "Blanket",
-      "publisher": "Rafael Mardojai CM",
-      "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/com.rafaelmardojai.Blanket",
-      "popularity_position": 237,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.rafaelmardojai.Blanket"
-    },
-    {
-      "app_id": "com.ktechpit.red",
-      "name": "Red",
-      "publisher": "Keshav Bhatt",
-      "category": "AudioVideo",
-      "store_url": "https://flathub.org/apps/com.ktechpit.red",
-      "popularity_position": 238,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.ktechpit.red"
-    },
-    {
-      "app_id": "io.github.tobagin.karere",
-      "name": "Karere",
-      "publisher": "Thiago Fernandes",
-      "category": "Network",
-      "store_url": "https://flathub.org/apps/io.github.tobagin.karere",
-      "popularity_position": 239,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.tobagin.karere"
-    },
-    {
-      "app_id": "org.zotero.Zotero",
-      "name": "Zotero",
-      "publisher": "Corporation for Digital Scholarship",
-      "category": "Office",
-      "store_url": "https://flathub.org/apps/org.zotero.Zotero",
-      "popularity_position": 240,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.zotero.Zotero"
-    },
-    {
-      "app_id": "io.github.pwr_solaar.solaar",
-      "name": "Solaar",
-      "publisher": "pwr-Solaar",
+      "app_id": "dev.edfloreshz.CosmicTweaks",
+      "name": "Tweaks",
+      "publisher": "edfloreshz",
       "category": "Utility",
-      "store_url": "https://flathub.org/apps/io.github.pwr_solaar.solaar",
-      "popularity_position": 241,
+      "store_url": "https://flathub.org/apps/dev.edfloreshz.CosmicTweaks",
+      "popularity_position": 233,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.pwr_solaar.solaar"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/dev.edfloreshz.CosmicTweaks"
     },
     {
-      "app_id": "com.system76.Popsicle",
-      "name": "Popsicle",
-      "publisher": "System76",
-      "category": "System",
-      "store_url": "https://flathub.org/apps/com.system76.Popsicle",
-      "popularity_position": 242,
+      "app_id": "ch.tlaun.TL",
+      "name": "Legacy Launcher",
+      "publisher": "Legacy Launcher Team",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/ch.tlaun.TL",
+      "popularity_position": 234,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.system76.Popsicle"
-    },
-    {
-      "app_id": "org.kde.kolourpaint",
-      "name": "KolourPaint",
-      "publisher": "KDE",
-      "category": "Graphics",
-      "store_url": "https://flathub.org/apps/org.kde.kolourpaint",
-      "popularity_position": 243,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kde.kolourpaint"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/ch.tlaun.TL"
     },
     {
       "app_id": "org.kde.kcalc",
@@ -3156,7 +3039,7 @@
       "publisher": "KDE",
       "category": "Utility",
       "store_url": "https://flathub.org/apps/org.kde.kcalc",
-      "popularity_position": 244,
+      "popularity_position": 235,
       "supported_os": [
         "Linux"
       ],
@@ -3164,17 +3047,134 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kde.kcalc"
     },
     {
-      "app_id": "io.github.maniacx.BudsLink",
-      "name": "BudsLink",
-      "publisher": "maniacx",
-      "category": "Audio",
-      "store_url": "https://flathub.org/apps/io.github.maniacx.BudsLink",
+      "app_id": "io.github.wivrn.wivrn",
+      "name": "WiVRn server",
+      "publisher": "Guillaume Meunier, Patrick Nicolas et al",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/io.github.wivrn.wivrn",
+      "popularity_position": 236,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.wivrn.wivrn"
+    },
+    {
+      "app_id": "com.play0ad.zeroad",
+      "name": "0 A.D.",
+      "publisher": "Wildfire Games",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/com.play0ad.zeroad",
+      "popularity_position": 237,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.play0ad.zeroad"
+    },
+    {
+      "app_id": "com.adobe.Reader",
+      "name": "Adobe Reader",
+      "publisher": "Adobe Inc.",
+      "category": "Office",
+      "store_url": "https://flathub.org/apps/com.adobe.Reader",
+      "popularity_position": 238,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.adobe.Reader"
+    },
+    {
+      "app_id": "com.geeks3d.furmark",
+      "name": "FurMark",
+      "publisher": "Geeks3D",
+      "category": "System",
+      "store_url": "https://flathub.org/apps/com.geeks3d.furmark",
+      "popularity_position": 239,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.geeks3d.furmark"
+    },
+    {
+      "app_id": "org.gnome.gitlab.somas.Apostrophe",
+      "name": "Apostrophe",
+      "publisher": "Manuel Genovés",
+      "category": "Office",
+      "store_url": "https://flathub.org/apps/org.gnome.gitlab.somas.Apostrophe",
+      "popularity_position": 240,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.gitlab.somas.Apostrophe"
+    },
+    {
+      "app_id": "com.system76.Popsicle",
+      "name": "Popsicle",
+      "publisher": "System76",
+      "category": "System",
+      "store_url": "https://flathub.org/apps/com.system76.Popsicle",
+      "popularity_position": 241,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.system76.Popsicle"
+    },
+    {
+      "app_id": "com.rafaelmardojai.Blanket",
+      "name": "Blanket",
+      "publisher": "Rafael Mardojai CM",
+      "category": "AudioVideo",
+      "store_url": "https://flathub.org/apps/com.rafaelmardojai.Blanket",
+      "popularity_position": 242,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.rafaelmardojai.Blanket"
+    },
+    {
+      "app_id": "org.mozilla.vpn",
+      "name": "Mozilla VPN",
+      "publisher": "Mozilla Corporation",
+      "category": "Network",
+      "store_url": "https://flathub.org/apps/org.mozilla.vpn",
+      "popularity_position": 243,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.mozilla.vpn"
+    },
+    {
+      "app_id": "org.kde.kolourpaint",
+      "name": "KolourPaint",
+      "publisher": "KDE",
+      "category": "Graphics",
+      "store_url": "https://flathub.org/apps/org.kde.kolourpaint",
+      "popularity_position": 244,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.kde.kolourpaint"
+    },
+    {
+      "app_id": "info.cemu.Cemu",
+      "name": "Cemu",
+      "publisher": "Cemu Project",
+      "category": "Game",
+      "store_url": "https://flathub.org/apps/info.cemu.Cemu",
       "popularity_position": 245,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.maniacx.BudsLink"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/info.cemu.Cemu"
     },
     {
       "app_id": "org.luanti.luanti",
@@ -3190,12 +3190,38 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.luanti.luanti"
     },
     {
+      "app_id": "io.github.pwr_solaar.solaar",
+      "name": "Solaar",
+      "publisher": "pwr-Solaar",
+      "category": "Utility",
+      "store_url": "https://flathub.org/apps/io.github.pwr_solaar.solaar",
+      "popularity_position": 247,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.pwr_solaar.solaar"
+    },
+    {
+      "app_id": "com.github.qarmin.czkawka",
+      "name": "Czkawka",
+      "publisher": "Rafał Mikrut",
+      "category": "System",
+      "store_url": "https://flathub.org/apps/com.github.qarmin.czkawka",
+      "popularity_position": 248,
+      "supported_os": [
+        "Linux"
+      ],
+      "platform_evidence": "flatpak-desktop",
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/com.github.qarmin.czkawka"
+    },
+    {
       "app_id": "me.timschneeberger.jdsp4linux",
       "name": "JamesDSP",
       "publisher": "Tim Schneeberger",
       "category": "AudioVideo",
       "store_url": "https://flathub.org/apps/me.timschneeberger.jdsp4linux",
-      "popularity_position": 247,
+      "popularity_position": 249,
       "supported_os": [
         "Linux"
       ],
@@ -3203,43 +3229,17 @@
       "platform_evidence_url": "https://flathub.org/api/v2/appstream/me.timschneeberger.jdsp4linux"
     },
     {
-      "app_id": "org.gnome.Connections",
-      "name": "Connections",
+      "app_id": "org.gnome.Extensions",
+      "name": "Extensions",
       "publisher": "The GNOME Project",
       "category": "Utility",
-      "store_url": "https://flathub.org/apps/org.gnome.Connections",
-      "popularity_position": 248,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Connections"
-    },
-    {
-      "app_id": "io.github.wiiznokes.fan-control",
-      "name": "Fan Control",
-      "publisher": "wiiznokes",
-      "category": "System",
-      "store_url": "https://flathub.org/apps/io.github.wiiznokes.fan-control",
-      "popularity_position": 249,
-      "supported_os": [
-        "Linux"
-      ],
-      "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.wiiznokes.fan-control"
-    },
-    {
-      "app_id": "io.github.wivrn.wivrn",
-      "name": "WiVRn server",
-      "publisher": "Guillaume Meunier, Patrick Nicolas et al",
-      "category": "Game",
-      "store_url": "https://flathub.org/apps/io.github.wivrn.wivrn",
+      "store_url": "https://flathub.org/apps/org.gnome.Extensions",
       "popularity_position": 250,
       "supported_os": [
         "Linux"
       ],
       "platform_evidence": "flatpak-desktop",
-      "platform_evidence_url": "https://flathub.org/api/v2/appstream/io.github.wivrn.wivrn"
+      "platform_evidence_url": "https://flathub.org/api/v2/appstream/org.gnome.Extensions"
     }
   ]
 }

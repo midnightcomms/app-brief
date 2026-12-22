@@ -8,7 +8,7 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NR87D6JD37P?market=US&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 store_id: 9NR87D6JD37P
 ---
@@ -22,26 +22,16 @@ store_id: 9NR87D6JD37P
 - **Store product ID:** `9NR87D6JD37P`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9NR87D6JD37P?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/g-app-launcher/9nr87d6jd37p)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 22 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc)
-United Kingdom | 33 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc)
-Belgium | 41 | [Microsoft Store PC chart](https://www.microsoft.com/nl-be/store/top-free/apps/pc)
-Bulgaria | 48 | [Microsoft Store PC chart](https://www.microsoft.com/bg-bg/store/top-free/apps/pc)
-Cyprus | 36 | [Microsoft Store PC chart](https://www.microsoft.com/en-cy/store/top-free/apps/pc)
-Denmark | 44 | [Microsoft Store PC chart](https://www.microsoft.com/da-dk/store/top-free/apps/pc)
-Estonia | 44 | [Microsoft Store PC chart](https://www.microsoft.com/et-ee/store/top-free/apps/pc)
-France | 42 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc)
-Greece | 33 | [Microsoft Store PC chart](https://www.microsoft.com/el-gr/store/top-free/apps/pc)
-Ireland | 32 | [Microsoft Store PC chart](https://www.microsoft.com/en-ie/store/top-free/apps/pc)
-Italy | 38 | [Microsoft Store PC chart](https://www.microsoft.com/it-it/store/top-free/apps/pc)
-Netherlands | 45 | [Microsoft Store PC chart](https://www.microsoft.com/nl-nl/store/top-free/apps/pc)
-Portugal | 38 | [Microsoft Store PC chart](https://www.microsoft.com/pt-pt/store/top-free/apps/pc)
-Germany | 64 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=50)
+United States | 101 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=100)
+United Kingdom | 126 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=100)
+Germany | 254 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=250)
+France | 171 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=150)
 
 ## Status
 

@@ -8,7 +8,7 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NBLGGH2SQV7?market=CZ&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 store_id: 9NBLGGH2SQV7
 ---
@@ -22,13 +22,13 @@ store_id: 9NBLGGH2SQV7
 - **Store product ID:** `9NBLGGH2SQV7`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9NBLGGH2SQV7?market=CZ&languages=en-US) lists an application package targeting `Windows.Desktop`.
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/cs-cz/p/seznamcz/9nblggh2sqv7)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-Czechia | 33 | [Microsoft Store PC chart](https://www.microsoft.com/cs-cz/store/top-free/apps/pc)
+Czechia | 20 | [Microsoft Store PC chart](https://www.microsoft.com/cs-cz/store/top-free/apps/pc)
 
 ## Status
 

@@ -7,8 +7,8 @@ source_type: windows
 supported_os:
 - Windows
 platform_evidence: Windows.Desktop
-platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFJ15T?market=ES&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
+platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFJ15T?market=US&languages=en-US
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 store_id: 9WZDNCRFJ15T
 ---
@@ -17,22 +17,21 @@ store_id: 9WZDNCRFJ15T
 
 ## Application identity
 
-- **Publisher or developer display name:** Crunchyroll, LLC ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFJ15T?market=ES&languages=en-US); first-party store source)
+- **Publisher or developer display name:** Crunchyroll, LLC ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFJ15T?market=US&languages=en-US); first-party store source)
 - **Store category:** Entertainment
 - **Store product ID:** `9WZDNCRFJ15T`
-- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFJ15T?market=ES&languages=en-US) lists an application package targeting `Windows.Desktop`.
-- **Product listing:** [Microsoft Store](https://www.microsoft.com/es-es/p/crunchyroll/9wzdncrfj15t)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFJ15T?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/crunchyroll/9wzdncrfj15t)
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-Spain | 37 | [Microsoft Store PC chart](https://www.microsoft.com/es-es/store/top-free/apps/pc)
-United States | 66 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=50)
-United Kingdom | 60 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=50)
-Germany | 75 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=50)
-France | 51 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=50)
+United States | 231 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=200)
+United Kingdom | 173 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=150)
+Germany | 279 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=250)
+France | 214 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=200)
 
 ## Status
 

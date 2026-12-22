@@ -7,8 +7,8 @@ source_type: windows
 supported_os:
 - Windows
 platform_evidence: Windows.Desktop
-platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9P1XD8ZQJ7JD?market=GB&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
+platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9P1XD8ZQJ7JD?market=US&languages=en-US
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 store_id: 9P1XD8ZQJ7JD
 ---
@@ -17,20 +17,21 @@ store_id: 9P1XD8ZQJ7JD
 
 ## Application identity
 
-- **Publisher or developer display name:** the fre:ac project ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9P1XD8ZQJ7JD?market=GB&languages=en-US); first-party store source)
+- **Publisher or developer display name:** the fre:ac project ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9P1XD8ZQJ7JD?market=US&languages=en-US); first-party store source)
 - **Store category:** Music
 - **Store product ID:** `9P1XD8ZQJ7JD`
-- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9P1XD8ZQJ7JD?market=GB&languages=en-US) lists an application package targeting `Windows.Desktop`.
-- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-gb/p/fre-ac-free-audio-converter/9p1xd8zqj7jd)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9P1XD8ZQJ7JD?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/fre-ac-free-audio-converter/9p1xd8zqj7jd)
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United Kingdom | 502 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=500)
-Germany | 386 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=350)
-France | 749 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=700)
+United States | 857 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=850)
+United Kingdom | 376 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=350)
+Germany | 222 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=200)
+France | 493 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=450)
 
 ## Status
 

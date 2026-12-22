@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/io.github.diegopvlk.Cine
-updated_utc: '2026-12-06T13:37:22Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 app_id: io.github.diegopvlk.Cine
 ---
@@ -22,11 +22,11 @@ app_id: io.github.diegopvlk.Cine
 - **Store product ID:** `io.github.diegopvlk.Cine`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/io.github.diegopvlk.Cine) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/io.github.diegopvlk.Cine)
-- **Collection snapshot:** 2026-12-06T13:37:22Z UTC
+- **Collection snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Popularity signal
 
-Position 229 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 227 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

@@ -7,8 +7,8 @@ source_type: windows
 supported_os:
 - Windows
 platform_evidence: Windows.Desktop
-platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9PDJDJS743XF?market=GB&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
+platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9PDJDJS743XF?market=US&languages=en-US
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 store_id: 9PDJDJS743XF
 ---
@@ -17,20 +17,21 @@ store_id: 9PDJDJS743XF
 
 ## Application identity
 
-- **Publisher or developer display name:** Microsoft Corp. ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9PDJDJS743XF?market=GB&languages=en-US); first-party store source)
+- **Publisher or developer display name:** Microsoft Corp. ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9PDJDJS743XF?market=US&languages=en-US); first-party store source)
 - **Store category:** Kids & family
 - **Store product ID:** `9PDJDJS743XF`
-- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9PDJDJS743XF?market=GB&languages=en-US) lists an application package targeting `Windows.Desktop`.
-- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-gb/p/microsoft-family-safety/9pdjdjs743xf)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9PDJDJS743XF?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/microsoft-family-safety/9pdjdjs743xf)
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United Kingdom | 715 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=700)
-Germany | 423 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=400)
-France | 637 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=600)
+United States | 842 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=800)
+United Kingdom | 582 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=550)
+Germany | 235 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=200)
+France | 352 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=350)
 
 ## Status
 

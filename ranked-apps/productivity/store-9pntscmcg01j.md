@@ -7,8 +7,8 @@ source_type: windows
 supported_os:
 - Windows
 platform_evidence: Windows.Desktop
-platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9PNTSCMCG01J?market=GB&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
+platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9PNTSCMCG01J?market=US&languages=en-US
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 store_id: 9PNTSCMCG01J
 ---
@@ -17,23 +17,23 @@ store_id: 9PNTSCMCG01J
 
 ## Application identity
 
-- **Publisher or developer display name:** Roob ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9PNTSCMCG01J?market=GB&languages=en-US); first-party store source)
+- **Publisher or developer display name:** Roob ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9PNTSCMCG01J?market=US&languages=en-US); first-party store source)
 - **Store category:** Productivity
 - **Store product ID:** `9PNTSCMCG01J`
-- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9PNTSCMCG01J?market=GB&languages=en-US) lists an application package targeting `Windows.Desktop`.
-- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-gb/p/vpn-proxy-fast-unlimited/9pntscmcg01j)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9PNTSCMCG01J?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/vpn-proxy-fast-unlimited/9pntscmcg01j)
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United Kingdom | 34 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc)
-Cyprus | 42 | [Microsoft Store PC chart](https://www.microsoft.com/en-cy/store/top-free/apps/pc)
-Netherlands | 41 | [Microsoft Store PC chart](https://www.microsoft.com/nl-nl/store/top-free/apps/pc)
-United States | 52 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=50)
-Germany | 167 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=150)
-France | 77 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=50)
+United States | 37 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc)
+United Kingdom | 14 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc)
+Ireland | 46 | [Microsoft Store PC chart](https://www.microsoft.com/en-ie/store/top-free/apps/pc)
+Netherlands | 28 | [Microsoft Store PC chart](https://www.microsoft.com/nl-nl/store/top-free/apps/pc)
+Germany | 120 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=100)
+France | 62 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=50)
 
 ## Status
 

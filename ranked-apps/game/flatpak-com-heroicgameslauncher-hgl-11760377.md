@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/com.heroicgameslauncher.hgl
-updated_utc: '2026-12-06T18:13:37Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: completed
 research_brief: heroic
 app_id: com.heroicgameslauncher.hgl
@@ -23,11 +23,11 @@ app_id: com.heroicgameslauncher.hgl
 - **Store product ID:** `com.heroicgameslauncher.hgl`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/com.heroicgameslauncher.hgl) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/com.heroicgameslauncher.hgl)
-- **Collection snapshot:** 2026-12-06T13:37:22Z UTC
+- **Collection snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Popularity signal
 
-Position 15 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 10 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

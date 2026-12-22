@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/app.zen_browser.zen
-updated_utc: '2026-12-06T19:32:56Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: completed
 research_brief: zen-browser
 app_id: app.zen_browser.zen
@@ -23,7 +23,7 @@ app_id: app.zen_browser.zen
 - **Store product ID:** `app.zen_browser.zen`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/app.zen_browser.zen) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/app.zen_browser.zen)
-- **Collection snapshot:** 2026-12-06T13:37:22Z UTC
+- **Collection snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Popularity signal
 

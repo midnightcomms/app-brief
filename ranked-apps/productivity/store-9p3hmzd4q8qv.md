@@ -7,8 +7,8 @@ source_type: windows
 supported_os:
 - Windows
 platform_evidence: Windows.Desktop
-platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9P3HMZD4Q8QV?market=US&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
+platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9P3HMZD4Q8QV?market=CZ&languages=en-US
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 store_id: 9P3HMZD4Q8QV
 ---
@@ -17,21 +17,22 @@ store_id: 9P3HMZD4Q8QV
 
 ## Application identity
 
-- **Publisher or developer display name:** Wuxxu ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9P3HMZD4Q8QV?market=US&languages=en-US); first-party store source)
+- **Publisher or developer display name:** Wuxxu ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9P3HMZD4Q8QV?market=CZ&languages=en-US); first-party store source)
 - **Store category:** Productivity
 - **Store product ID:** `9P3HMZD4Q8QV`
-- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9P3HMZD4Q8QV?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
-- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/pdfly-pdf-editor-pdf-reader/9p3hmzd4q8qv)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9P3HMZD4Q8QV?market=CZ&languages=en-US) lists an application package targeting `Windows.Desktop`.
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/cs-cz/p/pdfly-pdf-editor-pdf-reader/9p3hmzd4q8qv)
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 542 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=500)
-United Kingdom | 553 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=550)
-Germany | 307 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=300)
-France | 234 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=200)
+Czechia | 47 | [Microsoft Store PC chart](https://www.microsoft.com/cs-cz/store/top-free/apps/pc)
+United States | 219 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=200)
+United Kingdom | 197 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=150)
+Germany | 129 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=100)
+France | 116 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=100)
 
 ## Status
 

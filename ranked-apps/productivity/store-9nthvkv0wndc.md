@@ -1,5 +1,5 @@
 ---
-title: GDrive Desktop
+title: 'Drive - GDrive Desktop: Cloud Files, Documents & Photos'
 slug: store-9nthvkv0wndc
 category: productivity
 publisher: Axxvion S.R.L
@@ -8,12 +8,12 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NTHVKV0WNDC?market=US&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 store_id: 9NTHVKV0WNDC
 ---
 
-# GDrive Desktop
+# Drive - GDrive Desktop: Cloud Files, Documents & Photos
 
 ## Application identity
 
@@ -21,17 +21,16 @@ store_id: 9NTHVKV0WNDC
 - **Store category:** Productivity
 - **Store product ID:** `9NTHVKV0WNDC`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9NTHVKV0WNDC?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
-- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/gdrive-desktop/9nthvkv0wndc)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/drive-gdrive-desktop-cloud-files-documents-photos/9nthvkv0wndc)
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 548 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=500)
-United Kingdom | 381 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=350)
-Germany | 247 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=200)
-France | 970 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=950)
+United States | 189 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=150)
+United Kingdom | 358 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=350)
+Germany | 285 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=250)
 
 ## Status
 

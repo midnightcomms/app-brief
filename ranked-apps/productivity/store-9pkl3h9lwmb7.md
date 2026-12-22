@@ -8,7 +8,7 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9PKL3H9LWMB7?market=US&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 store_id: 9PKL3H9LWMB7
 ---
@@ -22,18 +22,18 @@ store_id: 9PKL3H9LWMB7
 - **Store product ID:** `9PKL3H9LWMB7`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9PKL3H9LWMB7?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/x-vpn-fast-vpn-secure-proxy/9pkl3h9lwmb7)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 49 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc)
-Ireland | 42 | [Microsoft Store PC chart](https://www.microsoft.com/en-ie/store/top-free/apps/pc)
-Netherlands | 35 | [Microsoft Store PC chart](https://www.microsoft.com/nl-nl/store/top-free/apps/pc)
-United Kingdom | 55 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=50)
-Germany | 503 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=500)
-France | 657 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=650)
+United States | 31 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc)
+United Kingdom | 49 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc)
+Ireland | 40 | [Microsoft Store PC chart](https://www.microsoft.com/en-ie/store/top-free/apps/pc)
+Netherlands | 25 | [Microsoft Store PC chart](https://www.microsoft.com/nl-nl/store/top-free/apps/pc)
+Germany | 579 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=550)
+France | 459 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=450)
 
 ## Status
 

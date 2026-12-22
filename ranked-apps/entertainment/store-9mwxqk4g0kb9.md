@@ -7,8 +7,8 @@ source_type: windows
 supported_os:
 - Windows
 platform_evidence: Windows.Desktop
-platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9MWXQK4G0KB9?market=FR&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
+platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9MWXQK4G0KB9?market=DE&languages=en-US
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 store_id: 9MWXQK4G0KB9
 ---
@@ -17,18 +17,19 @@ store_id: 9MWXQK4G0KB9
 
 ## Application identity
 
-- **Publisher or developer display name:** Discover\_App ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9MWXQK4G0KB9?market=FR&languages=en-US); first-party store source)
+- **Publisher or developer display name:** Discover\_App ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9MWXQK4G0KB9?market=DE&languages=en-US); first-party store source)
 - **Store category:** Entertainment
 - **Store product ID:** `9MWXQK4G0KB9`
-- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9MWXQK4G0KB9?market=FR&languages=en-US) lists an application package targeting `Windows.Desktop`.
-- **Product listing:** [Microsoft Store](https://www.microsoft.com/fr-fr/p/smarter-iptv-for-windows-tv-en-direct/9mwxqk4g0kb9)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9MWXQK4G0KB9?market=DE&languages=en-US) lists an application package targeting `Windows.Desktop`.
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/de-de/p/smarter-iptv-for-windows-live-ubertragung/9mwxqk4g0kb9)
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-France | 425 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=400)
+Germany | 935 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=900)
+France | 228 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=200)
 
 ## Status
 

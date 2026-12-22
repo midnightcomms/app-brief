@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/com.github.IsmaelMartinez.teams_for_linux
-updated_utc: '2026-12-06T20:20:13Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: completed
 research_brief: teams-for-linux
 app_id: com.github.IsmaelMartinez.teams_for_linux
@@ -23,11 +23,11 @@ app_id: com.github.IsmaelMartinez.teams_for_linux
 - **Store product ID:** `com.github.IsmaelMartinez.teams_for_linux`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/com.github.IsmaelMartinez.teams_for_linux) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/com.github.IsmaelMartinez.teams_for_linux)
-- **Collection snapshot:** 2026-12-06T13:37:22Z UTC
+- **Collection snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Popularity signal
 
-Position 106 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 111 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

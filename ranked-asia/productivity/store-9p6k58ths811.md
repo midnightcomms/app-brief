@@ -8,10 +8,10 @@ source_id: 9P6K58THS811
 supported_os:
 - Windows
 platform_evidence: Windows.Desktop
-platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9P6K58THS811?market=KR&languages=en-US
-updated_utc: '2026-12-15T20:11:44Z'
+platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9P6K58THS811?market=IN&languages=en-US
+updated_utc: '2026-12-22T19:28:10Z'
 status: completed
-asia_position: 5
+asia_position: 28
 research_brief: claude-desktop-windows
 ---
 
@@ -19,24 +19,24 @@ research_brief: claude-desktop-windows
 
 ## Application identity
 
-- **Asia cohort position:** 5 of 50. This is a selection order, not a regional market-share rank.
-- **Publisher display name:** Anthropic, PBC ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9P6K58THS811?market=KR&languages=en-US); official store source for chart and package identity)
+- **Asia cohort position:** 28 of 50. This is a selection order, not a regional market-share rank.
+- **Publisher display name:** Anthropic, PBC ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9P6K58THS811?market=IN&languages=en-US); official store source for chart and package identity)
 - **Store category:** Productivity
 - **Store product ID:** `9P6K58THS811`
-- **Supported OS:** Windows ([product-specific platform evidence](https://displaycatalog.mp.microsoft.com/v7.0/products/9P6K58THS811?market=KR&languages=en-US); Windows.Desktop).
-- **Product listing:** [Microsoft Store](https://www.microsoft.com/ko-kr/p/claude/9p6k58ths811)
-- **Chart snapshot:** 2026-12-15T20:11:44Z UTC
+- **Supported OS:** Windows ([product-specific platform evidence](https://displaycatalog.mp.microsoft.com/v7.0/products/9P6K58THS811?market=IN&languages=en-US); Windows.Desktop).
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-in/p/claude/9p6k58ths811)
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Asian market chart positions
 
 Market | Top Free desktop apps | Chart source
 --- | ---: | ---
-Japan | 4 | [Official Windows chart](https://www.microsoft.com/ja-jp/store/top-free/apps/pc)
-South Korea | 2 | [Official Windows chart](https://www.microsoft.com/ko-kr/store/top-free/apps/pc)
-India | 2 | [Official Windows chart](https://www.microsoft.com/en-in/store/top-free/apps/pc)
-Singapore | 2 | [Official Windows chart](https://www.microsoft.com/en-sg/store/top-free/apps/pc)
-Taiwan | 2 | [Official Windows chart](https://www.microsoft.com/zh-tw/store/top-free/apps/pc)
-Hong Kong | 3 | [Official Windows chart](https://www.microsoft.com/zh-hk/store/top-free/apps/pc)
+Japan | 16 | [Official Windows chart](https://www.microsoft.com/ja-jp/store/top-free/apps/pc)
+South Korea | 11 | [Official Windows chart](https://www.microsoft.com/ko-kr/store/top-free/apps/pc)
+India | 7 | [Official Windows chart](https://www.microsoft.com/en-in/store/top-free/apps/pc)
+Singapore | 8 | [Official Windows chart](https://www.microsoft.com/en-sg/store/top-free/apps/pc)
+Taiwan | 15 | [Official Windows chart](https://www.microsoft.com/zh-tw/store/top-free/apps/pc)
+Hong Kong | 25 | [Official Windows chart](https://www.microsoft.com/zh-hk/store/top-free/apps/pc)
 
 ## Status
 

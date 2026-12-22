@@ -7,8 +7,8 @@ source_type: windows
 supported_os:
 - Windows
 platform_evidence: Windows.Desktop
-platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9PJ0NKL8MCSJ?market=US&languages=en-US
-updated_utc: '2026-12-06T13:37:22Z'
+platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9PJ0NKL8MCSJ?market=HU&languages=en-US
+updated_utc: '2026-12-22T19:28:10Z'
 status: in-progress
 store_id: 9PJ0NKL8MCSJ
 ---
@@ -17,21 +17,23 @@ store_id: 9PJ0NKL8MCSJ
 
 ## Application identity
 
-- **Publisher or developer display name:** DTS, Inc. ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9PJ0NKL8MCSJ?market=US&languages=en-US); first-party store source)
+- **Publisher or developer display name:** DTS, Inc. ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9PJ0NKL8MCSJ?market=HU&languages=en-US); first-party store source)
 - **Store category:** Entertainment
 - **Store product ID:** `9PJ0NKL8MCSJ`
-- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9PJ0NKL8MCSJ?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
-- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/dts-sound-unbound/9pj0nkl8mcsj)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9PJ0NKL8MCSJ?market=HU&languages=en-US) lists an application package targeting `Windows.Desktop`.
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/hu-hu/p/dts-sound-unbound/9pj0nkl8mcsj)
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 207 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=200)
-United Kingdom | 218 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=200)
-Germany | 142 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=100)
-France | 235 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=200)
+Hungary | 27 | [Microsoft Store PC chart](https://www.microsoft.com/hu-hu/store/top-free/apps/pc)
+Poland | 44 | [Microsoft Store PC chart](https://www.microsoft.com/pl-pl/store/top-free/apps/pc)
+United States | 88 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=50)
+United Kingdom | 79 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=50)
+Germany | 77 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=50)
+France | 97 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=50)
 
 ## Status
 

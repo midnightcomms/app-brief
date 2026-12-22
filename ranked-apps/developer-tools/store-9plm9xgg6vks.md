@@ -8,7 +8,7 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9PLM9XGG6VKS?market=US&languages=en-US
-updated_utc: '2026-12-06T15:01:00Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: completed
 research_brief: chatgpt-windows
 store_id: 9PLM9XGG6VKS
@@ -23,41 +23,41 @@ store_id: 9PLM9XGG6VKS
 - **Store product ID:** `9PLM9XGG6VKS`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9PLM9XGG6VKS?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/chatgpt/9plm9xgg6vks)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 1 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc)
-United Kingdom | 1 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc)
-Austria | 1 | [Microsoft Store PC chart](https://www.microsoft.com/de-at/store/top-free/apps/pc)
-Belgium | 1 | [Microsoft Store PC chart](https://www.microsoft.com/nl-be/store/top-free/apps/pc)
-Bulgaria | 2 | [Microsoft Store PC chart](https://www.microsoft.com/bg-bg/store/top-free/apps/pc)
-Croatia | 4 | [Microsoft Store PC chart](https://www.microsoft.com/hr-hr/store/top-free/apps/pc)
-Cyprus | 1 | [Microsoft Store PC chart](https://www.microsoft.com/en-cy/store/top-free/apps/pc)
-Czechia | 1 | [Microsoft Store PC chart](https://www.microsoft.com/cs-cz/store/top-free/apps/pc)
-Denmark | 1 | [Microsoft Store PC chart](https://www.microsoft.com/da-dk/store/top-free/apps/pc)
-Estonia | 2 | [Microsoft Store PC chart](https://www.microsoft.com/et-ee/store/top-free/apps/pc)
-Finland | 1 | [Microsoft Store PC chart](https://www.microsoft.com/fi-fi/store/top-free/apps/pc)
-France | 1 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc)
-Germany | 1 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc)
-Greece | 1 | [Microsoft Store PC chart](https://www.microsoft.com/el-gr/store/top-free/apps/pc)
-Hungary | 1 | [Microsoft Store PC chart](https://www.microsoft.com/hu-hu/store/top-free/apps/pc)
-Ireland | 1 | [Microsoft Store PC chart](https://www.microsoft.com/en-ie/store/top-free/apps/pc)
-Italy | 1 | [Microsoft Store PC chart](https://www.microsoft.com/it-it/store/top-free/apps/pc)
-Latvia | 2 | [Microsoft Store PC chart](https://www.microsoft.com/lv-lv/store/top-free/apps/pc)
-Lithuania | 1 | [Microsoft Store PC chart](https://www.microsoft.com/lt-lt/store/top-free/apps/pc)
-Luxembourg | 2 | [Microsoft Store PC chart](https://www.microsoft.com/fr-lu/store/top-free/apps/pc)
-Malta | 1 | [Microsoft Store PC chart](https://www.microsoft.com/en-mt/store/top-free/apps/pc)
-Netherlands | 1 | [Microsoft Store PC chart](https://www.microsoft.com/nl-nl/store/top-free/apps/pc)
-Poland | 2 | [Microsoft Store PC chart](https://www.microsoft.com/pl-pl/store/top-free/apps/pc)
-Portugal | 1 | [Microsoft Store PC chart](https://www.microsoft.com/pt-pt/store/top-free/apps/pc)
-Romania | 2 | [Microsoft Store PC chart](https://www.microsoft.com/ro-ro/store/top-free/apps/pc)
-Slovakia | 2 | [Microsoft Store PC chart](https://www.microsoft.com/sk-sk/store/top-free/apps/pc)
-Slovenia | 3 | [Microsoft Store PC chart](https://www.microsoft.com/sl-si/store/top-free/apps/pc)
-Spain | 1 | [Microsoft Store PC chart](https://www.microsoft.com/es-es/store/top-free/apps/pc)
-Sweden | 1 | [Microsoft Store PC chart](https://www.microsoft.com/sv-se/store/top-free/apps/pc)
+United States | 6 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc)
+United Kingdom | 8 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc)
+Austria | 6 | [Microsoft Store PC chart](https://www.microsoft.com/de-at/store/top-free/apps/pc)
+Belgium | 8 | [Microsoft Store PC chart](https://www.microsoft.com/nl-be/store/top-free/apps/pc)
+Bulgaria | 12 | [Microsoft Store PC chart](https://www.microsoft.com/bg-bg/store/top-free/apps/pc)
+Croatia | 10 | [Microsoft Store PC chart](https://www.microsoft.com/hr-hr/store/top-free/apps/pc)
+Cyprus | 5 | [Microsoft Store PC chart](https://www.microsoft.com/en-cy/store/top-free/apps/pc)
+Czechia | 6 | [Microsoft Store PC chart](https://www.microsoft.com/cs-cz/store/top-free/apps/pc)
+Denmark | 5 | [Microsoft Store PC chart](https://www.microsoft.com/da-dk/store/top-free/apps/pc)
+Estonia | 13 | [Microsoft Store PC chart](https://www.microsoft.com/et-ee/store/top-free/apps/pc)
+Finland | 10 | [Microsoft Store PC chart](https://www.microsoft.com/fi-fi/store/top-free/apps/pc)
+France | 5 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc)
+Germany | 4 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc)
+Greece | 5 | [Microsoft Store PC chart](https://www.microsoft.com/el-gr/store/top-free/apps/pc)
+Hungary | 10 | [Microsoft Store PC chart](https://www.microsoft.com/hu-hu/store/top-free/apps/pc)
+Ireland | 5 | [Microsoft Store PC chart](https://www.microsoft.com/en-ie/store/top-free/apps/pc)
+Italy | 6 | [Microsoft Store PC chart](https://www.microsoft.com/it-it/store/top-free/apps/pc)
+Latvia | 7 | [Microsoft Store PC chart](https://www.microsoft.com/lv-lv/store/top-free/apps/pc)
+Lithuania | 12 | [Microsoft Store PC chart](https://www.microsoft.com/lt-lt/store/top-free/apps/pc)
+Luxembourg | 17 | [Microsoft Store PC chart](https://www.microsoft.com/fr-lu/store/top-free/apps/pc)
+Malta | 15 | [Microsoft Store PC chart](https://www.microsoft.com/en-mt/store/top-free/apps/pc)
+Netherlands | 4 | [Microsoft Store PC chart](https://www.microsoft.com/nl-nl/store/top-free/apps/pc)
+Poland | 9 | [Microsoft Store PC chart](https://www.microsoft.com/pl-pl/store/top-free/apps/pc)
+Portugal | 6 | [Microsoft Store PC chart](https://www.microsoft.com/pt-pt/store/top-free/apps/pc)
+Romania | 12 | [Microsoft Store PC chart](https://www.microsoft.com/ro-ro/store/top-free/apps/pc)
+Slovakia | 6 | [Microsoft Store PC chart](https://www.microsoft.com/sk-sk/store/top-free/apps/pc)
+Slovenia | 17 | [Microsoft Store PC chart](https://www.microsoft.com/sl-si/store/top-free/apps/pc)
+Spain | 5 | [Microsoft Store PC chart](https://www.microsoft.com/es-es/store/top-free/apps/pc)
+Sweden | 4 | [Microsoft Store PC chart](https://www.microsoft.com/sv-se/store/top-free/apps/pc)
 
 ## Status
 

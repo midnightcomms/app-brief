@@ -7,8 +7,8 @@ source_type: windows
 supported_os:
 - Windows
 platform_evidence: Windows.Desktop
-platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9PMXK8CZC7KR?market=CY&languages=en-US
-updated_utc: '2026-12-10T13:28:03Z'
+platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9PMXK8CZC7KR?market=US&languages=en-US
+updated_utc: '2026-12-22T19:28:10Z'
 status: completed
 research_brief: hermes-agent
 store_id: 9PMXK8CZC7KR
@@ -18,22 +18,21 @@ store_id: 9PMXK8CZC7KR
 
 ## Application identity
 
-- **Publisher or developer display name:** Nous Research Inc. ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9PMXK8CZC7KR?market=CY&languages=en-US); first-party store source)
+- **Publisher or developer display name:** Nous Research Inc. ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9PMXK8CZC7KR?market=US&languages=en-US); first-party store source)
 - **Store category:** Business
 - **Store product ID:** `9PMXK8CZC7KR`
-- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9PMXK8CZC7KR?market=CY&languages=en-US) lists an application package targeting `Windows.Desktop`.
-- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-cy/p/hermes-agent/9pmxk8czc7kr)
-- **Chart snapshot:** 2026-12-06T13:37:22Z UTC
+- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9PMXK8CZC7KR?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/hermes-agent/9pmxk8czc7kr)
+- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-Cyprus | 43 | [Microsoft Store PC chart](https://www.microsoft.com/en-cy/store/top-free/apps/pc)
-United States | 109 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=100)
-United Kingdom | 127 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=100)
-Germany | 77 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=50)
-France | 127 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=100)
+United States | 177 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=150)
+United Kingdom | 179 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=150)
+Germany | 92 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=50)
+France | 232 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=200)
 
 ## Status
 

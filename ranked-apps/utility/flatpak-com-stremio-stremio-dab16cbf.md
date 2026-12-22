@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/com.stremio.Stremio
-updated_utc: '2026-12-06T18:55:02Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: completed
 research_brief: stremio
 app_id: com.stremio.Stremio
@@ -23,11 +23,11 @@ app_id: com.stremio.Stremio
 - **Store product ID:** `com.stremio.Stremio`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/com.stremio.Stremio) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/com.stremio.Stremio)
-- **Collection snapshot:** 2026-12-06T13:37:22Z UTC
+- **Collection snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Popularity signal
 
-Position 39 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 40 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/org.gnome.Snapshot
-updated_utc: '2026-12-06T20:05:38Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: completed
 research_brief: gnome-snapshot
 app_id: org.gnome.Snapshot
@@ -23,11 +23,11 @@ app_id: org.gnome.Snapshot
 - **Store product ID:** `org.gnome.Snapshot`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/org.gnome.Snapshot) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/org.gnome.Snapshot)
-- **Collection snapshot:** 2026-12-06T13:37:22Z UTC
+- **Collection snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Popularity signal
 
-Position 83 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 75 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

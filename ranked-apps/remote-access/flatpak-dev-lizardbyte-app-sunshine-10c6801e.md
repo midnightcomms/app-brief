@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/dev.lizardbyte.app.Sunshine
-updated_utc: '2026-12-06T20:05:38Z'
+updated_utc: '2026-12-22T19:28:10Z'
 status: completed
 research_brief: sunshine
 app_id: dev.lizardbyte.app.Sunshine
@@ -23,11 +23,11 @@ app_id: dev.lizardbyte.app.Sunshine
 - **Store product ID:** `dev.lizardbyte.app.Sunshine`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/dev.lizardbyte.app.Sunshine) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/dev.lizardbyte.app.Sunshine)
-- **Collection snapshot:** 2026-12-06T13:37:22Z UTC
+- **Collection snapshot:** 2026-12-22T19:28:10Z UTC
 
 ## Popularity signal
 
-Position 86 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 90 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 
