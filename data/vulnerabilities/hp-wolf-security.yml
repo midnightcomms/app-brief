@@ -12,8 +12,8 @@ cves:
   score: 6.4
   score_version: '3.1'
   severity: MEDIUM
-  evidence_url: https://support.hp.com/us-en/document/ish_15759419-15759442-16/hpsbhf04157
+  evidence_url: https://support.hp.com/hk-en/document/ish_15759419-15759442-16/hpsbhf04157
   scope_note: Applies to installed Sure Click component in named Wolf editions before 4.4.33.
-checked_utc: '2026-12-10T16:11:23Z'
-window_start_utc: '2026-06-10'
+checked_utc: '2026-12-22T22:20:31Z'
+window_start_utc: '2026-06-22'
 cve_basis: vendor-confirmed-component

@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Endpoint management client for inventory, patching, investigations, and response modules.
 vendor: Tanium
 website: https://www.tanium.com/platform/
-updated: '2026-12-08'
-updated_utc: '2026-12-08T22:18:02Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:18:49Z'
 supported_os:
 - name: Windows
   scope: Endpoint client; feature and version support follow the linked vendor requirements.
@@ -175,7 +175,7 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 
 ## CVEs published in the past six months
 
-**Publisher advisory CVEs: at least 2.** The publisher's linked advisories assign these CVE IDs in the 2026-06-08 through 2026-12-08 UTC publication window; checked 2026-12-08T22:18:00Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
+**Publisher advisory CVEs: at least 2.** The publisher's linked advisories assign these CVE IDs in the 2026-06-22 through 2026-12-22 UTC publication window; checked 2026-12-22T22:18:49Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

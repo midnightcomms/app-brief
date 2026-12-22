@@ -4,7 +4,7 @@ description: Finds macOS processes associated with FortiClient; corroborate with
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.fortinet.com/document/forticlient/7.4.7/administration-guide/234949
 falsepositives:

@@ -5,14 +5,54 @@ cpe:
   scope_note: An exact Netskope Client CPE was not established. A broader Netskope application CPE would not identify
     the installed endpoint client or its Windows-specific advisory.
 cves:
-- id: CVE-2025-15642
-  published_utc: '2026-06-17'
-  summary: Windows client service and registry access controls can allow an administrator to bypass client tamper
-    protections; releases below R138 are in scope, with selected earlier patched branches.
+- id: CVE-2026-16172
+  published_utc: '2026-09-10'
+  summary: A crafted local message can trigger an out-of-bounds heap read in the Netskope Client Endpoint DLP service,
+    potentially interrupting DLP enforcement and exposing memory layout information.
+  score: 6.0
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://support.netskope.com/s/article/Netskope-Security-Advisory-Netskope-Client-Endpoint-DLP-Security-Notice---NSKPSA-2026-008
+  scope_note: Requires the optional Endpoint DLP service; check the installed client branch and enabled features
+    before assigning exposure.
+- id: CVE-2026-16174
+  published_utc: '2026-09-10'
+  summary: A privileged local user can send a crafted message to the Windows Netskope Client Endpoint DLP process,
+    causing an integer overflow and possible denial of service, code execution or privilege escalation.
+  score: 8.7
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://support.netskope.com/s/article/Netskope-Security-Advisory-Netskope-Client-Endpoint-DLP-Security-Notice---NSKPSA-2026-010
+  scope_note: Windows only; exploitation requires Endpoint DLP enabled and Memory Integrity disabled.
+- id: CVE-2026-15710
+  published_utc: '2026-09-11'
+  summary: The Windows Netskope Client Endpoint DLP driver epdlpdrv.sys can return uninitialized kernel memory to
+    a local unprivileged process through an insufficiently validated communication channel.
   score: 6.8
   score_version: '4.0'
-  severity: Medium
-  evidence_url: https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-008
-checked_utc: '2026-12-10T15:37:11Z'
-window_start_utc: '2026-06-10'
+  severity: MEDIUM
+  evidence_url: https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2026-006
+  scope_note: Windows Endpoint DLP component before R141 only; the advisory does not establish macOS or Linux exposure.
+- id: CVE-2026-12254
+  published_utc: '2026-10-19'
+  summary: Netskope Client NSClient can leave a captive portal open after changing networks, creating an opportunity
+    for rogue-access-point abuse or data exfiltration.
+  score: 6.4
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2026-004
+  scope_note: Netskope Client releases before R142 under the described captive-portal network transition.
+- id: CVE-2026-15707
+  published_utc: '2026-11-16'
+  summary: An uncontrolled OpenSSL configuration search path in Windows Netskope Client stAgentSvc.exe and optional
+    Endpoint DLP epdlp.exe can allow a local attacker to execute code as SYSTEM after placing a crafted configuration
+    file.
+  score: 8.5
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2026-005
+  scope_note: Windows only; requires a writable secondary-drive root path and service restart. NVD states macOS
+    and Linux are not susceptible under default permissions.
+checked_utc: '2026-12-22T22:30:57Z'
+window_start_utc: '2026-06-22'
 cve_basis: product-mention

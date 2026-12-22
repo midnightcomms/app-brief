@@ -5,8 +5,8 @@ category: endpoint-security
 summary: WatchGuard centrally managed endpoint prevention, detection, and response suite formerly named EPDR.
 vendor: WatchGuard
 website: https://www.watchguard.com/wgrd-products/endpoint-security
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:14:53Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:20:49Z'
 supported_os:
 - name: Windows
   scope: Endpoint Security 360 agent and antivirus service.
@@ -132,7 +132,7 @@ A WatchGuard Agent CVE is inherited by 360 deployments using the affected shared
 
 ## CVEs published in the past six months
 
-**Vendor-confirmed inherited-component CVEs: at least 2.** These NVD CVEs were published from 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T16:01:32Z. The publisher's linked release notes document fixes in this application, while NVD names the shared component rather than mapping the CVEs to this product. Verify the affected application and component versions before treating an installed build as vulnerable. This is a minimum observed list, not an exhaustive product CVE count.
+**Vendor-confirmed inherited-component CVEs: at least 2.** These NVD CVEs were published from 2026-06-22 through 2026-12-22 UTC; checked 2026-12-22T22:20:31Z. The publisher's linked release notes document fixes in this application, while NVD names the shared component rather than mapping the CVEs to this product. Verify the affected application and component versions before treating an installed build as vulnerable. This is a minimum observed list, not an exhaustive product CVE count.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

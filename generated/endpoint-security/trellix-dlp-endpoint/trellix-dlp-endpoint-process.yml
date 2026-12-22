@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Trellix DLP Endpoint for ap
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.trellix.com/data-and-email/docs/trellix-data-loss-prevention-endpoint-11141-release-notes-2
 - https://www.advanceduninstaller.com/Trellix-Data-Loss-Prevention---Endpoint-d5b550f09e5f4f197f1b4fe23ccdcf45-application.htm

@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Velociraptor Client for app
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.velociraptor.app/docs/troubleshooting/deployment/client/
 falsepositives:

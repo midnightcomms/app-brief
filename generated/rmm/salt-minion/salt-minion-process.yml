@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Salt Minion for application
   and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-08'
+date: '2026-12-22'
 references:
 - https://knowledge.broadcom.com/external/article/402726/saltminion-services-on-a-windows-machine.html
 falsepositives:

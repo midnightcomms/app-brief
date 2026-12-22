@@ -6,11 +6,18 @@ summary: Open-source raster image editor with layered documents, plug-ins, scrip
   image importers.
 vendor: The GIMP team
 website: https://www.gimp.org/
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:19:36Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T20:15:14Z'
+chart_aliases:
+- source_type: windows
+  source_id: 9PNSJCLXDZ0V
+  name: GIMP
+  identity_source: https://www.microsoft.com/de-at/p/gimp/9pnsjclxdz0v
+  corroboration_source: https://www.gimp.org/news/2026/05/20/gimp-msix-bump/
+  scope_note: Official GIMP Store MSIX corresponds to this exact Store listing; the observed executable image path is scoped to the 3.0.60.0 x64 package and current layouts need endpoint confirmation.
 supported_os:
 - name: Windows
-  scope: Direct installer supports Windows 10 1903 or newer; current Microsoft Store MSIX requires Windows 11 or Windows Server 2022 build 20348 or newer. The executable name is product-wide; exact Store item 9PNSJCLXDZ0V package path is unverified.
+  scope: Direct installer supports Windows 10 1903 or newer; Microsoft Store item 9PNSJCLXDZ0V uses the GIMP.43237F745459_nq49gba4h4mx8 MSIX family and requires Windows 11 or Windows Server 2022 build 20348 or newer.
   source: https://www.gimp.org/downloads/
   source_party: first-party
 - name: macOS
@@ -24,10 +31,18 @@ supported_os:
 indicators:
   binaries:
   - value: gimp-3.0.exe
-    role: Official GIMP 3 Windows executable name; not yet bound to exact Store item 9PNSJCLXDZ0V
+    role: Official GIMP 3 Windows executable name for the product family; the exact Store build has a separately observed gimp-3.exe image
     source: https://docs.gimp.org/3.0/en/gimp-fire-up.html
     source_party: first-party
-  paths: []
+  - value: gimp-3.exe
+    role: Windows Store GIMP 3 image observed in version 3.0.60.0 under exact package family GIMP.43237F745459_nq49gba4h4mx8
+    source: https://toggen.com.au/it-tips/adding-windows-store-gimp-3-exe-path-to-irfanview/
+    source_party: third-party
+  paths:
+  - value: C:\Program Files\WindowsApps\GIMP.43237F745459_*\VFS\ProgramFilesX64\GIMP\bin\gimp-3.exe
+    role: Versioned Windows Store MSIX image path pattern observed at version 3.0.60.0; x64 package scope only
+    source: https://toggen.com.au/it-tips/adding-windows-store-gimp-3-exe-path-to-irfanview/
+    source_party: third-party
   domains: []
   certificates: []
 platform_indicators:
@@ -78,13 +93,13 @@ GIMP creates and edits layered raster graphics, XCF projects, masks, filters, co
 
 ## Operating system support
 
-- **Windows:** The [direct installer](https://www.gimp.org/downloads/) supports Windows 10 1903 or newer. The current [Microsoft Store MSIX](https://www.gimp.org/news/2026/05/20/gimp-msix-bump/) requires Windows 11 or Windows Server 2022 build 20348 or newer. The [GIMP 3 manual](https://docs.gimp.org/3.0/en/gimp-fire-up.html) names `gimp-3.0.exe`, but no executable path for exact Store item `9PNSJCLXDZ0V` was verified. (First party.)
+- **Windows:** The [direct installer](https://www.gimp.org/downloads/) supports Windows 10 1903 or newer. The current [Microsoft Store MSIX](https://www.gimp.org/news/2026/05/20/gimp-msix-bump/) requires Windows 11 or Windows Server 2022 build 20348 or newer. The [GIMP 3 manual](https://docs.gimp.org/3.0/en/gimp-fire-up.html) names `gimp-3.0.exe` for the Windows product family. An [independent installed Store example](https://toggen.com.au/it-tips/adding-windows-store-gimp-3-exe-path-to-irfanview/) identifies `gimp-3.exe` under the exact Store package family `GIMP.43237F745459_nq49gba4h4mx8` at version 3.0.60.0; the [Microsoft catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9PNSJCLXDZ0V?market=US&languages=en-US) maps that family to Store ID `9PNSJCLXDZ0V` and lists a Windows.Desktop bundle at version 3.2.80.0 in the US response reviewed 2026-12-22T20:14:41Z. (First-party GIMP and third-party Store/installation evidence.)
 - **macOS:** GIMP macOS GUI image; app bundle may be installed outside /Applications. [Source](https://developer.gimp.org/core/debug/debugging-tips/) (First party).
 - **Linux:** Reviewed Flathub desktop package; process and path are scoped to this build. [Source](https://flathub.org/apps/org.gimp.GIMP) (third-party).
 
 ## Endpoint footprint
 
-The [official GIMP 3 manual](https://docs.gimp.org/3.0/en/gimp-fire-up.html) names Windows process `gimp-3.0.exe` and the per-user configuration folder `%APPDATA%\GIMP\3.0\`. The [official download page](https://www.gimp.org/downloads/) offers Windows installer and Microsoft Store builds. The [vendor's 2026 packaging note](https://www.gimp.org/news/2026/05/20/gimp-msix-bump/) confirms that the current Store edition uses MSIX and treats `%AppData%\GIMP` differently during updates. This executable name applies to the GIMP 3 Windows product family; no observed executable path or package family was tied to ranked Store item `9PNSJCLXDZ0V` in this review. Hunt results from a process-name-only query require package, path, installed version, and signature corroboration before attributing the exact Store edition. The configuration folder is context, not a process-path detector.
+The [official GIMP 3 manual](https://docs.gimp.org/3.0/en/gimp-fire-up.html) names Windows process `gimp-3.0.exe` and the per-user configuration folder `%APPDATA%\GIMP\3.0\`. The [official download page](https://www.gimp.org/downloads/) offers Windows installer and Microsoft Store builds. The [vendor's 2026 packaging note](https://www.gimp.org/news/2026/05/20/gimp-msix-bump/) confirms that the current Store edition uses MSIX and treats `%AppData%\GIMP` differently during updates. The general `gimp-3.0.exe` name applies to the Windows product family. The [third-party Store installation report](https://toggen.com.au/it-tips/adding-windows-store-gimp-3-exe-path-to-irfanview/) records `C:\Program Files\WindowsApps\GIMP.43237F745459_3.0.60.0_x64__nq49gba4h4mx8\VFS\ProgramFilesX64\GIMP\bin\gimp-3.exe` in a registry open command. The [exact Microsoft catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9PNSJCLXDZ0V?market=US&languages=en-US) confirms that package family for Store ID `9PNSJCLXDZ0V`. The Store path hunt combines the version-independent family with the `VFS\ProgramFilesX64\GIMP\bin\gimp-3.exe` suffix; the current 3.2.80.0 image has not been separately observed. A process-name-only hit still needs package, path, version, and signature corroboration. The configuration folder is context, not a process-path detector.
 
 The [GIMP developer debugging guide](https://developer.gimp.org/core/debug/debugging-tips/) names `gimp` at `/Applications/GIMP.app/Contents/MacOS/gimp` for a standard macOS installation. The official macOS build guide separately names `gimp` inside the packaged `GIMP.app`; the Homebrew cask places that bundle in `/Applications`. Match this full GUI image path with package provenance, because older GIMP builds and alternate install locations can use different names. [Build guide](https://gimp-web-devel-f10491.pages.gitlab.gnome.org/core/setup/build/macos/) (First party); [Homebrew cask](https://formulae.brew.sh/cask/gimp) (Third party).
 
@@ -96,7 +111,7 @@ Image editing is local. The Flatpak permits network access, but an endpoint conn
 
 ## Signing certificates
 
-No product-specific signing certificate subject, serial number, or fingerprint was verified for this Linux Flatpak build. The publisher shown by Flathub is **The GIMP team** [on the package listing](https://flathub.org/apps/org.gimp.GIMP) (Third party); that display name is not a cryptographic signer assertion. Verify the remote, package ID, revision, and binary hash on the endpoint.
+No product-specific signing certificate subject, serial number, or fingerprint was verified for this Linux Flatpak build or the Windows Store image. The Microsoft catalog package publisher identity is not a measured `gimp-3.exe` Authenticode leaf certificate. The publisher shown by Flathub is **The GIMP team** [on the package listing](https://flathub.org/apps/org.gimp.GIMP) (Third party); that display name is not a cryptographic signer assertion. Verify the remote, package ID, revision, and binary hash on the endpoint.
 
 ## Company and iconography
 
@@ -104,7 +119,7 @@ The GIMP team is the entity used for this brief's founding or project history. T
 
 ## Analyst notes
 
-The Windows chart listing `9PNSJCLXDZ0V` is retained as an in-progress identity: the documented `gimp-3.0.exe` process is not proof of that exact Store package. The Windows configuration folder can survive uninstall or upgrades and cannot independently establish installation.
+The Windows chart listing `9PNSJCLXDZ0V` maps to the same Store package family as the observed `gimp-3.exe` path. The general `gimp-3.0.exe` process is not proof of that Store package; use the package-qualified path hunt and verify the installed bundle before attribution. The Windows configuration folder can survive uninstall or upgrades and cannot independently establish installation.
 
 The manifest launches gimp; versioned internal binaries or plug-in subprocesses can differ by release. Hunt on the sourced launch path and corroborate the Flatpak app ID. The reviewed Linux and macOS executable inventories provide presence leads; confirm package provenance, version, and local context before attribution. LogScale generation depends on a sourced compatible event field mapping and is not inferred from this package name alone.
 
@@ -167,7 +182,9 @@ The manifest launches gimp; versioned internal binaries or plug-in subprocesses 
 - [Flatpak per-app directory convention](https://docs.flatpak.org/en/latest/conventions.html) (Third party)
 - [Official platform downloads](https://www.gimp.org/downloads/) (First party)
 - [Official GIMP 3 Windows executable and configuration folder](https://docs.gimp.org/3.0/en/gimp-fire-up.html) (First party)
-- [Ranked Windows Store item 9PNSJCLXDZ0V](https://www.microsoft.com/de-at/p/gimp/9pnsjclxdz0v) (Third party; identity only)
+- [Ranked Windows Store item 9PNSJCLXDZ0V](https://www.microsoft.com/de-at/p/gimp/9pnsjclxdz0v) (Third party; exact listing)
+- [Microsoft catalog package family and Windows.Desktop bundle](https://displaycatalog.mp.microsoft.com/v7.0/products/9PNSJCLXDZ0V?market=US&languages=en-US) (Third party; Store metadata reviewed 2026-12-22T20:14:41Z)
+- [Observed version 3.0.60.0 Windows Store image path](https://toggen.com.au/it-tips/adding-windows-store-gimp-3-exe-path-to-irfanview/) (Third party; registry path observation)
 - [GIMP Store MSIX requirements and upgrade behavior](https://www.gimp.org/news/2026/05/20/gimp-msix-bump/) (First party)
 - [Publisher or project history](https://www.gimp.org/about/prehistory.html) (First party)
 - [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=GIMP) (Third party)

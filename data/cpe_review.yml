@@ -1956,3 +1956,9 @@ xournalpp:
   status: not-found
   families: []
   scope_note: See per-slug vulnerability overlay for exact package and edition scope.
+blender:
+  status: matched
+  families:
+  - a:blender:blender
+  scope_note: NVD maps the Blender application family to a:blender:blender. This CPE does not identify Microsoft Store channel or an installed version; the six-month CVE count remains unknown until a complete NVD query is available.
+  search_term: Blender

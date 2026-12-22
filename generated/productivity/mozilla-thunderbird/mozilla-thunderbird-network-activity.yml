@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Mozi
   Thunderbird; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://learn-attachment.microsoft.com/api/attachments/3a7fed7a-e005-4a42-bcd2-c0f636179cfd?platform=QnA
 falsepositives:

@@ -4,7 +4,7 @@ description: Finds macOS processes associated with osquery; corroborate with pac
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://osquery.readthedocs.io/en/latest/installation/install-macos/
 falsepositives:

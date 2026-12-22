@@ -3,7 +3,7 @@ id: 4f3eaa0a-5085-5e03-bebd-a403d935d53e
 description: Finds Inkscape process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://github.com/OpenShot/openshot-qt/issues/3136
 falsepositives:

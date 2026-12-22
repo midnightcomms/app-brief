@@ -84,8 +84,8 @@ recent_research:
   published_utc: '2026-11-02'
   scope_note: Publisher explains a SentinelOne behavioral alert for notarized Mac client update packages; not a
     malware finding.
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:05:28Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 ---
 
 # Safetica Client
@@ -140,7 +140,7 @@ The vendor describes a November 2026 SentinelOne behavioral false positive on no
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T16:05:28Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:30:57Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

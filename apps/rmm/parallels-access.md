@@ -5,8 +5,8 @@ vendor: Parallels
 website: https://www.parallels.com/
 summary: Retired Windows and macOS remote-access host agent that allowed a user to reach a desktop and its applications from a mobile device.
 category: rmm
-updated: '2026-12-10'
-updated_utc: '2026-12-10T13:09:02Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 supported_os:
 - name: Windows
   scope: Historical Parallels Access host agent; the cloud service ceased functioning after 30 April 2024.
@@ -134,7 +134,7 @@ Parallels Access ceased operating in 2024 and is unsuitable for new vendor intak
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-10 through 2026-12-10 UTC and associated with the mapped CPE family; checked 2026-12-10T13:09:02Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

@@ -45,6 +45,6 @@ cves:
   severity: High
   evidence_url: https://www.akamai.com/newsroom/security-advisories/guardicore-platform-agent-7-4
   scope_note: GPA before 7.4; attacker must induce interaction with malicious link or network request.
-checked_utc: '2026-12-10T16:17:15Z'
-window_start_utc: '2026-06-10'
+checked_utc: '2026-12-22T22:30:57Z'
+window_start_utc: '2026-06-22'
 cve_basis: product-mention

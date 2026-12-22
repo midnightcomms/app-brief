@@ -6,8 +6,8 @@ presence_mode: web
 summary: Subscription video streaming service with browser playback, profiles, and a separate Windows Store app.
 vendor: The Walt Disney Company
 website: https://www.disneyplus.com/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T13:06:08Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T19:57:54Z'
 supported_os:
 - name: Windows
   scope: Supported browser viewing on Windows 10 and newer; separate Microsoft Store app 9NXQXXLFST89 requires package-level endpoint review.
@@ -45,7 +45,7 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 
 ## Endpoint footprint
 
-This brief covers browser access and has no Disney+-specific executable, install folder, or file signature. The exact Windows Store listing is [9NXQXXLFST89](https://apps.microsoft.com/detail/9nxqxxlfst89). Disney+ confirms a Windows app exists, but the reviewed sources do not establish the current package's executable, image path, or signing leaf. Historical mentions of `DisneyPlus.exe` and a `Disney.37853FC22B2CE` package family are insufficient to couple a current process to this Store listing; package versions and wrappers may differ. Keep this chart identity **In progress** until a managed endpoint supplies its manifest, path, process tree, and signature.
+This brief covers browser access and has no active executable or install-path detection. The exact Windows Store listing is [9NXQXXLFST89](https://apps.microsoft.com/detail/9nxqxxlfst89). [Disney+ confirms](https://help.disneyplus.com/article/disneyplus-en-il-windows) that it distributes a Windows Store app. A [Microsoft Q&A user-reported Store update](https://learn.microsoft.com/en-us/answers/questions/4335844/windows-10-app-update-mystery) paired product ID `9NXQXXLFST89` with package name `Disney.37853FC22B2CE`; this is historical user telemetry, not a current Microsoft package manifest. A [third-party process inventory](https://www.processchecker.com/file/DisneyPlus.exe.html) lists `DisneyPlus.exe` under `C:\Program Files\WindowsApps\Disney.37853FC22B2CE_1.19.10.0_x64__6rarf9sa4v8jt\` and a corresponding `1.21.4.0` package folder. An independent [2022 user report](https://github.com/mullvad/mullvadvpn-app/discussions/8948) also describes `DisneyPlus.exe` inside a Disney WindowsApps folder. These third-party records were reviewed 2026-12-22T19:57:54Z. They establish a historical footprint for older versions, but do not verify the current Store build's executable, image path, or signing leaf. Keep this chart identity **In progress** until a managed endpoint supplies its current package manifest, path, process tree, and signature.
 
 ## Operating system support
 
@@ -57,7 +57,7 @@ This brief covers browser access and has no Disney+-specific executable, install
 
 ## Signing certificates
 
-No local executable is assigned to the browser profile. The Microsoft Store listing's publisher is identity metadata, not a verified code-signing certificate for an installed file. Collect the current Store package and validate its signing chain before a signer-based hunt.
+No local executable is assigned to the browser profile. The Microsoft Store listing's publisher is identity metadata, not a verified code-signing certificate for an installed file. The historical [process inventory](https://www.processchecker.com/file/DisneyPlus.exe.html) labels `DisneyPlus.exe` with company metadata “Disney Streaming Technology LLC”; a file's company field is not an Authenticode signer observation. Collect the current Store package and validate its signing chain before a signer-based hunt.
 
 ## Company and iconography
 
@@ -65,7 +65,7 @@ No local executable is assigned to the browser profile. The Microsoft Store list
 
 ## Analyst notes
 
-For a web hit, check whether a user actually signed in, played content, altered payment details, or added a device. For Windows installation, inventory the exact Store package family and version, then capture its executable path, signer, and parent process. A matching website title or logo on an unrelated domain may be impersonation.
+For a web hit, check whether a user actually signed in, played content, altered payment details, or added a device. For Windows installation, inventory the exact Store package family and version, then capture its executable path, signer, and parent process. Do not use `DisneyPlus.exe` alone as a presence claim: the historical filename is not unique to a currently verified Store build. A matching website title or logo on an unrelated domain may be impersonation.
 
 ## TPRM intake considerations
 
@@ -90,5 +90,8 @@ For a web hit, check whether a user actually signed in, played content, altered 
 - [Disney+ account security](https://help.disneyplus.com/article/disneyplus-account-security) (First party)
 - [Disney+ official service](https://www.disneyplus.com/) (First party)
 - [Microsoft Store Disney+ listing](https://apps.microsoft.com/detail/9nxqxxlfst89) (Third party; exact platform identity)
+- [Store update event pairing product ID and package name](https://learn.microsoft.com/en-us/answers/questions/4335844/windows-10-app-update-mystery) (Third-party user observation on Microsoft Q&A)
+- [Historical DisneyPlus.exe package-path inventory](https://www.processchecker.com/file/DisneyPlus.exe.html) (Third party)
+- [Independent historical DisneyPlus.exe WindowsApps observation](https://github.com/mullvad/mullvadvpn-app/discussions/8948) (Third-party user observation)
 - [Disney company origin](https://thewaltdisneycompany.com/news/disney100-anniversary-disney-contract/) (First party)
 - [IRONSCALES Disney+ brand-impersonation research](https://ironscales.com/threat-intelligence/google-redirect-isgd-azure-front-door-credential-harvest) (Third party)

@@ -4,7 +4,7 @@ description: Finds macOS processes associated with AVG AntiVirus (Consumer); cor
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://community.avg.com/t/com-avg-daemon-high-cpu-on-macos-macbook-air-m3/321141
 falsepositives:

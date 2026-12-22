@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Elastic Security endpoint integration that runs an Elastic Endpoint process under Elastic Agent policy.
 vendor: Elastic
 website: https://www.elastic.co/security/endpoint-security
-updated: '2026-12-10'
-updated_utc: '2026-12-10T15:40:12Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 supported_os:
 - name: Windows
   scope: Elastic Defend integration with the Windows Elastic Endpoint component.
@@ -84,7 +84,7 @@ recent_research:
 
 ## CPE and vulnerability identity
 
-NVD CPE family: `cpe:2.3:a:elastic:endpoint_security:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Elastic%20Endpoint%20Security). NVD has an Elastic Endpoint Security application family. Kibana and Elasticsearch management-plane vulnerabilities are separate CPEs even when their features operate on Elastic Defend data or response actions.
+NVD CPE family: `cpe:2.3:a:elastic:endpoint_security:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Elastic%20Endpoint%20Security). NVD has an Elastic Endpoint Security application family. NVD also maps CVE-2026-56152 to this CPE, although its description identifies a Kibana response-action authorization flaw. This mapping does not establish an endpoint-agent binary vulnerability; assess the Kibana control plane and affected version separately.
 
 ## Application brief
 
@@ -120,7 +120,11 @@ Check that `elastic-endpoint` is present under the documented OS path and belong
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: not established.** The review window was 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T15:40:12Z. The endpoint-security CPE-specific NVD query timed out. Product keyword results in the six-month window referenced Kibana authorization flaws, not a confirmed vulnerability in the endpoint executable. This is not a claim of zero vulnerabilities.
+**NVD count for mapped CPE: 1.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+
+| CVE | Published UTC | What it was | CVSS score |
+| --- | --- | --- | --- |
+| [CVE-2026-56152](https://nvd.nist.gov/vuln/detail/CVE-2026-56152) | 2026-07-01 | Incorrect Authorization (CWE-863) in Kibana can lead to unauthorized information disclosure via Accessing Functionality Not Properly Constrained by ACLs (CAPEC-1). Under certain conditions, a low-privileged authenticated user can access response action data that they are not authorized to view. | 5.3 (v3.1, MEDIUM) |
 
 ## Threat intelligence and security research
 

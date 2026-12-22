@@ -38,15 +38,15 @@ class ResearchQueueTest(unittest.TestCase):
                       for item in items for identity in item["identities"]]
         self.assertEqual(len(identities), 1000 - len(linked))
         self.assertEqual(len(set(identities)), len(identities))
+        self.assertTrue(set(identities).isdisjoint(linked))
         self.assertTrue(all(item["identity_url"].startswith("https://") and
                             item["platform_evidence_url"].startswith("https://") and
                             item["next_step"] for item in items))
         self.assertTrue(all(len(item["identities"]) == len(item["supported_os"])
                             for item in items))
-        scratch = [item for item in items if item["group_slug"] == "scratch"]
-        self.assertEqual(len(scratch), 1)
-        self.assertEqual({identity["source_type"] for identity in scratch[0]["identities"]},
-                         {"windows", "macos"})
+        scratch_windows = ("windows", "9PFGJ25JL6X3")
+        self.assertIn(scratch_windows, linked)
+        self.assertNotIn(scratch_windows, identities)
         wps = [item for item in items if item["group_slug"] == "wps-office"]
         self.assertEqual(len(wps), 1)
         self.assertEqual(wps[0]["candidate_brief"], "wps-office")

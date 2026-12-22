@@ -1,10 +1,10 @@
-title: DigiDoc4 for Windows DNS Presence
+title: DigiDoc4 DNS Presence
 id: 0a3fa786-8c7c-5f83-9d32-3cc6e8874802
-description: Finds DNS lookups for documented DigiDoc4 for Windows destinations; corroborate
-  with browser history and account records.
+description: Finds DNS lookups for documented DigiDoc4 destinations; corroborate with
+  browser history and account records.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-22'
 references:
 - https://www.id.ee/en/article/list-of-urls-contacted-internally-by-the-id-card-software/
 - https://www.id.ee/en/developer-and-administrator/developers/id-software-architecture

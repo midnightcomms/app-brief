@@ -1,8 +1,8 @@
-// Application: DaVinci Resolve
-// Category: media
+// Application: Blender
+// Category: graphics
 // Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.
 // Purpose: presence hunting, not a maliciousness verdict.
 #event_simpleName=ProcessRollup2
-| event_platform=Mac
-| ImageFileName=/(?:^\/Applications\/DaVinci Resolve\.app\/)/i
+| event_platform=Win
+| (ImageFileName=/\\(?:blender\.exe)$/i and ImageFileName=/^(?:C:\\Program Files\\WindowsApps\\BlenderFoundation\.Blender_[^\\]*__ppwjx1n5r4v9t\\Blender\\blender\.exe)/i)
 | table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

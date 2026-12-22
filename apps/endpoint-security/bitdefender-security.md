@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Consumer endpoint protection sold through Total Security and Premium Security subscriptions.
 vendor: Bitdefender SRL
 website: https://www.bitdefender.com/en-us/consumer/total-security
-updated: '2026-12-10'
-updated_utc: '2026-12-10T15:43:17Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 supported_os:
 - name: Windows
   scope: Total Security Windows application, including its use through consumer subscription bundles.
@@ -95,7 +95,7 @@ The [third-party 2026 endpoint inventory](https://analysepc.malekal.com/software
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T15:34:47Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:30:57Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

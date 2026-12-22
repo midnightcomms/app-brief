@@ -9,7 +9,7 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9MTCFHS560NG?market=HK&languages=en-US
-updated_utc: '2026-12-22T19:28:10Z'
+updated_utc: '2026-12-22T20:15:37Z'
 status: completed
 asia_position: 23
 research_brief: watt-toolkit
@@ -36,4 +36,4 @@ Hong Kong | 6 | [Official Windows chart](https://www.microsoft.com/zh-hk/store/t
 ## Status
 
 **Completed.**
-The product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/watt-toolkit/index.html) contains sourced Windows endpoint evidence and detection downloads. The vendor links Store ID 9MTCFHS560NG. A product issue observes Steam++.exe inside Appx package 4651ED44255E.47979655102CE; the hunt requires that package path. Direct release binaries and Mac/Linux builds need separate package checks. The chart position is a popularity signal, not evidence of use on a particular endpoint.
+The product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/watt-toolkit/index.html) contains sourced Windows endpoint evidence and detection downloads. Vendor links exact Store ID 9MTCFHS560NG; Microsoft catalog maps it to package family 4651ED44255E.47979655102CE\_k6txddmbb6c52, and a product issue observes Steam++.exe in that Appx install location. Direct, macOS, and Linux releases have separate footprints. The chart position is a popularity signal, not evidence of use on a particular endpoint.

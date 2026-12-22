@@ -6,8 +6,8 @@ summary: Windows consumer antivirus and system utility suite with local scanning
   modules.
 vendor: Qihoo 360
 website: https://www.360totalsecurity.com/en/
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:04:59Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 supported_os:
 - name: Windows
   scope: Version 12 desktop suite; no current macOS or Linux build for this product was verified.
@@ -86,11 +86,7 @@ Potential risk includes privileged file inspection, browser extensions, cloud re
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T16:25:09Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
-
-| CVE | Published UTC | What it was | CVSS score |
-| --- | --- | --- | --- |
-| [CVE-2026-12214](https://nvd.nist.gov/vuln/detail/CVE-2026-12214) | 2026-06-15 | Local protection-mechanism failure in Nucleus Engine Monitoring Logic, described for 360 Total Security 6.0 only. | 7.1 (v4.0, HIGH) |
+**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-22 through 2026-12-22 UTC; checked 2026-12-22T22:30:57Z. This is not a claim of zero vulnerabilities.
 
 ## Threat intelligence and security research
 

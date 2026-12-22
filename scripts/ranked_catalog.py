@@ -253,9 +253,13 @@ def research_links(records: list[dict]) -> dict[tuple[str, str], dict]:
         guarded_markers = {x["command_line_marker"] for x in indicator_list
                            if isinstance(x, dict) and x.get("detect", True)
                            and x.get("require_marker") and x.get("command_line_marker")}
+        guarded_image_paths = {x["image_path_guard"] for x in indicator_list
+                               if isinstance(x, dict) and x.get("detect", True)
+                               and isinstance(x.get("image_path_guard"), str)}
         path_evidence = any(isinstance(x, dict)
                             and str(x.get("source", "")).startswith("https://")
                             and (x.get("detect", True) or
+                                 (key[0] == "macos" and x.get("value") in guarded_image_paths) or
                                  (key[0] == "linux" and guarded_markers
                                   and str(x.get("value", "")).startswith("/app/")
                                   and key[1].lower() in str(x["source"]).lower()) or

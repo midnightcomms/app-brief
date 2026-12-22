@@ -3,9 +3,41 @@ cpe:
   identifiers:
   - cpe:2.3:a:fleetdm:fleet:*:*:*:*:*:*:*:*
   source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=fleetdm%20fleet
-  scope_note: Fleet platform/server product-family CPE; it is not an agent-only CPE. Assess server advisories against the control plane, not the fleetd endpoint binary.
-cves: []
-count_status: unknown
-count_note: NVD CVE virtual-match request for this product family returned HTTP 404 during the 2026-12-08 review. Fleet's project advisories are linked separately, but a complete CPE-associated six-month CVE count was not established.
-checked_utc: '2026-12-08T21:59:40Z'
-window_start_utc: '2026-06-08'
+  scope_note: Fleet platform/server product-family CPE; it is not an agent-only CPE. Assess server advisories against the
+    control plane, not the fleetd endpoint binary.
+cves:
+- id: CVE-2026-103265
+  published_utc: '2026-10-01'
+  summary: Fleet versions before 4.89.0 fail to properly filter MDM command results by team authorization in the commands/results
+    endpoint. Team-scoped users can read MDM command results for hosts on other teams when a shared command UUID targets hosts
+    across multiple teams, exposing host UUIDs, command payloads, and device responses.
+  score: 5.3
+  score_version: '4.0'
+  severity: MEDIUM
+- id: CVE-2026-103264
+  published_utc: '2026-10-01'
+  summary: Fleet versions before 4.87.0 contain an authentication bypass vulnerability in the device API that accepts hostnames
+    and hardware serials as authentication tokens in addition to device UUIDs. Unauthenticated attackers who know or guess
+    these non-secret identifiers can authenticate as iOS/iPadOS hosts to read device data and trigger device-scoped actions…
+  score: 9.3
+  score_version: '4.0'
+  severity: CRITICAL
+- id: CVE-2026-101047
+  published_utc: '2026-09-27'
+  summary: Fleet before 4.87.0 does not protect the two endpoints that serve in-house iOS application packages and manifests
+    (enterprise tier only) with the intended random, time-limited URL token. Because Apple's InstallEnterpriseApplication
+    MDM command requires these URLs to be reachable without a Fleet session, they cannot rely on session-based authentication,…
+  score: 6.9
+  score_version: '4.0'
+  severity: MEDIUM
+- id: CVE-2026-101046
+  published_utc: '2026-09-27'
+  summary: Fleet before 4.89.0 contains an SQL injection vulnerability in the activity list endpoints (GET /api/v1/fleet/activities
+    and GET /api/v1/fleet/hosts/{id}/activities). The deprecated cursor-pagination helper appendListOptionsWithCursorToSQL
+    interpolated the caller-supplied sort/order key into the SQL ORDER BY clause without an allowlist, so an…
+  score: 2.3
+  score_version: '4.0'
+  severity: LOW
+count_status: verified
+checked_utc: '2026-12-22T22:10:05Z'
+window_start_utc: '2026-06-22'

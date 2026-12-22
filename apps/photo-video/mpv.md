@@ -5,8 +5,8 @@ category: photo-video
 summary: Open-source command-line video and audio player with GPU output, scripting, streaming, and a Linux Flatpak edition.
 vendor: mpv player contributors
 website: https://mpv.io/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T14:11:34Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 supported_os:
 - name: Linux
   scope: Exact ranked io.mpv.Mpv Flatpak, built from mpv 0.42.0 source; other distribution packages have different paths.
@@ -92,7 +92,7 @@ A presence hit proves neither that a particular video was played nor that a remo
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T13:54:00Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:30:57Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

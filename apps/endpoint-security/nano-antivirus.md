@@ -6,8 +6,8 @@ summary: Windows antivirus with local service and UI components, license verific
   updates.
 vendor: NANO Security
 website: https://nanoav.pro/en/index.html
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:04:59Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 supported_os:
 - name: Windows
   scope: Windows 10/11 and Windows Server 2019+; separate Pro license/features do not create a different agent card.
@@ -91,7 +91,7 @@ Potential risk includes kernel-driver code, privileged scanning and quarantine, 
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T16:25:09Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:30:57Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

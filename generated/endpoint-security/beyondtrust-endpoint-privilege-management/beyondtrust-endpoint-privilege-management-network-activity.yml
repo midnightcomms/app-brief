@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Beyo
   Endpoint Privilege Management; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.beyondtrust.com/epm-wm/v25.5/docs/epolicy-orchestrator-epo-installation-guide
 - https://docs.beyondtrust.com/epm-wm/v26.1/docs/beyondinsight-and-epm-installation-guide

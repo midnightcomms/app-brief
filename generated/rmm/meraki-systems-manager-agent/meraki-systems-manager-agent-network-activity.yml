@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Cisc
   Meraki Systems Manager Agent; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-08'
+date: '2026-12-22'
 references:
 - https://community.cisco.com/t5/endpoint-security/endpoint-not-showing-up-in-dashboard-curl-error-58-for-url/m-p/5430369
 - https://documentation.meraki.com/Platform_Management/SM_-_Endpoint_Management/Troubleshooting_and_Support/Troubleshooting/Systems_Manager_Logging_and_Troubleshooting

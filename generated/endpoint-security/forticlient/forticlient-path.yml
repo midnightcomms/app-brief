@@ -3,7 +3,7 @@ id: a6611cae-5a00-58d3-8079-40809d4bc925
 description: Finds FortiClient process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://community.fortinet.com/forticlient-4/technical-tip-paths-to-be-excluded-in-3rd-party-security-applications-when-running-forticlient-fortisase-agent-concurrently-208780
 falsepositives:

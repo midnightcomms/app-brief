@@ -2059,3 +2059,68 @@ links:
   identity_source: https://apps.apple.com/mt/app/line/id539883307
   reviewed_utc: '2026-12-15T20:04:31Z'
   scope_note: The exact App Store ID 539883307 was observed in a Mac receipt inventory as LINE.app, and a separate historical Mac process list records LINE at /Applications/LINE.app/Contents/MacOS/LINE. LINE's official guide routes Mac downloads to the App Store. Confirm the current receipt, bundle, signer, and version; older observations do not establish an identical present build.
+- source_type: windows
+  source_id: 9WZDNCRFJBBG
+  brief_slug: windows-camera
+  identity_source: https://www.microsoft.com/en-us/p/windows-camera/9wzdncrfjbbg
+  reviewed_utc: '2026-12-22T20:13:15Z'
+  scope_note: The exact Store ID resolves to Microsoft.WindowsCamera_8wekyb3d8bbwe; a 2026 Store support case
+    reports WindowsCamera.exe in that package, and an independent 5.42.3006.0 file inventory observes the image
+    under the same WindowsApps family. The guarded hunt is a family-scoped presence lead; verify actual version,
+    installed path, package signature, and camera activity on the endpoint.
+- source_type: macos
+  source_id: '1370791134'
+  brief_slug: digidoc4-windows
+  identity_source: https://apps.apple.com/ee/app/digidoc4/id1370791134
+  reviewed_utc: '2026-12-22T20:15:12Z'
+  scope_note: Apple identifies this Mac Store item as RIA DigiDoc4; RIA's tagged 4.11.2 build defines qdigidoc4,
+    and a separate 4.9.1 Mac inventory observes the exact image path. The guarded process hunt is scoped to that
+    observed path and may miss another installation location; confirm the current Store receipt, version, and signature.
+- source_type: macos
+  source_id: '571213070'
+  brief_slug: davinci-resolve
+  identity_source: https://apps.apple.com/us/app/davinci-resolve/id571213070
+  reviewed_utc: '2026-12-22T20:12:34Z'
+  scope_note: The Apple listing identifies the free Mac App Store edition; a third-party Resolve integration project tested the free Store layout and records `/Applications/DaVinci Resolve.app/Contents/MacOS/Resolve`, distinct from Store Studio and vendor-download paths. The guarded path is a version- and location-scoped presence lead; verify bundle ID `com.blackmagic-design.DaVinciResolveLite`, `_MASReceipt`, version, and signature before exact package attribution.
+- source_type: windows
+  source_id: 9P8JQ0JJSTLL
+  brief_slug: amazon-kindle-reading-app
+  identity_source: https://www.microsoft.com/en-us/p/amazon-kindle-reading-app/9p8jq0jjstll
+  reviewed_utc: '2026-12-22T20:13:28Z'
+  scope_note: The exact Microsoft catalog ID maps to AMZNKindle.AmazonKindleReadingApp_m1sc522ngdk36 and a Windows.Desktop package; a third-party installed 1.1.4132.0 Store package shows Kindle.exe under that family. The current 1.2.4426.0 image and signer require confirmation on an endpoint; legacy Kindle for PC is excluded.
+- source_type: windows
+  source_id: 9NDJWKSTBT25
+  brief_slug: tradingview
+  identity_source: https://www.microsoft.com/en-us/p/tradingview/9ndjwkstbt25
+  reviewed_utc: '2026-12-22T20:13:28Z'
+  scope_note: The exact Microsoft catalog ID maps to Store family 31178TradingViewInc.TradingView_q4jpyh43s5mv6; a third-party installed 3.3.0.0 Store package shows TradingView.exe inside that WindowsApps family. The current 3.5.1.0 image and signer need local verification; direct-download TradingView.Desktop is a separate package family.
+- source_type: windows
+  source_id: 9PNSJCLXDZ0V
+  brief_slug: gimp
+  identity_source: https://www.microsoft.com/de-at/p/gimp/9pnsjclxdz0v
+  reviewed_utc: '2026-12-22T20:15:14Z'
+  scope_note: The Microsoft catalog maps exact Store ID 9PNSJCLXDZ0V to GIMP.43237F745459_nq49gba4h4mx8; an independent registry path observation identifies gimp-3.exe in that x64 WindowsApps family at version 3.0.60.0. Current 3.2.80.0 image layout and signer require endpoint confirmation; generic GIMP installer paths are excluded from the Store claim.
+- source_type: windows
+  source_id: 9NZWS5X28P0J
+  brief_slug: onepassword
+  identity_source: https://www.microsoft.com/en-us/p/1password/9nzws5x28p0j
+  reviewed_utc: '2026-12-22T20:15:37Z'
+  scope_note: Microsoft catalog maps exact Store ID 9NZWS5X28P0J to package family DC5C6510.2032887045529_2v019pwa6amcg; a separate Store-install report observes 1Password.exe in that family. Direct MSIX Agilebits.1Password and other OS channels have distinct package identities.
+- source_type: windows
+  source_id: 9MTCFHS560NG
+  brief_slug: watt-toolkit
+  identity_source: https://www.microsoft.com/en-us/p/watt-toolkit/9mtcfhs560ng
+  reviewed_utc: '2026-12-22T20:15:37Z'
+  scope_note: Vendor links exact Store ID 9MTCFHS560NG; Microsoft catalog maps it to package family 4651ED44255E.47979655102CE_k6txddmbb6c52, and a product issue observes Steam++.exe in that Appx install location. Direct, macOS, and Linux releases have separate footprints.
+- source_type: windows
+  source_id: 9PFGJ25JL6X3
+  brief_slug: scratch
+  identity_source: https://www.microsoft.com/bg-bg/p/scratch-3/9pfgj25jl6x3
+  reviewed_utc: '2026-12-22T20:17:22Z'
+  scope_note: The Microsoft catalog maps exact Store ID 9PFGJ25JL6X3 to ScratchFoundation.ScratchDesktop_wmbdy4q6dbx4t, with Windows.Desktop x86/x64 AppX packages. Independent historical inventories place Scratch Desktop.exe in the matching 3.6.0.0 x86 WindowsApps family. Current first-party build documentation names Scratch.exe; the present 3.32.1.0 image layout and signer require endpoint confirmation.
+- source_type: windows
+  source_id: 9PP3C07GTVRH
+  brief_slug: blender
+  identity_source: https://www.microsoft.com/en-us/p/blender/9pp3c07gtvrh
+  reviewed_utc: '2026-12-22T20:18:08Z'
+  scope_note: The pinned Microsoft catalog binds Store ID 9PP3C07GTVRH to Blender Foundation's Windows.Desktop package family BlenderFoundation.Blender_ppwjx1n5r4v9t; Blender's own documentation and a 5.1.2 Store user log show blender.exe under the versioned WindowsApps family path. The process-plus-directory hunt is a Store presence lead, not version, signature, or usage proof; corroborate the installed package full name and publisher.

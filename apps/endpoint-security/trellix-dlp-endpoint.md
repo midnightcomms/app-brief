@@ -54,8 +54,8 @@ recent_research:
   url: https://docs.trellix.com/data-and-email/docs/trellix-dlp-endpoint-for-mac-11-13-0-release-notes
   published_utc: '2026-09-01'
   scope_note: Publisher documents macOS data discovery and browser extension fixes; this is a product update.
-updated: '2026-12-10'
-updated_utc: '2026-12-10T15:44:34Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 ---
 
 # Trellix DLP Endpoint
@@ -98,7 +98,7 @@ Verify the installed DLP client version, ePO extension version, and platform pac
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: not established.** The review window was 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T15:44:34Z. The NVD CPE CVE API was not reachable in this research session; no zero-CVE conclusion is drawn. This is not a claim of zero vulnerabilities.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Cisco's managed endpoint protection and EDR connector for Windows, macOS, and Linux.
 vendor: Cisco
 website: https://www.cisco.com/site/us/en/products/security/endpoint-security/secure-endpoint/index.html
-updated: '2026-12-10'
-updated_utc: '2026-12-10T15:32:18Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:29Z'
 windows_process_path_guard: true
 supported_os:
 - name: Windows
@@ -110,7 +110,7 @@ recent_research:
 
 ## CPE and vulnerability identity
 
-NVD CPE family: `cpe:2.3:a:cisco:secure_endpoint:*:*:*:*:*:windows:*:*`, `cpe:2.3:a:cisco:secure_endpoint:*:*:*:*:*:macos:*:*`, `cpe:2.3:a:cisco:secure_endpoint:*:*:*:*:*:linux:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Cisco%20Secure%20Endpoint). NVD lists separate Windows, macOS, and Linux Secure Endpoint connector CPEs. The Secure Endpoint Private Cloud appliance and stand-alone ClamAV are excluded. The eight CVEs below are NVD-mapped Secure Endpoint CPE findings in the six-month publication window; they concern the bundled ClamAV parser.
+NVD CPE family: `cpe:2.3:a:cisco:secure_endpoint:*:*:*:*:*:windows:*:*`, `cpe:2.3:a:cisco:secure_endpoint:*:*:*:*:*:macos:*:*`, `cpe:2.3:a:cisco:secure_endpoint:*:*:*:*:*:linux:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Cisco%20Secure%20Endpoint). NVD lists separate Windows, macOS, and Linux Secure Endpoint connector CPEs. The Secure Endpoint Private Cloud appliance and stand-alone ClamAV are excluded. The CVEs below are NVD-mapped Secure Endpoint CPE findings in the six-month publication window; they concern the bundled ClamAV engine.
 
 ## Application brief
 
@@ -150,18 +150,20 @@ Endpoint security connectors run with extensive local privileges and can quarant
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 8.** CVEs published from 2026-06-10 through 2026-12-10 UTC and associated with the mapped CPE family; checked 2026-12-10T15:32:18Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 10.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
-| [CVE-2026-20348](https://nvd.nist.gov/vuln/detail/CVE-2026-20348) | 2026-08-07 | Bundled ClamAV XAR parser memory corruption can interrupt scanning. | 7.5 (v3.1, HIGH) |
-| [CVE-2026-20244](https://nvd.nist.gov/vuln/detail/CVE-2026-20244) | 2026-07-01 | Bundled ClamAV DMG parser memory corruption can interrupt scanning. | 7.5 (v3.1, HIGH) |
-| [CVE-2026-20243](https://nvd.nist.gov/vuln/detail/CVE-2026-20243) | 2026-07-01 | Bundled ClamAV ALZ parser memory corruption can interrupt scanning. | 7.5 (v3.1, HIGH) |
-| [CVE-2026-20217](https://nvd.nist.gov/vuln/detail/CVE-2026-20217) | 2026-07-01 | Bundled ClamAV PESpin parser memory corruption can interrupt scanning. | 7.5 (v3.1, HIGH) |
-| [CVE-2026-20216](https://nvd.nist.gov/vuln/detail/CVE-2026-20216) | 2026-07-01 | Bundled ClamAV InstallShield parser resource handling can cause denial of service during scanning. | 7.5 (v3.1, HIGH) |
-| [CVE-2026-20215](https://nvd.nist.gov/vuln/detail/CVE-2026-20215) | 2026-07-01 | Bundled ClamAV 7z parser memory corruption can interrupt scanning. | 7.5 (v3.1, HIGH) |
-| [CVE-2026-20214](https://nvd.nist.gov/vuln/detail/CVE-2026-20214) | 2026-07-01 | Bundled ClamAV FSG parser memory corruption can interrupt scanning. | 7.5 (v3.1, HIGH) |
-| [CVE-2026-20213](https://nvd.nist.gov/vuln/detail/CVE-2026-20213) | 2026-07-01 | Bundled ClamAV PE parser memory corruption can interrupt scanning. | 7.5 (v3.1, HIGH) |
+| [CVE-2026-76414](https://nvd.nist.gov/vuln/detail/CVE-2026-76414) | 2026-11-18 | A vulnerability in Microsoft Compiled HTML Help (CHM) file scanning of ClamAV could allow an unauthenticated, remote attacker to cause a DoS condition on an affected device. This vulnerability is due to a logic error when scanning the CHM file and following the internal file pointers. An attacker could exploit this vulnerability by sending a crafted CHM… | 7.5 (v3.1, HIGH) |
+| [CVE-2026-76411](https://nvd.nist.gov/vuln/detail/CVE-2026-76411) | 2026-11-18 | A vulnerability in the phishcheck functionality of ClamAV could allow an unauthenticated, remote attacker to cause a DoS condition on an affected device. This vulnerability is due to improper allocation of memory during processing of URLs. An attacker could exploit this vulnerability by sending a URL to be processed by the software. A successful exploit… | 7.5 (v3.1, HIGH) |
+| [CVE-2026-20348](https://nvd.nist.gov/vuln/detail/CVE-2026-20348) | 2026-08-07 | A vulnerability in the XAR file format parser of ClamAV could allow an unauthenticated, remote attacker to cause a DoS condition or possibly other expanded impacts as a result of&nbsp;memory corruption on an affected device. This vulnerability is due to improper boundary checks for content in XAR files during scanning. An attacker could exploit this… | 7.5 (v3.1, HIGH) |
+| [CVE-2026-20244](https://nvd.nist.gov/vuln/detail/CVE-2026-20244) | 2026-07-01 | A vulnerability in the DMG file format parser of ClamAV could allow an unauthenticated, remote attacker to cause a DoS condition, or possibly other expanded impacts, resulting from memory corruption on an affected device. This vulnerability is due to improper boundary checks for content in DMG files during scanning, which may result in an integer… | 7.5 (v3.1, HIGH) |
+| [CVE-2026-20243](https://nvd.nist.gov/vuln/detail/CVE-2026-20243) | 2026-07-01 | A vulnerability in the ALZ file format parser of ClamAV could allow an unauthenticated, remote attacker to cause a DoS condition, or possibly other expanded impacts, resulting from memory corruption on an affected device. This vulnerability is due to improper boundary checks for content in ALZ files during scanning, which may result in an out-of-bounds… | 7.5 (v3.1, HIGH) |
+| [CVE-2026-20217](https://nvd.nist.gov/vuln/detail/CVE-2026-20217) | 2026-07-01 | A vulnerability in the PESpin file format parser of ClamAV could allow an unauthenticated, remote attacker to cause a DoS condition, or possibly other expanded impacts, resulting from memory corruption on an affected device. This vulnerability is due to improper boundary checks for content in PESpin files during scanning, which may result in an… | 7.5 (v3.1, HIGH) |
+| [CVE-2026-20216](https://nvd.nist.gov/vuln/detail/CVE-2026-20216) | 2026-07-01 | A vulnerability in the InstallShield file format parser of ClamAV could allow an unauthenticated, remote attacker to cause a DoS condition on an affected device. This vulnerability is due to improper handling of temporary resources during file scanning. An attacker could exploit this vulnerability by submitting a crafted InstallShield file to be scanned… | 7.5 (v3.1, HIGH) |
+| [CVE-2026-20215](https://nvd.nist.gov/vuln/detail/CVE-2026-20215) | 2026-07-01 | A vulnerability in the 7z file format parser of ClamAV could allow an unauthenticated, remote attacker to cause a DoS condition, or possibly other expanded impacts, resulting from memory corruption on an affected device. This vulnerability is due to improper boundary checks for content in 7z files during scanning, which may result in an out-of-bounds… | 7.5 (v3.1, HIGH) |
+| [CVE-2026-20214](https://nvd.nist.gov/vuln/detail/CVE-2026-20214) | 2026-07-01 | A vulnerability in the FSG file format parser of ClamAV could allow an unauthenticated, remote attacker to cause a DoS condition, or possibly other expanded impacts, resulting from memory corruption on an affected device. This vulnerability is due to improper boundary checks for content in FSG files during scanning, which may result in an out-of-bounds… | 7.5 (v3.1, HIGH) |
+| [CVE-2026-20213](https://nvd.nist.gov/vuln/detail/CVE-2026-20213) | 2026-07-01 | A vulnerability in the PE file format parser of ClamAV could allow an unauthenticated, remote attacker to cause a DoS condition, or possibly other expanded impacts, resulting from memory corruption on an affected device. This vulnerability is due to improper boundary checks for content in PE files during scanning, which may result in an out-of-bounds… | 7.5 (v3.1, HIGH) |
 
 ## Threat intelligence and security research
 

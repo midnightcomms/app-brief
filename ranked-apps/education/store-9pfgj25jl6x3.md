@@ -8,8 +8,9 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9PFGJ25JL6X3?market=BG&languages=en-US
-updated_utc: '2026-12-22T19:28:10Z'
-status: in-progress
+updated_utc: '2026-12-22T20:17:22Z'
+status: completed
+research_brief: scratch
 store_id: 9PFGJ25JL6X3
 ---
 
@@ -38,5 +39,5 @@ France | 70 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/t
 
 ## Status
 
-**In progress.**
-This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.
+**Completed.**
+A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/scratch/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The Microsoft catalog maps exact Store ID 9PFGJ25JL6X3 to ScratchFoundation.ScratchDesktop\_wmbdy4q6dbx4t, with Windows.Desktop x86/x64 AppX packages. Independent historical inventories place Scratch Desktop.exe in the matching 3.6.0.0 x86 WindowsApps family. Current first-party build documentation names Scratch.exe; the present 3.32.1.0 image layout and signer require endpoint confirmation. The chart position is a popularity signal, not evidence of use on a particular endpoint.

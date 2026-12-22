@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with With
   Elements Endpoint Protection; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://support.withsecure.com/de/support-articles/officeclicktorun-exe-was-blocked-from-changing-the-withsecure-process/
 - https://support.withsecure.com/en/changelogs/agent-for-windows-and-server-2025-05-16-update/

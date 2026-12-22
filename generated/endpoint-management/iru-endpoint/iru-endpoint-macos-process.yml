@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Iru Endpoint (formerly Kandji
   corroborate with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-08'
+date: '2026-12-22'
 references:
 - https://support.kandji.io/kb/kandji-agent-command-line-interface
 - https://www.bytetally.app/en/process/kandji-parameter-agent/

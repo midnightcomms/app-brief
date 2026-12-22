@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Fort
   FortiEDR Collector; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://community.fortinet.com/fortiedr-20/technical-tip-paths-to-exclude-antivirus-exceptions-in-3rd-party-antivirus-100482
 - https://community.fortinet.com/fortiendpoint-71/technical-tip-what-to-provide-when-opening-a-fortiendpoint-ticket-with-tac-224416

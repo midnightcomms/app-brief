@@ -62,8 +62,8 @@ recent_research:
   url: https://www.beyondtrust.com/trust-center/security-advisories/bt26-04
   published_utc: '2026-08-17'
   scope_note: Publisher advisory names two Windows-deployment CVEs; Mac client is not listed as affected.
-updated: '2026-12-10'
-updated_utc: '2026-12-10T15:55:48Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:20:49Z'
 ---
 
 # BeyondTrust Endpoint Privilege Management
@@ -104,7 +104,7 @@ The Avecto folder is a legitimate legacy name in current vendor documentation. D
 
 ## CVEs published in the past six months
 
-**Publisher advisory CVEs: at least 2.** The publisher's linked advisories assign these CVE IDs in the 2026-06-10 through 2026-12-10 UTC publication window; checked 2026-12-10T15:55:48Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
+**Publisher advisory CVEs: at least 2.** The publisher's linked advisories assign these CVE IDs in the 2026-06-22 through 2026-12-22 UTC publication window; checked 2026-12-22T22:20:31Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

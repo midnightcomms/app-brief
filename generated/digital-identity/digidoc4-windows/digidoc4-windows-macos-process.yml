@@ -1,12 +1,12 @@
-title: DigiDoc4 for Windows macOS Process Presence
+title: DigiDoc4 macOS Process Presence
 id: ab079307-18d7-5c48-8848-b4d242eb28a8
-description: Finds macOS processes associated with DigiDoc4 for Windows; corroborate
-  with package and path evidence.
+description: Finds macOS processes associated with DigiDoc4; corroborate with package
+  and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-22'
 references:
-- https://www.id.ee/en/developer-and-administrator/developers/id-software-architecture
+- https://www.auul.pri.ee/wiki/Mac_OS_X_operatsioonis%C3%BCsteemi_kasutamine_f%C3%BC%C3%BCsilise_MacBook_Air_M4_arvutiga
 falsepositives:
 - Authorized installation or use; verify against the organization's approved software
   inventory.
@@ -15,7 +15,6 @@ logsource:
   category: process_creation
   product: macos
 detection:
-  selection:
-    Image|endswith:
-    - /qdigidoc4
-  condition: selection
+  selection_guarded_1:
+    Image: /Applications/qdigidoc4.app/Contents/MacOS/qdigidoc4
+  condition: selection_guarded_1

@@ -70,8 +70,8 @@ recent_research:
   url: https://docs.velociraptor.app/announcements/advisories/cve-2026-77797/
   published_utc: '2026-09-21'
   scope_note: Malformed Prefetch parsing can crash Windows clients or offline collectors; fixed in 0.77.3.
-updated: '2026-12-10'
-updated_utc: '2026-12-10T15:37:11Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:53Z'
 ---
 
 # Velociraptor Client
@@ -112,7 +112,7 @@ Confirm client role, server enrollment, package customization, privileges, runni
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T15:37:11Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:31:50Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

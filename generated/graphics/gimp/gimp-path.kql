@@ -1,0 +1,7 @@
+// Application: GNU Image Manipulation Program
+// Category: graphics
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("gimp-3.0.exe", "gimp-3.exe") and ((FolderPath startswith "C:\\Program Files\\WindowsApps\\GIMP.43237F745459_" and FolderPath endswith "\\VFS\\ProgramFilesX64\\GIMP\\bin\\gimp-3.exe"))
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

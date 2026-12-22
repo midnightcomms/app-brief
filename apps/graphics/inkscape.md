@@ -5,8 +5,8 @@ category: graphics
 summary: Open-source vector graphics editor for SVG artwork, diagrams, typography, and print-ready exports.
 vendor: Inkscape Project
 website: https://inkscape.org/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T14:11:34Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 windows_process_path_guard: true
 supported_os:
 - name: Windows
@@ -109,7 +109,7 @@ An `inkscape.exe` process under the observed Store package prefix is a strong Wi
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-10 through 2026-12-10 UTC and associated with the mapped CPE family; checked 2026-12-10T13:14:34Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

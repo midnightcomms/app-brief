@@ -4,7 +4,7 @@ description: Finds macOS processes associated with BeyondTrust Endpoint Privileg
   Management; corroborate with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.beyondtrust.com/epm-wm/v25.5/docs/gpo-macos-policies
 falsepositives:

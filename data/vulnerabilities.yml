@@ -28575,8 +28575,8 @@ products:
       evidence_url: https://security.tanium.com/TAN-2026-116/
       scope_note: Tanium Client on affected 7.7.3, 7.8.2, and 7.8.4 release branches; vendor bulletin identifies fixed updates.
     cve_basis: vendor-advisory
-    checked_utc: '2026-12-08T22:18:00Z'
-    window_start_utc: '2026-06-08'
+    checked_utc: '2026-12-22T22:18:49Z'
+    window_start_utc: '2026-06-22'
   threatdown-endpoint:
     cpe:
       status: matched

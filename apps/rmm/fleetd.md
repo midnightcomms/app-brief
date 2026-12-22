@@ -5,8 +5,8 @@ summary: Cross-platform Fleet endpoint agent for inventory, policy checks, softw
 vendor: Fleet Device Management Inc.
 website: https://fleetdm.com/guides/fleetd-authentication
 category: rmm
-updated: '2026-12-08'
-updated_utc: '2026-12-08T21:59:40Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 supported_os:
 - name: Windows
   scope: Fleetd installs a privileged Orbit service and bundled osquery on supported Windows hosts.
@@ -147,7 +147,14 @@ Request Fleet hosting model and region, administrative RBAC, SSO/MFA, script app
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: not established.** The review window was 2026-06-08 through 2026-12-08 UTC; checked 2026-12-08T21:59:40Z. NVD CVE virtual-match request for this product family returned HTTP 404 during the 2026-12-08 review. Fleet's project advisories are linked separately, but a complete CPE-associated six-month CVE count was not established. This is not a claim of zero vulnerabilities.
+**NVD count for mapped CPE: 4.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+
+| CVE | Published UTC | What it was | CVSS score |
+| --- | --- | --- | --- |
+| [CVE-2026-103265](https://nvd.nist.gov/vuln/detail/CVE-2026-103265) | 2026-10-01 | Fleet versions before 4.89.0 fail to properly filter MDM command results by team authorization in the commands/results endpoint. Team-scoped users can read MDM command results for hosts on other teams when a shared command UUID targets hosts across multiple teams, exposing host UUIDs, command payloads, and device responses. | 5.3 (v4.0, MEDIUM) |
+| [CVE-2026-103264](https://nvd.nist.gov/vuln/detail/CVE-2026-103264) | 2026-10-01 | Fleet versions before 4.87.0 contain an authentication bypass vulnerability in the device API that accepts hostnames and hardware serials as authentication tokens in addition to device UUIDs. Unauthenticated attackers who know or guess these non-secret identifiers can authenticate as iOS/iPadOS hosts to read device data and trigger device-scoped actions… | 9.3 (v4.0, CRITICAL) |
+| [CVE-2026-101047](https://nvd.nist.gov/vuln/detail/CVE-2026-101047) | 2026-09-27 | Fleet before 4.87.0 does not protect the two endpoints that serve in-house iOS application packages and manifests (enterprise tier only) with the intended random, time-limited URL token. Because Apple's InstallEnterpriseApplication MDM command requires these URLs to be reachable without a Fleet session, they cannot rely on session-based authentication,… | 6.9 (v4.0, MEDIUM) |
+| [CVE-2026-101046](https://nvd.nist.gov/vuln/detail/CVE-2026-101046) | 2026-09-27 | Fleet before 4.89.0 contains an SQL injection vulnerability in the activity list endpoints (GET /api/v1/fleet/activities and GET /api/v1/fleet/hosts/{id}/activities). The deprecated cursor-pagination helper appendListOptionsWithCursorToSQL interpolated the caller-supplied sort/order key into the SQL ORDER BY clause without an allowlist, so an… | 2.3 (v4.0, LOW) |
 
 ## Threat intelligence and security research
 

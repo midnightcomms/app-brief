@@ -5,8 +5,8 @@ category: media
 summary: Video editing, color grading, visual effects, and audio post-production workstation.
 vendor: Blackmagic Design
 website: https://www.blackmagicdesign.com/products/davinciresolve
-updated: '2026-12-07'
-updated_utc: '2026-12-07T03:02:20Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T20:14:10Z'
 supported_os:
 - name: macOS
   scope: Free Mac App Store edition, app ID 571213070 and sandbox bundle com.blackmagic-design.DaVinciResolveLite; Studio and vendor-download editions differ.
@@ -29,15 +29,21 @@ platform_indicators:
   macOS:
     processes:
     - value: Resolve
-      role: DaVinci Resolve desktop main process name; verify this against the free App Store build before package-level attribution
-      source: https://github.com/Z1xus/resolvestudio-patcher/blob/main/examples/manual.rs
+      role: Main Resolve image in the free Mac App Store bundle; exact path guard distinguishes it from Studio and vendor-download installs
+      source: https://github.com/samuelgursky/davinci-resolve-mcp/blob/main/src/utils/resolve_runtime.py
       source_party: third-party
+      image_path_guard: /Applications/DaVinci Resolve.app/Contents/MacOS/Resolve
     paths:
-    - value: /Applications/DaVinci Resolve.app
-      role: Observed free Resolve app bundle; the executable's exact path inside this App Store edition needs endpoint confirmation
-      source: https://www.doinno.com/mac/app-library/davinci-resolve/
+    - value: /Applications/DaVinci Resolve.app/Contents/MacOS/Resolve
+      role: Free Mac App Store executable path observed by a third-party project that distinguishes free Store, Store Studio, and vendor-download layouts; context path used to guard the process hunt
+      source: https://github.com/samuelgursky/davinci-resolve-mcp/blob/main/src/utils/resolve_runtime.py
       source_party: third-party
-recent_research: []
+      detect: false
+recent_research:
+- title: 'DaVinci Resolve on macOS: Remote Root from a Project File — Two Chains'
+  url: https://github.com/Idomin/Davinci-writeup/blob/main/README.md
+  published_utc: '2026-10-06'
+  scope_note: Independent researcher reports project-file script execution in macOS Resolve and installer-specific privilege-escalation chains through version 21.0.4. The reported installer layout is the vendor-download edition; exposure of the free Mac App Store package ID 571213070 is not established, and no CVE or vendor advisory was verified.
 ---
 
 # DaVinci Resolve
@@ -52,7 +58,7 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 
 ## Endpoint footprint
 
-A [macOS app inventory](https://www.doinno.com/mac/app-library/davinci-resolve/) reports `/Applications/DaVinci Resolve.app` and the sandbox container `~/Library/Containers/com.blackmagic-design.DaVinciResolveLite`. Independent [developer documentation](https://github.com/ezin-rev/resolve-jcut/blob/main/docs/developer/index.md) confirms that the **free App Store** build uses the `com.blackmagic-design.DaVinciResolveLite` container. The process name `Resolve` is observed for desktop Resolve in a [third-party executable-path example](https://github.com/Z1xus/resolvestudio-patcher/blob/main/examples/manual.rs), but that example is not an App Store package sample. Consequently, the generated macOS search is a **product-family lead**; inspect bundle ID, `_MASReceipt`, executable path, and signature before identifying the exact Store edition. The bundle and sandbox container are more specific than the process alone.
+A [third-party Mac inventory](https://www.doinno.com/mac/app-library/davinci-resolve/) reports `/Applications/DaVinci Resolve.app` and the sandbox container `~/Library/Containers/com.blackmagic-design.DaVinciResolveLite`. Independent [developer documentation](https://github.com/ezin-rev/resolve-jcut/blob/main/docs/developer/index.md) confirms that the **free Mac App Store** build uses the `com.blackmagic-design.DaVinciResolveLite` container. A separate [Resolve integration project](https://github.com/samuelgursky/davinci-resolve-mcp/blob/main/src/utils/resolve_runtime.py) distinguishes the free App Store, App Store Studio, and vendor-download bundle locations and records the free Store process image as `/Applications/DaVinci Resolve.app/Contents/MacOS/Resolve`. Its installation and process observations were reviewed **2026-12-22T20:11:57Z** (third party; edition-specific, current project code). The generated macOS hunt now requires that full image path; a copied binary, renamed app, custom installation location, or changed future Store layout can affect results. Corroborate with bundle ID, `_MASReceipt`, version, and signature before attributing a hit to Store ID `571213070`.
 
 ## Operating system support
 
@@ -72,7 +78,7 @@ Blackmagic Design was founded in **2001** in **Australia**, according to [Grant 
 
 ## Analyst notes
 
-Compare app ID **571213070**, `com.blackmagic-design.DaVinciResolveLite`, `_MASReceipt`, actual executable, and project-library paths. The Studio Store app uses a different bundle/container; the vendor-download edition may use `/Applications/DaVinci Resolve/DaVinci Resolve.app`. Do not merge these paths or use their process name alone as edition proof.
+Compare app ID **571213070**, `com.blackmagic-design.DaVinciResolveLite`, `_MASReceipt`, actual executable, and project-library paths. The Studio Store app uses `/Applications/DaVinci Resolve Studio.app` and the vendor-download edition may use `/Applications/DaVinci Resolve/DaVinci Resolve.app`; neither matches the guarded free-Store image path. Do not use the `Resolve` process name alone as edition proof.
 
 ## TPRM intake considerations
 
@@ -91,7 +97,7 @@ Compare app ID **571213070**, `com.blackmagic-design.DaVinciResolveLite`, `_MASR
 
 ## Threat intelligence and security research
 
-No security or malware report specifically concerning the free Mac App Store edition was established in the reviewed six-month window. Reports about unrelated Blackmagic products or Studio builds are not assigned to this package.
+An [independent researcher reports project-file script execution and two privilege-escalation chains in DaVinci Resolve for macOS](https://github.com/Idomin/Davinci-writeup/blob/main/README.md), publicly disclosed **2026-10-06** after testing versions 21.0.2 and 21.0.4. The escalation paths use a vendor-download installation under `/Applications/DaVinci Resolve/` and its uninstaller. The report does **not** establish that the free Mac App Store package ID **571213070** is affected, and no CVE or vendor advisory for this report was verified. Treat untrusted `.drp` projects as a review concern; do not map the reported installer behavior to this Store edition without package-specific testing.
 
 ## Sources
 
@@ -100,4 +106,5 @@ No security or malware report specifically concerning the free Mac App Store edi
 - [Mac App Store free Resolve listing](https://apps.apple.com/us/app/davinci-resolve/id571213070) (Third party; Store metadata)
 - [Observed app bundle and sandbox paths](https://www.doinno.com/mac/app-library/davinci-resolve/) (Third party)
 - [Free App Store sandbox bundle documentation](https://github.com/ezin-rev/resolve-jcut/blob/main/docs/developer/index.md) (Third party)
-- [Desktop Resolve process path example](https://github.com/Z1xus/resolvestudio-patcher/blob/main/examples/manual.rs) (Third party; not Store scoped)
+- [Free Mac App Store Resolve process and bundle paths](https://github.com/samuelgursky/davinci-resolve-mcp/blob/main/src/utils/resolve_runtime.py) (Third party; edition-specific source and runtime checks reviewed 2026-12-22T20:11:57Z)
+- [Mac Resolve project-file and installer security research](https://github.com/Idomin/Davinci-writeup/blob/main/README.md) (Third party; publicly disclosed 2026-10-06; vendor-download installer scope, free Mac App Store impact unverified; reviewed 2026-12-22T20:14:10Z)

@@ -1,0 +1,25 @@
+title: Blender Process Network Activity
+id: 98ef6e34-00d4-501e-9333-b624042c4a6f
+description: Finds network connections by Windows processes associated with Blender;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-22'
+references:
+- https://developer.blender.org/docs/handbook/bug_reports/making_good_bug_reports/windows_information/
+- https://github.com/BlenderKit/Blendkit/issues/2148
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \blender.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\BlenderFoundation\.Blender_[^\\]*__ppwjx1n5r4v9t\\Blender\\blender\.exe$
+  condition: selection_name and selection_path

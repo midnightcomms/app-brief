@@ -5,8 +5,8 @@ category: personalization
 summary: Open-source desktop weather overlay that draws snow, leaves, rain, and blossoms over windows and wallpaper.
 vendor: Snowhush project (Mykhailo Bezruchko)
 website: https://snowhush.app/
-updated: '2026-12-07'
-updated_utc: '2026-12-07T01:03:00Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T19:52:33Z'
 supported_os:
 - name: Windows
   scope: Windows 10 and 11 desktop tray app; the reviewed chart ID is the Microsoft Store MSIX, distinct from the unsigned direct installer.
@@ -108,7 +108,7 @@ Correlate `Snowhush.exe` with package identity, installed path, owner, and the o
 
 ## Threat intelligence and security research
 
-No product-specific security or malware research from the past six months was verified in this review. The [maintainer's installer warning](https://github.com/mbezruchko/Snowhush/issues/23) concerns reputation checks on the unsigned direct installer and does not by itself establish malware in the Store MSIX.
+A [November 2026 user report](https://github.com/mbezruchko/Snowhush/issues/120) says 28 of 71 antivirus engines flagged a specific `Snowhush-Setup.exe` direct-installer hash. That report concerns the unsigned installer, not the Microsoft Store MSIX; the detection count is the reporter's observation, not an independent malware verdict. In an [earlier installer report](https://github.com/mbezruchko/Snowhush/issues/10), the maintainer attributed a different hash's detection to a false positive. Neither issue verifies the current Store package's signature or endpoint path.
 
 ## Sources
 
@@ -121,3 +121,5 @@ No product-specific security or malware research from the past six months was ve
 - [Linux packaging paths](https://github.com/mbezruchko/Snowhush/blob/main/linux/packaging/package.sh) (First party)
 - [macOS process and path diagnostic](https://github.com/mbezruchko/Snowhush/issues/104) (First party maintainer, user report)
 - [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Snowhush) (Third party)
+- [November direct-installer antivirus report](https://github.com/mbezruchko/Snowhush/issues/120) (Third-party user report in first-party repository)
+- [Earlier direct-installer detection and maintainer response](https://github.com/mbezruchko/Snowhush/issues/10) (Third-party user report and first-party maintainer response)

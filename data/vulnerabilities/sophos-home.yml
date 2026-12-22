@@ -12,6 +12,6 @@ cves:
   severity: CRITICAL
   evidence_url: https://www.sophos.com/en-us/security-advisories/sophos-sa-20260806-ep-macos-lpe
   scope_note: Vendor names Sophos Home for macOS 10.11.5 and earlier and fixed 10.11.6; Windows Home is not named.
-checked_utc: '2026-12-10T15:46:24Z'
-window_start_utc: '2026-06-10'
+checked_utc: '2026-12-22T22:20:31Z'
+window_start_utc: '2026-06-22'
 cve_basis: vendor-advisory

@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Arduino IDE v2; corroborate w
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://github.com/flathub/cc.arduino.IDE2/blob/master/arduino-ide.sh
 falsepositives:

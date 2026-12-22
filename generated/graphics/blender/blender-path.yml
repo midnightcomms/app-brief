@@ -1,0 +1,24 @@
+title: Blender Application Path Presence
+id: ca66caeb-1293-5af3-a77a-2b475ab5683e
+description: Finds Blender process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-22'
+references:
+- https://developer.blender.org/docs/handbook/bug_reports/making_good_bug_reports/windows_information/
+- https://github.com/BlenderKit/Blendkit/issues/2148
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \blender.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\BlenderFoundation\.Blender_[^\\]*__ppwjx1n5r4v9t\\Blender\\blender\.exe$
+  condition: selection_name and selection_path

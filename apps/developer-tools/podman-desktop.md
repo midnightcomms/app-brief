@@ -5,8 +5,8 @@ category: developer-tools
 summary: Desktop interface for local container engines, registries, pods, Kubernetes contexts, and extensions.
 vendor: Red Hat, Inc.
 website: https://podman-desktop.io/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T14:11:34Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 supported_os:
 - name: Windows
   scope: Vendor desktop installer; Podman engine commonly uses a WSL-based machine.
@@ -93,7 +93,7 @@ The `podman` CLI, daemon, virtual machine, and Podman Desktop GUI may be install
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-10 through 2026-12-10 UTC and associated with the mapped CPE family; checked 2026-12-10T13:56:00Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

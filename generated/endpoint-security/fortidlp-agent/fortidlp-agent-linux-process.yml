@@ -4,7 +4,7 @@ description: Finds Linux processes associated with FortiDLP Agent; corroborate w
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://fortinetweb.s3.amazonaws.com/docs.fortinet.com/v2/attachments/0f5e88c4-380c-11f1-b31d-02356ffb40d9/FortiDLP_Agent_Deployment_Guide.pdf
 falsepositives:

@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Snip
   Tool; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://learn.microsoft.com/en-gb/answers/questions/2202377/recent-issues-for-many-of-our-users-using-snipping
 falsepositives:

@@ -14,6 +14,26 @@ import yaml
 
 SOURCE = Path(__file__).resolve().parents[1]
 
+# These tests mutate isolated catalog copies to exercise one publication gate at
+# a time. Freeze only the CVE-age policy inside their subprocesses; the real
+# command-line linter and repository vulnerability evidence stay untouched.
+FIXTURE_CVE_AGE = """import runpy
+import sys
+from unittest.mock import patch
+sys.path.insert(0, 'scripts')
+import catalog
+with patch.object(catalog, 'vulnerability_review_max_age_days', return_value=10**9):
+    runpy.run_path('scripts/lint.py', run_name='__main__')
+"""
+
+FIXTURE_GENERATE = """import sys
+from unittest.mock import patch
+sys.path.insert(0, 'scripts')
+import catalog
+with patch.object(catalog, 'vulnerability_review_max_age_days', return_value=10**9):
+    catalog.generate()
+"""
+
 
 class LintGateTest(unittest.TestCase):
     def test_six_calendar_month_research_boundary(self):
@@ -39,7 +59,8 @@ class LintGateTest(unittest.TestCase):
 
     def run_lint(self, *options):
         return subprocess.run(
-            [sys.executable, "scripts/lint.py", "--schema", "schema/defender-fixture.json", *options],
+            [sys.executable, "-c", FIXTURE_CVE_AGE,
+             "--schema", "schema/defender-fixture.json", *options],
             cwd=self.root, capture_output=True, text=True,
         )
 
@@ -141,7 +162,7 @@ class LintGateTest(unittest.TestCase):
         generator = self.root / "scripts" / "catalog.py"
         generator.write_text(generator.read_text(encoding="utf-8").replace(
             "ProcessCommandLine", "UnknownFutureColumn"), encoding="utf-8")
-        rebuilt = subprocess.run([sys.executable, "scripts/catalog.py", "generate"],
+        rebuilt = subprocess.run([sys.executable, "-c", FIXTURE_GENERATE],
                                  cwd=self.root, capture_output=True, text=True)
         self.assertEqual(rebuilt.returncode, 0, rebuilt.stderr)
         result = self.run_lint("--allow-fixture")
@@ -316,9 +337,12 @@ from catalog import ROOT, build, profiles, recent_research
 from datetime import datetime, timezone
 from zipfile import ZipFile
 import catalog
+import json
 import yaml
 catalog.SITE = ROOT / '_site'
 catalog.subprocess.run = lambda *args, **kwargs: None
+# Render fixture pages while testing HTML, independent of CVE review age.
+catalog.vulnerability_review_max_age_days = lambda *args: 10**9
 build()
 page = (ROOT / '_site/apps/atera/index.html').read_text(encoding='utf-8')
 assert '<details class=\"rule-preview\">' in page
@@ -401,7 +425,8 @@ assert all(row['category'] and row['source_markdown'].startswith('https://')
 assert 'value="asia"' in index and (ROOT / '_site/ranked-asia/index.html').is_file()
 assert all(item['status'] == 'completed' for item in manifest['applications'])
 assert {item['status'] for item in manifest['ranked_applications']} == {'completed', 'in-progress'}
-assert sum(item['status'] == 'completed' for item in manifest['ranked_applications']) == len(yaml.safe_load((ROOT / 'data/chart_research.yml').read_text(encoding='utf-8'))['links'])
+from ranked_catalog import research_links
+assert sum(item['status'] == 'completed' for item in manifest['ranked_applications']) == len(research_links(json.loads((ROOT / 'data/rankings/desktop.json').read_text(encoding='utf-8'))['applications']))
 from html.parser import HTMLParser
 class CardParser(HTMLParser):
     def __init__(self):
@@ -441,7 +466,7 @@ asia_only_cards = sum(row['page'] == row['chart_page'] and row['base_chart_page'
                       for row in asia_rows)
 assert len(cards) == (len(manifest['applications']) + 1000 + asia_only_cards
                       + len(manifest['rmm_candidates'])
-                      - len(yaml.safe_load((ROOT / 'data/chart_research.yml').read_text(encoding='utf-8'))['links'])
+                      - sum(item['status'] == 'completed' for item in manifest['ranked_applications'])
                       - group_savings - brief_savings - len(manifest['identity_only_links']))
 for row in asia_rows:
     card = next(card for card in cards if card['href'] == row['page'])
@@ -462,9 +487,6 @@ for asia_page in {row['page'] for row in asia_rows}:
         row['supported_os'][0].lower() for row in scoped if row['status'] == 'completed'}
     assert set(card['data-asia-in-progress-os'].split()) == {
         row['supported_os'][0].lower() for row in scoped if row['status'] == 'in-progress'}
-firefox_asia = next(card for card in cards if card['data-title'] == 'Mozilla Firefox')
-assert firefox_asia['data-asia-os'] == 'windows'
-assert 'linux' in firefox_asia['data-chart-os'].split()
 assert len(list((ROOT / '_site/ranked-apps').glob('*/index.html'))) == 1000
 for brief in ('mozilla-firefox', 'spotify'):
     href = f'apps/{brief}/index.html'

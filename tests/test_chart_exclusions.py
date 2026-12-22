@@ -34,6 +34,17 @@ class ChartExclusionsTest(unittest.TestCase):
         ranked_catalog.load()
 
     def test_mismatched_publisher_and_store_id_fail_closed(self):
+        # An exclusion may leave today's source snapshot. Reinsert its reviewed
+        # source identity locally so the publisher drift check is exercised.
+        excluded = self.original["exclusions"][0]
+        sources = json.loads(json.dumps(self.sources))
+        kind = excluded["source_type"]
+        sources[kind]["applications"].append({
+            ranked_catalog.IDENTITY_KEYS[kind]: str(excluded["source_id"]),
+            "name": excluded["name"],
+            "publisher": excluded["publisher"],
+            "store_url": excluded["store_url"],
+        })
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "exclusions.yml"
             payload = json.loads(json.dumps(self.original))
@@ -41,14 +52,14 @@ class ChartExclusionsTest(unittest.TestCase):
             path.write_text(yaml.safe_dump(payload), encoding="utf-8")
             with patch.object(ranked_catalog, "EXCLUSIONS", path):
                 with self.assertRaisesRegex(ValueError, "exact source identity changed"):
-                    ranked_catalog.load_exclusions(self.sources)
+                    ranked_catalog.load_exclusions(sources)
 
             payload = json.loads(json.dumps(self.original))
             payload["exclusions"][0]["store_url"] = "https://www.microsoft.com/en-us/p/wrong/9AAAAAAAAAAA"
             path.write_text(yaml.safe_dump(payload), encoding="utf-8")
             with patch.object(ranked_catalog, "EXCLUSIONS", path):
                 with self.assertRaisesRegex(ValueError, "store URL does not identify exact product"):
-                    ranked_catalog.load_exclusions(self.sources)
+                    ranked_catalog.load_exclusions(sources)
 
     def test_invalid_or_future_review_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

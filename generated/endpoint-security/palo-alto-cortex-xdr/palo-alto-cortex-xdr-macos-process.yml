@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Palo Alto Networks Cortex XDR
   corroborate with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs-cortex.paloaltonetworks.com/r/Cortex-XDR/9.0/Cortex-XDR-Agent-Administrator-Guide/Install-the-Cortex-XDR-Agent-Using-JAMF?contentId=FsdjpZSqQ3PV5Py1rRDHOA
 falsepositives:

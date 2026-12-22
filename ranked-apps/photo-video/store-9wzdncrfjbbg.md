@@ -8,8 +8,9 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFJBBG?market=CY&languages=en-US
-updated_utc: '2026-12-22T19:28:10Z'
-status: in-progress
+updated_utc: '2026-12-22T20:13:15Z'
+status: completed
+research_brief: windows-camera
 store_id: 9WZDNCRFJBBG
 ---
 
@@ -37,5 +38,5 @@ France | 166 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/
 
 ## Status
 
-**In progress.**
-This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.
+**Completed.**
+A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/windows-camera/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The exact Store ID resolves to Microsoft.WindowsCamera\_8wekyb3d8bbwe; a 2026 Store support case reports WindowsCamera.exe in that package, and an independent 5.42.3006.0 file inventory observes the image under the same WindowsApps family. The guarded hunt is a family-scoped presence lead; verify actual version, installed path, package signature, and camera activity on the endpoint. The chart position is a popularity signal, not evidence of use on a particular endpoint.

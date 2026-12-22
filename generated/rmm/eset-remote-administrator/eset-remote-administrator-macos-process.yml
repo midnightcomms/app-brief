@@ -4,7 +4,7 @@ description: Finds macOS processes associated with ESET Management Agent (Remote
   corroborate with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-08'
+date: '2026-12-22'
 references:
 - https://help.eset.com/protect_cloud/en-US/local_deployment_agent_macos.html
 falsepositives:

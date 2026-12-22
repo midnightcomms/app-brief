@@ -27,6 +27,6 @@ cves:
   evidence_url: https://support.eset.com/en/ca8977-eset-customer-advisory-local-privilege-escalation-vulnerability-in-eset-security-applications-for-macos-fixed
   scope_note: ESET Endpoint Security for macOS affected in the vendor-listed older branches; confirm the installed
     fixed version.
-checked_utc: '2026-12-10T15:40:12Z'
-window_start_utc: '2026-06-10'
+checked_utc: '2026-12-22T22:20:31Z'
+window_start_utc: '2026-06-22'
 cve_basis: vendor-advisory

@@ -5,8 +5,8 @@ category: endpoint-security
 summary: ESET business endpoint prevention client for Windows and macOS, managed optionally through ESET PROTECT.
 vendor: ESET
 website: https://www.eset.com/int/business/endpoint-security/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:22:09Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:20:49Z'
 supported_os:
 - name: Windows
   scope: ESET Endpoint Security for Windows; features and version support follow the Windows edition.
@@ -118,7 +118,7 @@ The Windows `ekrn.exe` and macOS daemons do not by themselves prove the Endpoint
 
 ## CVEs published in the past six months
 
-**Publisher advisory CVEs: at least 2.** The publisher's linked advisories assign these CVE IDs in the 2026-06-10 through 2026-12-10 UTC publication window; checked 2026-12-10T15:40:12Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
+**Publisher advisory CVEs: at least 2.** The publisher's linked advisories assign these CVE IDs in the 2026-06-22 through 2026-12-22 UTC publication window; checked 2026-12-22T22:20:31Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

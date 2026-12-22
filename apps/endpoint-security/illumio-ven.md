@@ -94,8 +94,8 @@ recent_research:
   url: https://product-docs-repo.illumio.com/Tech-Docs/Security+Advisories/out/en/security-advisories/untrusted-openssl-configuration-load-in-the-windows-ven.html
   published_utc: '2026-11-09'
   scope_note: Publisher advisory for CVE-2026-114032.
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:17:15Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 ---
 
 # Illumio Virtual Enforcement Node (VEN)
@@ -156,7 +156,7 @@ The Windows process paths combine the documented default Illumio install directo
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 2.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T16:17:15Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 2.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:30:57Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

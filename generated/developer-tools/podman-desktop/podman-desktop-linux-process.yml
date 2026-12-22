@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Podman Desktop; corroborate w
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://github.com/flathub/io.podman_desktop.PodmanDesktop/blob/master/io.podman_desktop.PodmanDesktop.yml
 falsepositives:

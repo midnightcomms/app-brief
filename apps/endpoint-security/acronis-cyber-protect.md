@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Self-managed Cyber Protect 17 agent combining backup/recovery with optional endpoint cyber-protection modules.
 vendor: Acronis
 website: https://www.acronis.com/en/support/protect/17/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T15:50:53Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 supported_os:
 - name: Windows
   scope: Cyber Protect 17 Agent for Windows; anti-malware and other cyber features are module/policy-dependent.
@@ -153,7 +153,7 @@ Eleven NVD records published on 2026-10-28 explicitly name Cyber Protect 17, mai
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 11.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T15:50:53Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 11.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:30:57Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

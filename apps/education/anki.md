@@ -5,8 +5,8 @@ category: education
 summary: Desktop spaced-repetition flashcard authoring and review client with local collections, media, add-ons, and optional AnkiWeb sync.
 vendor: Ankitects Pty Ltd
 website: https://apps.ankiweb.net/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T14:11:34Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 supported_os:
 - name: Linux
   scope: Reviewed desktop Flatpak net.ankiweb.Anki; its launch path and data root do not describe native Linux installers.
@@ -109,7 +109,7 @@ Anki's threat surface includes imported `.apkg` packages, user-authored HTML/Jav
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 3.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T14:01:15Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 3.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:30:57Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

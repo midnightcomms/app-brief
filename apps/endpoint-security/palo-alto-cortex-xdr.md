@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Cortex XDR endpoint agent for prevention, event collection, investigation, and response.
 vendor: Palo Alto Networks
 website: https://www.paloaltonetworks.com/cortex/cortex-xdr
-updated: '2026-12-10'
-updated_utc: '2026-12-10T15:40:12Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 supported_os:
 - name: Windows
   scope: Cortex XDR Agent for Windows, including physical and supported virtual endpoints.
@@ -128,7 +128,7 @@ Do not attribute a lone `pmd` process to Cortex without its full path, package o
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: not established.** The review window was 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T15:40:12Z. The six-month CPE-specific NVD query was not completed; a product keyword query returned no in-window results but cannot establish a zero count for all agent editions. This is not a claim of zero vulnerabilities.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

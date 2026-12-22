@@ -4,7 +4,7 @@ description: Finds WatchGuard Endpoint Security 360 (formerly EPDR) process imag
   in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://www.advanceduninstaller.com/WatchGuard-Endpoint-Security-360-8dd5618711f87abed54eaab8c24c6736-application.htm
 - https://www.watchguard.com/help/docs/help-center/en-us/Endpoint-Security/troubleshooting/av-prot-errors.html

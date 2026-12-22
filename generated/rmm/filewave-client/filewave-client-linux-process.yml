@@ -4,7 +4,7 @@ description: Finds Linux processes associated with FileWave Client; corroborate 
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-08'
+date: '2026-12-22'
 references:
 - https://kb.filewave.com/books/downloads/page/filewave-version-1700
 falsepositives:

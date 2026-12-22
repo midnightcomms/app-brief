@@ -5,12 +5,12 @@ category: utilities
 summary: Cross-platform Steam utility for account switching, local network acceleration, inventory management, and authentication tokens.
 vendor: Beyond Dimension
 website: https://steampp.net/
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:10:18Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T20:15:36Z'
 windows_process_path_guard: true
 supported_os:
 - name: Windows
-  scope: Microsoft Store product 9MTCFHS560NG, package identity 4651ED44255E.47979655102CE; direct releases are a separate channel.
+  scope: Microsoft Store product 9MTCFHS560NG maps to package family 4651ED44255E.47979655102CE_k6txddmbb6c52; direct releases are a separate channel.
   source: https://github.com/BeyondDimension/SteamTools/blob/develop/README.en.md
   source_party: first-party
 - name: macOS
@@ -53,7 +53,7 @@ The [vendor's platform matrix](https://github.com/BeyondDimension/SteamTools/blo
 
 ## Endpoint footprint
 
-A [product issue with an Appx version check](https://github.com/BeyondDimension/SteamTools/issues/4168) identifies package `4651ED44255E.47979655102CE`, obtains its `InstallLocation`, and inspects `Steam++.exe` inside that location. It reports package version 3.2.1.0 and product version 3.2.0. The generated presence hunt combines `Steam++.exe` with the version-independent `C:\Program Files\WindowsApps\4651ED44255E.47979655102CE_` image-path prefix. Verify the full installed package family, file signature, and hash; a portable `Steam++.exe` elsewhere is not an exact Store-package match.
+The [Microsoft catalog record for Store item 9MTCFHS560NG](https://displaycatalog.mp.microsoft.com/v7.0/products/9MTCFHS560NG?market=US&languages=en-US), reviewed 2026-12-22 UTC, maps the item to package family `4651ED44255E.47979655102CE_k6txddmbb6c52`. A separate [product issue with an Appx version check](https://github.com/BeyondDimension/SteamTools/issues/4168) identifies package `4651ED44255E.47979655102CE`, obtains its `InstallLocation`, and inspects `Steam++.exe` inside that location. It reports package version 3.2.1.0 and product version 3.2.0. The observed package name matches the catalog family. The generated presence hunt combines `Steam++.exe` with the version-independent `C:\Program Files\WindowsApps\4651ED44255E.47979655102CE_` image-path prefix. Verify the full installed package family, file signature, and hash; a portable `Steam++.exe` elsewhere is not an exact Store-package match.
 
 macOS and Linux are vendor-supported, but this review did not establish package-specific process names or executable paths for those releases. They remain research gaps and have no Mac or Linux detection filter in this brief.
 
@@ -63,7 +63,7 @@ The vendor describes a local acceleration feature based on reverse proxy behavio
 
 ## Signing certificates
 
-The Store lists publisher **软妹币玩家**. A [third-party package catalog](https://dbox.tools/store/products/9MTCFHS560NG/) reports Appx package publisher `CN=A90E406B-B2D3-4A23-B061-0FA1D65C4F66`; this package identity is not a verified leaf certificate subject or thumbprint for `Steam++.exe`. Check the current executable signature on the endpoint before signer-based policy or attribution.
+The Store lists publisher **软妹币玩家**. The [Microsoft catalog record](https://displaycatalog.mp.microsoft.com/v7.0/products/9MTCFHS560NG?market=US&languages=en-US) reports Appx package publisher identity `CN=A90E406B-B2D3-4A23-B061-0FA1D65C4F66`; this is not a verified leaf certificate subject or thumbprint for `Steam++.exe`. Check the current executable signature on the endpoint before signer-based policy or attribution.
 
 ## Company and iconography
 
@@ -90,6 +90,7 @@ No six-month malware or security research story was verified as specifically ass
 ## Sources
 
 - [Official Watt Toolkit project and Store link](https://github.com/BeyondDimension/SteamTools/blob/develop/README.en.md) (First party; product, channels, operating systems)
+- [Microsoft catalog package record for 9MTCFHS560NG](https://displaycatalog.mp.microsoft.com/v7.0/products/9MTCFHS560NG?market=US&languages=en-US) (Third-party platform record; exact Store ID, package family, package publisher identity; reviewed 2026-12-22 UTC)
 - [Beyond Dimension company profile](https://github.com/BeyondDimension) (First party; organization name and country)
 - [Store-package executable and Appx identity observation](https://github.com/BeyondDimension/SteamTools/issues/4168) (Third party; Windows process and package scope)
 - [Microsoft Store Watt Toolkit](https://apps.microsoft.com/store/detail/watt-toolkit/9MTCFHS560NG) (Third party; Store publisher and iconography)

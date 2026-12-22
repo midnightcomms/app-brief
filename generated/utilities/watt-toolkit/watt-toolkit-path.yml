@@ -3,7 +3,7 @@ id: 3138a39a-f08a-5acb-bdd1-12a22de12d14
 description: Finds Watt Toolkit process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-22'
 references:
 - https://github.com/BeyondDimension/SteamTools/issues/4168
 falsepositives:

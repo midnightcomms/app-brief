@@ -3,7 +3,7 @@ id: 39a1b5c6-1a94-5247-a04a-9562dbdc74a9
 description: Finds Safetica Client process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://support.safetica.com/en/knowledge-base/set-up-exceptions-for-safetica-client-in-antivirus
 falsepositives:

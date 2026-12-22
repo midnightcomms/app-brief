@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Windows consumer security suite with malware scanning, anti-ransomware, web controls and privacy features.
 vendor: Quick Heal Technologies Limited
 website: https://www.quickheal.com/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:03:37Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 supported_os:
 - name: Windows
   scope: Version 26 Total Security desktop suite; the independently tested Windows product is separate from Quick Heal mobile
@@ -76,7 +76,7 @@ Potential risk includes real-time file access, browser/web inspection, ransomwar
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: not established.** The review window was 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T16:03:37Z. A complete direct NVD association count for this CPE was not verified in this research pass. This is not a claim of zero vulnerabilities.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

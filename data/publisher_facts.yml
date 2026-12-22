@@ -4118,3 +4118,11 @@ Takuto Nakamura:
   source_party: third-party
   fact_scope: project
   entity: RunCat Neo release history, not the individual publisher's founding date
+Blender Foundation:
+  year: 2002
+  country: Netherlands
+  source: https://www.blender.org/about/foundation/
+  source_party: first-party
+  fact_scope: organization
+  entity: Blender Foundation
+  reviewed_utc: '2026-12-22T20:18:08Z'

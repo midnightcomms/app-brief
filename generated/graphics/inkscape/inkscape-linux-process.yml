@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Inkscape; corroborate with pa
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://wiki.inkscape.org/wiki/Using_the_Command_Line
 falsepositives:

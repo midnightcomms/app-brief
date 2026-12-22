@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Avast Antivirus and Avast One
   corroborate with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://github.com/CISOfy/lynis/blob/master/include/tests_malware
 falsepositives:

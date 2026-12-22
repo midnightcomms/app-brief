@@ -5,59 +5,89 @@ cpe:
   - cpe:2.3:a:cisco:secure_endpoint:*:*:*:*:*:macos:*:*
   - cpe:2.3:a:cisco:secure_endpoint:*:*:*:*:*:linux:*:*
   source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Cisco%20Secure%20Endpoint
-  scope_note: >-
-    NVD lists separate Windows, macOS, and Linux Secure Endpoint connector CPEs.
-    The Secure Endpoint Private Cloud appliance and stand-alone ClamAV are excluded.
-    The eight CVEs below are NVD-mapped Secure Endpoint CPE findings in the
-    six-month publication window; they concern the bundled ClamAV parser.
+  scope_note: NVD lists separate Windows, macOS, and Linux Secure Endpoint connector CPEs. The Secure Endpoint Private Cloud
+    appliance and stand-alone ClamAV are excluded. The CVEs below are NVD-mapped Secure Endpoint CPE findings in the
+    six-month publication window; they concern the bundled ClamAV engine.
 cves:
-- id: CVE-2026-20213
-  published_utc: '2026-07-01'
-  summary: Bundled ClamAV PE parser memory corruption can interrupt scanning.
+- id: CVE-2026-76414
+  published_utc: '2026-11-18'
+  summary: A vulnerability in Microsoft Compiled HTML Help (CHM) file scanning of ClamAV could allow an unauthenticated, remote
+    attacker to cause a DoS condition on an affected device. This vulnerability is due to a logic error when scanning the
+    CHM file and following the internal file pointers. An attacker could exploit this vulnerability by sending a crafted CHM…
   score: 7.5
   score_version: '3.1'
   severity: HIGH
-- id: CVE-2026-20214
-  published_utc: '2026-07-01'
-  summary: Bundled ClamAV FSG parser memory corruption can interrupt scanning.
-  score: 7.5
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-20215
-  published_utc: '2026-07-01'
-  summary: Bundled ClamAV 7z parser memory corruption can interrupt scanning.
-  score: 7.5
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-20216
-  published_utc: '2026-07-01'
-  summary: Bundled ClamAV InstallShield parser resource handling can cause denial of service during scanning.
-  score: 7.5
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-20217
-  published_utc: '2026-07-01'
-  summary: Bundled ClamAV PESpin parser memory corruption can interrupt scanning.
-  score: 7.5
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-20243
-  published_utc: '2026-07-01'
-  summary: Bundled ClamAV ALZ parser memory corruption can interrupt scanning.
-  score: 7.5
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-20244
-  published_utc: '2026-07-01'
-  summary: Bundled ClamAV DMG parser memory corruption can interrupt scanning.
+- id: CVE-2026-76411
+  published_utc: '2026-11-18'
+  summary: A vulnerability in the phishcheck functionality of ClamAV could allow an unauthenticated, remote attacker to cause
+    a DoS condition on an affected device. This vulnerability is due to improper allocation of memory during processing of
+    URLs. An attacker could exploit this vulnerability by sending a URL to be processed by the software. A successful exploit…
   score: 7.5
   score_version: '3.1'
   severity: HIGH
 - id: CVE-2026-20348
   published_utc: '2026-08-07'
-  summary: Bundled ClamAV XAR parser memory corruption can interrupt scanning.
+  summary: A vulnerability in the XAR file format parser of ClamAV could allow an unauthenticated, remote attacker to cause
+    a DoS condition or possibly other expanded impacts as a result of&nbsp;memory corruption on an affected device. This vulnerability
+    is due to improper boundary checks for content in XAR files during scanning. An attacker could exploit this…
   score: 7.5
   score_version: '3.1'
   severity: HIGH
-checked_utc: '2026-12-10T15:32:18Z'
-window_start_utc: '2026-06-10'
+- id: CVE-2026-20244
+  published_utc: '2026-07-01'
+  summary: A vulnerability in the DMG file format parser of ClamAV could allow an unauthenticated, remote attacker to cause
+    a DoS condition, or possibly other expanded impacts, resulting from memory corruption on an affected device. This vulnerability
+    is due to improper boundary checks for content in DMG files during scanning, which may result in an integer…
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-20243
+  published_utc: '2026-07-01'
+  summary: A vulnerability in the ALZ file format parser of ClamAV could allow an unauthenticated, remote attacker to cause
+    a DoS condition, or possibly other expanded impacts, resulting from memory corruption on an affected device. This vulnerability
+    is due to improper boundary checks for content in ALZ files during scanning, which may result in an out-of-bounds…
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-20217
+  published_utc: '2026-07-01'
+  summary: A vulnerability in the PESpin file format parser of ClamAV could allow an unauthenticated, remote attacker to cause
+    a DoS condition, or possibly other expanded impacts, resulting from memory corruption on an affected device. This vulnerability
+    is due to improper boundary checks for content in PESpin files during scanning, which may result in an…
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-20216
+  published_utc: '2026-07-01'
+  summary: A vulnerability in the InstallShield file format parser of ClamAV could allow an unauthenticated, remote attacker
+    to cause a DoS condition on an affected device. This vulnerability is due to improper handling of temporary resources
+    during file scanning. An attacker could exploit this vulnerability by submitting a crafted InstallShield file to be scanned…
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-20215
+  published_utc: '2026-07-01'
+  summary: A vulnerability in the 7z file format parser of ClamAV could allow an unauthenticated, remote attacker to cause
+    a DoS condition, or possibly other expanded impacts, resulting from memory corruption on an affected device. This vulnerability
+    is due to improper boundary checks for content in 7z files during scanning, which may result in an out-of-bounds…
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-20214
+  published_utc: '2026-07-01'
+  summary: A vulnerability in the FSG file format parser of ClamAV could allow an unauthenticated, remote attacker to cause
+    a DoS condition, or possibly other expanded impacts, resulting from memory corruption on an affected device. This vulnerability
+    is due to improper boundary checks for content in FSG files during scanning, which may result in an out-of-bounds…
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-20213
+  published_utc: '2026-07-01'
+  summary: A vulnerability in the PE file format parser of ClamAV could allow an unauthenticated, remote attacker to cause
+    a DoS condition, or possibly other expanded impacts, resulting from memory corruption on an affected device. This vulnerability
+    is due to improper boundary checks for content in PE files during scanning, which may result in an out-of-bounds…
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+checked_utc: '2026-12-22T22:10:05Z'
+window_start_utc: '2026-06-22'

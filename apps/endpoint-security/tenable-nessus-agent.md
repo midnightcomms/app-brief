@@ -176,8 +176,8 @@ recent_research:
   published_utc: '2026-07-14'
   scope_note: Publisher advisory for CVE-2026-15265; elevated risk depends on Agent version and plugin directory
     handling.
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:17:15Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:53Z'
 ---
 
 # Tenable Nessus Agent
@@ -246,7 +246,7 @@ The publisher documents alternate Windows Program Files (x86) and non-C-drive in
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T16:17:15Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:31:50Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

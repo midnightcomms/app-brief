@@ -3,7 +3,7 @@ id: eacd1a2e-c895-5b09-9588-594a2b713099
 description: Finds CFEngine Agent process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-08'
+date: '2026-12-22'
 references:
 - https://cfengine.com/blog/2025/change-in-behavior-findfiles/
 falsepositives:

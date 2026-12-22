@@ -3,5 +3,5 @@
 // Purpose: presence hunting, not a maliciousness verdict
 DeviceProcessEvents
 | where Timestamp > ago(30d)
-| where FileName in~ ("WindowsCamera.exe")
+| where FileName in~ ("WindowsCamera.exe") and ((FolderPath startswith "C:\\Program Files\\WindowsApps\\Microsoft.WindowsCamera_" and FolderPath contains "__8wekyb3d8bbwe\\"))
 | project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

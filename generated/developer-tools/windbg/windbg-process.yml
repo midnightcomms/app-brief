@@ -4,7 +4,7 @@ description: Finds Windows processes associated with WinDbg for application inve
   and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://learn.microsoft.com/en-us/answers/questions/3878283/where-is-windbg-exe
 - https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/windbg-command-line-preview

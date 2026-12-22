@@ -8,8 +8,9 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NZWS5X28P0J?market=US&languages=en-US
-updated_utc: '2026-12-22T19:28:10Z'
-status: in-progress
+updated_utc: '2026-12-22T20:15:37Z'
+status: completed
+research_brief: onepassword
 store_id: 9NZWS5X28P0J
 ---
 
@@ -34,5 +35,5 @@ Germany | 545 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store
 
 ## Status
 
-**In progress.**
-This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.
+**Completed.**
+A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/onepassword/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. Microsoft catalog maps exact Store ID 9NZWS5X28P0J to package family DC5C6510.2032887045529\_2v019pwa6amcg; a separate Store-install report observes 1Password.exe in that family. Direct MSIX Agilebits.1Password and other OS channels have distinct package identities. The chart position is a popularity signal, not evidence of use on a particular endpoint.

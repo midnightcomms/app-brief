@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with ESET
   Agent (Remote Administrator); review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-08'
+date: '2026-12-22'
 references:
 - https://support.eset.com/en/kb7846-deploy-eset-management-agent-using-microsoft-intune-microsoft-endpoint-manager
 falsepositives:

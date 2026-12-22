@@ -59,8 +59,8 @@ cve_snapshot:
   source: https://services.nvd.nist.gov/rest/json/cves/2.0
   cves: []
   cve_basis: cpe
-updated: '2026-12-08'
-updated_utc: '2026-12-08T22:18:24Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 platform_indicators:
   macOS:
     processes:
@@ -138,7 +138,7 @@ Ask for cloud versus on-premises topology, agent enrollment method, administrati
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-08 through 2026-12-08 UTC and associated with the mapped CPE family; checked 2026-12-08T22:02:19Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

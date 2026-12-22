@@ -3,7 +3,7 @@ id: 9eaf665e-c212-54dc-9629-a12deac88412
 description: Finds Arduino IDE v2 process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://forum.arduino.cc/t/ide-hangs-on-startup-dial-tcp-lookup-downloads-arduino-cc-no-such-host/1084721
 falsepositives:

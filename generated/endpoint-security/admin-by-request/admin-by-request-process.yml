@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Admin By Request for applic
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.adminbyrequest.com/support/tech-notes/abr-files-installed.htm
 falsepositives:

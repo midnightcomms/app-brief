@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Mozilla Thunderbird; corrobor
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://support.mozilla.org/en-US/kb/profile-manager-create-and-remove-thunderbird-profiles
 falsepositives:

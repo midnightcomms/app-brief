@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Akamai Guardicore Platform 
   for application inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://techdocs.akamai.com/guardicore-platform-agent/docs/prepare-for-ztc-setup
 falsepositives:

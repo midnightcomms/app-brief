@@ -4,7 +4,7 @@ description: Finds Tenable Nessus Agent process images in documented installatio
   paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.tenable.com/agent/10_9/Content/Allowlist.htm
 falsepositives:

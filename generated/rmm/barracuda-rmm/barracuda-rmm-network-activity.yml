@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Barr
   RMM Device Manager; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-08'
+date: '2026-12-22'
 references:
 - https://documentation.campus.barracuda.com/wiki/spaces/BRMM20261/pages/670728262/Installing%2BDevice%2BManager%2B-%2BOn%2BPremise
 - https://documentation.campus.barracuda.com/wiki/spaces/BRMM20261/pages/670728308/Device%2BManager%2BArchitecture%2B-%2BHosted

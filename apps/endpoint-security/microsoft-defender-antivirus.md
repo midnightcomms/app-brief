@@ -6,8 +6,8 @@ summary: Built-in Windows antimalware engine and optional cloud protection, sepa
   for Endpoint EDR sensor.
 vendor: Microsoft
 website: https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:25:37Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:20:49Z'
 supported_os:
 - name: Windows
   scope: Built into Windows 10/11 and Windows Server 2016 or later; the Mac/Linux Defender for Endpoint agent is a different
@@ -90,7 +90,7 @@ recent_research:
 
 ## CPE and vulnerability identity
 
-NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft%20Defender%20Antivirus). The NVD dictionary has a historical Windows Defender name and a separate Microsoft Malware Protection Engine component CPE, but no exact current Defender Antivirus bundle CPE was established. The two listed CVEs affect the shared engine; they do not form a complete bundle CVE count.
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft%20Defender%20Antivirus). The NVD dictionary has a historical Windows Defender name and a separate Microsoft Malware Protection Engine component CPE, but no exact current Defender Antivirus bundle CPE was established. The listed CVE affects the shared engine; they do not form a complete bundle CVE count.
 
 ## Application brief
 
@@ -126,12 +126,11 @@ A [third-party inspection of `MsMpEng.exe` version 4.18.25030.2](https://www.fre
 
 ## CVEs published in the past six months
 
-**Publisher advisory CVEs: at least 2.** The publisher's linked advisories assign these CVE IDs in the 2026-06-10 through 2026-12-10 UTC publication window; checked 2026-12-10T16:25:37Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
+**Publisher advisory CVEs: at least 1.** The publisher's linked advisories assign these CVE IDs in the 2026-06-22 through 2026-12-22 UTC publication window; checked 2026-12-22T22:20:31Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
 | [CVE-2026-69414](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69414) | 2026-08-14 | Malware Protection Engine path handling flaw could allow local privilege escalation, reported as ShieldBreak. [Vendor confirmation](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69414) | 7.8 (v3.1, HIGH) |
-| [CVE-2026-50656](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-50656) | 2026-06-16 | Malware Protection Engine link-resolution flaw could allow a local user to elevate privileges during Defender remediation. [Vendor confirmation](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-50656) | 7.8 (v3.1, HIGH) |
 
 ## Threat intelligence and security research
 

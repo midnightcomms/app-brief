@@ -8,8 +8,9 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NDJWKSTBT25?market=LU&languages=en-US
-updated_utc: '2026-12-22T19:28:10Z'
-status: in-progress
+updated_utc: '2026-12-22T20:13:28Z'
+status: completed
+research_brief: tradingview
 store_id: 9NDJWKSTBT25
 ---
 
@@ -36,5 +37,5 @@ France | 81 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/t
 
 ## Status
 
-**In progress.**
-This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.
+**Completed.**
+A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/tradingview/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The exact Microsoft catalog ID maps to Store family 31178TradingViewInc.TradingView\_q4jpyh43s5mv6; a third-party installed 3.3.0.0 Store package shows TradingView.exe inside that WindowsApps family. The current 3.5.1.0 image and signer need local verification; direct-download TradingView.Desktop is a separate package family. The chart position is a popularity signal, not evidence of use on a particular endpoint.

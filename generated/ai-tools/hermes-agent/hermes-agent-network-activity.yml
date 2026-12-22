@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Herm
   Agent; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://github.com/NousResearch/hermes-agent/issues/166430
 falsepositives:

@@ -6,8 +6,8 @@ presence_mode: web
 summary: Short-form video and creator platform with browser access, personalized discovery, live content, and business features.
 vendor: ByteDance
 website: https://www.tiktok.com/
-updated: '2026-12-07'
-updated_utc: '2026-12-07T01:03:00Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T19:52:13Z'
 supported_os:
 - name: Windows
   scope: Browser access; the separate Microsoft Store package 9NH2GPH4JZS4 has not been mapped to a verified executable and path.
@@ -49,7 +49,7 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 
 ## Endpoint footprint
 
-The browser service has no TikTok-specific process or folder in this profile. The [official TikTok safety notice](https://newsroom.tiktok.com/be-wary-of-online-scams-and-fraudulent-apps?from_seo_redirect=1&lang=en-MY) names the Microsoft Store as an official distribution channel and says legitimate apps are listed by TikTok Pte. Ltd. The reviewed Windows Store record is **9NH2GPH4JZS4**. A [third-party package survey](https://techdows.com/download-tiktok-for-pc-windows-11-10-mac.html) reports a small `BytedancePte.Ltd.TikTok` Store package, but it does not establish a product-scoped running image and physical executable path. That chart package remains **in progress** for endpoint attribution. Do not repurpose a generic browser or WebView process as a TikTok installer indicator.
+The browser service has no TikTok-specific process or folder in this profile. The [official TikTok safety notice](https://newsroom.tiktok.com/be-wary-of-online-scams-and-fraudulent-apps?from_seo_redirect=1&lang=en-MY) names the Microsoft Store as an official distribution channel and says legitimate apps are listed by TikTok Pte. Ltd. The reviewed Windows Store record is **9NH2GPH4JZS4**. Its [Microsoft Display Catalog record](https://displaycatalog.mp.microsoft.com/v7.0/products/9NH2GPH4JZS4?market=US&languages=en-US) listed package family `BytedancePte.Ltd.TikTok_6yccndn6064se` and `Windows.Desktop` bundles at versions `1.0.5.0` and `1.0.4.0` in the US response reviewed **2026-12-22T19:52:13Z** (Third party; Store package metadata). These catalog entries establish neither an installed version nor a product-scoped running image, physical executable path, or signer. That chart package remains **in progress** for endpoint attribution. Do not repurpose a generic browser or WebView process as a TikTok installer indicator.
 
 ## Operating system support
 
@@ -98,5 +98,6 @@ Treat a TikTok domain hit as evidence of contact with the service, not confirmed
 - [TikTok desktop web-use guide](https://newsroom.tiktok.com/tiktok-tutorial-series-expanding-tiktoks-web-experience?lang=en-GB) (First party)
 - [TikTok official distribution and impersonation notice](https://newsroom.tiktok.com/be-wary-of-online-scams-and-fraudulent-apps?from_seo_redirect=1&lang=en-MY) (First party)
 - [Microsoft Store TikTok listing](https://www.microsoft.com/en-us/p/tiktok/9nh2gph4jzs4) (Third party; Store metadata)
+- [Microsoft Display Catalog TikTok package family and desktop bundles](https://displaycatalog.mp.microsoft.com/v7.0/products/9NH2GPH4JZS4?market=US&languages=en-US) (Third party; US Store package metadata reviewed 2026-12-22T19:52:13Z)
 - [Third-party Windows package survey](https://techdows.com/download-tiktok-for-pc-windows-11-10-mac.html) (Third party)
 - [Malwarebytes TikTok phishing research](https://www.malwarebytes.com/blog/threat-intel/2026/08/tiktok-phishing-how-to-spot-fake-login-and-verification-pages) (Third party)

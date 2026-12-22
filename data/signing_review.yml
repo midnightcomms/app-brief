@@ -3552,3 +3552,7 @@ products:
       9P8JQ0JJSTLL, but no current Kindle.exe Authenticode leaf certificate or signer name was verified. Do not treat the
       package identity as the executable certificate.
     reviewed_utc: '2026-12-15T20:44:47Z'
+  blender:
+    status: not-established
+    scope: Microsoft Store catalog publisher is Blender Foundation, but the distributed Windows Store binary leaf certificate subject, issuer, and fingerprint have not been observed.
+    reviewed_utc: '2026-12-22T20:18:08Z'

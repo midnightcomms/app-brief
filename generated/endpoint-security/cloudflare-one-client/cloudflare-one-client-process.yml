@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Cloudflare One Client (WARP
   for application inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/
 falsepositives:

@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Python 3.12 for application
   and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://github.com/Nuitka/Nuitka/issues/3656
 - https://pip.pypa.io/en/stable/cli/pip_install/

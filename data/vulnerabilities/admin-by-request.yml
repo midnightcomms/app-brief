@@ -21,6 +21,6 @@ cves:
   severity: High
   evidence_url: https://docs.adminbyrequest.com/security-advisories/abr-mac-26-02.htm
   scope_note: Admin By Request for Mac before 5.3; depends on the XPC weakness in CVE-2026-78236.
-checked_utc: '2026-12-10T15:55:48Z'
-window_start_utc: '2026-06-10'
+checked_utc: '2026-12-22T22:20:31Z'
+window_start_utc: '2026-06-22'
 cve_basis: vendor-advisory

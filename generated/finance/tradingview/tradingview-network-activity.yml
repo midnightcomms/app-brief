@@ -4,8 +4,9 @@ description: Finds network connections by Windows processes associated with Trad
   review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
+- https://github.com/tradesdontlie/tradingview-mcp/issues/342
 - https://github.com/tradesdontlie/tradingview-mcp/issues/42
 - https://www.tradingview.com/about/
 falsepositives:
@@ -22,4 +23,5 @@ detection:
   selection_path:
     Image|startswith:
     - C:\Program Files\WindowsApps\TradingView.Desktop_
+    - C:\Program Files\WindowsApps\31178TradingViewInc.TradingView_
   condition: selection_name and selection_path

@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Netskope Client; corroborate 
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.netskope.com/fr/en/exceptions-for-anti-virus-applications
 falsepositives:

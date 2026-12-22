@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Para
   Access; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://www.advanceduninstaller.com/Parallels-Access-7d0d24fc3b1eb55973c37b3c99668e9d-application.htm
 - https://www.advanceduninstaller.com/Parallels-Access-f8187d037ec06dfd521d666e24b73b91-application.htm

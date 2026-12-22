@@ -5,8 +5,8 @@ category: developer-tools
 summary: Microsoft Windows debugger for user-mode and kernel-mode crash, memory, and trace analysis.
 vendor: Microsoft
 website: https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T14:11:34Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 supported_os:
 - name: Windows
   scope: Microsoft.WinDbg Store package for Windows 10 version 1607 or later and Windows 11; classic SDK WinDbg is a separate deployment.
@@ -76,7 +76,7 @@ WinDbg is a legitimate developer and incident-response tool. It can inspect proc
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-10 through 2026-12-10 UTC and associated with the mapped CPE family; checked 2026-12-10T13:05:20Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

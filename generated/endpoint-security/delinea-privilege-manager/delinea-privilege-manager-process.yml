@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Delinea Privilege Manager f
   application inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.delinea.com/online-help/privilege-manager/agents/win/index.htm
 - https://docs.delinea.com/online-help/privilege-manager/install/considerations/antivirus-exclusions.htm

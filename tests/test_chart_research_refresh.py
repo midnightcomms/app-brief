@@ -119,6 +119,45 @@ class ChartResearchRefreshTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "mismatched product identity"):
                     ranked_catalog.research_links([])
 
+    def test_macos_guarded_image_can_use_context_only_source_path(self):
+        key = ("macos", "897118787")
+        record = copy.deepcopy(next(row for row in self.records
+                                    if ranked_catalog.research_key(row) == key))
+        link = copy.deepcopy(next(row for row in self.links
+                                  if (row["source_type"], str(row["source_id"])) == key))
+        image = "/Applications/Shazam.app/Contents/MacOS/Shazam"
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            brief = root / "apps/music/shazam-mac.md"
+            brief.parent.mkdir(parents=True)
+            front, body = (ROOT / "apps/music/shazam-mac.md").read_text(
+                encoding="utf-8").split("\n---\n", 1)
+            meta = yaml.safe_load(front[4:])
+            # Keep this test about path evidence even when the live chart title
+            # changes locale; title drift has its own tests above.
+            record["name"] = meta["title"]
+            meta["platform_indicators"]["macOS"] = {
+                "processes": [{"value": "Shazam", "detect": True,
+                               "source": "https://example.org/observed-image",
+                               "image_path_guard": image}],
+                "paths": [{"value": image, "detect": False,
+                           "source": "https://example.org/observed-image"}],
+            }
+            def save_brief():
+                brief.write_text("---\n" + yaml.safe_dump(meta, sort_keys=False)
+                                 + "---\n" + body, encoding="utf-8")
+            save_brief()
+            source = root / "research.yml"
+            source.write_text(yaml.safe_dump({"reviewed_utc": "2026-12-10T14:09:47Z",
+                                              "links": [link]}), encoding="utf-8")
+            with patch.object(ranked_catalog, "ROOT", root), patch.object(
+                    ranked_catalog, "RESEARCH_LINKS", source):
+                self.assertIn(key, ranked_catalog.research_links([record]))
+                meta["platform_indicators"]["macOS"]["processes"][0].pop("image_path_guard")
+                save_brief()
+                with self.assertRaisesRegex(ValueError, "brief lacks product"):
+                    ranked_catalog.research_links([record])
+
     def test_wrong_current_store_host_type_or_id_is_rejected(self):
         key = ("windows", "9NTXR16HNW1T")
         for bad_url in (

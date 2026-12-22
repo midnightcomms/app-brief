@@ -32,8 +32,8 @@ indicators:
   domains: []
   certificates: []
 recent_research: []
-updated: '2026-12-08'
-updated_utc: '2026-12-08T22:01:14Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 ---
 
 # SOTI Pocket Controller
@@ -83,7 +83,7 @@ This is a retired product with no support or updates since 2020. An intake revie
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: not established.** The review window was 2026-06-08 through 2026-12-08 UTC; checked 2026-12-08T22:01:14Z. The NVD API could not be queried directly from this research environment. CVE-2005-4152 is a historical 2005 publication outside this six-month window. This is not a claim of zero vulnerabilities.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

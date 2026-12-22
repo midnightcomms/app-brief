@@ -11,8 +11,8 @@ from urllib.parse import parse_qs, urlsplit
 
 import yaml
 
-from ranked_catalog import (ROOT, STORE_ID, category_slug, load_exclusions,
-                            md_text, research_links)
+from ranked_catalog import (ROOT, STORE_ID, RESEARCH_LINKS as BASE_RESEARCH_LINKS,
+                            category_slug, load_exclusions, md_text, research_links)
 
 SOURCE = ROOT / "data" / "rankings" / "asia.json"
 MARKDOWN = ROOT / "ranked-asia"
@@ -157,6 +157,17 @@ def research_links_for(records: list[dict]) -> dict[tuple[str, str], dict]:
         record = by_id[key]
         if not _same_store_product(key[0], key[1], link.get("identity_source"), record["store_url"]):
             raise ValueError("Asia chart research: inherited product ID differs from cohort")
+    # A reviewed base link can leave the top 1,000 while its exact Store item
+    # remains in Asia's first 50. Validate it against the active Asia record;
+    # do not lose the brief merely because the base ranking dropped it.
+    base_payload = yaml.safe_load(BASE_RESEARCH_LINKS.read_text(encoding="utf-8"))
+    explicit = {(item.get("source_type"), str(item.get("source_id")))
+                for item in payload["links"] if isinstance(item, dict)}
+    for link in base_payload["links"]:
+        key = link["source_type"], str(link["source_id"])
+        if key in by_id and key not in result and key not in explicit:
+            result[key] = _brief_link(by_id[key], {**link,
+                "reviewed_utc": link.get("reviewed_utc", base_payload["reviewed_utc"])})
     seen = set(result)
     for link in payload["links"]:
         if not isinstance(link, dict) or link.get("source_type") not in IDENTITY_KEYS:

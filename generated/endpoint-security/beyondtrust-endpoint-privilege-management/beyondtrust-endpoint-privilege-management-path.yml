@@ -4,7 +4,7 @@ description: Finds BeyondTrust Endpoint Privilege Management process images in d
   installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.beyondtrust.com/epm-wm/v25.5/docs/epolicy-orchestrator-epo-installation-guide
 - https://docs.beyondtrust.com/epm-wm/v26.1/docs/beyondinsight-and-epm-installation-guide

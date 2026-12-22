@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Snipping Tool for applicati
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://learn.microsoft.com/en-gb/answers/questions/2202377/recent-issues-for-many-of-our-users-using-snipping
 falsepositives:

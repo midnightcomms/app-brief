@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Palo Alto Networks Cortex XDR
   corroborate with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs-cortex.paloaltonetworks.com/r/Cortex-XDR/7.9/Cortex-XDR-Agent-Administrator-Guide/Troubleshooting-Resources-for-Linux
 falsepositives:

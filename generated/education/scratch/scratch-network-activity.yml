@@ -4,9 +4,11 @@ description: Finds network connections by Windows processes associated with Scra
   review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-22'
 references:
+- https://forospyware.com/t/hace-unos-d%C3%ADas-mi-pc-se-puso-terriblemente-lenta/18669
 - https://github.com/scratchfoundation/scratch-desktop/blob/develop/docs/windows-build-matrix.md
+- https://processchecker.com/file/Scratch%20Desktop.exe.html
 falsepositives:
 - Authorized installation or use; verify against the organization's approved software
   inventory.
@@ -15,7 +17,11 @@ logsource:
   category: network_connection
   product: windows
 detection:
-  selection:
+  selection_name:
     Image|endswith:
     - \Scratch.exe
-  condition: selection
+    - \Scratch Desktop.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\ScratchFoundation.ScratchDesktop_
+  condition: selection_name and selection_path

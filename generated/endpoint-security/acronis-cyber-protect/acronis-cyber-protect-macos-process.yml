@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Acronis Cyber Protect 17; cor
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://care.acronis.com/s/article/45992-Acronis-Software-Troubleshooting-application-lockups?language=en_US
 falsepositives:

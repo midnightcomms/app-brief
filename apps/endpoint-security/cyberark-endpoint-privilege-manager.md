@@ -75,15 +75,15 @@ recent_research:
   published_utc: '2026-06-11'
   scope_note: Linux release notes describe 26.5 security enhancements; the three linked CVE records establish affected
     platform and version scope.
-updated: '2026-12-10'
-updated_utc: '2026-12-10T15:55:48Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 ---
 
 # CyberArk / Idira Endpoint Privilege Manager
 
 ## CPE and vulnerability identity
 
-NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Idira%20Endpoint%20Privilege%20Manager). The 2026 Idira/CyberArk rename and platform-specific CPEs require a fresh NVD CPE dictionary match. The three listed CVEs are product-named in published CVE records, independent of a family-CPE assertion.
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Idira%20Endpoint%20Privilege%20Manager). No exact current Idira/CyberArk Endpoint Privilege Manager CPE was established for the endpoint agents. The previous product-named CVEs were published before this six-month window, so a product-specific count is not established.
 
 ## Application brief
 
@@ -117,13 +117,7 @@ Inventory both CyberArk and Idira aliases as one EPM product family. Correlate p
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 3.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T15:55:48Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
-
-| CVE | Published UTC | What it was | CVSS score |
-| --- | --- | --- | --- |
-| [CVE-2026-45176](https://nvd.nist.gov/vuln/detail/CVE-2026-45176) | 2026-06-11 | Internal communications or file-operation handling may permit local privilege escalation. | 8.9 (v4.0, High) |
-| [CVE-2026-45175](https://nvd.nist.gov/vuln/detail/CVE-2026-45175) | 2026-06-11 | Agent validation weakness can bypass internal security or cryptographic checks. | 8.5 (v4.0, High) |
-| [CVE-2026-45174](https://nvd.nist.gov/vuln/detail/CVE-2026-45174) | 2026-06-11 | Linux EPM agent daemon initialization may be bypassed by a local attacker. | 8.5 (v4.0, High) |
+**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-22 through 2026-12-22 UTC; checked 2026-12-22T22:30:57Z. This is not a claim of zero vulnerabilities.
 
 ## Threat intelligence and security research
 

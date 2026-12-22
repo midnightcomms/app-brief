@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Akamai Guardicore Platform Ag
   corroborate with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://techdocs.akamai.com/guardicore-platform-agent/docs/prepare-for-ztc-setup
 falsepositives:

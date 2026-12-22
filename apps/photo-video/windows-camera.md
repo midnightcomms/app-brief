@@ -12,9 +12,11 @@ chart_aliases:
   identity_source: https://apps.microsoft.com/detail/9wzdncrfjbbg
   corroboration_source: https://learn.microsoft.com/en-us/answers/questions/5942765/windows-camera-app-crashes-immediately-with-mfcore
   scope_note: The 2026 Microsoft Q&A report names exact Store item 9WZDNCRFJBBG, Microsoft.WindowsCamera_ package,
-    and WindowsCamera.exe crash process; full image path needs current verification.
-updated: '2026-12-07'
-updated_utc: '2026-12-07T03:43:20Z'
+    and WindowsCamera.exe process. A third-party 5.42.3006.0 file inventory independently observes that image
+    under the same WindowsApps package-family prefix. The current version and signature require endpoint review.
+updated: '2026-12-22'
+updated_utc: '2026-12-22T20:11:08Z'
+windows_process_path_guard: true
 supported_os:
 - name: Windows
   scope: Microsoft Store Windows Camera item 9WZDNCRFJBBG, Windows 10/11 desktop package.
@@ -27,11 +29,10 @@ indicators:
     source: https://learn.microsoft.com/en-us/answers/questions/5942765/windows-camera-app-crashes-immediately-with-mfcore
     source_party: third-party
   paths:
-  - value: C:\Program Files\WindowsApps\Microsoft.WindowsCamera_
-    role: Known Store package prefix; exact executable path not shown by the same report
-    source: https://learn.microsoft.com/en-us/answers/questions/5942765/windows-camera-app-crashes-immediately-with-mfcore
+  - value: C:\Program Files\WindowsApps\Microsoft.WindowsCamera_*__8wekyb3d8bbwe\
+    role: Versioned Store package-family pattern from catalog identity and an observed 5.42.3006.0 WindowsCamera.exe path; confirm installed version
+    source: https://www.freefixer.com/library/file/WindowsCamera.exe-197314/
     source_party: third-party
-    detect: false
   domains: []
   certificates: []
 recent_research: []
@@ -53,7 +54,7 @@ The ranked app is a **Windows** desktop Store package. Hardware support and capt
 
 ## Endpoint footprint
 
-A [2026 Microsoft Q&A case](https://learn.microsoft.com/en-us/answers/questions/5942765/windows-camera-app-crashes-immediately-with-mfcore) (Third party user and moderator data) links Store item `9WZDNCRFJBBG` with package name `Microsoft.WindowsCamera_` and reports a crash in `WindowsCamera.exe`. This is product-specific process evidence. The case does not expose the full executable path for the same crash, so the package prefix is contextual (`detect: false`) until verified on an endpoint. Identify the installed package, version, process path, and signature before attributing a running process.
+A [2026 Microsoft Q&A case](https://learn.microsoft.com/en-us/answers/questions/5942765/windows-camera-app-crashes-immediately-with-mfcore) (Third-party user and moderator data) links Store item `9WZDNCRFJBBG` with package name `Microsoft.WindowsCamera_` and reports the `WindowsCamera.exe` process. The [exact Microsoft catalog record](https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFJBBG?market=US&languages=en-US) (First-party Store metadata) identifies package family `Microsoft.WindowsCamera_8wekyb3d8bbwe`. An independent [5.42.3006.0 file inventory](https://www.freefixer.com/library/file/WindowsCamera.exe-197314/) (Third party) observes `WindowsCamera.exe` under `C:\Program Files\WindowsApps\Microsoft.WindowsCamera_5.42.3006.0_x64__8wekyb3d8bbwe\`. Together these support a process and versioned package-family path search. The query requires both values; it is a presence lead across that Store family, not proof of the current release or camera use. Identify the actual installed package, version, full image path, and signature before attribution. Sources reviewed 2026-12-22 20:13 UTC.
 
 ## Network telemetry
 
@@ -61,7 +62,7 @@ Local capture can function without a remote service. Media save locations, feedb
 
 ## Signing certificates
 
-The Store publisher is Microsoft, but the sourced process report does not include a leaf Authenticode subject or certificate fingerprint for `WindowsCamera.exe`. Verify package publisher and executable signature locally.
+The [Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFJBBG?market=US&languages=en-US) names publisher identity `CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US`. This is package metadata, not an observed leaf certificate on the endpoint. The [older file sample](https://www.freefixer.com/library/file/WindowsCamera.exe-197314/) reports that its `WindowsCamera.exe` had no embedded signature; that does not settle the current file's signature or MSIX catalog signature. No current leaf certificate fingerprint is established. Verify the installed package publisher and executable signature locally.
 
 ## Company and iconography
 
@@ -88,5 +89,7 @@ No security or malware research story specific to this Store package was verifie
 ## Sources
 
 - [Windows Camera Store item](https://apps.microsoft.com/detail/9wzdncrfjbbg) (Third party; platform metadata)
+- [Exact Store catalog package family and publisher identity](https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFJBBG?market=US&languages=en-US) (First-party Microsoft Store metadata; reviewed 2026-12-22 20:13 UTC)
 - [2026 Microsoft Q&A package and process observation](https://learn.microsoft.com/en-us/answers/questions/5942765/windows-camera-app-crashes-immediately-with-mfcore) (Third party; user report, moderator response)
+- [Versioned WindowsCamera.exe file inventory](https://www.freefixer.com/library/file/WindowsCamera.exe-197314/) (Third party; 5.42.3006.0 image path and unsigned-file claim)
 - [Microsoft founding history](https://news.microsoft.com/about/) (First party)

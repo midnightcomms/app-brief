@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Illumio Virtual Enforcement N
   (VEN); corroborate with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://product-docs-repo.illumio.com/Tech-Docs/Core/26.1/Admin/out/en/ven-administration-guide/overview-of-ven-administration/useful-ven-and-os-commands.html
 - https://product-docs-repo.illumio.com/Tech-Docs/Core/PDFs/Admin_26_1.pdf#page=378

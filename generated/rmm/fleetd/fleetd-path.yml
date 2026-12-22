@@ -4,7 +4,7 @@ description: Finds Fleet Device Management (fleetd) process images in documented
   paths.
 status: experimental
 author: AppBrief
-date: '2026-12-08'
+date: '2026-12-22'
 references:
 - https://fleetdm.com/guides/configure-your-edr-to-allow-fleet
 - https://fleetdm.com/guides/fleetd-authentication

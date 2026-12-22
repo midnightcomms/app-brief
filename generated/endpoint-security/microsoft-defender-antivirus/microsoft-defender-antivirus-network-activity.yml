@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Micr
   Defender Antivirus; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://learn.microsoft.com/en-us/answers/questions/5979217/windows-defender-crash-on-scan
 - https://learn.microsoft.com/en-us/defender-endpoint/command-line-arguments-microsoft-defender-antivirus

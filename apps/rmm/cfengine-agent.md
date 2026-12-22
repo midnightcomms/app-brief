@@ -38,8 +38,8 @@ indicators:
   domains: []
   certificates: []
 recent_research: []
-updated: '2026-12-08'
-updated_utc: '2026-12-08T22:14:17Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 platform_indicators:
   Linux:
     processes:
@@ -129,7 +129,7 @@ Treat this as a privileged configuration-control system. Determine whether the h
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: not established.** The review window was 2026-06-08 through 2026-12-08 UTC; checked 2026-12-08T22:14:17Z. The NVD CPE API was inaccessible during this review, and indexed six-month results do not establish a complete mapped-CPE count. The October 2026 PHP issues affect the Enterprise hub, not installed clients. This is not a claim of zero vulnerabilities.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

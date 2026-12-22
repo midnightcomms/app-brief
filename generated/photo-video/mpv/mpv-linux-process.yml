@@ -4,7 +4,7 @@ description: Finds Linux processes associated with mpv; corroborate with package
   path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://raw.githubusercontent.com/flathub/io.mpv.Mpv/master/io.mpv.Mpv.yaml
 - https://raw.githubusercontent.com/flathub/io.mpv.Mpv/master/mpv-wrapper.sh

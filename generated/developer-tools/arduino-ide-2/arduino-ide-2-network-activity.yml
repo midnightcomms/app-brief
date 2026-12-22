@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Ardu
   IDE v2; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://forum.arduino.cc/t/ide-hangs-on-startup-dial-tcp-lookup-downloads-arduino-cc-no-such-host/1084721
 falsepositives:

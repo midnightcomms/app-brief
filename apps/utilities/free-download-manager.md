@@ -5,8 +5,8 @@ category: utilities
 summary: Cross-platform download manager with segmented HTTP downloads, BitTorrent, magnet links, and browser integration.
 vendor: Softdeluxe
 website: https://www.freedownloadmanager.org/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T13:43:38Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 supported_os:
 - name: Windows
   scope: Vendor Windows 10/11 desktop installer and Store option; reviewed process and installation paths describe desktop installer versions, not every Store package.
@@ -130,10 +130,11 @@ The December 2026 [VulnCheck advisory](https://www.vulncheck.com/advisories/free
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T13:43:38Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 2.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:30:57Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
+| [CVE-2026-144215](https://nvd.nist.gov/vuln/detail/CVE-2026-144215) | 2026-12-03 | Free Download Manager for macOS before 6.27.0.6265 omits the quarantine attribute on downloaded files, allowing malicious applications, installers or scripts to bypass Gatekeeper first-launch checks. | 4.8 (v4.0, MEDIUM) |
 | [CVE-2026-142777](https://nvd.nist.gov/vuln/detail/CVE-2026-142777) | 2026-12-03 | Windows Free Download Manager through 6.26.2.6190 omits Mark-of-the-Web on downloads, allowing downloaded scripts and documents to bypass associated Windows warnings; Linux and macOS editions are not named. | 4.8 (v4.0, MEDIUM) |
 
 ## Threat intelligence and security research

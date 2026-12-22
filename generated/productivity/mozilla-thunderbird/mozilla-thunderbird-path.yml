@@ -3,7 +3,7 @@ id: e2aba8fa-4a2a-57ae-b714-682e0f1b49d0
 description: Finds Mozilla Thunderbird process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://learn-attachment.microsoft.com/api/attachments/3a7fed7a-e005-4a42-bcd2-c0f636179cfd?platform=QnA
 falsepositives:

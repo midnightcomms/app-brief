@@ -1,12 +1,12 @@
 ---
-title: DigiDoc4 for Windows
+title: DigiDoc4
 slug: digidoc4-windows
 category: digital-identity
 summary: RIA desktop client for Estonian digital signatures, document encryption, and ID-card management.
 vendor: Riigi Infosüsteemi Amet
 website: https://www.id.ee/en/
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:19:36Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T20:04:16Z'
 chart_aliases:
 - source_type: windows
   source_id: 9PFPFK4DJ1S6
@@ -15,13 +15,20 @@ chart_aliases:
   corroboration_source: https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application
   scope_note: RIA identifies this Microsoft Store ID as DigiDoc4; the Windows MSI and Store routes are separate
     distribution methods.
+- source_type: macos
+  source_id: '1370791134'
+  name: DigiDoc4
+  identity_source: https://apps.apple.com/cy/app/digidoc4/id1370791134
+  corroboration_source: https://www.id.ee/en/developer-and-administrator/developers/id-software-architecture
+  scope_note: Apple lists this exact Mac App Store ID as DigiDoc4 by RIA at version 4.11.2; RIA identifies the
+    Mac App Store qdigidoc4.app as its desktop client. The observed executable path is version 4.9.1 scoped.
 supported_os:
 - name: Windows
   scope: Current Store or MSI client; supported Windows 10 x64, Windows 11, Server 2019/2022/2025.
   source: https://www.id.ee/en/id-software/id-software-computers/supported-operating-systems
   source_party: first-party
 - name: macOS
-  scope: RIA DigiDoc4 Mac App Store distribution of the same desktop client family; separate from Windows Store ID.
+  scope: RIA DigiDoc4 Mac App Store distribution 1370791134 for macOS 14 or later; separate from Windows Store ID.
   source: https://www.id.ee/en/id-software/id-software-computers/supported-operating-systems
   source_party: first-party
 - name: Linux
@@ -59,13 +66,14 @@ platform_indicators:
   macOS:
     processes:
     - value: "qdigidoc4"
-      role: "RIA DigiDoc4 Mac App Store distribution of the same desktop client family; separate from Windows Store ID."
-      source: "https://www.id.ee/en/developer-and-administrator/developers/id-software-architecture"
-      source_party: "first-party"
+      role: "macOS image and path observed at version 4.9.1; guarded to that exact path, with later App Store builds requiring validation."
+      source: "https://www.auul.pri.ee/wiki/Mac_OS_X_operatsioonis%C3%BCsteemi_kasutamine_f%C3%BC%C3%BCsilise_MacBook_Air_M4_arvutiga"
+      source_party: "third-party"
+      image_path_guard: "/Applications/qdigidoc4.app/Contents/MacOS/qdigidoc4"
       detect: true
     paths:
     - value: "/Applications/qdigidoc4.app/Contents/MacOS/qdigidoc4"
-      role: "Observed Mac App Store app path in a third-party process listing; context only until confirmed on the managed endpoint"
+      role: "Context-only macOS executable path observed at version 4.9.1; current App Store package scope needs verification."
       source: "https://www.auul.pri.ee/wiki/Mac_OS_X_operatsioonis%C3%BCsteemi_kasutamine_f%C3%BC%C3%BCsilise_MacBook_Air_M4_arvutiga"
       source_party: "third-party"
       detect: false
@@ -87,7 +95,7 @@ recent_research:
     advisories.
 ---
 
-# DigiDoc4 for Windows
+# DigiDoc4
 
 ## CPE and vulnerability identity
 
@@ -99,29 +107,29 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 
 ## Endpoint footprint
 
-**macOS inventory.** RIA’s [current architecture inventory](https://www.id.ee/en/developer-and-administrator/developers/id-software-architecture) explicitly lists the macOS DigiDoc4 client as `qdigidoc4.app`, version 4.11.2.5444, and says Mac users receive it through the App Store. The [Open-EID source repository](https://github.com/open-eid/DigiDoc4-Client) builds the same client family for Windows, macOS, and Linux. A [third-party process listing](https://www.auul.pri.ee/wiki/Mac_OS_X_operatsioonis%C3%BCsteemi_kasutamine_f%C3%BC%C3%BCsilise_MacBook_Air_M4_arvutiga) observes `/Applications/qdigidoc4.app/Contents/MacOS/qdigidoc4`; this location is context only. The macOS image is `qdigidoc4`, distinct from Windows `qdigidoc4.exe`.
+**macOS inventory.** Apple's [exact Mac App Store listing](https://apps.apple.com/cy/app/digidoc4/id1370791134) identifies **1370791134** as DigiDoc4 from RIA, version 4.11.2, requiring macOS 14 or later. RIA's [current architecture inventory](https://www.id.ee/en/developer-and-administrator/developers/id-software-architecture) lists the Mac App Store client as `qdigidoc4.app`, version 4.11.2.5444. In RIA's tagged [4.11.2 CMake project](https://github.com/open-eid/DigiDoc4-Client/blob/v4.11.2/CMakeLists.txt), the project name is `qdigidoc4`; its [Mac bundle build](https://github.com/open-eid/DigiDoc4-Client/blob/v4.11.2/client/CMakeLists.txt) uses that target, and its [Info.plist template](https://github.com/open-eid/DigiDoc4-Client/blob/v4.11.2/client/mac/Info.plist.cmake) sets `CFBundleExecutable` from the target executable name. An [independent Mac process listing](https://www.auul.pri.ee/wiki/Mac_OS_X_operatsioonis%C3%BCsteemi_kasutamine_f%C3%BC%C3%BCsilise_MacBook_Air_M4_arvutiga) observes `/Applications/qdigidoc4.app/Contents/MacOS/qdigidoc4` for version 4.9.1. These sources were reviewed **2026-12-22T19:58:34Z**. The macOS process hunt requires both `qdigidoc4` and the independently observed image path; this is a scoped product-family presence lead, not proof of a particular App Store package. A different installation location or later package layout can evade it, and the current Store build still needs signature and path review. Corroborate the installed bundle ID `ee.ria.qdigidoc4`, version, and signature before attribution. The macOS image is `qdigidoc4`, distinct from Windows `qdigidoc4.exe`.
 
 The [current RIA architecture inventory](https://www.id.ee/en/developer-and-administrator/developers/id-software-architecture) lists **qdigidoc4.exe** as the DigiDoc4 Windows executable (version 4.11.2.5443 in the reviewed release). A [third-party examination of the 4.11.1 MSI Directory table](https://addremoveprograms.com/application/digidoc4/) reports **%ProgramFiles%\DigiDoc4 Client\qdigidoc4.exe** and an MSI UpgradeCode. The generated path search uses **C:\Program Files\DigiDoc4 Client\** for that installer family only; confirm architecture, actual directory, and package version before treating a miss as absence. The current Store package’s physical WindowsApps path was not verified and is not represented by that MSI path. RIA’s [admin guide](https://open-eid.github.io/admin/) also documents **%APPDATA%\RIA\qdigidoc4\config.json** after first launch; this user-data directory is useful in local file inventory but is not executable-path telemetry. The Open-EID bundled installer may also install **ID-updater** and an **id updater task**; neither by itself proves DigiDoc4 is present, because the bundle contains other ID software.
 
 ## Operating system support
 
-RIA lists DigiDoc4 on [Windows, macOS, and Ubuntu](https://www.id.ee/en/id-software/id-software-computers/supported-operating-systems). This chart alias is the Windows Store product **9PFPFK4DJ1S6**. The macOS application is a separate App Store distribution; Linux is distributed separately. RIA’s current component inventory names the Mac App Store DigiDoc4 package **qdigidoc4.app**. A separately observed Mac process is listed below; its installation path is context only. The Windows chart alias remains scoped to Microsoft Store ID **9PFPFK4DJ1S6**, and Linux executable identity remains unreviewed.
+RIA lists DigiDoc4 on [Windows, macOS, and Ubuntu](https://www.id.ee/en/id-software/id-software-computers/supported-operating-systems). The Windows chart alias is Microsoft Store product **9PFPFK4DJ1S6**; the macOS alias is the separate [Mac App Store product **1370791134**](https://apps.apple.com/cy/app/digidoc4/id1370791134). Apple requires macOS **14 or later**, while RIA's [component table](https://www.id.ee/en/developer-and-administrator/developers/id-software-architecture) lists macOS 14, 15, and 26 for its current release. Linux is distributed separately; its executable identity remains unreviewed here.
 
 ## Network telemetry
 
-RIA’s [endpoint inventory](https://www.id.ee/en/article/list-of-urls-contacted-internally-by-the-id-card-software/) documents **id.eesti.ee/config.json** for central configuration, **eid-dd.ria.ee/ts** for timestamping, **eid-dd.ria.ee/mid** and **/sid/v2** for Mobile-ID and Smart-ID, and **siva.eesti.ee/V3/validate** for signature validation. It also lists European and national trust-list hosts and LDAP certificate searches. These domains serve multiple eID components, so a DNS or connection match alone does not prove DigiDoc4. The generated searches pair exact destinations with **qdigidoc4.exe** where process attribution is available. Proxy, DNS, and EDR records may expose different URL granularity; inspect protocol, path, process tree, and configured service endpoints.
+RIA’s [endpoint inventory](https://www.id.ee/en/article/list-of-urls-contacted-internally-by-the-id-card-software/) documents **id.eesti.ee/config.json** for central configuration, **eid-dd.ria.ee/ts** for timestamping, **eid-dd.ria.ee/mid** and **/sid/v2** for Mobile-ID and Smart-ID, and **siva.eesti.ee/V3/validate** for signature validation. It also lists European and national trust-list hosts and LDAP certificate searches. These domains serve multiple eID components, so a DNS or connection match alone does not prove DigiDoc4. Windows network hunts pair exact destinations with **qdigidoc4.exe** where process attribution is available; on Mac, correlate with the `qdigidoc4` bundle and signed package. Proxy, DNS, and EDR records may expose different URL granularity; inspect protocol, path, process tree, and configured service endpoints.
 
 ## Signing certificates
 
-A [third-party inspection of the RIA ID software 26.8.27 Windows installer](https://addremoveprograms.com/application/eidsoftware/) reports signer **Riigi Infosüsteemi Amet**. This establishes an installer sample signer, not the certificate subject or fingerprint of the current Store-installed qdigidoc4.exe. No product-specific leaf certificate fingerprint was verified. The signer-presence query therefore treats this name as a scoped lead and requires local Authenticode, package identity, version, and chain validation. Document-signing certificates and OCSP responder certificates handled by DigiDoc4 are separate from the application’s code-signing certificate.
+A [third-party inspection of the RIA ID software 26.8.27 Windows installer](https://addremoveprograms.com/application/eidsoftware/) reports signer **Riigi Infosüsteemi Amet**. This establishes an installer sample signer, not the certificate subject or fingerprint of the current Store-installed qdigidoc4.exe or Mac App Store bundle. No product-specific Mac code-signing Team ID or leaf certificate fingerprint was verified. The Windows signer-presence query therefore treats this name as a scoped lead and requires local Authenticode, package identity, version, and chain validation. Document-signing certificates and OCSP responder certificates handled by DigiDoc4 are separate from the application’s code-signing certificate.
 
 ## Company and iconography
 
-[RIA](https://www.ria.ee/amet-uudised-ja-kontakt/amet-ja-juhtkond/ameti-ulesanded-ja-struktuur) is an Estonian government authority responsible for digital-state infrastructure and cyber security; it took the current **Riigi Infosüsteemi Amet** name on **1 June 2011**, following predecessor agencies. Country of origin is **Estonia**. The official [Store listing](https://www.microsoft.com/et-ee/p/digidoc4/9pfpfk4dj1s6) and [RIA launch guide](https://www.id.ee/en/article/you-wish-to-locate-digidoc4-id-software-on-your-computer/) are the current icon and brand references; images are linked rather than redistributed. Procurement should confirm whether the relevant counterparty is RIA, an Estonian trust-service provider, or an integration partner; those entities have different responsibilities.
+[RIA](https://www.ria.ee/amet-uudised-ja-kontakt/amet-ja-juhtkond/ameti-ulesanded-ja-struktuur) is an Estonian government authority responsible for digital-state infrastructure and cyber security; it took the current **Riigi Infosüsteemi Amet** name on **1 June 2011**, following predecessor agencies. Country of origin is **Estonia**. The official [Microsoft Store listing](https://www.microsoft.com/et-ee/p/digidoc4/9pfpfk4dj1s6), [Mac App Store listing](https://apps.apple.com/cy/app/digidoc4/id1370791134), and [RIA launch guide](https://www.id.ee/en/article/you-wish-to-locate-digidoc4-id-software-on-your-computer/) are current icon and brand references; images are linked rather than redistributed. Procurement should confirm whether the relevant counterparty is RIA, an Estonian trust-service provider, or an integration partner; those entities have different responsibilities.
 
 ## Analyst notes
 
-A process-name hit should be corroborated with signer, installed Store package or MSI UpgradeCode, path, hash, version, and user action. Presence of a document container is not equivalent to verified validity. Two [November advisories](https://github.com/open-eid/libdigidocpp/security/advisories) show why signature-validation results from versions through 4.11.1 should be reconsidered when document integrity matters. Confirm the effective library and client version; the October issue has a different fixed-version boundary, **4.11.0**.
+A process-name hit should be corroborated with signer, installed Store package or MSI UpgradeCode, path, hash, version, and user action. On macOS, confirm App Store ID **1370791134**, bundle ID `ee.ria.qdigidoc4`, and the actual executable path; the independent path observation is from version 4.9.1. Presence of a document container is not equivalent to verified validity. Two [November advisories](https://github.com/open-eid/libdigidocpp/security/advisories) show why signature-validation results from versions through 4.11.1 should be reconsidered when document integrity matters. Confirm the effective library and client version; the October issue has a different fixed-version boundary, **4.11.0**.
 
 ## TPRM intake considerations
 
@@ -155,6 +163,10 @@ A process-name hit should be corroborated with signer, installed Store package o
 ## Sources
 
 - [RIA macOS DigiDoc4 component inventory](https://www.id.ee/en/developer-and-administrator/developers/id-software-architecture) (First party)
+- [DigiDoc4 exact Mac App Store product 1370791134](https://apps.apple.com/cy/app/digidoc4/id1370791134) (Third party; Store identity and OS requirements)
+- [RIA DigiDoc4 4.11.2 project name](https://github.com/open-eid/DigiDoc4-Client/blob/v4.11.2/CMakeLists.txt) (First party; source build scope)
+- [RIA DigiDoc4 4.11.2 Mac bundle target and identifier](https://github.com/open-eid/DigiDoc4-Client/blob/v4.11.2/client/CMakeLists.txt) (First party; source build scope)
+- [RIA DigiDoc4 4.11.2 Info.plist executable definition](https://github.com/open-eid/DigiDoc4-Client/blob/v4.11.2/client/mac/Info.plist.cmake) (First party; source build scope)
 - [Observed macOS DigiDoc4 process path](https://www.auul.pri.ee/wiki/Mac_OS_X_operatsioonis%C3%BCsteemi_kasutamine_f%C3%BC%C3%BCsilise_MacBook_Air_M4_arvutiga) (Third party)
 - [RIA ID software architecture](https://www.id.ee/en/developer-and-administrator/developers/id-software-architecture) (First party)
 - [RIA administrator guide](https://open-eid.github.io/admin/) (First party)

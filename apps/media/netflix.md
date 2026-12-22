@@ -6,8 +6,8 @@ presence_mode: web
 summary: Subscription streaming service for films, series, games, and live programming through browsers and supported apps.
 vendor: Netflix
 website: https://www.netflix.com/
-updated: '2026-12-07'
-updated_utc: '2026-12-07T01:03:00Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T19:52:13Z'
 supported_os:
 - name: Windows
   scope: Supported browser access on Windows 10 or 11; separate Microsoft Store app 9WZDNCRFJ3TJ has not been mapped to a verified executable and path.
@@ -49,7 +49,7 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 
 ## Endpoint footprint
 
-This profile covers browser access and therefore has no Netflix-specific executable or folder. Netflix's [Windows guidance](https://help.netflix.com/en/node/23931) says the separately distributed Store app requires Microsoft Edge and is available on Windows 10 or later. The chart's Store ID is **9WZDNCRFJ3TJ**. The [Store listing](https://www.microsoft.com/en-us/p/netflix/9wzdncrfj3tj) establishes product identity, but current wrapper process and physical package executable path were not verified. An older [Microsoft Q&A discussion](https://learn.microsoft.com/en-us/answers/questions/4261801/netflix-executable-from-microsft-store) says a historical UWA version had no `Netflix.exe`; it cannot prove the current package's implementation. Keep the Store chart in progress and inspect its package manifest, process tree, and signed files on a managed Windows device before generating endpoint rules.
+This profile covers browser access and therefore has no Netflix-specific executable or folder. Netflix's [Windows guidance](https://help.netflix.com/en/node/23931) says the separately distributed Store app requires Microsoft Edge and is available on Windows 10 or later. The chart's Store ID is **9WZDNCRFJ3TJ**. Its [Microsoft Display Catalog record](https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFJ3TJ?market=US&languages=en-US) listed package family `4DF9E0F8.Netflix_mcm4njqhnhss8` and `Windows.Desktop` bundles at versions `7.0.8.0` and `7.0.7.0` in the US response reviewed **2026-12-22T19:52:13Z** (Third party; Store package metadata). These catalog entries do not prove an installed version, current wrapper process, physical package executable path, or signer. An older [Microsoft Q&A discussion](https://learn.microsoft.com/en-us/answers/questions/4261801/netflix-executable-from-microsft-store) says a historical UWA version had no `Netflix.exe`; it cannot prove the current package's implementation. Keep the Store chart in progress and inspect its package manifest, process tree, and signed files on a managed Windows device before generating endpoint rules.
 
 ## Operating system support
 
@@ -98,6 +98,7 @@ For web presence, verify whether the user authenticated and whether playback or 
 - [Netflix Windows app and browser guidance](https://help.netflix.com/en/node/23931) (First party)
 - [Netflix Mac and Windows Store guidance](https://help.netflix.com/en/node/12983) (First party)
 - [Microsoft Store Netflix listing](https://www.microsoft.com/en-us/p/netflix/9wzdncrfj3tj) (Third party; Store metadata)
+- [Microsoft Display Catalog Netflix package family and desktop bundles](https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFJ3TJ?market=US&languages=en-US) (Third party; US Store package metadata reviewed 2026-12-22T19:52:13Z)
 - [Historical UWA process discussion](https://learn.microsoft.com/en-us/answers/questions/4261801/netflix-executable-from-microsft-store) (Third-party forum post)
 - [Netflix SEC filing with incorporation date](https://ir.netflix.net/files/doc_financials/annual_reports/2018/Form-10K_Q418_Filed.pdf) (First party)
 - [Kaspersky Netflix-brand phishing research](https://www.kaspersky.com/about/press-releases/black-friday-red-flags-kaspersky-detects-threefold-year-over-year-rise-in-phishing-targeting-online-shoppers) (Third party)

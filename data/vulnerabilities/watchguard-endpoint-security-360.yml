@@ -23,6 +23,6 @@ cves:
   evidence_url: https://psirt.watchguard.com/CVE-2026-57910/
   scope_note: Shared WatchGuard Agent component affects specified Windows, macOS, and Linux versions; verify actual
     installed agent and advisory.
-checked_utc: '2026-12-10T16:01:32Z'
-window_start_utc: '2026-06-10'
+checked_utc: '2026-12-22T22:20:31Z'
+window_start_utc: '2026-06-22'
 cve_basis: vendor-confirmed-component

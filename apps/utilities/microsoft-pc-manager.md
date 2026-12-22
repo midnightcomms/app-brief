@@ -5,8 +5,8 @@ category: utilities
 summary: Windows maintenance utility for cleanup, startup management, and device performance checks.
 vendor: Microsoft
 website: https://pcmanager.microsoft.com/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T14:11:34Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 supported_os:
 - name: Windows
   scope: Windows 10 and 11 Microsoft.MicrosoftPCManager Store package; direct installer is a separate distribution channel.
@@ -75,12 +75,12 @@ The utility can legitimately alter startup settings and delete files, so those a
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 2.** CVEs published from 2026-06-10 through 2026-12-10 UTC and associated with the mapped CPE family; checked 2026-12-10T13:05:20Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 2.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
-| [CVE-2026-58636](https://nvd.nist.gov/vuln/detail/CVE-2026-58636) | 2026-07-14 | Local elevation of privilege through improper link resolution before file access in Microsoft PC Manager; affected versions precede 3.21.6.0. | 7.8 (v3.1, HIGH) |
-| [CVE-2026-50438](https://nvd.nist.gov/vuln/detail/CVE-2026-50438) | 2026-07-14 | Local elevation of privilege through improper link resolution before file access in Microsoft PC Manager; affected versions precede 3.22.1.0. | 8.8 (v3.1, HIGH) |
+| [CVE-2026-58636](https://nvd.nist.gov/vuln/detail/CVE-2026-58636) | 2026-07-14 | Improper link resolution before file access ('link following') in Window PC Manager allows an authorized attacker to elevate privileges locally. | 7.8 (v3.1, HIGH) |
+| [CVE-2026-50438](https://nvd.nist.gov/vuln/detail/CVE-2026-50438) | 2026-07-14 | Improper link resolution before file access ('link following') in Microsoft PC Manager allows an authorized attacker to elevate privileges locally. | 8.8 (v3.1, HIGH) |
 
 ## Threat intelligence and security research
 

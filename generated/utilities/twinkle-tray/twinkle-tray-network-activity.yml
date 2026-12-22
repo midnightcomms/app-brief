@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Twin
   Tray; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://github.com/xanderfrangos/twinkle-tray/blob/master/README.md
 - https://www.freefixer.com/library/file/Twinkle%20Tray.exe-319199/

@@ -5,8 +5,8 @@ category: utilities
 summary: MSI Windows hardware control and update application with modular performance, device, and driver features.
 vendor: Micro-Star International Co., Ltd.
 website: https://www.msi.com/Landing/MSI-Center
-updated: '2026-12-10'
-updated_utc: '2026-12-10T14:11:34Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 supported_os:
 - name: Windows
   scope: Microsoft Store MSI Center product 9NVMNJCR03XV and 9426MICRO-STARINTERNATION.MSICenter package family; companion MSI Center services install outside WindowsApps.
@@ -95,10 +95,11 @@ MSI Center has legitimate reasons to alter device settings, update software and 
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 4.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T13:45:01Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 5.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:30:57Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
+| [CVE-2026-157961](https://nvd.nist.gov/vuln/detail/CVE-2026-157961) | 2026-12-22 | MSI Center 2.0.74.0 exposes an unauthenticated loopback command interface in MSI.CentralServer.exe; a local attacker can traverse out of the intended directory and escalate privileges. | 8.4 (v3.1, HIGH) |
 | [CVE-2026-6102](https://nvd.nist.gov/vuln/detail/CVE-2026-6102) | 2026-07-29 | Insufficient origin validation in the MSI Center NTIOLib_X64.sys driver can allow local privilege escalation to SYSTEM. | 7.8 (v3.0, HIGH) |
 | [CVE-2026-37454](https://nvd.nist.gov/vuln/detail/CVE-2026-37454) | 2026-06-25 | An MSI NBFoundation Service named-pipe command exposes privileged registry operations to an authenticated low-privilege user. | 7.5 (v3.1, HIGH) |
 | [CVE-2026-37453](https://nvd.nist.gov/vuln/detail/CVE-2026-37453) | 2026-06-25 | An MSI NBFoundation Service named-pipe command exposes physical-memory and I/O-port operations to an authenticated low-privilege user. | 7.5 (v3.1, HIGH) |

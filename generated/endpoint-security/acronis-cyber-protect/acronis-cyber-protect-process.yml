@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Acronis Cyber Protect 17 fo
   application inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://care.acronis.com/s/article/65663-Acronis-Cyber-Protect-15-Windows-services-and-processes?language=en_US
 falsepositives:

@@ -3,7 +3,7 @@ id: 68300280-cd67-569c-9ae5-d0e6781576c1
 description: Finds Mikogo process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://download.org/windows/mikogo
 - https://forums.malwarebytes.com/topic/226741-virus-using-my-services-and-svchost-process/

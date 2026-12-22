@@ -157,5 +157,5 @@ cves:
   severity: HIGH
   evidence_url: https://success.trendmicro.com/en-US/solution/KA-0024778
   scope_note: Windows Apex One Security Agent; local low-privilege code required.
-checked_utc: '2026-12-10T15:40:13Z'
-window_start_utc: '2026-06-10'
+checked_utc: '2026-12-22T22:20:31Z'
+window_start_utc: '2026-06-22'

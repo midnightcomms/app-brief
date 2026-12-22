@@ -4,7 +4,7 @@ description: Finds macOS processes associated with ESET Endpoint Security; corro
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://help.eset.com/changelogs/?lang=en&product=ees_mac
 - https://help.eset.com/ees_mac/10/en-US/terminal_on-demand_scan.html

@@ -5,8 +5,8 @@ category: collaboration
 summary: Cross-platform Electron client for Mattermost channels, calls, files, and incident workflows.
 vendor: Mattermost, Inc.
 website: https://mattermost.com/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T13:58:20Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 supported_os:
 - name: Windows
   scope: Vendor Microsoft Store and MSI desktop channels; Windows process and Program Files root are scoped to the MSI, not the Store package.
@@ -72,7 +72,7 @@ recent_research:
 
 ## CPE and vulnerability identity
 
-NVD CPE family: `cpe:2.3:a:mattermost:mattermost_desktop:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Mattermost+Desktop). NVD exact Desktop CPE family is distinct from Mattermost Server and mobile. Eight CVEs were CPE-mapped and five more were verified exact Desktop product mentions in the same six-month window; a server-only record that merely mentioned desktop links was excluded.
+NVD CPE family: `cpe:2.3:a:mattermost:mattermost_desktop:*:*:*:*:*:*:*:*`. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Mattermost+Desktop). NVD exact Desktop CPE family is distinct from Mattermost Server and mobile. The reviewed rows explicitly name the Desktop application; a server-only landing-page redirect record and unrelated server findings are excluded.
 
 ## Application brief
 
@@ -114,7 +114,7 @@ Use package origin, process path, configured server, and version together. Separ
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 13.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T13:57:50Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 11.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:30:57Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
@@ -129,8 +129,6 @@ Use package origin, process path, configured server, and version together. Separ
 | [CVE-2026-75587](https://nvd.nist.gov/vuln/detail/CVE-2026-75587) | 2026-08-17 | Desktop diagnostics reports before the 6.2.3 fix could expose a configured pre-auth secret in plaintext to someone with the report or logs. | 3.6 (v3.1, LOW) |
 | [CVE-2026-9602](https://nvd.nist.gov/vuln/detail/CVE-2026-9602) | 2026-07-17 | A malicious server could send a malformed web-to-desktop payload and crash the Desktop App. | 6.5 (v3.1, MEDIUM) |
 | [CVE-2026-8075](https://nvd.nist.gov/vuln/detail/CVE-2026-8075) | 2026-07-17 | A malformed embedded-image link missing expected headers could crash other channel members Desktop App clients. | 6.5 (v3.1, MEDIUM) |
-| [CVE-2026-8683](https://nvd.nist.gov/vuln/detail/CVE-2026-8683) | 2026-06-15 | A malicious server could crash the Desktop App by causing it to open an extremely long URL. | 6.5 (v3.1, MEDIUM) |
-| [CVE-2026-6517](https://nvd.nist.gov/vuln/detail/CVE-2026-6517) | 2026-06-15 | NTLM credentials could be forwarded to attacker-controlled image hosts when a connected Mattermost server lacks the image proxy; affected older Desktop 5.5/6.1 branches. | 6.3 (v3.1, MEDIUM) |
 
 ## Threat intelligence and security research
 

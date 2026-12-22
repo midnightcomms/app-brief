@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Mattermost Desktop for appl
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.mattermost.com/deployment-guide/desktop/desktop-msi-installer-and-group-policy-install
 - https://docs.mattermost.com/deployment-guide/desktop/desktop-vdi-deployment

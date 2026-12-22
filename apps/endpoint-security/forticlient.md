@@ -101,8 +101,8 @@ platform_indicators:
       source_party: first-party
       detect: false
 recent_research: []
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:05:28Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 ---
 
 # FortiClient
@@ -166,7 +166,11 @@ The vendor documents the Linux installation tree but this review did not establi
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: not established.** The review window was 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T16:05:28Z. A complete six-month NVD association count was not established for the OS- and version-scoped CPE family in this review. This is not a claim of zero vulnerabilities.
+**NVD count for mapped CPE: 1.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+
+| CVE | Published UTC | What it was | CVSS score |
+| --- | --- | --- | --- |
+| [CVE-2026-70465](https://nvd.nist.gov/vuln/detail/CVE-2026-70465) | 2026-08-12 | A buffer copy without checking size of input ('classic buffer overflow') vulnerability in Fortinet FortiClientWindows 7.4.0 through 7.4.3, FortiClientWindows 7.2.0 through 7.2.11 may allow an unauthenticated attacker in a position to alter or craft DNS responses to the targeted host to execute arbitrary code via malicious packets. | 8.1 (v3.1, HIGH) |
 
 ## Threat intelligence and security research
 

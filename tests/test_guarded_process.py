@@ -31,7 +31,9 @@ class GuardedProcessTests(unittest.TestCase):
             "cve_basis": product.get("cve_basis", "cpe"),
         }
         profile["signing_review"] = {"status": "not-established"}
-        validate_profile(path, profile)
+        # This regression checks the image guard, independent of an unrelated
+        # CVE snapshot's age. Publication still uses the strict default.
+        validate_profile(path, profile, allow_stale_cve=True)
 
         expected = "/Applications/ESET Endpoint Security.app/Contents/MacOS/odscan"
         query = kql(profile)["eset-endpoint-security-macos-process.kql"]
@@ -53,7 +55,7 @@ class GuardedProcessTests(unittest.TestCase):
         invalid["platform_indicators"]["macOS"]["processes"][-1]["image_path_guard"] = (
             "/Applications/ESET Cyber Security.app/Contents/MacOS/odscan")
         with self.assertRaisesRegex(ValueError, "image_path_guard needs an exact listed macOS executable path"):
-            validate_profile(path, invalid)
+            validate_profile(path, invalid, allow_stale_cve=True)
 
     def test_signer_presence_uses_only_endpoint_binary_signers(self):
         profile = {

@@ -4,7 +4,7 @@ description: Finds Microsoft PC Manager process images in documented installatio
   paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://analysepc.malekal.com/en/executables/mspcmanager-exe/
 - https://www.file.net/process/mspcmanagerservice.exe.html

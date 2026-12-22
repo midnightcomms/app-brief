@@ -12,8 +12,8 @@ chart_aliases:
   identity_source: https://www.microsoft.com/en-us/p/twinkle-tray-brightness-slider/9pljwwsv01lk
   corroboration_source: https://apps.microsoft.com/detail/9pljwwsv01lk
   scope_note: The Store adds a brightness subtitle to the Twinkle Tray product name; Store ID and package family identify the same application.
-updated: '2026-12-10'
-updated_utc: '2026-12-10T13:50:45Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 supported_os:
 - name: Windows
   scope: Exact Microsoft Store product 9PLJWWSV01LK plus separately distributed EXE and portable builds; path indicator is scoped to Store versions.
@@ -83,7 +83,7 @@ Correlate the Store family, `Twinkle Tray.exe`, settings root, version, and obse
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-10 through 2026-12-10 UTC and associated with the mapped CPE family; checked 2026-12-10T13:50:45Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

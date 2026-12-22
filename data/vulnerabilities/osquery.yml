@@ -23,6 +23,15 @@ cves:
   score_version: '4.0'
   severity: High
   evidence_url: https://github.com/osquery/osquery/security/advisories/GHSA-4r78-6hg6-33gg
-checked_utc: '2026-12-10T15:37:11Z'
-window_start_utc: '2026-06-10'
+- id: CVE-2026-46388
+  published_utc: '2026-07-10'
+  summary: osquery before 5.23.1 creates in-progress file-carve directories without private permissions; a local
+    unprivileged user can read carved content and may access sensitive files when controlling the carve target.
+  score: 4.4
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://github.com/osquery/osquery/security/advisories/GHSA-fg78-9q98-62hh
+  scope_note: Core osquery file-carve feature before 5.23.1; not a Fleet or Kibana product vulnerability.
+checked_utc: '2026-12-22T22:30:57Z'
+window_start_utc: '2026-06-22'
 cve_basis: product-mention

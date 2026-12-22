@@ -4,7 +4,7 @@ description: Finds DNS lookups for documented ClamAV Antivirus Engine destinatio
   corroborate with browser history and account records.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.clamav.net/appendix/Terminology.html
 - https://docs.clamav.net/faq/faq-troubleshoot.html

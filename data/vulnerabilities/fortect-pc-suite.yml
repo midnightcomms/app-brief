@@ -6,7 +6,6 @@ cpe:
   scope_note: The generic Fortect CPE occurs in an older 5.x vulnerability record. Current PC Suite 8.x applicability must
     be checked by affected-version statements.
 cves: []
-checked_utc: '2026-12-10T16:03:37Z'
-window_start_utc: '2026-06-10'
-count_status: unknown
-count_note: A complete direct NVD association count for the generic Fortect CPE was not verified in this research pass.
+checked_utc: '2026-12-22T22:10:05Z'
+window_start_utc: '2026-06-22'
+count_status: verified

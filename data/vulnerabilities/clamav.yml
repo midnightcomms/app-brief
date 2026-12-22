@@ -224,5 +224,5 @@ cves:
   scope_note: Publisher ClamAV patch notes name this CVE and fixed scanner branches; verify the installed engine
     version.
 cve_basis: vendor-advisory
-checked_utc: '2026-12-10T16:02:42Z'
-window_start_utc: '2026-06-10'
+checked_utc: '2026-12-22T22:20:31Z'
+window_start_utc: '2026-06-22'

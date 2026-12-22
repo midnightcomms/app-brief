@@ -4,7 +4,7 @@ description: Finds Avast Antivirus and Avast One process images in documented in
   paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://analysepc.malekal.com/en/software/avast/
 - https://support.avast.com/en-ww/article/56/

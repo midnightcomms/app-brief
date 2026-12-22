@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Mac antivirus scanner with on-demand and background protection, subscription updates and optional command-line scanning.
 vendor: Canimaan Software Ltd
 website: https://www.clamxav.com/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:03:37Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 supported_os:
 - name: macOS
   scope: ClamXAV 3.x Mac app, including 3.11.1; no Windows or Linux ClamXAV package.
@@ -83,7 +83,7 @@ Potential risk includes Full Disk Access, privileged helper execution, quarantin
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T16:03:37Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:30:57Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

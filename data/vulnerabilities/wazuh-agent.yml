@@ -2,8 +2,9 @@ cpe:
   status: not-found
   identifiers: []
   source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Wazuh%20Agent
-  scope_note: The NVD wazuh:wazuh CPE spans agent and manager components. It cannot provide an agent-only CVE count
-    without component review.
+  scope_note: The NVD wazuh:wazuh CPE spans agent and manager components and cannot provide an agent-only count.
+    The listed product-specific CVEs explicitly affect the agent or agent components; manager-only and rogue-agent-to-manager
+    issues are excluded.
 cves:
 - id: CVE-2026-147497
   published_utc: '2026-12-09'
@@ -21,6 +22,85 @@ cves:
   score_version: '3.1'
   severity: High
   evidence_url: https://github.com/wazuh/wazuh/security/advisories/GHSA-qmhg-366r-jjfp
-checked_utc: '2026-12-10T15:37:11Z'
-window_start_utc: '2026-06-10'
+- id: CVE-2026-40106
+  published_utc: '2026-07-17'
+  summary: On Windows Wazuh agents 4.6.0 through 4.14.4, a long registry subkey under a wildcard-monitored path
+    can overflow a heap buffer in syscheck, potentially stopping the agent or escalating local privileges.
+  score: 4.7
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://github.com/wazuh/wazuh/security/advisories/GHSA-qvrc-pcfc-jhqc
+  scope_note: Windows agent only; requires a local user able to create a registry subkey in a monitored path; fixed
+    in 4.14.5. Score is the publisher advisory CVSS 3.1 rating.
+- id: CVE-2026-54084
+  published_utc: '2026-08-28'
+  summary: A malformed enrollment key response from a rogue or intercepted Wazuh manager can dereference a null
+    pointer and crash a Wazuh agent during enrollment.
+  score: 5.3
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://github.com/wazuh/wazuh/security/advisories/GHSA-ppc7-hj9v-vx39
+  scope_note: Agent 4.0.0 through 4.14.6 during enrollment; precondition includes an unverified manager when no
+    CA certificate is configured; fixed in 4.14.7.
+- id: CVE-2026-74030
+  published_utc: '2026-10-13'
+  summary: A manager-controlled SCA policy can use nested YAML aliases to exhaust memory in agent wazuh-modulesd,
+    interrupting monitoring across an agent group.
+  score: 4.9
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://github.com/wazuh/wazuh/security/advisories/GHSA-x8v7-g49q-ff7j
+  scope_note: Agent versions 3.9.0 before 4.14.8; requires control over a policy pushed by the manager.
+- id: CVE-2026-112334
+  published_utc: '2026-11-06'
+  summary: Excess Active Response command entries in manager-controlled configuration can overflow wazuh-execd arrays
+    on agents, corrupting memory and crashing Active Response.
+  score: 4.9
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://github.com/wazuh/wazuh/security/advisories/GHSA-f4pj-j296-jwp2
+  scope_note: Agent versions before 4.14.9; requires a privileged attacker able to change manager Active Response
+    configuration.
+- id: CVE-2026-112335
+  published_utc: '2026-11-06'
+  summary: A crafted multi-line monitored snort-full log can overflow a stack buffer in Wazuh agent logcollector
+    and crash the agent; 32-bit Windows agents may have a higher-impact memory-corruption path.
+  score: 5.5
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://github.com/wazuh/wazuh/security/advisories/GHSA-3gq8-gg8f-5h8h
+  scope_note: Agent versions before 4.14.9 with snort-full log monitoring; requires ability to write the monitored
+    log. Score is the publisher advisory CVSS 3.1 rating.
+- id: CVE-2026-147489
+  published_utc: '2026-12-09'
+  summary: A local user can race a symlink in a Wazuh agent monitored path so wazuh-syscheckd includes otherwise
+    unreadable file content in FIM change alerts.
+  score: 7.1
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://github.com/wazuh/wazuh/security/advisories/GHSA-qprp-g2c6-fqhq
+  scope_note: Agent 4.1.0 before 4.14.10 with affected FIM report_changes configuration; requires a writable monitored
+    path. Score is the publisher advisory CVSS 3.1 rating.
+- id: CVE-2026-147491
+  published_utc: '2026-12-09'
+  summary: A local attacker can create or rename a promiscuous network interface with shell metacharacters that
+    Wazuh agent rootcheck later passes to a shell, allowing command execution as root.
+  score: 6.7
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://github.com/wazuh/wazuh/security/advisories/GHSA-5w4r-4xr4-wm73
+  scope_note: Agent 4.0.0 before 4.14.10; requires local ability to create or rename a network interface and a subsequent
+    rootcheck scan.
+- id: CVE-2026-147501
+  published_utc: '2026-12-09'
+  summary: A manager-controlled merged.mg entry containing path traversal can cause agent UnmergeFiles() to create
+    or truncate files outside its shared directory under the wazuh user.
+  score: 5.5
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://github.com/wazuh/wazuh/security/advisories/GHSA-rwwp-82gx-4x8v
+  scope_note: Agent 4.8.0 before 4.14.10; requires attacker control over manager-shared content. Publisher advisory
+    limits write scope to the wazuh user.
+checked_utc: '2026-12-22T22:31:50Z'
+window_start_utc: '2026-06-22'
 cve_basis: product-mention

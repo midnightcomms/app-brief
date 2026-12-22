@@ -5,8 +5,8 @@ category: utilities
 summary: HP Windows hardware testing utility for storage, memory, battery, and other device diagnostics.
 vendor: HP Inc.
 website: https://support.hp.com/us-en/help/hp-pc-hardware-diagnostics
-updated: '2026-12-10'
-updated_utc: '2026-12-10T14:11:34Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 supported_os:
 - name: Windows
   scope: Exact Microsoft Store desktop product 9P4PNDG7L782 and separately distributed HP SoftPaq Windows builds; endpoint path is specific to observed Store packages.
@@ -71,7 +71,7 @@ Hunt with `HpHwDiag.exe`, the exact WindowsApps family, package version, and ver
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-10 through 2026-12-10 UTC and associated with the mapped CPE family; checked 2026-12-10T13:49:30Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with HP P
   Hardware Diagnostics Windows; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://www.bleepingcomputer.com/forums/t/806701/looking-for-a-system-checkup-after-having-un-aexe-on-laptop/page-2
 - https://www.bleepingcomputer.com/forums/t/819861/obsessive-creep-may-very-well-be-spying-on-my-online-activities-right-now/

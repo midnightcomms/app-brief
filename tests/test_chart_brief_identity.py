@@ -37,18 +37,27 @@ class ChartBriefIdentityTests(unittest.TestCase):
 
     def test_reviewed_links_keep_exact_chart_identity_and_pending_status(self):
         result = chart_brief_identity.load_links(self.records, {}, {})
-        self.assertEqual(len(result), len(self.payload["links"]))
+        by_id = {(r["source_type"], r[chart_brief_identity.IDENTITY_KEYS[r["source_type"]]]): r
+                 for r in self.records}
+        expected = {(link["source_type"], link["source_id"])
+                    for link in self.payload["links"]
+                    if (link["source_type"], link["source_id"]) in by_id}
+        self.assertEqual(set(result), expected)
         self.assertNotIn(("macos", "1352778147"), result)
         self.assertEqual(result[("windows", "9NBLGGH5L9XT")]
                          ["corroboration_party"], "third-party")
-        by_id = {(r["source_type"], r[chart_brief_identity.IDENTITY_KEYS[r["source_type"]]]): r
-                 for r in self.records}
         for key, link in result.items():
-            self.assertEqual(link["identity_source"], by_id[key]["store_url"])
+            self.assertTrue(chart_brief_identity._store_url_identifies(
+                *key, link["identity_source"]))
+            self.assertTrue(chart_brief_identity._store_url_identifies(
+                *key, by_id[key]["store_url"]))
             self.assertEqual(link["status"], "in-progress")
             self.assertTrue(link["reviewed_utc"].endswith("Z"))
         self.assertEqual(result[("windows", "9MV4LSCDRFLT")]["brief_slug"], "gamma")
-        self.assertEqual(result[("windows", "9P9FXCGV0C9G")]["brief_slug"], "replit")
+        replit = next(link for link in self.payload["links"]
+                      if link["source_id"] == "9P9FXCGV0C9G")
+        self.assertEqual(replit["brief_slug"], "replit")
+        self.assertNotIn(("windows", "9P9FXCGV0C9G"), result)
 
     def test_wrong_store_url_or_id_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "mismatched store URL"):
@@ -67,11 +76,15 @@ class ChartBriefIdentityTests(unittest.TestCase):
         self.assertEqual(links[("windows", "9PF9RTKMMQ69")]["status"], "in-progress")
 
     def test_dropped_link_is_dormant_but_pinned_identity_is_checked(self):
+        current = chart_brief_identity.load_links(self.records, {}, {})
+        selected = ("windows", "9P9XG917PWCJ")
+        self.assertIn(selected, current)
         records = [record for record in self.records
-                   if record.get("store_id") != "9P9FXCGV0C9G"]
+                   if record.get("store_id") != selected[1]]
         links = chart_brief_identity.load_links(records, {}, {})
-        self.assertNotIn(("windows", "9P9FXCGV0C9G"), links)
-        self.assertEqual(len(links), len(self.payload["links"]) - 1)
+        self.assertNotIn(selected, links)
+        self.assertEqual(set(links), set(current) - {selected})
+        # A different, already-dormant link is still validated before it is omitted.
         payload = copy.deepcopy(self.payload)
         next(item for item in payload["links"]
              if item["source_id"] == "9P9FXCGV0C9G")["identity_source"] = \

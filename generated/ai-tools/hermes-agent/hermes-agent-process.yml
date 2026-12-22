@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Hermes Agent for applicatio
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://github.com/NousResearch/hermes-agent/issues/166430
 falsepositives:

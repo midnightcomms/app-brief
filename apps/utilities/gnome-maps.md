@@ -5,8 +5,8 @@ category: utilities
 summary: GNOME desktop map viewer and route planner using OpenStreetMap data and optional location services.
 vendor: GNOME Project
 website: https://apps.gnome.org/Maps/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T14:11:34Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 supported_os:
 - name: Linux
   scope: Reviewed org.gnome.Maps Flathub desktop package; other distribution builds can have different paths.
@@ -79,7 +79,7 @@ The `gnome-maps` basename is stronger when joined with `/app/bin/gnome-maps` and
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-10 through 2026-12-10 UTC and associated with the mapped CPE family; checked 2026-12-10T13:57:00Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

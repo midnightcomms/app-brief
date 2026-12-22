@@ -3,7 +3,7 @@ id: fb6f2629-8a87-5a83-8e1e-8c07473fa98a
 description: Finds Netskope Client process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.netskope.com/en/netskope-client-troubleshooting-guide
 - https://docs.netskope.com/en/symantec-endpoint-protection

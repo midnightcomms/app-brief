@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Open-source malware scanning engine, daemon, and signature updater on Windows, macOS, and Linux.
 vendor: ClamAV Project
 website: https://www.clamav.net/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:02:42Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:20:49Z'
 windows_process_path_guard: true
 supported_os:
 - name: Windows
@@ -203,7 +203,7 @@ Use process and path evidence for presence, then independently test whether `fre
 
 ## CVEs published in the past six months
 
-**Publisher advisory CVEs: at least 24.** The publisher's linked advisories assign these CVE IDs in the 2026-06-10 through 2026-12-10 UTC publication window; checked 2026-12-10T16:02:42Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
+**Publisher advisory CVEs: at least 24.** The publisher's linked advisories assign these CVE IDs in the 2026-06-22 through 2026-12-22 UTC publication window; checked 2026-12-22T22:20:31Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

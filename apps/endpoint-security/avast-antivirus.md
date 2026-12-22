@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Consumer anti-malware family spanning Avast Free Antivirus, Premium Security, and Avast One.
 vendor: Avast Software s.r.o. (Gen Digital)
 website: https://www.avast.com/en-us/avast-one
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:12:34Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 supported_os:
 - name: Windows
   scope: Avast Free Antivirus and Premium Security 26.x; Avast One 26.x can install Avast Antivirus plus optional modules.
@@ -112,12 +112,11 @@ The same Gen Digital engine may appear under Avast One, Free, or Premium packagi
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 2.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T15:34:47Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:30:57Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
 | [CVE-2026-6064](https://nvd.nist.gov/vuln/detail/CVE-2026-6064) | 2026-10-28 | Windows Avast Antivirus Data Shredder link-following flaw can enable local privilege escalation before 26.5.10933. | 7.3 (v3.1, HIGH) |
-| [CVE-2025-7010](https://nvd.nist.gov/vuln/detail/CVE-2025-7010) | 2026-06-12 | Malformed PDF can cause stack overflow and scanner denial of service before virus definitions VPS 25021208. | 5.5 (v3.1, MEDIUM) |
 
 ## Threat intelligence and security research
 

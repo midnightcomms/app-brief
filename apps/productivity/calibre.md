@@ -5,8 +5,8 @@ category: productivity
 summary: Cross-platform e-book library manager, reader, converter, metadata editor, and optional content server.
 vendor: Kovid Goyal and calibre contributors
 website: https://calibre-ebook.com/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T14:11:34Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 supported_os:
 - name: Linux
   scope: Reviewed Flathub com.calibre_ebook.calibre bundle; paths are derived from its package manifest and calibre post-install integration.
@@ -110,7 +110,7 @@ Treat e-books and metadata as untrusted input. [CVE-2026-53511](https://services
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 3.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T14:05:14Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 3.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:30:57Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

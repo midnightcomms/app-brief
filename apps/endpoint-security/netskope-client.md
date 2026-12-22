@@ -88,8 +88,8 @@ recent_research:
   url: https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2025-008
   published_utc: '2026-06-16'
   scope_note: Windows Netskope Client service DACL and tamper-protection gap below specified patched releases.
-updated: '2026-12-10'
-updated_utc: '2026-12-10T15:37:11Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 ---
 
 # Netskope Client
@@ -132,11 +132,15 @@ Verify the tenant, gateway, steering policy, installed release, signer, and whet
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T15:37:11Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 5.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:30:57Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
-| [CVE-2025-15642](https://nvd.nist.gov/vuln/detail/CVE-2025-15642) | 2026-06-17 | Windows client service and registry access controls can allow an administrator to bypass client tamper protections; releases below R138 are in scope, with selected earlier patched branches. | 6.8 (v4.0, Medium) |
+| [CVE-2026-15707](https://nvd.nist.gov/vuln/detail/CVE-2026-15707) | 2026-11-16 | An uncontrolled OpenSSL configuration search path in Windows Netskope Client stAgentSvc.exe and optional Endpoint DLP epdlp.exe can allow a local attacker to execute code as SYSTEM after placing a crafted configuration file. | 8.5 (v4.0, HIGH) |
+| [CVE-2026-12254](https://nvd.nist.gov/vuln/detail/CVE-2026-12254) | 2026-10-19 | Netskope Client NSClient can leave a captive portal open after changing networks, creating an opportunity for rogue-access-point abuse or data exfiltration. | 6.4 (v4.0, MEDIUM) |
+| [CVE-2026-15710](https://nvd.nist.gov/vuln/detail/CVE-2026-15710) | 2026-09-11 | The Windows Netskope Client Endpoint DLP driver epdlpdrv.sys can return uninitialized kernel memory to a local unprivileged process through an insufficiently validated communication channel. | 6.8 (v4.0, MEDIUM) |
+| [CVE-2026-16174](https://nvd.nist.gov/vuln/detail/CVE-2026-16174) | 2026-09-10 | A privileged local user can send a crafted message to the Windows Netskope Client Endpoint DLP process, causing an integer overflow and possible denial of service, code execution or privilege escalation. | 8.7 (v4.0, HIGH) |
+| [CVE-2026-16172](https://nvd.nist.gov/vuln/detail/CVE-2026-16172) | 2026-09-10 | A crafted local message can trigger an out-of-bounds heap read in the Netskope Client Endpoint DLP service, potentially interrupting DLP enforcement and exposing memory layout information. | 6.0 (v4.0, MEDIUM) |
 
 ## Threat intelligence and security research
 

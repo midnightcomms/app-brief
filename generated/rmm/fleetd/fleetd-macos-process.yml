@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Fleet Device Management (flee
   corroborate with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-08'
+date: '2026-12-22'
 references:
 - https://fleetdm.com/guides/fleetd-authentication
 falsepositives:

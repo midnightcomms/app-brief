@@ -51,6 +51,14 @@ class AsiaCatalogTests(unittest.TestCase):
         links = asia_catalog.research_links_for(records)
         self.assertEqual(links[("macos", "869223134")]["brief_slug"], "kakaotalk")
 
+    def test_dormant_base_link_still_completes_exact_asia_identity(self) -> None:
+        key = ("macos", "539883307")
+        base = json.loads(asia_catalog.BASE_SOURCE.read_text(encoding="utf-8"))
+        self.assertNotIn(key, {(row["source_type"], str(row.get("app_store_id", "")))
+                               for row in base["applications"]})
+        links = asia_catalog.research_links_for(self.snapshot["applications"])
+        self.assertEqual(links[key]["brief_slug"], "line")
+
     def test_reviewed_link_rejects_another_store_id(self) -> None:
         record = next(item for item in self.snapshot["applications"]
                       if item["source_id"] == "869223134")

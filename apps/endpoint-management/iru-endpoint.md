@@ -50,8 +50,8 @@ cve_snapshot:
     evidence_url: https://www.iru.com/updates/2026/03/25/agent-4-7-5-5374
     scope_note: Publisher scores 6.1 Medium; a CVE-program ADP record scores 8.4 High. Scope is the pre-4.7.5
       Mac agent; the fix was released March 25 before June disclosure.
-updated: '2026-12-08'
-updated_utc: '2026-12-08T22:18:24Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 platform_indicators:
   macOS:
     processes:
@@ -90,7 +90,7 @@ platform_indicators:
 
 ## CPE and vulnerability identity
 
-NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Iru%20Endpoint%20Kandji%20Agent). No exact current Iru Endpoint/Kandji Mac agent CPE was confirmed. The specific Mac agent CVE is listed from the vendor release note and CVE record; do not apply it to the Windows agent or infer a CPE-wide count.
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Iru%20Endpoint%20Kandji%20Agent). No exact current Iru Endpoint/Kandji Mac agent CPE was confirmed. The previously documented Mac agent CVE was published before this six-month window; do not apply it to the Windows agent or infer a CPE-wide count.
 
 ## Application brief
 
@@ -128,11 +128,7 @@ Request Mac and Windows agent inventories, migration status from Kandji tenants,
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-08 through 2026-12-08 UTC and mention this product explicitly; checked 2026-12-08T22:14:53Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
-
-| CVE | Published UTC | What it was | CVSS score |
-| --- | --- | --- | --- |
-| [CVE-2026-39118](https://nvd.nist.gov/vuln/detail/CVE-2026-39118) | 2026-06-15 | Mac Kandji Agent before 4.7.5 (5374) allowed a local user to invoke restricted functionality through insufficient client validation. | 6.1 (v3.1, MEDIUM) |
+**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-22 through 2026-12-22 UTC; checked 2026-12-22T22:30:57Z. This is not a claim of zero vulnerabilities.
 
 ## Threat intelligence and security research
 

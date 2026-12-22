@@ -4,7 +4,7 @@ description: Finds Linux processes associated with CyberArk / Idira Endpoint Pri
   Manager; corroborate with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.cyberark.com/epm/latest/en/content/installation/linux-agentcommands.htm
 falsepositives:

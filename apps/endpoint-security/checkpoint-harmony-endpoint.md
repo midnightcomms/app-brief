@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Check Point endpoint prevention and response client, now also branded Endpoint Security.
 vendor: Check Point
 website: https://www.checkpoint.com/harmony/endpoint/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T15:40:12Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 supported_os:
 - name: Windows
   scope: Endpoint Security client; blades depend on policy and edition.
@@ -129,7 +129,7 @@ Separate the Harmony security agent from Check Point VPN, gateway software, and 
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: not established.** The review window was 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T15:40:12Z. The six-month CPE-specific NVD API query was not completed; a keyword query returned no in-window Harmony Endpoint results but cannot prove a zero CPE count. This is not a claim of zero vulnerabilities.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

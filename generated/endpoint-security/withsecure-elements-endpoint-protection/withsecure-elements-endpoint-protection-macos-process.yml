@@ -4,7 +4,7 @@ description: Finds macOS processes associated with WithSecure Elements Endpoint 
   corroborate with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://support.withsecure.com/en/changelogs/agent-for-mac-2026-07-16-update/
 - https://support.withsecure.com/en/support-articles/how-to-perform-a-silent-uninstall-of-withsecure-client-security-for-mac-or-elements-epp-for-computers-mac-client/

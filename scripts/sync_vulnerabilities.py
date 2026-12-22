@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -11,13 +12,24 @@ from catalog import APPS, read_markdown, vulnerability_sections, vulnerability_s
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--slug", action="append", dest="slugs",
+                        help="Only synchronize the named product; repeat for more products")
+    args = parser.parse_args()
+    selected = set(args.slugs or [])
     snapshot = vulnerability_snapshot()
+    if selected:
+        missing = selected - set(snapshot["products"])
+        if missing:
+            parser.error("unknown product slug(s): " + ", ".join(sorted(missing)))
     checked = snapshot["checked_utc"]
     date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     changed = 0
     for path in sorted(APPS.rglob("*.md")):
         meta, body = read_markdown(path)
+        if selected and meta["slug"] not in selected:
+            continue
         product = snapshot["products"][meta["slug"]]
         meta["cpe"] = product["cpe"]
         meta["cve_snapshot"] = {

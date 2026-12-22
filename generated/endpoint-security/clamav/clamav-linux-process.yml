@@ -4,7 +4,7 @@ description: Finds Linux processes associated with ClamAV Antivirus Engine; corr
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.clamav.net/appendix/Terminology.html
 falsepositives:

@@ -6,8 +6,8 @@ presence_mode: web
 summary: Meta's photo, video, messaging, and creator platform, with browser access and a separate Windows Store shell.
 vendor: Instagram
 website: https://www.instagram.com/
-updated: '2026-12-07'
-updated_utc: '2026-12-07T01:03:00Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T19:52:13Z'
 supported_os:
 - name: Windows
   scope: Instagram browser access on Windows; the separately listed Microsoft Store package remains in-progress endpoint research.
@@ -55,7 +55,7 @@ The [Microsoft Store listing](https://www.microsoft.com/en-us/p/instagram/9nblgg
 
 ## Endpoint footprint
 
-A browser session may produce a DNS query, network event, proxy request, browser-history entry, or cached web content for `www.instagram.com`. A shared browser filename, such as `msedge.exe` or `chrome.exe`, is not an Instagram process indicator. The reviewed evidence does not support a product-specific process, signer, or folder for the current Windows Store package. Historical Windows Mobile releases and browser-installed shortcuts must not be equated with the current PC chart record.
+A browser session may produce a DNS query, network event, proxy request, browser-history entry, or cached web content for `www.instagram.com`. A shared browser filename, such as `msedge.exe` or `chrome.exe`, is not an Instagram process indicator. The [Microsoft Display Catalog record](https://displaycatalog.mp.microsoft.com/v7.0/products/9NBLGGH5L9XT?market=US&languages=en-US) for Store ID **9NBLGGH5L9XT** listed package family `Facebook.InstagramBeta_8xx8rvfyw5nnt` and `Windows.Desktop` bundles at versions `42.0.23.0` and `42.0.22.0` in the US response reviewed **2026-12-22T19:52:13Z** (Third party; Store package metadata). The historical `InstagramBeta` package-family spelling is not a separate product identity. These catalog entries do not establish an installed version or product-specific process, signer, or folder for the current Windows Store package. Historical Windows Mobile releases and browser-installed shortcuts must not be equated with the current PC chart record.
 
 ## Operating system support
 
@@ -97,7 +97,7 @@ Use the exact official host only as a web-access lead. Lookalike login domains a
 - [Official Instagram web entry](https://www.instagram.com/) (First party)
 - [Meta Instagram messaging feature description](https://about.fb.com/news/2025/02/new-instagram-dm-features-stay-connected/) (First party)
 - [Exact Microsoft Store product](https://www.microsoft.com/en-us/p/instagram/9nblggh5l9xt) (Third party; Store metadata)
-- [Microsoft desktop package classification](https://displaycatalog.mp.microsoft.com/v7.0/products/9NBLGGH5L9XT?market=US&languages=en-US) (Third party; Store metadata)
+- [Microsoft desktop package classification and Instagram package family](https://displaycatalog.mp.microsoft.com/v7.0/products/9NBLGGH5L9XT?market=US&languages=en-US) (Third party; US Store package metadata reviewed 2026-12-22T19:52:13Z)
 - [Instagram 10th anniversary](https://about.fb.com/news/2020/10/instagram-10th-birthday/) (First party)
 - [Meta acquisition and San Francisco origin](https://about.fb.com/news/2012/04/facebook-to-acquire-instagram/) (First party)
 - [Bitdefender SYS010 threat research](https://www.bitdefender.com/en-gb/blog/labs/sys010-reloaded-malvertising-campaign-targeting-meta-business-accounts) (Third party)

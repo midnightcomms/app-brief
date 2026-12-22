@@ -3,7 +3,7 @@ id: 70a518c4-c1f1-5ab4-bc76-f461a89a6db8
 description: Finds Mattermost Desktop process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.mattermost.com/deployment-guide/desktop/desktop-msi-installer-and-group-policy-install
 - https://docs.mattermost.com/deployment-guide/desktop/desktop-vdi-deployment

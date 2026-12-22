@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Illumio Virtual Enforcement
   (VEN) for application inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://product-docs-repo.illumio.com/Tech-Docs/Core/24.2/Admin/out/en/ven-administration-guide/overview-of-ven-administration/useful-ven-and-os-commands.html
 - https://product-docs-repo.illumio.com/Tech-Docs/Core/26.1/Admin/out/en/ven-administration-guide/overview-of-ven-administration/useful-ven-and-os-commands.html

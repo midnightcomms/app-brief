@@ -7,11 +7,11 @@ vendor: AgileBits Inc. (1Password)
 website: https://1password.com/
 first_party_domains:
 - 1password.community
-updated: '2026-12-10'
-updated_utc: '2026-12-10T14:11:34Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T20:14:11Z'
 supported_os:
 - name: Windows
-  scope: 1Password 8 for Windows; ranked Store item 9NZWS5X28P0J plus separate direct MSIX and MSI distribution. Both observed WindowsApps families are product leads, but neither was independently mapped to the exact Store listing through a package manifest.
+  scope: 1Password 8 for Windows; Microsoft Store item 9NZWS5X28P0J maps to DC5C6510.2032887045529_2v019pwa6amcg. A distinct direct MSIX uses Agilebits.1Password; MSI is a separate channel.
   source: https://support.1password.com/system-requirements/
   source_party: first-party
 - name: macOS
@@ -35,7 +35,7 @@ indicators:
     source: https://www.1password.community/1password-at-home-31/windows-msixbundle-where-is-the-application-icon-23464
     source_party: third-party
   - value: C:\Program Files\WindowsApps\DC5C6510.2032887045529_
-    role: Alternate 1Password Windows Store package prefix in a Microsoft Q&A case; validate current Store package identity before attribution
+    role: Microsoft catalog package identity for exact Store item 9NZWS5X28P0J, with 1Password.exe observed in that family by a Store user
     source: https://learn.microsoft.com/en-us/answers/questions/5679480/some-of-the-apps-installed-through-the-microsoft-s
     source_party: third-party
   domains:
@@ -95,7 +95,7 @@ The [official requirements](https://support.1password.com/system-requirements/) 
 
 ## Endpoint footprint
 
-A [1Password community report](https://www.1password.community/1password-at-home-31/windows-msixbundle-where-is-the-application-icon-23464) observes `C:\Program Files\WindowsApps\Agilebits.1Password_8.11.18.36_x64__amwd9z03whsfe\1Password.exe`. A [Microsoft Q&A Store-install report](https://learn.microsoft.com/en-us/answers/questions/5679480/some-of-the-apps-installed-through-the-microsoft-s) observes `1Password.exe` under `DC5C6510.2032887045529_8.11.23.0_x64__2v019pwa6amcg`. Generated Windows hunts use the process name and either product-specific package prefix. The publisher also distributes a direct MSIX; current package-manifest mapping to exact Store item 9NZWS5X28P0J is still needed before completing that chart card. The [publisher's Mac management guide](https://support.1password.com/mobile-device-management/) identifies `/Applications/1Password.app/Contents/MacOS/1Password`; a recent [publisher-community Linux report](https://www.1password.community/1password-at-home-31/linux-start-at-login-autostart-entry-omits-force-device-scale-factor-1-so-windows-scale-differently-at-login-26327) identifies `/opt/1Password/1password`. Browser-support helpers, extensions, CLI, and older 1Password 7 installers have additional footprints and require separate baselines.
+A [1Password community report](https://www.1password.community/1password-at-home-31/windows-msixbundle-where-is-the-application-icon-23464) observes `C:\Program Files\WindowsApps\Agilebits.1Password_8.11.18.36_x64__amwd9z03whsfe\1Password.exe` for the direct MSIX channel. The [Microsoft catalog record for Store item 9NZWS5X28P0J](https://displaycatalog.mp.microsoft.com/v7.0/products/9NZWS5X28P0J?market=US&languages=en-US), reviewed 2026-12-22 UTC, identifies package family `DC5C6510.2032887045529_2v019pwa6amcg`; an independent [Store-install report](https://learn.microsoft.com/en-us/answers/questions/5679480/some-of-the-apps-installed-through-the-microsoft-s) observes `1Password.exe` under that same family at version 8.11.23.0. Generated Windows hunts use the process name and either product-specific package prefix; corroborate the family to distinguish the Store and direct MSIX channels. The [publisher's Mac management guide](https://support.1password.com/mobile-device-management/) identifies `/Applications/1Password.app/Contents/MacOS/1Password`; a recent [publisher-community Linux report](https://www.1password.community/1password-at-home-31/linux-start-at-login-autostart-entry-omits-force-device-scale-factor-1-so-windows-scale-differently-at-login-26327) identifies `/opt/1Password/1password`. Browser-support helpers, extensions, CLI, and older 1Password 7 installers have additional footprints and require separate baselines.
 
 ## Network telemetry
 
@@ -103,7 +103,7 @@ A [1Password community report](https://www.1password.community/1password-at-home
 
 ## Signing certificates
 
-The Store publisher **AgileBits Inc.** and package family names do not identify the leaf certificate currently signing `1Password.exe`. A [2026 installed-package inventory](https://www.trojaner-board.de/218390-win-11-sicherheitscenter-erreichbar-andere-warnungen.html) labels a 1Password package as AgileBits Inc., but does not provide a certificate fingerprint or chain. Verify package identity and executable signature locally before signer-based policy. Mac and Linux signing or package verification are separate checks.
+The Store publisher **AgileBits Inc.** and [catalog package publisher identity](https://displaycatalog.mp.microsoft.com/v7.0/products/9NZWS5X28P0J?market=US&languages=en-US) `CN=B16D82CC-781C-4906-B406-E2CDC1C2EA83` do not identify the leaf certificate currently signing `1Password.exe`. A [2026 installed-package inventory](https://www.trojaner-board.de/218390-win-11-sicherheitscenter-erreichbar-andere-warnungen.html) labels a 1Password package as AgileBits Inc., but does not provide a certificate fingerprint or chain. Verify package identity and executable signature locally before signer-based policy. Mac and Linux signing or package verification are separate checks.
 
 ## Company and iconography
 
@@ -132,6 +132,7 @@ A guarded process hit can identify a client instance, but not whether a vault wa
 
 - [1Password product site](https://1password.com/) (First party; function and iconography)
 - [Windows Store item 9NZWS5X28P0J](https://apps.microsoft.com/detail/9nzws5x28p0j) (Third party; ranked identity)
+- [Microsoft catalog package record for 9NZWS5X28P0J](https://displaycatalog.mp.microsoft.com/v7.0/products/9NZWS5X28P0J?market=US&languages=en-US) (Third-party platform record; exact Store ID, package family, package publisher identity; reviewed 2026-12-22 UTC)
 - [Publisher Windows MSIX and Store rollout discussion](https://www.1password.community/1password-at-home-31/beta-release-new-msix-installer-for-1password-for-windows-21808/index2.html) (First party and user comments; channel distinction)
 - [Publisher system requirements](https://support.1password.com/system-requirements/) (First party; Windows, Mac, Linux)
 - [Observed Agilebits.1Password WindowsApps image](https://www.1password.community/1password-at-home-31/windows-msixbundle-where-is-the-application-icon-23464) (Third party user report)

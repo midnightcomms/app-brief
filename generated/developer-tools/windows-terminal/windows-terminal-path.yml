@@ -3,7 +3,7 @@ id: 484d0191-7e9b-55c6-9a7b-65d89a3becb8
 description: Finds Windows Terminal process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://github.com/microsoft/terminal/issues/2429
 falsepositives:

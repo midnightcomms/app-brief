@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Enterprise malware prevention and endpoint controls delivered by Windows and macOS Apex One security agents.
 vendor: Trend Micro, Incorporated
 website: https://www.trendmicro.com/en_us/business/products/user-protection/sps/endpoint.html
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:05:28Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:20:49Z'
 windows_process_path_guard: true
 supported_os:
 - name: Windows
@@ -163,7 +163,7 @@ Confirm whether the endpoint is managed by on-premises Apex One or SaaS/SEP, the
 
 ## CVEs published in the past six months
 
-**Publisher advisory CVEs: at least 18.** The publisher's linked advisories assign these CVE IDs in the 2026-06-10 through 2026-12-10 UTC publication window; checked 2026-12-10T15:40:13Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
+**Publisher advisory CVEs: at least 18.** The publisher's linked advisories assign these CVE IDs in the 2026-06-22 through 2026-12-22 UTC publication window; checked 2026-12-22T22:20:31Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

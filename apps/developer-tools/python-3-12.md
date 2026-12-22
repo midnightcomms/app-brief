@@ -5,8 +5,8 @@ category: developer-tools
 summary: Python Software Foundation's CPython 3.12 runtime, with this endpoint hunt scoped to its Microsoft Store package.
 vendor: Python Software Foundation
 website: https://docs.python.org/3.12/using/windows.html
-updated: '2026-12-10'
-updated_utc: '2026-12-10T13:17:16Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 supported_os:
 - name: Windows
   scope: Python Software Foundation Microsoft Store desktop package 9NCVDN91XZQP requires Windows 10 or later; other installer channels have different paths.
@@ -94,7 +94,7 @@ Python is a dual-use runtime. Its presence does not identify a script as malicio
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 2.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T13:17:16Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 2.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:30:57Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

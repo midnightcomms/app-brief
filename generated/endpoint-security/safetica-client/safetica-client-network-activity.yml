@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Safe
   Client; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://support.safetica.com/en/knowledge-base/set-up-exceptions-for-safetica-client-in-antivirus
 falsepositives:

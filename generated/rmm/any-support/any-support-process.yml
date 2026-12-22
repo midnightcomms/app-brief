@@ -4,7 +4,7 @@ description: Finds Windows processes associated with AnySupport for application 
   and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-08'
+date: '2026-12-22'
 references:
 - https://anysupport.net/company_info.php?lang=en
 - https://www.herdprotect.com/koinoasserver.exe-4dab28959f40775d37b7000a062e38c27ad1adb2.aspx

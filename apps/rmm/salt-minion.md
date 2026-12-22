@@ -51,8 +51,8 @@ recent_research:
   published_utc: '2026-12-01'
   scope_note: Publisher advisory; ten explicitly minion-impact CVEs are listed below, while master-only issues are
     excluded.
-updated: '2026-12-08'
-updated_utc: '2026-12-08T22:10:46Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:20:49Z'
 platform_indicators:
   macOS:
     processes:
@@ -141,7 +141,7 @@ Treat Salt as a privileged automation control plane. Identify the master and min
 
 ## CVEs published in the past six months
 
-**Publisher advisory CVEs: at least 10.** The publisher's linked advisories assign these CVE IDs in the 2026-06-08 through 2026-12-08 UTC publication window; checked 2026-12-08T22:10:46Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
+**Publisher advisory CVEs: at least 10.** The publisher's linked advisories assign these CVE IDs in the 2026-06-22 through 2026-12-22 UTC publication window; checked 2026-12-22T22:20:31Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

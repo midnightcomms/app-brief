@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Palo Alto Networks Cortex X
   Agent for application inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA14u000000g1CaCAI
 - https://live.paloaltonetworks.com/t5/cortex-xdr-discussions/lsa-protection-and-antimalware-dll-loading/m-p/1000697/highlight/true

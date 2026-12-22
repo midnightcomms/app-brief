@@ -3,7 +3,7 @@ id: ed33c73d-633b-53d5-89a1-06c39fe019f6
 description: Finds Snipping Tool process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://learn.microsoft.com/en-gb/answers/questions/2202377/recent-issues-for-many-of-our-users-using-snipping
 falsepositives:

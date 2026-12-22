@@ -1,0 +1,26 @@
+title: GNU Image Manipulation Program Application Path Presence
+id: c4092a1d-cc28-553e-af0e-d7b13fb94519
+description: Finds GNU Image Manipulation Program process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-22'
+references:
+- https://docs.gimp.org/3.0/en/gimp-fire-up.html
+- https://toggen.com.au/it-tips/adding-windows-store-gimp-3-exe-path-to-irfanview/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \gimp-3.0.exe
+    - \gimp-3.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\GIMP\.43237F745459_[^\\]*\\VFS\\ProgramFilesX64\\GIMP\\bin\\gimp\-3\.exe$
+  condition: selection_name and selection_path

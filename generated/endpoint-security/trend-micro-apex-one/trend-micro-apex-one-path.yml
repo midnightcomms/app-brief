@@ -4,7 +4,7 @@ description: Finds Trend Micro Apex One Security Agent process images in documen
   installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.trendmicro.com/en-US/documentation/article/trend-micro-apex-one-service-pack-1-online-help-trend-client-program_017
 - https://docs.trendmicro.com/en-us/documentation/article/apex-one-service-pack-1-2025-install-guide-installation-and-upg

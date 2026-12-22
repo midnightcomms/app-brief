@@ -80,15 +80,15 @@ recent_research:
   published_utc: '2026-12-09'
   scope_note: Agent and manager logcollector issue in 4.14.1 through pre-4.14.10 with writable wildcard-monitored
     paths.
-updated: '2026-12-10'
-updated_utc: '2026-12-10T15:37:11Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:53Z'
 ---
 
 # Wazuh Agent
 
 ## CPE and vulnerability identity
 
-NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Wazuh%20Agent). The NVD wazuh:wazuh CPE spans agent and manager components. It cannot provide an agent-only CVE count without component review.
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Wazuh%20Agent). The NVD wazuh:wazuh CPE spans agent and manager components and cannot provide an agent-only count. The listed product-specific CVEs explicitly affect the agent or agent components; manager-only and rogue-agent-to-manager issues are excluded.
 
 ## Application brief
 
@@ -124,12 +124,20 @@ Separate the endpoint agent from the Wazuh manager when reviewing vulnerabilitie
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 2.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T15:37:11Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 10.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:31:50Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
+| [CVE-2026-147501](https://nvd.nist.gov/vuln/detail/CVE-2026-147501) | 2026-12-09 | A manager-controlled merged.mg entry containing path traversal can cause agent UnmergeFiles() to create or truncate files outside its shared directory under the wazuh user. | 5.5 (v3.1, MEDIUM) |
 | [CVE-2026-147497](https://nvd.nist.gov/vuln/detail/CVE-2026-147497) | 2026-12-09 | Agent and manager logcollector may follow a symlink in a writable wildcard-monitored path, exposing readable files or stopping log collection; fixed in 4.14.10. | 7.1 (v3.1, High) |
+| [CVE-2026-147491](https://nvd.nist.gov/vuln/detail/CVE-2026-147491) | 2026-12-09 | A local attacker can create or rename a promiscuous network interface with shell metacharacters that Wazuh agent rootcheck later passes to a shell, allowing command execution as root. | 6.7 (v3.1, MEDIUM) |
+| [CVE-2026-147489](https://nvd.nist.gov/vuln/detail/CVE-2026-147489) | 2026-12-09 | A local user can race a symlink in a Wazuh agent monitored path so wazuh-syscheckd includes otherwise unreadable file content in FIM change alerts. | 7.1 (v3.1, HIGH) |
+| [CVE-2026-112335](https://nvd.nist.gov/vuln/detail/CVE-2026-112335) | 2026-11-06 | A crafted multi-line monitored snort-full log can overflow a stack buffer in Wazuh agent logcollector and crash the agent; 32-bit Windows agents may have a higher-impact memory-corruption path. | 5.5 (v3.1, MEDIUM) |
+| [CVE-2026-112334](https://nvd.nist.gov/vuln/detail/CVE-2026-112334) | 2026-11-06 | Excess Active Response command entries in manager-controlled configuration can overflow wazuh-execd arrays on agents, corrupting memory and crashing Active Response. | 4.9 (v3.1, MEDIUM) |
 | [CVE-2026-74036](https://nvd.nist.gov/vuln/detail/CVE-2026-74036) | 2026-10-13 | Manager-controlled SCA policy path can bypass the agent remote-command gate and execute command checks as root; fixed in 4.14.8. | 7.2 (v3.1, High) |
+| [CVE-2026-74030](https://nvd.nist.gov/vuln/detail/CVE-2026-74030) | 2026-10-13 | A manager-controlled SCA policy can use nested YAML aliases to exhaust memory in agent wazuh-modulesd, interrupting monitoring across an agent group. | 4.9 (v3.1, MEDIUM) |
+| [CVE-2026-54084](https://nvd.nist.gov/vuln/detail/CVE-2026-54084) | 2026-08-28 | A malformed enrollment key response from a rogue or intercepted Wazuh manager can dereference a null pointer and crash a Wazuh agent during enrollment. | 5.3 (v3.1, MEDIUM) |
+| [CVE-2026-40106](https://nvd.nist.gov/vuln/detail/CVE-2026-40106) | 2026-07-17 | On Windows Wazuh agents 4.6.0 through 4.14.4, a long registry subkey under a wildcard-monitored path can overflow a heap buffer in syscheck, potentially stopping the agent or escalating local privileges. | 4.7 (v3.1, MEDIUM) |
 
 ## Threat intelligence and security research
 

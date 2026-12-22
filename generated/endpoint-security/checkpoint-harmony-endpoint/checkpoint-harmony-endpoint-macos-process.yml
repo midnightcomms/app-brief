@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Check Point Harmony Endpoint;
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://sc1.checkpoint.com/documents/E88.x/EN/Endpoint_Security_Clients_for_macOS_RN/Content/Topics-Endpoint_Security_Client_for_macOS_RN/What-is-New.htm
 falsepositives:

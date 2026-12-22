@@ -4,7 +4,7 @@ description: Finds macOS processes associated with CyberArk / Idira Endpoint Pri
   Manager; corroborate with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://live.paloaltonetworks.com/t5/endpoint-privilege-manager-epm/epm-on-prem-integrating-epm-agent-with-jamf-pro/ta-p/1428422
 - https://live.paloaltonetworks.com/t5/idira-success-blogs/better-together-configuring-lcd-with-idira-pam-and-idira-epm/ba-p/1430323

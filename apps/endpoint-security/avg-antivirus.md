@@ -5,8 +5,8 @@ category: endpoint-security
 summary: Consumer anti-malware for Windows and Mac, including Free and Internet Security editions.
 vendor: AVG Technologies (Gen Digital)
 website: https://www.avg.com/en-us/free-antivirus-download
-updated: '2026-12-10'
-updated_utc: '2026-12-10T16:12:34Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 supported_os:
 - name: Windows
   scope: AVG AntiVirus Free and AVG Internet Security current consumer editions.
@@ -95,12 +95,11 @@ Check the installed edition and protection state. `AVGSvc.exe` or `AvLaunch.exe`
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 2.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T15:34:47Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:30:57Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
 | [CVE-2026-6064](https://nvd.nist.gov/vuln/detail/CVE-2026-6064) | 2026-10-28 | Windows AVG Internet Security Data Shredder link-following can allow local privilege escalation before 26.5.10933. | 7.3 (v3.1, HIGH) |
-| [CVE-2025-7010](https://nvd.nist.gov/vuln/detail/CVE-2025-7010) | 2026-06-12 | Malformed PDF may trigger scanner stack overflow and denial of service before definitions VPS 25021208. | 5.5 (v3.1, MEDIUM) |
 
 ## Threat intelligence and security research
 

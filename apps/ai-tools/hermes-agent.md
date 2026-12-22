@@ -5,8 +5,8 @@ category: ai-tools
 summary: Local and cloud AI agent with desktop, CLI, messaging, browser, and tool execution surfaces.
 vendor: Nous Research Inc.
 website: https://hermesagent.com/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T14:11:34Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:31:03Z'
 windows_process_path_guard: true
 supported_os:
 - name: Windows
@@ -102,7 +102,7 @@ For Store ID 9PMXK8CZC7KR, `Hermes Agent.exe` or the bundled `python.exe` under 
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 3.** These CVEs were published from 2026-06-10 through 2026-12-10 UTC and mention this product explicitly; checked 2026-12-10T13:26:50Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 3.** These CVEs were published from 2026-06-22 through 2026-12-22 UTC and mention this product explicitly; checked 2026-12-22T22:30:57Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

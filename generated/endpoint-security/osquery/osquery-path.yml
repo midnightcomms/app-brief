@@ -3,7 +3,7 @@ id: b30af418-bd5d-5b95-aa92-cb4a5dabfbda
 description: Finds osquery process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://osquery.readthedocs.io/en/stable/installation/install-windows/
 falsepositives:

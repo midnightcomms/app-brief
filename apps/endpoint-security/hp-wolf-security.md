@@ -6,8 +6,8 @@ summary: HP Windows endpoint isolation suite component, Sure Click, with optiona
   modules.
 vendor: HP Inc.
 website: https://www.hpwolf.com/en/solutions/sure-click/
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:04:59Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:20:49Z'
 supported_os:
 - name: Windows
   scope: HP Sure Click/HP Wolf Security for Business on supported Windows endpoints.
@@ -117,11 +117,11 @@ The October 2026 [HP Sure Click kernel buffer overflow advisory](https://nvd.nis
 
 ## CVEs published in the past six months
 
-**Vendor-confirmed inherited-component CVEs: at least 1.** These NVD CVEs were published from 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T16:11:23Z. The publisher's linked release notes document fixes in this application, while NVD names the shared component rather than mapping the CVEs to this product. Verify the affected application and component versions before treating an installed build as vulnerable. This is a minimum observed list, not an exhaustive product CVE count.
+**Vendor-confirmed inherited-component CVEs: at least 1.** These NVD CVEs were published from 2026-06-22 through 2026-12-22 UTC; checked 2026-12-22T22:20:31Z. The publisher's linked release notes document fixes in this application, while NVD names the shared component rather than mapping the CVEs to this product. Verify the affected application and component versions before treating an installed build as vulnerable. This is a minimum observed list, not an exhaustive product CVE count.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
-| [CVE-2026-106177](https://nvd.nist.gov/vuln/detail/CVE-2026-106177) | 2026-10-08 | Kernel buffer overflow in Sure Click before 4.4.33 may permit local privilege escalation or arbitrary code execution. [Vendor confirmation](https://support.hp.com/us-en/document/ish_15759419-15759442-16/hpsbhf04157) | 6.4 (v3.1, MEDIUM) |
+| [CVE-2026-106177](https://nvd.nist.gov/vuln/detail/CVE-2026-106177) | 2026-10-08 | Kernel buffer overflow in Sure Click before 4.4.33 may permit local privilege escalation or arbitrary code execution. [Vendor confirmation](https://support.hp.com/hk-en/document/ish_15759419-15759442-16/hpsbhf04157) | 6.4 (v3.1, MEDIUM) |
 
 ## Threat intelligence and security research
 

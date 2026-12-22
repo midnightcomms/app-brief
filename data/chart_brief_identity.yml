@@ -130,16 +130,6 @@ links:
   scope_note: Collabora confirms a Store edition, but its source-build Collabora Office.exe observation
     has not been verified inside this exact Store package.
   status: in-progress
-- source_type: macos
-  source_id: '571213070'
-  brief_slug: davinci-resolve
-  identity_source: https://apps.apple.com/us/app/davinci-resolve/id571213070
-  corroboration_source: https://documents.blackmagicdesign.com/ConfigGuides/DaVinci_Resolve_12_Mac_Configuration_Guide.pdf
-  corroboration_party: first-party
-  scope_note: Blackmagic documents a Mac App Store free edition. The bundle and sandbox identity are known,
-    but the exact executable within this Store build is not independently verified; the chart stays in
-    progress.
-  status: in-progress
 - source_type: windows
   source_id: 9NSGM705MQWC
   brief_slug: wps-office
@@ -160,15 +150,6 @@ links:
     regional Mac process observation is context only and does not verify the executable or bundle in this
     exact Store build.
   status: in-progress
-- source_type: windows
-  source_id: 9PFGJ25JL6X3
-  brief_slug: scratch
-  identity_source: https://www.microsoft.com/bg-bg/p/scratch-3/9pfgj25jl6x3
-  scope_note: The official Windows build matrix documents Store AppX and Scratch.exe, but the exact Store
-    package folder for this chart ID was not verified.
-  corroboration_source: https://scratchfoundation.org/tools
-  corroboration_party: first-party
-  status: in-progress
 - source_type: macos
   source_id: '1446785996'
   brief_slug: scratch
@@ -176,24 +157,6 @@ links:
   scope_note: The official build config declares a Mac App Store target, but a process/path tied to App
     Store item 1446785996 was not verified.
   corroboration_source: https://scratchfoundation.org/tools
-  corroboration_party: first-party
-  status: in-progress
-- source_type: windows
-  source_id: 9PNSJCLXDZ0V
-  brief_slug: gimp
-  identity_source: https://www.microsoft.com/de-at/p/gimp/9pnsjclxdz0v
-  scope_note: The exact GIMP Microsoft Store package image path was not verified; official manual process
-    naming is product-level only.
-  corroboration_source: https://docs.gimp.org/3.0/en/gimp-fire-up.html
-  corroboration_party: first-party
-  status: in-progress
-- source_type: windows
-  source_id: 9WZDNCRFJBBG
-  brief_slug: windows-camera
-  identity_source: https://www.microsoft.com/en-us/p/windows-camera/9wzdncrfjbbg
-  scope_note: The 2026 Microsoft Q&A report names exact Store item 9WZDNCRFJBBG, Microsoft.WindowsCamera_
-    package, and WindowsCamera.exe crash process; full image path needs current verification.
-  corroboration_source: https://apps.microsoft.com/detail/9wzdncrfjbbg
   corroboration_party: first-party
   status: in-progress
 - source_type: windows
@@ -229,15 +192,6 @@ links:
   corroboration_source: https://newsroom.pinterest.com/company/
   corroboration_party: first-party
   scope_note: Pinterest web service is official, but the Store PWA package has no current package-specific executable/path/signature
-  status: in-progress
-- source_type: windows
-  source_id: 9NDJWKSTBT25
-  brief_slug: tradingview
-  identity_source: https://www.microsoft.com/en-us/p/tradingview/9ndjwkstbt25
-  corroboration_source: https://www.tradingview.com/desktop/
-  corroboration_party: first-party
-  scope_note: TradingView desktop product and Store listing align by title and publisher, but observed TradingView.Desktop_
-    MSIX may come from direct download; exact Store ID-to-family mapping is unverified.
   status: in-progress
 - source_type: macos
   source_id: '1182481622'
@@ -275,15 +229,6 @@ links:
   corroboration_party: first-party
   scope_note: Publisher links exact Store item; WindowsApps family and guarded Authenticator.exe observed independently but
     exact Store ID-to-family manifest mapping is not verified. Direct installer is separate.
-  status: in-progress
-- source_type: windows
-  source_id: 9NZWS5X28P0J
-  brief_slug: onepassword
-  identity_source: https://www.microsoft.com/en-us/p/1password/9nzws5x28p0j
-  corroboration_source: https://www.1password.community/1password-at-home-31/beta-release-new-msix-installer-for-1password-for-windows-21808/index2.html
-  corroboration_party: first-party
-  scope_note: Product brief has Windows/Mac/Linux endpoint indicators, but the Windows Store exact ID-to-package-family mapping
-    has not been proven; leave chart in progress.
   status: in-progress
 - source_type: linux
   source_id: org.azahar_emu.Azahar

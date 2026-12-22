@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Cisco Meraki Systems Manager 
   corroborate with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-08'
+date: '2026-12-22'
 references:
 - https://documentation.meraki.com/Platform_Management/SM_-_Endpoint_Management/Troubleshooting_and_Support/Troubleshooting/Troubleshooting_SM_Clients_that_Fail_to_Check-in_to_Dashboard
 falsepositives:

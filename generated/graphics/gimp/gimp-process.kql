@@ -3,5 +3,5 @@
 // Purpose: presence hunting, not a maliciousness verdict
 DeviceProcessEvents
 | where Timestamp > ago(30d)
-| where FileName in~ ("gimp-3.0.exe")
+| where FileName in~ ("gimp-3.0.exe", "gimp-3.exe")
 | project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

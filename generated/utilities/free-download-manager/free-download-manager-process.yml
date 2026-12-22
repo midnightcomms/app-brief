@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Free Download Manager for a
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://vulndetect.org/topic/863/solved-free-download-manager-no-longer-detected-new-vendor/
 - https://www.advanceduninstaller.com/Free-Download-Manager-All-users--ecbe2524c122bc073a7552440273009e-application.htm

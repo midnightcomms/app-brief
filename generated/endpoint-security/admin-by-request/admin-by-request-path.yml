@@ -3,7 +3,7 @@ id: 281601e7-fc6f-5815-989a-a50eacdc11e3
 description: Finds Admin By Request process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.adminbyrequest.com/support/tech-notes/abr-files-installed.htm
 falsepositives:

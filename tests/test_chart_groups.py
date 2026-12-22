@@ -34,21 +34,38 @@ class ChartGroupTests(unittest.TestCase):
             with patch.object(chart_groups, "GROUPS", source):
                 return chart_groups.load_groups(self.records, linked or {})
 
+    def selected_keys(self, records=None):
+        return {(record["source_type"], str(record[chart_groups.IDENTITY_KEYS[record["source_type"]]]))
+                for record in (records if records is not None else self.records)}
+
+    def active_source_groups(self, records=None):
+        selected = self.selected_keys(records)
+        return [group for group in self.payload["groups"]
+                if all((member["source_type"], str(member["source_id"])) in selected
+                       for member in group["members"])]
+
     def test_exact_groups_preserve_original_chart_records(self):
         groups, by_member = chart_groups.load_groups(self.records, {})
         self.assertEqual([group["slug"] for group in groups],
-                         ["todoist", "keeper-password-manager", "planner-5d", "myfaba-desktop",
-                          "thunderbird-esr", "vpn-super-unlimited"])
-        self.assertEqual(len(by_member), 12)
-        self.assertEqual({record["supported_os"][0] for record in groups[0]["members"]},
-                         {"Windows", "macOS"})
+                         [group["slug"] for group in self.active_source_groups()])
+        self.assertEqual(len(by_member),
+                         sum(len(group["members"]) for group in self.active_source_groups()))
+        self.assertEqual(set(by_member),
+                         {(member["source_type"], str(member["source_id"]))
+                          for group in self.active_source_groups() for member in group["members"]})
+        self.assertTrue(groups)
         self.assertNotIn(("windows", "9PFGJ25JL6X3"), by_member)
         self.assertNotIn(("macos", "1446785996"), by_member)
-        self.assertIs(by_member[("windows", "9PM5VM1S3VMQ")],
-                      by_member[("linux", "org.mozilla.thunderbird_esr")])
-        self.assertIs(by_member[("windows", "9P7D7LLZGVC0")], by_member[("macos", "6444276264")])
         self.assertNotIn(("windows", "9NBLGGH4RSD8"), by_member)
         self.assertNotIn(("linux", "cc.arduino.IDE2"), by_member)
+        for group in groups:
+            keys = [(record["source_type"],
+                     str(record[chart_groups.IDENTITY_KEYS[record["source_type"]]]))
+                    for record in group["members"]]
+            self.assertEqual(len(keys), 2)
+            self.assertIs(by_member[keys[0]], by_member[keys[1]])
+            self.assertEqual({record["supported_os"][0] for record in group["members"]},
+                             {chart_groups.OS_NAMES[key[0]] for key in keys})
         for key, group in by_member.items():
             self.assertIn(group, groups)
             self.assertTrue(any(record is original for record in group["members"]
@@ -66,23 +83,35 @@ class ChartGroupTests(unittest.TestCase):
                               .update(source_id="9MWF2DWS5Z9X"))
 
     def test_locale_change_keeps_same_store_group(self):
+        active = self.active_source_groups()
+        group = next(group for group in active
+                     if any(member["source_type"] == "macos" for member in group["members"]))
+        mac_id = next(str(member["source_id"]) for member in group["members"]
+                      if member["source_type"] == "macos")
         records = copy.deepcopy(self.records)
-        mac = next(record for record in records if record.get("app_store_id") == "585829637")
-        mac["store_url"] = "https://apps.apple.com/de/app/todoist-aufgaben/id585829637"
+        mac = next(record for record in records if record.get("app_store_id") == mac_id)
+        mac["store_url"] = f"https://apps.apple.com/de/app/locale-renamed/id{mac_id}"
         groups, by_member = chart_groups.load_groups(records, {})
-        self.assertEqual(len(groups), 6)
-        self.assertEqual(by_member[("macos", "585829637")]["slug"], "todoist")
+        self.assertEqual([item["slug"] for item in groups], [item["slug"] for item in active])
+        self.assertEqual(by_member[("macos", mac_id)]["slug"], group["slug"])
 
     def test_dropped_storefront_leaves_group_dormant(self):
+        active = self.active_source_groups()
+        group = next(group for group in active
+                     if any(member["source_type"] == "macos" for member in group["members"]))
+        mac_id = next(str(member["source_id"]) for member in group["members"]
+                      if member["source_type"] == "macos")
         records = [record for record in self.records
-                   if record.get("app_store_id") != "414781829"]
+                   if record.get("app_store_id") != mac_id]
         groups, by_member = chart_groups.load_groups(records, {})
-        self.assertEqual(len(groups), 5)
-        self.assertNotIn(("windows", "9N040SRQ0S8C"), by_member)
-        self.assertNotIn(("macos", "414781829"), by_member)
+        self.assertEqual(len(groups), len(active) - 1)
+        self.assertNotIn(group["slug"], {item["slug"] for item in groups})
+        for member in group["members"]:
+            self.assertNotIn((member["source_type"], str(member["source_id"])), by_member)
         payload = copy.deepcopy(self.payload)
-        payload["groups"][1]["members"][1]["identity_source"] = \
-            "https://apps.apple.com/us/app/impostor/id414781828"
+        dormant = next(item for item in payload["groups"] if item["slug"] == group["slug"])
+        mac_member = next(member for member in dormant["members"] if member["source_type"] == "macos")
+        mac_member["identity_source"] = f"https://apps.apple.com/us/app/impostor/id{int(mac_id) + 1}"
         with tempfile.TemporaryDirectory() as folder:
             source = Path(folder) / "groups.yml"
             source.write_text(yaml.safe_dump(payload), encoding="utf-8")
@@ -103,8 +132,12 @@ class ChartGroupTests(unittest.TestCase):
             self.load_mutated(duplicate_os)
 
     def test_completed_chart_is_rejected(self):
+        group = next(group for group in self.active_source_groups()
+                     if any(member["source_type"] == "macos" for member in group["members"]))
+        mac_id = next(str(member["source_id"]) for member in group["members"]
+                      if member["source_type"] == "macos")
         with self.assertRaisesRegex(ValueError, "completed chart"):
-            chart_groups.load_groups(self.records, {("macos", "585829637"): {"brief_slug": "todoist"}})
+            chart_groups.load_groups(self.records, {("macos", mac_id): {"brief_slug": group["slug"]}})
 
     def test_evidence_and_scope_are_required(self):
         with self.assertRaisesRegex(ValueError, "identity evidence"):

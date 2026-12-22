@@ -4,9 +4,10 @@ description: Finds network connections by Windows processes associated with Wind
   Camera; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-22'
 references:
 - https://learn.microsoft.com/en-us/answers/questions/5942765/windows-camera-app-crashes-immediately-with-mfcore
+- https://www.freefixer.com/library/file/WindowsCamera.exe-197314/
 falsepositives:
 - Authorized installation or use; verify against the organization's approved software
   inventory.
@@ -15,7 +16,10 @@ logsource:
   category: network_connection
   product: windows
 detection:
-  selection:
+  selection_name:
     Image|endswith:
     - \WindowsCamera.exe
-  condition: selection
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\Microsoft\.WindowsCamera_[^\\]*__8wekyb3d8bbwe\\
+  condition: selection_name and selection_path

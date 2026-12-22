@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Check Point Harmony Endpoint;
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://community.checkpoint.com/t5/Endpoint/Troubleshooting-Harmony-Endpoint-for-Linux/td-p/200175
 falsepositives:

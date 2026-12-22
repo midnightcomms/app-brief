@@ -5,8 +5,8 @@ vendor: Snapview GmbH
 website: https://www.mikogo.com/
 summary: Desktop sharing and attended remote-support client with Windows host and service components, a macOS package, and a discontinued Linux client.
 category: rmm
-updated: '2026-12-10'
-updated_utc: '2026-12-10T13:12:21Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:23:02Z'
 supported_os:
 - name: Windows
   scope: Native desktop-sharing host, participant viewer, and version-specific helper service; 5.6 installed-file evidence is included.
@@ -168,7 +168,7 @@ Mikogo can show sensitive screens and allow remote input or file transfer, so an
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-10 through 2026-12-10 UTC and associated with the mapped CPE family; checked 2026-12-10T13:12:21Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-22 through 2026-12-22 UTC and associated with the mapped CPE family; checked 2026-12-22T22:10:05Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

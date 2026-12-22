@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Fortinet FortiEDR Collector; 
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://community.fortinet.com/fortiedr-20/technical-tip-how-to-gather-fortiedr-collector-logs-locally-100524
 falsepositives:

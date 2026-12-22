@@ -15,6 +15,6 @@ cves:
   evidence_url: https://nvd.nist.gov/vuln/detail/cve-2026-0828
   scope_note: NVD published in June 2026, while CERT/CC disclosed it in January 2026; affects Windows x64 client
     versions 10.5.75.0 and 11.11.4.0 only.
-checked_utc: '2026-12-10T16:05:28Z'
-window_start_utc: '2026-06-10'
+checked_utc: '2026-12-22T22:30:57Z'
+window_start_utc: '2026-06-22'
 cve_basis: product-mention

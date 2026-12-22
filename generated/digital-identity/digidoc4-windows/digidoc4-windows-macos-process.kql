@@ -1,7 +1,7 @@
-// Application: DigiDoc4 for Windows
+// Application: DigiDoc4
 // Category: digital-identity
 // Purpose: presence hunting, not a maliciousness verdict
 DeviceProcessEvents
 | where Timestamp > ago(30d)
-| where FileName in~ ("qdigidoc4")
+| where (FileName =~ "qdigidoc4" and FolderPath =~ "/Applications/qdigidoc4.app/Contents/MacOS/qdigidoc4")
 | project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

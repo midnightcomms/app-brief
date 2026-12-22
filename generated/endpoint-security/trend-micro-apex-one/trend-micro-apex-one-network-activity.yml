@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Tren
   Micro Apex One Security Agent; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://docs.trendmicro.com/en-US/documentation/article/trend-micro-apex-one-service-pack-1-online-help-trend-client-program_017
 - https://docs.trendmicro.com/en-us/documentation/article/apex-one-service-pack-1-2025-install-guide-installation-and-upg

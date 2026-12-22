@@ -3,7 +3,7 @@ id: ee9519c2-30f8-5bb2-bde2-80aad552e9ef
 description: Finds DBeaver Community process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://github.com/dbeaver/dbeaver/issues/42212
 - https://github.com/dbeaver/dbeaver/wiki/Command-Line

@@ -4,7 +4,7 @@ description: Finds DNS lookups for documented TikTok destinations; corroborate w
   browser history and account records.
 status: experimental
 author: AppBrief
-date: '2026-12-07'
+date: '2026-12-22'
 references:
 - https://newsroom.tiktok.com/tiktok-tutorial-series-expanding-tiktoks-web-experience?lang=en-GB
 falsepositives:

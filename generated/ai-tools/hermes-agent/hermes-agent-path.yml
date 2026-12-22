@@ -3,7 +3,7 @@ id: 5bf16fc4-d46d-5559-8fc0-46310ecece92
 description: Finds Hermes Agent process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-22'
 references:
 - https://github.com/NousResearch/hermes-agent/issues/166430
 falsepositives:

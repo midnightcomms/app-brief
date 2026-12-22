@@ -14,6 +14,6 @@ cves:
   score_version: '3.1'
   severity: Low
   evidence_url: https://docs.velociraptor.app/announcements/advisories/cve-2026-77797/
-checked_utc: '2026-12-10T15:37:11Z'
-window_start_utc: '2026-06-10'
+checked_utc: '2026-12-22T22:31:50Z'
+window_start_utc: '2026-06-22'
 cve_basis: product-mention

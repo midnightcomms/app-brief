@@ -101,8 +101,8 @@ recent_research:
   url: https://delinea.com/security-advisories
   published_utc: '2026-10-29'
   scope_note: Publisher advisory names the Windows agent version ranges and fixes; do not transfer to Mac.
-updated: '2026-12-10'
-updated_utc: '2026-12-10T15:55:48Z'
+updated: '2026-12-22'
+updated_utc: '2026-12-22T22:20:49Z'
 ---
 
 # Delinea Privilege Manager
@@ -143,7 +143,7 @@ The [version 13 release notes](https://docs.delinea.com/online-help/privilege-ma
 
 ## CVEs published in the past six months
 
-**Publisher advisory CVEs: at least 1.** The publisher's linked advisories assign these CVE IDs in the 2026-06-10 through 2026-12-10 UTC publication window; checked 2026-12-10T15:55:48Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
+**Publisher advisory CVEs: at least 1.** The publisher's linked advisories assign these CVE IDs in the 2026-06-22 through 2026-12-22 UTC publication window; checked 2026-12-22T22:20:31Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

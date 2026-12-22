@@ -4,5 +4,5 @@
 // Purpose: presence hunting, not a maliciousness verdict.
 #event_simpleName=ProcessRollup2
 | event_platform=Win
-| ImageFileName=/\\(?:WindowsCamera\.exe)$/i
+| (ImageFileName=/\\(?:WindowsCamera\.exe)$/i and ImageFileName=/^(?:C:\\Program Files\\WindowsApps\\Microsoft\.WindowsCamera_[^\\]*__8wekyb3d8bbwe\\)/i)
 | table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

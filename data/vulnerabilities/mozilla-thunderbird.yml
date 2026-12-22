@@ -13,6 +13,20 @@ cves:
   score: 6.5
   score_version: '3.1'
   severity: MEDIUM
+- id: CVE-2026-147131
+  published_utc: '2026-12-08'
+  summary: 'Mitigation bypass in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 162 and Thunderbird
+    162.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-147130
+  published_utc: '2026-12-08'
+  summary: Mitigation bypass in the CSS Parsing and Computation component. This vulnerability was fixed in Firefox 162 and
+    Thunderbird 162.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
 - id: CVE-2026-147127
   published_utc: '2026-12-08'
   summary: 'Race condition in the Networking: Cache component. This vulnerability was fixed in Firefox 162 and Thunderbird
@@ -27,6 +41,62 @@ cves:
   score: 4.2
   score_version: '3.1'
   severity: MEDIUM
+- id: CVE-2026-147125
+  published_utc: '2026-12-08'
+  summary: Incorrect boundary conditions in the Web Audio component. This vulnerability was fixed in Firefox 162 and Thunderbird
+    162.
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-147124
+  published_utc: '2026-12-08'
+  summary: 'Mitigation bypass in the DOM: Web Authentication component. This vulnerability was fixed in Firefox 162 and Thunderbird
+    162.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-147123
+  published_utc: '2026-12-08'
+  summary: 'Mitigation bypass in the DOM: Networking component. This vulnerability was fixed in Firefox 162 and Thunderbird
+    162.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-147121
+  published_utc: '2026-12-08'
+  summary: 'Mitigation bypass in the DOM: Web Authentication component. This vulnerability was fixed in Firefox 162 and Thunderbird
+    162.'
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+- id: CVE-2026-147119
+  published_utc: '2026-12-08'
+  summary: Invalid pointer in the JavaScript Engine component. This vulnerability was fixed in Firefox 162 and Thunderbird
+    162.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-147115
+  published_utc: '2026-12-08'
+  summary: 'Incorrect boundary conditions, invalid pointer in the WebRTC: Networking component. This vulnerability was fixed
+    in Firefox 162 and Thunderbird 162.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-147111
+  published_utc: '2026-12-08'
+  summary: 'Site isolation issue in the DOM: Navigation component. This vulnerability was fixed in Firefox 162 and Thunderbird
+    162.'
+  score: 8.1
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-147110
+  published_utc: '2026-12-08'
+  summary: 'Incorrect boundary conditions in the JavaScript Engine: JIT component. This vulnerability was fixed in Firefox
+    162 and Thunderbird 162.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
 - id: CVE-2026-147106
   published_utc: '2026-12-08'
   summary: Information disclosure in the Crash Reporting component. This vulnerability was fixed in Firefox 162 and Thunderbird
@@ -48,6 +118,13 @@ cves:
   score: 6.5
   score_version: '3.1'
   severity: MEDIUM
+- id: CVE-2026-147098
+  published_utc: '2026-12-08'
+  summary: 'Sandbox escape due to incorrect boundary conditions in the Graphics: WebGPU component. This vulnerability was
+    fixed in Firefox 162 and Thunderbird 162.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
 - id: CVE-2026-147095
   published_utc: '2026-12-08'
   summary: 'Privilege escalation due to use-after-free in the Machine Learning: On Device component. This vulnerability was
@@ -55,6 +132,12 @@ cves:
   score: 8.8
   score_version: '3.1'
   severity: HIGH
+- id: CVE-2026-147089
+  published_utc: '2026-12-08'
+  summary: 'Sandbox escape in the DOM: Workers component. This vulnerability was fixed in Firefox 162 and Thunderbird 162.'
+  score: 9.6
+  score_version: '3.1'
+  severity: CRITICAL
 - id: CVE-2026-103500
   published_utc: '2026-09-30'
   summary: An attacker could cause a heap buffer overflow by getting a user to open an email that is greater than or equal
@@ -1188,8 +1271,7 @@ cves:
   published_utc: '2026-09-01'
   summary: Internally found bugs present in Thunderbird 154, Thunderbird ESR 153.1 and Thunderbird ESR 140.14. Some of these
     bugs showed evidence of memory corruption or another security-relevant defect and we presume that with enough effort some
-    of these could have been exploited. This vulnerability was fixed in Firefox 155, Firefox ESR 115.40, Firefox ESR 140.15,
-    Firefox ESR 153.2, Thunderbird 155, Thunderbird 140.15, and Thunderbird 153.2.
+    of these could have been exploited. This vulnerability was fixed in Firefox 155, Firefox ESR 115.40, Firefox ESR 140.15,…
   score: 7.5
   score_version: '3.1'
   severity: HIGH
@@ -1205,8 +1287,7 @@ cves:
   published_utc: '2026-09-01'
   summary: Internally found bugs present in Thunderbird 154, Thunderbird ESR 153.1 and Thunderbird ESR 140.14. Some of these
     bugs showed evidence of memory corruption or another security-relevant defect and we presume that with enough effort some
-    of these could have been exploited. This vulnerability was fixed in Firefox 155, Firefox ESR 140.15, Firefox ESR 153.2,
-    Thunderbird 155, Thunderbird 140.15, and Thunderbird 153.2.
+    of these could have been exploited. This vulnerability was fixed in Firefox 155, Firefox ESR 140.15, Firefox ESR 153.2,…
   score: 9.8
   score_version: '3.1'
   severity: CRITICAL
@@ -1383,7 +1464,7 @@ cves:
   summary: Internally found bugs present in Firefox ESR 115.38, Firefox ESR 140.13, Firefox ESR 153.0 and Firefox 153. Some
     of these bugs showed evidence of memory corruption or another security-relevant defect and we presume that with enough
     effort some of these could have been exploited. This vulnerability was fixed in Firefox 154, Firefox ESR 115.39, Firefox
-    ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1.
+    ESR…
   score: 9.8
   score_version: '3.1'
   severity: CRITICAL
@@ -1407,8 +1488,7 @@ cves:
   published_utc: '2026-08-18'
   summary: Internally found bugs present in Firefox ESR 140.13, Firefox ESR 153.0 and Firefox 153. Some of these bugs showed
     evidence of memory corruption or another security-relevant defect and we presume that with enough effort some of these
-    could have been exploited. This vulnerability was fixed in Firefox 154, Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird
-    154, Thunderbird 140.14, and Thunderbird 153.1.
+    could have been exploited. This vulnerability was fixed in Firefox 154, Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird…
   score: 9.8
   score_version: '3.1'
   severity: CRITICAL
@@ -2162,300 +2242,5 @@ cves:
   score: 5.3
   score_version: '3.1'
   severity: MEDIUM
-- id: CVE-2026-12330
-  published_utc: '2026-06-16'
-  summary: Incorrect boundary conditions in the Internationalization component. This vulnerability was fixed in Firefox ESR
-    140.12, Firefox ESR 115.37, and Thunderbird 140.12.
-  score: 5.4
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12329
-  published_utc: '2026-06-16'
-  summary: Memory safety bug fixed in Thunderbird ESR 140.12. This vulnerability was fixed in Firefox ESR 140.12 and Thunderbird
-    140.12.
-  score: 5.3
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12328
-  published_utc: '2026-06-16'
-  summary: Memory safety bugs present in Firefox ESR 115.36, Firefox ESR 140.11, Thunderbird ESR 140.11, Firefox 151 and Thunderbird
-    151. Some of these bugs showed evidence of memory corruption and we presume that with enough effort some of these could
-    have been exploited to run arbitrary code. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Firefox ESR
-    115.37, Thunderbird 152, and Thunderbird 140.12.
-  score: 8.1
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-12327
-  published_utc: '2026-06-16'
-  summary: Memory safety bugs present in Firefox ESR 140.11, Thunderbird ESR 140.11, Firefox 151 and Thunderbird 151. Some
-    of these bugs showed evidence of memory corruption and we presume that with enough effort some of these could have been
-    exploited to run arbitrary code. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird 152, and
-    Thunderbird 140.12.
-  score: 8.1
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-12326
-  published_utc: '2026-06-16'
-  summary: Memory safety bugs present in Firefox 151 and Thunderbird 151. Some of these bugs showed evidence of memory corruption
-    and we presume that with enough effort some of these could have been exploited to run arbitrary code. This vulnerability
-    was fixed in Firefox 152 and Thunderbird 152.
-  score: 8.1
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-12325
-  published_utc: '2026-06-16'
-  summary: 'Denial-of-service in the Graphics: ImageLib component. This vulnerability was fixed in Firefox 152, Firefox ESR
-    140.12, Firefox ESR 115.37, Thunderbird 152, and Thunderbird 140.12.'
-  score: 6.5
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12324
-  published_utc: '2026-06-16'
-  summary: 'Incorrect boundary conditions in the Graphics: CanvasWebGL component. This vulnerability was fixed in Firefox
-    152, Firefox ESR 140.12, Thunderbird 152, and Thunderbird 140.12.'
-  score: 7.3
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-12323
-  published_utc: '2026-06-16'
-  summary: 'Spoofing issue in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 152 and Thunderbird
-    152.'
-  score: 5.4
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12322
-  published_utc: '2026-06-16'
-  summary: 'Clickjacking issue in the Widget: Gtk component. This vulnerability was fixed in Firefox 152 and Thunderbird 152.'
-  score: 5.4
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12321
-  published_utc: '2026-06-16'
-  summary: 'JIT miscompilation in the JavaScript: WebAssembly component. This vulnerability was fixed in Firefox 152 and Thunderbird
-    152.'
-  score: 5.4
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12320
-  published_utc: '2026-06-16'
-  summary: Information disclosure in the Password Manager component. This vulnerability was fixed in Firefox 152 and Thunderbird
-    152.
-  score: 4.3
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12319
-  published_utc: '2026-06-16'
-  summary: 'Denial-of-service in the Audio/Video: Playback component. This vulnerability was fixed in Firefox 152 and Thunderbird
-    152.'
-  score: 6.5
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12318
-  published_utc: '2026-06-16'
-  summary: Incorrect boundary conditions in the Libraries component in NSS. This vulnerability was fixed in Firefox 152 and
-    Thunderbird 152.
-  score: 7.3
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-12317
-  published_utc: '2026-06-16'
-  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152 and Thunderbird 152.
-  score: 7.5
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-12316
-  published_utc: '2026-06-16'
-  summary: 'Mitigation bypass in the DOM: Security component. This vulnerability was fixed in Firefox 152 and Thunderbird
-    152.'
-  score: 9.1
-  score_version: '3.1'
-  severity: CRITICAL
-- id: CVE-2026-12315
-  published_utc: '2026-06-16'
-  summary: 'Mitigation bypass in the DOM: Security component. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12,
-    Thunderbird 152, and Thunderbird 140.12.'
-  score: 9.1
-  score_version: '3.1'
-  severity: CRITICAL
-- id: CVE-2026-12314
-  published_utc: '2026-06-16'
-  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird
-    152, and Thunderbird 140.12.
-  score: 7.5
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-12313
-  published_utc: '2026-06-16'
-  summary: 'Information disclosure, sandbox escape in the Security: Process Sandboxing component. This vulnerability was fixed
-    in Firefox 152, Firefox ESR 140.12, Thunderbird 152, and Thunderbird 140.12.'
-  score: 4.7
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12312
-  published_utc: '2026-06-16'
-  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird
-    152, and Thunderbird 140.12.
-  score: 7.5
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-12311
-  published_utc: '2026-06-16'
-  summary: 'Information disclosure, sandbox escape in the Security: Process Sandboxing component. This vulnerability was fixed
-    in Firefox 152, Firefox ESR 140.12, Thunderbird 152, and Thunderbird 140.12.'
-  score: 4.7
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12310
-  published_utc: '2026-06-16'
-  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird
-    152, and Thunderbird 140.12.
-  score: 7.5
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-12309
-  published_utc: '2026-06-16'
-  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird
-    152, and Thunderbird 140.12.
-  score: 6.5
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12308
-  published_utc: '2026-06-16'
-  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird
-    152, and Thunderbird 140.12.
-  score: 5.3
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12307
-  published_utc: '2026-06-16'
-  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird
-    152, and Thunderbird 140.12.
-  score: 5.3
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12306
-  published_utc: '2026-06-16'
-  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird
-    152, and Thunderbird 140.12.
-  score: 5.3
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12305
-  published_utc: '2026-06-16'
-  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird
-    152, and Thunderbird 140.12.
-  score: 7.5
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-12304
-  published_utc: '2026-06-16'
-  summary: 'Same-origin policy bypass in the Networking: Cookies component. This vulnerability was fixed in Firefox 152, Firefox
-    ESR 140.12, Thunderbird 152, and Thunderbird 140.12.'
-  score: 9.1
-  score_version: '3.1'
-  severity: CRITICAL
-- id: CVE-2026-12303
-  published_utc: '2026-06-16'
-  summary: 'Information disclosure due to incorrect boundary conditions in the Graphics: WebGPU component. This vulnerability
-    was fixed in Firefox 152 and Thunderbird 152.'
-  score: 4.3
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12302
-  published_utc: '2026-06-16'
-  summary: 'Mitigation bypass in the DOM: Security component. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12,
-    Firefox ESR 115.37, Thunderbird 152, and Thunderbird 140.12.'
-  score: 6.5
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12301
-  published_utc: '2026-06-16'
-  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152 and Thunderbird 152.
-  score: 5.3
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12300
-  published_utc: '2026-06-16'
-  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152 and Thunderbird 152.
-  score: 5.3
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12299
-  published_utc: '2026-06-16'
-  summary: 'JIT miscompilation in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 152, Firefox ESR
-    140.12, Firefox ESR 115.37, Thunderbird 152, and Thunderbird 140.12.'
-  score: 5.4
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12298
-  published_utc: '2026-06-16'
-  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Thunderbird
-    152, and Thunderbird 140.12.
-  score: 5.4
-  score_version: '3.1'
-  severity: MEDIUM
-- id: CVE-2026-12297
-  published_utc: '2026-06-16'
-  summary: Sandbox escape due to incorrect boundary conditions in the Networking component. This vulnerability was fixed in
-    Firefox 152, Firefox ESR 140.12, Firefox ESR 115.37, Thunderbird 152, and Thunderbird 140.12.
-  score: 9.6
-  score_version: '3.1'
-  severity: CRITICAL
-- id: CVE-2026-12296
-  published_utc: '2026-06-16'
-  summary: 'Sandbox escape in the Security: Process Sandboxing component. This vulnerability was fixed in Firefox 152, Firefox
-    ESR 140.12, Thunderbird 152, and Thunderbird 140.12.'
-  score: 9.6
-  score_version: '3.1'
-  severity: CRITICAL
-- id: CVE-2026-12295
-  published_utc: '2026-06-16'
-  summary: 'Sandbox escape in the DOM: Navigation component. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12,
-    Firefox ESR 115.37, Thunderbird 152, and Thunderbird 140.12.'
-  score: 9.6
-  score_version: '3.1'
-  severity: CRITICAL
-- id: CVE-2026-12294
-  published_utc: '2026-06-16'
-  summary: 'Sandbox escape in the DOM: Workers component. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12,
-    Firefox ESR 115.37, Thunderbird 152, and Thunderbird 140.12.'
-  score: 9.6
-  score_version: '3.1'
-  severity: CRITICAL
-- id: CVE-2026-12293
-  published_utc: '2026-06-16'
-  summary: 'Use-after-free in the Graphics: WebGPU component. This vulnerability was fixed in Firefox 152 and Thunderbird
-    152.'
-  score: 9.8
-  score_version: '3.1'
-  severity: CRITICAL
-- id: CVE-2026-12292
-  published_utc: '2026-06-16'
-  summary: Incorrect boundary conditions in the Web Audio component. This vulnerability was fixed in Firefox 152, Firefox
-    ESR 140.12, Thunderbird 152, and Thunderbird 140.12.
-  score: 8.1
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-12291
-  published_utc: '2026-06-16'
-  summary: 'Use-after-free in the Networking: HTTP component. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12,
-    Firefox ESR 115.37, Thunderbird 152, and Thunderbird 140.12.'
-  score: 8.8
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-12290
-  published_utc: '2026-06-16'
-  summary: Memory safety bug fixed in Thunderbird 152. This vulnerability was fixed in Firefox 152, Firefox ESR 140.12, Firefox
-    ESR 115.37, Thunderbird 152, and Thunderbird 140.12.
-  score: 8.1
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-12289
-  published_utc: '2026-06-16'
-  summary: 'Privilege escalation in the Graphics: WebRender component. This vulnerability was fixed in Firefox 152, Firefox
-    ESR 140.12, Firefox ESR 115.37, Thunderbird 152, and Thunderbird 140.12.'
-  score: 8.8
-  score_version: '3.1'
-  severity: HIGH
-checked_utc: '2026-12-10T13:05:20Z'
-window_start_utc: '2026-06-10'
+checked_utc: '2026-12-22T22:10:05Z'
+window_start_utc: '2026-06-22'
