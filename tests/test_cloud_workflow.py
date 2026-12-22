@@ -32,7 +32,8 @@ class CloudWorkflowTests(unittest.TestCase):
         self.assertEqual(jobs["publish"]["permissions"], {"contents": "write"})
         for name in ("refresh", "publish"):
             self.assertEqual(jobs[name]["env"]["APPBRIEF_SCHEMA_PATH"],
-                             "${{ runner.temp }}/appbrief-defender-schema.json")
+                             "/tmp/appbrief-defender-schema.json")
+        self.assertNotIn("${{ runner.", self.source)
         self.assertEqual(jobs["deploy"]["permissions"],
                          {"contents": "read", "pages": "write", "id-token": "write"})
         self.assertEqual(jobs["deploy"]["needs"], ["refresh", "publish"])
