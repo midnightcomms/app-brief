@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: '17 9 * * *' # 09:17 UTC; away from the top-of-hour Actions queue
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/daily-rankings.yml]
 
 permissions:
   contents: read

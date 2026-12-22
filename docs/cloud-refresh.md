@@ -7,6 +7,8 @@ title: Daily cloud ranking refresh
 
 [GitHub Actions](../.github/workflows/daily-rankings.yml) refreshes the ranking snapshots every day at **09:17 UTC**. It runs on GitHub-hosted runners; a local computer does not need to stay on. The workflow can also be started with **Run workflow** in the repository's Actions tab.
 
+Changing the workflow file on `main` runs one immediate verification cycle. Other repository pushes do not start a ranking refresh.
+
 The read-only collection job fetches the existing official Windows PC, Mac, Flathub, workplace-adoption, and website-chart sources. Its fixed-host HTTPS fetchers make GET requests, reject cross-host redirects, and treat source text as data. The source validators require exact desktop package classifications and consistent product identities. Before publication, the workflow checks Microsoft's live Defender XDR schema, the catalog and source Markdown, every generated KQL field and LogScale query, all KQL with Microsoft's Kusto parser, and Sigma with pySigma. It builds the static site from the verified workspace.
 
 Only `data/rankings/*.json`, `ranked-apps/**/*.md`, and `ranked-asia/**/*.md` may change in an automatic run. A second job restores the verified artifact into a fresh checkout, repeats the source-scope and catalog checks, commits only those ranking files to `main`, and deploys the already validated site. It refuses deployment if `main` moves between the commit and deployment. If a chart identity, source format, gate, push, or deployment check fails, the workflow stops without deploying the candidate site. The previous live site remains available; inspect the failed Actions run before retrying.

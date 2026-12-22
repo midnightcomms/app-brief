@@ -23,6 +23,8 @@ class CloudWorkflowTests(unittest.TestCase):
         triggers = self.workflow["on"]
         self.assertEqual(triggers["schedule"], [{"cron": "17 9 * * *"}])
         self.assertIn("workflow_dispatch", triggers)
+        self.assertEqual(triggers["push"], {"branches": ["main"],
+                                            "paths": [".github/workflows/daily-rankings.yml"]})
 
     def test_permissions_are_separated_by_job(self) -> None:
         jobs = self.workflow["jobs"]
