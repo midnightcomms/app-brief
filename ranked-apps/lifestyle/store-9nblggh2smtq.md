@@ -8,7 +8,7 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NBLGGH2SMTQ?market=US&languages=en-US
-updated_utc: '2026-12-22T19:28:10Z'
+updated_utc: '2026-12-23T16:35:06Z'
 status: completed
 research_brief: sweet-home-3d
 store_id: 9NBLGGH2SMTQ
@@ -23,16 +23,16 @@ store_id: 9NBLGGH2SMTQ
 - **Store product ID:** `9NBLGGH2SMTQ`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9NBLGGH2SMTQ?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/sweet-home-3d-interior-design-home-planner/9nblggh2smtq)
-- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
+- **Chart snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 278 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=250)
-United Kingdom | 212 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=200)
-Germany | 141 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=100)
-France | 71 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=50)
+United States | 236 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=200)
+United Kingdom | 180 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=150)
+Germany | 110 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=100)
+France | 55 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=50)
 
 ## Status
 

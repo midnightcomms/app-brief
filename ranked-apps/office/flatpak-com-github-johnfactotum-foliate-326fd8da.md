@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/com.github.johnfactotum.Foliate
-updated_utc: '2026-12-22T19:28:10Z'
+updated_utc: '2026-12-23T16:35:06Z'
 status: completed
 research_brief: foliate
 app_id: com.github.johnfactotum.Foliate
@@ -23,7 +23,7 @@ app_id: com.github.johnfactotum.Foliate
 - **Store product ID:** `com.github.johnfactotum.Foliate`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/com.github.johnfactotum.Foliate) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/com.github.johnfactotum.Foliate)
-- **Collection snapshot:** 2026-12-22T19:28:10Z UTC
+- **Collection snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Popularity signal
 

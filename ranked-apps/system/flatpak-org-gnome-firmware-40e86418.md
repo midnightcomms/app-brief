@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/org.gnome.Firmware
-updated_utc: '2026-12-22T19:28:10Z'
+updated_utc: '2026-12-23T16:35:06Z'
 status: completed
 research_brief: gnome-firmware
 app_id: org.gnome.Firmware
@@ -23,11 +23,11 @@ app_id: org.gnome.Firmware
 - **Store product ID:** `org.gnome.Firmware`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/org.gnome.Firmware) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/org.gnome.Firmware)
-- **Collection snapshot:** 2026-12-22T19:28:10Z UTC
+- **Collection snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Popularity signal
 
-Position 114 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 112 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

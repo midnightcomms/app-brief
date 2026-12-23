@@ -7,8 +7,8 @@ source_type: windows
 supported_os:
 - Windows
 platform_evidence: Windows.Desktop
-platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NL7DL48RHZN?market=US&languages=en-US
-updated_utc: '2026-12-22T19:28:10Z'
+platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NL7DL48RHZN?market=MT&languages=en-US
+updated_utc: '2026-12-23T16:35:06Z'
 status: in-progress
 store_id: 9NL7DL48RHZN
 ---
@@ -17,21 +17,22 @@ store_id: 9NL7DL48RHZN
 
 ## Application identity
 
-- **Publisher or developer display name:** AI Tools Apps SRL ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9NL7DL48RHZN?market=US&languages=en-US); first-party store source)
+- **Publisher or developer display name:** AI Tools Apps SRL ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9NL7DL48RHZN?market=MT&languages=en-US); first-party store source)
 - **Store category:** Entertainment
 - **Store product ID:** `9NL7DL48RHZN`
-- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9NL7DL48RHZN?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
-- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/iptv-smarter-for-windows-live-tv/9nl7dl48rhzn)
-- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
+- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9NL7DL48RHZN?market=MT&languages=en-US) lists an application package targeting `Windows.Desktop`.
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-mt/p/iptv-smarter-for-windows-live-tv/9nl7dl48rhzn)
+- **Chart snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 209 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=200)
-United Kingdom | 122 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=100)
-Germany | 284 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=250)
-France | 104 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=100)
+Malta | 46 | [Microsoft Store PC chart](https://www.microsoft.com/en-mt/store/top-free/apps/pc)
+United States | 181 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=150)
+United Kingdom | 95 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=50)
+Germany | 243 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=200)
+France | 90 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=50)
 
 ## Status
 

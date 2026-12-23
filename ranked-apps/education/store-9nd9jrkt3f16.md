@@ -8,7 +8,7 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9ND9JRKT3F16?market=US&languages=en-US
-updated_utc: '2026-12-22T19:28:10Z'
+updated_utc: '2026-12-23T16:35:06Z'
 status: in-progress
 store_id: 9ND9JRKT3F16
 ---
@@ -22,16 +22,16 @@ store_id: 9ND9JRKT3F16
 - **Store product ID:** `9ND9JRKT3F16`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9ND9JRKT3F16?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/typing-365-daily-typing-trainer/9nd9jrkt3f16)
-- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
+- **Chart snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 199 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=150)
-United Kingdom | 317 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=300)
-Germany | 386 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=350)
-France | 720 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=700)
+United States | 168 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=150)
+United Kingdom | 259 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=250)
+Germany | 328 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=300)
+France | 578 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=550)
 
 ## Status
 

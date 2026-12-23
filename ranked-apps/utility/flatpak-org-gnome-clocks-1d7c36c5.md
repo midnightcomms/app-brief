@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/org.gnome.clocks
-updated_utc: '2026-12-22T19:28:10Z'
+updated_utc: '2026-12-23T16:35:06Z'
 status: completed
 research_brief: gnome-clocks
 app_id: org.gnome.clocks
@@ -23,7 +23,7 @@ app_id: org.gnome.clocks
 - **Store product ID:** `org.gnome.clocks`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/org.gnome.clocks) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/org.gnome.clocks)
-- **Collection snapshot:** 2026-12-22T19:28:10Z UTC
+- **Collection snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Popularity signal
 

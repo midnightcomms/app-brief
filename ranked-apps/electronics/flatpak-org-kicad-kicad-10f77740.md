@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/org.kicad.KiCad
-updated_utc: '2026-12-22T19:28:10Z'
+updated_utc: '2026-12-23T16:35:06Z'
 status: completed
 research_brief: kicad
 app_id: org.kicad.KiCad
@@ -23,11 +23,11 @@ app_id: org.kicad.KiCad
 - **Store product ID:** `org.kicad.KiCad`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/org.kicad.KiCad) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/org.kicad.KiCad)
-- **Collection snapshot:** 2026-12-22T19:28:10Z UTC
+- **Collection snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Popularity signal
 
-Position 28 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 22 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

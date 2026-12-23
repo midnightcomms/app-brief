@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/com.modrinth.ModrinthApp
-updated_utc: '2026-12-22T19:28:10Z'
+updated_utc: '2026-12-23T16:35:06Z'
 status: completed
 research_brief: modrinth-app
 app_id: com.modrinth.ModrinthApp
@@ -23,11 +23,11 @@ app_id: com.modrinth.ModrinthApp
 - **Store product ID:** `com.modrinth.ModrinthApp`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/com.modrinth.ModrinthApp) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/com.modrinth.ModrinthApp)
-- **Collection snapshot:** 2026-12-22T19:28:10Z UTC
+- **Collection snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Popularity signal
 
-Position 107 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 105 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

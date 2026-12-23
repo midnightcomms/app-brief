@@ -8,7 +8,7 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NM8S4PVF0N2?market=GB&languages=en-US
-updated_utc: '2026-12-22T19:28:10Z'
+updated_utc: '2026-12-23T16:35:06Z'
 status: in-progress
 store_id: 9NM8S4PVF0N2
 ---
@@ -22,15 +22,15 @@ store_id: 9NM8S4PVF0N2
 - **Store product ID:** `9NM8S4PVF0N2`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9NM8S4PVF0N2?market=GB&languages=en-US) lists an application package targeting `Windows.Desktop`.
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/en-gb/p/em-client/9nm8s4pvf0n2)
-- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
+- **Chart snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United Kingdom | 722 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=700)
-Germany | 347 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=300)
-France | 887 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=850)
+United Kingdom | 653 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=650)
+Germany | 310 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=300)
+France | 893 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=850)
 
 ## Status
 

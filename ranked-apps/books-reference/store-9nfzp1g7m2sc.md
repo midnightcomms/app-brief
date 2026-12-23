@@ -8,7 +8,7 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NFZP1G7M2SC?market=FI&languages=en-US
-updated_utc: '2026-12-22T19:28:10Z'
+updated_utc: '2026-12-23T16:35:06Z'
 status: completed
 research_brief: thorium-reader
 store_id: 9NFZP1G7M2SC
@@ -23,17 +23,17 @@ store_id: 9NFZP1G7M2SC
 - **Store product ID:** `9NFZP1G7M2SC`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9NFZP1G7M2SC?market=FI&languages=en-US) lists an application package targeting `Windows.Desktop`.
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/fi-fi/p/thorium-reader/9nfzp1g7m2sc)
-- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
+- **Chart snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-Finland | 36 | [Microsoft Store PC chart](https://www.microsoft.com/fi-fi/store/top-free/apps/pc)
-United States | 531 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=500)
-United Kingdom | 426 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=400)
-Germany | 417 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=400)
-France | 334 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=300)
+Finland | 33 | [Microsoft Store PC chart](https://www.microsoft.com/fi-fi/store/top-free/apps/pc)
+United States | 458 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=450)
+United Kingdom | 354 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=350)
+Germany | 410 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=400)
+France | 275 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=250)
 
 ## Status
 

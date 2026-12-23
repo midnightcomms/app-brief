@@ -8,7 +8,7 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9N8CJ4W95TBZ?market=US&languages=en-US
-updated_utc: '2026-12-22T19:28:10Z'
+updated_utc: '2026-12-23T16:35:06Z'
 status: in-progress
 store_id: 9N8CJ4W95TBZ
 ---
@@ -22,16 +22,18 @@ store_id: 9N8CJ4W95TBZ
 - **Store product ID:** `9N8CJ4W95TBZ`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9N8CJ4W95TBZ?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/chatgpt-beta/9n8cj4w95tbz)
-- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
+- **Chart snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 42 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc)
-United Kingdom | 46 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc)
-France | 39 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc)
-Germany | 79 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=50)
+United States | 34 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc)
+United Kingdom | 33 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc)
+Cyprus | 47 | [Microsoft Store PC chart](https://www.microsoft.com/en-cy/store/top-free/apps/pc)
+France | 29 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc)
+Sweden | 38 | [Microsoft Store PC chart](https://www.microsoft.com/sv-se/store/top-free/apps/pc)
+Germany | 64 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=50)
 
 ## Status
 

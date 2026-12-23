@@ -7,8 +7,8 @@ source_type: windows
 supported_os:
 - Windows
 platform_evidence: Windows.Desktop
-platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NG6JGCQDSSH?market=US&languages=en-US
-updated_utc: '2026-12-22T19:28:10Z'
+platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NG6JGCQDSSH?market=HR&languages=en-US
+updated_utc: '2026-12-23T16:35:06Z'
 status: in-progress
 store_id: 9NG6JGCQDSSH
 ---
@@ -17,21 +17,24 @@ store_id: 9NG6JGCQDSSH
 
 ## Application identity
 
-- **Publisher or developer display name:** ssProx ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9NG6JGCQDSSH?market=US&languages=en-US); first-party store source)
+- **Publisher or developer display name:** ssProx ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9NG6JGCQDSSH?market=HR&languages=en-US); first-party store source)
 - **Store category:** Entertainment
 - **Store product ID:** `9NG6JGCQDSSH`
-- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9NG6JGCQDSSH?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
-- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/iptv-smarters-pro-smart-iptv/9ng6jgcqdssh)
-- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
+- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9NG6JGCQDSSH?market=HR&languages=en-US) lists an application package targeting `Windows.Desktop`.
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/hr-hr/p/iptv-smarters-pro-smart-iptv/9ng6jgcqdssh)
+- **Chart snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 204 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=200)
-United Kingdom | 188 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=150)
-Germany | 211 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=200)
-France | 56 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=50)
+Croatia | 38 | [Microsoft Store PC chart](https://www.microsoft.com/hr-hr/store/top-free/apps/pc)
+France | 41 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc)
+Malta | 30 | [Microsoft Store PC chart](https://www.microsoft.com/en-mt/store/top-free/apps/pc)
+Portugal | 36 | [Microsoft Store PC chart](https://www.microsoft.com/pt-pt/store/top-free/apps/pc)
+United States | 174 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=150)
+United Kingdom | 154 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=150)
+Germany | 175 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=150)
 
 ## Status
 

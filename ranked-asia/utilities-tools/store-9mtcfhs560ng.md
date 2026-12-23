@@ -9,9 +9,9 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9MTCFHS560NG?market=HK&languages=en-US
-updated_utc: '2026-12-22T20:15:37Z'
+updated_utc: '2026-12-23T16:35:06Z'
 status: completed
-asia_position: 23
+asia_position: 20
 research_brief: watt-toolkit
 ---
 
@@ -19,19 +19,19 @@ research_brief: watt-toolkit
 
 ## Application identity
 
-- **Asia cohort position:** 23 of 50. This is a selection order, not a regional market-share rank.
+- **Asia cohort position:** 20 of 50. This is a selection order, not a regional market-share rank.
 - **Publisher display name:** 软妹币玩家 ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9MTCFHS560NG?market=HK&languages=en-US); official store source for chart and package identity)
 - **Store category:** Utilities & tools
 - **Store product ID:** `9MTCFHS560NG`
 - **Supported OS:** Windows ([product-specific platform evidence](https://displaycatalog.mp.microsoft.com/v7.0/products/9MTCFHS560NG?market=HK&languages=en-US); Windows.Desktop).
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/zh-hk/p/watt-toolkit/9mtcfhs560ng)
-- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
+- **Chart snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Asian market chart positions
 
 Market | Top Free desktop apps | Chart source
 --- | ---: | ---
-Hong Kong | 6 | [Official Windows chart](https://www.microsoft.com/zh-hk/store/top-free/apps/pc)
+Hong Kong | 4 | [Official Windows chart](https://www.microsoft.com/zh-hk/store/top-free/apps/pc)
 
 ## Status
 

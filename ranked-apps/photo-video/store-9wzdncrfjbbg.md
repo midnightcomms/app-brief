@@ -8,7 +8,7 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFJBBG?market=CY&languages=en-US
-updated_utc: '2026-12-22T20:13:15Z'
+updated_utc: '2026-12-23T16:35:06Z'
 status: completed
 research_brief: windows-camera
 store_id: 9WZDNCRFJBBG
@@ -23,18 +23,18 @@ store_id: 9WZDNCRFJBBG
 - **Store product ID:** `9WZDNCRFJBBG`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFJBBG?market=CY&languages=en-US) lists an application package targeting `Windows.Desktop`.
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/en-cy/p/windows-camera/9wzdncrfjbbg)
-- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
+- **Chart snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-Cyprus | 29 | [Microsoft Store PC chart](https://www.microsoft.com/en-cy/store/top-free/apps/pc)
-Luxembourg | 41 | [Microsoft Store PC chart](https://www.microsoft.com/fr-lu/store/top-free/apps/pc)
-United States | 80 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=50)
-United Kingdom | 87 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=50)
-Germany | 159 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=150)
-France | 166 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=150)
+Cyprus | 21 | [Microsoft Store PC chart](https://www.microsoft.com/en-cy/store/top-free/apps/pc)
+Luxembourg | 39 | [Microsoft Store PC chart](https://www.microsoft.com/fr-lu/store/top-free/apps/pc)
+United States | 70 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=50)
+United Kingdom | 75 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=50)
+Germany | 131 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=100)
+France | 139 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=100)
 
 ## Status
 

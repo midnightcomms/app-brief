@@ -7,8 +7,8 @@ source_type: windows
 supported_os:
 - Windows
 platform_evidence: Windows.Desktop
-platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9PP81H1NCZS1?market=US&languages=en-US
-updated_utc: '2026-12-22T19:28:10Z'
+platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9PP81H1NCZS1?market=BG&languages=en-US
+updated_utc: '2026-12-23T16:35:06Z'
 status: completed
 research_brief: boom-3d
 store_id: 9PP81H1NCZS1
@@ -18,21 +18,22 @@ store_id: 9PP81H1NCZS1
 
 ## Application identity
 
-- **Publisher or developer display name:** Global Delight Technologies Private Limited ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9PP81H1NCZS1?market=US&languages=en-US); first-party store source)
+- **Publisher or developer display name:** Global Delight Technologies Private Limited ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9PP81H1NCZS1?market=BG&languages=en-US); first-party store source)
 - **Store category:** Entertainment
 - **Store product ID:** `9PP81H1NCZS1`
-- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9PP81H1NCZS1?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
-- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/boom-3d-audio-enhancer-equalizer-bass/9pp81h1nczs1)
-- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
+- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9PP81H1NCZS1?market=BG&languages=en-US) lists an application package targeting `Windows.Desktop`.
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/bg-bg/p/boom-3d-audio-enhancer-equalizer-bass/9pp81h1nczs1)
+- **Chart snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 176 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=150)
-United Kingdom | 166 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=150)
-Germany | 84 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=50)
-France | 161 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=150)
+Bulgaria | 42 | [Microsoft Store PC chart](https://www.microsoft.com/bg-bg/store/top-free/apps/pc)
+United States | 154 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=150)
+United Kingdom | 147 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=100)
+Germany | 73 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=50)
+France | 148 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=100)
 
 ## Status
 

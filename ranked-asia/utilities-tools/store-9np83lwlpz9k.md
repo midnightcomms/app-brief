@@ -8,10 +8,10 @@ source_id: 9NP83LWLPZ9K
 supported_os:
 - Windows
 platform_evidence: Windows.Desktop
-platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NP83LWLPZ9K?market=JP&languages=en-US
-updated_utc: '2026-12-22T19:28:10Z'
+platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NP83LWLPZ9K?market=HK&languages=en-US
+updated_utc: '2026-12-23T16:35:06Z'
 status: completed
-asia_position: 9
+asia_position: 8
 research_brief: apple-devices
 ---
 
@@ -19,13 +19,13 @@ research_brief: apple-devices
 
 ## Application identity
 
-- **Asia cohort position:** 9 of 50. This is a selection order, not a regional market-share rank.
-- **Publisher display name:** Apple Inc. ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9NP83LWLPZ9K?market=JP&languages=en-US); official store source for chart and package identity)
+- **Asia cohort position:** 8 of 50. This is a selection order, not a regional market-share rank.
+- **Publisher display name:** Apple Inc. ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9NP83LWLPZ9K?market=HK&languages=en-US); official store source for chart and package identity)
 - **Store category:** Utilities & tools
 - **Store product ID:** `9NP83LWLPZ9K`
-- **Supported OS:** Windows ([product-specific platform evidence](https://displaycatalog.mp.microsoft.com/v7.0/products/9NP83LWLPZ9K?market=JP&languages=en-US); Windows.Desktop).
-- **Product listing:** [Microsoft Store](https://www.microsoft.com/ja-jp/p/appleデバイス/9np83lwlpz9k)
-- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
+- **Supported OS:** Windows ([product-specific platform evidence](https://displaycatalog.mp.microsoft.com/v7.0/products/9NP83LWLPZ9K?market=HK&languages=en-US); Windows.Desktop).
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/zh-hk/p/apple-裝置/9np83lwlpz9k)
+- **Chart snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Asian market chart positions
 
@@ -33,10 +33,10 @@ Market | Top Free desktop apps | Chart source
 --- | ---: | ---
 Japan | 2 | [Official Windows chart](https://www.microsoft.com/ja-jp/store/top-free/apps/pc)
 South Korea | 3 | [Official Windows chart](https://www.microsoft.com/ko-kr/store/top-free/apps/pc)
-India | 9 | [Official Windows chart](https://www.microsoft.com/en-in/store/top-free/apps/pc)
+India | 6 | [Official Windows chart](https://www.microsoft.com/en-in/store/top-free/apps/pc)
 Singapore | 2 | [Official Windows chart](https://www.microsoft.com/en-sg/store/top-free/apps/pc)
 Taiwan | 2 | [Official Windows chart](https://www.microsoft.com/zh-tw/store/top-free/apps/pc)
-Hong Kong | 4 | [Official Windows chart](https://www.microsoft.com/zh-hk/store/top-free/apps/pc)
+Hong Kong | 1 | [Official Windows chart](https://www.microsoft.com/zh-hk/store/top-free/apps/pc)
 
 ## Status
 

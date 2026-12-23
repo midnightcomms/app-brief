@@ -8,7 +8,7 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9N92MC09DB30?market=AT&languages=en-US
-updated_utc: '2026-12-22T19:28:10Z'
+updated_utc: '2026-12-23T16:35:06Z'
 status: in-progress
 store_id: 9N92MC09DB30
 ---
@@ -22,20 +22,20 @@ store_id: 9N92MC09DB30
 - **Store product ID:** `9N92MC09DB30`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9N92MC09DB30?market=AT&languages=en-US) lists an application package targeting `Windows.Desktop`.
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/de-at/p/goodnotes-ki-notizen-doks/9n92mc09db30)
-- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
+- **Chart snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-Austria | 41 | [Microsoft Store PC chart](https://www.microsoft.com/de-at/store/top-free/apps/pc)
-Belgium | 46 | [Microsoft Store PC chart](https://www.microsoft.com/nl-be/store/top-free/apps/pc)
-Germany | 33 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc)
-Luxembourg | 45 | [Microsoft Store PC chart](https://www.microsoft.com/fr-lu/store/top-free/apps/pc)
-Malta | 38 | [Microsoft Store PC chart](https://www.microsoft.com/en-mt/store/top-free/apps/pc)
-United States | 120 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=100)
-United Kingdom | 121 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=100)
-France | 121 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=100)
+Austria | 36 | [Microsoft Store PC chart](https://www.microsoft.com/de-at/store/top-free/apps/pc)
+Belgium | 35 | [Microsoft Store PC chart](https://www.microsoft.com/nl-be/store/top-free/apps/pc)
+Germany | 26 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc)
+Luxembourg | 42 | [Microsoft Store PC chart](https://www.microsoft.com/fr-lu/store/top-free/apps/pc)
+Malta | 36 | [Microsoft Store PC chart](https://www.microsoft.com/en-mt/store/top-free/apps/pc)
+United States | 98 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=50)
+United Kingdom | 94 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=50)
+France | 99 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=50)
 
 ## Status
 

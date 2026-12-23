@@ -8,7 +8,7 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9P9LV240KQ9R?market=US&languages=en-US
-updated_utc: '2026-12-22T19:28:10Z'
+updated_utc: '2026-12-23T16:35:06Z'
 status: in-progress
 store_id: 9P9LV240KQ9R
 ---
@@ -22,17 +22,17 @@ store_id: 9P9LV240KQ9R
 - **Store product ID:** `9P9LV240KQ9R`
 - **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9P9LV240KQ9R?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/pluto-tv/9p9lv240kq9r)
-- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
+- **Chart snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-United States | 32 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc)
-Spain | 35 | [Microsoft Store PC chart](https://www.microsoft.com/es-es/store/top-free/apps/pc)
-United Kingdom | 77 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=50)
-Germany | 85 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=50)
-France | 82 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=50)
+United States | 19 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc)
+Spain | 24 | [Microsoft Store PC chart](https://www.microsoft.com/es-es/store/top-free/apps/pc)
+United Kingdom | 58 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=50)
+Germany | 68 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=50)
+France | 59 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=50)
 
 ## Status
 

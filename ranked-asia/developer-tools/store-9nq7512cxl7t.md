@@ -9,9 +9,9 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NQ7512CXL7T?market=TW&languages=en-US
-updated_utc: '2026-12-22T19:28:10Z'
+updated_utc: '2026-12-23T16:35:06Z'
 status: completed
-asia_position: 33
+asia_position: 30
 research_brief: python-install-manager
 ---
 
@@ -19,24 +19,24 @@ research_brief: python-install-manager
 
 ## Application identity
 
-- **Asia cohort position:** 33 of 50. This is a selection order, not a regional market-share rank.
+- **Asia cohort position:** 30 of 50. This is a selection order, not a regional market-share rank.
 - **Publisher display name:** Python Software Foundation ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9NQ7512CXL7T?market=TW&languages=en-US); official store source for chart and package identity)
 - **Store category:** Developer tools
 - **Store product ID:** `9NQ7512CXL7T`
 - **Supported OS:** Windows ([product-specific platform evidence](https://displaycatalog.mp.microsoft.com/v7.0/products/9NQ7512CXL7T?market=TW&languages=en-US); Windows.Desktop).
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/zh-tw/p/python-install-manager/9nq7512cxl7t)
-- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
+- **Chart snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Asian market chart positions
 
 Market | Top Free desktop apps | Chart source
 --- | ---: | ---
-Japan | 11 | [Official Windows chart](https://www.microsoft.com/ja-jp/store/top-free/apps/pc)
-South Korea | 12 | [Official Windows chart](https://www.microsoft.com/ko-kr/store/top-free/apps/pc)
-India | 16 | [Official Windows chart](https://www.microsoft.com/en-in/store/top-free/apps/pc)
-Singapore | 11 | [Official Windows chart](https://www.microsoft.com/en-sg/store/top-free/apps/pc)
-Taiwan | 8 | [Official Windows chart](https://www.microsoft.com/zh-tw/store/top-free/apps/pc)
-Hong Kong | 11 | [Official Windows chart](https://www.microsoft.com/zh-hk/store/top-free/apps/pc)
+Japan | 10 | [Official Windows chart](https://www.microsoft.com/ja-jp/store/top-free/apps/pc)
+South Korea | 11 | [Official Windows chart](https://www.microsoft.com/ko-kr/store/top-free/apps/pc)
+India | 12 | [Official Windows chart](https://www.microsoft.com/en-in/store/top-free/apps/pc)
+Singapore | 9 | [Official Windows chart](https://www.microsoft.com/en-sg/store/top-free/apps/pc)
+Taiwan | 7 | [Official Windows chart](https://www.microsoft.com/zh-tw/store/top-free/apps/pc)
+Hong Kong | 10 | [Official Windows chart](https://www.microsoft.com/zh-hk/store/top-free/apps/pc)
 
 ## Status
 

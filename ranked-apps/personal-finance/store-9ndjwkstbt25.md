@@ -7,8 +7,8 @@ source_type: windows
 supported_os:
 - Windows
 platform_evidence: Windows.Desktop
-platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NDJWKSTBT25?market=LU&languages=en-US
-updated_utc: '2026-12-22T20:13:28Z'
+platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NDJWKSTBT25?market=US&languages=en-US
+updated_utc: '2026-12-23T16:35:06Z'
 status: completed
 research_brief: tradingview
 store_id: 9NDJWKSTBT25
@@ -18,22 +18,22 @@ store_id: 9NDJWKSTBT25
 
 ## Application identity
 
-- **Publisher or developer display name:** TradingView, Inc. ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9NDJWKSTBT25?market=LU&languages=en-US); first-party store source)
+- **Publisher or developer display name:** TradingView, Inc. ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9NDJWKSTBT25?market=US&languages=en-US); first-party store source)
 - **Store category:** Personal Finance
 - **Store product ID:** `9NDJWKSTBT25`
-- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9NDJWKSTBT25?market=LU&languages=en-US) lists an application package targeting `Windows.Desktop`.
-- **Product listing:** [Microsoft Store](https://www.microsoft.com/fr-lu/p/tradingview/9ndjwkstbt25)
-- **Chart snapshot:** 2026-12-22T19:28:10Z UTC
+- **Supported OS:** Windows PC. The [Microsoft Store catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9NDJWKSTBT25?market=US&languages=en-US) lists an application package targeting `Windows.Desktop`.
+- **Product listing:** [Microsoft Store](https://www.microsoft.com/en-us/p/tradingview/9ndjwkstbt25)
+- **Chart snapshot:** 2026-12-23T16:35:06Z UTC
 
 ## Country chart positions
 
 Country | Top Free PC | Chart source
 --- | ---: | ---
-Luxembourg | 44 | [Microsoft Store PC chart](https://www.microsoft.com/fr-lu/store/top-free/apps/pc)
-United States | 54 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc?skipitems=50)
-United Kingdom | 58 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc?skipitems=50)
-Germany | 89 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=50)
-France | 81 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=50)
+United States | 42 | [Microsoft Store PC chart](https://www.microsoft.com/en-us/store/top-free/apps/pc)
+United Kingdom | 42 | [Microsoft Store PC chart](https://www.microsoft.com/en-gb/store/top-free/apps/pc)
+Luxembourg | 37 | [Microsoft Store PC chart](https://www.microsoft.com/fr-lu/store/top-free/apps/pc)
+Germany | 76 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store/top-free/apps/pc?skipitems=50)
+France | 67 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/top-free/apps/pc?skipitems=50)
 
 ## Status
 
