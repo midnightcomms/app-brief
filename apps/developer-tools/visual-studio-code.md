@@ -5,8 +5,8 @@ category: developer-tools
 summary: Extensible code editor with integrated terminal, debugging, source control, and remote development features.
 vendor: Microsoft
 website: https://code.visualstudio.com/
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:19:36Z'
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:40:36Z'
 supported_os:
 - name: Windows
   scope: Desktop editor; feature and version support follow the linked vendor requirements.
@@ -108,10 +108,16 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 54.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 60.** CVEs published from 2026-06-25 through 2026-12-25 UTC and associated with the mapped CPE family; checked 2026-12-25T16:29:28Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
+| [CVE-2026-145694](https://nvd.nist.gov/vuln/detail/CVE-2026-145694) | 2026-12-08 | Improper neutralization of input during web page generation ('cross-site scripting') in Visual Studio Code allows an unauthorized attacker to disclose information locally. | 6.3 (v3.1, MEDIUM) |
+| [CVE-2026-139932](https://nvd.nist.gov/vuln/detail/CVE-2026-139932) | 2026-12-08 | Incomplete comparison with missing factors in Visual Studio Code allows an unauthorized attacker to bypass a security feature over a network. | 8.2 (v3.1, HIGH) |
+| [CVE-2026-139931](https://nvd.nist.gov/vuln/detail/CVE-2026-139931) | 2026-12-08 | Improper control of generation of code ('code injection') in Visual Studio Code allows an unauthorized attacker to execute code over a network. | 8.8 (v3.1, HIGH) |
+| [CVE-2026-139930](https://nvd.nist.gov/vuln/detail/CVE-2026-139930) | 2026-12-08 | Incorrect authorization in Visual Studio Code allows an unauthorized attacker to bypass a security feature locally. | 7.8 (v3.1, HIGH) |
+| [CVE-2026-139929](https://nvd.nist.gov/vuln/detail/CVE-2026-139929) | 2026-12-08 | Improper neutralization of special elements used in an os command ('os command injection') in Visual Studio Code allows an unauthorized attacker to execute code locally. | 7.8 (v3.1, HIGH) |
+| [CVE-2026-122789](https://nvd.nist.gov/vuln/detail/CVE-2026-122789) | 2026-12-08 | Improper control of generation of code ('code injection') in Visual Studio Code allows an unauthorized attacker to execute code over a network. | 8.8 (v3.1, HIGH) |
 | [CVE-2026-70094](https://nvd.nist.gov/vuln/detail/CVE-2026-70094) | 2026-11-10 | Untrusted search path in Visual Studio Code allows an unauthorized attacker to execute code over a network. | 8.8 (v3.1, HIGH) |
 | [CVE-2026-121665](https://nvd.nist.gov/vuln/detail/CVE-2026-121665) | 2026-11-10 | Trust boundary violation in Visual Studio Code allows an unauthorized attacker to bypass a security feature over a network. | 8.8 (v3.1, HIGH) |
 | [CVE-2026-121664](https://nvd.nist.gov/vuln/detail/CVE-2026-121664) | 2026-11-10 | Improper neutralization of input during web page generation ('cross-site scripting') in Visual Studio Code allows an unauthorized attacker to execute code over a network. | 8.3 (v3.1, HIGH) |

@@ -4,7 +4,7 @@ description: Finds macOS processes associated with DigiDoc4; corroborate with pa
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-22'
+date: '2026-12-25'
 references:
 - https://www.auul.pri.ee/wiki/Mac_OS_X_operatsioonis%C3%BCsteemi_kasutamine_f%C3%BC%C3%BCsilise_MacBook_Air_M4_arvutiga
 falsepositives:

@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Notepad++ for application i
   and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://github.com/ScoopInstaller/Extras/blob/master/bucket/notepadplusplus.json
 falsepositives:

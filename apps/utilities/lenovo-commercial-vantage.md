@@ -5,8 +5,8 @@ category: utilities
 summary: Enterprise Lenovo PC management client for updates, hardware settings, device health, and support workflows.
 vendor: Lenovo
 website: https://docs.lenovocdrt.com/guides/lcv/
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:19:36Z'
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:43:13Z'
 windows_process_path_guard: true
 supported_os:
 - name: Windows
@@ -80,7 +80,7 @@ Correlate Store ID **9NR5B8GVVM13**, package family `E046963F.LenovoSettingsforE
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-25 through 2026-12-25 UTC and associated with the mapped CPE family; checked 2026-12-25T16:29:28Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

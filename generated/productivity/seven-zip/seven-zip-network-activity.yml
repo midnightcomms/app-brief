@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with 7-Zi
   review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://github.com/ScoopInstaller/Main/blob/master/bucket/7zip.json
 - https://github.com/ip7z/7zip/blob/main/DOC/readme.txt

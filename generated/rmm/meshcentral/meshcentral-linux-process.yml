@@ -4,7 +4,7 @@ description: Finds Linux processes associated with MeshCentral; corroborate with
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://docs.meshcentral.com/meshcentral/agents/
 falsepositives:

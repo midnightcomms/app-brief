@@ -3,7 +3,7 @@ id: 333fca6e-2b3f-5001-8139-c164ea4edf76
 description: Finds MeshCentral process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://docs.meshcentral.com/meshcentral/agents/
 falsepositives:

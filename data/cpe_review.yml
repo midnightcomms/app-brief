@@ -1962,3 +1962,102 @@ blender:
   - a:blender:blender
   scope_note: NVD maps the Blender application family to a:blender:blender. This CPE does not identify Microsoft Store channel or an installed version; the six-month CVE count remains unknown until a complete NVD query is available.
   search_term: Blender
+diagnostic-data-viewer:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD keyword search for Microsoft Diagnostic Data Viewer returned no exact current application CPE.
+    Similar names, distribution wrappers, and dependencies are excluded.
+  search_term: Microsoft Diagnostic Data Viewer
+gnome-authenticator:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD keyword search for GNOME Authenticator returned no exact current application CPE. Similar names,
+    distribution wrappers, and dependencies are excluded.
+  search_term: GNOME Authenticator
+gnome-characters:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD keyword search for GNOME Characters returned no exact current application CPE. Similar names,
+    distribution wrappers, and dependencies are excluded.
+  search_term: GNOME Characters
+gnome-connections:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD keyword search for GNOME Connections returned no exact current application CPE. Similar names,
+    distribution wrappers, and dependencies are excluded.
+  search_term: GNOME Connections
+gnome-logs:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD keyword search for GNOME Logs returned no exact current application CPE. Similar names, distribution
+    wrappers, and dependencies are excluded.
+  search_term: GNOME Logs
+hp-easy-scan:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD keyword search for HP Easy Scan returned no exact current application CPE. Similar names, distribution
+    wrappers, and dependencies are excluded.
+  search_term: HP Easy Scan
+intel-graphics-software:
+  status: matched
+  families:
+  - cpe:2.3:a:intel:graphics_software:*:*:*:*:*:*:*:*
+  scope_note: The NVD dictionary has a versioned Intel Graphics Software application CPE. It is a product-family lead, not
+    proof that the present Microsoft Store package or bundled libva component has the same affected version.
+  search_term: Intel Graphics Software
+musicbee:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD keyword search for MusicBee returned no exact current application CPE. Similar names, distribution
+    wrappers, and dependencies are excluded.
+  search_term: MusicBee
+quicklook:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD keyword search for QuickLook returned no exact current application CPE. Similar names, distribution
+    wrappers, and dependencies are excluded.
+  search_term: QuickLook
+speedtest-by-ookla:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD keyword search for Speedtest by Ookla returned no exact current application CPE. Similar names,
+    distribution wrappers, and dependencies are excluded.
+  search_term: Speedtest by Ookla
+strawberry-music-player:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD keyword search for Strawberry Music Player returned no exact current application CPE. Similar
+    names, distribution wrappers, and dependencies are excluded.
+  search_term: Strawberry Music Player
+telephone:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD keyword search for Telephone VoIP macOS returned no exact current application CPE. Similar
+    names, distribution wrappers, and dependencies are excluded.
+  search_term: Telephone VoIP macOS
+todoist:
+  status: matched
+  families:
+  - cpe:2.3:a:doist:todoist:*:*:*:*:*:*:*:*
+  scope_note: NVD has two versioned Doist Todoist application names. The family identifies the product, but the old versioned
+    entries do not establish the current Mac App Store build or cloud service as vulnerable.
+  search_term: Todoist
+ungoogled-chromium:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD keyword search for Ungoogled Chromium returned no exact current application CPE. Similar names,
+    distribution wrappers, and dependencies are excluded.
+  search_term: Ungoogled Chromium
+yubico-authenticator:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD keyword search for Yubico Authenticator returned no exact current application CPE. Similar
+    names, distribution wrappers, and dependencies are excluded.
+  search_term: Yubico Authenticator
+brother-p-touch-editor:
+  status: matched
+  families:
+  - cpe:2.3:a:brother:p-touch_editor:*:*:*:*:*:*:*:*
+  scope_note: NVD dictionary entries name historical Brother P-touch Editor versions 3.1 and 3.2. This identifies the
+    product family but does not establish that the current Mac App Store edition is vulnerable.
+  search_term: Brother P-touch Editor

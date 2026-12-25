@@ -7,5 +7,5 @@ cpe:
     product family exists in NVD, but the reviewed 2.9.7 is absent from its versioned dictionary records as of 2026-12-06;
     family membership alone does not establish a vulnerable build.
 cves: []
-checked_utc: '2026-12-15T20:09:59Z'
-window_start_utc: '2026-06-15'
+checked_utc: '2026-12-25T16:29:28Z'
+window_start_utc: '2026-06-25'

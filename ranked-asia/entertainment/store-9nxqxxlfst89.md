@@ -9,9 +9,10 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NXQXXLFST89?market=SG&languages=en-US
-updated_utc: '2026-12-23T16:35:06Z'
-status: in-progress
+updated_utc: '2026-12-25T16:37:17Z'
+status: completed
 asia_position: 45
+research_brief: disney-plus
 ---
 
 # Disney+
@@ -38,5 +39,5 @@ Hong Kong | 16 | [Official Windows chart](https://www.microsoft.com/zh-hk/store/
 
 ## Status
 
-**In progress.**
-This store-listed desktop application has not yet been linked to a product-specific reviewed brief for this OS. No process, signer, path, network, or detection claim is made here. A chart position does not prove installation on an endpoint.
+**Completed.**
+The product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/disney-plus/index.html) contains sourced Windows endpoint evidence and detection downloads. Microsoft support maps the exact Store ID to Disney.37853FC22B2CE and historical installed-package observations show DisneyPlus.exe under that WindowsApps family. The path-guarded hunt is version scoped; newer web-wrapper builds may have another image. The chart position is a popularity signal, not evidence of use on a particular endpoint.

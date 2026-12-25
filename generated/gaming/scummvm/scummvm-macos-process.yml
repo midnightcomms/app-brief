@@ -4,7 +4,7 @@ description: Finds macOS processes associated with ScummVM; corroborate with pac
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://docs.scummvm.org/en/v2.9.1/advanced_topics/command_line.html
 falsepositives:

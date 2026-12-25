@@ -6,8 +6,8 @@ summary: Open-source raster image editor with layered documents, plug-ins, scrip
   image importers.
 vendor: The GIMP team
 website: https://www.gimp.org/
-updated: '2026-12-22'
-updated_utc: '2026-12-22T20:15:14Z'
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:40:36Z'
 chart_aliases:
 - source_type: windows
   source_id: 9PNSJCLXDZ0V
@@ -131,7 +131,7 @@ The manifest launches gimp; versioned internal binaries or plug-in subprocesses 
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 35.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 34.** CVEs published from 2026-06-25 through 2026-12-25 UTC and associated with the mapped CPE family; checked 2026-12-25T16:29:28Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
@@ -169,7 +169,6 @@ The manifest launches gimp; versioned internal binaries or plug-in subprocesses 
 | [CVE-2026-58380](https://nvd.nist.gov/vuln/detail/CVE-2026-58380) | 2026-07-06 | A flaw was found in GIMP's PNM file format parser. When parsing a specially crafted PNM file, the pnmscanner_gettoken() function writes a null terminator one byte past the end of a stack-allocated buffer due to an off-by-one error in the loop boundary check. This could lead to memory corruption, potentially resulting in denial of service or arbitrary… | 7.8 (v3.1, HIGH) |
 | [CVE-2026-58379](https://nvd.nist.gov/vuln/detail/CVE-2026-58379) | 2026-07-03 | A flaw was found in GIMP's Paint Shop Pro (PSP) file format parser. This heap buffer overflow vulnerability allows a remote attacker to cause arbitrary code execution or a denial of service (DoS) by tricking a user into opening a specially crafted PSP image file. The vulnerability occurs because the software incorrectly calculates buffer sizes when… | 7.3 (v3.1, HIGH) |
 | [CVE-2026-58381](https://nvd.nist.gov/vuln/detail/CVE-2026-58381) | 2026-07-02 | A flaw was found in GIMP's PSP file format parser. A double-free condition occurs in the read_layer_block() function when processing a specially crafted PSP file. This could allow an attacker to cause memory corruption, potentially leading to denial of service or arbitrary code execution. | 7.3 (v3.1, HIGH) |
-| [CVE-2026-2050](https://nvd.nist.gov/vuln/detail/CVE-2026-2050) | 2026-06-24 | GIMP HDR File Parsing Heap-based Buffer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GIMP. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The specific flaw exists within… | 7.8 (v3.1, HIGH) |
 
 ## Threat intelligence and security research
 

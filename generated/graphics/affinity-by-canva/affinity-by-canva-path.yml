@@ -3,7 +3,7 @@ id: 7ac20a0a-55b5-5b97-a61f-606d05410417
 description: Finds Affinity by Canva process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://www.reddit.com/r/Affinity/comments/1p71xpv/where_does_the_new_affinity_gets_installed/
 falsepositives:

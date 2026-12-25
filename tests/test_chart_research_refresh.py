@@ -26,9 +26,34 @@ class ChartResearchRefreshTests(unittest.TestCase):
         cls.links = yaml.safe_load((ROOT / "data/chart_research.yml").read_text(
             encoding="utf-8"))["links"]
 
-    def check_link(self, kind, product_id, record_change=None, link_change=None):
+    def reviewed_record(self, kind, product_id):
+        """Keep identity tests stable when a reviewed product leaves the rolling chart."""
+        key = (kind, product_id)
+        current = next((row for row in self.records
+                        if ranked_catalog.research_key(row) == key), None)
+        if current is not None:
+            return copy.deepcopy(current)
+        link = next(row for row in self.links
+                    if (row["source_type"], str(row["source_id"])) == key)
+        brief = next((ROOT / "apps").rglob(link["brief_slug"] + ".md"))
+        meta = yaml.safe_load(brief.read_text(encoding="utf-8").split("\n---\n", 1)[0][4:])
+        aliases = [item for item in meta.get("chart_aliases", [])
+                   if item.get("source_type") == kind
+                   and str(item.get("source_id")) == product_id]
+        # Copy a current record of the same OS so the fixture retains the
+        # platform fields consumed by Markdown rendering. Its ranking is blank.
         record = copy.deepcopy(next(row for row in self.records
-                                    if ranked_catalog.research_key(row) == (kind, product_id)))
+                                    if row["source_type"] == kind))
+        record[ranked_catalog.IDENTITY_KEYS[kind]] = product_id
+        record.update(name=aliases[0]["name"] if aliases else meta["title"],
+                      store_url=link["identity_source"],
+                      platform_evidence_url=link["identity_source"],
+                      publisher=meta["vendor"], category=meta["category"],
+                      country_ranks={})
+        return record
+
+    def check_link(self, kind, product_id, record_change=None, link_change=None):
+        record = self.reviewed_record(kind, product_id)
         link = copy.deepcopy(next(row for row in self.links
                                   if (row["source_type"], str(row["source_id"])) == (kind, product_id)))
         if record_change:
@@ -61,15 +86,13 @@ class ChartResearchRefreshTests(unittest.TestCase):
             name="Shazam: Musikerkennung",
             store_url="https://apps.apple.com/de/app/shazam-musikerkennung/id897118787"))
         self.assertNotIn(key, links)
-        record = copy.deepcopy(next(row for row in self.records
-                                    if ranked_catalog.research_key(row) == key))
+        record = self.reviewed_record(*key)
         record["name"] = "Shazam: Musikerkennung"
         self.assertIn("status: in-progress", ranked_catalog.markdown(record, "2026-12-22T00:00:00Z", links))
 
     def test_exact_new_title_and_store_alias_can_restore_completion(self):
         key = ("macos", "897118787")
-        record = copy.deepcopy(next(row for row in self.records
-                                    if ranked_catalog.research_key(row) == key))
+        record = self.reviewed_record(*key)
         record["name"] = "Shazam: Musikerkennung"
         record["store_url"] = "https://apps.apple.com/de/app/shazam-musikerkennung/id897118787"
         link = copy.deepcopy(next(row for row in self.links
@@ -121,8 +144,7 @@ class ChartResearchRefreshTests(unittest.TestCase):
 
     def test_macos_guarded_image_can_use_context_only_source_path(self):
         key = ("macos", "897118787")
-        record = copy.deepcopy(next(row for row in self.records
-                                    if ranked_catalog.research_key(row) == key))
+        record = self.reviewed_record(*key)
         link = copy.deepcopy(next(row for row in self.links
                                   if (row["source_type"], str(row["source_id"])) == key))
         image = "/Applications/Shazam.app/Contents/MacOS/Shazam"

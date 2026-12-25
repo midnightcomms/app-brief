@@ -2,8 +2,8 @@ cpe:
   status: not-found
   identifiers: []
   source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Paint
-  scope_note: No exact NVD CPE was established for Paint and the reviewed package/edition; adjacent products
-    and components are excluded.
+  scope_note: No exact NVD CPE was established for Paint and the reviewed package/edition; adjacent products and components
+    are excluded.
 cves:
 - id: CVE-2026-83844
   published_utc: '2026-10-13'
@@ -12,8 +12,8 @@ cves:
   score_version: '3.1'
   severity: HIGH
   evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-83844
-  scope_note: Microsoft Paint affected versions 11.0.0.0 to before 11.2609.401.0; current Microsoft CNA
-    CVSS 7.0. NVD enrichment/CPE mapping is pending.
-checked_utc: '2026-12-15T20:18:06Z'
-window_start_utc: '2026-06-15'
+  scope_note: Microsoft Paint affected versions 11.0.0.0 to before 11.2609.401.0; current Microsoft CNA CVSS 7.0. NVD enrichment/CPE
+    mapping is pending.
+checked_utc: '2026-12-25T16:29:28Z'
+window_start_utc: '2026-06-25'
 cve_basis: product-mention

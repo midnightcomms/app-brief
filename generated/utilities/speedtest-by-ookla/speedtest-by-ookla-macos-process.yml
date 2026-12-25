@@ -1,0 +1,21 @@
+title: Speedtest by Ookla macOS Process Presence
+id: 600273dd-e34b-5aa2-9204-184df71a5738
+description: Finds macOS processes associated with Speedtest by Ookla; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-25'
+references:
+- https://forums.macrumors.com/threads/macos-12-monterey-on-unsupported-macs-thread.2299557/page-259
+- https://www.macfreak.nl/macos-en-osx/schone-installatie-van-intel-imac-naar-apple-silicon-mac-mini/msg690180/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/Speedtest.app/Contents/MacOS/Speedtest
+  condition: selection_guarded_1

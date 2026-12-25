@@ -4,7 +4,7 @@ description: Finds Linux processes associated with PrusaSlicer; corroborate with
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://github.com/flathub/com.prusa3d.PrusaSlicer/blob/master/entrypoint
 - https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.7/src/CMakeLists.txt

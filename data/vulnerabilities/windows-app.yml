@@ -3,89 +3,79 @@ cpe:
   identifiers:
   - cpe:2.3:a:microsoft:windows_app:*:*:*:*:*:windows:*:*
   source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft%20Windows%20App
-  scope_note: Windows App Client for Windows Desktop. The CPE does not cover the macOS client or the older
-    Remote Desktop client as an identical package. The entries below are a minimum set with explicit Windows
-    App affected-product evidence; they are not a complete CPE query result.
+  scope_note: Windows App Client for Windows Desktop. The CPE does not cover the macOS client or the older Remote Desktop
+    client as an identical package. The entries below are a minimum set with explicit Windows App affected-product evidence;
+    they are not a complete CPE query result.
 cve_basis: product-mention
 cves:
-- id: CVE-2026-119390
-  published_utc: '2026-11-10'
-  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-119390
-  summary: Heap-based buffer overflow in Remote Desktop Client could allow local code execution in Windows
-    App Client for Windows Desktop before 2.0.1489.0.
-  score: 7.8
-  score_version: '3.1'
-  severity: HIGH
-- id: CVE-2026-119932
-  published_utc: '2026-11-10'
-  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-119932
-  summary: Null pointer dereference in Windows Remote Desktop could allow network denial of service in
-    Windows App Client for Windows Desktop before 2.0.1489.0.
+- id: CVE-2026-122273
+  published_utc: '2026-12-08'
+  summary: Use after free in Windows Remote Desktop allows an unauthorized attacker to execute code over a network.
   score: 7.5
   score_version: '3.1'
   severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-122273
+  scope_note: NVD analyzed configuration explicitly marks Microsoft Windows App for Windows Desktop versions before 2.0.1750.0
+    vulnerable. Excludes the macOS client and unrelated Windows App Store/App Installer CVEs.
+- id: CVE-2026-121678
+  published_utc: '2026-11-10'
+  summary: Out-of-bounds read in Remote Desktop Client allows an unauthorized attacker to disclose information over a network.
+  score: 5.3
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-121678
+  scope_note: NVD analyzed configuration explicitly marks Microsoft Windows App for Windows Desktop versions before 2.0.1489.0
+    vulnerable. Excludes the macOS client and unrelated Windows App Store/App Installer CVEs.
+- id: CVE-2026-121677
+  published_utc: '2026-11-10'
+  summary: Out-of-bounds read in Remote Desktop Client allows an unauthorized attacker to disclose information over a network.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-121677
+  scope_note: NVD analyzed configuration explicitly marks Microsoft Windows App for Windows Desktop versions before 2.0.1489.0
+    vulnerable. Excludes the macOS client and unrelated Windows App Store/App Installer CVEs.
+- id: CVE-2026-119932
+  published_utc: '2026-11-10'
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-119932
+  summary: Null pointer dereference in Windows Remote Desktop could allow network denial of service in Windows App Client
+    for Windows Desktop before 2.0.1489.0.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-119390
+  published_utc: '2026-11-10'
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-119390
+  summary: Heap-based buffer overflow in Remote Desktop Client could allow local code execution in Windows App Client for
+    Windows Desktop before 2.0.1489.0.
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+- id: CVE-2026-108419
+  published_utc: '2026-11-10'
+  summary: Out-of-bounds read in Remote Desktop Client allows an unauthorized attacker to disclose information over a network.
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-108419
+  scope_note: NVD analyzed configuration explicitly marks Microsoft Windows App for Windows Desktop versions before 2.0.1489.0
+    vulnerable. Excludes the macOS client and unrelated Windows App Store/App Installer CVEs.
 - id: CVE-2026-108418
   published_utc: '2026-11-10'
   evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-108418
-  summary: Out-of-bounds read in Remote Desktop Client could disclose information over a network in Windows
-    App Client for Windows Desktop before 2.0.1489.0.
+  summary: Out-of-bounds read in Remote Desktop Client could disclose information over a network in Windows App Client for
+    Windows Desktop before 2.0.1489.0.
   score: 6.5
   score_version: '3.1'
   severity: MEDIUM
 - id: CVE-2026-108417
   published_utc: '2026-11-10'
-  summary: Out-of-bounds read in Remote Desktop Client allows an unauthorized attacker to disclose information
-    over a network.
+  summary: Out-of-bounds read in Remote Desktop Client allows an unauthorized attacker to disclose information over a network.
   score: 6.5
   score_version: '3.1'
   severity: MEDIUM
   evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-108417
-  scope_note: NVD analyzed configuration explicitly marks Microsoft Windows App for Windows Desktop versions
-    before 2.0.1489.0 vulnerable. Excludes the macOS client and unrelated Windows App Store/App Installer
-    CVEs.
-- id: CVE-2026-108419
-  published_utc: '2026-11-10'
-  summary: Out-of-bounds read in Remote Desktop Client allows an unauthorized attacker to disclose information
-    over a network.
-  score: 6.5
-  score_version: '3.1'
-  severity: MEDIUM
-  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-108419
-  scope_note: NVD analyzed configuration explicitly marks Microsoft Windows App for Windows Desktop versions
-    before 2.0.1489.0 vulnerable. Excludes the macOS client and unrelated Windows App Store/App Installer
-    CVEs.
-- id: CVE-2026-121677
-  published_utc: '2026-11-10'
-  summary: Out-of-bounds read in Remote Desktop Client allows an unauthorized attacker to disclose information
-    over a network.
-  score: 6.5
-  score_version: '3.1'
-  severity: MEDIUM
-  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-121677
-  scope_note: NVD analyzed configuration explicitly marks Microsoft Windows App for Windows Desktop versions
-    before 2.0.1489.0 vulnerable. Excludes the macOS client and unrelated Windows App Store/App Installer
-    CVEs.
-- id: CVE-2026-121678
-  published_utc: '2026-11-10'
-  summary: Out-of-bounds read in Remote Desktop Client allows an unauthorized attacker to disclose information
-    over a network.
-  score: 5.3
-  score_version: '3.1'
-  severity: MEDIUM
-  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-121678
-  scope_note: NVD analyzed configuration explicitly marks Microsoft Windows App for Windows Desktop versions
-    before 2.0.1489.0 vulnerable. Excludes the macOS client and unrelated Windows App Store/App Installer
-    CVEs.
-- id: CVE-2026-122273
-  published_utc: '2026-12-08'
-  summary: Use after free in Windows Remote Desktop allows an unauthorized attacker to execute code over
-    a network.
-  score: 7.5
-  score_version: '3.1'
-  severity: HIGH
-  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-122273
-  scope_note: NVD analyzed configuration explicitly marks Microsoft Windows App for Windows Desktop versions
-    before 2.0.1750.0 vulnerable. Excludes the macOS client and unrelated Windows App Store/App Installer
-    CVEs.
-checked_utc: '2026-12-15T20:18:06Z'
-window_start_utc: '2026-06-15'
+  scope_note: NVD analyzed configuration explicitly marks Microsoft Windows App for Windows Desktop versions before 2.0.1489.0
+    vulnerable. Excludes the macOS client and unrelated Windows App Store/App Installer CVEs.
+checked_utc: '2026-12-25T16:29:28Z'
+window_start_utc: '2026-06-25'

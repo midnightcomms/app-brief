@@ -2,9 +2,16 @@ cpe:
   status: not-found
   identifiers: []
   source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=kicad
-  scope_note: An exact current NVD CPE for the KiCad Linux Flatpak build was not established in this review;
-    do not match unrelated products or bundled components.
+  scope_note: An exact current NVD CPE for the KiCad Linux Flatpak build was not established in this review; do not match
+    unrelated products or bundled components.
 cves:
+- id: CVE-2026-126972
+  published_utc: '2026-11-18'
+  summary: KiCad plugin package path traversal can execute code after user interaction with a malicious package.
+  score: 7.8
+  score_version: '3.0'
+  severity: HIGH
+  evidence_url: https://ubuntu.com/security/CVE-2026-126972
 - id: CVE-2026-126971
   published_utc: '2026-11-18'
   summary: KiCad project archive path traversal can execute code when a user opens a crafted archive.
@@ -12,24 +19,15 @@ cves:
   score_version: '3.0'
   severity: HIGH
   evidence_url: https://ubuntu.com/security/CVE-2026-126971
-- id: CVE-2026-126972
-  published_utc: '2026-11-18'
-  summary: KiCad plugin package path traversal can execute code after user interaction with a malicious
-    package.
-  score: 7.8
-  score_version: '3.0'
-  severity: HIGH
-  evidence_url: https://ubuntu.com/security/CVE-2026-126972
 - id: CVE-2026-126970
   published_utc: '2026-11-18'
-  summary: A crafted Altium SCHLIB file can trigger an out-of-bounds write and code execution when opened
-    in KiCad.
+  summary: A crafted Altium SCHLIB file can trigger an out-of-bounds write and code execution when opened in KiCad.
   score: 7.8
   score_version: '3.0'
   severity: HIGH
   evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-126970
-  scope_note: NVD/ZDI explicitly identify KiCad SCHLIB parsing; opening an attacker-controlled Altium
-    schematic library file is required. Check the installed KiCad version and importer use.
+  scope_note: NVD/ZDI explicitly identify KiCad SCHLIB parsing; opening an attacker-controlled Altium schematic library file
+    is required. Check the installed KiCad version and importer use.
 cve_basis: product-mention
-checked_utc: '2026-12-15T20:18:06Z'
-window_start_utc: '2026-06-15'
+checked_utc: '2026-12-25T16:29:28Z'
+window_start_utc: '2026-06-25'

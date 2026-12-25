@@ -4,7 +4,7 @@ description: Finds macOS processes associated with TeamViewer; corroborate with 
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://static.teamviewer.com/resources/2022/05/Remote-Management-User-Guide_v11-01-2205.pdf
 falsepositives:

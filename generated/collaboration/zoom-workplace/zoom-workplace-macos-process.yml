@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Zoom Workplace; corroborate w
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://docs.paloaltonetworks.com/prisma-access-agent/user-guide/configure-forwarding-profiles-to-manage-agent-traffic-panorama
 falsepositives:

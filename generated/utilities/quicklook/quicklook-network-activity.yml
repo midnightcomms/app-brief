@@ -1,0 +1,24 @@
+title: QuickLook Process Network Activity
+id: ffcba350-456f-5ed2-b594-4c2414c5d46c
+description: Finds network connections by Windows processes associated with QuickLook;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-25'
+references:
+- https://www.file.net/process/quicklook.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \QuickLook.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\21090PaddyXu.QuickLook_
+  condition: selection_name and selection_path

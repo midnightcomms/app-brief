@@ -5,8 +5,8 @@ category: browsers
 summary: Microsoft browser with managed profiles, extensions, synchronization, and enterprise policy controls.
 vendor: Microsoft
 website: https://www.microsoft.com/edge
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:19:36Z'
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:40:36Z'
 supported_os:
 - name: Windows
   scope: Desktop browser; feature and version support follow the linked vendor requirements.
@@ -111,7 +111,7 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 101.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 100.** CVEs published from 2026-06-25 through 2026-12-25 UTC and associated with the mapped CPE family; checked 2026-12-25T16:29:28Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
@@ -215,7 +215,6 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 | [CVE-2026-45489](https://nvd.nist.gov/vuln/detail/CVE-2026-45489) | 2026-07-03 | Exposed dangerous method or function in Microsoft Edge (Chromium-based) allows an unauthorized attacker to perform spoofing over a network. | 6.5 (v3.1, MEDIUM) |
 | [CVE-2026-45488](https://nvd.nist.gov/vuln/detail/CVE-2026-45488) | 2026-07-03 | User interface (ui) misrepresentation of critical information in Microsoft Edge (Chromium-based) allows an unauthorized attacker to perform spoofing over a network. | 5.9 (v3.1, MEDIUM) |
 | [CVE-2026-50521](https://nvd.nist.gov/vuln/detail/CVE-2026-50521) | 2026-07-01 | Use after free in Microsoft Edge (Chromium-based) allows an authorized attacker to execute code over a network. | 8.3 (v3.1, HIGH) |
-| [CVE-2026-32208](https://nvd.nist.gov/vuln/detail/CVE-2026-32208) | 2026-06-19 | Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Entra ID allows an authorized attacker to perform spoofing over a network. | 5.4 (v3.1, MEDIUM) |
 
 ## Threat intelligence and security research
 

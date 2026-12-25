@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Zoom Workplace; corroborate w
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://github.com/flathub/us.zoom.Zoom/blob/aa823edec0cec6f9fb2015863ef4b5d087b8843a/zoom.sh
 falsepositives:

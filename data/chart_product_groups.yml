@@ -1,30 +1,5 @@
 reviewed_utc: '2026-12-07T04:05:04Z'
 groups:
-- slug: todoist
-  title: Todoist
-  category: productivity
-  publisher: Doist
-  identity_evidence: https://www.todoist.com/downloads
-  identity_party: first-party
-  scope_note: Todoist publishes Mac and Windows desktop editions. The storefronts use Doist Inc. and Todoist
-    Inc. display names; the vendor's support article discusses both Mac App Store and Microsoft Store
-    editions. The downloads page does not itself link these exact store IDs, so each listing remains separately
-    sourced. No product-specific endpoint indicators have been reviewed.
-  members:
-  - source_type: windows
-    source_id: 9MWF2DWS5Z9N
-    identity_source: https://www.microsoft.com/en-us/p/todoist-to-do-list-calendar/9mwf2dws5z9n
-    corroboration_source: https://www.todoist.com/pt-BR/help/todoist/get-started/update-todoist-to-the-latest-version-G8Oa5yeHV
-    corroboration_party: first-party
-    scope_note: The exact Microsoft Store listing is Todoist by Doist Inc.; vendor support confirms a
-      Microsoft Store desktop edition without naming this store ID.
-  - source_type: macos
-    source_id: '585829637'
-    identity_source: https://apps.apple.com/gb/app/todoist-to-do-list-calendar/id585829637
-    corroboration_source: https://www.todoist.com/pt-BR/help/todoist/get-started/update-todoist-to-the-latest-version-G8Oa5yeHV
-    corroboration_party: first-party
-    scope_note: The exact Mac App Store listing names Todoist Inc. and the todoist.com developer site;
-      vendor support confirms a Mac App Store edition.
 - slug: keeper-password-manager
   title: Keeper Password Manager
   category: password-managers

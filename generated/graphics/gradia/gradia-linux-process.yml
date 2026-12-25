@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Gradia; corroborate with pack
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-25'
 references:
 - https://github.com/flathub/be.alexandervanhee.gradia/blob/master/be.alexandervanhee.gradia.json
 falsepositives:

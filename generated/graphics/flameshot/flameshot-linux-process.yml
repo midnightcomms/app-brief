@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Flameshot; corroborate with p
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://github.com/flameshot-org/flameshot/blob/master/src/CMakeLists.txt
 falsepositives:

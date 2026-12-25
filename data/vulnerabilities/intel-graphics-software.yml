@@ -1,0 +1,33 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:intel:graphics_software:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Intel+Graphics+Software
+  scope_note: The NVD dictionary has a versioned Intel Graphics Software application CPE. It is a product-family lead, not
+    proof that the present Microsoft Store package or bundled libva component has the same affected version.
+cves:
+- id: CVE-2026-57884
+  published_utc: '2026-11-10'
+  summary: 'Uncontrolled search path for some Intel(R) Graphics Software before version 26.14.2303.1 within Ring 3: User Applications
+    may allow an escalation of privilege. Unprivileged software adversary with an authenticated user combined with a high
+    complexity attack may enable escalation of privilege. This result may potentially occur via local access when attack…'
+  score: 5.4
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-01513.html
+  scope_note: Intel SA-01513 identifies Intel Graphics Software user applications before 26.14.2303.1; the separate libva
+    CVE-2026-56438 is excluded from this product count.
+- id: CVE-2026-33270
+  published_utc: '2026-11-10'
+  summary: 'Improper input validation for some Intel(R) Graphics Software within Ring 3: User Applications may allow a denial
+    of service. Unprivileged software adversary with an authenticated user combined with a low complexity attack may enable
+    denial of service. This result may potentially occur via local access when attack requirements are not present without…'
+  score: 6.8
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-01513.html
+  scope_note: Intel SA-01513 identifies Intel Graphics Software user applications before 26.14.2303.1; the separate libva
+    CVE-2026-56438 is excluded from this product count.
+checked_utc: '2026-12-25T16:29:28Z'
+window_start_utc: '2026-06-25'
+cve_basis: vendor-advisory

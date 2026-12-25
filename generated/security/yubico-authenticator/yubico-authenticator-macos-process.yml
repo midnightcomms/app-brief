@@ -1,0 +1,20 @@
+title: Yubico Authenticator macOS Process Presence
+id: ec03d79f-f29a-5fc7-bbbb-d4e43c21686f
+description: Finds macOS processes associated with Yubico Authenticator; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-25'
+references:
+- https://github.com/Yubico/yubioath-flutter/issues/764
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/Yubico Authenticator.app/Contents/MacOS/Yubico Authenticator
+  condition: selection_guarded_1

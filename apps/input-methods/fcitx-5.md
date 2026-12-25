@@ -5,8 +5,8 @@ category: input-methods
 summary: Linux input-method framework and daemon with language engines and add-ons.
 vendor: The Fcitx Team
 website: https://fcitx-im.org/
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:19:36Z'
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:40:36Z'
 supported_os:
 - name: Linux
   scope: Reviewed Flathub desktop package; process and path are scoped to this build.
@@ -79,7 +79,7 @@ The generated hunt uses fcitx5-bin rather than the wrapper fcitx5. The mapped CP
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-25 through 2026-12-25 UTC and associated with the mapped CPE family; checked 2026-12-25T16:29:28Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

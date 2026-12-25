@@ -7,15 +7,15 @@ vendor: GeoGebra GmbH
 website: https://www.geogebra.org/classic
 first_party_domains:
 - geogebra.github.io
-updated: '2026-12-10'
-updated_utc: '2026-12-10T14:11:34Z'
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:26:42Z'
 supported_os:
 - name: Windows
   scope: Official installer and portable Classic 6 distributions; executable name sourced from vendor installation guide.
   source: https://geogebra.github.io/docs/reference/en/GeoGebra_Installation/
   source_party: first-party
 - name: macOS
-  scope: Mac App Store Classic 6, app ID 1182481622; executable evidence is from a sampled Classic 6 bundle and should be checked against the installed receipt/version.
+  scope: Mac App Store Classic 6, app ID 1182481622; independent endpoint logs observe its App Store-installed bundle and a sampled Classic 6 plist identifies the main executable. Check the deployed receipt and version.
   source: https://apps.apple.com/us/app/geogebra-classic-6/id1182481622
   source_party: third-party
 indicators:
@@ -36,8 +36,8 @@ platform_indicators:
       source_party: third-party
     paths:
     - value: /Applications/GeoGebra Classic 6.app/Contents/MacOS/GeoGebra Classic 6
-      role: Bundle executable path composed from sampled CFBundleExecutable and observed app bundle name
-      source: https://doesitarm.com/app/geogebra-classic-6
+      role: Main image path combining sampled CFBundleExecutable with an endpoint-observed App Store-installed bundle under /Applications; verify installed version
+      source: https://www.macuser.de/threads/volumen-wird-nicht-mehr-angezeigt-synology-drive-client-kann-nicht-mehr-installiert-werden.935969/page-2
       source_party: third-party
 recent_research: []
 ---
@@ -63,7 +63,7 @@ The vendor's guide labels its available Linux portable bundle as **Classic 5** a
 
 On Windows, GeoGebra's [installation guide](https://geogebra.github.io/docs/reference/en/GeoGebra_Installation/) explicitly names `GeoGebra.exe` for Classic 6. A fixed installation path is not asserted because installer, portable, and user-selected locations differ. The vendor's [troubleshooting guide](https://help.geogebra.org/hc/en-us/articles/10469406775581-Installation) describes a user data directory under `%APPDATA%\GeoGebra` for Classic 6, but that is not an executable path and is excluded from generated path detections.
 
-On macOS, a [sampled Classic 6 Info.plist](https://doesitarm.com/app/geogebra-classic-6) names `CFBundleExecutable` as `GeoGebra Classic 6` and bundle ID `org.geogebra6.mac`. A [Homebrew cask inventory](https://formulae.brew.sh/cask/geogebra) observes the `GeoGebra Classic 6.app` bundle at `/Applications/`. Together they support `/Applications/GeoGebra Classic 6.app/Contents/MacOS/GeoGebra Classic 6` as a package-family executable lead. Because the plist sample is older than the current store release and Homebrew distributes a different channel, confirm the installed Mac App Store receipt, exact executable path, and bundle ID before attributing a hit to that edition.
+On macOS, a [sampled Classic 6 Info.plist](https://doesitarm.com/app/geogebra-classic-6) names `CFBundleExecutable` as `GeoGebra Classic 6` and bundle ID `org.geogebra6.mac`. An independent [EtreCheck endpoint log](https://www.macuser.de/threads/volumen-wird-nicht-mehr-angezeigt-synology-drive-client-kann-nicht-mehr-installiert-werden.935969/page-2) labels `GeoGebra Classic 6 Login Helper` as **App Store - installed** and places it inside `/Applications/GeoGebra Classic 6.app/Contents/Library/LoginItems/`. This ties the observed bundle to the Mac App Store channel and supports `/Applications/GeoGebra Classic 6.app/Contents/MacOS/GeoGebra Classic 6` as a version-scoped main-image lead. The plist and log are separate historical samples; confirm the installed Store receipt, main executable, bundle ID, signature, and version on managed endpoints.
 
 ## Network telemetry
 
@@ -79,7 +79,7 @@ The GeoGebra project began in **2001** at the University of Salzburg in **Austri
 
 ## Analyst notes
 
-The generated Windows process hunt targets the vendor-named Classic 6 executable. The macOS process and path hunts are supported by an observed Classic 6 bundle layout, but are not an exact binary sample of the current Mac App Store release. Check the installed package's `org.geogebra6.mac` identifier, `_MASReceipt`, signing record, and version. Do not conflate Classic 6 with Classic 5, the standalone GeoGebra calculators, or browser-only use.
+The generated Windows process hunt targets the vendor-named Classic 6 executable. The macOS process and path hunts combine a sampled plist with an independently observed App Store installation, but are not a binary sample of the current release. Check the installed package's `org.geogebra6.mac` identifier, `_MASReceipt`, signing record, and version. Do not conflate Classic 6 with Classic 5, the standalone GeoGebra calculators, or browser-only use.
 
 ## TPRM intake considerations
 
@@ -101,6 +101,7 @@ No six-month report specifically about exploitation, malware abuse, or compromis
 - [GeoGebra Classic 6 Mac App Store identity and icon](https://apps.apple.com/us/app/geogebra-classic-6/id1182481622) (Third party)
 - [Sampled Classic 6 Info.plist executable and bundle ID](https://doesitarm.com/app/geogebra-classic-6) (Third party; older version)
 - [Homebrew Classic 6 application bundle path](https://formulae.brew.sh/cask/geogebra) (Third party; different distribution)
+- [EtreCheck log of App Store-installed Classic 6 bundle and login helper path](https://www.macuser.de/threads/volumen-wird-nicht-mehr-angezeigt-synology-drive-client-kann-nicht-mehr-installiert-werden.935969/page-2) (Third party; historical endpoint observation)
 - [GeoGebra GmbH legal identity and country](https://www.geogebra.org/tos) (First party)
 - [GeoGebra project founding history](https://www.wipo.int/amc/en/domains/decisions/text/2016/d2016-1419.html) (Third party)
 - [NVD CPE search endpoint](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=GeoGebra%20Classic%206) (Third party; zero candidates at review)

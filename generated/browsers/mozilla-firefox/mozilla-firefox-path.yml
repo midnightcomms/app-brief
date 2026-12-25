@@ -3,7 +3,7 @@ id: 61679631-1a3d-55f8-a313-9c76758f694e
 description: Finds Mozilla Firefox process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://github.com/ScoopInstaller/Extras/blob/master/bucket/firefox.json
 falsepositives:

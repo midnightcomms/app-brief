@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Deskflow; corroborate with pa
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://github.com/deskflow/deskflow/blob/v1.27.0/src/apps/deskflow-core/CMakeLists.txt
 - https://github.com/flathub/org.deskflow.deskflow/blob/master/org.deskflow.deskflow.yml

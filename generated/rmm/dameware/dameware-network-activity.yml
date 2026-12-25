@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Sola
   Dameware; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://documentation.solarwinds.com/en/success_center/dameware/content/install-dameware-client-centralized.htm
 - https://lolrmm.io/tools/dameware/

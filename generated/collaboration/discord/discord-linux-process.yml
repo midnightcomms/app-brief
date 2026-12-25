@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Discord; corroborate with pac
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://github.com/flathub/com.discordapp.Discord/blob/1b4bec9dbbb2460c5a695dcb4b943b3937dcff3a/discord.sh
 falsepositives:

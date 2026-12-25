@@ -6,5 +6,5 @@ cpe:
   scope_note: NVD associates this family with older TurboMeeting server-side vulnerabilities; the mapping does not by itself
     establish that a Windows or macOS client is affected.
 cves: []
-checked_utc: '2026-12-15T20:09:59Z'
-window_start_utc: '2026-06-15'
+checked_utc: '2026-12-25T16:29:28Z'
+window_start_utc: '2026-06-25'

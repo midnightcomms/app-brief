@@ -3,55 +3,51 @@ cpe:
   identifiers:
   - cpe:2.3:a:microsoft:azure_connected_machine_agent:1.65:*:*:*:*:*:*:*
   source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Azure%20Connected%20Machine%20Agent
-  scope_note: NVD has a versioned 1.65 CPE. It is a product identity lead, not a claim that current agent
-    1.70 is vulnerable. Three additional listed CVEs are explicitly vendor-confirmed in bundled PowerShell
-    or Go components of agent 1.70; they are not direct agent-code CVEs.
+  scope_note: NVD has a versioned 1.65 CPE. It is a product identity lead, not a claim that current agent 1.70 is vulnerable.
+    Three additional listed CVEs are explicitly vendor-confirmed in bundled PowerShell or Go components of agent 1.70; they
+    are not direct agent-code CVEs.
 cve_basis: vendor-advisory
 cves:
-- id: CVE-2026-47632
-  published_utc: '2026-07-14'
-  summary: Improper TLS certificate validation may allow adjacent-network privilege escalation on Azure
-    Connected Machine Agent versions before 1.65.
-  score: 8.8
-  score_version: '3.1'
-  severity: High
-  evidence_url: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-47632
-  scope_note: Product-specific Microsoft advisory and release-note confirmation; Windows and Linux 1.65
-    strengthened TLS validation.
-- id: CVE-2026-111497
-  published_utc: '2026-10-22'
-  summary: A buffer overflow in the bundled PowerShell Brotli decoder can disclose memory, cause denial
-    of service, or potentially execute code when processing crafted compressed data.
-  score: 9.8
-  score_version: '3.1'
-  severity: CRITICAL
-  evidence_url: https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes
-  scope_note: Microsoft confirms bundled PowerShell/Guest Config fixes in agent 1.70 for Windows and Linux.
-    This is inherited component exposure, not a direct azcmagent code defect; confirm bundled version
-    on installed agent. The vendor explicitly says pre-1.70 agents include an affected PowerShell build
-    for CVE-2026-111497.
 - id: CVE-2026-114148
   published_utc: '2026-10-29'
-  summary: Incorrect default permissions in bundled PowerShell ASP.NET Core can permit an authorized local
-    attacker to elevate privileges.
+  summary: Incorrect default permissions in bundled PowerShell ASP.NET Core can permit an authorized local attacker to elevate
+    privileges.
   score: 7.8
   score_version: '3.1'
   severity: HIGH
   evidence_url: https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes
-  scope_note: Microsoft confirms bundled PowerShell/Guest Config fixes in agent 1.70 for Windows and Linux.
-    This is inherited component exposure, not a direct azcmagent code defect; confirm bundled version
-    on installed agent. The vendor explicitly says pre-1.70 agents include an affected PowerShell build
-    for CVE-2026-111497.
+  scope_note: Microsoft confirms bundled PowerShell/Guest Config fixes in agent 1.70 for Windows and Linux. This is inherited
+    component exposure, not a direct azcmagent code defect; confirm bundled version on installed agent. The vendor explicitly
+    says pre-1.70 agents include an affected PowerShell build for CVE-2026-111497.
+- id: CVE-2026-111497
+  published_utc: '2026-10-22'
+  summary: A buffer overflow in the bundled PowerShell Brotli decoder can disclose memory, cause denial of service, or potentially
+    execute code when processing crafted compressed data.
+  score: 9.8
+  score_version: '3.1'
+  severity: CRITICAL
+  evidence_url: https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes
+  scope_note: Microsoft confirms bundled PowerShell/Guest Config fixes in agent 1.70 for Windows and Linux. This is inherited
+    component exposure, not a direct azcmagent code defect; confirm bundled version on installed agent. The vendor explicitly
+    says pre-1.70 agents include an affected PowerShell build for CVE-2026-111497.
 - id: CVE-2026-111943
   published_utc: '2026-10-21'
-  summary: Bundled Go crypto/x509 trust handling can continue accepting withdrawn intermediate certificates
-    on hosts whose trust stores were not updated; the agent updates Go in version 1.70.
+  summary: Bundled Go crypto/x509 trust handling can continue accepting withdrawn intermediate certificates on hosts whose
+    trust stores were not updated; the agent updates Go in version 1.70.
   score: 6.8
   score_version: '3.1'
   severity: MEDIUM
   evidence_url: https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes
-  scope_note: Microsoft confirms bundled Go runtime update to 1.26.10 in agent 1.70 for Windows and Linux
-    to address this CVE. This is inherited component exposure, not a direct azcmagent code defect; confirm
-    bundled version on installed agent.
-checked_utc: '2026-12-15T20:18:06Z'
-window_start_utc: '2026-06-15'
+  scope_note: Microsoft confirms bundled Go runtime update to 1.26.10 in agent 1.70 for Windows and Linux to address this
+    CVE. This is inherited component exposure, not a direct azcmagent code defect; confirm bundled version on installed agent.
+- id: CVE-2026-47632
+  published_utc: '2026-07-14'
+  summary: Improper TLS certificate validation may allow adjacent-network privilege escalation on Azure Connected Machine
+    Agent versions before 1.65.
+  score: 8.8
+  score_version: '3.1'
+  severity: High
+  evidence_url: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-47632
+  scope_note: Product-specific Microsoft advisory and release-note confirmation; Windows and Linux 1.65 strengthened TLS validation.
+checked_utc: '2026-12-25T16:29:28Z'
+window_start_utc: '2026-06-25'

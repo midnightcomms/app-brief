@@ -3,7 +3,7 @@ id: 2c9ffaba-60cc-576d-a6d2-78b413f69dd7
 description: Finds iTunes for Windows process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://pcwindows.tistory.com/613
 falsepositives:

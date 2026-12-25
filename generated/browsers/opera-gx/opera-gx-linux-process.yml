@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Opera GX; corroborate with pa
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://github.com/flathub/com.opera.opera-gx/blob/master/com.opera.opera-gx.yaml
 falsepositives:

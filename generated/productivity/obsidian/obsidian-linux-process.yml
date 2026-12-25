@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Obsidian; corroborate with pa
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://forum.obsidian.md/t/font-picker-crashes-obsidian/119627
 falsepositives:

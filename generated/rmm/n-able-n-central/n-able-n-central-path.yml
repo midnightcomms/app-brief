@@ -3,7 +3,7 @@ id: 347bfcfc-c0c1-54a3-a01e-c84729db282b
 description: Finds N-able N-central process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://lolrmm.io/api/rmm_tools.json
 falsepositives:

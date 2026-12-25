@@ -4126,3 +4126,90 @@ Blender Foundation:
   fact_scope: organization
   entity: Blender Foundation
   reviewed_utc: '2026-12-22T20:18:08Z'
+Strawberry Music Player project:
+  year: 2018
+  country: Not established
+  source: https://forum.strawberrymusicplayer.org/topic/401/version-1-0-0-released
+  source_party: first-party
+  fact_scope: project
+  entity: Strawberry Music Player initial release, not a corporate formation date
+  reviewed_utc: '2026-12-25T16:32:38Z'
+Bilal Elmoussaoui:
+  year: null
+  country: Not established
+  source: https://flathub.org/apps/com.belmoussaoui.Authenticator
+  source_party: third-party
+  fact_scope: project
+  entity: Individual developer shown for Authenticator; no corporate formation or country was established
+  reviewed_utc: '2026-12-25T16:33:24Z'
+Yubico AB:
+  year: 2007
+  country: Sweden
+  source: https://investors.yubico.com/en/about-yubico/
+  source_party: first-party
+  fact_scope: organization
+  reviewed_utc: '2026-12-25T16:33:55Z'
+Todoist Inc.:
+  year: 2007
+  country: United States
+  source: https://trustcenter.todoist.net/faq?s=8xrohdtrltu7ddzfx92eu
+  source_party: first-party
+  fact_scope: organization
+  entity: Todoist operating company; original product history is distinct from incorporation
+  reviewed_utc: '2026-12-25T16:33:55Z'
+Ungoogled Software project:
+  year: null
+  country: Not established
+  source: https://github.com/ungoogled-software
+  source_party: first-party
+  fact_scope: project
+  entity: Open-source browser project, not a verified incorporated company
+  reviewed_utc: '2026-12-25T16:33:55Z'
+Intel Corporation:
+  year: 1968
+  country: United States
+  source: https://www.intel.com/content/www/us/en/history/virtual-vault/articles/intels-founding.html
+  source_party: first-party
+  fact_scope: organization
+  reviewed_utc: '2026-12-25T16:33:55Z'
+Ookla, LLC:
+  year: 2006
+  country: United States
+  source: https://newsroom.accenture.com/news/2026/accenture-to-acquire-ookla-to-strengthen-network-intelligence-and-experience-with-data-and-ai-for-enterprises
+  source_party: third-party
+  country_source: https://www.itu.int/en/ITU-T/Workshops-and-Seminars/qos/20221017/Documents/Global%20Approaches%20to%20Regulatory%20Challenges.pdf
+  country_source_party: third-party
+  fact_scope: organization
+  reviewed_utc: '2026-12-25T16:33:55Z'
+QuickLook project (Paddy Xu):
+  year: null
+  country: Not established
+  source: https://github.com/QL-Win/QuickLook
+  source_party: first-party
+  fact_scope: project
+  entity: Open-source QuickLook project; no separate company was established
+  reviewed_utc: '2026-12-25T16:33:55Z'
+Brother Industries, Ltd.:
+  year: 1908
+  country: Japan
+  source: https://careers.brother.com/home-usa
+  source_party: first-party
+  fact_scope: organization
+  entity: Brother Industries Limited
+  reviewed_utc: '2026-12-25T16:42:46Z'
+Steven Mayall:
+  year: 2008
+  country: Not established
+  source: https://googlesystem.blogspot.com/2010/03/musicbee-web-centric-music-manager.html
+  source_party: third-party
+  fact_scope: project
+  entity: MusicBee first release, not an individual developer founding date
+  reviewed_utc: '2026-12-25T16:42:46Z'
+64 Characters UG (haftungsbeschränkt):
+  year: null
+  country: Germany
+  source: https://www.64characters.com/impressum/
+  source_party: first-party
+  fact_scope: organization
+  entity: Registered Berlin company; founding year not established
+  reviewed_utc: '2026-12-25T16:42:46Z'

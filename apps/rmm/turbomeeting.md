@@ -74,8 +74,8 @@ cve_snapshot:
   cve_basis: cpe
   count_status: unknown
   count_note: The NVD API returned HTTP 429 during this review, so a complete six-month CPE query could not be verified.
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:19:36Z'
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:43:13Z'
 platform_indicators:
   macOS:
     processes:
@@ -128,7 +128,7 @@ Ask whether the deployment is an on-premises appliance or hosted service; identi
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-25 through 2026-12-25 UTC and associated with the mapped CPE family; checked 2026-12-25T16:29:28Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

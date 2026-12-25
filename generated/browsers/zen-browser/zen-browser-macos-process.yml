@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Zen; corroborate with package
   path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://github.com/zen-browser/desktop/issues/13930
 falsepositives:

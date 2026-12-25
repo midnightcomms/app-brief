@@ -1,0 +1,21 @@
+title: Strawberry Music Player Linux Process Presence
+id: 844ee9eb-f816-5a1c-91b7-f917435b75e6
+description: Finds Linux processes associated with Strawberry Music Player; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-25'
+references:
+- https://github.com/flathub/org.strawberrymusicplayer.strawberry/blob/master/strawberry-wrapper
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /strawberry
+  condition: selection

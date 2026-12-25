@@ -1,0 +1,7 @@
+// Application: Characters
+// Category: utilities
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where (FileName =~ "gjs-console" and ProcessCommandLine contains "/app/bin/gnome-characters")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

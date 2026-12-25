@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Real
   Connect (Server); review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://help.realvnc.com/hc/en-us/articles/360002253158-Network-Access-Requirements
 - https://help.realvnc.com/hc/en-us/articles/360002253218-Starting-and-Stopping-RealVNC-Connect

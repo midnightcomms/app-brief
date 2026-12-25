@@ -1,0 +1,21 @@
+title: Characters Linux Process Presence
+id: 7d0583fc-3c95-5274-91bd-1434261c3e12
+description: Finds Linux processes associated with Characters; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-25'
+references:
+- https://github.com/GNOME/gnome-characters/blob/main/src/meson.build
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /gjs-console
+    CommandLine|contains: /app/bin/gnome-characters
+  condition: selection_guarded_1

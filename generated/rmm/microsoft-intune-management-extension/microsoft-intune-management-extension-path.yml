@@ -4,7 +4,7 @@ description: Finds Microsoft Intune Management Extension process images in docum
   installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://learn.microsoft.com/en-us/intune/device-management/tools/management-extension-windows
 - https://learn.microsoft.com/en-us/intune/fundamentals/endpoints

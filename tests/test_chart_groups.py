@@ -21,9 +21,22 @@ import chart_groups  # noqa: E402
 class ChartGroupTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.records = json.loads((ROOT / "data" / "rankings" / "desktop.json")
-                                 .read_text(encoding="utf-8"))["applications"]
+        current = json.loads((ROOT / "data" / "rankings" / "desktop.json")
+                             .read_text(encoding="utf-8"))["applications"]
         cls.payload = yaml.safe_load(chart_groups.GROUPS.read_text(encoding="utf-8"))
+        by_key = {(record["source_type"],
+                   str(record[chart_groups.IDENTITY_KEYS[record["source_type"]]])): record
+                  for record in current}
+        cls.records = []
+        for group in cls.payload["groups"]:
+            for member in group["members"]:
+                kind, product_id = member["source_type"], str(member["source_id"])
+                cls.records.append(copy.deepcopy(by_key.get((kind, product_id), {
+                    "source_type": kind,
+                    chart_groups.IDENTITY_KEYS[kind]: product_id,
+                    "supported_os": [chart_groups.OS_NAMES[kind]],
+                    "store_url": member["identity_source"],
+                })))
 
     def load_mutated(self, change, linked=None):
         payload = copy.deepcopy(self.payload)
@@ -151,6 +164,13 @@ class ChartGroupTests(unittest.TestCase):
                               .update(scope_note=""))
 
     def test_first_party_sources_are_pinned_to_product_hosts(self):
+        def change_thunderbird_github(data, source):
+            group = next(item for item in data["groups"]
+                         if item["slug"] == "thunderbird-esr")
+            member = next(item for item in group["members"]
+                          if item["corroboration_source"].startswith("https://github.com/"))
+            member["corroboration_source"] = source
+
         with self.assertRaisesRegex(ValueError, "first-party identity source"):
             self.load_mutated(lambda data: data["groups"][0]
                               .update(identity_evidence="https://unrelated.example/claim"))
@@ -161,11 +181,11 @@ class ChartGroupTests(unittest.TestCase):
             self.load_mutated(lambda data: data["groups"][0]["members"][0]
                               .update(corroboration_source="https://unrelated.example/claim"))
         with self.assertRaisesRegex(ValueError, "first-party corroboration"):
-            self.load_mutated(lambda data: data["groups"][4]["members"][0]
-                              .update(corroboration_source="https://github.com/thunderbird/unrelated/blob/main/settings.py"))
+            self.load_mutated(lambda data: change_thunderbird_github(
+                data, "https://github.com/thunderbird/unrelated/blob/main/settings.py"))
         with self.assertRaisesRegex(ValueError, "first-party corroboration"):
-            self.load_mutated(lambda data: data["groups"][4]["members"][0]
-                              .update(corroboration_source="https://github.com/thunderbird/thunderbird-website/../other"))
+            self.load_mutated(lambda data: change_thunderbird_github(
+                data, "https://github.com/thunderbird/thunderbird-website/../other"))
         with self.assertRaisesRegex(ValueError, "identity evidence"):
             self.load_mutated(lambda data: data["groups"][0]
                               .update(identity_evidence="https://todoist.com:bad/downloads"))
@@ -182,8 +202,8 @@ class ChartGroupTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             source = Path(folder) / "groups.yml"
             raw = chart_groups.GROUPS.read_text(encoding="utf-8")
-            source.write_text(raw.replace("  title: Todoist\n",
-                                          "  title: Impostor\n  title: Todoist\n", 1),
+            source.write_text(raw.replace("  title: ",
+                                          "  title: Impostor\n  title: ", 1),
                               encoding="utf-8")
             with patch.object(chart_groups, "GROUPS", source):
                 with self.assertRaisesRegex(ValueError, "duplicate YAML key"):

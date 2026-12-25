@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=GNOME+Characters
+  scope_note: The reviewed NVD keyword search for GNOME Characters returned no exact current application CPE. Similar names,
+    distribution wrappers, and dependencies are excluded.
+cves: []
+checked_utc: '2026-12-25T16:29:28Z'
+window_start_utc: '2026-06-25'

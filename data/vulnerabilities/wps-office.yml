@@ -8,5 +8,5 @@ cpe:
     build requires separate platform/version validation; a matching family is not evidence that every family CVE affects this
     Flatpak.
 cves: []
-checked_utc: '2026-12-15T20:09:59Z'
-window_start_utc: '2026-06-15'
+checked_utc: '2026-12-25T16:29:28Z'
+window_start_utc: '2026-06-25'

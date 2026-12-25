@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Beyo
   Remote Support; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://docs.beyondtrust.com/rs/docs/deploy-jump-clients
 - https://docs.beyondtrust.com/rs/v26.1/docs/on-prem-network

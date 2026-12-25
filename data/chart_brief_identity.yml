@@ -1,7 +1,15 @@
 # Identity-only links. The chart records remain in progress; these links do not
 # attribute a brief's endpoint indicators to an exact store package.
-reviewed_utc: '2026-12-10T14:21:44Z'
+reviewed_utc: '2026-12-25T16:46:39Z'
 links:
+- source_type: windows
+  source_id: 9MWF2DWS5Z9N
+  brief_slug: todoist
+  identity_source: https://www.microsoft.com/en-us/p/todoist-to-do-list-calendar/9mwf2dws5z9n
+  corroboration_source: https://www.todoist.com/help/todoist/troubleshooting/install-todoist-for-windows-as-an-msix-app-VHhgnNqiV
+  corroboration_party: first-party
+  scope_note: Todoist links this exact Store item from its Windows MSIX guide. Microsoft Store metadata names package family 88449BC3.TodoistPlannerCalendarMSIX_71ef4824z52ta, but no Store-scoped executable image was verified. The Windows chart identity remains in progress while the Mac Store chart is completed in the shared brief.
+  status: in-progress
 - source_type: linux
   source_id: org.mozilla.thunderbird
   brief_slug: mozilla-thunderbird
@@ -169,39 +177,12 @@ links:
   corroboration_party: first-party
   status: in-progress
 - source_type: windows
-  source_id: 9PH1GL95P3WF
-  brief_slug: windirstat
-  identity_source: https://www.microsoft.com/en-us/p/windirstat/9ph1gl95p3wf
-  scope_note: The official download page links exact Store ID. Official build script produces WinDirStat.exe
-    and MSIX but a Store package image path is not verified.
-  corroboration_source: https://windirstat.net/download
-  corroboration_party: first-party
-  status: in-progress
-- source_type: windows
-  source_id: 9NXQXXLFST89
-  brief_slug: disney-plus
-  identity_source: https://www.microsoft.com/en-us/p/disney/9nxqxxlfst89
-  corroboration_source: https://help.disneyplus.com/article/disneyplus-en-il-windows
-  corroboration_party: first-party
-  scope_note: Disney+ confirms a Store app; the new brief is web-service scope and has no current Store executable/path/signature
-  status: in-progress
-- source_type: windows
   source_id: 9PFHDSF91B9R
   brief_slug: pinterest
   identity_source: https://www.microsoft.com/en-us/p/pinterest/9pfhdsf91b9r
   corroboration_source: https://newsroom.pinterest.com/company/
   corroboration_party: first-party
   scope_note: Pinterest web service is official, but the Store PWA package has no current package-specific executable/path/signature
-  status: in-progress
-- source_type: macos
-  source_id: '1182481622'
-  brief_slug: geogebra-classic-6
-  identity_source: https://apps.apple.com/at/app/geogebra-classic-6/id1182481622
-  corroboration_source: https://geogebra.github.io/docs/reference/en/GeoGebra_Installation/
-  corroboration_party: first-party
-  scope_note: Vendor guide links exact Mac Store ID; sampled Classic 6 Info.plist provides Mac executable and Homebrew
-    records bundle path, but sampled evidence is older/cross-channel. Keep chart in progress pending current Store
-    receipt.
   status: in-progress
 - source_type: macos
   source_id: '6667100978'
@@ -237,14 +218,6 @@ links:
   corroboration_source: https://github.com/flathub/org.azahar_emu.Azahar/blob/master/org.azahar_emu.Azahar.json
   corroboration_party: third-party
   scope_note: The exact Flathub manifest builds Azahar, but the launcher path is contextual and a current installed emulator image path has not been verified. Keep this package chart in progress while retaining one product card.
-  status: in-progress
-- source_type: linux
-  source_id: be.alexandervanhee.gradia
-  brief_slug: gradia
-  identity_source: https://flathub.org/apps/be.alexandervanhee.gradia
-  corroboration_source: https://github.com/flathub/be.alexandervanhee.gradia/blob/master/be.alexandervanhee.gradia.json
-  corroboration_party: third-party
-  scope_note: The exact Flathub manifest declares the Gradia command, but the expected /app/bin path is contextual and has not been observed for an installed package. Keep this chart in progress while retaining one product card.
   status: in-progress
 - source_type: windows
   source_id: 9PM6W4F0XW3H

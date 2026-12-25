@@ -1,0 +1,24 @@
+title: WinDirStat Application Path Presence
+id: 217f613f-e9ac-5890-9f20-a0b796dbad23
+description: Finds WinDirStat process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-25'
+references:
+- https://berrytool.com/msstore/?q=9PH1GL95P3WF
+- https://github.com/windirstat/windirstat/blob/master/setup/store/Package.appxmanifest.template
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \WinDirStat.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\WinDirStatTeam.WinDirStat_
+  condition: selection_name and selection_path

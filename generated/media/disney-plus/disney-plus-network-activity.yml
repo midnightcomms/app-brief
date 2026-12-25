@@ -1,0 +1,25 @@
+title: Disney+ Process Network Activity
+id: d7b3cdef-786c-5ffa-9fa8-a50c012776b7
+description: Finds network connections by Windows processes associated with Disney+;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-25'
+references:
+- https://help.disneyplus.com/article/disneyplus-introduction?redirect=false
+- https://www.processchecker.com/file/DisneyPlus.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \DisneyPlus.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Disney.37853FC22B2CE_
+  condition: selection_name and selection_path

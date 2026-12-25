@@ -5,8 +5,8 @@ category: ai-tools
 summary: Anthropic's macOS client for Claude chat, Cowork, Code sessions, and local integrations.
 vendor: Anthropic
 website: https://claude.com/download
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:19:36Z'
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:40:36Z'
 supported_os:
 - name: macOS
   scope: Native Claude Desktop; Anthropic lists macOS 13 or later and a universal Intel/Apple Silicon PKG.
@@ -99,12 +99,11 @@ The main Mac image is `Claude`, capitalized; the lowercase `claude` executable u
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 2.** These CVEs were published from 2026-06-15 through 2026-12-15 UTC and mention this product explicitly; checked 2026-12-15T20:18:06Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 1.** These CVEs were published from 2026-06-25 through 2026-12-25 UTC and mention this product explicitly; checked 2026-12-25T16:29:28Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
 | [CVE-2026-86063](https://nvd.nist.gov/vuln/detail/CVE-2026-86063) | 2026-10-13 | Before Claude Code 2.1.179, the shared Claude Code and Claude Desktop plugin installation flow could resolve a SHA-shaped Git branch instead of the pinned commit, allowing a malicious plugin repository to supply different code when a user installed it. | 7.5 (v4.0, HIGH) |
-| [CVE-2026-7574](https://nvd.nist.gov/vuln/detail/CVE-2026-7574) | 2026-06-24 | Claude Desktop Cowork VM images observed in macOS builds 1.1348.0 through 1.2278.0 were trusted using file presence and a version marker without validating image content; a local attacker could replace the image and persist code in the VM with access to host-mounted directories. A fixed Desktop version was not verified in this NVD record. | 8.7 (v3.1, HIGH) |
 
 ## Threat intelligence and security research
 

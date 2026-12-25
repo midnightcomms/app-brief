@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Action1 for application inv
   and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://lolrmm.io/api/rmm_tools.json
 falsepositives:

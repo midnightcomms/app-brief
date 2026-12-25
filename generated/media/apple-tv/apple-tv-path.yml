@@ -3,7 +3,7 @@ id: c700625f-62e3-5010-b316-cce633d30510
 description: Finds Apple TV process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://www.bleepingcomputer.com/forums/t/816936/one-friend-has-unknown-rootkit-infection/
 falsepositives:

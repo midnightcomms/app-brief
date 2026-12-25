@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Nextcloud Desktop; corroborat
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://github.com/flathub/com.nextcloud.desktopclient.nextcloud/blob/6b546e63f16730896ef2bdfe1e1612bd2c32dec6/com.nextcloud.desktopclient.nextcloud.yml
 falsepositives:

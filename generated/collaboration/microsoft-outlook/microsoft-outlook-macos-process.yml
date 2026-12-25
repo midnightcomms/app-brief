@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Microsoft Outlook; corroborat
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://learn.microsoft.com/en-us/answers/questions/4635662/microsoft-outlook-for-mac-version-16-84-fails-to-o
 falsepositives:

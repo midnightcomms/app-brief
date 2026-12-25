@@ -1,0 +1,25 @@
+title: Disney+ Application Process Presence
+id: 35488f83-45c8-50a8-a5b7-861bc756070e
+description: Finds Windows processes associated with Disney+ for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-25'
+references:
+- https://help.disneyplus.com/article/disneyplus-introduction?redirect=false
+- https://www.processchecker.com/file/DisneyPlus.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \DisneyPlus.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Disney.37853FC22B2CE_
+  condition: selection_name and selection_path

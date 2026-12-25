@@ -1,0 +1,25 @@
+title: Diagnostic Data Viewer Process Network Activity
+id: 9e5b4a3f-426f-5f93-af81-c6ca362e62aa
+description: Finds network connections by Windows processes associated with Diagnostic
+  Data Viewer; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-25'
+references:
+- https://learn.microsoft.com/de-ch/answers/questions/4326050/diagnosticdataviewer-exe-funktioniert-nicht-mehr
+- https://www.bleepingcomputer.com/forums/t/736988/please-help-infected-im-not-sure-what-to-call-it/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \DiagnosticDataViewer.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Microsoft.DiagnosticDataViewer_
+  condition: selection_name and selection_path

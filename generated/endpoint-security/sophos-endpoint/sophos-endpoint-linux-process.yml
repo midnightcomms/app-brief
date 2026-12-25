@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Sophos Endpoint; corroborate 
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://docs.sophos.com/esg/spl/en-US/help/ServerProtectionAgent/index.html
 - https://docs.sophos.com/esg/spl/en-us/help/ServerProtectionAgentLogs/index.html

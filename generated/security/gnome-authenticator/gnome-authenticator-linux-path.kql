@@ -1,0 +1,7 @@
+// Application: Authenticator
+// Category: security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("authenticator") and (FolderPath startswith "/app/bin/authenticator")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

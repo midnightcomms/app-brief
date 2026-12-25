@@ -1,0 +1,24 @@
+title: QuickLook Application Process Presence
+id: 27838c42-99e8-5018-b3d1-8312fbd43d2e
+description: Finds Windows processes associated with QuickLook for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-25'
+references:
+- https://www.file.net/process/quicklook.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \QuickLook.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\21090PaddyXu.QuickLook_
+  condition: selection_name and selection_path

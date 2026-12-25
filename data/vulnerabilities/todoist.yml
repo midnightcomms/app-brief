@@ -1,0 +1,10 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:doist:todoist:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Todoist
+  scope_note: NVD has two versioned Doist Todoist application names. The family identifies the product, but the old versioned
+    entries do not establish the current Mac App Store build or cloud service as vulnerable.
+cves: []
+checked_utc: '2026-12-25T16:29:28Z'
+window_start_utc: '2026-06-25'

@@ -6,8 +6,8 @@ summary: Desktop environment for downloading and running local language models a
   API server.
 vendor: Element Labs Inc.
 website: https://lmstudio.ai/
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:19:36Z'
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:40:36Z'
 supported_os:
 - name: Windows
   scope: Official desktop availability; executable evidence for this OS, if any, is stated separately.
@@ -153,7 +153,7 @@ The exact Flathub manifest has command lmstudio and an inline script exec zypak-
 
 ## CVEs published in the past six months
 
-**CNA advisory CVEs: at least 6.** The linked CNA advisories assign these CVE IDs in the 2026-06-15 through 2026-12-15 UTC publication window; checked 2026-12-15T20:18:06Z. NVD indexed 6 of 6 at review time. Scores and fixed versions come from the linked CNA advisories. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
+**CNA advisory CVEs: at least 6.** The linked CNA advisories assign these CVE IDs in the 2026-06-25 through 2026-12-25 UTC publication window; checked 2026-12-25T16:29:28Z. NVD indexed 6 of 6 at review time. Scores and fixed versions come from the linked CNA advisories. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

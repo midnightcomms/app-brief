@@ -3,7 +3,7 @@ id: 42eb2728-05c3-50ed-9271-26783a411713
 description: Finds Kaseya VSA 9 process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://lolrmm.io/api/rmm_tools.json
 falsepositives:

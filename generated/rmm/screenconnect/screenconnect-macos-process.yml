@@ -4,7 +4,7 @@ description: Finds macOS processes associated with ScreenConnect; corroborate wi
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://jamesvincent.co.uk/2026/02/20/how-to-preconfigure-apple-privacy-settings-within-intune-for-macos-devices/
 falsepositives:

@@ -13,8 +13,8 @@ chart_aliases:
   corroboration_source: https://techdows.com/download-affinity-designer-for-pc-windows-11-10-mac.html
   scope_note: Exact Store product is unified Affinity 3.x by Canva. An observed Canva.Affinity_ WindowsApps
     path contains App/Affinity.exe. Legacy Serif Affinity Photo/Designer/Publisher 2 are excluded.
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:19:36Z'
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:40:36Z'
 supported_os:
 - name: Windows
   scope: Unified Affinity by Canva 3.x, Microsoft Store and separate publisher EXE/MSIX download channels;
@@ -93,10 +93,16 @@ Several 2026 Canva CVEs describe crafted document parsing and two macOS QuickLoo
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 8.** These CVEs were published from 2026-06-15 through 2026-12-15 UTC and mention this product explicitly; checked 2026-12-15T20:18:06Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 14.** These CVEs were published from 2026-06-25 through 2026-12-25 UTC and mention this product explicitly; checked 2026-12-25T16:29:28Z. No current product CPE is mapped, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
+| [CVE-2026-133515](https://nvd.nist.gov/vuln/detail/CVE-2026-133515) | 2026-12-22 | The Affinity by Canva app before 3.3.4 did not properly validate page information when loading Affinity document files, leading to a NULL pointer dereference. A threat actor could craft an Affinity document that, when opened by a user in Affinity, could result in an application crash. | 2.5 (v3.1, LOW) |
+| [CVE-2026-133514](https://nvd.nist.gov/vuln/detail/CVE-2026-133514) | 2026-12-22 | The Affinity by Canva app before 3.3.4 did not properly validate image dimensions when processing image masks in EPS files, leading to an integer overflow that produced an invalid memory copy length. A threat actor could craft an EPS file that, when opened by a user in Affinity, could result in an application crash. | 2.5 (v3.1, LOW) |
+| [CVE-2026-133513](https://nvd.nist.gov/vuln/detail/CVE-2026-133513) | 2026-12-22 | The Affinity by Canva app before 3.3.4 did not correctly calculate the buffer size when decoding RLE-compressed TGA files with very large dimensions, leading to an integer overflow and subsequent heap overflow. A threat actor could craft a TGA file that, when opened by a user in Affinity, could result in heap memory corruption or an application crash. | 2.5 (v3.1, LOW) |
+| [CVE-2026-133512](https://nvd.nist.gov/vuln/detail/CVE-2026-133512) | 2026-12-22 | The Affinity by Canva app before 3.3.4 did not properly initialize memory when decoding RLE-compressed image data in PSD files, leading to the use of uninitialized memory. A threat actor could craft a PSD file that, when opened by a user in Affinity, could cause leftover heap memory from the same file to be included in the rendered image. | 2.5 (v3.1, LOW) |
+| [CVE-2026-133511](https://nvd.nist.gov/vuln/detail/CVE-2026-133511) | 2026-12-22 | The Affinity by Canva app before 3.3.4 did not properly validate the layer count when parsing PSD files, leading to a NULL pointer dereference. A threat actor could craft a PSD file that, when opened by a user in Affinity, could result in an application crash. | 2.5 (v3.1, LOW) |
+| [CVE-2026-133510](https://nvd.nist.gov/vuln/detail/CVE-2026-133510) | 2026-12-22 | The Affinity by Canva app before 3.3.4 did not perform adequate bounds checking when decoding RLE-compressed image data in PSD files, leading to a heap-based buffer overflow. A threat actor could craft a PSD file that, when opened by a user in Affinity, could result in heap memory corruption or an application crash. | 4.7 (v3.1, MEDIUM) |
 | [CVE-2026-96396](https://nvd.nist.gov/vuln/detail/CVE-2026-96396) | 2026-10-09 | Affinity by Canva for macOS before 3.3.1 can overflow a QuickLook image buffer when Finder previews a crafted Affinity document, potentially crashing the preview extension. | 4.9 (v3.1, MEDIUM) |
 | [CVE-2026-96395](https://nvd.nist.gov/vuln/detail/CVE-2026-96395) | 2026-10-09 | macOS QuickLook thumbnail or preview can disclose adjacent heap data before 3.3.1. | 3.6 (v3.1, LOW) |
 | [CVE-2026-96394](https://nvd.nist.gov/vuln/detail/CVE-2026-96394) | 2026-10-09 | macOS QuickLook thumbnail or preview can read beyond its image buffer before 3.3.1. | 2.9 (v3.1, LOW) |

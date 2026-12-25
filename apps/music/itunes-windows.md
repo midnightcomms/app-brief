@@ -12,8 +12,8 @@ chart_aliases:
   identity_source: https://www.microsoft.com/en-us/p/itunes/9pb2mz1zmb1s
   corroboration_source: https://support.apple.com/en-us/118290
   scope_note: Apple links iTunes for Windows to the Microsoft Store; the Store package process and path are independently observed.
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:19:36Z'
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:40:36Z'
 supported_os:
 - name: Windows
   scope: Exact Microsoft Store product 9PB2MZ1ZMB1S; the observed WindowsApps package inventory is one older build and does not establish every current binary.
@@ -99,7 +99,7 @@ The generated Windows process and path hunts require the Store package prefix to
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-25 through 2026-12-25 UTC and associated with the mapped CPE family; checked 2026-12-25T16:29:28Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 

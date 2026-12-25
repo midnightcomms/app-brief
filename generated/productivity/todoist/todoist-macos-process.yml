@@ -1,0 +1,20 @@
+title: Todoist macOS Process Presence
+id: 31b99fa9-e31f-5bd1-987e-a29d66de987f
+description: Finds macOS processes associated with Todoist; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-25'
+references:
+- https://github.com/streetwriters/notesnook/issues/10558
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/Todoist.app/Contents/MacOS/Todoist
+  condition: selection_guarded_1

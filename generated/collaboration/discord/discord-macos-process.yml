@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Discord; corroborate with pac
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://unit42.paloaltonetworks.com/threat-assessment-north-korean-threat-groups-2024/
 falsepositives:

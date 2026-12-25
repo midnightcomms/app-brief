@@ -3,7 +3,7 @@ id: f3556908-dfdb-5421-9577-8cdcf37cae23
 description: Finds Tactical RMM process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://docs.tacticalrmm.com/howitallworks/
 falsepositives:

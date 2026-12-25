@@ -11,22 +11,27 @@ chart_aliases:
   name: WinDirStat
   identity_source: https://apps.microsoft.com/detail/9ph1gl95p3wf
   corroboration_source: https://windirstat.net/download
-  scope_note: The official download page links exact Store ID. Official build script produces WinDirStat.exe and
-    MSIX but a Store package image path is not verified.
-updated: '2026-12-07'
-updated_utc: '2026-12-07T03:45:50Z'
+  scope_note: The official download page links exact Store ID. The Microsoft delivery catalog binds it to the
+    WinDirStatTeam.WinDirStat family, and the publisher's MSIX build and manifest name WinDirStat.exe as the launch image.
+    The hunt is package-family scoped; confirm the current installed version and signature.
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:27:54Z'
 supported_os:
 - name: Windows
-  scope: Official WinDirStat Microsoft Store MSIX item 9PH1GL95P3WF; current Store executable path not established.
+  scope: Official WinDirStat Microsoft Store MSIX item 9PH1GL95P3WF and its WinDirStatTeam.WinDirStat package family.
   source: https://windirstat.net/download
   source_party: first-party
 indicators:
   binaries:
   - value: WinDirStat.exe
-    role: Official WinDirStat Windows executable across build channels; exact Store path unverified
-    source: https://github.com/windirstat/windirstat/blob/master/build.cmd
+    role: Official MSIX launch executable inside the WinDirStatTeam.WinDirStat Store package family
+    source: https://github.com/windirstat/windirstat/blob/master/setup/store/Package.appxmanifest.template
     source_party: first-party
-  paths: []
+  paths:
+  - value: C:\Program Files\WindowsApps\WinDirStatTeam.WinDirStat_
+    role: Version-independent Store package-family prefix; verify installed package full name and image path
+    source: https://berrytool.com/msstore/?q=9PH1GL95P3WF
+    source_party: third-party
   domains: []
   certificates: []
 recent_research:
@@ -38,6 +43,7 @@ recent_research:
   url: https://blog.gridinsoft.com/offerloader-fake-installers/
   published_utc: '2026-09-11'
   scope_note: Fake installer distribution; official Store package is separate.
+windows_process_path_guard: true
 ---
 
 # WinDirStat
@@ -56,7 +62,7 @@ The reviewed chart item targets **Windows 10 version 1809 or later** for Store/M
 
 ## Endpoint footprint
 
-The [official build script](https://github.com/windirstat/windirstat/blob/master/build.cmd) copies architecture builds to `WinDirStat.exe` and produces Store MSIX packages. The [official download page](https://windirstat.net/download) links the exact Microsoft Store item. No process/path observation tied to the installed Store package family was found, so `WinDirStat.exe` is a product presence lead only; the chart OS remains in progress. Inspect package identity, image path, version, and signature before claiming a Store install.
+The [official MSIX build script](https://github.com/windirstat/windirstat/blob/master/setup/store/build-store-msix.ps1) uses package identity `WinDirStatTeam.WinDirStat`, stages `WinDirStat.exe` at the package root, and packs each architecture into MSIX. Its [application manifest](https://github.com/windirstat/windirstat/blob/master/setup/store/Package.appxmanifest.template) declares `Executable="WinDirStat.exe"` and a Windows desktop target. An independent [Microsoft-delivery catalog view for exact Store ID 9PH1GL95P3WF](https://berrytool.com/msstore/?q=9PH1GL95P3WF) reports package family `WinDirStatTeam.WinDirStat_2386j6qhqh3n2` and the current MSIX bundle. The generated hunt pairs the executable with the version-independent `C:\Program Files\WindowsApps\WinDirStatTeam.WinDirStat_` package prefix. These sources establish package design and catalog identity, rather than a sampled endpoint; validate the actual installed package full name, image path, version, and signature before precise Store attribution. MSI and portable paths are excluded.
 
 ## Network telemetry
 
@@ -64,7 +70,7 @@ Disk scanning and treemap display operate on local or mounted storage; network s
 
 ## Signing certificates
 
-The [project build script](https://github.com/windirstat/windirstat/blob/master/build.cmd) attempts to sign EXE and MSIX artifacts but explicitly continues if signing fails. That build logic does not establish a signer for an installed Store image. Verify the current package publisher and executable Authenticode chain; leaf subject and fingerprint are not established.
+The [project build script](https://github.com/windirstat/windirstat/blob/master/build.cmd) attempts to sign EXE and MSIX artifacts but explicitly continues if signing fails. The [MSIX build defaults](https://github.com/windirstat/windirstat/blob/master/setup/store/build-store-msix.ps1) include manifest publisher `CN=BACE0F4C-E0CC-4A1D-945E-61E8D6D94180`, a Store identity value, not a verified leaf certificate on an installed file. Verify the current package publisher and executable Authenticode chain; leaf subject and fingerprint are not established.
 
 ## Company and iconography
 
@@ -94,6 +100,9 @@ Scanning sensitive local or remote storage may be routine administration; cleanu
 - [WinDirStat official site](https://windirstat.net/) (First party)
 - [Official download page linked to exact Store item](https://windirstat.net/download) (First party)
 - [Official build script with EXE and MSIX](https://github.com/windirstat/windirstat/blob/master/build.cmd) (First party)
+- [Store MSIX build script](https://github.com/windirstat/windirstat/blob/master/setup/store/build-store-msix.ps1) (First party; package identity and staged executable)
+- [Store MSIX manifest template](https://github.com/windirstat/windirstat/blob/master/setup/store/Package.appxmanifest.template) (First party; launch executable)
+- [Microsoft delivery catalog for Store ID 9PH1GL95P3WF](https://berrytool.com/msstore/?q=9PH1GL95P3WF) (Third party; exact package family)
 - [Official project history](https://windirstat.net/background.html) (First party)
 - [German project origin report](https://www.chip.de/news/Mehr-Speicherplatz-ohne-neue-Festplatte-Dieses-Tool-kann-viel-Geld-sparen_185544534.html) (Third party)
 - [Unit 42 fake WinDirStat lure analysis](https://unit42.paloaltonetworks.com/ppi-network-malware-campaign-analysis/) (Third party)

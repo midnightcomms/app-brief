@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Opera Browser; corroborate wi
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://forums.opera.com/topic/86291/broken-text-encoding-after-routine-os-update/3
 falsepositives:

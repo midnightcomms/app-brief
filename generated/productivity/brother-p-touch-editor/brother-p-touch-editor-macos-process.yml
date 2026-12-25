@@ -1,0 +1,21 @@
+title: Brother P-touch Editor macOS Process Presence
+id: 0c9402b4-645d-519d-b8ed-632518de4467
+description: Finds macOS processes associated with Brother P-touch Editor; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-25'
+references:
+- https://www.macuser.de/threads/p-touch-editor-macos-11-crash.863271/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /P-touch Editor
+  condition: selection

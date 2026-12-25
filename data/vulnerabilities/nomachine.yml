@@ -5,5 +5,5 @@ cpe:
   source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=NoMachine
   scope_note: NoMachine application family CPE; edition and affected version must be checked for each CVE.
 cves: []
-checked_utc: '2026-12-15T20:09:59Z'
-window_start_utc: '2026-06-15'
+checked_utc: '2026-12-25T16:29:28Z'
+window_start_utc: '2026-06-25'

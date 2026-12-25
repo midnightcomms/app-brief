@@ -3,7 +3,7 @@ id: 0d0bcb79-6e14-5227-9fe6-5cde0bbd52bf
 description: Finds NoMachine process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://kb.nomachine.com/DT07X00328?s=authentication
 falsepositives:

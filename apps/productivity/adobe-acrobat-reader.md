@@ -5,8 +5,8 @@ category: productivity
 summary: PDF viewer and annotator with optional cloud, signing, and sharing features.
 vendor: Adobe
 website: https://www.adobe.com/acrobat/pdf-reader.html
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:19:36Z'
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:40:36Z'
 supported_os:
 - name: Windows
   scope: Desktop app; feature and version support follow the linked vendor requirements.
@@ -101,7 +101,7 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 36.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 33.** CVEs published from 2026-06-25 through 2026-12-25 UTC and associated with the mapped CPE family; checked 2026-12-25T16:29:28Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
@@ -138,9 +138,6 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 | [CVE-2026-79908](https://nvd.nist.gov/vuln/detail/CVE-2026-79908) | 2026-09-08 | Acrobat Reader is affected by an out-of-bounds write vulnerability that could result in arbitrary code execution in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a malicious file. | 7.8 (v3.1, HIGH) |
 | [CVE-2026-79907](https://nvd.nist.gov/vuln/detail/CVE-2026-79907) | 2026-09-08 | Acrobat Reader is affected by a Double Free vulnerability that could result in arbitrary code execution in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a malicious file. | 7.8 (v3.1, HIGH) |
 | [CVE-2026-48373](https://nvd.nist.gov/vuln/detail/CVE-2026-48373) | 2026-07-17 | Acrobat Reader is affected by a Heap-based Buffer Overflow vulnerability that could result in arbitrary code execution in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a malicious file. | 7.8 (v3.1, HIGH) |
-| [CVE-2020-9713](https://nvd.nist.gov/vuln/detail/CVE-2020-9713) | 2026-06-23 | Adobe Acrobat and Reader versions 2020.009.20074 and earlier, 2020.001.30002, 2017.011.30171 and earlier, and 2015.006.30523 and earlier are affected by an out-of-bounds read vulnerability that could lead to disclosure of sensitive memory. An attacker could leverage this vulnerability to disclose sensitive information. Exploitation of this issue requires… | 5.5 (v3.1, MEDIUM) |
-| [CVE-2020-9711](https://nvd.nist.gov/vuln/detail/CVE-2020-9711) | 2026-06-23 | Acrobat Reader versions 2020.009.20074, 2020.001.30002, 2017.011.30171, 2015.006.30523 and earlier are affected by an out-of-bounds read vulnerability that could lead to disclosure of sensitive memory. An attacker could leverage this vulnerability to disclose sensitive information. Exploitation of this issue requires user interaction in that a victim… | 5.5 (v3.1, MEDIUM) |
-| [CVE-2020-9695](https://nvd.nist.gov/vuln/detail/CVE-2020-9695) | 2026-06-23 | Acrobat Reader versions 2020.009.20074, 2020.001.30002, 2017.011.30171, 2015.006.30523 and earlier are affected by an out-of-bounds write vulnerability that could result in arbitrary code execution in the context of the current user. Exploitation of this issue requires user interaction in that a victim must open a malicious file. | 7.8 (v3.1, HIGH) |
 
 ## Threat intelligence and security research
 

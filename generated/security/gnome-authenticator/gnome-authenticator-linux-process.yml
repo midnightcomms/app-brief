@@ -1,0 +1,21 @@
+title: Authenticator Linux Process Presence
+id: e36603ee-b7d1-528f-8119-2bcd9b28c883
+description: Finds Linux processes associated with Authenticator; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-25'
+references:
+- https://github.com/flathub/com.belmoussaoui.Authenticator/blob/master/com.belmoussaoui.Authenticator.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /authenticator
+  condition: selection

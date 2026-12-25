@@ -6,5 +6,5 @@ cpe:
   scope_note: NVD has an exact Intune Management Extension product CPE. Historical 2021 CVEs are version-scoped and do not
     establish a current Windows agent vulnerability.
 cves: []
-checked_utc: '2026-12-15T20:09:59Z'
-window_start_utc: '2026-06-15'
+checked_utc: '2026-12-25T16:29:28Z'
+window_start_utc: '2026-06-25'

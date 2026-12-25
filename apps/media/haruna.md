@@ -5,8 +5,15 @@ category: media
 summary: KDE graphical video player built on mpv with local and online playback controls.
 vendor: KDE community / KDE e.V.
 website: https://haruna.kde.org/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T13:54:40Z'
+chart_aliases:
+- source_type: linux
+  source_id: org.kde.haruna
+  name: Haruna
+  identity_source: https://flathub.org/apps/org.kde.haruna
+  corroboration_source: https://haruna.kde.org/download/
+  scope_note: Exact stable Flathub org.kde.haruna build; distro packages and KDE nightly Flatpaks need separate endpoint review.
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:33:16Z'
 supported_os:
 - name: Linux
   scope: Exact stable Flathub org.kde.haruna Flatpak; distro packages and KDE nightly Flatpaks have separate release channels.
@@ -26,10 +33,9 @@ platform_indicators:
       source_party: third-party
     paths:
     - value: /app/bin/haruna
-      role: Flatpak application binary path inferred from command installed under the app prefix; verify on deployed build
+      role: Expected stable Flatpak launch image from KDE executable install rule, manifest command, and Flatpak app prefix
       source: https://github.com/flathub/org.kde.haruna/blob/master/org.kde.haruna.yml
       source_party: third-party
-      detect: false
     - value: ~/.var/app/org.kde.haruna/
       role: Flatpak per-user app data root, context only
       source: https://docs.flatpak.org/en/latest/conventions.html
@@ -54,7 +60,7 @@ The [official Haruna download page](https://haruna.kde.org/download/) describes 
 
 ## Endpoint footprint
 
-The exact [Flatpak manifest](https://github.com/flathub/org.kde.haruna/blob/master/org.kde.haruna.yml) declares `app-id: org.kde.haruna` and `command: haruna`, builds the Haruna module with CMake, and uses the KDE 6.11 runtime. A process named `haruna` plus a matching Flatpak ref is the strongest presence combination. The ordinary Flatpak application prefix suggests `/app/bin/haruna`, but the manifest does not explicitly spell out the installed binary path, so it is displayed as context only. User-specific app data typically resides under `~/.var/app/org.kde.haruna/`; distro builds may use different paths and library versions.
+The exact [Flatpak manifest](https://github.com/flathub/org.kde.haruna/blob/master/org.kde.haruna.yml) declares `app-id: org.kde.haruna` and `command: haruna`, builds Haruna 1.9.1 with CMake, and uses the KDE 6.11 runtime. The [upstream build rule](https://github.com/KDE/haruna/blob/master/src/CMakeLists.txt) creates and installs the `haruna` executable; Flatpak's [application prefix](https://docs.flatpak.org/en/latest/conventions.html) is `/app`. Together these establish `/app/bin/haruna` as the expected image in the stable Flathub package. Confirm it with the installed ref and commit because distribution and nightly builds can differ. User-specific app data typically resides under `~/.var/app/org.kde.haruna/` and is not a process image.
 
 ## Network telemetry
 
@@ -91,7 +97,9 @@ No six-month security or malware research was verified as specifically targeting
 - [KDE Haruna product page](https://apps.kde.org/haruna/) (First party)
 - [KDE Haruna downloads](https://haruna.kde.org/download/) (First party)
 - [Exact Flathub application](https://flathub.org/apps/org.kde.haruna) (Third party)
-- [Exact Flatpak manifest and permissions](https://github.com/flathub/org.kde.haruna/blob/master/org.kde.haruna.yml) (Third party)
+- [Exact Flatpak manifest and permissions](https://github.com/flathub/org.kde.haruna/blob/master/org.kde.haruna.yml) (Third party; reviewed 2026-12-25 UTC)
+- [Upstream executable build and install rule](https://github.com/KDE/haruna/blob/master/src/CMakeLists.txt) (First party; reviewed 2026-12-25 UTC)
+- [Flatpak application prefix conventions](https://docs.flatpak.org/en/latest/conventions.html) (Third party; reviewed 2026-12-25 UTC)
 - [KDE archive Windows artifact listing](https://download.kde.org/stable/haruna/1.9.1/) (First party)
 - [KDE e.V. founding timeline](https://timeline.kde.org/) (First party)
 - [NVD exact Haruna media player CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Haruna+media+player) (Third party)

@@ -5,8 +5,8 @@ summary: Windows and Linux Azure Arc agent that connects non-Azure servers for i
 vendor: Microsoft
 website: https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-overview
 category: rmm
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:19:36Z'
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:43:13Z'
 supported_os:
 - name: Windows
   scope: Agent MSI installs on supported Windows servers outside Azure and exposes the HIMDS, ExtensionService, and GCArcService services.
@@ -183,7 +183,7 @@ Request the subscription and tenant ownership, Azure RBAC and PIM design, onboar
 
 ## CVEs published in the past six months
 
-**Publisher advisory CVEs: at least 4.** The publisher's linked advisories assign these CVE IDs in the 2026-06-15 through 2026-12-15 UTC publication window; checked 2026-12-15T20:18:06Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
+**Publisher advisory CVEs: at least 4.** The publisher's linked advisories assign these CVE IDs in the 2026-06-25 through 2026-12-25 UTC publication window; checked 2026-12-25T16:29:28Z. This list comes from product-scoped publisher advisories rather than a complete NVD CPE association; scores and affected versions come from the advisory when available. Verify the installed version before treating an endpoint as vulnerable. This is a minimum observed list.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

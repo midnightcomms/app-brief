@@ -3,7 +3,7 @@ id: 5774376e-ec66-56c4-9176-a139f550025e
 description: Finds Action1 process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://lolrmm.io/api/rmm_tools.json
 falsepositives:

@@ -4,5 +4,5 @@
 // Purpose: presence hunting, not a maliciousness verdict.
 #event_simpleName=ProcessRollup2
 | event_platform=Win
-| ImageFileName=/\\(?:WinDirStat\.exe)$/i
+| (ImageFileName=/\\(?:WinDirStat\.exe)$/i and ImageFileName=/^(?:C:\\Program Files\\WindowsApps\\WinDirStatTeam\.WinDirStat_)/i)
 | table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

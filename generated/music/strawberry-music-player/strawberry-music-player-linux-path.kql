@@ -1,0 +1,7 @@
+// Application: Strawberry Music Player
+// Category: music
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("strawberry") and (FolderPath startswith "/app/bin/strawberry")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

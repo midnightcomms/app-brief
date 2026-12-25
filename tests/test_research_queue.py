@@ -3,9 +3,13 @@
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from research_queue import queue  # noqa: E402
+from chart_brief_identity import LINKS as IDENTITY_LINKS  # noqa: E402
 from ranked_catalog import category_slug, load, path_for, research_links  # noqa: E402
 from chart_groups import load_groups  # noqa: E402
 from chart_brief_identity import load_links as load_chart_identity_links  # noqa: E402
@@ -47,13 +51,32 @@ class ResearchQueueTest(unittest.TestCase):
         scratch_windows = ("windows", "9PFGJ25JL6X3")
         self.assertIn(scratch_windows, linked)
         self.assertNotIn(scratch_windows, identities)
-        wps = [item for item in items if item["group_slug"] == "wps-office"]
-        self.assertEqual(len(wps), 1)
-        self.assertEqual(wps[0]["candidate_brief"], "wps-office")
-        self.assertEqual({identity["source_type"] for identity in wps[0]["identities"]},
-                         {"windows", "macos"})
         self.assertFalse(any(item["name"] in {"Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint", "Discord", "LibreOffice", "Google Chrome", "Visual Studio Code", "Firefox", "VLC", "RustDesk", "Microsoft Edge", "Signal Desktop", "AnyDesk", "Postman"}
                              for item in items))
+
+    def test_identity_only_os_group_has_one_research_task(self):
+        # WPS's two reviewed Store identities need not both remain in the
+        # rolling top 1,000. Supply them as exact chart fixtures here.
+        links = [item for item in yaml.safe_load(IDENTITY_LINKS.read_text(
+            encoding="utf-8"))["links"] if item["brief_slug"] == "wps-office"]
+        self.assertEqual({item["source_type"] for item in links}, {"windows", "macos"})
+        records = []
+        for link in links:
+            kind = link["source_type"]
+            records.append({"source_type": kind,
+                            {"windows": "store_id", "macos": "app_store_id"}[kind]: link["source_id"],
+                            "name": "WPS Office", "publisher": "Kingsoft Office",
+                            "category": "Productivity",
+                            "supported_os": [{"windows": "Windows", "macos": "macOS"}[kind]],
+                            "store_url": link["identity_source"],
+                            "platform_evidence_url": link["identity_source"]})
+        with patch("research_queue.load", return_value=({}, records)):
+            items = queue()
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["group_slug"], "wps-office")
+        self.assertEqual(items[0]["candidate_brief"], "wps-office")
+        self.assertEqual({identity["source_type"] for identity in items[0]["identities"]},
+                         {"windows", "macos"})
 
 
 if __name__ == "__main__":

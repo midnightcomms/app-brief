@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Zabbix Agent; corroborate wit
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://www.zabbix.com/documentation/current/en/manual/installation/install/mac_pkg
 falsepositives:

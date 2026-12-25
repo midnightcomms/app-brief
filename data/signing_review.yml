@@ -2388,8 +2388,9 @@ products:
         leaf certificate is not established.
     reviewed_utc: '2026-12-10T13:33:33Z'
   disney-plus:
-    status: not-applicable
-    reviewed_utc: '2026-12-10T13:08:05Z'
+    status: not-established
+    scope: Windows Store product 9NXQXXLFST89 has historical package and executable evidence, but no current installed DisneyPlus.exe leaf certificate was sampled.
+    reviewed_utc: '2026-12-25T16:42:46Z'
   pinterest:
     status: not-applicable
     reviewed_utc: '2026-12-10T13:08:05Z'
@@ -3556,3 +3557,71 @@ products:
     status: not-established
     scope: Microsoft Store catalog publisher is Blender Foundation, but the distributed Windows Store binary leaf certificate subject, issuer, and fingerprint have not been observed.
     reviewed_utc: '2026-12-22T20:18:08Z'
+  strawberry-music-player:
+    status: not-established
+    scope: Reviewed community Flathub org.strawberrymusicplayer.strawberry; no sampled executable certificate subject, serial, or fingerprint. Upstream and Flathub display names are not signer observations.
+    reviewed_utc: '2026-12-25T16:33:24Z'
+  gnome-connections:
+    status: not-established
+    scope: Reviewed Flathub org.gnome.Connections Linux client; no sampled executable certificate subject, serial, or fingerprint. Verify the installed remote, commit, and package signature.
+    reviewed_utc: '2026-12-25T16:33:24Z'
+  brother-p-touch-editor:
+    status: not-established
+    scope: Mac App Store item 1453365242 has a historical executable-path observation, but no sampled leaf certificate subject, serial, or fingerprint for the current installed edition.
+    reviewed_utc: '2026-12-25T16:42:46Z'
+  diagnostic-data-viewer:
+    status: not-established
+    scope: Microsoft Store item 9N8WTRRSQ8F7 identifies the product, but no installed executable leaf certificate was sampled.
+    reviewed_utc: '2026-12-25T16:42:46Z'
+  gnome-authenticator:
+    status: not-established
+    scope: Reviewed Flathub com.belmoussaoui.Authenticator; no installed executable certificate subject, serial, or fingerprint was observed.
+    reviewed_utc: '2026-12-25T16:42:46Z'
+  gnome-characters:
+    status: not-established
+    scope: Reviewed Flathub org.gnome.Characters; the GJS script identity is not a sampled code-signing certificate.
+    reviewed_utc: '2026-12-25T16:42:46Z'
+  gnome-logs:
+    status: not-established
+    scope: Reviewed Flathub org.gnome.Logs; no installed executable certificate subject, serial, or fingerprint was observed.
+    reviewed_utc: '2026-12-25T16:42:46Z'
+  hp-easy-scan:
+    status: not-established
+    scope: Mac App Store item 967004861 has historical process and bundle evidence, but no current installed leaf certificate was sampled.
+    reviewed_utc: '2026-12-25T16:42:46Z'
+  intel-graphics-software:
+    status: signer-observed
+    signers:
+    - name: Intel Corporation
+      source: https://www.bleepingcomputer.com/forums/t/819392/post-infostealer-cleanup-concerns/
+      source_party: third-party
+      scope: Windows IntelGraphicsSoftware.Service.exe in the AppUp.IntelArcSoftware Store package; signer name observed in a third-party endpoint inventory, with no leaf serial or fingerprint.
+    reviewed_utc: '2026-12-25T16:42:46Z'
+  musicbee:
+    status: not-established
+    scope: Store package publisher Steven Mayall is established, but no current MusicBee.exe leaf certificate subject, serial, or fingerprint was sampled.
+    reviewed_utc: '2026-12-25T16:42:46Z'
+  quicklook:
+    status: not-established
+    scope: Windows Store item 9NV4BS3L1H4S has historical package and executable evidence, but no installed leaf certificate was sampled.
+    reviewed_utc: '2026-12-25T16:42:46Z'
+  speedtest-by-ookla:
+    status: not-established
+    scope: Mac App Store item 1153157709 has historical process and bundle evidence, but no current installed leaf certificate was sampled.
+    reviewed_utc: '2026-12-25T16:42:46Z'
+  telephone:
+    status: not-established
+    scope: Mac App Store item 406825478 and current vendor executable path are established, but no installed leaf certificate was sampled.
+    reviewed_utc: '2026-12-25T16:42:46Z'
+  todoist:
+    status: not-established
+    scope: Mac App Store item 585829637 and matching bundle evidence are established, but no current Store receipt or installed leaf certificate was sampled.
+    reviewed_utc: '2026-12-25T16:42:46Z'
+  ungoogled-chromium:
+    status: not-established
+    scope: Reviewed Flathub io.github.ungoogled_software.ungoogled_chromium; no installed binary leaf certificate subject, serial, or fingerprint was sampled.
+    reviewed_utc: '2026-12-25T16:42:46Z'
+  yubico-authenticator:
+    status: not-established
+    scope: Mac App Store item 1497506650 has product and process evidence, but no installed leaf certificate subject, serial, or fingerprint was sampled.
+    reviewed_utc: '2026-12-25T16:42:46Z'

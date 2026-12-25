@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with Pyth
   Install Manager; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://docs.python.org/3/using/windows.html
 - https://github.com/python/pymanager/issues/371

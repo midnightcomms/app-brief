@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Action1; corroborate with pac
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://www.action1.com/documentation/getting-started-with-action1/
 falsepositives:

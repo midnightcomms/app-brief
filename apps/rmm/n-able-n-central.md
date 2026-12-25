@@ -5,8 +5,8 @@ category: rmm
 summary: MSP RMM with classic and modern agents, monitoring, patching, and remote tasks.
 vendor: N-able
 website: https://www.n-able.com/products/n-central
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:19:36Z'
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:43:13Z'
 supported_os:
 - name: Windows
   scope: Installed endpoint agent; feature support varies by edition and release.
@@ -117,10 +117,18 @@ The generated KQL, Sigma, and LogScale files are application-presence leads. Com
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 3.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 11.** CVEs published from 2026-06-25 through 2026-12-25 UTC and associated with the mapped CPE family; checked 2026-12-25T16:29:28Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
+| [CVE-2026-148710](https://nvd.nist.gov/vuln/detail/CVE-2026-148710) | 2026-12-09 | Multiple pages in the N-able N-central web interface before 2026.4.1 HF5 display stored text as HTML without neutralising it, including names and values entered by users, data reported by monitored devices and agents, and data returned by PSA integrations. An attacker who can supply such data can execute script in the browser of an authenticated user who… | 6.3 (v4.0, MEDIUM) |
+| [CVE-2026-148709](https://nvd.nist.gov/vuln/detail/CVE-2026-148709) | 2026-12-09 | Multiple pages in the N-able N-central web interface before 2026.4.1 HF5 write request parameters into the response without neutralising them, and the main panel loader accepts a content address on another origin. A remote attacker can execute script in the browser of an authenticated user who opens a crafted link, and act in N-central with that user's… | 6.3 (v4.0, MEDIUM) |
+| [CVE-2026-148708](https://nvd.nist.gov/vuln/detail/CVE-2026-148708) | 2026-12-09 | N-able N-central before 2026.4.1 HF5 does not check permissions on the outbound mail relay (SMTP authentication) and disk diagnostics administration pages, or permissions and ownership when returning automation policy information. An authenticated attacker with low privileges can read and change the server's outbound mail relay settings and read… | 8.6 (v4.0, HIGH) |
+| [CVE-2026-148707](https://nvd.nist.gov/vuln/detail/CVE-2026-148707) | 2026-12-09 | The custom branding function in N-able N-central before 2026.4.1 HF5 passes user-supplied values to the LESS stylesheet compiler without validation. An authenticated attacker who can edit branding settings can inject LESS directives, including plugin directives, to execute arbitrary code on the N-central server. | 8.6 (v4.0, HIGH) |
+| [CVE-2026-148706](https://nvd.nist.gov/vuln/detail/CVE-2026-148706) | 2026-12-09 | N-able N-central before 2026.4.1 HF5 loads a Java class named by the stored value type of a profile setting, and request parameter binding allows a user to change that value type. An authenticated attacker with low privileges can cause the server to load a class of their choosing and execute arbitrary code as the N-central service account. | 8.7 (v4.0, HIGH) |
+| [CVE-2026-148705](https://nvd.nist.gov/vuln/detail/CVE-2026-148705) | 2026-12-09 | Multiple web interface functions in N-able N-central before 2026.4.1 HF5, including the page title, branding custom text and report category handling, evaluate user-supplied text as OGNL expressions. An authenticated attacker can use this to write files to the server and execute arbitrary code as the N-central service account. | 8.7 (v4.0, HIGH) |
+| [CVE-2026-148704](https://nvd.nist.gov/vuln/detail/CVE-2026-148704) | 2026-12-09 | System scripts in N-able N-central before 2026.4.1 HF5 that run as root use the stored UI Port setting without validating that it is a port number. An attacker who can modify the stored setting can execute arbitrary operating system commands as root on the N-central server. | 8.6 (v4.0, HIGH) |
+| [CVE-2026-148703](https://nvd.nist.gov/vuln/detail/CVE-2026-148703) | 2026-12-09 | The device filter import function in N-able N-central before 2026.4.1 HF5 does not validate filter column names against the set of known filter fields before using them in database queries. An authenticated attacker with low privileges can import a crafted filter to execute arbitrary SQL statements against the N-central database. | 8.7 (v4.0, HIGH) |
 | [CVE-2026-86218](https://nvd.nist.gov/vuln/detail/CVE-2026-86218) | 2026-09-06 | N-central is vulnerable to a pre-auth remote code execution This issue affects N-central: before 2026.3.1.14. | 10.0 (v4.0, CRITICAL) |
 | [CVE-2026-18577](https://nvd.nist.gov/vuln/detail/CVE-2026-18577) | 2026-08-02 | An incomplete patch for CVE-2026-18556 allows for authentication bypass and account takeover in N-central Versions through 2026.3.1 | 8.2 (v4.0, HIGH) |
 | [CVE-2026-18556](https://nvd.nist.gov/vuln/detail/CVE-2026-18556) | 2026-08-01 | Authentication bypass using an alternate path or channel vulnerability in N-able N-central allows Authentication Bypass. This issue affects N-central: through 2026.1. | 8.2 (v4.0, HIGH) |

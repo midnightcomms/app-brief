@@ -3,7 +3,7 @@ id: 6755aef1-d64a-5fbf-b9d0-728a03a7c028
 description: Finds Lenovo Vantage process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://processchecker.com/file/LenovoVantage.exe.html
 falsepositives:

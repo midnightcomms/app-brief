@@ -2124,3 +2124,154 @@ links:
   identity_source: https://www.microsoft.com/en-us/p/blender/9pp3c07gtvrh
   reviewed_utc: '2026-12-22T20:18:08Z'
   scope_note: The pinned Microsoft catalog binds Store ID 9PP3C07GTVRH to Blender Foundation's Windows.Desktop package family BlenderFoundation.Blender_ppwjx1n5r4v9t; Blender's own documentation and a 5.1.2 Store user log show blender.exe under the versioned WindowsApps family path. The process-plus-directory hunt is a Store presence lead, not version, signature, or usage proof; corroborate the installed package full name and publisher.
+- source_type: macos
+  source_id: '669289700'
+  brief_slug: sweet-home-3d
+  identity_source: https://apps.apple.com/at/app/sweet-home-3d-haus-einrichten/id669289700
+  reviewed_utc: '2026-12-25T16:26:59Z'
+  scope_note: Apple's Mac Store item 669289700 remains Sweet Home 3D; product-forum crash reports from 2013 and 2022 pair that exact App Item ID with the SweetHome3D process and /Applications/Sweet Home 3D.app/Contents/MacOS/SweetHome3D. This is a historical Store-edition presence lead. Current publisher metadata names AI Photo Editor Lab SRL, so verify the installed receipt, bundle ID, path, version, and signer before current-build attribution.
+- source_type: linux
+  source_id: org.strawberrymusicplayer.strawberry
+  brief_slug: strawberry-music-player
+  identity_source: https://flathub.org/apps/org.strawberrymusicplayer.strawberry
+  reviewed_utc: '2026-12-25T16:32:38Z'
+  scope_note: The exact Flathub manifest launches strawberry-wrapper, which execs the upstream strawberry binary installed under the Flatpak /app/bin prefix. Scope this process and path lead to the community Flatpak ID and installed commit; upstream does not maintain this package and other distribution channels differ.
+- source_type: linux
+  source_id: org.gnome.Connections
+  brief_slug: gnome-connections
+  identity_source: https://flathub.org/apps/org.gnome.Connections
+  reviewed_utc: '2026-12-25T16:32:38Z'
+  scope_note: GNOME's Connections product page links the exact Flathub client; the manifest command and upstream Meson install target identify gnome-connections under /app/bin. This is a client presence lead, not a remote desktop server or proof of a session; corroborate the Flatpak ID and network target.
+- source_type: macos
+  source_id: '1182481622'
+  brief_slug: geogebra-classic-6
+  identity_source: https://apps.apple.com/at/app/geogebra-classic-6/id1182481622
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: Vendor installation guidance links this exact Mac Store item; an App Store-installed EtreCheck bundle and sampled plist establish
+    the GeoGebra Classic 6 process and /Applications bundle. The samples are historical, so verify current receipt, image, version and signer.
+- source_type: windows
+  source_id: 9NXQXXLFST89
+  brief_slug: disney-plus
+  identity_source: https://www.microsoft.com/en-us/p/disney/9nxqxxlfst89
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: Microsoft support maps the exact Store ID to Disney.37853FC22B2CE and historical installed-package observations show DisneyPlus.exe
+    under that WindowsApps family. The path-guarded hunt is version scoped; newer web-wrapper builds may have another image.
+- source_type: linux
+  source_id: com.belmoussaoui.Authenticator
+  brief_slug: gnome-authenticator
+  identity_source: https://flathub.org/apps/com.belmoussaoui.Authenticator
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: The exact Flathub manifest declares app ID com.belmoussaoui.Authenticator and command authenticator under the Flatpak /app prefix.
+    A generic executable name needs Flatpak ID and commit corroboration.
+- source_type: linux
+  source_id: org.gnome.Characters
+  brief_slug: gnome-characters
+  identity_source: https://flathub.org/apps/org.gnome.Characters
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: The exact Flathub app uses a GNOME Characters launcher symlink to a GJS script. The guarded gjs-console hunt requires the product
+    script marker and /app launcher path; wrapper and symlink resolution may vary.
+- source_type: linux
+  source_id: org.gnome.Logs
+  brief_slug: gnome-logs
+  identity_source: https://flathub.org/apps/org.gnome.Logs
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: The exact Flathub manifest declares org.gnome.Logs and gnome-logs; the upstream installed target under the /app prefix is a scoped
+    Linux presence lead. Confirm the Flatpak ID and revision.
+- source_type: linux
+  source_id: org.kde.haruna
+  brief_slug: haruna
+  identity_source: https://flathub.org/apps/org.kde.haruna
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: The exact Flathub manifest declares org.kde.haruna and command haruna; upstream CMake installs the matching executable under /app/bin.
+    Confirm the Flatpak ID and installed commit.
+- source_type: windows
+  source_id: 9PH1GL95P3WF
+  brief_slug: windirstat
+  identity_source: https://www.microsoft.com/et-ee/p/windirstat/9ph1gl95p3wf
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: The exact Microsoft Store ID maps to WinDirStatTeam.WinDirStat; the official Store MSIX script and manifest package WinDirStat.exe.
+    The family path is source derived, not a sampled current endpoint, so verify package version and signer.
+- source_type: windows
+  source_id: 9P8K5G2MWW6Z
+  brief_slug: intel-graphics-software
+  identity_source: https://www.microsoft.com/fr-lu/p/intel-graphics-software/9p8k5g2mww6z
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: An Intel Community report pairs exact Store ID 9P8K5G2MWW6Z with AppUp.IntelArcSoftware and IntelGraphicsSoftware.Service.exe; a
+    separate endpoint log corroborates the family image. Verify installed package, service role, version, and signer.
+- source_type: windows
+  source_id: 9N8WTRRSQ8F7
+  brief_slug: diagnostic-data-viewer
+  identity_source: https://www.microsoft.com/en-cy/p/diagnostic-data-viewer/9n8wtrrsq8f7
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: Microsoft links this exact Store item and independent historical endpoint observations place DiagnosticDataViewer.exe under Microsoft.DiagnosticDataViewer.
+    The guarded image is a version-scoped lead; verify current package and signer.
+- source_type: linux
+  source_id: be.alexandervanhee.gradia
+  brief_slug: gradia
+  identity_source: https://flathub.org/apps/be.alexandervanhee.gradia
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: The pinned Flathub manifest and matching upstream Meson install rule establish gradia under /app/bin for the exact be.alexandervanhee.gradia
+    Flatpak. The path is source derived; verify installed ref and commit.
+- source_type: windows
+  source_id: 9P4CLT2RJ1RS
+  brief_slug: musicbee
+  identity_source: https://www.microsoft.com/en-us/p/musicbee/9p4clt2rj1rs
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: The developer links exact Store ID 9P4CLT2RJ1RS and an independent historical installed path places MusicBee.exe under 50072StevenMayall.MusicBee_
+    in WindowsApps. Verify current package version and signer.
+- source_type: macos
+  source_id: '1453365242'
+  brief_slug: brother-p-touch-editor
+  identity_source: https://apps.apple.com/dk/app/brother-p-touch-editor/id1453365242
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: An exact-ID Mac App Store crash report pairs item 1453365242 with P-touch Editor process, bundle, and /Applications/P-touch Editor.app
+    image. This is a historical build observation; verify the current receipt and signature.
+- source_type: linux
+  source_id: io.github.ungoogled_software.ungoogled_chromium
+  brief_slug: ungoogled-chromium
+  identity_source: https://flathub.org/apps/io.github.ungoogled_software.ungoogled_chromium
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: The exact Flathub package configuration selects /app/chromium/chrome as the browser image. Corroborate the Flatpak ID, package commit,
+    and image path; a generic Chromium process is insufficient.
+- source_type: windows
+  source_id: 9NV4BS3L1H4S
+  brief_slug: quicklook
+  identity_source: https://www.microsoft.com/en-us/p/quicklook/9nv4bs3l1h4s
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: The upstream project links exact Store ID 9NV4BS3L1H4S and historical installed-file evidence places QuickLook.exe under 21090PaddyXu.QuickLook_
+    in WindowsApps. Verify the current package family, version, and signer.
+- source_type: macos
+  source_id: '1497506650'
+  brief_slug: yubico-authenticator
+  identity_source: https://apps.apple.com/ee/app/yubico-authenticator/id1497506650
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: Yubico documentation links the exact Mac App Store item and a product issue records the Yubico Authenticator process at its /Applications
+    bundle image. Verify current Store receipt, version, and signer.
+- source_type: macos
+  source_id: '1153157709'
+  brief_slug: speedtest-by-ookla
+  identity_source: https://apps.apple.com/us/app/speedtest-by-ookla/id1153157709
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: A historical Mac crash report pairs exact App Item ID 1153157709 with the Speedtest bundle and /Applications/Speedtest.app executable.
+    Verify current Store receipt, version, and signature.
+- source_type: macos
+  source_id: '585829637'
+  brief_slug: todoist
+  identity_source: https://apps.apple.com/at/app/todoist-to-do-list-kalender/id585829637
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: The exact Mac Store item and bundle com.todoist.mac.Todoist match an observed Todoist process and /Applications image. The endpoint
+    report lacks a Store receipt; require package receipt and signature before attributing a hit specifically to this channel.
+- source_type: macos
+  source_id: '967004861'
+  brief_slug: hp-easy-scan
+  identity_source: https://apps.apple.com/bg/app/hp-easy-scan/id967004861
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: An HP forum crash report pairs exact App Item ID 967004861 with HP Easy Scan bundle and /Applications executable on Mac. This is
+    a historical 2.0.0 observation; verify current Store receipt and signature.
+- source_type: macos
+  source_id: '406825478'
+  brief_slug: telephone
+  identity_source: https://apps.apple.com/mt/app/telephone/id406825478
+  reviewed_utc: '2026-12-25T16:37:17Z'
+  scope_note: A historical crash report pairs exact Mac Store ID 406825478 with Telephone bundle and /Applications executable; the current vendor
+    FAQ confirms the image path. Verify current Store receipt, version, and signer.

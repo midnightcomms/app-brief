@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Obsidian; corroborate with pa
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ob/obsidian/package.nix
 falsepositives:

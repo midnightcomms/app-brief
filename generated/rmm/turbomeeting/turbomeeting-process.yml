@@ -4,7 +4,7 @@ description: Finds Windows processes associated with TurboMeeting for applicatio
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://www.advanceduninstaller.com/TurboSupport-da5ef645ff61a1539c4e287d1255847d-application.htm
 - https://www.rhubcom.com/

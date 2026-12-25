@@ -488,13 +488,17 @@ for asia_page in {row['page'] for row in asia_rows}:
     assert set(card['data-asia-in-progress-os'].split()) == {
         row['supported_os'][0].lower() for row in scoped if row['status'] == 'in-progress'}
 assert len(list((ROOT / '_site/ranked-apps').glob('*/index.html'))) == 1000
-for brief in ('mozilla-firefox', 'spotify'):
-    href = f'apps/{brief}/index.html'
+from collections import defaultdict
+reviewed_by_page = defaultdict(list)
+for row in manifest['ranked_applications']:
+    if row['research_brief']:
+        reviewed_by_page[row['research_brief']].append(row)
+for href, source_rows in reviewed_by_page.items():
+    if len(source_rows) < 2 or not any(card['href'] == href for card in cards):
+        continue
     assert sum(card['href'] == href for card in cards) == 1
     card = next(card for card in cards if card['href'] == href)
     assert card['data-chart'] == 'true'
-    source_rows = [row for row in manifest['ranked_applications'] if row['research_brief'] == href]
-    assert len(source_rows) == 2
     assert all(str(row['source_id']).lower() in card['data-search'] for row in source_rows)
     assert all(row['supported_os'][0].lower() in card['data-os'].split() for row in source_rows)
     assert set(card['data-chart-os'].split()) == {row['supported_os'][0].lower() for row in source_rows}

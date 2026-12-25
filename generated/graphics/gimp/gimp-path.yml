@@ -4,7 +4,7 @@ description: Finds GNU Image Manipulation Program process images in documented i
   paths.
 status: experimental
 author: AppBrief
-date: '2026-12-22'
+date: '2026-12-25'
 references:
 - https://docs.gimp.org/3.0/en/gimp-fire-up.html
 - https://toggen.com.au/it-tips/adding-windows-store-gimp-3-exe-path-to-irfanview/

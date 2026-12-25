@@ -1,0 +1,20 @@
+title: HP Easy Scan macOS Process Presence
+id: e62944d3-daed-5ab2-a323-749aa9a039dc
+description: Finds macOS processes associated with HP Easy Scan; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-25'
+references:
+- https://h30434.www3.hp.com/t5/Scanning-Faxing-Copying/HP-Easy-Scan-2-0-0-crashes-on-launch-latest-Mac-OS-Ventura/td-p/8997181
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/HP Easy Scan.app/Contents/MacOS/HP Easy Scan
+  condition: selection_guarded_1

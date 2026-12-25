@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Postman; corroborate with pac
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://github.com/postmanlabs/postman-app-support/issues/14109
 falsepositives:

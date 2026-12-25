@@ -4,7 +4,7 @@ description: Finds Rocket Remote Desktop process images in documented installati
   paths.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://forum.visionapp.com/showthread.php?tid=13795
 - https://lolrmm.io/tools/rocket-remote-desktop/

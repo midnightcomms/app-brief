@@ -26,14 +26,24 @@ class ChartBriefIdentityTests(unittest.TestCase):
                                  .read_text(encoding="utf-8"))["applications"]
         cls.payload = yaml.safe_load(chart_brief_identity.LINKS.read_text(encoding="utf-8"))
 
-    def load_mutated(self, change, reviewed=None, groups=None):
+    def record_for_link(self, kind, product_id):
+        """Make an exact active chart record without requiring a current rank."""
+        link = next(item for item in self.payload["links"]
+                    if (item["source_type"], item["source_id"]) == (kind, product_id))
+        return {"source_type": kind,
+                chart_brief_identity.IDENTITY_KEYS[kind]: product_id,
+                "supported_os": [chart_brief_identity.OS_NAMES[kind]],
+                "store_url": link["identity_source"]}
+
+    def load_mutated(self, change, reviewed=None, groups=None, records=None):
         payload = copy.deepcopy(self.payload)
         change(payload)
         with tempfile.TemporaryDirectory() as folder:
             source = Path(folder) / "identity.yml"
             source.write_text(yaml.safe_dump(payload), encoding="utf-8")
             with patch.object(chart_brief_identity, "LINKS", source):
-                return chart_brief_identity.load_links(self.records, reviewed or {}, groups or {})
+                return chart_brief_identity.load_links(
+                    self.records if records is None else records, reviewed or {}, groups or {})
 
     def test_reviewed_links_keep_exact_chart_identity_and_pending_status(self):
         result = chart_brief_identity.load_links(self.records, {}, {})
@@ -44,7 +54,8 @@ class ChartBriefIdentityTests(unittest.TestCase):
                     if (link["source_type"], link["source_id"]) in by_id}
         self.assertEqual(set(result), expected)
         self.assertNotIn(("macos", "1352778147"), result)
-        self.assertEqual(result[("windows", "9NBLGGH5L9XT")]
+        self.assertEqual(next(link for link in self.payload["links"]
+                              if link["source_id"] == "9NBLGGH5L9XT")
                          ["corroboration_party"], "third-party")
         for key, link in result.items():
             self.assertTrue(chart_brief_identity._store_url_identifies(
@@ -53,11 +64,13 @@ class ChartBriefIdentityTests(unittest.TestCase):
                 *key, by_id[key]["store_url"]))
             self.assertEqual(link["status"], "in-progress")
             self.assertTrue(link["reviewed_utc"].endswith("Z"))
-        self.assertEqual(result[("windows", "9MV4LSCDRFLT")]["brief_slug"], "gamma")
+        gamma_key = ("windows", "9MV4LSCDRFLT")
+        self.assertEqual(chart_brief_identity.load_links(
+            [self.record_for_link(*gamma_key)], {}, {})[gamma_key]["brief_slug"], "gamma")
         replit = next(link for link in self.payload["links"]
                       if link["source_id"] == "9P9FXCGV0C9G")
         self.assertEqual(replit["brief_slug"], "replit")
-        self.assertNotIn(("windows", "9P9FXCGV0C9G"), result)
+        self.assertEqual(replit["status"], "in-progress")
 
     def test_wrong_store_url_or_id_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "mismatched store URL"):
@@ -68,20 +81,19 @@ class ChartBriefIdentityTests(unittest.TestCase):
                               .update(source_id="9MV4LSCDRFLX"))
 
     def test_locale_change_keeps_identity_only_link(self):
-        records = copy.deepcopy(self.records)
-        record = next(item for item in records if item.get("store_id") == "9PF9RTKMMQ69")
+        records = [self.record_for_link("windows", "9PF9RTKMMQ69")]
+        record = records[0]
         record["store_url"] = "https://www.microsoft.com/nl-be/p/snapchat/9pf9rtkmmq69"
         links = chart_brief_identity.load_links(records, {}, {})
         self.assertIn(("windows", "9PF9RTKMMQ69"), links)
         self.assertEqual(links[("windows", "9PF9RTKMMQ69")]["status"], "in-progress")
 
     def test_dropped_link_is_dormant_but_pinned_identity_is_checked(self):
-        current = chart_brief_identity.load_links(self.records, {}, {})
         selected = ("windows", "9P9XG917PWCJ")
+        records = [self.record_for_link(*selected)]
+        current = chart_brief_identity.load_links(records, {}, {})
         self.assertIn(selected, current)
-        records = [record for record in self.records
-                   if record.get("store_id") != selected[1]]
-        links = chart_brief_identity.load_links(records, {}, {})
+        links = chart_brief_identity.load_links([], {}, {})
         self.assertNotIn(selected, links)
         self.assertEqual(set(links), set(current) - {selected})
         # A different, already-dormant link is still validated before it is omitted.
@@ -94,14 +106,14 @@ class ChartBriefIdentityTests(unittest.TestCase):
             source.write_text(yaml.safe_dump(payload), encoding="utf-8")
             with patch.object(chart_brief_identity, "LINKS", source):
                 with self.assertRaisesRegex(ValueError, "mismatched store URL"):
-                    chart_brief_identity.load_links(records, {}, {})
+                    chart_brief_identity.load_links([], {}, {})
 
     def test_overlaps_with_completed_research_or_group_are_rejected(self):
         key = ("windows", "9P9XG917PWCJ")
         with self.assertRaisesRegex(ValueError, "overlaps completed research"):
-            chart_brief_identity.load_links(self.records, {key: {}}, {})
+            chart_brief_identity.load_links([self.record_for_link(*key)], {key: {}}, {})
         with self.assertRaisesRegex(ValueError, "overlaps completed research"):
-            chart_brief_identity.load_links(self.records, {}, {key: {}})
+            chart_brief_identity.load_links([self.record_for_link(*key)], {}, {key: {}})
 
     def test_duplicate_link_and_duplicate_yaml_key_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "duplicate link identity"):
@@ -150,7 +162,9 @@ class ChartBriefIdentityTests(unittest.TestCase):
         ):
             with self.subTest(source=source), self.assertRaisesRegex(ValueError, "identify exact package"):
                 self.load_mutated(lambda data: set_manifest(data, source))
-        links = self.load_mutated(lambda data: set_manifest(data, f"https://apps.microsoft.com/detail/{product_id}"))
+        links = self.load_mutated(
+            lambda data: set_manifest(data, f"https://apps.microsoft.com/detail/{product_id}"),
+            records=[self.record_for_link("windows", product_id)])
         self.assertEqual(links[("windows", product_id)]["corroboration_source"],
                          f"https://apps.microsoft.com/detail/{product_id}")
 

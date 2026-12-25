@@ -2,43 +2,34 @@ cpe:
   status: not-found
   identifiers: []
   source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=DigiDoc4
-  scope_note: No exact current DigiDoc4 desktop CPE was verified; the three listed CVEs name DigiDoc4
-    directly and their affected version ranges are checked individually.
+  scope_note: No exact current DigiDoc4 desktop CPE was verified; the three listed CVEs name DigiDoc4 directly and their affected
+    version ranges are checked individually.
 cve_basis: product-mention
 cves:
-- id: CVE-2026-103902
-  published_utc: '2026-10-12'
-  summary: DigiDoc4 4.6.0 to before 4.11.0 may display forged digital signatures as valid because signature
-    verification is incomplete.
-  score: 7.5
-  score_version: '3.1'
-  severity: HIGH
-  evidence_url: https://app.opencve.io/cve/CVE-2026-103902
-- id: CVE-2026-128978
-  published_utc: '2026-11-17'
-  summary: DigiDoc4 through 4.11.1 may accept a signed ASiC-E container whose document content is not
-    referenced by the cryptographic signature; fixed in 4.11.2.
-  score: 6.0
-  score_version: '4.0'
-  severity: MEDIUM
-  evidence_url: https://github.com/open-eid/libdigidocpp/security/advisories/GHSA-q2rc-qw4c-8gv5
 - id: CVE-2026-128979
   published_utc: '2026-11-17'
-  summary: DigiDoc4 through 4.11.1 may accept a forged OCSP response because responder certificate EKU
-    is insufficiently validated; fixed in 4.11.2.
+  summary: DigiDoc4 through 4.11.1 may accept a forged OCSP response because responder certificate EKU is insufficiently validated;
+    fixed in 4.11.2.
   score: 6.0
   score_version: '4.0'
   severity: MEDIUM
   evidence_url: https://github.com/open-eid/libdigidocpp/security/advisories/GHSA-vm5m-pv9w-mvm7
-- id: CVE-2026-59112
-  published_utc: '2026-08-10'
-  summary: DigiDoc4 4.7.0 before 4.8.2 can incorrectly verify a digital signature under unusual conditions.
-  score: 4.4
+- id: CVE-2026-128978
+  published_utc: '2026-11-17'
+  summary: DigiDoc4 through 4.11.1 may accept a signed ASiC-E container whose document content is not referenced by the cryptographic
+    signature; fixed in 4.11.2.
+  score: 6.0
   score_version: '4.0'
   severity: MEDIUM
-  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59112
-  scope_note: NVD explicitly identifies the DigiDoc4 client and affected version range; exclude unrelated
-    mobile editions and check the installed Windows version.
+  evidence_url: https://github.com/open-eid/libdigidocpp/security/advisories/GHSA-q2rc-qw4c-8gv5
+- id: CVE-2026-103902
+  published_utc: '2026-10-12'
+  summary: DigiDoc4 4.6.0 to before 4.11.0 may display forged digital signatures as valid because signature verification is
+    incomplete.
+  score: 7.5
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://app.opencve.io/cve/CVE-2026-103902
 - id: CVE-2026-70383
   published_utc: '2026-08-20'
   summary: DigiDoc4 4.0.0 before 4.11.0 has a path traversal vulnerability in the desktop client.
@@ -46,7 +37,16 @@ cves:
   score_version: '4.0'
   severity: HIGH
   evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-70383
-  scope_note: NVD explicitly identifies the DigiDoc4 client and affected version range; exclude unrelated
-    mobile editions and check the installed Windows version.
-checked_utc: '2026-12-15T20:18:06Z'
-window_start_utc: '2026-06-15'
+  scope_note: NVD explicitly identifies the DigiDoc4 client and affected version range; exclude unrelated mobile editions
+    and check the installed Windows version.
+- id: CVE-2026-59112
+  published_utc: '2026-08-10'
+  summary: DigiDoc4 4.7.0 before 4.8.2 can incorrectly verify a digital signature under unusual conditions.
+  score: 4.4
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59112
+  scope_note: NVD explicitly identifies the DigiDoc4 client and affected version range; exclude unrelated mobile editions
+    and check the installed Windows version.
+checked_utc: '2026-12-25T16:29:28Z'
+window_start_utc: '2026-06-25'

@@ -1,0 +1,21 @@
+title: Ungoogled Chromium Linux Process Presence
+id: 0ec8e9e3-f10b-5bc7-9fb5-c2c42cae4a61
+description: Finds Linux processes associated with Ungoogled Chromium; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-25'
+references:
+- https://github.com/flathub/io.github.ungoogled_software.ungoogled_chromium/blob/master/cobalt.ini
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /chrome
+    CommandLine|contains: /app/chromium/chrome
+  condition: selection_guarded_1

@@ -4,7 +4,7 @@ description: Finds Windows processes associated with BeyondTrust Privileged Remo
   Access for application inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://docs.beyondtrust.com/pra/docs/deploy
 falsepositives:

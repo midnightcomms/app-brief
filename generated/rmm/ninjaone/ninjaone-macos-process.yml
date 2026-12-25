@@ -4,7 +4,7 @@ description: Finds macOS processes associated with NinjaOne; corroborate with pa
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://www.ninjaone.com/docs/mdm/apple-macos-enrollment-and-policies/macos-agent-permissions-third-party-mdm/
 falsepositives:

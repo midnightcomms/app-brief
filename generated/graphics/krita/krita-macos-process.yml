@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Krita; corroborate with packa
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://docs.krita.org/en/reference_manual/sharing_krita_logs.html
 falsepositives:

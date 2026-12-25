@@ -83,8 +83,8 @@ recent_research:
   published_utc: '2026-11-10'
   scope_note: Acronis TRU reports MeshAgent abuse across incident telemetry; its study window is older
     than its November 2026 publication.
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:19:36Z'
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:43:13Z'
 ---
 
 # MeshCentral
@@ -131,11 +131,12 @@ MeshAgent presence is dual-use. [Huntress](https://www.huntress.com/blog/new-set
 
 ## CVEs published in the past six months
 
-**Verified NVD product mentions: at least 2.** These CVEs were published from 2026-06-15 through 2026-12-15 UTC and mention this product explicitly; checked 2026-12-15T20:18:06Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
+**Verified NVD product mentions: at least 3.** These CVEs were published from 2026-06-25 through 2026-12-25 UTC and mention this product explicitly; checked 2026-12-25T16:29:28Z. Product mentions were reviewed alongside the mapped CPE family, so this is a minimum observed list, not an exhaustive product CVE count. Check the affected edition, OS, and version for each row.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
-| [CVE-2026-138308](https://nvd.nist.gov/vuln/detail/CVE-2026-138308) | 2026-11-29 | MeshCentral server through 1.3.1 may improperly apply device-user rights in serverCommandAddDeviceUser, allowing remote privilege-management abuse by an authenticated user. | 5.3 (v4.0, MEDIUM) |
+| [CVE-2026-159710](https://nvd.nist.gov/vuln/detail/CVE-2026-159710) | 2026-12-25 | An authorization bypass in the getNotes WebSocket command handler (meshuser.js) in MeshCentral before 1.3.3 allows a remote authenticated user who has the "Manage Users" permission and is restricted to specific user groups to read the notes of users outside those groups, including full administrators, by sending a getNotes request with the target user's… | 6.9 (v4.0, MEDIUM) |
+| [CVE-2026-138308](https://nvd.nist.gov/vuln/detail/CVE-2026-138308) | 2026-11-29 | MeshCentral server through 1.3.1 may improperly apply device-user rights in serverCommandAddDeviceUser, allowing remote privilege-management abuse by an authenticated user. | 2.1 (v4.0, LOW) |
 | [CVE-2026-66420](https://nvd.nist.gov/vuln/detail/CVE-2026-66420) | 2026-07-30 | MeshCentral server 1.1.21 can bypass WebSocket origin validation when self-signed certificates are used, permitting cross-site hijacking of an administrator session. | 8.6 (v4.0, HIGH) |
 
 ## Threat intelligence and security research

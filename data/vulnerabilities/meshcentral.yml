@@ -3,29 +3,39 @@ cpe:
   identifiers:
   - cpe:2.3:a:meshcentral:meshcentral:*:*:*:*:*:*:*:*
   source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=MeshCentral
-  scope_note: NVD Dictionary identifies the MeshCentral server product family. The CPE and CVEs below
-    concern server releases; they do not establish a vulnerable MeshAgent binary on every managed endpoint.
+  scope_note: NVD Dictionary identifies the MeshCentral server product family. The CPE and CVEs below concern server releases;
+    they do not establish a vulnerable MeshAgent binary on every managed endpoint.
 cves:
+- id: CVE-2026-159710
+  published_utc: '2026-12-25'
+  summary: An authorization bypass in the getNotes WebSocket command handler (meshuser.js) in MeshCentral before 1.3.3 allows
+    a remote authenticated user who has the "Manage Users" permission and is restricted to specific user groups to read the
+    notes of users outside those groups, including full administrators, by sending a getNotes request with the target user's…
+  score: 6.9
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-159710
+  scope_note: NVD explicitly names MeshCentral server before 1.3.3; do not infer exposure from a client alone.
+- id: CVE-2026-138308
+  published_utc: '2026-11-29'
+  summary: MeshCentral server through 1.3.1 may improperly apply device-user rights in serverCommandAddDeviceUser, allowing
+    remote privilege-management abuse by an authenticated user.
+  score: 2.1
+  score_version: '4.0'
+  severity: LOW
+  evidence_url: https://app.opencve.io/cve/CVE-2026-138308
+  scope_note: CNA product mention covers server meshuser.js; current NVD vulnerable configurations were not populated in the
+    reviewed mirror.
 - id: CVE-2026-66420
   published_utc: '2026-07-30'
-  summary: MeshCentral server 1.1.21 can bypass WebSocket origin validation when self-signed certificates
-    are used, permitting cross-site hijacking of an administrator session.
+  summary: MeshCentral server 1.1.21 can bypass WebSocket origin validation when self-signed certificates are used, permitting
+    cross-site hijacking of an administrator session.
   score: 8.6
   score_version: '4.0'
   severity: HIGH
   evidence_url: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-66420
-  scope_note: CNA/NVD product mention is server-side and configuration-dependent; verify the installed
-    server version and certificate mode.
-- id: CVE-2026-138308
-  published_utc: '2026-11-29'
-  summary: MeshCentral server through 1.3.1 may improperly apply device-user rights in serverCommandAddDeviceUser,
-    allowing remote privilege-management abuse by an authenticated user.
-  score: 5.3
-  score_version: '4.0'
-  severity: MEDIUM
-  evidence_url: https://app.opencve.io/cve/CVE-2026-138308
-  scope_note: CNA product mention covers server meshuser.js; current NVD vulnerable configurations were
-    not populated in the reviewed mirror.
+  scope_note: CNA/NVD product mention is server-side and configuration-dependent; verify the installed server version and
+    certificate mode.
 cve_basis: product-mention
-checked_utc: '2026-12-15T20:18:06Z'
-window_start_utc: '2026-06-15'
+checked_utc: '2026-12-25T16:29:28Z'
+window_start_utc: '2026-06-25'

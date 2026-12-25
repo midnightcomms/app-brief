@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Rapid7 Insight Agent; corrobo
   with package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://docs.rapid7.com/insight-agent/agent-controls/
 falsepositives:

@@ -1,0 +1,20 @@
+title: Telephone macOS Process Presence
+id: 96cc273c-9d48-529a-9d28-de93716f5f65
+description: Finds macOS processes associated with Telephone; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-25'
+references:
+- https://www.64characters.com/telephone/faq/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/Telephone.app/Contents/MacOS/Telephone
+  condition: selection_guarded_1

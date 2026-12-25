@@ -5,8 +5,8 @@ category: graphics
 summary: Linux screenshot annotation and image framing utility with optional OCR and sharing.
 vendor: Alexander Vanhee
 website: https://gradia.alexandervanhee.be/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T13:59:55Z'
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:30:17Z'
 supported_os:
 - name: Linux
   scope: Exact stable Flathub Flatpak be.alexandervanhee.gradia; source and distro builds may have other paths.
@@ -26,10 +26,9 @@ platform_indicators:
       source_party: third-party
     paths:
     - value: /app/bin/gradia
-      role: Expected Flatpak application-bin location for the manifest command; verify deployed package before path detection
-      source: https://github.com/flathub/be.alexandervanhee.gradia/blob/master/be.alexandervanhee.gradia.json
-      source_party: third-party
-      detect: false
+      role: Flatpak executable path derived from the Flathub manifest's pinned source commit, upstream Meson install rule, and Flatpak/Meson default prefix and bindir; verify installed ref
+      source: https://raw.githubusercontent.com/AlexanderVanhee/Gradia/3ac3d8170233c835ea6b69f608a3d773c90950bb/gradia/meson.build
+      source_party: first-party
     - value: ~/.var/app/be.alexandervanhee.gradia/
       role: Flatpak per-user data root; context only
       source: https://docs.flatpak.org/en/latest/conventions.html
@@ -54,7 +53,7 @@ The reviewed product is a Linux GNOME desktop application. The [Flatpak manifest
 
 ## Endpoint footprint
 
-The exact [Flathub manifest](https://github.com/flathub/be.alexandervanhee.gradia/blob/master/be.alexandervanhee.gradia.json) declares `id: be.alexandervanhee.gradia`, `command: gradia`, and a Meson build from the developer's Gradia source. A `gradia` process plus matching Flatpak ref is the defensible presence combination. `/app/bin/gradia` is an expected Flatpak binary location but is not explicitly spelled out by the manifest, so it is context only. User data is under `~/.var/app/be.alexandervanhee.gradia/` in a standard Flatpak installation. The same manifest bundles Tesseract and Leptonica for OCR; their process/library presence alone should not be attributed to Gradia.
+The exact [Flathub manifest](https://github.com/flathub/be.alexandervanhee.gradia/blob/master/be.alexandervanhee.gradia.json) declares `id: be.alexandervanhee.gradia`, `command: gradia`, and pins source commit `3ac3d8170233c835ea6b69f608a3d773c90950bb`. At that [same pinned commit, the upstream Meson rule](https://raw.githubusercontent.com/AlexanderVanhee/Gradia/3ac3d8170233c835ea6b69f608a3d773c90950bb/gradia/meson.build) installs the executable named `gradia` into `bindir`. [Flatpak Builder defaults its app prefix to `/app`](https://docs.flatpak.org/en/latest/flatpak-builder-command-reference.html), and [Meson defaults `bindir` to `bin`](https://mesonbuild.com/Builtin-options.html), yielding `/app/bin/gradia` for this manifest. This is a source-derived package path, not a sampled endpoint; confirm the installed Flatpak ref and build. User data is under `~/.var/app/be.alexandervanhee.gradia/` in a standard Flatpak installation. The same manifest bundles Tesseract and Leptonica for OCR; their process/library presence alone should not be attributed to Gradia.
 
 ## Network telemetry
 
@@ -90,6 +89,8 @@ No six-month security or malware research was verified as specifically assessing
 
 - [Exact Gradia Flathub application](https://flathub.org/apps/be.alexandervanhee.gradia) (Third party)
 - [Exact Flatpak manifest, command, and permissions](https://github.com/flathub/be.alexandervanhee.gradia/blob/master/be.alexandervanhee.gradia.json) (Third party)
+- [Pinned Gradia Meson executable install rule](https://raw.githubusercontent.com/AlexanderVanhee/Gradia/3ac3d8170233c835ea6b69f608a3d773c90950bb/gradia/meson.build) (First party; exact source commit from Flathub manifest)
+- [Flatpak Builder prefix](https://docs.flatpak.org/en/latest/flatpak-builder-command-reference.html) and [Meson bindir default](https://mesonbuild.com/Builtin-options.html) (Third party; installation path derivation)
 - [Developer Gradia repository](https://github.com/AlexanderVanhee/Gradia) (First party)
 - [Developer profile and location](https://github.com/alexandervanhee) (First party)
 - [NVD exact Gradia screenshot CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Gradia+screenshot) (Third party)

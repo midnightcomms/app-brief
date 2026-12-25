@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Brave Browser; corroborate wi
   package and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://github.com/brave/web-discovery-project/blob/main/README.md
 falsepositives:

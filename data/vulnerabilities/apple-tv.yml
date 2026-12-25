@@ -5,6 +5,6 @@ cpe:
   source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Apple+TV+Windows
   scope_note: NVD has an Apple TV for Windows application CPE. The generic Apple TV name also collides with historical tvOS/device
     records, so only Windows-specific matches should inform this app's vulnerability review.
-checked_utc: '2026-12-15T20:09:59Z'
-window_start_utc: '2026-06-15'
+checked_utc: '2026-12-25T16:29:28Z'
+window_start_utc: '2026-06-25'
 cves: []

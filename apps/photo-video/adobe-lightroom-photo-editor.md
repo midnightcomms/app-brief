@@ -5,8 +5,8 @@ category: photo-video
 summary: Cloud-connected photo and video editor with nondestructive adjustments, AI tools, asset storage, and cross-device synchronization.
 vendor: Adobe
 website: https://www.adobe.com/products/photoshop-lightroom.html
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:19:36Z'
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:40:36Z'
 supported_os:
 - name: macOS
   scope: Mac App Store application 1451544217 requires macOS 14 or later; the reviewed executable observation is an older version of this exact Store item.
@@ -98,7 +98,7 @@ For application presence, correlate `Adobe Lightroom` with `com.adobe.mas.lightr
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 11.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 11.** CVEs published from 2026-06-25 through 2026-12-25 UTC and associated with the mapped CPE family; checked 2026-12-25T16:29:28Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |

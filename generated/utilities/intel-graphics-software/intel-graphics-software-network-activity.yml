@@ -1,0 +1,24 @@
+title: Intel® Graphics Software Process Network Activity
+id: 0cf203bc-07eb-57a9-a599-bb9c7f3f818e
+description: Finds network connections by Windows processes associated with Intel®
+  Graphics Software; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-25'
+references:
+- https://www.bleepingcomputer.com/forums/t/819392/post-infostealer-cleanup-concerns/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \IntelGraphicsSoftware.Service.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\AppUp.IntelArcSoftware_
+  condition: selection_name and selection_path

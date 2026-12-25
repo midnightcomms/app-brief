@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Audacity; corroborate with pa
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://forum.audacityteam.org/t/audacity-dont-start-after-installation-macos-26-7/154221
 falsepositives:

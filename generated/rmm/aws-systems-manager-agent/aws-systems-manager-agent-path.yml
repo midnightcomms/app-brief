@@ -4,7 +4,7 @@ description: Finds AWS Systems Manager Agent process images in documented instal
   paths.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent-technical-details.html
 - https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-setting-up-messageAPIs.html

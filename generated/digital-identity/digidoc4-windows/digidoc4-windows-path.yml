@@ -3,7 +3,7 @@ id: e314975d-9c31-5339-8130-714365684ed1
 description: Finds DigiDoc4 process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-22'
+date: '2026-12-25'
 references:
 - https://www.id.ee/en/article/list-of-urls-contacted-internally-by-the-id-card-software/
 - https://www.id.ee/en/developer-and-administrator/developers/id-software-architecture

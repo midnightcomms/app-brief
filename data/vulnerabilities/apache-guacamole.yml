@@ -6,6 +6,6 @@ cpe:
   scope_note: The CPE represents the Guacamole software family, including server/web components; it does not imply a target
     desktop runs a Guacamole agent.
 cves: []
-checked_utc: '2026-12-15T20:09:59Z'
-window_start_utc: '2026-06-15'
+checked_utc: '2026-12-25T16:29:28Z'
+window_start_utc: '2026-06-25'
 cve_basis: cpe

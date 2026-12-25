@@ -4,7 +4,7 @@ description: Finds Windows processes associated with Microsoft Intune Management
   for application inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-15'
+date: '2026-12-25'
 references:
 - https://learn.microsoft.com/en-us/intune/device-management/tools/management-extension-windows
 - https://learn.microsoft.com/en-us/intune/fundamentals/endpoints

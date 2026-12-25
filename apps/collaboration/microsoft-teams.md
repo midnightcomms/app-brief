@@ -5,8 +5,8 @@ category: collaboration
 summary: Work chat, meetings, calling, and file collaboration within Microsoft 365.
 vendor: Microsoft
 website: https://www.microsoft.com/microsoft-teams/
-updated: '2026-12-15'
-updated_utc: '2026-12-15T20:19:36Z'
+updated: '2026-12-25'
+updated_utc: '2026-12-25T16:40:36Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
@@ -96,10 +96,11 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 11.** CVEs published from 2026-06-15 through 2026-12-15 UTC and associated with the mapped CPE family; checked 2026-12-15T20:09:59Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 12.** CVEs published from 2026-06-25 through 2026-12-25 UTC and associated with the mapped CPE family; checked 2026-12-25T16:29:28Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 | CVE | Published UTC | What it was | CVSS score |
 | --- | --- | --- | --- |
+| [CVE-2026-122783](https://nvd.nist.gov/vuln/detail/CVE-2026-122783) | 2026-12-08 | Incorrect authorization in Microsoft Teams for Android allows an authorized attacker to elevate privileges over a network. | 8.0 (v3.1, HIGH) |
 | [CVE-2026-69901](https://nvd.nist.gov/vuln/detail/CVE-2026-69901) | 2026-11-10 | Origin validation error in Microsoft Teams for Android allows an unauthorized attacker to perform spoofing over a network. | 7.5 (v3.1, HIGH) |
 | [CVE-2026-122979](https://nvd.nist.gov/vuln/detail/CVE-2026-122979) | 2026-11-10 | Improper control of generation of code ('code injection') in Microsoft Teams for Android allows an unauthorized attacker to perform spoofing over a network. | 8.1 (v3.1, HIGH) |
 | [CVE-2026-116926](https://nvd.nist.gov/vuln/detail/CVE-2026-116926) | 2026-11-10 | Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Teams allows an unauthorized attacker to perform spoofing over a network. | 6.1 (v3.1, MEDIUM) |

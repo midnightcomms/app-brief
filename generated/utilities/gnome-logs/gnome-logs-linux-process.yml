@@ -1,0 +1,21 @@
+title: Logs Linux Process Presence
+id: a3cc7ffa-6015-512f-b377-f747b5cc41fd
+description: Finds Linux processes associated with Logs; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-25'
+references:
+- https://github.com/flathub/org.gnome.Logs/blob/master/org.gnome.Logs.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /gnome-logs
+  condition: selection
