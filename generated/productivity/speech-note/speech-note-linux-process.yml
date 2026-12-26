@@ -1,0 +1,21 @@
+title: Speech Note Linux Process Presence
+id: 36fc87df-a4f3-5bb3-9e44-9823045bb493
+description: Finds Linux processes associated with Speech Note; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://github.com/flathub/net.mkiol.SpeechNote/blob/master/net.mkiol.SpeechNote.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /dsnote
+  condition: selection

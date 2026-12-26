@@ -1,0 +1,21 @@
+title: Plex Desktop Linux Process Presence
+id: b95402f3-b801-55d4-9b5f-dd6c30b8a6df
+description: Finds Linux processes associated with Plex Desktop; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://github.com/flathub/tv.plex.PlexDesktop/blob/master/tv.plex.PlexDesktop.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /plex-bin
+    CommandLine|contains: /app/bin/plex-bin
+  condition: selection_guarded_1

@@ -1,0 +1,21 @@
+title: KolourPaint Linux Process Presence
+id: f56558a7-94f7-50ec-8588-26610ed2d1f5
+description: Finds Linux processes associated with KolourPaint; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://github.com/flathub/org.kde.kolourpaint/blob/master/org.kde.kolourpaint.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /kolourpaint
+  condition: selection

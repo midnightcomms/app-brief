@@ -1,0 +1,7 @@
+// Application: File Roller
+// Category: archive-tools
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("file-roller") and (FolderPath startswith "/app/bin/file-roller")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

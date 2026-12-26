@@ -1,0 +1,21 @@
+title: Planify Linux Process Presence
+id: b64e3036-350c-5702-a08e-1b0b39eef9f6
+description: Finds Linux processes associated with Planify; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://github.com/flathub/io.github.alainm23.planify/blob/master/io.github.alainm23.planify.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /io.github.alainm23.planify
+  condition: selection

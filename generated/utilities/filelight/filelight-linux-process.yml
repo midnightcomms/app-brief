@@ -1,0 +1,21 @@
+title: Filelight Linux Process Presence
+id: 2e4c071c-2fd7-555f-ae91-56d08ba28a6c
+description: Finds Linux processes associated with Filelight; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://github.com/flathub/org.kde.filelight/blob/master/org.kde.filelight.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /filelight
+  condition: selection

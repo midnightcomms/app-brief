@@ -2061,3 +2061,158 @@ brother-p-touch-editor:
   scope_note: NVD dictionary entries name historical Brother P-touch Editor versions 3.1 and 3.2. This identifies the
     product family but does not establish that the current Mac App Store edition is vulnerable.
   search_term: Brother P-touch Editor
+gnome-file-roller:
+  status: matched
+  families:
+  - a:file_roller_project:file_roller
+  scope_note: NVD dictionary names the File Roller product family. Compare affected versions and the exact linux package before
+    attributing a vulnerability; the CPE is not a package receipt.
+  search_term: File Roller
+kate:
+  status: matched
+  families:
+  - a:kde:kate
+  scope_note: NVD dictionary names the Kate product family. Compare affected versions and the exact linux package before attributing
+    a vulnerability; the CPE is not a package receipt.
+  search_term: Kate
+godot-engine:
+  status: matched
+  families:
+  - a:godotengine:godot_engine
+  scope_note: NVD dictionary names the Godot Engine product family. Compare affected versions and the exact linux package
+    before attributing a vulnerability; the CPE is not a package receipt.
+  search_term: Godot Engine
+transmission:
+  status: matched
+  families:
+  - a:transmissionbt:transmission
+  scope_note: NVD dictionary names the Transmission product family. Compare affected versions and the exact linux package
+    before attributing a vulnerability; the CPE is not a package receipt.
+  search_term: Transmission
+luanti:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Luanti scoped to this linux package. Similar names,
+    other editions, hardware, and bundled dependencies are excluded.
+  search_term: Luanti
+steam-link:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Steam Link scoped to this linux package. Similar names,
+    other editions, hardware, and bundled dependencies are excluded.
+  search_term: Steam Link
+supertuxkart:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for SuperTuxKart scoped to this linux package. Similar
+    names, other editions, hardware, and bundled dependencies are excluded.
+  search_term: SuperTuxKart
+darktable:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for darktable scoped to this linux package. Similar names,
+    other editions, hardware, and bundled dependencies are excluded.
+  search_term: darktable
+gwenview:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Gwenview scoped to this linux package. Similar names,
+    other editions, hardware, and bundled dependencies are excluded.
+  search_term: Gwenview
+kolourpaint:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for KolourPaint scoped to this linux package. Similar
+    names, other editions, hardware, and bundled dependencies are excluded.
+  search_term: KolourPaint
+celluloid:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Celluloid scoped to this linux package. Similar names,
+    other editions, hardware, and bundled dependencies are excluded.
+  search_term: Celluloid
+plex-desktop:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Plex Desktop scoped to this linux package. Similar
+    names, other editions, hardware, and bundled dependencies are excluded.
+  search_term: Plex Desktop
+kooha:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Kooha scoped to this linux package. Similar names,
+    other editions, hardware, and bundled dependencies are excluded.
+  search_term: Kooha
+gnome-decibels:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Audio Player scoped to this linux package. Similar
+    names, other editions, hardware, and bundled dependencies are excluded.
+  search_term: Audio Player
+proton-pass-desktop:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Proton Pass Desktop scoped to this linux package.
+    Similar names, other editions, hardware, and bundled dependencies are excluded.
+  search_term: Proton Pass Desktop
+deja-dup-backups:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Déjà Dup Backups scoped to this linux package. Similar
+    names, other editions, hardware, and bundled dependencies are excluded.
+  search_term: Déjà Dup Backups
+gnome-contacts:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Contacts scoped to this linux package. Similar names,
+    other editions, hardware, and bundled dependencies are excluded.
+  search_term: Contacts
+pika-backup:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Pika Backup scoped to this linux package. Similar
+    names, other editions, hardware, and bundled dependencies are excluded.
+  search_term: Pika Backup
+planify:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Planify scoped to this linux package. Similar names,
+    other editions, hardware, and bundled dependencies are excluded.
+  search_term: Planify
+speech-note:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Speech Note scoped to this linux package. Similar
+    names, other editions, hardware, and bundled dependencies are excluded.
+  search_term: Speech Note
+asus-glidex:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for ASUS GlideX scoped to this windows package. Similar
+    names, other editions, hardware, and bundled dependencies are excluded.
+  search_term: ASUS GlideX
+cpu-x:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for CPU-X scoped to this linux package. Similar names,
+    other editions, hardware, and bundled dependencies are excluded.
+  search_term: CPU-X
+filelight:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Filelight scoped to this linux package. Similar names,
+    other editions, hardware, and bundled dependencies are excluded.
+  search_term: Filelight
+kcalc:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for KCalc scoped to this linux package. Similar names,
+    other editions, hardware, and bundled dependencies are excluded.
+  search_term: KCalc
+bitdefender-virus-scanner:
+  status: matched
+  families:
+  - a:bitdefender:virus_scanner
+  scope_note: NVD dictionary names the Bitdefender Virus Scanner product family. Compare affected versions and the exact macos
+    package before attributing a vulnerability; the CPE is not a package receipt.
+  search_term: Bitdefender Virus Scanner

@@ -1,0 +1,21 @@
+title: Contacts Linux Process Presence
+id: 4204948f-dd9e-51d0-b3cb-33db4310555e
+description: Finds Linux processes associated with Contacts; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://github.com/flathub/org.gnome.Contacts/blob/master/org.gnome.Contacts.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /gnome-contacts
+  condition: selection

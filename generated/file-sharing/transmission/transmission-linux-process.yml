@@ -1,0 +1,21 @@
+title: Transmission Linux Process Presence
+id: 87d4276c-af58-5cdf-bd7e-df55bda55691
+description: Finds Linux processes associated with Transmission; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://github.com/flathub/com.transmissionbt.Transmission/blob/master/com.transmissionbt.Transmission.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /transmission-gtk
+  condition: selection

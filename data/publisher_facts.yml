@@ -4213,3 +4213,117 @@ Steven Mayall:
   fact_scope: organization
   entity: Registered Berlin company; founding year not established
   reviewed_utc: '2026-12-25T16:42:46Z'
+GNOME / Paolo Bacchilega:
+  year: null
+  country: Not established
+  source: https://gitlab.gnome.org/GNOME/file-roller
+  source_party: first-party
+  fact_scope: project
+  entity: GNOME / Paolo Bacchilega; separate incorporated publisher or origin date not established
+  reviewed_utc: '2026-12-26T21:28:01Z'
+Godot Foundation / Godot community:
+  year: null
+  country: Not established
+  source: https://godotengine.org/
+  source_party: first-party
+  fact_scope: project
+  entity: Godot Foundation / Godot community; separate incorporated publisher or origin date not established
+  reviewed_utc: '2026-12-26T21:28:01Z'
+The Transmission Project:
+  year: null
+  country: Not established
+  source: https://transmissionbt.com/
+  source_party: first-party
+  fact_scope: project
+  entity: The Transmission Project; separate incorporated publisher or origin date not established
+  reviewed_utc: '2026-12-26T21:28:01Z'
+Luanti Team:
+  year: null
+  country: Not established
+  source: https://www.luanti.org/
+  source_party: first-party
+  fact_scope: project
+  entity: Luanti Team; separate incorporated publisher or origin date not established
+  reviewed_utc: '2026-12-26T21:28:01Z'
+SuperTuxKart Team:
+  year: null
+  country: Not established
+  source: https://supertuxkart.net/
+  source_party: first-party
+  fact_scope: project
+  entity: SuperTuxKart Team; separate incorporated publisher or origin date not established
+  reviewed_utc: '2026-12-26T21:28:01Z'
+darktable developers:
+  year: null
+  country: Not established
+  source: https://www.darktable.org/
+  source_party: first-party
+  fact_scope: project
+  entity: darktable developers; separate incorporated publisher or origin date not established
+  reviewed_utc: '2026-12-26T21:28:01Z'
+The Celluloid Developers:
+  year: null
+  country: Not established
+  source: https://celluloid-player.github.io/
+  source_party: first-party
+  fact_scope: project
+  entity: The Celluloid Developers; separate incorporated publisher or origin date not established
+  reviewed_utc: '2026-12-26T21:28:01Z'
+Plex, Inc.:
+  year: 2009
+  country: United States
+  source: https://en.wikipedia.org/wiki/Plex
+  source_party: third-party
+  country_source: https://www.plex.tv/about/privacy-legal-apple/
+  country_source_party: first-party
+  fact_scope: organization
+  entity: Plex, Inc.; product history and Delaware legal entity reviewed separately
+  reviewed_utc: '2026-12-26T21:28:01Z'
+SeaDve / Dave Patrick:
+  year: null
+  country: Not established
+  source: https://github.com/SeaDve/Kooha
+  source_party: first-party
+  fact_scope: project
+  entity: SeaDve / Dave Patrick; separate incorporated publisher or origin date not established
+  reviewed_utc: '2026-12-26T21:28:01Z'
+Michael Terry / GNOME:
+  year: null
+  country: Not established
+  source: https://dejadup.org/
+  source_party: first-party
+  fact_scope: project
+  entity: Michael Terry / GNOME; separate incorporated publisher or origin date not established
+  reviewed_utc: '2026-12-26T21:28:01Z'
+Small Mammal Collective / GNOME:
+  year: null
+  country: Not established
+  source: https://apps.gnome.org/PikaBackup/
+  source_party: first-party
+  fact_scope: project
+  entity: Small Mammal Collective / GNOME; separate incorporated publisher or origin date not established
+  reviewed_utc: '2026-12-26T21:28:01Z'
+Alain M.:
+  year: null
+  country: Not established
+  source: https://useplanify.com/
+  source_party: first-party
+  fact_scope: project
+  entity: Alain M.; separate incorporated publisher or origin date not established
+  reviewed_utc: '2026-12-26T21:28:01Z'
+Michal Kosciesza:
+  year: null
+  country: Not established
+  source: https://mkiol.net/speechnote/
+  source_party: first-party
+  fact_scope: project
+  entity: Michal Kosciesza; separate incorporated publisher or origin date not established
+  reviewed_utc: '2026-12-26T21:28:01Z'
+The Tumultuous Unicorn of Darkness:
+  year: null
+  country: Not established
+  source: https://thetumultuousunicornofdarkness.github.io/CPU-X/
+  source_party: first-party
+  fact_scope: project
+  entity: The Tumultuous Unicorn of Darkness; separate incorporated publisher or origin date not established
+  reviewed_utc: '2026-12-26T21:28:01Z'

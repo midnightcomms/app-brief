@@ -1,0 +1,10 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:kde:kate:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Kate
+  scope_note: NVD dictionary names the Kate product family. Compare affected versions and the exact linux package before attributing
+    a vulnerability; the CPE is not a package receipt.
+cves: []
+checked_utc: '2026-12-26T21:28:01Z'
+window_start_utc: '2026-06-26'

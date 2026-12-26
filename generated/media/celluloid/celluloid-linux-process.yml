@@ -1,0 +1,21 @@
+title: Celluloid Linux Process Presence
+id: c3839645-9fef-5aca-956e-826d993cc3d3
+description: Finds Linux processes associated with Celluloid; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://github.com/flathub/io.github.celluloid_player.Celluloid/blob/master/io.github.celluloid_player.Celluloid.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /celluloid
+  condition: selection

@@ -1,0 +1,21 @@
+title: Kate Linux Process Presence
+id: 911493cd-51a7-5af5-af0b-7c337c44e8c9
+description: Finds Linux processes associated with Kate; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://github.com/flathub/org.kde.kate/blob/master/org.kde.kate.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /kate-bin
+  condition: selection

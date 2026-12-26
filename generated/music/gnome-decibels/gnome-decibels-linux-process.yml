@@ -1,0 +1,21 @@
+title: Audio Player Linux Process Presence
+id: 8a65c483-33b6-541f-a2b5-607425ca3d87
+description: Finds Linux processes associated with Audio Player; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://github.com/flathub/org.gnome.Decibels/blob/master/org.gnome.Decibels.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /gjs-console
+    CommandLine|contains: /app/bin/org.gnome.Decibels
+  condition: selection_guarded_1

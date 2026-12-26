@@ -1,0 +1,21 @@
+title: Luanti Linux Process Presence
+id: c00d7e4c-38e8-5230-b7ce-4078d642b0db
+description: Finds Linux processes associated with Luanti; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://github.com/flathub/org.luanti.luanti/blob/master/org.luanti.luanti.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /luanti.bin
+  condition: selection

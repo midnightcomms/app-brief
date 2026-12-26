@@ -2275,3 +2275,176 @@ links:
   reviewed_utc: '2026-12-25T16:37:17Z'
   scope_note: A historical crash report pairs exact Mac Store ID 406825478 with Telephone bundle and /Applications executable; the current vendor
     FAQ confirms the image path. Verify current Store receipt, version, and signer.
+- source_type: linux
+  source_id: org.gnome.FileRoller
+  brief_slug: gnome-file-roller
+  identity_source: https://flathub.org/apps/org.gnome.FileRoller
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub org.gnome.FileRoller package. Distribution and other release channels need separate endpoint
+    review.
+- source_type: linux
+  source_id: org.kde.kate
+  brief_slug: kate
+  identity_source: https://flathub.org/apps/org.kde.kate
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub org.kde.kate package. Distribution and other release channels need separate endpoint review.
+- source_type: linux
+  source_id: org.godotengine.Godot
+  brief_slug: godot-engine
+  identity_source: https://flathub.org/apps/org.godotengine.Godot
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub org.godotengine.Godot package. Distribution and other release channels need separate endpoint
+    review.
+- source_type: linux
+  source_id: com.transmissionbt.Transmission
+  brief_slug: transmission
+  identity_source: https://flathub.org/apps/com.transmissionbt.Transmission
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub com.transmissionbt.Transmission package. Distribution and other release channels need separate
+    endpoint review.
+- source_type: linux
+  source_id: org.luanti.luanti
+  brief_slug: luanti
+  identity_source: https://flathub.org/apps/org.luanti.luanti
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub org.luanti.luanti package. Distribution and other release channels need separate endpoint
+    review.
+- source_type: linux
+  source_id: com.valvesoftware.SteamLink
+  brief_slug: steam-link
+  identity_source: https://flathub.org/apps/com.valvesoftware.SteamLink
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Valve's Remote Play page links Linux users to the exact Flathub Steam Link package. Its packaging manifest installs
+    bin/steamlink at /app/bin; this is a client, not Steam Link hardware or firmware.
+- source_type: linux
+  source_id: net.supertuxkart.SuperTuxKart
+  brief_slug: supertuxkart
+  identity_source: https://flathub.org/apps/net.supertuxkart.SuperTuxKart
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub net.supertuxkart.SuperTuxKart package. Distribution and other release channels need separate
+    endpoint review.
+- source_type: linux
+  source_id: org.darktable.Darktable
+  brief_slug: darktable
+  identity_source: https://flathub.org/apps/org.darktable.Darktable
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub org.darktable.Darktable package. Distribution and other release channels need separate
+    endpoint review.
+- source_type: linux
+  source_id: org.kde.gwenview
+  brief_slug: gwenview
+  identity_source: https://flathub.org/apps/org.kde.gwenview
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub org.kde.gwenview package. Distribution and other release channels need separate endpoint
+    review.
+- source_type: linux
+  source_id: org.kde.kolourpaint
+  brief_slug: kolourpaint
+  identity_source: https://flathub.org/apps/org.kde.kolourpaint
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub org.kde.kolourpaint package. Distribution and other release channels need separate endpoint
+    review.
+- source_type: linux
+  source_id: io.github.celluloid_player.Celluloid
+  brief_slug: celluloid
+  identity_source: https://flathub.org/apps/io.github.celluloid_player.Celluloid
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub io.github.celluloid_player.Celluloid package. Distribution and other release channels need
+    separate endpoint review.
+- source_type: linux
+  source_id: tv.plex.PlexDesktop
+  brief_slug: plex-desktop
+  identity_source: https://flathub.org/apps/tv.plex.PlexDesktop
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Plex support identifies a Linux Flathub desktop client, while the exact Flathub manifest installs and launches
+    the Plex client image. Plex Media Server and Plex HTPC are distinct products.
+- source_type: linux
+  source_id: io.github.seadve.Kooha
+  brief_slug: kooha
+  identity_source: https://flathub.org/apps/io.github.seadve.Kooha
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub io.github.seadve.Kooha package. Distribution and other release channels need separate endpoint
+    review.
+- source_type: linux
+  source_id: org.gnome.Decibels
+  brief_slug: gnome-decibels
+  identity_source: https://flathub.org/apps/org.gnome.Decibels
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub org.gnome.Decibels package. Distribution and other release channels need separate endpoint
+    review.
+- source_type: linux
+  source_id: me.proton.Pass
+  brief_slug: proton-pass-desktop
+  identity_source: https://flathub.org/apps/me.proton.Pass
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: The exact Flathub manifest builds Proton Pass Desktop and installs a launcher that executes the packaged Electron
+    image. Flathub marks this app ID ownership unverified; confirm the remote and installed revision.
+- source_type: linux
+  source_id: org.gnome.DejaDup
+  brief_slug: deja-dup-backups
+  identity_source: https://flathub.org/apps/org.gnome.DejaDup
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub org.gnome.DejaDup package. Distribution and other release channels need separate endpoint
+    review.
+- source_type: linux
+  source_id: org.gnome.Contacts
+  brief_slug: gnome-contacts
+  identity_source: https://flathub.org/apps/org.gnome.Contacts
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub org.gnome.Contacts package. Distribution and other release channels need separate endpoint
+    review.
+- source_type: linux
+  source_id: org.gnome.World.PikaBackup
+  brief_slug: pika-backup
+  identity_source: https://flathub.org/apps/org.gnome.World.PikaBackup
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub org.gnome.World.PikaBackup package. Distribution and other release channels need separate
+    endpoint review.
+- source_type: linux
+  source_id: io.github.alainm23.planify
+  brief_slug: planify
+  identity_source: https://flathub.org/apps/io.github.alainm23.planify
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub io.github.alainm23.planify package. Distribution and other release channels need separate
+    endpoint review.
+- source_type: linux
+  source_id: net.mkiol.SpeechNote
+  brief_slug: speech-note
+  identity_source: https://flathub.org/apps/net.mkiol.SpeechNote
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub net.mkiol.SpeechNote package. Distribution and other release channels need separate endpoint
+    review.
+- source_type: windows
+  source_id: 9PLH2SV1DVK5
+  brief_slug: asus-glidex
+  identity_source: https://www.microsoft.com/en-us/p/asus-glidex/9plh2sv1dvk5
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: ASUS links this exact Store ID from its mobile listing. Historical endpoint samples pair GlideX.exe with the
+    B9ECED6F.Glidex_ WindowsApps package; the separately installed GlideX services do not establish Store-app presence.
+- source_type: linux
+  source_id: io.github.thetumultuousunicornofdarkness.cpu-x
+  brief_slug: cpu-x
+  identity_source: https://flathub.org/apps/io.github.thetumultuousunicornofdarkness.cpu-x
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub io.github.thetumultuousunicornofdarkness.cpu-x package. Distribution and other release
+    channels need separate endpoint review.
+- source_type: linux
+  source_id: org.kde.filelight
+  brief_slug: filelight
+  identity_source: https://flathub.org/apps/org.kde.filelight
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub org.kde.filelight package. Distribution and other release channels need separate endpoint
+    review.
+- source_type: linux
+  source_id: org.kde.kcalc
+  brief_slug: kcalc
+  identity_source: https://flathub.org/apps/org.kde.kcalc
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Exact stable Flathub org.kde.kcalc package. Distribution and other release channels need separate endpoint review.
+- source_type: macos
+  source_id: '500154009'
+  brief_slug: bitdefender-virus-scanner
+  identity_source: https://apps.apple.com/dk/app/bitdefender-virus-scanner/id500154009
+  reviewed_utc: '2026-12-26T21:28:01Z'
+  scope_note: Original researcher inspected the sandboxed Mac app and full executable path for a pre-3.18 build. The exact
+    Store item now reports 3.18; verify that its current path and signature remain the same.

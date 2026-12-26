@@ -1,0 +1,21 @@
+title: Proton Pass Desktop Linux Process Presence
+id: f528a4cf-ee40-5dbe-a870-3ab839454ceb
+description: Finds Linux processes associated with Proton Pass Desktop; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://github.com/flathub/me.proton.Pass/blob/master/me.proton.Pass.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /Proton Pass
+    CommandLine|contains: /app/proton-pass/
+  condition: selection_guarded_1

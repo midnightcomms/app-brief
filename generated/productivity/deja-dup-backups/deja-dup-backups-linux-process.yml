@@ -1,0 +1,21 @@
+title: Déjà Dup Backups Linux Process Presence
+id: b7edb475-7dc5-5a8b-9675-33f2a23ef7c9
+description: Finds Linux processes associated with Déjà Dup Backups; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://github.com/flathub/org.gnome.DejaDup/blob/master/org.gnome.DejaDup.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /deja-dup
+  condition: selection

@@ -1,0 +1,21 @@
+title: SuperTuxKart Linux Process Presence
+id: 0f64d979-6d84-5299-8533-a65e6a2a6765
+description: Finds Linux processes associated with SuperTuxKart; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://github.com/flathub/net.supertuxkart.SuperTuxKart/blob/master/net.supertuxkart.SuperTuxKart.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /supertuxkart
+  condition: selection

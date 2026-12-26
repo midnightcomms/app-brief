@@ -1,0 +1,21 @@
+title: Bitdefender Virus Scanner macOS Process Presence
+id: b93359b1-126b-520a-984d-5e13fa12ed7a
+description: Finds macOS processes associated with Bitdefender Virus Scanner; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://www.pentraze.com/vulnerability-reports/cve-2024-11128/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /BitdefenderVirusScanner
+  condition: selection

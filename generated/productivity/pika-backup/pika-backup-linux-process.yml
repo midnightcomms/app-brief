@@ -1,0 +1,21 @@
+title: Pika Backup Linux Process Presence
+id: e335baec-d98b-5725-ae94-23355dea1015
+description: Finds Linux processes associated with Pika Backup; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://github.com/flathub/org.gnome.World.PikaBackup/blob/master/org.gnome.World.PikaBackup.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /pika-backup
+  condition: selection

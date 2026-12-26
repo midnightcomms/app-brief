@@ -1,0 +1,23 @@
+title: ASUS GlideX Application Path Presence
+id: 962e8910-6ab3-5bf1-ab9d-97c6b96da297
+description: Finds ASUS GlideX process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://www.processchecker.com/file/GlideX.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \GlideX.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\B9ECED6F.Glidex_
+  condition: selection_name and selection_path

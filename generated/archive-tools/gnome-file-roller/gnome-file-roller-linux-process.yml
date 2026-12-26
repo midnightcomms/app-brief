@@ -1,0 +1,21 @@
+title: File Roller Linux Process Presence
+id: 001ff5de-aec8-5a6e-b679-ed5967e2ede4
+description: Finds Linux processes associated with File Roller; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://github.com/flathub/org.gnome.FileRoller/blob/master/org.gnome.FileRoller.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /file-roller
+  condition: selection

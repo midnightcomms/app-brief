@@ -1,0 +1,21 @@
+title: CPU-X Linux Process Presence
+id: f55b1c40-3f84-53a7-95b7-8e67b2eb18f7
+description: Finds Linux processes associated with CPU-X; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://github.com/flathub/io.github.thetumultuousunicornofdarkness.cpu-x/blob/master/io.github.thetumultuousunicornofdarkness.cpu-x.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /cpu-x
+    CommandLine|contains: /app/bin/cpu-x
+  condition: selection_guarded_1

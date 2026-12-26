@@ -1,0 +1,10 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:bitdefender:virus_scanner:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Bitdefender+Virus+Scanner
+  scope_note: NVD dictionary names the Bitdefender Virus Scanner product family. Compare affected versions and the exact macos
+    package before attributing a vulnerability; the CPE is not a package receipt.
+cves: []
+checked_utc: '2026-12-26T21:28:01Z'
+window_start_utc: '2026-06-26'

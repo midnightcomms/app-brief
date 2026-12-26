@@ -1,0 +1,22 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:file_roller_project:file_roller:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=File+Roller
+  scope_note: NVD dictionary names the File Roller product family. Compare affected versions and the exact linux package before
+    attributing a vulnerability; the CPE is not a package receipt.
+cves:
+- id: CVE-2026-78322
+  published_utc: '2026-08-25'
+  summary: A flaw was found in file-roller. When opening or extracting a malicious 7z or RAR archive containing a file entry
+    with an excessively long path, file-roller's progress-line parsing copies the path into a fixed-size stack buffer using
+    an unbounded string copy. This can trigger a stack buffer overflow and cause file-roller to terminate, resulting in a…
+  score: 6.5
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-78322
+  scope_note: NVD explicitly names File Roller; verify the affected version and whether the reviewed linux package includes
+    it.
+checked_utc: '2026-12-26T21:28:01Z'
+window_start_utc: '2026-06-26'
+cve_basis: product-mention

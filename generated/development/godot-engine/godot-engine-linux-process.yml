@@ -1,0 +1,21 @@
+title: Godot Engine Linux Process Presence
+id: 78bdc508-cf26-593f-8577-ea5e49d9c2e6
+description: Finds Linux processes associated with Godot Engine; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-26'
+references:
+- https://github.com/flathub/org.godotengine.Godot/blob/master/org.godotengine.Godot.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /godot-bin
+  condition: selection

@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=D%C3%A9j%C3%A0+Dup+Backups
+  scope_note: The reviewed NVD search returned no exact current CPE for Déjà Dup Backups scoped to this linux package. Similar
+    names, other editions, hardware, and bundled dependencies are excluded.
+cves: []
+checked_utc: '2026-12-26T21:28:01Z'
+window_start_utc: '2026-06-26'
