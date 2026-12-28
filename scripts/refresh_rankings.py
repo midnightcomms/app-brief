@@ -15,7 +15,7 @@ import json
 import re
 import threading
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 
@@ -35,6 +35,7 @@ TORII_URL = "https://www.toriihq.com/research/data/adoption-index-november-2026.
 NETAPI_URL = "https://netapi.com/top-websites/{country}/download/"
 DOMAIN = re.compile(r"^[a-z0-9-]+(?:\.[a-z0-9-]+)+$")
 STORE_REQUEST_INTERVAL = 1.0
+CACHE_MAX_AGE = timedelta(days=14)
 _store_request_lock = threading.Lock()
 _store_next_request = 0.0
 
@@ -48,6 +49,29 @@ def _pace_store_request() -> None:
         _store_next_request = max(now, _store_next_request) + STORE_REQUEST_INTERVAL
     if delay:
         time.sleep(delay)
+
+
+def cached_snapshot(kind: str, as_of: str, failure: RuntimeError) -> dict:
+    """Carry forward a recently verified chart only after a transport failure."""
+    sources = {"windows": ("Microsoft Store Top free Apps on PC", 1000),
+               "asia": ("Asia desktop application charts", 50)}
+    if kind not in sources:
+        raise ValueError(f"unsupported cached ranking source: {kind}")
+    path = OUT / f"{kind}.json"
+    try:
+        snapshot = json.loads(path.read_text(encoding="utf-8"))
+        reviewed_at = datetime.fromisoformat(snapshot["as_of_utc"].replace("Z", "+00:00"))
+        attempted_at = datetime.fromisoformat(as_of.replace("Z", "+00:00"))
+        source, count = sources[kind]
+        if (snapshot.get("source") != source or len(snapshot.get("applications", [])) != count
+                or reviewed_at.utcoffset() != timedelta(0)
+                or not timedelta(0) <= attempted_at - reviewed_at <= CACHE_MAX_AGE):
+            raise ValueError("cached source identity, coverage, or age is invalid")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise RuntimeError(f"{kind}: official chart unavailable and no recent verified cache") from exc
+    print(f"::warning title={kind} chart source unavailable::Retaining verified "
+          f"{snapshot['as_of_utc']} UTC snapshot after transport failure: {failure}", flush=True)
+    return snapshot
 
 
 def get(url: str, expected_host: str) -> str:
@@ -544,22 +568,31 @@ def main() -> None:
                        for kind in ("windows", "macos", "linux")}
             windows, macos, linux = (sources[kind] for kind in ("windows", "macos", "linux"))
         else:
-            windows = windows_snapshot(as_of)
+            try:
+                windows = windows_snapshot(as_of)
+            except RuntimeError as exc:
+                windows = cached_snapshot("windows", as_of, exc)
             macos = mac_snapshot(as_of)
             linux = linux_snapshot(as_of)
         desktop = desktop_snapshot(as_of, windows, macos, linux)
         outputs = (("desktop", desktop),) if args.from_snapshots else (
             ("windows", windows), ("macos", macos), ("linux", linux), ("desktop", desktop))
         for kind, payload in outputs:
+            if kind == "windows" and payload["as_of_utc"] != as_of:
+                continue
             (OUT / f"{kind}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             print(f"Wrote {kind} ranking snapshot", flush=True)
         write_markdown(desktop)
     if args.kind in ("all", "asia"):
-        asia = asia_snapshot(as_of)
-        (OUT / "asia.json").write_text(json.dumps(asia, ensure_ascii=False, indent=2) + "\n",
-                                       encoding="utf-8")
-        write_asia_markdown(asia)
-        print("Wrote Asia ranking snapshot", flush=True)
+        try:
+            asia = asia_snapshot(as_of)
+        except RuntimeError as exc:
+            asia = cached_snapshot("asia", as_of, exc)
+        if asia["as_of_utc"] == as_of:
+            (OUT / "asia.json").write_text(json.dumps(asia, ensure_ascii=False, indent=2) + "\n",
+                                           encoding="utf-8")
+            write_asia_markdown(asia)
+            print("Wrote Asia ranking snapshot", flush=True)
     for kind, fn in (("workplace", workplace_snapshot), ("web", web_snapshot)):
         if args.kind in ("all", kind):
             payload = fn(as_of)

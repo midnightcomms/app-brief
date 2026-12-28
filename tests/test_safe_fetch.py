@@ -129,6 +129,10 @@ class SafeFetchTest(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "curl exit 28, HTTP 000"):
                 fetch_curl_bytes(url, expected_host="www.microsoft.com",
                                  max_bytes=20, user_agent="AppBrief-test")
+        with patch("safe_fetch.subprocess.run", return_value=subprocess.CompletedProcess([], 63, b"\n200", b"too large")):
+            with self.assertRaisesRegex(ValueError, "response exceeds 20 bytes"):
+                fetch_curl_bytes(url, expected_host="www.microsoft.com",
+                                 max_bytes=20, user_agent="AppBrief-test")
 
 
 if __name__ == "__main__":

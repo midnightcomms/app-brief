@@ -79,6 +79,8 @@ def fetch_curl_bytes(url: str, *, expected_host: str, max_bytes: int,
                "--header", f"Accept: {accept}", "--write-out", "\n%{http_code}", url]
     result = subprocess.run(command, capture_output=True, check=False)
     if result.returncode:
+        if result.returncode == 63:  # CURLE_FILESIZE_EXCEEDED
+            raise ValueError(f"{url}: response exceeds {max_bytes} bytes")
         status = result.stdout.rsplit(b"\n", 1)[-1] if b"\n" in result.stdout else b"?"
         raise RuntimeError(f"{url}: curl exit {result.returncode}, HTTP "
                            f"{status[:3].decode('ascii', errors='replace')}")
@@ -86,7 +88,8 @@ def fetch_curl_bytes(url: str, *, expected_host: str, max_bytes: int,
         data, status = result.stdout.rsplit(b"\n", 1)
     except ValueError as exc:
         raise RuntimeError(f"{url}: missing HTTP status") from exc
-    if status != b"200" or len(data) > max_bytes:
-        raise RuntimeError(f"{url}: unexpected HTTP status {status.decode('ascii', errors='replace')} "
-                           f"or response size {len(data)} (limit {max_bytes})")
+    if len(data) > max_bytes:
+        raise ValueError(f"{url}: response exceeds {max_bytes} bytes")
+    if status != b"200":
+        raise RuntimeError(f"{url}: unexpected HTTP status {status.decode('ascii', errors='replace')}")
     return data
