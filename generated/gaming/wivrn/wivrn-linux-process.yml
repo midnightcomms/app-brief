@@ -1,0 +1,23 @@
+title: WiVRn Server Linux Process Presence
+id: 61f21648-beaa-5436-8bdd-624517ab9115
+description: Finds Linux processes associated with WiVRn Server; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/WiVRn/WiVRn/blob/master/dashboard/CMakeLists.txt
+- https://github.com/WiVRn/WiVRn/blob/master/server/CMakeLists.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /wivrn-dashboard
+    - /wivrn-server
+  condition: selection

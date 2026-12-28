@@ -1,0 +1,21 @@
+title: Mullvad Browser Linux Process Presence
+id: 885ffa99-a68a-59ec-a193-e56b1c746d86
+description: Finds Linux processes associated with Mullvad Browser; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://cdn.mullvad.net/browser/16.0.4/mullvad-browser-linux-x86_64-16.0.4.tar.xz
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /mullvadbrowser.real
+  condition: selection

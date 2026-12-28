@@ -1,0 +1,21 @@
+title: Adobe Acrobat Reader Linux Process Presence
+id: da4b3e65-1d62-51a2-8cab-aea32e0f292d
+description: Finds Linux processes associated with Adobe Acrobat Reader; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/antonio-morales/Fuzzing101/issues/20
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /acroread
+  condition: selection

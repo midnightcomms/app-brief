@@ -1,0 +1,21 @@
+title: OpenCode Linux Process Presence
+id: 3d4c92b2-857b-53a4-94fc-97a028e75188
+description: Finds Linux processes associated with OpenCode; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/ai.opencode.opencode/blob/master/ai.opencode.opencode.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /opencode
+  condition: selection

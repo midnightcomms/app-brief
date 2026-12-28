@@ -1,0 +1,21 @@
+title: Jellyfin Server Linux Process Presence
+id: 4bfc44b1-436b-55af-8194-99aa410a7dc9
+description: Finds Linux processes associated with Jellyfin Server; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/org.jellyfin.JellyfinServer/blob/master/org.jellyfin.JellyfinServer.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /jellyfin
+  condition: selection

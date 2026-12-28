@@ -1,0 +1,21 @@
+title: Cemu Linux Process Presence
+id: b7ff026c-ebef-5596-b982-cfdc79fcc39d
+description: Finds Linux processes associated with Cemu; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/info.cemu.Cemu/blob/master/info.cemu.Cemu.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /Cemu_relwithdebinfo
+  condition: selection

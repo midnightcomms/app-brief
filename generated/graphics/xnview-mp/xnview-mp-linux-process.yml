@@ -1,0 +1,21 @@
+title: XnView MP Linux Process Presence
+id: 0ec349e4-7ee9-5a0c-b6c6-9e03a1e84581
+description: Finds Linux processes associated with XnView MP; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://download.xnview.com/versions/XnView_MP/XnView_MP-1.12.4-linux-x64.tgz
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /XnView
+  condition: selection

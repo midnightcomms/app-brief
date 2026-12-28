@@ -30224,7 +30224,7 @@ products:
       - cpe:2.3:a:adobe:acrobat_reader_2017:*:*:*:*:*:*:*:*
       - cpe:2.3:a:adobe:reader:*:*:*:*:*:*:*:*
       source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Adobe+Acrobat+Reader
-      scope_note: Reader and Reader DC product families are included; paid Acrobat is excluded.
+      scope_note: Reader and Reader DC product families are included; paid Acrobat is excluded. The com.adobe.Reader Linux Flatpak carries end-of-support Reader 9.5.5, so current Reader CVE counts and fixes do not establish exposure or patch coverage for that legacy package without version-specific evidence.
     cves:
     - id: CVE-2026-82001
       published_utc: '2026-09-08'
@@ -30492,8 +30492,8 @@ products:
       score: 7.8
       score_version: '3.1'
       severity: HIGH
-    checked_utc: '2026-12-25T16:29:28Z'
-    window_start_utc: '2026-06-25'
+    checked_utc: '2026-12-28T14:02:43Z'
+    window_start_utc: '2026-06-28'
   libreoffice:
     cpe:
       status: matched

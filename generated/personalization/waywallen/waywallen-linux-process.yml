@@ -1,0 +1,22 @@
+title: Waywallen Linux Process Presence
+id: 5d5a15dc-d6e4-5e28-b961-c47a8e574ed1
+description: Finds Linux processes associated with Waywallen; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/org.waywallen.waywallen/blob/master/org.waywallen.waywallen.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /waywallen
+    - /waywallen-ui
+  condition: selection

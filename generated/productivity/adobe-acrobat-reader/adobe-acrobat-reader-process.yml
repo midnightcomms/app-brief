@@ -4,9 +4,9 @@ description: Finds Windows processes associated with Adobe Acrobat Reader for ap
   inventory and threat hunting.
 status: experimental
 author: AppBrief
-date: '2026-12-25'
+date: '2026-12-28'
 references:
-- https://helpx.adobe.com/acrobat/kb/cant-view-pdf-web.html
+- https://helpx.adobe.com/acrobat/desktop/troubleshoot/performance-issues/collect-logs-crash-freeze.html
 falsepositives:
 - Authorized installation or use; verify against the organization's approved software
   inventory.

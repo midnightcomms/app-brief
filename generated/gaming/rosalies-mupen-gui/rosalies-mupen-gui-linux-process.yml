@@ -1,0 +1,21 @@
+title: Rosalie's Mupen GUI Linux Process Presence
+id: 68c7a632-37df-58ac-a955-5a485cf7e04e
+description: Finds Linux processes associated with Rosalie's Mupen GUI; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/Rosalie241/RMG/blob/master/CMakeLists.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /RMG
+  condition: selection

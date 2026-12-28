@@ -1,0 +1,21 @@
+title: Trayscale Linux Process Presence
+id: 7cde0493-e907-5098-ab22-2e8ccb8681de
+description: Finds Linux processes associated with Trayscale; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/dev.deedles.Trayscale/blob/master/dev.deedles.Trayscale.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /trayscale
+  condition: selection

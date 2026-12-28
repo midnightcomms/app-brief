@@ -1,0 +1,22 @@
+title: Fluxer Linux Process Presence
+id: 39109786-69f3-5a31-80c7-690cc6db7340
+description: Finds Linux processes associated with Fluxer; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/app.fluxer.Fluxer/blob/master/app.fluxer.Fluxer.sh
+- https://github.com/flathub/app.fluxer.Fluxer/blob/master/app.fluxer.Fluxer.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /fluxer
+  condition: selection

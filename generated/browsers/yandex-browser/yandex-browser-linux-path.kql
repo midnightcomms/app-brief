@@ -1,0 +1,7 @@
+// Application: Yandex Browser
+// Category: browsers
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("yandex_browser") and (FolderPath startswith "/app/yandex/browser/yandex_browser")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

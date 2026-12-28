@@ -1,0 +1,21 @@
+title: Mozilla VPN Linux Process Presence
+id: 22fc361e-bfc2-5977-84c0-0028c52981d9
+description: Finds Linux processes associated with Mozilla VPN; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/mozilla-mobile/mozilla-vpn-client/blob/46c0995ee3baa736c7e16347039234e26ff8c594/src/cmake/linux.cmake
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /mozillavpn
+  condition: selection

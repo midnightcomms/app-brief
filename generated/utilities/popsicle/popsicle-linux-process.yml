@@ -1,0 +1,21 @@
+title: Popsicle Linux Process Presence
+id: b5d9ddf5-ccfc-5b77-8941-2f923e8169c9
+description: Finds Linux processes associated with Popsicle; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/pop-os/popsicle/blob/1.3.1/Makefile
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /popsicle-gtk
+  condition: selection

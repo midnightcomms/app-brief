@@ -8,8 +8,9 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/com.jgraph.drawio.desktop
-updated_utc: '2026-12-23T16:35:06Z'
-status: in-progress
+updated_utc: '2026-12-28T14:02:43Z'
+status: completed
+research_brief: draw-io-diagrams
 app_id: com.jgraph.drawio.desktop
 ---
 
@@ -30,5 +31,5 @@ Position 224 in the global [Flathub popular collection](https://flathub.org/api/
 
 ## Status
 
-**In progress.**
-This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.
+**Completed.**
+A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/draw-io-diagrams/index.html) contains sourced Linux process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. Exact Flathub com.jgraph.drawio.desktop Linux package. Its image path does not apply to Store, MSI, or macOS releases. The chart position is a popularity signal, not evidence of use on a particular endpoint.

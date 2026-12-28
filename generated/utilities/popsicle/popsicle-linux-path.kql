@@ -1,0 +1,7 @@
+// Application: Popsicle
+// Category: utilities
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("popsicle-gtk") and (FolderPath startswith "/app/bin/popsicle-gtk")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

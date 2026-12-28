@@ -1,0 +1,7 @@
+// Application: Fluxer
+// Category: collaboration
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("fluxer") and (FolderPath startswith "/app/fluxer/fluxer")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

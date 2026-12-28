@@ -1,0 +1,22 @@
+title: Legacy Launcher Linux Process Presence
+id: f53abc65-e4f8-5aa0-a4da-2ba014122044
+description: Finds Linux processes associated with Legacy Launcher; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/ch.tlaun.TL/blob/master/ch.tlaun.TL
+- https://github.com/flathub/ch.tlaun.TL/blob/master/ch.tlaun.TL.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /java
+    CommandLine|contains: /app/lib/legacy_launcher/bootstrap.jar
+  condition: selection_guarded_1

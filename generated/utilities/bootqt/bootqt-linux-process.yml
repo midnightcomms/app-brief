@@ -1,0 +1,21 @@
+title: Bootqt Linux Process Presence
+id: db5829a8-5d37-52a3-b912-52c187b3bd71
+description: Finds Linux processes associated with Bootqt; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/giantpinkrobots/bootqt/blob/master/data/bootqt-launch.sh.in
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /python3
+    CommandLine|contains: /app/lib/bootqt/bootqt.py
+  condition: selection_guarded_1

@@ -1,0 +1,21 @@
+title: Upscayl Linux Process Presence
+id: f654495e-28e3-5312-8cda-598719fca300
+description: Finds Linux processes associated with Upscayl; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/org.upscayl.Upscayl/blob/master/org.upscayl.Upscayl.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /upscayl
+  condition: selection

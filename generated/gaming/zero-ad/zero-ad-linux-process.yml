@@ -1,0 +1,21 @@
+title: 0 A.D. Linux Process Presence
+id: b3778af7-53e7-5943-904e-75bbaa2fe9d4
+description: Finds Linux processes associated with 0 A.D.; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/com.play0ad.zeroad/blob/master/com.play0ad.zeroad.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /pyrogenesis
+  condition: selection

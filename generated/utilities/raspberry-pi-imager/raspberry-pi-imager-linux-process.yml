@@ -1,0 +1,21 @@
+title: Raspberry Pi Imager Linux Process Presence
+id: ee5bc175-af1c-55ec-bb4b-ddcd100dcd1c
+description: Finds Linux processes associated with Raspberry Pi Imager; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/raspberrypi/rpi-imager/blob/59702384339f6096b9b84c98935384564a705fd1/src/linux/PlatformPackaging.cmake
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /rpi-imager
+  condition: selection

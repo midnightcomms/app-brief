@@ -1,0 +1,21 @@
+title: osu! Linux Process Presence
+id: d3f35865-eecf-5610-a4f6-fcd8d2bb5df0
+description: Finds Linux processes associated with osu!; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/sh.ppy.osu/blob/master/sh.ppy.osu.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /osu!
+  condition: selection

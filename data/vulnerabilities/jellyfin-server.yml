@@ -1,0 +1,66 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:jellyfin:jellyfin:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Jellyfin
+  scope_note: NVD names the Jellyfin server family. The Flathub build is a separate distribution; verify its server version
+    and reachable features for each CVE.
+cves:
+- id: CVE-2026-152860
+  published_utc: '2026-12-15'
+  summary: Jellyfin through 12.4 contains a missing authorization vulnerability that allows authenticated Live TV users to
+    bypass parental controls by supplying arbitrary UserId values to POST /LiveTv/Programs. Attackers can send another user's
+    id or omit UserId so rating, unrated item and tag restrictions are skipped, exposing hidden guide entries.
+  score: 5.3
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-152860
+  scope_note: NVD description explicitly names Jellyfin server; verify affected version, API exposure, and whether the exact
+    Flatpak bundles that version.
+- id: CVE-2026-126499
+  published_utc: '2026-11-11'
+  summary: Jellyfin before 12.0 contains a path traversal vulnerability in the DELETE /Library/VirtualFolders and POST /Library/VirtualFolders/Name
+    endpoints that allows attackers to delete or move directories via unvalidated library names. Unauthenticated attackers
+    can supply names like .. or absolute paths before setup completes to recursively delete the data…
+  score: 8.3
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-126499
+  scope_note: NVD description explicitly names Jellyfin server; verify affected version, API exposure, and whether the exact
+    Flatpak bundles that version.
+- id: CVE-2026-119551
+  published_utc: '2026-10-30'
+  summary: Jellyfin through 12.4 contains an authorization bypass vulnerability in SuggestionsController.GetSuggestions that
+    allows authenticated non-administrator users to bypass library and parental restrictions by omitting the userId parameter.
+    Attackers can repeatedly call GET /Items/Suggestions without userId to enumerate restricted items, including IDs and…
+  score: 7.1
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-119551
+  scope_note: NVD description explicitly names Jellyfin server; verify affected version, API exposure, and whether the exact
+    Flatpak bundles that version.
+- id: CVE-2026-119550
+  published_utc: '2026-10-30'
+  summary: Jellyfin through 12.4 contains an information disclosure vulnerability in PlaylistsController.GetPlaylist that
+    allows authenticated users to read hidden item IDs by requesting public or shared playlists. Restricted or parental-controlled
+    users can obtain GUIDs of inaccessible library items from unfiltered playlist ItemIds and then stream that hidden media.
+  score: 5.1
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-119550
+  scope_note: NVD description explicitly names Jellyfin server; verify affected version, API exposure, and whether the exact
+    Flatpak bundles that version.
+- id: CVE-2026-119549
+  published_utc: '2026-10-30'
+  summary: Jellyfin through 12.4 contains a server-side request forgery vulnerability that lets authenticated users bypass
+    SvgSecurityValidator by embedding gzip-compressed SVG in non-SVG image data URIs. Attackers can upload such profile images
+    via POST /UserImage, then trigger unauthenticated rendering via GET /UserImage to fetch internal URLs, read local image…
+  score: 7.1
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-119549
+  scope_note: NVD description explicitly names Jellyfin server; verify affected version, API exposure, and whether the exact
+    Flatpak bundles that version.
+checked_utc: '2026-12-28T14:02:43Z'
+window_start_utc: '2026-06-28'
+cve_basis: product-mention

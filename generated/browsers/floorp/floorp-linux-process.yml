@@ -1,0 +1,21 @@
+title: Floorp Linux Process Presence
+id: 9e4b9192-99ae-5ae4-b2ca-66d62e2dc661
+description: Finds Linux processes associated with Floorp; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/one.ablaze.floorp/blob/master/src/floorp.sh
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /floorp
+  condition: selection

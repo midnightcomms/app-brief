@@ -1,0 +1,7 @@
+// Application: Cemu
+// Category: gaming
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Cemu_relwithdebinfo") and (FolderPath startswith "/app/bin/Cemu_relwithdebinfo")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

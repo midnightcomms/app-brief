@@ -1,0 +1,10 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:yandex:yandex_browser:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Yandex+Browser
+  scope_note: NVD names Yandex Browser across Android and desktop releases. CVEs need platform and version checks before application
+    to this Linux Flatpak.
+cves: []
+checked_utc: '2026-12-28T14:02:43Z'
+window_start_utc: '2026-06-28'

@@ -1,0 +1,21 @@
+title: Virtual Machine Manager Linux Process Presence
+id: 28a1f2e3-19cf-52d1-98f9-d9ac1d293dae
+description: Finds Linux processes associated with Virtual Machine Manager; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/virt-manager/virt-manager/blob/main/scripts/make_bin_wrapper.py
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /python3
+    CommandLine|contains: /app/bin/virt-manager
+  condition: selection_guarded_1

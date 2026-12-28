@@ -1,0 +1,21 @@
+title: Goverlay Linux Process Presence
+id: dd604892-edfa-582a-9543-79857a852d05
+description: Finds Linux processes associated with Goverlay; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/benjamimgois/goverlay/blob/c1fa038356e991d2032b51220ac1d1ea278df217/Makefile
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /goverlay
+  condition: selection

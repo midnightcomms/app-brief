@@ -1,0 +1,21 @@
+title: Czkawka Linux Process Presence
+id: 15f29aed-323f-50b8-9367-974bf48765ea
+description: Finds Linux processes associated with Czkawka; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/com.github.qarmin.czkawka/blob/master/com.github.qarmin.czkawka.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /czkawka_gui
+  condition: selection

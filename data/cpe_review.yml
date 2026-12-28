@@ -2216,3 +2216,307 @@ bitdefender-virus-scanner:
   scope_note: NVD dictionary names the Bitdefender Virus Scanner product family. Compare affected versions and the exact macos
     package before attributing a vulnerability; the CPE is not a package receipt.
   search_term: Bitdefender Virus Scanner
+draw-io-diagrams:
+  status: matched
+  families:
+  - a:jgraph:drawio
+  scope_note: NVD JGraph draw.io family identifies the upstream editor; the exact desktop package and affected embedded version
+    need review for each CVE. Confluence add-on CPEs are excluded.
+  search_term: draw.io
+ryujinx-ryubing:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Ryujinx (Ryubing) scoped to this linux package. Similar
+    names, other editions, hardware, and dependencies are excluded.
+  search_term: Ryujinx (Ryubing)
+opencode:
+  status: matched
+  families:
+  - a:anoma:opencode
+  scope_note: NVD names Anoma/Anomaly OpenCode across versions; the CPE does not identify the community-built Flatpak or prove
+    the desktop bundle contains the affected CLI component.
+  search_term: OpenCode
+bootqt:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Bootqt scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: Bootqt
+duckstation:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for DuckStation scoped to this linux package. Similar
+    names, other editions, hardware, and dependencies are excluded.
+  search_term: DuckStation
+ultimate-media-downloader:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Ultimate Media Downloader scoped to this linux package.
+    Similar names, other editions, hardware, and dependencies are excluded.
+  search_term: Ultimate Media Downloader
+virt-manager:
+  status: matched
+  families:
+  - a:redhat:virt-manager
+  scope_note: NVD Red Hat virt-manager entry is versioned 2.2.0; it identifies the upstream product, not the current Flatpak
+    build or its exposure.
+  search_term: virt-manager
+xclicker:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for XClicker scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: XClicker
+youtube-downloader-4ktube:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for 4KTUBE scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: 4KTUBE
+rpcs3:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for RPCS3 scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: RPCS3
+space-cadet-pinball:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Space Cadet Pinball scoped to this linux package.
+    Similar names, other editions, hardware, and dependencies are excluded.
+  search_term: Space Cadet Pinball
+ignition:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Ignition scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: Flattool Ignition
+quadra:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Quadra scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: Quadra
+mullvad-browser:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Mullvad Browser scoped to this linux package. Similar
+    names, other editions, hardware, and dependencies are excluded.
+  search_term: Mullvad Browser
+surfshark:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Surfshark scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: Surfshark
+upscayl:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Upscayl scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: Upscayl
+xnview-mp:
+  status: matched
+  families:
+  - a:xnview:xnview_mp
+  scope_note: NVD names XnView MP, but the indexed versioned entries are historical. Verify the current Flatpak build and
+    the affected version before applying any CVE.
+  search_term: XnView MP
+rosalies-mupen-gui:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Rosalie's Mupen GUI scoped to this linux package.
+    Similar names, other editions, hardware, and dependencies are excluded.
+  search_term: Rosalie's Mupen GUI
+mousam:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Mousam scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: Mousam
+joplin:
+  status: matched
+  families:
+  - a:joplin_project:joplin
+  - a:joplinapp:joplin
+  scope_note: NVD records Joplin under joplin_project and joplinapp publisher labels. The application family spans releases
+    and channels; compare exact desktop package version and affected component.
+  search_term: Joplin
+floorp:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Floorp scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: Floorp
+jellyfin-server:
+  status: matched
+  families:
+  - a:jellyfin:jellyfin
+  scope_note: NVD names the Jellyfin server family. The Flathub build is a separate distribution; verify its server version
+    and reachable features for each CVE.
+  search_term: Jellyfin
+goverlay:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Goverlay scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: Goverlay
+flycast:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Flycast scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: Flycast
+fluxer:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Fluxer scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: Fluxer
+losslesscut:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for LosslessCut scoped to this linux package. Similar
+    names, other editions, hardware, and dependencies are excluded.
+  search_term: LosslessCut
+red-youtube-client:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Red YouTube Client scoped to this linux package. Similar
+    names, other editions, hardware, and dependencies are excluded.
+  search_term: KTechPit Red
+trayscale:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Trayscale scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: Trayscale
+eden-emulator:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Eden scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: Eden emulator
+element:
+  status: matched
+  families:
+  - a:matrix:element
+  scope_note: NVD Matrix Element family spans web and desktop editions. A CVE may be web-only; check edition and affected
+    version against this Linux desktop Flatpak.
+  search_term: Element Desktop
+cine:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Cine scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: Cine video app
+yandex-browser:
+  status: matched
+  families:
+  - a:yandex:yandex_browser
+  scope_note: NVD names Yandex Browser across Android and desktop releases. CVEs need platform and version checks before application
+    to this Linux Flatpak.
+  search_term: Yandex Browser
+waywallen:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Waywallen scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: waywallen
+raspberry-pi-imager:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Raspberry Pi Imager scoped to this linux package.
+    Similar names, other editions, hardware, and dependencies are excluded.
+  search_term: Raspberry Pi Imager
+usb-imager:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for USB Imager scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: USB Imager
+legacy-launcher:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Legacy Launcher scoped to this linux package. Similar
+    names, other editions, hardware, and dependencies are excluded.
+  search_term: Legacy Launcher
+osu:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for osu! scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: osu!
+wivrn:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for WiVRn Server scoped to this linux package. Similar
+    names, other editions, hardware, and dependencies are excluded.
+  search_term: WiVRn server
+cosmic-tweaks:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for COSMIC Tweaks scoped to this linux package. Similar
+    names, other editions, hardware, and dependencies are excluded.
+  search_term: Tweaks
+zero-ad:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for 0 A.D. scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: 0 A.D.
+furmark:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for FurMark scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: FurMark
+apostrophe:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Apostrophe scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: GNOME Apostrophe
+popsicle:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Popsicle scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: Popsicle
+blanket:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Blanket scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: Blanket
+mozilla-vpn:
+  status: matched
+  families:
+  - a:mozilla:vpn
+  scope_note: NVD Mozilla VPN family contains mobile and desktop editions. Confirm affected platform and version for this
+    Linux Flatpak before attribution.
+  search_term: Mozilla VPN
+cemu:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Cemu scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: Cemu
+solaar:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Solaar scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: Solaar
+jamesdsp:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for JamesDSP scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: JamesDSP
+czkawka:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD search returned no exact current CPE for Czkawka scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+  search_term: Czkawka

@@ -1,0 +1,21 @@
+title: RPCS3 Linux Process Presence
+id: 4b348d39-2ad6-5819-90f5-fa4c1ac73013
+description: Finds Linux processes associated with RPCS3; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/RPCS3/rpcs3/blob/master/rpcs3/CMakeLists.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /rpcs3
+  condition: selection

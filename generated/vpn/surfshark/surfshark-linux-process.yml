@@ -1,0 +1,21 @@
+title: Surfshark Linux Process Presence
+id: dcb11e13-f5d5-5614-bbf9-203dc1e0ad01
+description: Finds Linux processes associated with Surfshark; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/com.surfshark.Surfshark/blob/master/com.surfshark.Surfshark.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /surfshark
+  condition: selection

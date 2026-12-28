@@ -1,0 +1,21 @@
+title: Yandex Browser Linux Process Presence
+id: 40c3937e-a834-5b74-8285-1f1818c85fe1
+description: Finds Linux processes associated with Yandex Browser; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://repo.yandex.ru/yandex-browser/rpm/flatpak/x86_64/yandex-browser-stable-26.11.1.1111-1.x86_64.rpm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /yandex_browser
+  condition: selection

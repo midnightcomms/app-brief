@@ -1,0 +1,21 @@
+title: COSMIC Tweaks Linux Process Presence
+id: 2579c8e3-ac45-58ff-9c8a-ae9d11b05ed6
+description: Finds Linux processes associated with COSMIC Tweaks; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/dev.edfloreshz.CosmicTweaks/blob/master/dev.edfloreshz.CosmicTweaks.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /cosmic-ext-tweaks
+  condition: selection

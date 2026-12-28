@@ -1,0 +1,21 @@
+title: Eden Linux Process Presence
+id: 6d75df86-36a5-5864-a2e7-780652392911
+description: Finds Linux processes associated with Eden; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://git.eden-emu.dev/eden-emu/eden/src/tag/v0.2.1/src/yuzu/CMakeLists.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /eden
+  condition: selection

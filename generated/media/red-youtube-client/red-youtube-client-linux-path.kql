@@ -1,0 +1,7 @@
+// Application: Red YouTube Client
+// Category: media
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("red") and (FolderPath startswith "/app/bin/red")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

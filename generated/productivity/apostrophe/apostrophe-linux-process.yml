@@ -1,0 +1,21 @@
+title: Apostrophe Linux Process Presence
+id: bd4efa35-c7ee-564a-ae11-fba817805634
+description: Finds Linux processes associated with Apostrophe; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://gitlab.gnome.org/World/apostrophe/-/blob/52e56c81792b3927e2850acdc6c83e060b64febb/apostrophe.in
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /python3
+    CommandLine|contains: /app/bin/apostrophe
+  condition: selection_guarded_1

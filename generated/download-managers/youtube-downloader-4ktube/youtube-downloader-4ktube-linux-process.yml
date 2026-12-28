@@ -1,0 +1,21 @@
+title: 4KTUBE Linux Process Presence
+id: 91d0e2b9-f456-58bc-b73b-50a05321d1d7
+description: Finds Linux processes associated with 4KTUBE; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://warlordsoftwares.com/static/app_builds/flatpak/FLATPAK_4KTUBE.tar.gz
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /python3
+    CommandLine|contains: /app/4ktube/4ktube.py
+  condition: selection_guarded_1

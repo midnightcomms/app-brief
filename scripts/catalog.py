@@ -354,7 +354,7 @@ def validate_profile(path: Path, meta: dict, *, allow_stale_cve: bool = False) -
                 if value.lower() in seen_values or any(c in value for c in "\r\n\x00"):
                     raise ValueError(f"{path}: duplicate or unsafe {platform} indicator")
                 seen_values.add(value.lower())
-                if kind == "processes" and (value != value.strip() or not re.fullmatch(r"[A-Za-z0-9._+ -]+", value)):
+                if kind == "processes" and (value != value.strip() or not re.fullmatch(r"[A-Za-z0-9._+! -]+", value)):
                     raise ValueError(f"{path}: invalid {platform} process name")
                 marker = item.get("command_line_marker")
                 if marker is not None and (kind != "processes" or not isinstance(marker, str)
@@ -370,13 +370,13 @@ def validate_profile(path: Path, meta: dict, *, allow_stale_cve: bool = False) -
                         platform != "macOS" or kind != "processes" or not item.get("detect", True)
                         or marker is not None or item.get("require_marker")
                         or not isinstance(image_guard, str)
-                        or not re.fullmatch(r"/[A-Za-z0-9/._+ -]+", image_guard)
+                        or not re.fullmatch(r"/[A-Za-z0-9/._+! -]+", image_guard)
                         or any(segment in ("", ".", "..") for segment in image_guard.split("/")[1:])
                         or image_guard.rsplit("/", 1)[-1] != value
                         or image_guard not in {entry.get("value") for entry in inventory.get("paths", [])
                                                if isinstance(entry, dict)}):
                     raise ValueError(f"{path}: image_path_guard needs an exact listed macOS executable path")
-                absolute_path = value.startswith("/") and re.fullmatch(r"/[A-Za-z0-9/._+ -]+", value)
+                absolute_path = value.startswith("/") and re.fullmatch(r"/[A-Za-z0-9/._+! -]+", value)
                 flatpak_data_path = (item.get("detect") is False and
                                      re.fullmatch(r"~/\.var/app/[A-Za-z0-9._-]+/", value))
                 if kind == "paths" and (value != value.strip() or not (absolute_path or flatpak_data_path)):

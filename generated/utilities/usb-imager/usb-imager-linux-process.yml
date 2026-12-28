@@ -1,0 +1,21 @@
+title: USB Imager Linux Process Presence
+id: ea8bbc62-d4e0-5263-8cfe-2c6e306fa87a
+description: Finds Linux processes associated with USB Imager; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://gitlab.com/secu-design/usb-imager/-/blob/master/pyproject.toml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /python3
+    CommandLine|contains: /app/bin/usb-imager
+  condition: selection_guarded_1

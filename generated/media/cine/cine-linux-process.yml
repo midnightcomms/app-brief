@@ -1,0 +1,21 @@
+title: Cine Linux Process Presence
+id: 1c9372fc-69e6-5373-9c0a-75ee11819327
+description: Finds Linux processes associated with Cine; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/diegopvlk/Cine/blob/bc651b5c982f2893b027f5ec9ce7063c9ebc9404/src/cine.in
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /python3
+    CommandLine|contains: /app/bin/cine
+  condition: selection_guarded_1

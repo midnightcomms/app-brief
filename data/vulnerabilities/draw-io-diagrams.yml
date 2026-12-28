@@ -1,7 +1,54 @@
 cpe:
-  status: not-found
-  identifiers: []
-  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=draw.io%20Desktop%20Microsoft%20Store
-  scope_note: No exact NVD CPE was verified for draw.io Desktop Store item 9MVVSZK43QQW; browser, Atlassian, server,
-    and Electron component issues require separate scope checks.
-cves: []
+  status: matched
+  identifiers:
+  - cpe:2.3:a:jgraph:drawio:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=draw.io
+  scope_note: NVD JGraph draw.io family identifies the upstream editor, while Confluence and other add-on CPEs are separate.
+    Desktop applicability depends on the embedded editor version; the CVE list below is restricted to Desktop-named and local
+    file-import findings, with Windows-only scope marked.
+cves:
+- id: CVE-2026-115762
+  published_utc: '2026-11-04'
+  summary: draw.io is a configurable diagramming and whiteboarding application. Prior to 31.1.5, the GraphML decoder contains
+    a prototype-pollution vulnerability. Attacker-controlled GraphML reference keys can address inherited object properties,
+    including prototype objects, and the decoder can then assign attacker-controlled attributes to those objects. Importing…
+  score: 6.1
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-115762
+  scope_note: NVD names draw.io core file import; confirm the reviewed desktop package bundles an affected editor version
+    and code path.
+- id: CVE-2026-119333
+  published_utc: '2026-10-30'
+  summary: draw.io Desktop is the official Electron build of draw.io. Prior to 31.5.2, the Windows application launched powershell
+    and attrib by bare executable name from src/main/electron.js. When draw.io Desktop was not already running, opening a
+    diagram from File Explorer made the diagram directory the current working directory, allowing a colocated…
+  score: 7.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-119333
+  scope_note: Windows Desktop only; compare the installed Windows edition and version.
+- id: CVE-2026-114606
+  published_utc: '2026-10-22'
+  summary: draw.io Desktop is the official Electron build of draw.io. Prior to 31.4.4, draw.io Desktop is vulnerable to arbitrary
+    local-file disclosure through the Electron main process's read-side IPC handlers. The readFile, getFileDrafts, getBkpFile,
+    fileStat, isFileWritable, checkFileExists, and watchFile actions operate on a renderer-chosen filesystem path with…
+  score: 5.6
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-114606
+  scope_note: NVD names draw.io Desktop; compare the installed Flatpak build and affected Electron IPC path.
+- id: CVE-2026-58504
+  published_utc: '2026-09-21'
+  summary: draw.io is a configurable diagramming and whiteboarding application. Prior to version 30.2.5, opening or importing
+    a crafted .drawio file can execute attacker-controlled JavaScript in the draw.io origin when selected cells are processed
+    by TextFormatPanel.addFont() in src/main/webapp/js/grapheditor/Format.js. An HTML sibling cell keeps the…
+  score: 6.1
+  score_version: '3.1'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-58504
+  scope_note: NVD names draw.io core file import; confirm the reviewed desktop package bundles an affected editor version
+    and code path.
+cve_basis: product-mention
+checked_utc: '2026-12-28T14:02:43Z'
+window_start_utc: '2026-06-28'

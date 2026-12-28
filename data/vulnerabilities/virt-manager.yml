@@ -1,0 +1,10 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:redhat:virt-manager:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=virt-manager
+  scope_note: NVD Red Hat virt-manager entry is versioned 2.2.0; it identifies the upstream product, not the current Flatpak
+    build or its exposure.
+cves: []
+checked_utc: '2026-12-28T14:02:43Z'
+window_start_utc: '2026-06-28'

@@ -1,0 +1,7 @@
+// Application: draw.io Diagrams
+// Category: productivity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("drawio") and (FolderPath startswith "/app/main/drawio")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

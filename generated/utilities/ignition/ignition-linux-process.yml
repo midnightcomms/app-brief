@@ -1,0 +1,21 @@
+title: Ignition Linux Process Presence
+id: 76e4d419-36b3-5e3f-871d-2c29a63ed86b
+description: Finds Linux processes associated with Ignition; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flattool/ignition/blob/1b79f98814f4dafb603c2535eb05fd1615951820/src/io.github.flattool.Ignition.in
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /gjs
+    CommandLine|contains: /app/bin/io.github.flattool.Ignition
+  condition: selection_guarded_1

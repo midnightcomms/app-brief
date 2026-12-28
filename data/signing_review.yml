@@ -3751,3 +3751,243 @@ products:
       was sampled. Package publisher and store listing are not a leaf signer. A pre-3.18 Mac sample had historical Team ID GUNFMW623Y;
       verify the installed 3.18 signature.
     reviewed_utc: '2026-12-26T21:28:01Z'
+  ryujinx-ryubing:
+    status: not-established
+    scope: Reviewed linux chart package app.ryujinx.Ryujinx; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  opencode:
+    status: not-established
+    scope: Reviewed linux chart package ai.opencode.opencode; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  bootqt:
+    status: not-established
+    scope: Reviewed linux chart package io.github.giantpinkrobots.bootqt; no current executable leaf certificate subject, issuer,
+      serial, or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  duckstation:
+    status: not-established
+    scope: Reviewed linux chart package org.duckstation.DuckStation; no current executable leaf certificate subject, issuer,
+      serial, or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  ultimate-media-downloader:
+    status: not-established
+    scope: Reviewed linux chart package com.ktechpit.ultimate-media-downloader; no current executable leaf certificate subject,
+      issuer, serial, or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  virt-manager:
+    status: not-established
+    scope: Reviewed linux chart package org.virt_manager.virt-manager; no current executable leaf certificate subject, issuer,
+      serial, or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  xclicker:
+    status: not-established
+    scope: Reviewed linux chart package xyz.xclicker.xclicker; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  youtube-downloader-4ktube:
+    status: not-established
+    scope: Reviewed linux chart package com.warlordsoftwares.youtube-downloader-4ktube; no current executable leaf certificate
+      subject, issuer, serial, or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  rpcs3:
+    status: not-established
+    scope: Reviewed linux chart package net.rpcs3.RPCS3; no current executable leaf certificate subject, issuer, serial, or
+      fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  space-cadet-pinball:
+    status: not-established
+    scope: Reviewed linux chart package com.github.k4zmu2a.spacecadetpinball; no current executable leaf certificate subject,
+      issuer, serial, or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  ignition:
+    status: not-established
+    scope: Reviewed linux chart package io.github.flattool.Ignition; no current executable leaf certificate subject, issuer,
+      serial, or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  quadra:
+    status: not-established
+    scope: Reviewed linux chart package org.quadrahq.Quadra; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  mullvad-browser:
+    status: not-established
+    scope: Reviewed linux chart package net.mullvad.MullvadBrowser; no current executable leaf certificate subject, issuer,
+      serial, or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  surfshark:
+    status: not-established
+    scope: Reviewed linux chart package com.surfshark.Surfshark; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  upscayl:
+    status: not-established
+    scope: Reviewed linux chart package org.upscayl.Upscayl; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  xnview-mp:
+    status: not-established
+    scope: Reviewed linux chart package com.xnview.XnViewMP; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  rosalies-mupen-gui:
+    status: not-established
+    scope: Reviewed linux chart package com.github.Rosalie241.RMG; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  mousam:
+    status: not-established
+    scope: Reviewed linux chart package io.github.amit9838.mousam; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  joplin:
+    status: not-established
+    scope: Reviewed linux chart package net.cozic.joplin_desktop; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  floorp:
+    status: not-established
+    scope: Reviewed linux chart package one.ablaze.floorp; no current executable leaf certificate subject, issuer, serial, or
+      fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  jellyfin-server:
+    status: not-established
+    scope: Reviewed linux chart package org.jellyfin.JellyfinServer; no current executable leaf certificate subject, issuer,
+      serial, or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  goverlay:
+    status: not-established
+    scope: Reviewed linux chart package io.github.benjamimgois.goverlay; no current executable leaf certificate subject, issuer,
+      serial, or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  flycast:
+    status: not-established
+    scope: Reviewed linux chart package org.flycast.Flycast; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  fluxer:
+    status: not-established
+    scope: Reviewed linux chart package app.fluxer.Fluxer; no current executable leaf certificate subject, issuer, serial, or
+      fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  losslesscut:
+    status: not-established
+    scope: Reviewed linux chart package no.mifi.losslesscut; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  red-youtube-client:
+    status: not-established
+    scope: Reviewed linux chart package com.ktechpit.red; no current executable leaf certificate subject, issuer, serial, or
+      fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  trayscale:
+    status: not-established
+    scope: Reviewed linux chart package dev.deedles.Trayscale; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  eden-emulator:
+    status: not-established
+    scope: Reviewed linux chart package dev.eden_emu.eden; no current executable leaf certificate subject, issuer, serial, or
+      fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  element:
+    status: not-established
+    scope: Reviewed linux chart package im.riot.Riot; no current executable leaf certificate subject, issuer, serial, or fingerprint
+      was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  cine:
+    status: not-established
+    scope: Reviewed linux chart package io.github.diegopvlk.Cine; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  yandex-browser:
+    status: not-established
+    scope: Reviewed linux chart package ru.yandex.Browser; no current executable leaf certificate subject, issuer, serial, or
+      fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  waywallen:
+    status: not-established
+    scope: Reviewed linux chart package org.waywallen.waywallen; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  raspberry-pi-imager:
+    status: not-established
+    scope: Reviewed linux chart package org.raspberrypi.rpi-imager; no current executable leaf certificate subject, issuer,
+      serial, or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  usb-imager:
+    status: not-established
+    scope: Reviewed linux chart package io.gitlab.secu_design.usb-imager; no current executable leaf certificate subject, issuer,
+      serial, or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  legacy-launcher:
+    status: not-established
+    scope: Reviewed linux chart package ch.tlaun.TL; no current executable leaf certificate subject, issuer, serial, or fingerprint
+      was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  osu:
+    status: not-established
+    scope: Reviewed linux chart package sh.ppy.osu; no current executable leaf certificate subject, issuer, serial, or fingerprint
+      was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  wivrn:
+    status: not-established
+    scope: Reviewed linux chart package io.github.wivrn.wivrn; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  cosmic-tweaks:
+    status: not-established
+    scope: Reviewed linux chart package dev.edfloreshz.CosmicTweaks; no current executable leaf certificate subject, issuer,
+      serial, or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  zero-ad:
+    status: not-established
+    scope: Reviewed linux chart package com.play0ad.zeroad; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  furmark:
+    status: not-established
+    scope: Reviewed linux chart package com.geeks3d.furmark; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  apostrophe:
+    status: not-established
+    scope: Reviewed linux chart package org.gnome.gitlab.somas.Apostrophe; no current executable leaf certificate subject, issuer,
+      serial, or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  popsicle:
+    status: not-established
+    scope: Reviewed linux chart package com.system76.Popsicle; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  blanket:
+    status: not-established
+    scope: Reviewed linux chart package com.rafaelmardojai.Blanket; no current executable leaf certificate subject, issuer,
+      serial, or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  mozilla-vpn:
+    status: not-established
+    scope: Reviewed linux chart package org.mozilla.vpn; no current executable leaf certificate subject, issuer, serial, or
+      fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  cemu:
+    status: not-established
+    scope: Reviewed linux chart package info.cemu.Cemu; no current executable leaf certificate subject, issuer, serial, or fingerprint
+      was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  solaar:
+    status: not-established
+    scope: Reviewed linux chart package io.github.pwr_solaar.solaar; no current executable leaf certificate subject, issuer,
+      serial, or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  jamesdsp:
+    status: not-established
+    scope: Reviewed linux chart package me.timschneeberger.jdsp4linux; no current executable leaf certificate subject, issuer,
+      serial, or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'
+  czkawka:
+    status: not-established
+    scope: Reviewed linux chart package com.github.qarmin.czkawka; no current executable leaf certificate subject, issuer, serial,
+      or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
+    reviewed_utc: '2026-12-28T14:02:43Z'

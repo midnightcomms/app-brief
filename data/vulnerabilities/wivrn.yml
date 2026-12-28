@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=WiVRn+server
+  scope_note: The reviewed NVD search returned no exact current CPE for WiVRn Server scoped to this linux package. Similar
+    names, other editions, hardware, and dependencies are excluded.
+cves: []
+checked_utc: '2026-12-28T14:02:43Z'
+window_start_utc: '2026-06-28'

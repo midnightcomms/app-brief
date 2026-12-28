@@ -1,0 +1,21 @@
+title: Solaar Linux Process Presence
+id: a0a34a2a-473d-5fe7-b0a2-783bf52827f6
+description: Finds Linux processes associated with Solaar; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/io.github.pwr_solaar.solaar/blob/master/io.github.pwr_solaar.solaar.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /python3
+    CommandLine|contains: /app/bin/solaar
+  condition: selection_guarded_1

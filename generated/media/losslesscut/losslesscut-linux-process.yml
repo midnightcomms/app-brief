@@ -1,0 +1,21 @@
+title: LosslessCut Linux Process Presence
+id: d3a14eaf-1a18-5eb0-9def-f32b5cb7a959
+description: Finds Linux processes associated with LosslessCut; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/no.mifi.losslesscut/blob/master/no.mifi.losslesscut.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /losslesscut
+  condition: selection

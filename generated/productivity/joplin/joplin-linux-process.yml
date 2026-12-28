@@ -1,0 +1,21 @@
+title: Joplin Linux Process Presence
+id: ba2c961c-4f05-583b-a404-3df3f6aa6737
+description: Finds Linux processes associated with Joplin; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/net.cozic.joplin_desktop/blob/master/net.cozic.joplin_desktop.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /joplin
+  condition: selection

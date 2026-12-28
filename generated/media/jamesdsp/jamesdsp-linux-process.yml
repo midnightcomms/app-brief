@@ -1,0 +1,21 @@
+title: JamesDSP Linux Process Presence
+id: 14bd54e4-ce75-5e53-bd51-373d3477c524
+description: Finds Linux processes associated with JamesDSP; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/Audio4Linux/JDSP4Linux/blob/b585084bee22fcd1f07580d5be76a176a0b595ec/src/src.pro
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /jamesdsp
+  condition: selection

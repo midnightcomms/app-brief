@@ -1,0 +1,22 @@
+title: FurMark Linux Process Presence
+id: 197175aa-d1af-5a48-b027-c61f46eceff1
+description: Finds Linux processes associated with FurMark; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/com.geeks3d.furmark/blob/master/com.geeks3d.furmark.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /FurMark_GUI
+    - /furmark
+  condition: selection

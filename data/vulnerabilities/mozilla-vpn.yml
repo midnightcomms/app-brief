@@ -1,0 +1,10 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:mozilla:vpn:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Mozilla+VPN
+  scope_note: NVD Mozilla VPN family contains mobile and desktop editions. Confirm affected platform and version for this
+    Linux Flatpak before attribution.
+cves: []
+checked_utc: '2026-12-28T14:02:43Z'
+window_start_utc: '2026-06-28'

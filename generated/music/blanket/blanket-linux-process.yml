@@ -1,0 +1,22 @@
+title: Blanket Linux Process Presence
+id: 8115be08-c237-51d7-b522-ce909c937c6a
+description: Finds Linux processes associated with Blanket; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/com.rafaelmardojai.Blanket/blob/master/com.rafaelmardojai.Blanket.json
+- https://github.com/rafaelmardojai/blanket/blob/master/blanket/blanket.in
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /python3
+    CommandLine|contains: /app/bin/blanket
+  condition: selection_guarded_1

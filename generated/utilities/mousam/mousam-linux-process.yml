@@ -1,0 +1,22 @@
+title: Mousam Linux Process Presence
+id: 6f5f6fe4-c59a-5b61-b61b-455c94705b15
+description: Finds Linux processes associated with Mousam; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/amit9838/mousam/blob/master/src/mousam.in
+- https://github.com/flathub/io.github.amit9838.mousam/blob/master/io.github.amit9838.mousam.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_guarded_1:
+    Image|endswith: /python3
+    CommandLine|contains: /app/bin/mousam
+  condition: selection_guarded_1

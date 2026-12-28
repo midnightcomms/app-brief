@@ -1,0 +1,21 @@
+title: Red YouTube Client Linux Process Presence
+id: a10201a8-f728-5e51-87d4-faced1b893b7
+description: Finds Linux processes associated with Red YouTube Client; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/keshavbhatt/red/blob/master/src/CMakeLists.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /red
+  condition: selection

@@ -1,0 +1,22 @@
+title: Quadra Linux Process Presence
+id: 6637cb64-ee95-5b42-83d4-0cdad4f3346a
+description: Finds Linux processes associated with Quadra; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/org.quadrahq.Quadra/blob/master/org.quadrahq.Quadra.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /quadra
+    - /quadra-web-window
+  condition: selection

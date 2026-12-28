@@ -1,0 +1,20 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Floorp
+  scope_note: The reviewed NVD search returned no exact current CPE for Floorp scoped to this linux package. Similar names,
+    other editions, hardware, and dependencies are excluded.
+cves:
+- id: CVE-2026-151049
+  published_utc: '2026-12-15'
+  summary: 'Invalid pointer in the Layout: Generated Content, Lists, and Counters component. This vulnerability was fixed
+    in Firefox 162.0.1.'
+  score: 8.8
+  score_version: '3.1'
+  severity: HIGH
+  evidence_url: https://blog.floorp.app/en/release/12.21.6/
+  scope_note: Floorp release 12.21.6 says its Firefox engine was updated to 162.0.1 to address this inherited component flaw.
+    Confirm the installed Floorp build; the CVE is indexed for Firefox, not a Floorp CPE.
+checked_utc: '2026-12-28T14:02:43Z'
+window_start_utc: '2026-06-28'
+cve_basis: vendor-confirmed-component

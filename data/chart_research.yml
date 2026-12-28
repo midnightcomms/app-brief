@@ -2448,3 +2448,325 @@ links:
   reviewed_utc: '2026-12-26T21:28:01Z'
   scope_note: Original researcher inspected the sandboxed Mac app and full executable path for a pre-3.18 build. The exact
     Store item now reports 3.18; verify that its current path and signature remain the same.
+- source_type: linux
+  source_id: app.ryujinx.Ryujinx
+  brief_slug: ryujinx-ryubing
+  identity_source: https://flathub.org/apps/app.ryujinx.Ryujinx
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub app.ryujinx.Ryujinx Linux desktop package; no other distribution is implied by these endpoint
+    selectors.
+- source_type: linux
+  source_id: ai.opencode.opencode
+  brief_slug: opencode
+  identity_source: https://flathub.org/apps/ai.opencode.opencode
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact ranked Flathub ai.opencode.opencode Linux desktop package; other channels need separate endpoint review.
+- source_type: linux
+  source_id: io.github.giantpinkrobots.bootqt
+  brief_slug: bootqt
+  identity_source: https://flathub.org/apps/io.github.giantpinkrobots.bootqt
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub io.github.giantpinkrobots.bootqt Linux desktop package; no other distribution is implied by these
+    endpoint selectors.
+- source_type: linux
+  source_id: org.duckstation.DuckStation
+  brief_slug: duckstation
+  identity_source: https://flathub.org/apps/org.duckstation.DuckStation
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub org.duckstation.DuckStation desktop Flatpak. Other channels require a separate endpoint review.
+- source_type: linux
+  source_id: com.ktechpit.ultimate-media-downloader
+  brief_slug: ultimate-media-downloader
+  identity_source: https://flathub.org/apps/com.ktechpit.ultimate-media-downloader
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact ranked Flathub com.ktechpit.ultimate-media-downloader Linux desktop package; other channels need separate
+    endpoint review.
+- source_type: linux
+  source_id: org.virt_manager.virt-manager
+  brief_slug: virt-manager
+  identity_source: https://flathub.org/apps/org.virt_manager.virt-manager
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub org.virt_manager.virt-manager Linux desktop package; no other distribution is implied by these
+    endpoint selectors.
+- source_type: linux
+  source_id: xyz.xclicker.xclicker
+  brief_slug: xclicker
+  identity_source: https://flathub.org/apps/xyz.xclicker.xclicker
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub xyz.xclicker.xclicker desktop Flatpak. Other channels require a separate endpoint review.
+- source_type: linux
+  source_id: com.warlordsoftwares.youtube-downloader-4ktube
+  brief_slug: youtube-downloader-4ktube
+  identity_source: https://flathub.org/apps/com.warlordsoftwares.youtube-downloader-4ktube
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact ranked Flathub com.warlordsoftwares.youtube-downloader-4ktube Linux desktop package; other channels need
+    separate endpoint review.
+- source_type: linux
+  source_id: net.rpcs3.RPCS3
+  brief_slug: rpcs3
+  identity_source: https://flathub.org/apps/net.rpcs3.RPCS3
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub net.rpcs3.RPCS3 Linux desktop package; no other distribution is implied by these endpoint selectors.
+- source_type: linux
+  source_id: com.github.k4zmu2a.spacecadetpinball
+  brief_slug: space-cadet-pinball
+  identity_source: https://flathub.org/apps/com.github.k4zmu2a.spacecadetpinball
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub com.github.k4zmu2a.spacecadetpinball desktop Flatpak. Other channels require a separate endpoint
+    review.
+- source_type: linux
+  source_id: io.github.flattool.Ignition
+  brief_slug: ignition
+  identity_source: https://flathub.org/apps/io.github.flattool.Ignition
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact ranked Flathub io.github.flattool.Ignition Linux desktop package; other channels need separate endpoint
+    review.
+- source_type: linux
+  source_id: org.quadrahq.Quadra
+  brief_slug: quadra
+  identity_source: https://flathub.org/apps/org.quadrahq.Quadra
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub org.quadrahq.Quadra Linux desktop package; no other distribution is implied by these endpoint
+    selectors.
+- source_type: linux
+  source_id: net.mullvad.MullvadBrowser
+  brief_slug: mullvad-browser
+  identity_source: https://flathub.org/apps/net.mullvad.MullvadBrowser
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact ranked Flathub net.mullvad.MullvadBrowser Linux desktop package; other channels need separate endpoint
+    review.
+- source_type: linux
+  source_id: com.surfshark.Surfshark
+  brief_slug: surfshark
+  identity_source: https://flathub.org/apps/com.surfshark.Surfshark
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub com.surfshark.Surfshark Linux desktop package; no other distribution is implied by these endpoint
+    selectors.
+- source_type: linux
+  source_id: org.upscayl.Upscayl
+  brief_slug: upscayl
+  identity_source: https://flathub.org/apps/org.upscayl.Upscayl
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub org.upscayl.Upscayl desktop Flatpak. Other channels require a separate endpoint review.
+- source_type: linux
+  source_id: com.xnview.XnViewMP
+  brief_slug: xnview-mp
+  identity_source: https://flathub.org/apps/com.xnview.XnViewMP
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact ranked Flathub com.xnview.XnViewMP Linux desktop package; other channels need separate endpoint review.
+- source_type: linux
+  source_id: com.github.Rosalie241.RMG
+  brief_slug: rosalies-mupen-gui
+  identity_source: https://flathub.org/apps/com.github.Rosalie241.RMG
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub com.github.Rosalie241.RMG Linux desktop package; no other distribution is implied by these endpoint
+    selectors.
+- source_type: linux
+  source_id: io.github.amit9838.mousam
+  brief_slug: mousam
+  identity_source: https://flathub.org/apps/io.github.amit9838.mousam
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub io.github.amit9838.mousam desktop Flatpak. Other channels require a separate endpoint review.
+- source_type: linux
+  source_id: net.cozic.joplin_desktop
+  brief_slug: joplin
+  identity_source: https://flathub.org/apps/net.cozic.joplin_desktop
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact ranked Flathub net.cozic.joplin_desktop Linux desktop package; other channels need separate endpoint review.
+- source_type: linux
+  source_id: one.ablaze.floorp
+  brief_slug: floorp
+  identity_source: https://flathub.org/apps/one.ablaze.floorp
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub one.ablaze.floorp Linux desktop package; no other distribution is implied by these endpoint selectors.
+- source_type: linux
+  source_id: org.jellyfin.JellyfinServer
+  brief_slug: jellyfin-server
+  identity_source: https://flathub.org/apps/org.jellyfin.JellyfinServer
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub org.jellyfin.JellyfinServer desktop Flatpak. Other channels require a separate endpoint review.
+- source_type: linux
+  source_id: io.github.benjamimgois.goverlay
+  brief_slug: goverlay
+  identity_source: https://flathub.org/apps/io.github.benjamimgois.goverlay
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact ranked Flathub io.github.benjamimgois.goverlay Linux desktop package; other channels need separate endpoint
+    review.
+- source_type: linux
+  source_id: org.flycast.Flycast
+  brief_slug: flycast
+  identity_source: https://flathub.org/apps/org.flycast.Flycast
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub org.flycast.Flycast Linux desktop package; no other distribution is implied by these endpoint
+    selectors.
+- source_type: linux
+  source_id: app.fluxer.Fluxer
+  brief_slug: fluxer
+  identity_source: https://flathub.org/apps/app.fluxer.Fluxer
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub app.fluxer.Fluxer desktop Flatpak. Other channels require a separate endpoint review.
+- source_type: linux
+  source_id: no.mifi.losslesscut
+  brief_slug: losslesscut
+  identity_source: https://flathub.org/apps/no.mifi.losslesscut
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact ranked Flathub no.mifi.losslesscut Linux desktop package; other channels need separate endpoint review.
+- source_type: linux
+  source_id: com.ktechpit.red
+  brief_slug: red-youtube-client
+  identity_source: https://flathub.org/apps/com.ktechpit.red
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub com.ktechpit.red Linux desktop package; no other distribution is implied by these endpoint selectors.
+- source_type: linux
+  source_id: dev.deedles.Trayscale
+  brief_slug: trayscale
+  identity_source: https://flathub.org/apps/dev.deedles.Trayscale
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub dev.deedles.Trayscale desktop Flatpak. Other channels require a separate endpoint review.
+- source_type: linux
+  source_id: dev.eden_emu.eden
+  brief_slug: eden-emulator
+  identity_source: https://flathub.org/apps/dev.eden_emu.eden
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact ranked Flathub dev.eden_emu.eden Linux desktop package; other channels need separate endpoint review.
+- source_type: linux
+  source_id: im.riot.Riot
+  brief_slug: element
+  identity_source: https://flathub.org/apps/im.riot.Riot
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub im.riot.Riot Linux desktop package; no other distribution is implied by these endpoint selectors.
+- source_type: linux
+  source_id: com.jgraph.drawio.desktop
+  brief_slug: draw-io-diagrams
+  identity_source: https://flathub.org/apps/com.jgraph.drawio.desktop
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub com.jgraph.drawio.desktop Linux package. Its image path does not apply to Store, MSI, or macOS
+    releases.
+- source_type: linux
+  source_id: io.github.diegopvlk.Cine
+  brief_slug: cine
+  identity_source: https://flathub.org/apps/io.github.diegopvlk.Cine
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact ranked Flathub io.github.diegopvlk.Cine Linux desktop package; other channels need separate endpoint review.
+- source_type: linux
+  source_id: ru.yandex.Browser
+  brief_slug: yandex-browser
+  identity_source: https://flathub.org/apps/ru.yandex.Browser
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub ru.yandex.Browser Linux desktop package; no other distribution is implied by these endpoint selectors.
+- source_type: linux
+  source_id: org.waywallen.waywallen
+  brief_slug: waywallen
+  identity_source: https://flathub.org/apps/org.waywallen.waywallen
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub org.waywallen.waywallen desktop Flatpak. Other channels require a separate endpoint review.
+- source_type: linux
+  source_id: org.raspberrypi.rpi-imager
+  brief_slug: raspberry-pi-imager
+  identity_source: https://flathub.org/apps/org.raspberrypi.rpi-imager
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact ranked Flathub org.raspberrypi.rpi-imager Linux desktop package; other channels need separate endpoint
+    review.
+- source_type: linux
+  source_id: io.gitlab.secu_design.usb-imager
+  brief_slug: usb-imager
+  identity_source: https://flathub.org/apps/io.gitlab.secu_design.usb-imager
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub io.gitlab.secu_design.usb-imager Linux desktop package; no other distribution is implied by these
+    endpoint selectors.
+- source_type: linux
+  source_id: ch.tlaun.TL
+  brief_slug: legacy-launcher
+  identity_source: https://flathub.org/apps/ch.tlaun.TL
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub ch.tlaun.TL desktop Flatpak. Other channels require a separate endpoint review.
+- source_type: linux
+  source_id: sh.ppy.osu
+  brief_slug: osu
+  identity_source: https://flathub.org/apps/sh.ppy.osu
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact ranked Flathub sh.ppy.osu Linux desktop package; other channels need separate endpoint review.
+- source_type: linux
+  source_id: io.github.wivrn.wivrn
+  brief_slug: wivrn
+  identity_source: https://flathub.org/apps/io.github.wivrn.wivrn
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub io.github.wivrn.wivrn Linux desktop package; no other distribution is implied by these endpoint
+    selectors.
+- source_type: linux
+  source_id: dev.edfloreshz.CosmicTweaks
+  brief_slug: cosmic-tweaks
+  identity_source: https://flathub.org/apps/dev.edfloreshz.CosmicTweaks
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub dev.edfloreshz.CosmicTweaks desktop Flatpak. Other channels require a separate endpoint review.
+- source_type: linux
+  source_id: com.play0ad.zeroad
+  brief_slug: zero-ad
+  identity_source: https://flathub.org/apps/com.play0ad.zeroad
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact ranked Flathub com.play0ad.zeroad Linux desktop package; other channels need separate endpoint review.
+- source_type: linux
+  source_id: com.adobe.Reader
+  brief_slug: adobe-acrobat-reader
+  identity_source: https://flathub.org/apps/com.adobe.Reader
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact legacy Adobe Reader 9.5.5 Linux Flatpak. Adobe ended 9.x support in 2013; do not apply current Reader
+    security fixes or executable claims to this package without version-specific evidence.
+- source_type: linux
+  source_id: com.geeks3d.furmark
+  brief_slug: furmark
+  identity_source: https://flathub.org/apps/com.geeks3d.furmark
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub com.geeks3d.furmark desktop Flatpak. Other channels require a separate endpoint review.
+- source_type: linux
+  source_id: org.gnome.gitlab.somas.Apostrophe
+  brief_slug: apostrophe
+  identity_source: https://flathub.org/apps/org.gnome.gitlab.somas.Apostrophe
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact ranked Flathub org.gnome.gitlab.somas.Apostrophe Linux desktop package; other channels need separate endpoint
+    review.
+- source_type: linux
+  source_id: com.system76.Popsicle
+  brief_slug: popsicle
+  identity_source: https://flathub.org/apps/com.system76.Popsicle
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub com.system76.Popsicle Linux desktop package; no other distribution is implied by these endpoint
+    selectors.
+- source_type: linux
+  source_id: com.rafaelmardojai.Blanket
+  brief_slug: blanket
+  identity_source: https://flathub.org/apps/com.rafaelmardojai.Blanket
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub com.rafaelmardojai.Blanket desktop Flatpak. Other channels require a separate endpoint review.
+- source_type: linux
+  source_id: org.mozilla.vpn
+  brief_slug: mozilla-vpn
+  identity_source: https://flathub.org/apps/org.mozilla.vpn
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact ranked Flathub org.mozilla.vpn Linux desktop package; other channels need separate endpoint review.
+- source_type: linux
+  source_id: info.cemu.Cemu
+  brief_slug: cemu
+  identity_source: https://flathub.org/apps/info.cemu.Cemu
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub info.cemu.Cemu Linux desktop package; no other distribution is implied by these endpoint selectors.
+- source_type: linux
+  source_id: io.github.pwr_solaar.solaar
+  brief_slug: solaar
+  identity_source: https://flathub.org/apps/io.github.pwr_solaar.solaar
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub io.github.pwr_solaar.solaar desktop Flatpak. Other channels require a separate endpoint review.
+- source_type: linux
+  source_id: me.timschneeberger.jdsp4linux
+  brief_slug: jamesdsp
+  identity_source: https://flathub.org/apps/me.timschneeberger.jdsp4linux
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact ranked Flathub me.timschneeberger.jdsp4linux Linux desktop package; other channels need separate endpoint
+    review.
+- source_type: linux
+  source_id: com.github.qarmin.czkawka
+  brief_slug: czkawka
+  identity_source: https://flathub.org/apps/com.github.qarmin.czkawka
+  reviewed_utc: '2026-12-28T14:02:43Z'
+  scope_note: Exact Flathub com.github.qarmin.czkawka Linux desktop package; no other distribution is implied by these endpoint
+    selectors.

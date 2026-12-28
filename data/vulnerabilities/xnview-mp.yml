@@ -1,0 +1,10 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:xnview:xnview_mp:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=XnView+MP
+  scope_note: NVD names XnView MP, but the indexed versioned entries are historical. Verify the current Flatpak build and
+    the affected version before applying any CVE.
+cves: []
+checked_utc: '2026-12-28T14:02:43Z'
+window_start_utc: '2026-06-28'
