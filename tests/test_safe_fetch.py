@@ -111,6 +111,7 @@ class SafeFetchTest(unittest.TestCase):
         command = run.call_args.args[0]
         self.assertEqual(command[0:2], ["curl", "--disable"])
         self.assertIn("--max-filesize", command)
+        self.assertIn("--http1.1", command)
         self.assertIn("--noproxy", command)
         self.assertNotIn("--location", command)
         self.assertNotIn("--data", command)

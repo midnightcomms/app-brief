@@ -65,7 +65,7 @@ def get_pc(url: str, expected_host: str) -> dict:
                     raise ValueError(f"{url}: missing official PC chart data")
                 return json.loads(match.group(1))
             return json.loads(raw)
-        except (subprocess.CalledProcessError, TimeoutError):
+        except (subprocess.CalledProcessError, TimeoutError, RuntimeError):
             if attempt == 3:
                 raise
             time.sleep(min(2 ** attempt, 4))
@@ -119,7 +119,7 @@ def windows_snapshot(as_of: str) -> dict:
     exclusions = load_exclusions()
     jobs = [(country, 0) for country in COUNTRIES]
     jobs += [(country, offset) for country in DEEP_PC_MARKETS for offset in range(50, 1000, 50)]
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         pages = list(pool.map(pc_page, jobs))
     positions: dict[str, dict[int, dict]] = {country: {} for country in COUNTRIES}
     by_id: dict[str, dict] = {}

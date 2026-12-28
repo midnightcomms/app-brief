@@ -73,7 +73,7 @@ def fetch_curl_bytes(url: str, *, expected_host: str, max_bytes: int,
         raise ValueError("curl retrieval is limited to Microsoft catalog sources")
     if max_bytes <= 0 or timeout <= 0:
         raise ValueError("max_bytes and timeout must be positive")
-    command = ["curl", "--disable", "--silent", "--show-error", "--fail",
+    command = ["curl", "--disable", "--silent", "--show-error", "--fail", "--http1.1",
                "--proto", "=https", "--noproxy", "*", "--max-redirs", "0", "--max-time", str(timeout),
                "--max-filesize", str(max_bytes), "--header", f"User-Agent: {user_agent}",
                "--header", f"Accept: {accept}", "--write-out", "\n%{http_code}", url]
@@ -83,5 +83,6 @@ def fetch_curl_bytes(url: str, *, expected_host: str, max_bytes: int,
     except ValueError as exc:
         raise RuntimeError(f"{url}: missing HTTP status") from exc
     if status != b"200" or len(data) > max_bytes:
-        raise RuntimeError(f"{url}: unexpected HTTP status or response size")
+        raise RuntimeError(f"{url}: unexpected HTTP status {status.decode('ascii', errors='replace')} "
+                           f"or response size {len(data)} (limit {max_bytes})")
     return data
