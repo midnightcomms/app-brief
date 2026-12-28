@@ -11,6 +11,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github/workflows/daily-rankings.yml"
+PAGES_WORKFLOW = ROOT / ".github/workflows/pages.yml"
 
 
 class CloudWorkflowTests(unittest.TestCase):
@@ -57,6 +58,15 @@ class CloudWorkflowTests(unittest.TestCase):
             for step in job["steps"]:
                 if "uses" in step:
                     self.assertRegex(step["uses"], r"^[A-Za-z0-9-]+/[A-Za-z0-9-]+@[a-f0-9]{40}$")
+
+    def test_pages_skips_old_artifact_after_ranking_commit(self) -> None:
+        pages = yaml.load(PAGES_WORKFLOW.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+        deploy_steps = pages["jobs"]["deploy"]["steps"]
+        self.assertEqual(deploy_steps[0]["with"]["ref"], "main")
+        self.assertEqual(deploy_steps[0]["with"]["persist-credentials"], "false")
+        self.assertEqual(deploy_steps[1]["env"]["EXPECTED_SHA"], "${{ github.sha }}")
+        self.assertIn("git rev-parse HEAD", deploy_steps[1]["run"])
+        self.assertEqual(deploy_steps[2]["if"], "steps.current.outputs.publish == 'true'")
 
 
 if __name__ == "__main__":
