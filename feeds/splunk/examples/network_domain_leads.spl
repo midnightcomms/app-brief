@@ -1,0 +1,11 @@
+index=YOUR_NETWORK_INDEX sourcetype=YOUR_NETWORK_SOURCETYPE earliest=-30d
+| eval appbrief_remote=lower(RemoteUrl)
+| rex field=appbrief_remote "^(?:[a-z][a-z0-9+.-]*://)?(?<appbrief_domain>[^/:?#]+)"
+| lookup appbrief_domains domain AS appbrief_domain OUTPUTNEW match_json AS appbrief_match
+| where isnotnull(appbrief_match)
+| mvexpand appbrief_match
+| spath input=appbrief_match path=slug output=appbrief_candidate
+| spath input=appbrief_match path=title output=appbrief_title
+| spath input=appbrief_match path=category output=appbrief_category
+| spath input=appbrief_match path=source_url output=appbrief_source
+| table _time host RemoteUrl appbrief_domain appbrief_candidate appbrief_title appbrief_category appbrief_source

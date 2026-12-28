@@ -51,7 +51,7 @@ class LintGateTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for directory in ("apps", "data", "docs", "generated", "licenses", "ranked-apps", "ranked-asia",
+        for directory in ("apps", "data", "docs", "feeds", "generated", "licenses", "ranked-apps", "ranked-asia",
                           "rmm-candidates", "schema", "scripts", "site-assets"):
             shutil.copytree(SOURCE / directory, self.root / directory,
                             ignore=shutil.ignore_patterns("__pycache__"))
@@ -66,6 +66,13 @@ class LintGateTest(unittest.TestCase):
 
     def test_reviewed_catalog_passes_local_fixture(self):
         self.assertEqual(self.run_lint("--allow-fixture").returncode, 0)
+
+    def test_modified_integration_feed_is_rejected(self):
+        path = self.root / "feeds" / "domains.csv"
+        path.write_text(path.read_text(encoding="utf-8") + "injected.example\n", encoding="utf-8")
+        result = self.run_lint("--allow-fixture")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("integration feed: stale or modified feeds/domains.csv", result.stderr)
 
     def test_ranked_markdown_drift_is_rejected(self):
         path = next((self.root / "ranked-apps").rglob("*.md"))

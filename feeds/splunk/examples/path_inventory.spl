@@ -1,0 +1,3 @@
+| inputlookup appbrief_paths
+| search slug="YOUR_APP_SLUG"
+| table slug title platform path source_url source_party updated_utc brief_url

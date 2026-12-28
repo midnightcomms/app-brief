@@ -21,9 +21,9 @@ PAGES = {
     "DeviceFileCertificateInfo": "advanced-hunting-devicefilecertificateinfo-table",
 }
 REQUIRED = {
-    "DeviceProcessEvents": {"Timestamp", "DeviceName", "FileName", "FolderPath", "SHA1", "ProcessCommandLine"},
+    "DeviceProcessEvents": {"Timestamp", "DeviceId", "DeviceName", "FileName", "FolderPath", "SHA1", "ProcessCommandLine"},
     "DeviceNetworkEvents": {"Timestamp", "DeviceName", "InitiatingProcessFileName", "InitiatingProcessFolderPath", "RemoteUrl", "RemoteIP", "RemotePort", "Protocol"},
-    "DeviceFileCertificateInfo": {"Timestamp", "DeviceName", "SHA1", "IsSigned", "IsTrusted", "Signer", "Issuer", "CertificateSerialNumber"},
+    "DeviceFileCertificateInfo": {"Timestamp", "DeviceId", "DeviceName", "SHA1", "IsSigned", "IsTrusted", "Signer", "Issuer", "CertificateSerialNumber"},
 }
 
 

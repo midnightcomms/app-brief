@@ -1,0 +1,8 @@
+// AppBrief process leads from reviewed active indicators. Set the time range in LogScale.
+// Upload feeds/processes.csv as the repository lookup file processes.csv.
+// Apply guard_kind/guard_value with the linked per-app template before attribution.
+#event_simpleName=ProcessRollup2
+| event_platform=/^(?:Win|Mac|Lin)$/
+| regex(field=ImageFileName, regex="(?<appbrief_process_name>[^/\\\\]+)$")
+| match(file="processes.csv", field=[event_platform, appbrief_process_name], column=[platform_code, process_name], ignoreCase=true, nrows=max, include=[slug, title, category, platform, guard_kind, guard_value, source_url, source_party, updated_utc, brief_url])
+| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData, slug, title, category, platform, guard_kind, guard_value, source_url, source_party, updated_utc, brief_url], limit=1000)

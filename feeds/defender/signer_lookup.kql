@@ -1,0 +1,33 @@
+// A signer match is an attribution lead; verify the installed image and certificate chain.
+let AppBriefSigners = externaldata(
+    slug:string, title:string, category:string, platform:string, process_name:string,
+    signer:string, guard_kind:string, guard_value:string, source_url:string,
+    source_party:string, updated_utc:string, brief_url:string)
+    [@"https://midnightcomms.github.io/app-brief/feeds/signers.csv"]
+    with (format="csv", ignoreFirstRecord=true)
+    | where isnotempty(signer) and isnotempty(process_name)
+    | extend JoinFileName=tolower(process_name), JoinSigner=tolower(signer);
+DeviceProcessEvents
+| where Timestamp > ago(7d) and isnotempty(SHA1)
+| extend JoinFileName=tolower(FileName)
+| join kind=inner (
+    DeviceFileCertificateInfo
+    | where Timestamp > ago(30d) and isnotempty(SHA1)
+    | summarize arg_max(Timestamp, Signer, Issuer, IsSigned, IsTrusted) by DeviceId, SHA1
+    | project DeviceId, SHA1, Signer, Issuer, IsSigned, IsTrusted
+  ) on DeviceId, SHA1
+| extend JoinSigner=tolower(Signer)
+| join kind=inner AppBriefSigners on JoinFileName, JoinSigner
+| extend GlobPrefix=tostring(split(guard_value, "*")[0])
+| where guard_kind == "none"
+    or (guard_kind == "image_path_prefix" and FolderPath startswith guard_value)
+    or (guard_kind == "image_path_exact" and FolderPath =~ guard_value)
+    or (guard_kind == "image_path_glob" and strlen(GlobPrefix) >= 8 and FolderPath startswith GlobPrefix)
+    or (guard_kind == "command_line_contains" and ProcessCommandLine contains guard_value)
+| extend MatchScope=case(guard_kind == "none", "name-and-signer lead",
+                         guard_kind == "image_path_glob", "partial glob: fixed-prefix-and-signer lead",
+                         "guarded signer lead")
+| extend candidate_platform=platform
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, Signer, Issuer,
+          IsSigned, IsTrusted, ['title'], slug, category, candidate_platform, MatchScope,
+          guard_kind, guard_value, source_url, source_party, updated_utc, brief_url

@@ -15,6 +15,7 @@ from pathlib import Path
 import yaml
 
 from catalog import GENERATED, ROOT, expected_files, profiles, publisher_facts, ranking_snapshots, read_markdown
+from integrations.export import expected_feeds
 from asia_catalog import load as load_asia
 from ranked_catalog import load as load_ranked
 from lolrmm_sources import load as load_lolrmm_sources
@@ -147,6 +148,17 @@ def lint(schema_path: Path, allow_fixture: bool = False, *, ranking_only: bool =
         for name in sorted(expected.keys() & actual.keys()):
             if expected[name] != actual[name]:
                 errors.append(f"generated: stale or modified {name}")
+        expected_feed_files = expected_feeds(found)
+        feed_root = ROOT / "feeds"
+        actual_feed_files = {f"feeds/{p.relative_to(feed_root).as_posix()}": p.read_text(encoding="utf-8")
+                             for p in feed_root.rglob("*") if p.is_file()}
+        for name in sorted(expected_feed_files.keys() - actual_feed_files.keys()):
+            errors.append(f"integration feed: missing {name}")
+        for name in sorted(actual_feed_files.keys() - expected_feed_files.keys()):
+            errors.append(f"integration feed: unexpected {name}")
+        for name in sorted(expected_feed_files.keys() & actual_feed_files.keys()):
+            if expected_feed_files[name] != actual_feed_files[name]:
+                errors.append(f"integration feed: stale or modified {name}")
         for name, content in actual.items():
             if name.endswith(".yml"):
                 rule = yaml.safe_load(content)

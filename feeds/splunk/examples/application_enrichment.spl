@@ -1,0 +1,10 @@
+index=YOUR_ENDPOINT_INDEX sourcetype=YOUR_PROCESS_SOURCETYPE earliest=-30d
+| eval appbrief_platform="Win", appbrief_process=FileName
+| lookup appbrief_process_names platform_code AS appbrief_platform process_name AS appbrief_process OUTPUTNEW match_json AS appbrief_match
+| where isnotnull(appbrief_match)
+| mvexpand appbrief_match
+| spath input=appbrief_match path=slug output=appbrief_slug
+| spath input=appbrief_match path=guard_kind output=appbrief_guard_kind
+| spath input=appbrief_match path=guard_value output=appbrief_guard_value
+| lookup appbrief_applications slug AS appbrief_slug OUTPUTNEW title AS appbrief_title category AS appbrief_category vendor AS appbrief_vendor supported_os AS appbrief_supported_os presence_mode AS appbrief_presence_mode brief_url AS appbrief_brief
+| table _time host appbrief_process appbrief_slug appbrief_title appbrief_category appbrief_vendor appbrief_supported_os appbrief_presence_mode appbrief_guard_kind appbrief_guard_value appbrief_brief

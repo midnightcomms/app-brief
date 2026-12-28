@@ -1,0 +1,12 @@
+index=YOUR_ENDPOINT_INDEX sourcetype=YOUR_SIGNED_PROCESS_SOURCETYPE earliest=-30d
+| eval appbrief_platform="Windows", appbrief_process=FileName, appbrief_signer=Signer
+| where isnotnull(SHA256) AND isnotnull(appbrief_signer)
+| lookup appbrief_signers platform AS appbrief_platform process_name AS appbrief_process signer AS appbrief_signer OUTPUTNEW match_json AS appbrief_match
+| where isnotnull(appbrief_match)
+| mvexpand appbrief_match
+| spath input=appbrief_match path=slug output=appbrief_slug
+| spath input=appbrief_match path=title output=appbrief_title
+| spath input=appbrief_match path=guard_kind output=appbrief_guard_kind
+| spath input=appbrief_match path=guard_value output=appbrief_guard_value
+| spath input=appbrief_match path=source_url output=appbrief_source
+| table _time host SHA256 appbrief_process appbrief_signer FolderPath appbrief_slug appbrief_title appbrief_guard_kind appbrief_guard_value appbrief_source

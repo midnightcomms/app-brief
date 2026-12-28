@@ -1,0 +1,19 @@
+// Exact-host network contacts are service leads, not proof of installation.
+let AppBriefDomains = externaldata(
+    slug:string, title:string, category:string, domain:string, source_url:string,
+    source_party:string, updated_utc:string, brief_url:string)
+    [@"https://midnightcomms.github.io/app-brief/feeds/domains.csv"]
+    with (format="csv", ignoreFirstRecord=true)
+    | where isnotempty(domain)
+    | extend HostKey=tolower(domain);
+DeviceNetworkEvents
+| where Timestamp > ago(7d) and isnotempty(RemoteUrl)
+| extend ParsedHost=tostring(parse_url(RemoteUrl).Host)
+| extend HostKey=tolower(iff(isempty(ParsedHost),
+                            tostring(parse_url(strcat("https://", RemoteUrl)).Host),
+                            ParsedHost))
+| where isnotempty(HostKey)
+| join kind=inner AppBriefDomains on HostKey
+| project Timestamp, DeviceName, RemoteUrl, RemoteIP, RemotePort,
+          InitiatingProcessFileName, ['title'], slug, category, domain,
+          source_url, source_party, updated_utc, brief_url

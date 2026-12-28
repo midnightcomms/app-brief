@@ -1,0 +1,27 @@
+// AppBrief reviewed process leads. Choose a time window for your tenant.
+// image_path_glob is matched by its fixed prefix only; use the per-app KQL for the full guard.
+let AppBriefProcesses = externaldata(
+    slug:string, title:string, category:string, platform:string, platform_code:string,
+    process_name:string, guard_kind:string, guard_value:string, source_url:string,
+    source_party:string, updated_utc:string, brief_url:string)
+    [@"https://midnightcomms.github.io/app-brief/feeds/processes.csv"]
+    with (format="csv", ignoreFirstRecord=true)
+    | where isnotempty(process_name)
+    | extend JoinFileName=tolower(process_name);
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| extend JoinFileName=tolower(FileName)
+| join kind=inner AppBriefProcesses on JoinFileName
+| extend GlobPrefix=tostring(split(guard_value, "*")[0])
+| where guard_kind == "none"
+    or (guard_kind == "image_path_prefix" and FolderPath startswith guard_value)
+    or (guard_kind == "image_path_exact" and FolderPath =~ guard_value)
+    or (guard_kind == "image_path_glob" and strlen(GlobPrefix) >= 8 and FolderPath startswith GlobPrefix)
+    or (guard_kind == "command_line_contains" and ProcessCommandLine contains guard_value)
+| extend MatchScope=case(guard_kind == "none", "name-only lead",
+                         guard_kind == "image_path_glob", "partial glob: fixed-prefix lead",
+                         "guarded lead")
+| extend candidate_platform=platform
+| project Timestamp, DeviceName, FileName, FolderPath, ProcessCommandLine,
+          ['title'], slug, category, candidate_platform, MatchScope, guard_kind, guard_value,
+          source_url, source_party, updated_utc, brief_url

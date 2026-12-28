@@ -15,5 +15,5 @@ export NUGET_PACKAGES="$repo_dir/.tools/nuget-packages"
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
 export DOTNET_GENERATE_ASPNET_CERTIFICATE=false
 .venv/bin/python scripts/lint.py
-.tools/dotnet/dotnet run --no-restore --project tools/KqlLint/KqlLint.csproj -- generated
+.tools/dotnet/dotnet run --no-restore --project tools/KqlLint/KqlLint.csproj -- generated feeds/defender
 .venv/bin/sigma check --fail-on-error --fail-on-issues generated

@@ -1,0 +1,6 @@
+// AppBrief exact DNS hostname leads from reviewed active indicators. Set the time range in LogScale.
+// Upload feeds/domains.csv as the repository lookup file domains.csv.
+// A DNS hit alone does not prove installation or authenticated use.
+#event_simpleName=DnsRequest
+| match(file="domains.csv", field=DomainName, column=domain, ignoreCase=true, nrows=max, include=[slug, title, category, source_url, source_party, updated_utc, brief_url])
+| table([@timestamp, aid, event_platform, DomainName, ContextProcessId, slug, title, category, source_url, source_party, updated_utc, brief_url], limit=1000)

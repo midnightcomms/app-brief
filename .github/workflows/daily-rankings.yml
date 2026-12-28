@@ -43,7 +43,7 @@ jobs:
       - name: Parse all Defender KQL with Microsoft's Kusto parser
         run: |
           dotnet restore tools/KqlLint/KqlLint.csproj --locked-mode
-          dotnet run --no-restore --project tools/KqlLint/KqlLint.csproj -- generated
+          dotnet run --no-restore --project tools/KqlLint/KqlLint.csproj -- generated feeds/defender
       - name: Validate Sigma with pySigma
         run: sigma check --fail-on-error --fail-on-issues generated
       - name: Build site with unchanged, dated CVE research

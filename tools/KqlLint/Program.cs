@@ -1,12 +1,12 @@
 using Kusto.Language;
 
-if (args.Length != 1 || !Directory.Exists(args[0]))
+if (args.Length == 0 || args.Any(path => !Directory.Exists(path)))
 {
-    Console.Error.WriteLine("Usage: KqlLint <generated-directory>");
+    Console.Error.WriteLine("Usage: KqlLint <generated-directory> [additional-kql-directory ...]");
     return 2;
 }
 
-var files = Directory.GetFiles(args[0], "*.kql", SearchOption.AllDirectories);
+var files = args.SelectMany(path => Directory.GetFiles(path, "*.kql", SearchOption.AllDirectories)).Distinct().ToArray();
 if (files.Length == 0)
 {
     Console.Error.WriteLine("No KQL files found");
