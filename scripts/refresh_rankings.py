@@ -13,7 +13,7 @@ import csv
 import io
 import json
 import re
-import subprocess
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -34,6 +34,20 @@ FLATHUB_URL = "https://flathub.org/api/v2/collection/popular"
 TORII_URL = "https://www.toriihq.com/research/data/adoption-index-november-2026.json"
 NETAPI_URL = "https://netapi.com/top-websites/{country}/download/"
 DOMAIN = re.compile(r"^[a-z0-9-]+(?:\.[a-z0-9-]+)+$")
+STORE_REQUEST_INTERVAL = 1.0
+_store_request_lock = threading.Lock()
+_store_next_request = 0.0
+
+
+def _pace_store_request() -> None:
+    """Space chart GETs across threads without changing their pinned URLs."""
+    global _store_next_request
+    with _store_request_lock:
+        now = time.monotonic()
+        delay = max(0.0, _store_next_request - now)
+        _store_next_request = max(now, _store_next_request) + STORE_REQUEST_INTERVAL
+    if delay:
+        time.sleep(delay)
 
 
 def get(url: str, expected_host: str) -> str:
@@ -56,6 +70,8 @@ def get_pc(url: str, expected_host: str) -> dict:
     require_source_url(url, expected_host)
     for attempt in range(4):
         try:
+            if expected_host == "www.microsoft.com":
+                _pace_store_request()
             raw = fetch_curl_bytes(url, expected_host=expected_host, max_bytes=8_000_000,
                                    user_agent="AppBrief research catalog (+https://github.com/midnightcomms/app-brief)",
                                    accept="text/html,application/json", timeout=30)
@@ -65,7 +81,7 @@ def get_pc(url: str, expected_host: str) -> dict:
                     raise ValueError(f"{url}: missing official PC chart data")
                 return json.loads(match.group(1))
             return json.loads(raw)
-        except (subprocess.CalledProcessError, TimeoutError, RuntimeError):
+        except (TimeoutError, RuntimeError):
             if attempt == 3:
                 raise
             time.sleep(min(2 ** attempt, 4))
@@ -119,7 +135,7 @@ def windows_snapshot(as_of: str) -> dict:
     exclusions = load_exclusions()
     jobs = [(country, 0) for country in COUNTRIES]
     jobs += [(country, offset) for country in DEEP_PC_MARKETS for offset in range(50, 1000, 50)]
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
         pages = list(pool.map(pc_page, jobs))
     positions: dict[str, dict[int, dict]] = {country: {} for country in COUNTRIES}
     by_id: dict[str, dict] = {}

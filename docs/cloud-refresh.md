@@ -11,7 +11,7 @@ Changing the workflow file on `main` runs one immediate verification cycle. Othe
 
 The read-only collection job fetches the existing official Windows PC, Mac, Flathub, workplace-adoption, and website-chart sources. Its fixed-host HTTPS fetchers make GET requests, reject cross-host redirects, and treat source text as data. The source validators require exact desktop package classifications and consistent product identities. Before publication, the workflow checks Microsoft's live Defender XDR schema, the catalog and source Markdown, every generated KQL field and LogScale query, all KQL with Microsoft's Kusto parser, and Sigma with pySigma. It builds the static site from the verified workspace.
 
-Microsoft Store chart requests use HTTP/1.1 and at most four concurrent page fetches. A failed transport, timeout, or unexpected HTTP response is retried against the same pinned URL with bounded backoff; chart offset, page size, desktop package, and product identity checks still fail closed. A persistent source failure stops the run before any ranking files are published.
+Microsoft Store chart requests use HTTP/1.1. Windows chart pages are collected one at a time, and Store page starts are paced at least one second apart across the base and Asia cohorts. A failed transport, timeout, or unexpected HTTP response is retried against the same pinned URL with bounded backoff; chart offset, page size, desktop package, and product identity checks still fail closed. A persistent source failure stops the run before any ranking files are published.
 
 The live Defender schema check writes to the runner's temporary directory. It is consumed by the linter during that run and does not change the tracked `schema/current.json` cache or the publishable file set.
 

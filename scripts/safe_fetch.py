@@ -77,7 +77,11 @@ def fetch_curl_bytes(url: str, *, expected_host: str, max_bytes: int,
                "--proto", "=https", "--noproxy", "*", "--max-redirs", "0", "--max-time", str(timeout),
                "--max-filesize", str(max_bytes), "--header", f"User-Agent: {user_agent}",
                "--header", f"Accept: {accept}", "--write-out", "\n%{http_code}", url]
-    result = subprocess.run(command, capture_output=True, check=True)
+    result = subprocess.run(command, capture_output=True, check=False)
+    if result.returncode:
+        status = result.stdout.rsplit(b"\n", 1)[-1] if b"\n" in result.stdout else b"?"
+        raise RuntimeError(f"{url}: curl exit {result.returncode}, HTTP "
+                           f"{status[:3].decode('ascii', errors='replace')}")
     try:
         data, status = result.stdout.rsplit(b"\n", 1)
     except ValueError as exc:

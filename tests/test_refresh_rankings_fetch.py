@@ -33,26 +33,31 @@ class MicrosoftPcChartFetchTests(unittest.TestCase):
         payload = chart_payload()
         with patch.object(refresh_rankings, "fetch_curl_bytes", side_effect=[
                 RuntimeError(f"{URL}: unexpected HTTP status or response size"), payload]) as fetch, \
+             patch.object(refresh_rankings, "_pace_store_request") as pace, \
              patch.object(refresh_rankings.time, "sleep") as sleep:
             country, offset, rows = refresh_rankings.pc_page(("gb", 900))
         self.assertEqual((country, offset, len(rows)), ("gb", 900, 50))
         self.assertEqual(rows[0]["rank"], 901)
         self.assertEqual(fetch.call_count, 2)
+        self.assertEqual(pace.call_count, 2)
         self.assertEqual(fetch.call_args_list[0].args, (URL,))
         sleep.assert_called_once()
 
     def test_exhausted_http_failures_do_not_publish_a_partial_chart(self) -> None:
         failure = RuntimeError(f"{URL}: unexpected HTTP status or response size")
         with patch.object(refresh_rankings, "fetch_curl_bytes", side_effect=failure) as fetch, \
+             patch.object(refresh_rankings, "_pace_store_request") as pace, \
              patch.object(refresh_rankings.time, "sleep"):
             with self.assertRaisesRegex(RuntimeError, "unexpected HTTP status"):
                 refresh_rankings.pc_page(("gb", 900))
         self.assertEqual(fetch.call_count, 4)
+        self.assertEqual(pace.call_count, 4)
 
     def test_changed_chart_identity_and_incomplete_page_still_fail_closed(self) -> None:
         for payload in (chart_payload(offset=850), chart_payload(count=39)):
             with self.subTest(payload=payload[:80]), patch.object(
                     refresh_rankings, "fetch_curl_bytes", return_value=payload), \
+                 patch.object(refresh_rankings, "_pace_store_request"), \
                  patch.object(refresh_rankings.time, "sleep") as sleep:
                 with self.assertRaisesRegex(ValueError, "incomplete or changed"):
                     refresh_rankings.pc_page(("gb", 900))
