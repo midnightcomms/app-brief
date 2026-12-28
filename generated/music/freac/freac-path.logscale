@@ -1,0 +1,8 @@
+// Application: fre:ac - free audio converter
+// Category: music
+// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.
+// Purpose: presence hunting, not a maliciousness verdict.
+#event_simpleName=ProcessRollup2
+| event_platform=Win
+| ImageFileName=/^(?:C:\\Users\\[^\\]*\\AppData\\Local\\Packages\\17479thefreacproject\.freac\-freeaudioconverter_b4f9ysynd7xvm\\)/i
+| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

@@ -1,0 +1,27 @@
+title: GoPro Player Process Network Activity
+id: 46d67790-1926-55e3-8769-820e232b0d8b
+description: Finds network connections by Windows processes associated with GoPro
+  Player; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://displaycatalog.mp.microsoft.com/v7.0/products/9MW2BVRCG0B2?market=US&languages=en-US
+- https://learn.microsoft.com/en-us/answers/questions/4348822/app-fails-to-launch-kernelbase-dll-error
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \GoPro Player.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\GoPro\.GoProPlayer_[^\\]*\\Player\\GoPro\
+      Player\.exe$
+    - ^C:\\Users\\[^\\]*\\AppData\\Local\\Packages\\GoPro\.GoProPlayer_1h9vz9xjm6b8c\\
+  condition: selection_name and selection_path

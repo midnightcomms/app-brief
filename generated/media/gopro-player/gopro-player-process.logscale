@@ -1,0 +1,8 @@
+// Application: GoPro Player
+// Category: media
+// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.
+// Purpose: presence hunting, not a maliciousness verdict.
+#event_simpleName=ProcessRollup2
+| event_platform=Win
+| (ImageFileName=/\\(?:GoPro\ Player\.exe)$/i and ImageFileName=/^(?:C:\\Program Files\\WindowsApps\\GoPro\.GoProPlayer_[^\\]*\\Player\\GoPro Player\.exe|C:\\Users\\[^\\]*\\AppData\\Local\\Packages\\GoPro\.GoProPlayer_1h9vz9xjm6b8c\\)/i)
+| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

@@ -3,7 +3,7 @@
 // Purpose: presence hunting, not a maliciousness verdict
 DeviceProcessEvents
 | where Timestamp > ago(30d)
-| where FileName in~ ("Snowhush.exe") and isnotempty(SHA1)
+| where FileName in~ ("Snowhush.exe") and (FolderPath startswith "C:\\Program Files\\WindowsApps\\MykhailoBezruchko.Snowhush_") and isnotempty(SHA1)
 | join kind=leftouter (DeviceFileCertificateInfo
     | project SHA1, IsSigned, IsTrusted, Signer, Issuer, CertificateSerialNumber
 ) on SHA1

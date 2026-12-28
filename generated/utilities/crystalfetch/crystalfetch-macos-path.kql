@@ -1,0 +1,7 @@
+// Application: CrystalFetch ISO Downloader
+// Category: utilities
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("CrystalFetch") and (FolderPath startswith "/Applications/CrystalFetch.app/Contents/MacOS/CrystalFetch")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

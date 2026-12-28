@@ -1,0 +1,25 @@
+title: Snipaste Process Network Activity
+id: 7bb210e9-e321-54b1-a3f7-593cba495eaf
+description: Finds network connections by Windows processes associated with Snipaste;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/Snipaste/feedback/issues/3451
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \snipaste.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\45479liulios\.17062D84F7C46_[^\\]*\\snipaste\.exe$
+    - ^C:\\Users\\[^\\]*\\AppData\\Local\\Packages\\45479liulios\.17062D84F7C46_p7pnf6hceqser\\LocalState\\
+  condition: selection_name and selection_path

@@ -1,0 +1,8 @@
+// Application: AutoHotkey v2 Store Edition
+// Category: development
+// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.
+// Purpose: presence hunting, not a maliciousness verdict.
+#event_simpleName=ProcessRollup2
+| event_platform=Win
+| ImageFileName=/^(?:C:\\Program Files\\WindowsApps\\53721Descolada\.AutoHotkeyv2StoreEdition_[^\\]*\\VFS\\ProgramFilesX64\\AutoHotkey\\v2\\AutoHotkey\.exe|C:\\Program Files\\WindowsApps\\53721Descolada\.AutoHotkeyv2StoreEdition_[^\\]*\\VFS\\ProgramFilesX64\\AutoHotkey\\v2\\AutoHotkeyV2\.exe|C:\\Program Files\\WindowsApps\\53721Descolada\.AutoHotkeyv2StoreEdition_[^\\]*\\VFS\\ProgramFilesX64\\AutoHotkey\\AutoHotkeyV1\.exe)/i
+| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

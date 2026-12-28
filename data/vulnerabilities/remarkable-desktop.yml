@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=reMarkable+desktop
+  scope_note: NVD search did not establish an exact CPE for the reviewed reMarkable desktop product. Similar names and other
+    editions are excluded.
+cves: []
+checked_utc: '2026-12-28T16:21:53Z'
+window_start_utc: '2026-06-28'

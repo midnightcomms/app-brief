@@ -1,0 +1,7 @@
+// Application: djay Pro
+// Category: music
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("djayApp.exe") and (FolderPath startswith "C:\\Program Files\\WindowsApps\\59BEBC1A.djay_")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

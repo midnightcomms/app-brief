@@ -3,7 +3,7 @@ id: cea12995-16cf-5382-9f83-6ef7e5532ebb
 description: Finds Scratch process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-22'
+date: '2026-12-28'
 references:
 - https://forospyware.com/t/hace-unos-d%C3%ADas-mi-pc-se-puso-terriblemente-lenta/18669
 - https://github.com/scratchfoundation/scratch-desktop/blob/develop/docs/windows-build-matrix.md

@@ -1,0 +1,10 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:hp:omen_gaming_hub:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=OMEN+Gaming+Hub
+  scope_note: NVD names the OMEN Gaming Hub application family; verify edition, installed package, and affected version before
+    CVE attribution.
+cves: []
+checked_utc: '2026-12-28T16:30:12Z'
+window_start_utc: '2026-06-28'

@@ -1,0 +1,7 @@
+// Application: AutoHotkey v2 Store Edition
+// Category: development
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("AutoHotkey.exe", "AutoHotkeyV2.exe", "AutoHotkeyV1.exe") and ((FolderPath startswith "C:\\Program Files\\WindowsApps\\53721Descolada.AutoHotkeyv2StoreEdition_" and FolderPath endswith "\\VFS\\ProgramFilesX64\\AutoHotkey\\v2\\AutoHotkey.exe") or (FolderPath startswith "C:\\Program Files\\WindowsApps\\53721Descolada.AutoHotkeyv2StoreEdition_" and FolderPath endswith "\\VFS\\ProgramFilesX64\\AutoHotkey\\v2\\AutoHotkeyV2.exe") or (FolderPath startswith "C:\\Program Files\\WindowsApps\\53721Descolada.AutoHotkeyv2StoreEdition_" and FolderPath endswith "\\VFS\\ProgramFilesX64\\AutoHotkey\\AutoHotkeyV1.exe"))
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

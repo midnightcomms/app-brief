@@ -1,0 +1,7 @@
+// Application: OMEN Gaming Hub
+// Category: gaming
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("HP.Omen.OmenCommandCenter.exe", "OmenCommandCenterBackground.exe") and ((FolderPath startswith "C:\\Program Files\\WindowsApps\\AD2F1837.OMENCommandCenter_" and FolderPath endswith "__v10z8vjag6ke6\\win32\\HP.Omen.OmenCommandCenter.exe") or (FolderPath startswith "C:\\Program Files\\WindowsApps\\AD2F1837.OMENCommandCenter_" and FolderPath endswith "__v10z8vjag6ke6\\win32\\OmenCommandCenterBackground.exe"))
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

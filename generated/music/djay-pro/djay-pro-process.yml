@@ -1,0 +1,24 @@
+title: djay Pro Application Process Presence
+id: 7fda97ce-fc15-561d-ba20-3e33619e08dc
+description: Finds Windows processes associated with djay Pro for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://community.algoriddim.com/t/instant-crash-on-playback-windows/43493
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \djayApp.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\59BEBC1A.djay_
+  condition: selection_name and selection_path

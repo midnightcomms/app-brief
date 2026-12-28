@@ -4,7 +4,7 @@ description: Finds Linux processes associated with Azahar; corroborate with pack
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-28'
 references:
 - https://github.com/flathub/org.azahar_emu.Azahar/blob/master/azahar-launcher.sh
 falsepositives:

@@ -1,0 +1,26 @@
+title: ShareX Process Network Activity
+id: ca94b680-6499-5ac2-aeb7-16302ee1727c
+description: Finds network connections by Windows processes associated with ShareX;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/ShareX/ShareX/blob/master/ShareX.Setup/MicrosoftStore/AppxManifest.xml
+- https://learn.microsoft.com/en-us/answers/questions/3839600/special-name-for-microsoft-store-app-user-data-loc
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ShareX.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\19568ShareX\.ShareX_[^\\]*\\ShareX\.exe$
+    - ^C:\\Users\\[^\\]*\\AppData\\Local\\Packages\\19568ShareX\.ShareX_egrzcvs15399j\\LocalCache\\Roaming\\ShareX\\
+  condition: selection_name and selection_path

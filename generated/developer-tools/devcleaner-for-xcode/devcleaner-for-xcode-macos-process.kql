@@ -1,0 +1,7 @@
+// Application: DevCleaner for Xcode
+// Category: developer-tools
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where (FileName =~ "DevCleaner" and FolderPath =~ "/Applications/DevCleaner.app/Contents/MacOS/DevCleaner")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

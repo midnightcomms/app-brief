@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Microsoft+Wireless+Display+Adapter
+  scope_note: NVD keyword results identify the separate Microsoft Wireless Display Adapter receiver hardware and firmware,
+    not this Windows management application. Do not transfer hardware CVEs to the Store app.
+cves: []
+checked_utc: '2026-12-28T16:37:14Z'
+window_start_utc: '2026-06-28'

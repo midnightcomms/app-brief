@@ -1,0 +1,27 @@
+title: OMEN Gaming Hub Process Network Activity
+id: faec31df-5aeb-5217-9fcb-3a1c4e7c4319
+description: Finds network connections by Windows processes associated with OMEN Gaming
+  Hub; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://h30434.www3.hp.com/t5/Gaming-Desktops/HP-Omen-Command-Centre-will-not-launch/m-p/7096997
+- https://h30434.www3.hp.com/t5/Gaming-Desktops/Omen-Command-Center-no-longer-comes-up-on-desktop/td-p/7254275
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \HP.Omen.OmenCommandCenter.exe
+    - \OmenCommandCenterBackground.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\AD2F1837\.OMENCommandCenter_[^\\]*__v10z8vjag6ke6\\win32\\HP\.Omen\.OmenCommandCenter\.exe$
+    - ^C:\\Program\ Files\\WindowsApps\\AD2F1837\.OMENCommandCenter_[^\\]*__v10z8vjag6ke6\\win32\\OmenCommandCenterBackground\.exe$
+  condition: selection_name and selection_path

@@ -1,0 +1,20 @@
+title: Hidden Bar macOS Process Presence
+id: 449dad01-3594-578b-8591-7e86cea08a88
+description: Finds macOS processes associated with Hidden Bar; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/consolelabs/hidden/blob/develop/docs/RUNBOOK.md
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/Hidden Bar.app/Contents/MacOS/Hidden Bar
+  condition: selection_guarded_1

@@ -1,0 +1,21 @@
+title: Elmedia Video Player macOS Process Presence
+id: d3b1957b-37d5-5a91-a31c-496fc9a1cb1f
+description: Finds macOS processes associated with Elmedia Video Player; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://develop.doesitarm.com/app/elmedia-video-player/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /Elmedia Video Player
+  condition: selection

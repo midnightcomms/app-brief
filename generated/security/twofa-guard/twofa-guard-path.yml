@@ -1,0 +1,23 @@
+title: 2FAGuard Application Path Presence
+id: c9a1d1d7-59c9-51ca-9722-db929d101a03
+description: Finds 2FAGuard process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/timokoessler/2FAGuard/blob/main/Guard.Package/Package.appxmanifest
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \2FAGuard.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\TimoKssler\.2FAGuard_[^\\]*__d615dpb13503t\\2FAGuard\.exe$
+  condition: selection_name and selection_path

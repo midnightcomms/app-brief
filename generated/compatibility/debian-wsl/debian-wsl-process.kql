@@ -1,0 +1,7 @@
+// Application: Debian for WSL
+// Category: compatibility
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("debian.exe") and ((FolderPath startswith "C:\\Program Files\\WindowsApps\\TheDebianProject.DebianGNULinux_" and FolderPath endswith "__76v4gfsz19hv4\\debian.exe"))
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

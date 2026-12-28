@@ -49,16 +49,6 @@ links:
     need separate review.
   status: in-progress
 - source_type: windows
-  source_id: 9NK4T08DHQ80
-  brief_slug: dropbox
-  identity_source: https://www.microsoft.com/en-us/p/dropbox/9nk4t08dhq80
-  corroboration_source: https://help.dropbox.com/installs/dropbox-microsoft-app
-  corroboration_party: first-party
-  scope_note: Dropbox links this exact Store ID for its Windows desktop sync client and distinguishes
-    it from Dropbox Lite. The existing brief's Windows process names cover the desktop product generally;
-    Store MSIX layout and signer evidence have not been verified for this package.
-  status: in-progress
-- source_type: windows
   source_id: 9P114TW5SBRG
   brief_slug: lovable
   identity_source: https://www.microsoft.com/en-us/p/lovable/9p114tw5sbrg
@@ -109,17 +99,6 @@ links:
     executable, path, or signer is attributed to the package.
   status: in-progress
 - source_type: windows
-  source_id: 9P00NQMGBKGP
-  brief_slug: snowhush
-  identity_source: https://www.microsoft.com/et-ee/p/snowhush/9p00nqmgbkgp
-  corroboration_source: https://snowhush.app/
-  corroboration_party: first-party
-  status: in-progress
-  scope_note: The official Snowhush site links directly to the exact Microsoft Store product and its MSIX
-    manifest names Snowhush.exe. The WindowsApps path is derived, not observed on an installed endpoint,
-    so this chart remains in progress. The brief covers the product family and sourced macOS/Linux native
-    paths without assigning them to the Store package.
-- source_type: windows
   source_id: 9NBLGGH5L9XT
   brief_slug: instagram
   identity_source: https://www.microsoft.com/en-us/p/instagram/9nblggh5l9xt
@@ -130,15 +109,6 @@ links:
     use and business risk; the Store package's process, path, and signer were not verified. A browser
     DNS hit cannot establish that package's presence.
 - source_type: windows
-  source_id: 9P9MRBXJJG0M
-  brief_slug: collabora-office-desktop
-  identity_source: https://www.microsoft.com/fi-fi/p/collabora-office-desktop/9p9mrbxjjg0m
-  corroboration_source: https://www.microsoft.com/fi-fi/p/collabora-office-desktop/9p9mrbxjjg0m
-  corroboration_party: third-party
-  scope_note: Collabora confirms a Store edition, but its source-build Collabora Office.exe observation
-    has not been verified inside this exact Store package.
-  status: in-progress
-- source_type: windows
   source_id: 9NSGM705MQWC
   brief_slug: wps-office
   identity_source: https://www.microsoft.com/en-us/p/wps-office-pdf-word-excel-ppt-viewer-editor-uwp/9nsgm705mqwc
@@ -147,25 +117,6 @@ links:
   scope_note: The exact Store listing names Kingsoft's WPS Office UWP package. The vendor offers Windows
     and Mac desktop editions, but the Linux Flatpak process and path in the related brief do not establish
     this Windows package's executable or signer.
-  status: in-progress
-- source_type: macos
-  source_id: '1468073139'
-  brief_slug: wps-office
-  identity_source: https://apps.apple.com/us/app/wps-office-ai-doc-pdf-sheet/id1468073139
-  corroboration_source: https://apps.apple.com/us/app/wps-office-ai-doc-pdf-sheet/id1468073139
-  corroboration_party: third-party
-  scope_note: The exact Mac App Store listing names Kingsoft's WPS Office macOS suite. The related brief's
-    regional Mac process observation is context only and does not verify the executable or bundle in this
-    exact Store build.
-  status: in-progress
-- source_type: macos
-  source_id: '1446785996'
-  brief_slug: scratch
-  identity_source: https://apps.apple.com/hr/app/scratch/id1446785996
-  scope_note: The official build config declares a Mac App Store target, but a process/path tied to App
-    Store item 1446785996 was not verified.
-  corroboration_source: https://scratchfoundation.org/tools
-  corroboration_party: first-party
   status: in-progress
 - source_type: windows
   source_id: 9MVVSZK43QQW
@@ -203,27 +154,18 @@ links:
     Store package remains in progress.
   status: in-progress
 - source_type: windows
-  source_id: 9N6GL0BVKPHN
-  brief_slug: firstorder-authenticator
-  identity_source: https://www.microsoft.com/en-us/p/authenticator-app-2fa-by-firstorder/9n6gl0bvkphn
-  corroboration_source: https://authenticator.firstorder.ai/
-  corroboration_party: first-party
-  scope_note: Publisher links exact Store item; WindowsApps family and guarded Authenticator.exe observed independently but
-    exact Store ID-to-family manifest mapping is not verified. Direct installer is separate.
-  status: in-progress
-- source_type: linux
-  source_id: org.azahar_emu.Azahar
-  brief_slug: azahar
-  identity_source: https://flathub.org/apps/org.azahar_emu.Azahar
-  corroboration_source: https://github.com/flathub/org.azahar_emu.Azahar/blob/master/org.azahar_emu.Azahar.json
-  corroboration_party: third-party
-  scope_note: The exact Flathub manifest builds Azahar, but the launcher path is contextual and a current installed emulator image path has not been verified. Keep this package chart in progress while retaining one product card.
-  status: in-progress
-- source_type: windows
   source_id: 9PM6W4F0XW3H
   brief_slug: one-photo-viewer
   identity_source: https://www.microsoft.com/en-us/p/one-photo-viewer/9pm6w4f0xw3h
   corroboration_source: https://onephotoviewer.com/download/
   corroboration_party: first-party
   scope_note: The developer links this exact free Microsoft Store item, but the brief's process and guarded path detection cover the separate legacy installer. The Store executable is unverified, so the chart remains in progress.
+  status: in-progress
+- source_type: macos
+  source_id: '414781829'
+  brief_slug: keeper-password-manager
+  identity_source: https://apps.apple.com/si/app/keeper-password-manager/id414781829
+  corroboration_source: https://www.keepersecurity.com/download.html
+  corroboration_party: first-party
+  scope_note: The vendor links this exact Mac App Store identity, but the Mac bundle process and image path have not been reviewed for this brief; this chart remains in progress.
   status: in-progress

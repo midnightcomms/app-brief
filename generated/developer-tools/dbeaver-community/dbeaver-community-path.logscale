@@ -4,5 +4,5 @@
 // Purpose: presence hunting, not a maliciousness verdict.
 #event_simpleName=ProcessRollup2
 | event_platform=Win
-| ImageFileName=/^(?:C:\\Program Files\\DBeaver\\)/i
+| ImageFileName=/^(?:C:\\Program Files\\WindowsApps\\DBeaverCorp\.DBeaverCE_[^\\]*__1b7tdvn0p0f9y)/i
 | table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

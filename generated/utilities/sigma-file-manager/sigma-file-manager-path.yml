@@ -1,0 +1,24 @@
+title: Sigma File Manager Application Path Presence
+id: 4d9cdf62-2ad7-5044-b512-ce6003a35097
+description: Finds Sigma File Manager process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://forum.sordum.net/viewtopic.php?t=228345
+- https://github.com/aleksey-hoffman/sigma-file-manager/blob/main/src-tauri/gen/windows/bundle.config.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \sigma-file-manager.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\6609AlekseyHoffman.SigmaFileManager_
+  condition: selection_name and selection_path

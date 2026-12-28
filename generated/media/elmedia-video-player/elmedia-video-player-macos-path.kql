@@ -1,0 +1,7 @@
+// Application: Elmedia Video Player
+// Category: media
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Elmedia Video Player") and (FolderPath startswith "/Applications/Elmedia Video Player.app/Contents/MacOS/Elmedia Video Player")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

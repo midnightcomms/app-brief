@@ -4,5 +4,5 @@
 // Process-attributed network activity; destinations are observations, not vendor IOCs.
 DeviceNetworkEvents
 | where Timestamp > ago(30d)
-| where InitiatingProcessFileName in~ ("dbeaver.exe", "dbeaverc.exe") and (InitiatingProcessFolderPath startswith "C:\\Program Files\\DBeaver\\")
+| where InitiatingProcessFileName in~ ("dbeaver.exe", "dbeaverc.exe") and ((InitiatingProcessFolderPath startswith "C:\\Program Files\\WindowsApps\\DBeaverCorp.DBeaverCE_" and InitiatingProcessFolderPath endswith "__1b7tdvn0p0f9y"))
 | project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

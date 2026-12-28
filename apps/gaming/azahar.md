@@ -5,8 +5,15 @@ category: gaming
 summary: Open-source Nintendo 3DS emulator and homebrew development environment for desktop and Android platforms.
 vendor: Azahar Emulator Developers
 website: https://www.azahar-emu.org/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T14:11:34Z'
+chart_aliases:
+- source_type: linux
+  source_id: org.azahar_emu.Azahar
+  name: Azahar
+  identity_source: https://flathub.org/apps/org.azahar_emu.Azahar
+  corroboration_source: https://github.com/flathub/org.azahar_emu.Azahar/blob/master/org.azahar_emu.Azahar.json
+  scope_note: Exact Flathub package builds the upstream CMake target named azahar and launches it through azahar-launcher; /app/bin/azahar is derived from the Flatpak install prefix, not an observed installed-file scan.
+updated: '2026-12-28'
+updated_utc: '2026-12-28T16:07:18Z'
 supported_os:
 - name: Linux
   scope: Reviewed Flathub desktop package org.azahar_emu.Azahar; process and launcher path are scoped to this Flatpak, not the separate AppImage.
@@ -33,6 +40,10 @@ platform_indicators:
       source: https://github.com/flathub/org.azahar_emu.Azahar/blob/master/azahar-launcher.sh
       source_party: third-party
     paths:
+    - value: /app/bin/azahar
+      role: Native emulator image installed by the CMake target built in the exact Flatpak manifest
+      source: https://github.com/flathub/org.azahar_emu.Azahar/blob/master/org.azahar_emu.Azahar.json
+      source_party: third-party
     - value: /app/bin/azahar-launcher
       role: Flatpak-specific launcher installed by the package manifest; launcher context, not the sustained emulator image
       source: https://github.com/flathub/org.azahar_emu.Azahar/blob/master/org.azahar_emu.Azahar.json
@@ -70,6 +81,8 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 
 The [Flatpak manifest](https://github.com/flathub/org.azahar_emu.Azahar/blob/master/org.azahar_emu.Azahar.json) declares `azahar-launcher` as its command and installs that script to `/app/bin/azahar-launcher`. The [launcher source](https://github.com/flathub/org.azahar_emu.Azahar/blob/master/azahar-launcher.sh) starts the `azahar` emulator image through `prlimit`; `/app/bin/azahar-launcher` is context for that same package, not the long-running executable path. A [third-party integration guide](https://raccu.com/releases/tools/niko-patcher/documentation/) identifies `~/.var/app/org.azahar_emu.Azahar/data/azahar-emu` as a user-data location. The Flatpak ID and installation revision should be checked with the process when investigating, since native AppImage and forked builds may also call their binary `azahar`. The data folder is context only and is not a process-path detection.
 
+
+The upstream [CMake target](https://github.com/azahar-emu/azahar/blob/master/src/citra_meta/CMakeLists.txt) names the output `azahar` and installs it to the build prefix's `bin` directory. The exact Flathub manifest builds this target with the Flatpak `/app` prefix, yielding `/app/bin/azahar` as a package-specific native image path. This is a build-rule derivation, not a sampled installed file.
 
 The project offers **macOS** Azahar, but this review did not establish its current bundle image path or signing identity. The Linux launcher is not a Mac endpoint selector.
 

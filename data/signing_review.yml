@@ -811,9 +811,14 @@ products:
     scope: Reviewed Linux Flatpak com.dec05eba.gpu_screen_recorder; no product-specific certificate subject or fingerprint
       was verified.
   wps-office:
-    status: not-established
-    reviewed_utc: '2026-12-06T20:20:13Z'
-    scope: Reviewed Linux Flatpak com.wps.Office; no product-specific certificate subject or fingerprint was verified.
+    status: signer-observed
+    reviewed_utc: '2026-12-28T16:17:41Z'
+    signers:
+    - name: Kingsoft Office Software
+      source: https://github.com/Rsec-1/wps/blob/main/README.md
+      source_party: third-party
+      scope: macOS wpsoffice App Store bundle com.kingsoft.wpsoffice.mac.global was reported with Team ID 2G98R5QYU5; no current leaf certificate was sampled. The Linux Flatpak has a separate signing disposition.
+      queryable: false
   teams-for-linux:
     status: not-established
     reviewed_utc: '2026-12-06T20:20:13Z'
@@ -2587,11 +2592,6 @@ products:
     scope: App Store label and Trend Micro developer name do not identify Mac leaf certificate or Team ID
     source: https://www.macfreak.nl/macos-en-osx/kan-grote-bestanden-niet-vinden/
     reviewed_utc: '2026-12-10T13:41:48Z'
-  firstorder-authenticator:
-    status: not-established
-    scope: FirstOrder.AI display name and process inventory do not provide current Store package signature
-    source: https://www.file.net/process/authenticator.exe.html
-    reviewed_utc: '2026-12-10T13:41:48Z'
   faugus:
     status: not-established
     scope: No executable signing certificate or subject was verified for the reviewed io.github.Faugus.faugus-launcher Flatpak.
@@ -3991,3 +3991,220 @@ products:
     scope: Reviewed linux chart package com.github.qarmin.czkawka; no current executable leaf certificate subject, issuer, serial,
       or fingerprint was sampled. Package publisher and store listing are not a leaf signer.
     reviewed_utc: '2026-12-28T14:02:43Z'
+  sigma-file-manager:
+    status: not-established
+    scope: Reviewed exact Microsoft Store MSIX product 9N7W62ND0NF9 and publisher Aleksey Hoffman. The project README mentions
+      a SignPath Foundation signer for a separate installer; no current Store executable leaf subject, issuer, serial, or fingerprint
+      was sampled.
+    reviewed_utc: '2026-12-28T16:13:13Z'
+  mp3tag:
+    status: not-established
+    scope: Reviewed windows chart package 9NN77TCQ1NC8 and publisher Florian Heidenreich; no current executable leaf subject,
+      issuer, serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:21:03Z'
+  sharex:
+    status: not-established
+    scope: Reviewed windows chart package 9NBLGGH4Z1SP and publisher ShareX Team; no current executable leaf subject, issuer,
+      serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:21:03Z'
+  windows-performance-analyzer:
+    status: not-established
+    scope: Reviewed windows chart package 9N0W1B2BXGNZ and publisher Microsoft Corporation; no current executable leaf subject,
+      issuer, serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:21:03Z'
+  crystalfetch:
+    status: not-established
+    scope: Reviewed macos chart package 6454431289 and publisher Turing Software LLC; no current executable leaf subject, issuer,
+      serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:21:03Z'
+  feedback-hub:
+    status: not-established
+    scope: Reviewed windows chart package 9NBLGGH4R32N and publisher Microsoft Corporation; no current executable leaf subject,
+      issuer, serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:21:03Z'
+  file-viewer-plus:
+    status: not-established
+    scope: Reviewed windows chart package 9NWBJWC6ZBV3 and publisher Sharpened Productions, Inc.; no current executable leaf
+      subject, issuer, serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:21:03Z'
+  monitorian:
+    status: not-established
+    scope: Reviewed windows chart package 9NW33J738BL0 and publisher emoacht; no current executable leaf subject, issuer, serial,
+      or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:21:03Z'
+  sysinternals-suite:
+    status: not-established
+    scope: Reviewed windows chart package 9P7KNL5RWT25 and publisher Microsoft Corporation; no current executable leaf subject,
+      issuer, serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:21:03Z'
+  debian-wsl:
+    status: not-established
+    scope: Reviewed windows chart package 9MSVKQC78PK6 and publisher The Debian Project; no current executable leaf subject,
+      issuer, serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:22:47Z'
+  filezilla-pro:
+    status: not-established
+    scope: Reviewed macos chart package 1298486723 and publisher Business Follows Srl; no current executable leaf subject, issuer,
+      serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:22:47Z'
+  mkplayer:
+    status: not-established
+    scope: Reviewed macos chart package 1335612105 and publisher Rocky Sand Studio Ltd.; no current executable leaf subject,
+      issuer, serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:22:47Z'
+  freac:
+    status: not-established
+    scope: Reviewed windows chart package 9P1XD8ZQJ7JD and publisher fre:ac project; no current executable leaf subject, issuer,
+      serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:22:47Z'
+  remarkable-desktop:
+    status: not-established
+    scope: Reviewed macos chart package 1276493162 and publisher reMarkable AS; no current executable leaf subject, issuer,
+      serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:22:47Z'
+  elmedia-video-player:
+    status: not-established
+    scope: Reviewed macos chart package 1044549675 and publisher ELTIMA LLC; no current executable leaf subject, issuer, serial,
+      or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:25:47Z'
+  movies-and-tv:
+    status: not-established
+    scope: Reviewed windows chart package 9WZDNCRFJ3P2 and publisher Microsoft Corporation; no current executable leaf subject,
+      issuer, serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:25:47Z'
+  keeper-password-manager:
+    status: signer-observed
+    reviewed_utc: '2026-12-28T16:26:00Z'
+    signers:
+    - name: Keeper Security Inc.
+      source: https://raw.githubusercontent.com/elastic/protections-artifacts/main/behavior/rules/windows/credential_access_access_to_windows_passwords_vault_via_powershell.toml
+      source_party: third-party
+      scope: Elastic product-scoped rule names this trusted code-signature subject for keeperpasswordmanager.exe under the exact Store package family; verify current leaf issuer, serial, expiry, and fingerprint locally.
+  cleanmymac:
+    status: not-established
+    scope: Reviewed macos chart package 1339170533 and publisher MacPaw Way Ltd; no current executable leaf subject, issuer,
+      serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:25:47Z'
+  hidden-bar:
+    status: not-established
+    scope: Reviewed macos chart package 1452453066 and publisher Dwarves Foundation Company Limited; no current executable leaf
+      subject, issuer, serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:25:47Z'
+  devcleaner-for-xcode:
+    status: not-established
+    scope: Reviewed macos chart package 1388020431 and publisher Konrad Kolakowski; no current executable leaf subject, issuer,
+      serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:29:54Z'
+  pixea:
+    status: not-established
+    scope: Reviewed macos chart package 1507782672 and publisher ImageTasks Inc; no current executable leaf subject, issuer,
+      serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:29:54Z'
+  drawboard-pdf:
+    status: not-established
+    scope: Reviewed windows chart package 9WZDNCRFHWQT and publisher Drawboard Pty Ltd; no current executable leaf subject,
+      issuer, serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:29:54Z'
+  hp-accessory-center:
+    status: not-established
+    scope: Reviewed windows chart package 9P87FCQVTC59 and publisher HP Inc.; no current executable leaf subject, issuer, serial,
+      or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:29:54Z'
+  omen-gaming-hub:
+    status: not-established
+    scope: Reviewed windows chart package 9NQDW009T0T5 and publisher HP Inc.; no current executable leaf subject, issuer, serial,
+      or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:30:45Z'
+  gopro-player:
+    status: not-established
+    scope: Reviewed windows chart package 9MW2BVRCG0B2 and publisher GoPro, Inc.; no current executable leaf subject, issuer,
+      serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:30:45Z'
+  textnow:
+    status: signer-observed
+    reviewed_utc: '2026-12-28T16:30:45Z'
+    signers:
+    - name: TextNow Inc.
+      source: https://softwaretested.com/file-library/file/textnow.exe-textnow-inc./
+      source_party: third-party
+      scope: Historical TextNow.exe Store package version 2.0.51.0 lists this digital signer; current leaf issuer, serial, expiry, and fingerprint were not sampled.
+  paint-s:
+    status: not-established
+    scope: Reviewed macos chart package 736473980 and publisher TryBest Studio; no current executable leaf subject, issuer,
+      serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:33:47Z'
+  commander-one:
+    status: not-established
+    scope: Reviewed macos chart package 1035236694 and publisher Electronic Team, Inc.; no current executable leaf subject,
+      issuer, serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:33:47Z'
+  autohotkey-v2-store-edition:
+    status: not-established
+    scope: Reviewed windows chart package 9PLQFDG8HH9D and publisher Descolada; no current executable leaf subject, issuer,
+      serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:34:36Z'
+  djay-pro:
+    status: not-established
+    scope: Reviewed windows chart package 9P9RB7ZF49XK and publisher Algoriddim GmbH; no current executable leaf subject, issuer,
+      serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:34:36Z'
+  gnome-extensions:
+    status: not-established
+    scope: Reviewed linux chart package org.gnome.Extensions and publisher The GNOME Project; no current executable leaf subject,
+      issuer, serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:34:36Z'
+  xtreme-download-manager:
+    status: not-established
+    scope: Reviewed windows chart package 9N5JJZW4QZBR and publisher Subhra Das Gupta / Team XDM; no current executable leaf
+      subject, issuer, serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:37:57Z'
+  microsoft-wireless-display-adapter:
+    status: not-established
+    scope: Reviewed windows chart package 9WZDNCRFJBB1 and publisher Microsoft Corporation; no current executable leaf subject,
+      issuer, serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:37:57Z'
+  snipaste:
+    status: not-established
+    scope: Reviewed windows chart package 9P1WXPKB68KX and publisher Le Liu; no current executable leaf subject, issuer, serial,
+      or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:37:57Z'
+  lanscan:
+    status: not-established
+    scope: Reviewed macos chart package 472226235 and publisher iwaxx Sarl; no current executable leaf subject, issuer, serial,
+      or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:39:11Z'
+  linkedin:
+    status: not-established
+    scope: Reviewed windows chart package 9WZDNCRFJ4Q7 and publisher LinkedIn Corporation; no current executable leaf subject,
+      issuer, serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:39:11Z'
+  photoscape-x:
+    status: not-established
+    scope: Reviewed macos chart package 929507092 and publisher Mooii Tech; no current executable leaf subject, issuer, serial,
+      or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:39:35Z'
+  silicio:
+    status: not-established
+    scope: Reviewed macos chart package 933627574 and publisher Jan Bolz; no current executable leaf subject, issuer, serial,
+      or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:40:59Z'
+  railway:
+    status: not-established
+    scope: Reviewed linux chart package de.schmidhuberj.DieBahn and publisher Julian Schmidhuber / Schmiddi on Mobile; no current
+      executable leaf subject, issuer, serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:41:45Z'
+  polaris-office:
+    status: not-established
+    scope: Reviewed macos chart package 1098211970 and publisher Polaris Office Corp.; no current executable leaf subject, issuer,
+      serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:42:08Z'
+  makemkv:
+    status: not-established
+    scope: Reviewed linux chart package com.makemkv.MakeMKV and publisher GuinpinSoft inc; no current executable leaf subject,
+      issuer, serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:46:37Z'
+  twofa-guard:
+    status: not-established
+    scope: Reviewed windows chart package 9P6HR4GSZJRM and publisher Timo Kössler; no current executable leaf subject, issuer,
+      serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
+    reviewed_utc: '2026-12-28T16:46:37Z'

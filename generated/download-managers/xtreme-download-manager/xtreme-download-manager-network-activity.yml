@@ -1,0 +1,24 @@
+title: Xtreme Download Manager (XDM) Process Network Activity
+id: 6a097314-22eb-57ef-bf87-64d4fa76368c
+description: Finds network connections by Windows processes associated with Xtreme
+  Download Manager (XDM); review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://processchecker.com/file/xdm-app.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \xdm-app.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\56617subhra74\.XtremeDownloadManager\-XDM_[^\\]*__k8tk4t3m207x0\\XDM\.Wpf\.UI\\xdm\-app\.exe$
+  condition: selection_name and selection_path

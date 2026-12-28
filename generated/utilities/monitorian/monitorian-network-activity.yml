@@ -1,0 +1,25 @@
+title: Monitorian Process Network Activity
+id: f03fd55c-71fb-5aff-8d72-f93b4de499da
+description: Finds network connections by Windows processes associated with Monitorian;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://displaycatalog.mp.microsoft.com/v7.0/products/9NW33J738BL0?market=US&languages=en-US
+- https://github.com/emoacht/Monitorian
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Monitorian.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\10186emoacht\.Monitorian_[^\\]*__0q7myvhtpbc7w
+  condition: selection_name and selection_path

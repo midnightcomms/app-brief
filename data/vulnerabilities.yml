@@ -29375,8 +29375,8 @@ products:
       scope_note: The reviewed NVD application family identifies Dropbox; unrelated plugins, extensions, and sibling products
         are excluded.
     cves: []
-    checked_utc: '2026-12-25T16:29:28Z'
-    window_start_utc: '2026-06-25'
+    checked_utc: '2026-12-28T16:38:36Z'
+    window_start_utc: '2026-06-28'
   google-drive-desktop:
     cpe:
       status: matched

@@ -5,11 +5,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import yaml
-
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from research_queue import queue  # noqa: E402
-from chart_brief_identity import LINKS as IDENTITY_LINKS  # noqa: E402
 from ranked_catalog import category_slug, load, path_for, research_links  # noqa: E402
 from chart_groups import load_groups  # noqa: E402
 from chart_brief_identity import load_links as load_chart_identity_links  # noqa: E402
@@ -55,22 +52,31 @@ class ResearchQueueTest(unittest.TestCase):
                              for item in items))
 
     def test_identity_only_os_group_has_one_research_task(self):
-        # WPS's two reviewed Store identities need not both remain in the
-        # rolling top 1,000. Supply them as exact chart fixtures here.
-        links = [item for item in yaml.safe_load(IDENTITY_LINKS.read_text(
-            encoding="utf-8"))["links"] if item["brief_slug"] == "wps-office"]
-        self.assertEqual({item["source_type"] for item in links}, {"windows", "macos"})
-        records = []
-        for link in links:
-            kind = link["source_type"]
-            records.append({"source_type": kind,
-                            {"windows": "store_id", "macos": "app_store_id"}[kind]: link["source_id"],
-                            "name": "WPS Office", "publisher": "Kingsoft Office",
-                            "category": "Productivity",
-                            "supported_os": [{"windows": "Windows", "macos": "macOS"}[kind]],
-                            "store_url": link["identity_source"],
-                            "platform_evidence_url": link["identity_source"]})
-        with patch("research_queue.load", return_value=({}, records)):
+        # Exercise the grouping behavior independently of which rolling chart
+        # identities have since advanced to completed research.
+        records = [
+            {"source_type": "windows", "store_id": "9NSGM705MQWC",
+             "name": "WPS Office", "publisher": "Kingsoft Office",
+             "category": "Productivity", "supported_os": ["Windows"],
+             "store_url": "https://www.microsoft.com/en-us/p/wps-office-pdf-word-excel-ppt-viewer-editor-uwp/9nsgm705mqwc",
+             "platform_evidence_url": "https://www.microsoft.com/en-us/p/wps-office-pdf-word-excel-ppt-viewer-editor-uwp/9nsgm705mqwc"},
+            {"source_type": "macos", "app_store_id": "1468073139",
+             "name": "WPS Office", "publisher": "Kingsoft Office",
+             "category": "Productivity", "supported_os": ["macOS"],
+             "store_url": "https://apps.apple.com/us/app/wps-office-ai-doc-pdf-sheet/id1468073139",
+             "platform_evidence_url": "https://apps.apple.com/us/app/wps-office-ai-doc-pdf-sheet/id1468073139"},
+        ]
+        identity_links = {(kind, source_id): {"brief_slug": "wps-office"}
+                          for kind, source_id in (("windows", "9NSGM705MQWC"),
+                                                  ("macos", "1468073139"))}
+        brief = {"slug": "wps-office", "title": "WPS Office", "category": "productivity",
+                 "vendor": "Kingsoft Office", "supported_os": [{"name": "Windows"}, {"name": "macOS"}],
+                 "indicators": {"binaries": [], "paths": []}, "platform_indicators": {}}
+        with (patch("research_queue.load", return_value=({}, records)),
+              patch("research_queue.research_links", return_value={}),
+              patch("research_queue.load_groups", return_value=([], {})),
+              patch("research_queue.load_chart_identity_links", return_value=identity_links),
+              patch("research_queue.brief_index", return_value={"wps office": brief})):
             items = queue()
         self.assertEqual(len(items), 1)
         self.assertEqual(items[0]["group_slug"], "wps-office")

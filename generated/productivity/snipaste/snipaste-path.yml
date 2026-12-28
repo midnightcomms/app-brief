@@ -1,0 +1,24 @@
+title: Snipaste Application Path Presence
+id: f7e188f1-570d-5a0f-993d-28e418c780d1
+description: Finds Snipaste process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/Snipaste/feedback/issues/3451
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \snipaste.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\45479liulios\.17062D84F7C46_[^\\]*\\snipaste\.exe$
+    - ^C:\\Users\\[^\\]*\\AppData\\Local\\Packages\\45479liulios\.17062D84F7C46_p7pnf6hceqser\\LocalState\\
+  condition: selection_name and selection_path

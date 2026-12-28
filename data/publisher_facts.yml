@@ -3000,14 +3000,6 @@ BeXCool:
   fact_scope: organization
   entity: BeXCool
   scope: studio country; founding year not established
-FirstOrder.AI:
-  year: null
-  country: China
-  source: https://authenticator.firstorder.ai/privacy-policy-authenticator
-  source_party: first-party
-  fact_scope: organization
-  entity: FirstOrder.AI
-  scope: privacy-policy named Shanghai FirstOrder Technology Co., Ltd.; current contracting entity to verify
 Faugus:
   year: null
   country: Not established
@@ -4693,3 +4685,281 @@ Rafał Mikrut:
   fact_scope: project
   entity: Rafał Mikrut; separate incorporated publisher or origin date not established
   reviewed_utc: '2026-12-28T14:02:43Z'
+Aleksey Hoffman:
+  year: null
+  country: Not established
+  source: https://github.com/aleksey-hoffman/sigma-file-manager
+  source_party: first-party
+  fact_scope: project
+  entity: Sigma File Manager project maintained by Aleksey Hoffman; separate incorporated publisher and start year not established
+  reviewed_utc: '2026-12-28T16:13:13Z'
+Florian Heidenreich:
+  year: null
+  country: Germany
+  source: https://www.mp3tag.de/contact.html
+  source_party: first-party
+  fact_scope: project
+  entity: Mp3tag maintained by Florian Heidenreich; Dresden contact address, separate company founding year not established
+  reviewed_utc: '2026-12-28T16:17:41Z'
+Sharpened Productions, Inc.:
+  year: 2003
+  country: United States
+  source: https://sharpened.com/about
+  source_party: first-party
+  fact_scope: organization
+  entity: Sharpened Productions, Inc.; vendor states founded in 2003 and incorporated in 2007
+  reviewed_utc: '2026-12-28T16:17:41Z'
+ShareX Team:
+  year: null
+  country: Not established
+  source: https://getsharex.com/
+  source_party: first-party
+  fact_scope: project
+  entity: ShareX Team; legal entity, founding year, and origin country not established from reviewed sources
+  reviewed_utc: '2026-12-28T16:21:03Z'
+Turing Software LLC:
+  year: null
+  country: Not established
+  source: https://github.com/TuringSoftware/CrystalFetch
+  source_party: first-party
+  fact_scope: organization
+  entity: Turing Software LLC; legal entity, founding year, and origin country not established from reviewed sources
+  reviewed_utc: '2026-12-28T16:21:03Z'
+emoacht:
+  year: null
+  country: Not established
+  source: https://github.com/emoacht/Monitorian
+  source_party: first-party
+  fact_scope: organization
+  entity: emoacht; legal entity, founding year, and origin country not established from reviewed sources
+  reviewed_utc: '2026-12-28T16:21:03Z'
+The Debian Project:
+  year: null
+  country: Not established
+  source: https://wiki.debian.org/InstallingDebianOn/Microsoft/Windows/SubsystemForLinux
+  source_party: first-party
+  fact_scope: project
+  entity: The Debian Project; legal entity, founding year, and origin country not established from reviewed sources
+  reviewed_utc: '2026-12-28T16:22:47Z'
+Business Follows Srl:
+  year: null
+  country: Italy
+  source: https://filezillapro.com/resellers-terms-and-conditions/
+  source_party: first-party
+  fact_scope: organization
+  entity: Business Follows Srl; FileZilla Pro legal seller with Rome address, incorporation year not established
+  reviewed_utc: '2026-12-28T16:28:00Z'
+Rocky Sand Studio Ltd.:
+  year: null
+  country: Not established
+  source: https://rockysandstudio.com/mkplayer/
+  source_party: first-party
+  fact_scope: organization
+  entity: Rocky Sand Studio Ltd.; legal entity, founding year, and origin country not established from reviewed sources
+  reviewed_utc: '2026-12-28T16:22:47Z'
+fre:ac project:
+  year: null
+  country: Not established
+  source: https://www.freac.org/
+  source_party: first-party
+  fact_scope: project
+  entity: fre:ac project; legal entity, founding year, and origin country not established from reviewed sources
+  reviewed_utc: '2026-12-28T16:22:47Z'
+reMarkable AS:
+  year: 2016
+  country: Norway
+  source: https://virksomhet.brreg.no/en/oppslag/enheter/917352836
+  source_party: third-party
+  fact_scope: organization
+  entity: reMarkable AS; Norwegian company registration, distinct from the project origin in 2013
+  reviewed_utc: '2026-12-28T16:22:47Z'
+ELTIMA LLC:
+  year: null
+  country: Not established
+  source: https://mac.eltima.com/mediaplayer.html
+  source_party: first-party
+  fact_scope: organization
+  entity: ELTIMA LLC; legal entity, founding year, and origin country not established from reviewed sources
+  reviewed_utc: '2026-12-28T16:25:47Z'
+Keeper Security, Inc.:
+  year: 2011
+  country: United States
+  source: https://www.keepersecurity.com/blog/2026/11/19/what-is-keeper-security/
+  source_party: first-party
+  fact_scope: organization
+  country_source: https://www.keepersecurity.com/company/about/
+  country_source_party: first-party
+  entity: Keeper Security, Inc.; founding year and Chicago headquarters are organization facts
+  reviewed_utc: '2026-12-28T16:25:47Z'
+Dwarves Foundation Company Limited:
+  year: 2015
+  country: Vietnam
+  source: https://dwarves.foundation/about/
+  source_party: first-party
+  fact_scope: organization
+  entity: Dwarves Foundation brand and listed Mac App Store seller; legal incorporation date not separately sampled
+  reviewed_utc: '2026-12-28T16:25:47Z'
+Konrad Kolakowski:
+  year: null
+  country: Not established
+  source: https://github.com/vashpan/xcode-dev-cleaner
+  source_party: first-party
+  fact_scope: project
+  entity: DevCleaner for Xcode project by Konrad Kolakowski; incorporated publisher and project start year not established
+  reviewed_utc: '2026-12-28T16:29:54Z'
+ImageTasks Inc:
+  year: null
+  country: Not established
+  source: https://www.imagetasks.com/pixea/
+  source_party: first-party
+  fact_scope: organization
+  entity: ImageTasks Inc; legal entity, founding year, and origin country not established from reviewed sources
+  reviewed_utc: '2026-12-28T16:29:54Z'
+Drawboard Pty Ltd:
+  year: 2012
+  country: Australia
+  source: https://download.microsoft.com/documents/australia/protege/files/Business-Profiles/Drawboard_Business_Profile.pdf
+  source_party: third-party
+  fact_scope: organization
+  country_source: https://www.drawboard.com/company
+  country_source_party: first-party
+  entity: Drawboard Pty Ltd; incorporated mid-2012 in Australia, following activity since 2011
+  reviewed_utc: '2026-12-28T16:29:54Z'
+GoPro, Inc.:
+  year: 2002
+  country: United States
+  source: https://en.wikipedia.org/wiki/GoPro
+  source_party: third-party
+  fact_scope: organization
+  entity: GoPro, Inc.; company origin, not GoPro Player release date
+  reviewed_utc: '2026-12-28T16:30:45Z'
+TextNow Inc.:
+  year: 2009
+  country: Canada
+  source: https://static.textnow.com/press/TextNow_Culture_Manual.pdf
+  source_party: first-party
+  fact_scope: organization
+  country_source: https://www.newswire.ca/news-releases/textnow-surpasses-1-billion-in-revenue-without-outside-investment-827523563.html
+  country_source_party: third-party
+  entity: TextNow Inc.; founded in Waterloo, Ontario in 2009 according to company-supplied material
+  reviewed_utc: '2026-12-28T16:30:45Z'
+TryBest Studio:
+  year: null
+  country: Not established
+  source: https://static.trybestapps.com/paint/
+  source_party: first-party
+  fact_scope: organization
+  entity: TryBest Studio; legal entity, founding year, and origin country not established from reviewed sources
+  reviewed_utc: '2026-12-28T16:33:47Z'
+Descolada:
+  year: null
+  country: Not established
+  source: https://github.com/Descolada/AutoHotkey-v2-Store-Edition
+  source_party: first-party
+  fact_scope: project
+  entity: AutoHotkey v2 Store Edition maintainer Descolada; separate incorporated publisher and origin not established
+  reviewed_utc: '2026-12-28T16:34:36Z'
+Algoriddim GmbH:
+  year: 2006
+  country: Germany
+  source: https://www.algoriddim.com/company/
+  source_party: first-party
+  country_source: https://www.algoriddim.com/jobs
+  country_source_party: first-party
+  fact_scope: organization
+  entity: Algoriddim GmbH; company founding and Munich headquarters, distinct from djay Pro Store edition launch
+  reviewed_utc: '2026-12-28T16:34:36Z'
+Subhra Das Gupta / Team XDM:
+  year: 2013
+  country: India
+  source: https://github.com/subhra74/xdm
+  source_party: first-party
+  country_source: https://sourceforge.net/u/subhra74/profile/
+  country_source_party: first-party
+  fact_scope: project
+  entity: XDM project since 2013; developer profile lists India, not a verified corporate domicile
+  reviewed_utc: '2026-12-28T16:37:57Z'
+Le Liu:
+  year: null
+  country: Not established
+  source: https://github.com/liulex
+  source_party: first-party
+  fact_scope: project
+  entity: Snipaste creator Le Liu lists Guangzhou, China as personal location; legal publisher entity and incorporation not
+    established
+  reviewed_utc: '2026-12-28T16:37:57Z'
+Dropbox, Inc.:
+  year: 2007
+  country: United States
+  source: https://investors.dropbox.com/static-files/462f7882-0442-481c-ae36-69f7f4bad396
+  source_party: first-party
+  fact_scope: organization
+  entity: Dropbox, Inc.; incorporated in Delaware in 2007 as Evenflow, Inc.
+  reviewed_utc: '2026-12-28T16:38:36Z'
+iwaxx Sarl:
+  year: 2013
+  country: Switzerland
+  source: https://ranq.ch/fr/entreprises/iwaxx-sarl
+  source_party: third-party
+  fact_scope: organization
+  entity: iwaxx Sàrl Swiss legal entity, distinct from the older LanScan product launch
+  reviewed_utc: '2026-12-28T16:39:11Z'
+LinkedIn Corporation:
+  year: 2002
+  country: United States
+  source: https://careers.linkedin.com/WhyLinkedIn
+  source_party: first-party
+  country_source: https://legal.linkedin.com/documents/2023-LinkedIn-Corporation-Data-Sheet-Master-Copy.pdf
+  country_source_party: first-party
+  fact_scope: organization
+  entity: LinkedIn began in 2002; Delaware incorporation in 2003; now a Microsoft subsidiary
+  reviewed_utc: '2026-12-28T16:39:11Z'
+Mooii Tech:
+  year: null
+  country: South Korea
+  source: https://uspto.report/TM/85250763
+  source_party: third-party
+  fact_scope: organization
+  entity: Mooii Tech Co., Ltd. South Korean trademark registrant; 2007 first use is not a verified incorporation date
+  reviewed_utc: '2026-12-28T16:39:35Z'
+Jan Bolz:
+  year: null
+  country: Not established
+  source: https://apps.apple.com/us/app/silicio-widgets-mini-player/id933627574
+  source_party: third-party
+  fact_scope: project
+  entity: Silicio individual Mac App Store seller; incorporated publisher and origin country not established
+  reviewed_utc: '2026-12-28T16:40:59Z'
+Julian Schmidhuber / Schmiddi on Mobile:
+  year: 2022
+  country: Not established
+  source: https://gitlab.com/schmiddi-on-mobile/railway
+  source_party: first-party
+  fact_scope: project
+  entity: Railway project created in March 2022; individual author, with no verified corporate domicile
+  reviewed_utc: '2026-12-28T16:41:45Z'
+Polaris Office Corp.:
+  year: 1997
+  country: South Korea
+  source: https://stockanalysis.com/quote/kosdaq/041020/company/
+  source_party: third-party
+  fact_scope: organization
+  entity: Polaris Office Corp., formerly Infraware; company founded in 1997 and based in Seoul
+  reviewed_utc: '2026-12-28T16:42:08Z'
+GuinpinSoft inc:
+  year: null
+  country: Not established
+  source: https://www.makemkv.com/
+  source_party: first-party
+  fact_scope: organization
+  entity: MakeMKV upstream publisher; legal founding date and origin country not established, Flathub package is community
+    maintained
+  reviewed_utc: '2026-12-28T16:46:37Z'
+Timo Kössler:
+  year: null
+  country: Not established
+  source: https://github.com/timokoessler/2FAGuard
+  source_party: first-party
+  fact_scope: project
+  entity: Individual 2FAGuard developer; corporate founding and legal origin not established
+  reviewed_utc: '2026-12-28T16:46:37Z'

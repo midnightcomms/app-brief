@@ -1,0 +1,10 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Polaris+Office
+  scope_note: NVD returned legacy Polaris Office 2017, Polaris ML Report, and versions 9.102.66/9.103.83.44230; none is established
+    as the sampled Mac App Store bundle com.infraware.polarisofficeService version 9.0.86. Android-only CVE-2026-109106 is
+    excluded.
+cves: []
+checked_utc: '2026-12-28T16:41:57Z'
+window_start_utc: '2026-06-28'

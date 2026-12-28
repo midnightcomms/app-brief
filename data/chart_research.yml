@@ -2770,3 +2770,368 @@ links:
   reviewed_utc: '2026-12-28T14:02:43Z'
   scope_note: Exact Flathub com.github.qarmin.czkawka Linux desktop package; no other distribution is implied by these endpoint
     selectors.
+- source_type: windows
+  source_id: 9P9MRBXJJG0M
+  brief_slug: collabora-office-desktop
+  identity_source: https://www.microsoft.com/fi-fi/p/collabora-office-desktop/9p9mrbxjjg0m
+  reviewed_utc: '2026-12-28T16:10:20Z'
+  scope_note: Exact Microsoft Store package family CollaboraProductivityLtd.CollaboraOfficeDesktop; process and root path are derived from the first-party Appx packaging script and exact Store catalog identity, pending installed-image confirmation.
+- source_type: windows
+  source_id: 9N7W62ND0NF9
+  brief_slug: sigma-file-manager
+  identity_source: https://www.microsoft.com/hu-hu/p/sigma-file-manager/9n7w62nd0nf9
+  reviewed_utc: '2026-12-28T16:13:23Z'
+  scope_note: Exact Microsoft Store MSIX 9N7W62ND0NF9; pair sigma-file-manager.exe with the observed 6609AlekseyHoffman.SigmaFileManager_
+    package prefix. Other distribution channels need separate review.
+- source_type: windows
+  source_id: 9PNKDR50694P
+  brief_slug: dbeaver-community
+  identity_source: https://www.microsoft.com/en-us/p/dbeaver-ce/9pnkdr50694p
+  reviewed_utc: '2026-12-28T16:21:03Z'
+  scope_note: Exact Windows Store DBeaver CE desktop package, family DBeaverCorp.DBeaverCE_1b7tdvn0p0f9y; the existing direct
+    installer and ranked Linux Flatpak use other image paths.
+- source_type: macos
+  source_id: '1446785996'
+  brief_slug: scratch
+  identity_source: https://apps.apple.com/hr/app/scratch/id1446785996
+  reviewed_utc: '2026-12-28T16:21:03Z'
+  scope_note: Apple lookup for item 1446785996 reports bundle ID edu.mit.scratch.scratch-desktop, matching the official Mac
+    App Store build config. A third-party bundle inventory names Scratch 3 as CFBundleExecutable; verify current installed
+    image and signer.
+- source_type: linux
+  source_id: org.azahar_emu.Azahar
+  brief_slug: azahar
+  identity_source: https://flathub.org/apps/org.azahar_emu.Azahar
+  reviewed_utc: '2026-12-28T16:21:03Z'
+  scope_note: Exact Flathub package builds the upstream CMake target named azahar and launches it through azahar-launcher;
+    /app/bin/azahar is derived from the Flatpak install prefix, not an observed installed-file scan.
+- source_type: windows
+  source_id: 9NN77TCQ1NC8
+  brief_slug: mp3tag
+  identity_source: https://www.microsoft.com/en-us/p/mp3tag/9nn77tcq1nc8
+  reviewed_utc: '2026-12-28T16:21:03Z'
+  scope_note: The developer documentation links the exact Microsoft Store ID and names its package-family configuration directory.
+    The executable name is common to Store and standalone editions; confirm package identity on the endpoint.
+- source_type: windows
+  source_id: 9NBLGGH4Z1SP
+  brief_slug: sharex
+  identity_source: https://www.microsoft.com/en-us/p/sharex/9nblggh4z1sp
+  reviewed_utc: '2026-12-28T16:21:03Z'
+  scope_note: First-party project links the exact Store item; Microsoft catalog and independent Store user-data observation
+    agree on package family 19568ShareX.ShareX_egrzcvs15399j. ShareX.exe is shared by other channels, so require package context.
+- source_type: macos
+  source_id: '1468073139'
+  brief_slug: wps-office
+  identity_source: https://apps.apple.com/us/app/wps-office-ai-doc-pdf-sheet/id1468073139
+  reviewed_utc: '2026-12-28T16:21:03Z'
+  scope_note: Third-party installed Mac App Store build records bundle identifier com.kingsoft.wpsoffice.mac.global and /Applications/wpsoffice.app/Contents/MacOS/wpsoffice;
+    Mac App Store ID 1468073139 is distinct from the iOS app ID and from the Linux Flatpak.
+- source_type: windows
+  source_id: 9N0W1B2BXGNZ
+  brief_slug: windows-performance-analyzer
+  identity_source: https://www.microsoft.com/en-us/p/windows-performance-analyzer/9n0w1b2bxgnz
+  reviewed_utc: '2026-12-28T16:21:03Z'
+  scope_note: Exact Microsoft Store Windows Performance Analyzer package; ADK-installed Windows Performance Toolkit and portable
+    builds have distinct install roots.
+- source_type: macos
+  source_id: '6454431289'
+  brief_slug: crystalfetch
+  identity_source: https://apps.apple.com/bg/app/crystalfetch-iso-downloader/id6454431289
+  reviewed_utc: '2026-12-28T16:21:03Z'
+  scope_note: Apple lookup reports llc.turing.CrystalFetch, matching the first-party Xcode target. The main image path is
+    derived from the target/product name and standard macOS bundle layout; confirm on an installed App Store copy.
+- source_type: windows
+  source_id: 9NBLGGH4R32N
+  brief_slug: feedback-hub
+  identity_source: https://www.microsoft.com/en-us/p/feedback-hub/9nblggh4r32n
+  reviewed_utc: '2026-12-28T16:21:03Z'
+  scope_note: Exact Windows Feedback Hub Store package family Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe; default inbox installation
+    and Store acquisition share this family, so image telemetry does not prove user-initiated Store installation.
+- source_type: windows
+  source_id: 9NWBJWC6ZBV3
+  brief_slug: file-viewer-plus
+  identity_source: https://www.microsoft.com/en-us/p/file-viewer-plus/9nwbjwc6zbv3
+  reviewed_utc: '2026-12-28T16:21:03Z'
+  scope_note: The vendor identifies this exact Store product as distinct from its direct-download installer. The observed
+    Store image path is historical; verify the installed package family and version before using it for a current-build assertion.
+- source_type: windows
+  source_id: 9NW33J738BL0
+  brief_slug: monitorian
+  identity_source: https://www.microsoft.com/en-us/p/monitorian/9nw33j738bl0
+  reviewed_utc: '2026-12-28T16:21:03Z'
+  scope_note: Exact Windows Microsoft Store Monitorian package, family 10186emoacht.Monitorian_0q7myvhtpbc7w; independently
+    distributed MSI and unpackaged copies are separate channels.
+- source_type: windows
+  source_id: 9P7KNL5RWT25
+  brief_slug: sysinternals-suite
+  identity_source: https://www.microsoft.com/en-us/p/sysinternals-suite/9p7knl5rwt25
+  reviewed_utc: '2026-12-28T16:21:03Z'
+  scope_note: Exact Microsoft Store Sysinternals Suite MSIX package; standalone ZIP downloads, Sysinternals Live, and separately
+    installed tools use different locations.
+- source_type: windows
+  source_id: 9MSVKQC78PK6
+  brief_slug: debian-wsl
+  identity_source: https://www.microsoft.com/en-us/p/debian/9msvkqc78pk6
+  reviewed_utc: '2026-12-28T16:22:47Z'
+  scope_note: Exact legacy Microsoft Store Debian GNU/Linux WSL desktop package, family TheDebianProject.DebianGNULinux_76v4gfsz19hv4;
+    newer tar-based wsl --install distributions and native Debian machines have different footprints.
+- source_type: macos
+  source_id: '1298486723'
+  brief_slug: filezilla-pro
+  identity_source: https://apps.apple.com/ee/app/filezilla-pro-ftp-and-cloud/id1298486723
+  reviewed_utc: '2026-12-28T16:22:47Z'
+  scope_note: Apple lookup names Business Follows srl and bundle org.filezilla-project.filezilla.sandbox for the exact Mac
+    item. Vendor instructions name the Pro app image and bundle path; direct-download and Store packaging may differ, so confirm
+    installed bundle ID.
+- source_type: macos
+  source_id: '1335612105'
+  brief_slug: mkplayer
+  identity_source: https://apps.apple.com/us/app/mkplayer-mkv-media-player/id1335612105
+  reviewed_utc: '2026-12-28T16:22:47Z'
+  scope_note: The developer links this exact Mac App Store ID. The observed Applications bundle and independently analyzed
+    MKPlayer binary are Mac product evidence from older builds; verify current bundle identity, installation path, and version.
+- source_type: windows
+  source_id: 9P1XD8ZQJ7JD
+  brief_slug: freac
+  identity_source: https://www.microsoft.com/en-us/p/fre-ac-free-audio-converter/9p1xd8zqj7jd
+  reviewed_utc: '2026-12-28T16:22:47Z'
+  scope_note: First-party README links exact Store ID and names freac.exe; current Microsoft catalog supplies the Store package
+    family. The package-family data path is derived from Microsoft's Windows app-data convention, not an observed fre:ac file
+    sample.
+- source_type: macos
+  source_id: '1276493162'
+  brief_slug: remarkable-desktop
+  identity_source: https://apps.apple.com/be/app/remarkable-desktop/id1276493162
+  reviewed_utc: '2026-12-28T16:22:47Z'
+  scope_note: Apple lookup reports bundle ID com.remarkable.desktop and seller reMarkable AS. An inspected older bundle with
+    the same ID has CFBundleExecutable reMarkable; verify the current Mac App Store installation and signer.
+- source_type: macos
+  source_id: '1044549675'
+  brief_slug: elmedia-video-player
+  identity_source: https://apps.apple.com/be/app/elmedia-video-player/id1044549675
+  reviewed_utc: '2026-12-28T16:25:47Z'
+  scope_note: Apple lookup and inspected older app bundle share com.eltima.elmedia6.mas; that Store sandboxed ID differs from
+    the direct-download app. Executable name is inspected at older version and current Store image should be verified.
+- source_type: windows
+  source_id: 9WZDNCRFJ3P2
+  brief_slug: movies-and-tv
+  identity_source: https://www.microsoft.com/en-mt/p/movies-tv/9wzdncrfj3p2
+  reviewed_utc: '2026-12-28T16:25:47Z'
+  scope_note: The independent process inventory maps Video.UI.exe in package Microsoft.ZuneVideo to this exact Store ID; historical
+    versioned paths require current endpoint confirmation.
+- source_type: windows
+  source_id: 9N040SRQ0S8C
+  brief_slug: keeper-password-manager
+  identity_source: https://www.microsoft.com/en-us/p/keeper-password-manager/9n040srq0s8c
+  reviewed_utc: '2026-12-28T16:25:47Z'
+  scope_note: Exact Microsoft Store Keeper Password Manager desktop package, family KeeperSecurityInc.KeeperPasswordManager_kejf07qmg0jnm;
+    direct Electron installers, browser extensions and macOS/Linux clients use other paths.
+- source_type: windows
+  source_id: 9P00NQMGBKGP
+  brief_slug: snowhush
+  identity_source: https://www.microsoft.com/lt-lt/p/snowhush/9p00nqmgbkgp
+  reviewed_utc: '2026-12-28T16:25:47Z'
+  scope_note: Microsoft's live Store catalog maps exact product 9P00NQMGBKGP to MykhailoBezruchko.Snowhush_ks8epqzdw1a72,
+    matching the first-party MSIX manifest and root-level Snowhush.exe staging rule; the current installed versioned leaf
+    is not sampled.
+- source_type: macos
+  source_id: '1339170533'
+  brief_slug: cleanmymac
+  identity_source: https://apps.apple.com/us/app/cleanmymac-by-macpaw/id1339170533
+  reviewed_utc: '2026-12-28T16:25:47Z'
+  scope_note: Apple lookup names com.macpaw.CleanMyMac-mas and seller MacPaw Way Ltd, while the vendor distinguishes App Store
+    from direct-download and Setapp editions. Main image path is inferred from vendor process and bundle-name documentation;
+    verify current Store package locally.
+- source_type: macos
+  source_id: '1452453066'
+  brief_slug: hidden-bar
+  identity_source: https://apps.apple.com/ee/app/hidden-bar/id1452453066
+  reviewed_utc: '2026-12-28T16:25:47Z'
+  scope_note: Exact macOS App Store app com.dwarvesv.minimalbar and its App Store build target; direct builds and Hidden Bar
+    Revived fork have different release/signing identities.
+- source_type: macos
+  source_id: '1388020431'
+  brief_slug: devcleaner-for-xcode
+  identity_source: https://apps.apple.com/cy/app/devcleaner-for-xcode/id1388020431
+  reviewed_utc: '2026-12-28T16:29:54Z'
+  scope_note: Exact Mac App Store product 1388020431, bundle ID com.oneminutegames.XcodeCleaner and DevCleaner app target;
+    other cleanup tools and independently built copies are separate.
+- source_type: macos
+  source_id: '1507782672'
+  brief_slug: pixea
+  identity_source: https://apps.apple.com/cz/app/pixea/id1507782672
+  reviewed_utc: '2026-12-28T16:29:54Z'
+  scope_note: First-party privacy page links exact Mac App Store ID; Apple lookup and a third-party inspected bundle share
+    imagetasks.Pixea. The observed executable metadata is from older version 6.0; confirm current v8 image and signer.
+- source_type: windows
+  source_id: 9WZDNCRFHWQT
+  brief_slug: drawboard-pdf
+  identity_source: https://www.microsoft.com/en-us/p/drawboard-pdf-notes/9wzdncrfhwqt
+  reviewed_utc: '2026-12-28T16:29:54Z'
+  scope_note: Exact Windows Store Drawboard PDF family Drawboard.DrawboardPDF_gqbn7fs4pywxm; executable observation is historical
+    version 5.19 and requires current-device validation.
+- source_type: windows
+  source_id: 9P87FCQVTC59
+  brief_slug: hp-accessory-center
+  identity_source: https://www.microsoft.com/en-us/p/hp-accessory-center/9p87fcqvtc59
+  reviewed_utc: '2026-12-28T16:29:54Z'
+  scope_note: Exact HP Accessory Center Microsoft Store Windows package AD2F1837.HPAccessoryCenter_v10z8vjag6ke6; macOS App
+    Store client and device firmware are separate scope.
+- source_type: windows
+  source_id: 9NQDW009T0T5
+  brief_slug: omen-gaming-hub
+  identity_source: https://www.microsoft.com/en-us/p/omen-gaming-hub/9nqdw009t0t5
+  reviewed_utc: '2026-12-28T16:30:45Z'
+  scope_note: Exact Microsoft Store OMENCommandCenter Windows family AD2F1837.OMENCommandCenter_v10z8vjag6ke6; helper SDK,
+    drivers and hardware services are separate components.
+- source_type: windows
+  source_id: 9MW2BVRCG0B2
+  brief_slug: gopro-player
+  identity_source: https://www.microsoft.com/en-us/p/gopro-player/9mw2bvrcg0b2
+  reviewed_utc: '2026-12-28T16:30:45Z'
+  scope_note: A GoPro support-thread Windows AppModel event names GoPro Player.exe under GoPro.GoProPlayer_3.3.0.0_x64__1h9vz9xjm6b8c;
+    current Microsoft catalog maps exact Store ID to the same package family. The data path is package-derived, not an image
+    scan.
+- source_type: windows
+  source_id: 9N43SPJLCXCV
+  brief_slug: textnow
+  identity_source: https://www.microsoft.com/en-us/p/textnow-unlimited-texts-calls/9n43spjlcxcv
+  reviewed_utc: '2026-12-28T16:30:45Z'
+  scope_note: Microsoft's live Windows.Desktop catalog maps this Store ID to Enflick.TextNow-UnlimitedTextCalls_dkxvxr4vem6pc;
+    independent process inventories observe TextNow.exe beneath that package's app folder in historical versions.
+- source_type: macos
+  source_id: '736473980'
+  brief_slug: paint-s
+  identity_source: https://apps.apple.com/us/app/paint-s-smart-image-editor/id736473980
+  reviewed_utc: '2026-12-28T16:33:47Z'
+  scope_note: The publisher's product page links this exact Mac App Store ID. A third-party binary analysis identifies the
+    Paint S process, and an independent Mac diagnostic report observes the matching Applications bundle; the executable leaf
+    and current local install path require confirmation.
+- source_type: macos
+  source_id: '1035236694'
+  brief_slug: commander-one
+  identity_source: https://apps.apple.com/cz/app/commander-one-file-manager/id1035236694
+  reviewed_utc: '2026-12-28T16:33:47Z'
+  scope_note: Exact Mac App Store Commander One bundle com.eltima.cmd1.mas; vendor direct-download PRO edition has different
+    entitlements and must not inherit App Store feature claims.
+- source_type: windows
+  source_id: 9PLQFDG8HH9D
+  brief_slug: autohotkey-v2-store-edition
+  identity_source: https://www.microsoft.com/en-us/p/autohotkey-v2-store-edition/9plqfdg8hh9d
+  reviewed_utc: '2026-12-28T16:34:36Z'
+  scope_note: Microsoft catalog package identity matches the Descolada MSIX manifest and Windows.Desktop target. Executable
+    paths come from the repository manifest, whose checked-in version is older than the current catalog revision; verify installed
+    package files and signatures locally.
+- source_type: windows
+  source_id: 9P9RB7ZF49XK
+  brief_slug: djay-pro
+  identity_source: https://www.microsoft.com/en-us/p/djay-pro-dj-app-ai-mixer/9p9rb7zf49xk
+  reviewed_utc: '2026-12-28T16:34:36Z'
+  scope_note: Microsoft's live Windows.Desktop catalog maps this ID to 59BEBC1A.djay_e3tqh12mt5rj6. A product-specific October
+    2026 crash report names djayApp.exe and a module inside that package family; correlate the process with the package root
+    and verify its current image path.
+- source_type: linux
+  source_id: org.gnome.Extensions
+  brief_slug: gnome-extensions
+  identity_source: https://flathub.org/apps/org.gnome.Extensions
+  reviewed_utc: '2026-12-28T16:34:36Z'
+  scope_note: Exact stable Flathub org.gnome.Extensions Linux desktop Flatpak; distribution packages and GNOME Extensions
+    browser service are separate identities.
+- source_type: windows
+  source_id: 9N5JJZW4QZBR
+  brief_slug: xtreme-download-manager
+  identity_source: https://www.microsoft.com/en-us/p/xtreme-download-manager-xdm/9n5jjzw4qzbr
+  reviewed_utc: '2026-12-28T16:37:57Z'
+  scope_note: Exact XDM 8 Microsoft Store package 56617subhra74.XtremeDownloadManager-XDM_k8tk4t3m207x0; current XDM 9 direct
+    installers are distinct and must not satisfy this chart identity.
+- source_type: windows
+  source_id: 9WZDNCRFJBB1
+  brief_slug: microsoft-wireless-display-adapter
+  identity_source: https://www.microsoft.com/en-us/p/microsoft-wireless-display-adapter/9wzdncrfjbb1
+  reviewed_utc: '2026-12-28T16:37:57Z'
+  scope_note: Microsoft's live Windows.Desktop catalog maps the Store ID to Microsoft.SurfaceWirelessDisplayAdapter_8wekyb3d8bbwe;
+    a user-supplied Windows crash log shows WirelessDisplayAdapter.exe in this exact package family. Device firmware and Miracast
+    casting are separate identities.
+- source_type: windows
+  source_id: 9P1WXPKB68KX
+  brief_slug: snipaste
+  identity_source: https://www.microsoft.com/en-us/p/snipaste/9p1wxpkb68kx
+  reviewed_utc: '2026-12-28T16:37:57Z'
+  scope_note: Official download page links this exact Store item; Microsoft catalog family 45479liulios.17062D84F7C46_p7pnf6hceqser
+    matches a 2025 user's Store-process log showing snipaste.exe and the WindowsApps package path. The log is version-specific,
+    so verify current installed image and signer.
+- source_type: windows
+  source_id: 9NK4T08DHQ80
+  brief_slug: dropbox
+  identity_source: https://www.microsoft.com/de-at/p/dropbox/9nk4t08dhq80
+  reviewed_utc: '2026-12-28T16:38:36Z'
+  scope_note: Exact Windows Store family DropboxInc.Dropbox_xbfy0k16fey96 and Dropbox.exe observed in two product-specific crash traces; direct installer is separate.
+- source_type: macos
+  source_id: '472226235'
+  brief_slug: lanscan
+  identity_source: https://apps.apple.com/us/app/lanscan/id472226235
+  reviewed_utc: '2026-12-28T16:39:11Z'
+  scope_note: Apple lookup ties this exact Mac item to com.iwaxx.LanScan and iwaxx Sarl; independent inspected v6.5.8 Info.plist
+    has the same bundle ID, executable LanScan, and bundle name LanScan. Path is bundle-layout-derived from that historical
+    build; verify current v8 package locally.
+- source_type: windows
+  source_id: 9WZDNCRFJ4Q7
+  brief_slug: linkedin
+  identity_source: https://www.microsoft.com/en-us/p/linkedin/9wzdncrfj4q7
+  reviewed_utc: '2026-12-28T16:39:11Z'
+  scope_note: Microsoft's live Windows.Desktop catalog maps this Store ID to 7EE7776C.LinkedInforWindows_w1wdnht996qgy; a
+    user-supplied DCOM event shows LinkedIn.exe under that exact package family. A website visit or browser-installed shortcut
+    is a different scope.
+- source_type: macos
+  source_id: '929507092'
+  brief_slug: photoscape-x
+  identity_source: https://apps.apple.com/us/app/photoscape-x-photo-editor/id929507092
+  reviewed_utc: '2026-12-28T16:39:35Z'
+  scope_note: Apple lookup identifies exact Mac item 929507092 as org.photoscape.PhotoScapeX from Mooii Tech; inspected v4.1.1
+    Mac bundle reports that ID and CFBundleExecutable PhotoScapeX. Bundle image path is derived from historical metadata and
+    should be checked on current v4.3.1.
+- source_type: linux
+  source_id: page.tesk.Refine
+  brief_slug: refine-gnome
+  identity_source: https://flathub.org/apps/page.tesk.Refine
+  reviewed_utc: '2026-12-28T16:40:35Z'
+  scope_note: Exact GNOME Refine Flathub Flatpak. The launcher path is supported by the 0.9.0 upstream Meson install rule;
+    generic dconf or GNOME Settings activity is excluded.
+- source_type: macos
+  source_id: '933627574'
+  brief_slug: silicio
+  identity_source: https://apps.apple.com/us/app/silicio-widgets-mini-player/id933627574
+  reviewed_utc: '2026-12-28T16:40:59Z'
+  scope_note: Apple lookup names de.janbolz.silicio and Jan Bolz for this exact Mac item; inspected v3.3.1 bundle has the
+    same ID, executable Silicio, and bundle name Silicio. The image path is supported by historical bundle and Store receipt
+    observations; verify current v3.7.4 locally.
+- source_type: linux
+  source_id: de.schmidhuberj.DieBahn
+  brief_slug: railway
+  identity_source: https://flathub.org/apps/de.schmidhuberj.DieBahn
+  reviewed_utc: '2026-12-28T16:41:45Z'
+  scope_note: Exact Flathub desktop ref de.schmidhuberj.DieBahn; the diebahn executable and /app/bin image follow its manifest
+    and upstream 2.10.1 Meson install rule. Do not confuse it with a browser-based railway service.
+- source_type: macos
+  source_id: '1098211970'
+  brief_slug: polaris-office
+  identity_source: https://apps.apple.com/lv/app/polaris-office-docs-pdf/id1098211970
+  reviewed_utc: '2026-12-28T16:42:08Z'
+  scope_note: Apple's Mac-software catalog maps this exact ID to bundle com.infraware.polarisofficeService. An independent
+    app analysis identifies the Polaris Office binary and a separate Mac application inventory names the matching bundle path;
+    the precise Contents/MacOS leaf and current signer are unsampled.
+- source_type: linux
+  source_id: com.makemkv.MakeMKV
+  brief_slug: makemkv
+  identity_source: https://flathub.org/apps/com.makemkv.MakeMKV
+  reviewed_utc: '2026-12-28T16:46:37Z'
+  scope_note: Exact community-maintained Flathub desktop package; manifest launches makemkv and a 2026 exact-package report
+    observes /app/bin/makemkvcon. The package is not verified or supported by the upstream vendor; verify installed revision
+    and binary paths locally.
+- source_type: windows
+  source_id: 9P6HR4GSZJRM
+  brief_slug: twofa-guard
+  identity_source: https://www.microsoft.com/de-de/p/2faguard/9p6hr4gszjrm
+  reviewed_utc: '2026-12-28T16:46:37Z'
+  scope_note: Exact Windows Store package TimoKssler.2FAGuard_d615dpb13503t; source Package.appxmanifest matches catalog identity
+    and names 2FAGuard.exe. Direct installers and portable builds use different paths and signatures.

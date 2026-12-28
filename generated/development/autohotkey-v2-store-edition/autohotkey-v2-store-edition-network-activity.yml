@@ -1,0 +1,28 @@
+title: AutoHotkey v2 Store Edition Process Network Activity
+id: f2e30124-0621-5b8d-9ddc-3e1b790d7085
+description: Finds network connections by Windows processes associated with AutoHotkey
+  v2 Store Edition; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/Descolada/AutoHotkey-v2-Store-Edition/blob/main/AutoHotkey-MSIX-base/AppxManifest.xml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \AutoHotkey.exe
+    - \AutoHotkeyV2.exe
+    - \AutoHotkeyV1.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\53721Descolada\.AutoHotkeyv2StoreEdition_[^\\]*\\VFS\\ProgramFilesX64\\AutoHotkey\\v2\\AutoHotkey\.exe$
+    - ^C:\\Program\ Files\\WindowsApps\\53721Descolada\.AutoHotkeyv2StoreEdition_[^\\]*\\VFS\\ProgramFilesX64\\AutoHotkey\\v2\\AutoHotkeyV2\.exe$
+    - ^C:\\Program\ Files\\WindowsApps\\53721Descolada\.AutoHotkeyv2StoreEdition_[^\\]*\\VFS\\ProgramFilesX64\\AutoHotkey\\AutoHotkeyV1\.exe$
+  condition: selection_name and selection_path

@@ -1,0 +1,24 @@
+title: File Viewer Plus Application Process Presence
+id: 702a9373-9518-56d5-ae48-e931bc520043
+description: Finds Windows processes associated with File Viewer Plus for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://www.processchecker.com/file/fvp.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \fvp.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\SharpenedProductions.FileViewerPlus_
+  condition: selection_name and selection_path

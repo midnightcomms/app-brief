@@ -5,8 +5,15 @@ category: personalization
 summary: Linux GNOME settings editor for advanced and experimental desktop options.
 vendor: Hari Rana
 website: https://tesk.page/refine
-updated: '2026-12-10'
-updated_utc: '2026-12-10T14:00:50Z'
+chart_aliases:
+- source_type: linux
+  source_id: page.tesk.Refine
+  name: Refine
+  identity_source: https://flathub.org/apps/page.tesk.Refine
+  corroboration_source: https://github.com/flathub/page.tesk.Refine/blob/master/page.tesk.Refine.json
+  scope_note: Exact GNOME Refine Flathub Flatpak. The launcher path is supported by the 0.9.0 upstream Meson install rule; generic dconf or GNOME Settings activity is excluded.
+updated: '2026-12-28'
+updated_utc: '2026-12-28T16:39:38Z'
 supported_os:
 - name: Linux
   scope: Exact Flathub page.tesk.Refine desktop Flatpak for GNOME; functionality on other desktop environments is not established.
@@ -26,10 +33,9 @@ platform_indicators:
       source_party: third-party
     paths:
     - value: /app/bin/refine
-      role: Expected Flatpak application-bin path for manifest command; not explicitly verified in build output
-      source: https://github.com/flathub/page.tesk.Refine/blob/master/page.tesk.Refine.json
-      source_party: third-party
-      detect: false
+      role: Exact Flatpak application-bin launcher from the upstream 0.9.0 Meson bindir install rule; require the page.tesk.Refine installed ref
+      source: https://gitlab.gnome.org/TheEvilSkeleton/Refine/-/raw/0.9.0/refine/meson.build
+      source_party: first-party
     - value: ~/.var/app/page.tesk.Refine/
       role: Flatpak per-user data root; context only
       source: https://docs.flatpak.org/en/latest/conventions.html
@@ -54,7 +60,7 @@ The reviewed application is a Linux GNOME desktop Flatpak. Flathub lists x86-64 
 
 ## Endpoint footprint
 
-The [Flathub manifest](https://github.com/flathub/page.tesk.Refine/blob/master/page.tesk.Refine.json) declares ID `page.tesk.Refine` and command `refine`. Detect the process name together with the installed Flatpak ref; `refine` alone is a common word and can collide. `/app/bin/refine` is a likely Flatpak executable path, but the manifest does not explicitly list the installed output file, so the path is context only. A standard per-user Flatpak data root is `~/.var/app/page.tesk.Refine/`.
+The [Flathub manifest](https://github.com/flathub/page.tesk.Refine/blob/master/page.tesk.Refine.json) declares ID `page.tesk.Refine`, command `refine`, and upstream release 0.9.0. The [0.9.0 upstream Meson build rule](https://gitlab.gnome.org/TheEvilSkeleton/Refine/-/raw/0.9.0/refine/meson.build) installs the executable launcher named `refine` into Meson's `bindir`; the Flatpak prefix resolves this to `/app/bin/refine`. Detect that executable together with the installed `page.tesk.Refine` ref; `refine` alone is a common word and can collide. A standard per-user Flatpak data root is `~/.var/app/page.tesk.Refine/`.
 
 ## Network telemetry
 
@@ -90,6 +96,7 @@ No six-month security or malware research was verified as specifically assessing
 
 - [Exact Refine Flathub app and developer](https://flathub.org/apps/page.tesk.Refine) (Third party)
 - [Exact Flatpak manifest, command, and permissions](https://github.com/flathub/page.tesk.Refine/blob/master/page.tesk.Refine.json) (Third party)
+- [Refine 0.9.0 Meson executable install rule](https://gitlab.gnome.org/TheEvilSkeleton/Refine/-/raw/0.9.0/refine/meson.build) (First party; `refine` installed into `bindir`; reviewed 2026-12-28T16:39:38Z)
 - [Upstream Refine source](https://gitlab.gnome.org/TheEvilSkeleton/Refine) (First party)
 - [Author profile](https://gitlab.com/TheEvilSkeleton) (First party)
 - [NVD exact GNOME Refine CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Refine+GNOME) (Third party)

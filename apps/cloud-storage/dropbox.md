@@ -3,35 +3,55 @@ title: Dropbox
 slug: dropbox
 category: cloud-storage
 summary: File sync and sharing platform with desktop integration and mobile access.
-vendor: Dropbox
+vendor: Dropbox, Inc.
 website: https://www.dropbox.com/
-updated: '2026-12-25'
-updated_utc: '2026-12-25T16:40:36Z'
+chart_aliases:
+- source_type: windows
+  source_id: 9NK4T08DHQ80
+  name: Dropbox
+  identity_source: https://www.microsoft.com/de-at/p/dropbox/9nk4t08dhq80
+  corroboration_source: https://community.dropbox.com/en/discussion/861748/dropbox-desktop-client-failing-with-permissionerror-winerror-2147024891-access-is-denied
+  scope_note: Microsoft's live Windows.Desktop catalog maps this Store ID to DropboxInc.Dropbox_xbfy0k16fey96; user-supplied Store-client crash traces observe Dropbox.exe inside that exact package family. The direct Windows installer has a different path.
+updated: '2026-12-28'
+updated_utc: '2026-12-28T16:47:27Z'
+windows_process_path_guard: true
 supported_os:
 - name: Windows
   scope: Desktop sync client; feature and version support follow the linked vendor requirements.
   source: https://help.dropbox.com/installs/system-requirements
+  source_party: first-party
 - name: macOS
   scope: Desktop sync client; feature and version support follow the linked vendor requirements.
   source: https://help.dropbox.com/installs/system-requirements
+  source_party: first-party
 - name: Linux
   scope: Desktop sync client; feature and version support follow the linked vendor requirements.
   source: https://help.dropbox.com/installs/system-requirements
+  source_party: first-party
 - name: Android
   scope: Mobile app; feature and version support follow the linked vendor requirements.
   source: https://help.dropbox.com/installs/system-requirements
+  source_party: first-party
 - name: iOS
   scope: Mobile app; feature and version support follow the linked vendor requirements.
   source: https://help.dropbox.com/installs/system-requirements
+  source_party: first-party
 indicators:
   binaries:
   - value: Dropbox.exe
-    role: Windows application process
-    source: https://help.dropbox.com/installs/configuring-firewall
+    role: Windows Store client process observed in the exact DropboxInc.Dropbox package family; pair with package path.
+    source: https://community.dropbox.com/en/discussion/861748/dropbox-desktop-client-failing-with-permissionerror-winerror-2147024891-access-is-denied
+    source_party: third-party
   - value: DropboxUpdate.exe
-    role: Windows application process
+    role: Windows updater named in general vendor guidance; presence in the reviewed Store package was not established.
+    detect: false
     source: https://help.dropbox.com/installs/configuring-firewall
-  paths: []
+    source_party: first-party
+  paths:
+  - value: C:\Program Files\WindowsApps\DropboxInc.Dropbox_
+    role: Version-independent Store package prefix for independently observed Dropbox.exe images.
+    source: https://community.dropbox.com/en/discussion/861748/dropbox-desktop-client-failing-with-permissionerror-winerror-2147024891-access-is-denied
+    source_party: third-party
   domains: []
   certificates: []
 platform_indicators:
@@ -59,9 +79,15 @@ NVD CPE family: `cpe:2.3:a:dropbox:dropbox_desktop:*:*:*:*:*:*:*:*`. [NVD CPE se
 
 [Dropbox](https://www.dropbox.com/) is file sync and sharing platform with desktop integration and mobile access. The desktop client synchronizes selected folders and can expose online-only files through the file manager. Features and OS support can vary by package and plan; see the support table below.
 
+The reviewed Windows chart identity is [Microsoft Store product `9NK4T08DHQ80`](https://apps.microsoft.com/detail/9nk4t08dhq80). Microsoft's live [Windows.Desktop catalog](https://storeedgefd.dsx.mp.microsoft.com/v9.0/products/9NK4T08DHQ80?market=US&locale=en-US&deviceFamily=Windows.Desktop) maps it to `DropboxInc.Dropbox_xbfy0k16fey96`. This distinguishes the Store package from the separate direct Windows installer and from browser-only Dropbox use.
+
+## Operating system support
+
+The vendor [lists](https://help.dropbox.com/installs/system-requirements) native desktop sync clients for **Windows, macOS, and Linux**, plus Android and iOS mobile apps. The detection evidence in this card covers the exact Windows Store package and a separately observed macOS desktop executable. Linux and mobile installation footprints were not reviewed for this chart item. Platform support does not mean every Dropbox edition uses the same package, process, or folder.
+
 ## Endpoint footprint
 
-The linked technical source identifies `Dropbox.exe`, `DropboxUpdate.exe` on Windows. [Review the source](https://help.dropbox.com/installs/configuring-firewall) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
+Two [user-supplied Dropbox Store-client crash traces](https://community.dropbox.com/en/discussion/861748/dropbox-desktop-client-failing-with-permissionerror-winerror-2147024891-access-is-denied) report `Dropbox.exe` at `C:\Program Files\WindowsApps\DropboxInc.Dropbox_266.4.3911.0_x64__xbfy0k16fey96\Dropbox.exe`; an [earlier trace](https://community.dropbox.com/en/discussion/847813/i-keep-seeing-a-couldnt-start-dropbox-error-message-on-windows-11) reports the same package and image at version 233.4.4938. The catalog pairs this executable with the version-independent Store package prefix. The vendor also [names `DropboxUpdate.exe`](https://help.dropbox.com/installs/configuring-firewall), but its exact Store-package location was not established, so it remains context only. The direct Windows installer may use `C:\Program Files (x86)\Dropbox\Client\`; do not combine that path with this Store-specific chart evidence. Verify the package family, image path, version, and signature on a live endpoint.
 
 On macOS, a [Dropbox Community reinstall report](https://community.dropbox.com/en/discussion/860632/getting-a-message-stating-dropboxupdater-will-not-open-in-a-future-release-of-macos) records the version 250.4.3245 `Dropbox` Mach-O executable at `/Applications/Dropbox.app/Contents/MacOS/Dropbox`. This user-submitted evidence is corroborated for the app bundle by a [Dropbox moderator's installation guidance](https://community.dropbox.com/en/discussion/comment/856580). The same report describes an updater copied from an older Mac; that updater is not a reliable current-product presence indicator.
 
@@ -75,7 +101,7 @@ No current certificate subject, serial, and fingerprint were verified for the Wi
 
 ## Company and iconography
 
-The product is published under the **Dropbox** brand. The [official product site](https://www.dropbox.com/) is the reference for current company and product iconography. Confirm the contracting legal entity, subsidiaries, and any reseller relationship during intake; this catalog does not redistribute the logo.
+The [Dropbox company page](https://www.dropbox.com/about/) says Drew Houston co-founded the company in **2007**. The company's [2026 Form 10-K](https://investors.dropbox.com/static-files/462f7882-0442-481c-ae36-69f7f4bad396) says Dropbox, Inc. was incorporated in Delaware in **May 2007** as Evenflow, Inc., renamed in 2009, and has principal offices in San Francisco, California, **United States**. These are publisher facts, not the release date of the Store package. The [official product site](https://www.dropbox.com/) and [Store listing](https://apps.microsoft.com/detail/9nk4t08dhq80) provide current logo and iconography references. Confirm the contracting entity and any reseller relationship during intake.
 
 ## Analyst notes
 
@@ -94,8 +120,20 @@ Confirm the installation owner, package version, path, signer, user, and deploym
 
 ## CVEs published in the past six months
 
-**NVD count for mapped CPE: 0.** CVEs published from 2026-06-25 through 2026-12-25 UTC and associated with the mapped CPE family; checked 2026-12-25T16:29:28Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
+**NVD count for mapped CPE: 0.** CVEs published from 2026-06-28 through 2026-12-28 UTC and associated with the mapped CPE family; checked 2026-12-28T16:38:36Z. Check the CPE scope note above before applying this count to a specific product edition or endpoint. The count can change as NVD records are enriched.
 
 ## Threat intelligence and security research
 
-No reviewed security or malware research is linked to this profile as of its last updated UTC timestamp. Check current vendor advisories and independent reporting before relying on this list.
+No six-month security or malware report was verified as a finding against this exact Windows Store package during this review. Check current vendor advisories and independent reporting before relying on this list.
+
+## Sources
+
+- [Microsoft Store product 9NK4T08DHQ80](https://apps.microsoft.com/detail/9nk4t08dhq80) (First party)
+- [Microsoft live Windows.Desktop catalog package-family mapping](https://storeedgefd.dsx.mp.microsoft.com/v9.0/products/9NK4T08DHQ80?market=US&locale=en-US&deviceFamily=Windows.Desktop) (First party; reviewed 2026-12-28 UTC)
+- [Dropbox Store-client crash trace with executable and package path](https://community.dropbox.com/en/discussion/861748/dropbox-desktop-client-failing-with-permissionerror-winerror-2147024891-access-is-denied) (Third-party user report on vendor forum)
+- [Second historical Store-client trace](https://community.dropbox.com/en/discussion/847813/i-keep-seeing-a-couldnt-start-dropbox-error-message-on-windows-11) (Third-party user report on vendor forum)
+- [Vendor desktop OS requirements](https://help.dropbox.com/installs/system-requirements) (First party)
+- [Vendor Windows process and firewall guidance](https://help.dropbox.com/installs/configuring-firewall) (First party)
+- [macOS executable path report](https://community.dropbox.com/en/discussion/860632/getting-a-message-stating-dropboxupdater-will-not-open-in-a-future-release-of-macos) (Third-party user report on vendor forum)
+- [Dropbox company founding information](https://www.dropbox.com/about/) (First party)
+- [Dropbox 2026 Form 10-K, legal incorporation and country](https://investors.dropbox.com/static-files/462f7882-0442-481c-ae36-69f7f4bad396) (First party)

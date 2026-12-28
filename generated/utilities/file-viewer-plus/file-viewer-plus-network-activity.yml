@@ -1,0 +1,24 @@
+title: File Viewer Plus Process Network Activity
+id: 1b8ae28c-19c9-5060-ba84-b98888675f45
+description: Finds network connections by Windows processes associated with File Viewer
+  Plus; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://www.processchecker.com/file/fvp.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \fvp.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\SharpenedProductions.FileViewerPlus_
+  condition: selection_name and selection_path

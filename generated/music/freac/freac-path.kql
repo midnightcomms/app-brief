@@ -1,0 +1,7 @@
+// Application: fre:ac - free audio converter
+// Category: music
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("freac.exe") and ((FolderPath startswith "C:\\Users\\" and FolderPath contains "\\AppData\\Local\\Packages\\17479thefreacproject.freac-freeaudioconverter_b4f9ysynd7xvm\\"))
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

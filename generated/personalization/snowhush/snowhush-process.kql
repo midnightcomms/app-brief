@@ -3,5 +3,5 @@
 // Purpose: presence hunting, not a maliciousness verdict
 DeviceProcessEvents
 | where Timestamp > ago(30d)
-| where FileName in~ ("Snowhush.exe")
+| where FileName in~ ("Snowhush.exe") and (FolderPath startswith "C:\\Program Files\\WindowsApps\\MykhailoBezruchko.Snowhush_")
 | project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

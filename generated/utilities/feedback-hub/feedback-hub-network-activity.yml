@@ -1,0 +1,24 @@
+title: Feedback Hub Process Network Activity
+id: 201e21a4-c4c0-5ff6-a5c7-a859e093f103
+description: Finds network connections by Windows processes associated with Feedback
+  Hub; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://learn.microsoft.com/en-us/answers/questions/3269421/uwp-apps-crashing
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \PilotshubApp.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\Microsoft\.WindowsFeedbackHub_[^\\]*__8wekyb3d8bbwe\\PilotshubApp\.exe$
+  condition: selection_name and selection_path

@@ -1,0 +1,24 @@
+title: Drawboard PDF + Notes Application Process Presence
+id: b59b3743-6b4e-5cf2-b333-1b270c60f41f
+description: Finds Windows processes associated with Drawboard PDF + Notes for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://www.freefixer.com/library/file/Db.App.exe-296980/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Db.App.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\Drawboard\.DrawboardPDF_[^\\]*__gqbn7fs4pywxm\\Db\.App\.exe$
+  condition: selection_name and selection_path

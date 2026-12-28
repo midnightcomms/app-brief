@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=CleanMyMac
+  scope_note: NVD returned only legacy CleanMyMac X 4.x CPEs; the exact current Mac App Store item is CleanMyMac 5.x. Do not
+    transfer the older family without version and edition evidence.
+cves: []
+checked_utc: '2026-12-28T16:24:59Z'
+window_start_utc: '2026-06-28'

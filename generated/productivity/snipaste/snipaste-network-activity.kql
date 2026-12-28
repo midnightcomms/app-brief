@@ -1,0 +1,8 @@
+// Application: Snipaste
+// Category: productivity
+// Purpose: presence hunting, not a maliciousness verdict
+// Process-attributed network activity; destinations are observations, not vendor IOCs.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("snipaste.exe") and ((InitiatingProcessFolderPath startswith "C:\\Program Files\\WindowsApps\\45479liulios.17062D84F7C46_" and InitiatingProcessFolderPath endswith "\\snipaste.exe") or (InitiatingProcessFolderPath startswith "C:\\Users\\" and InitiatingProcessFolderPath contains "\\AppData\\Local\\Packages\\45479liulios.17062D84F7C46_p7pnf6hceqser\\LocalState\\"))
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

@@ -9,9 +9,10 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRFJ4Q7?market=IN&languages=en-US
-updated_utc: '2026-12-23T16:35:06Z'
-status: in-progress
+updated_utc: '2026-12-28T16:39:11Z'
+status: completed
 asia_position: 42
+research_brief: linkedin
 ---
 
 # LinkedIn
@@ -35,5 +36,5 @@ Singapore | 29 | [Official Windows chart](https://www.microsoft.com/en-sg/store/
 
 ## Status
 
-**In progress.**
-This store-listed desktop application has not yet been linked to a product-specific reviewed brief for this OS. No process, signer, path, network, or detection claim is made here. A chart position does not prove installation on an endpoint.
+**Completed.**
+The product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/linkedin/index.html) contains sourced Windows endpoint evidence and detection downloads. Microsoft's live Windows.Desktop catalog maps this Store ID to 7EE7776C.LinkedInforWindows\_w1wdnht996qgy; a user-supplied DCOM event shows LinkedIn.exe under that exact package family. A website visit or browser-installed shortcut is a different scope. The chart position is a popularity signal, not evidence of use on a particular endpoint.

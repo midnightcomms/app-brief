@@ -1,29 +1,5 @@
 reviewed_utc: '2026-12-07T04:05:04Z'
 groups:
-- slug: keeper-password-manager
-  title: Keeper Password Manager
-  category: password-managers
-  publisher: Keeper Security
-  identity_evidence: https://www.keepersecurity.com/download.html
-  identity_party: first-party
-  scope_note: Keeper's official download page links to these exact Mac and Windows storefront IDs. Apple's
-    Callpod Inc. publisher display name differs from the Windows Keeper Security Inc. name; the vendor
-    links establish their shared product family. The storefront packages and OS evidence stay separate.
-  members:
-  - source_type: windows
-    source_id: 9N040SRQ0S8C
-    identity_source: https://www.microsoft.com/en-us/p/keeper-password-manager/9n040srq0s8c
-    corroboration_source: https://www.keepersecurity.com/download.html
-    corroboration_party: first-party
-    scope_note: The vendor download page links this exact Microsoft Store ID; chart publisher is Keeper
-      Security Inc.
-  - source_type: macos
-    source_id: '414781829'
-    identity_source: https://apps.apple.com/si/app/keeper-password-manager/id414781829
-    corroboration_source: https://www.keepersecurity.com/download.html
-    corroboration_party: first-party
-    scope_note: The vendor download page links this exact Mac App Store ID; Apple lists Callpod Inc. as
-      publisher.
 - slug: planner-5d
   title: Planner 5D
   category: design-tools

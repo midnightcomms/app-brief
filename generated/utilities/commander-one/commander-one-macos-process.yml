@@ -1,0 +1,20 @@
+title: Commander One macOS Process Presence
+id: 9f2f0e30-a5bd-5239-8d58-65aee1add2e0
+description: Finds macOS processes associated with Commander One; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://help.electronic.us/support/solutions/articles/44001820323-restart-as-root-doesn-t-work-correctly
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/Commander One.app/Contents/MacOS/Commander One
+  condition: selection_guarded_1

@@ -1,0 +1,21 @@
+title: GNOME Extensions Linux Process Presence
+id: dfc30612-4f05-5d14-b4f2-0f9a60a985d4
+description: Finds Linux processes associated with GNOME Extensions; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://raw.githubusercontent.com/flathub/org.gnome.Extensions/master/org.gnome.Extensions.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /gnome-extensions-app
+  condition: selection

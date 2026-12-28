@@ -1,0 +1,21 @@
+title: Railway Linux Process Presence
+id: 6710be8f-8275-5f91-a179-58ddc0fbcb35
+description: Finds Linux processes associated with Railway; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/de.schmidhuberj.DieBahn/blob/master/de.schmidhuberj.DieBahn.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /diebahn
+  condition: selection

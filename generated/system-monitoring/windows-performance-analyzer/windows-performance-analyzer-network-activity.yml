@@ -1,0 +1,25 @@
+title: Windows Performance Analyzer Process Network Activity
+id: 9ad7d993-43d6-54d0-9d75-93c8c01c47ba
+description: Finds network connections by Windows processes associated with Windows
+  Performance Analyzer; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://displaycatalog.mp.microsoft.com/v7.0/products/9N0W1B2BXGNZ?market=US&languages=en-US
+- https://github.com/microsoft/MSO-Scripts/blob/main/src/INCLUDE.WPA.ps1
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \wpa.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\Microsoft\.WindowsPerformanceAnalyzer_[^\\]*__8wekyb3d8bbwe
+  condition: selection_name and selection_path

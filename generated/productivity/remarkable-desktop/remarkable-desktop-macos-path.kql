@@ -1,0 +1,7 @@
+// Application: reMarkable desktop
+// Category: productivity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("reMarkable") and (FolderPath startswith "/Applications/reMarkable.app/Contents/MacOS/reMarkable")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

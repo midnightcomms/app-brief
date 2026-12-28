@@ -1,0 +1,21 @@
+title: FileZilla Pro - FTP and Cloud macOS Process Presence
+id: 74761165-8e5f-51e5-af81-dcc687138044
+description: Finds macOS processes associated with FileZilla Pro - FTP and Cloud;
+  corroborate with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://filezillapro.com/docs/v3/getting-started/how-to-register-filezilla-pro-silently/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /filezilla
+  condition: selection

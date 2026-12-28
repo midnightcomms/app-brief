@@ -5,8 +5,16 @@ category: productivity
 summary: Local desktop document, spreadsheet, and presentation editor built from Collabora's office codebase.
 vendor: Collabora Productivity
 website: https://www.collaboraonline.com/collabora-office/
-updated: '2026-12-07'
-updated_utc: '2026-12-07T03:02:20Z'
+chart_aliases:
+- source_type: windows
+  source_id: 9P9MRBXJJG0M
+  name: Collabora Office Desktop
+  identity_source: https://www.microsoft.com/fi-fi/p/collabora-office-desktop/9p9mrbxjjg0m
+  corroboration_source: https://github.com/CollaboraOnline/online.mirror/blob/main/windows/coda/package_appx.py
+  scope_note: Exact Microsoft Store package family CollaboraProductivityLtd.CollaboraOfficeDesktop; executable path derived from first-party packaging rules, pending installed-image confirmation.
+updated: '2026-12-28'
+updated_utc: '2026-12-28T16:10:20Z'
+windows_process_path_guard: true
 supported_os:
 - name: Windows
   scope: New Collabora Office Desktop, including Microsoft Store product 9P9MRBXJJG0M; distinct from Collabora Office Classic and Collabora Online.
@@ -23,10 +31,14 @@ supported_os:
 indicators:
   binaries:
   - value: Collabora Office.exe
-    role: Executable produced by the new Windows Desktop source build; confirm this filename in the installed Store package before edition attribution
-    source: https://github.com/CollaboraOnline/online.mirror/blob/main/windows/coda/README.md
+    role: Default Store package entry executable from first-party Appx packaging script and manifest; pair with exact package-family path prefix.
+    source: https://github.com/CollaboraOnline/online.mirror/blob/main/windows/coda/package_appx.py
     source_party: first-party
-  paths: []
+  paths:
+  - value: C:\Program Files\WindowsApps\CollaboraProductivityLtd.CollaboraOfficeDesktop_
+    role: Version-independent installed Store package root from exact product's package family in Microsoft catalog; pair with Collabora Office.exe.
+    source: https://displaycatalog.mp.microsoft.com/v7.0/products/9P9MRBXJJG0M?market=FI&languages=en-US
+    source_party: third-party
   domains: []
   certificates: []
 recent_research: []
@@ -40,15 +52,15 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 
 ## Application brief
 
-[Collabora Office Desktop](https://www.collaboraonline.com/collabora-office/) is the newer local editor for documents, spreadsheets, and presentations using Collabora's online-derived interface and engine. It opens ODF and Microsoft Office formats and runs locally on Windows, macOS, and Linux. It differs from **Collabora Office Classic**, the long-term-supported LibreOffice-derived desktop suite, and from **Collabora Online**, a browser/server deployment. This profile tracks the new Windows Microsoft Store listing **9P9MRBXJJG0M**, but the Store package's installed executable and MSIX family still require endpoint confirmation.
+[Collabora Office Desktop](https://www.collaboraonline.com/collabora-office/) is the newer local editor for documents, spreadsheets, and presentations using Collabora's online-derived interface and engine. It opens ODF and Microsoft Office formats and runs locally on Windows, macOS, and Linux. It differs from **Collabora Office Classic**, the long-term-supported LibreOffice-derived desktop suite, and from **Collabora Online**, a browser/server deployment. This profile tracks the new Windows Microsoft Store listing **9P9MRBXJJG0M** and its package family `CollaboraProductivityLtd.CollaboraOfficeDesktop_frt0z6hxcwkqg`.
 
 ## Endpoint footprint
 
-The [first-party Windows source build guide](https://github.com/CollaboraOnline/online.mirror/blob/main/windows/coda/README.md) says the new Desktop build produces `Collabora Office.exe` beside its engine and browser files. That guide describes a **developer build tree**, not the installed Store path. A [Collabora support discussion](https://forum.collaboraonline.com/t/how-to-install-fonts-for-collabora-office-desktop-on-windows/4222) confirms use of the Microsoft Store distribution and notes that font visibility can differ because of Store app behavior. No stable `C:\Program Files\WindowsApps\...` package family or leaf certificate was verified. The generated filename hunt is a product-family lead; confirm Store ID, Appx package identity, actual `FolderPath`, hash, and signer before marking the Store chart entry complete. The new Desktop edition also supports macOS and Linux, but package-specific process names and executable paths for those systems remain unverified.
+The [Microsoft catalog for the exact Store ID](https://displaycatalog.mp.microsoft.com/v7.0/products/9P9MRBXJJG0M?market=FI&languages=en-US) identifies package family `CollaboraProductivityLtd.CollaboraOfficeDesktop_frt0z6hxcwkqg` and a current versioned package name. Collabora's [Appx manifest template](https://github.com/CollaboraOnline/online.mirror/blob/main/windows/coda/AppxManifest.xml.in) launches `program/%EXE`; its [packaging script](https://github.com/CollaboraOnline/online.mirror/blob/main/windows/coda/package_appx.py) defaults the same package identity and sets `%EXE` to `Collabora Office.exe`. Together these sources support a package-root prefix and executable pair for the ranked Store product. The path is **build-rule-derived**, not a sampled endpoint image; confirm the installed Appx full name, actual `FolderPath`, hash, and signer when a hunt matches. The new Desktop edition also supports macOS and Linux, but package-specific process names and executable paths for those systems remain unverified.
 
 ## Operating system support
 
-The vendor explicitly lists **Windows, macOS, and Linux** for the new Desktop edition. This brief currently has a Windows executable lead only. It does not reuse Classic's `soffice` paths or Online's web process to invent macOS/Linux presence indicators.
+The vendor explicitly lists **Windows, macOS, and Linux** for the new Desktop edition. The Windows selector covers the exact Microsoft Store package family. This review does not establish macOS or Linux process images and executable paths, so those platforms have no generated detections. It does not reuse Classic's `soffice` paths or Online's web process to invent presence indicators.
 
 ## Network telemetry
 
@@ -56,7 +68,7 @@ The editor can operate on local files; collaboration or online-connected workflo
 
 ## Signing certificates
 
-The Store listing and vendor source identify **Collabora Productivity** as the product publisher; neither provides a verified current Authenticode leaf for the installed Store executable. No certificate subject, serial, or fingerprint is claimed. Sample a known-good Store installation and validate its package and executable signature before using signer-based policy.
+The [Microsoft catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9P9MRBXJJG0M?market=FI&languages=en-US) identifies **Collabora Productivity Ltd** as the publisher and `CN=E9F172FF-9203-4DB8-A589-184C7A58C071` as the package publisher certificate name. This is manifest identity metadata, not a sampled current Authenticode leaf for `Collabora Office.exe`. Sample a known-good Store installation and validate its package and executable signature before using signer-based policy.
 
 ## Company and iconography
 
@@ -64,7 +76,7 @@ The Store listing and vendor source identify **Collabora Productivity** as the p
 
 ## Analyst notes
 
-Do not equate this card's `Collabora Office.exe` source-build observation with a verified Microsoft Store install. Check Windows package identity and installed path on a real endpoint. The new Desktop, Classic, and Online offerings have different code, update channels, and security boundaries.
+Pair `Collabora Office.exe` with the exact Store package-family path prefix. The first-party package tool permits build-time overrides, so confirm the installed image, full package identity, and signing certificate before attribution. The new Desktop, Classic, and Online offerings have different code, update channels, and security boundaries.
 
 ## TPRM intake considerations
 
@@ -91,5 +103,8 @@ No report in the reviewed six-month window was verified as specific to the new C
 - [Windows Desktop executable build guide](https://github.com/CollaboraOnline/online.mirror/blob/main/windows/coda/README.md) (First party; source build, not Store install)
 - [Collabora support discussion of Store build](https://forum.collaboraonline.com/t/how-to-install-fonts-for-collabora-office-desktop-on-windows/4222) (First party forum)
 - [Microsoft Store product](https://www.microsoft.com/en-us/p/collabora-office-desktop/9p9mrbxjjg0m) (Third party; Store metadata)
+- [Microsoft catalog entry for exact Store ID](https://displaycatalog.mp.microsoft.com/v7.0/products/9P9MRBXJJG0M?market=FI&languages=en-US) (Third party; package family, full package name, publisher certificate name; reviewed 2026-12-28 UTC)
+- [Collabora Appx manifest template](https://github.com/CollaboraOnline/online.mirror/blob/main/windows/coda/AppxManifest.xml.in) (First party; program launch path; reviewed 2026-12-28 UTC)
+- [Collabora Appx packaging script](https://github.com/CollaboraOnline/online.mirror/blob/main/windows/coda/package_appx.py) (First party; default package identity and executable; reviewed 2026-12-28 UTC)
 - [Collabora company background](https://www.collaboraonline.com/about-us/) (First party)
 - [UK Companies House record](https://find-and-update.company-information.service.gov.uk/company/08644931) (Third party; official registry)

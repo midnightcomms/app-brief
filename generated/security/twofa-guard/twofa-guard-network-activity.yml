@@ -1,0 +1,24 @@
+title: 2FAGuard Process Network Activity
+id: a5b83251-2505-5809-8ac2-b34ea1acf2b4
+description: Finds network connections by Windows processes associated with 2FAGuard;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/timokoessler/2FAGuard/blob/main/Guard.Package/Package.appxmanifest
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \2FAGuard.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\TimoKssler\.2FAGuard_[^\\]*__d615dpb13503t\\2FAGuard\.exe$
+  condition: selection_name and selection_path

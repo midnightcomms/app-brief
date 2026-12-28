@@ -5,13 +5,21 @@ category: personalization
 summary: Open-source desktop weather overlay that draws snow, leaves, rain, and blossoms over windows and wallpaper.
 vendor: Snowhush project (Mykhailo Bezruchko)
 website: https://snowhush.app/
-updated: '2026-12-22'
-updated_utc: '2026-12-22T19:52:33Z'
+chart_aliases:
+- source_type: windows
+  source_id: 9P00NQMGBKGP
+  name: Snowhush
+  identity_source: https://www.microsoft.com/lt-lt/p/snowhush/9p00nqmgbkgp
+  corroboration_source: https://storeedgefd.dsx.mp.microsoft.com/v9.0/products/9P00NQMGBKGP?market=US&locale=en-US&deviceFamily=Windows.Desktop
+  scope_note: Microsoft's live Store catalog maps exact product 9P00NQMGBKGP to MykhailoBezruchko.Snowhush_ks8epqzdw1a72, matching the first-party MSIX manifest and root-level Snowhush.exe staging rule; the current installed versioned leaf is not sampled.
+updated: '2026-12-28'
+updated_utc: '2026-12-28T16:10:21Z'
+windows_process_path_guard: true
 supported_os:
 - name: Windows
-  scope: Windows 10 and 11 desktop tray app; the reviewed chart ID is the Microsoft Store MSIX, distinct from the unsigned direct installer.
-  source: https://github.com/mbezruchko/Snowhush/blob/main/RELEASING.md
-  source_party: first-party
+  scope: Windows 10 and 11 desktop tray app; Store product 9P00NQMGBKGP uses the MykhailoBezruchko.Snowhush MSIX package, distinct from the unsigned direct installer.
+  source: https://storeedgefd.dsx.mp.microsoft.com/v9.0/products/9P00NQMGBKGP?market=US&locale=en-US&deviceFamily=Windows.Desktop
+  source_party: third-party
 - name: macOS
   scope: Native menu-bar app distributed as a signed and notarized DMG; macOS 14 or later according to the project.
   source: https://github.com/mbezruchko/Snowhush
@@ -28,10 +36,9 @@ indicators:
     source_party: first-party
   paths:
   - value: C:\Program Files\WindowsApps\MykhailoBezruchko.Snowhush_
-    role: Expected Store package root prefix derived from the manifest; no installed endpoint path was observed, so context only
-    detect: false
-    source: https://github.com/mbezruchko/Snowhush/blob/main/windows/store/AppxManifest.xml
-    source_party: first-party
+    role: Version-independent Store package prefix derived from Microsoft's exact product-to-family catalog record, the first-party MSIX identity, and its root-level executable staging rule; current installed leaf unsampled.
+    source: https://storeedgefd.dsx.mp.microsoft.com/v9.0/products/9P00NQMGBKGP?market=US&locale=en-US&deviceFamily=Windows.Desktop
+    source_party: third-party
   domains: []
   certificates: []
 platform_indicators:
@@ -72,7 +79,7 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 
 ## Endpoint footprint
 
-The [Store MSIX manifest](https://github.com/mbezruchko/Snowhush/blob/main/windows/store/AppxManifest.xml) names package identity `MykhailoBezruchko.Snowhush` and `Snowhush.exe` as both the foreground app and optional startup executable. The [staging script](https://github.com/mbezruchko/Snowhush/blob/main/windows/store/stage.sh) places that executable at the package root. The catalog's Windows path is an expected versioned WindowsApps package prefix, not an observed endpoint path; it remains context only until corroborated with `Get-AppxPackage` and an installed package version. The separate [direct installer](https://github.com/mbezruchko/Snowhush/blob/main/RELEASING.md) is a per-user `Snowhush-Setup.exe` and can use a different install path. It is not silently equated with Store ID `9P00NQMGBKGP`.
+The [Store MSIX manifest](https://github.com/mbezruchko/Snowhush/blob/main/windows/store/AppxManifest.xml) names package identity `MykhailoBezruchko.Snowhush` and `Snowhush.exe` as both the foreground app and optional startup executable. The [staging script](https://github.com/mbezruchko/Snowhush/blob/main/windows/store/stage.sh) places that executable at the package root. Microsoft's [live catalog response for the exact Store product](https://storeedgefd.dsx.mp.microsoft.com/v9.0/products/9P00NQMGBKGP?market=US&locale=en-US&deviceFamily=Windows.Desktop) lists package family `MykhailoBezruchko.Snowhush_ks8epqzdw1a72`, matching the first-party manifest. The staged executable is at the MSIX package root, so the version-independent `C:\Program Files\WindowsApps\MykhailoBezruchko.Snowhush_` prefix is a build-rule-derived image-path hunt when paired with `Snowhush.exe`; no current installed versioned leaf was sampled. Confirm the package family, version, actual image path, and signature with `Get-AppxPackage` and endpoint telemetry. The separate [direct installer](https://github.com/mbezruchko/Snowhush/blob/main/RELEASING.md) is a per-user `Snowhush-Setup.exe` and can use a different install path. It is not silently equated with Store ID `9P00NQMGBKGP`.
 
 On macOS, the [maintainer's diagnostic instructions](https://github.com/mbezruchko/Snowhush/issues/104) invoke `/Applications/Snowhush.app/Contents/MacOS/Snowhush` and filter logs for process `Snowhush`. The [Linux packaging script](https://github.com/mbezruchko/Snowhush/blob/main/linux/packaging/package.sh) installs `snowhush` at `/usr/bin/snowhush` in DEB/RPM/tarball layouts; the AppImage runs the same binary under its mounted AppDir. These observations are platform-specific and should be corroborated with package identity and version.
 
@@ -118,6 +125,7 @@ A [November 2026 user report](https://github.com/mbezruchko/Snowhush/issues/120)
 - [Release and signing guide](https://github.com/mbezruchko/Snowhush/blob/main/RELEASING.md) (First party)
 - [Store MSIX manifest](https://github.com/mbezruchko/Snowhush/blob/main/windows/store/AppxManifest.xml) (First party)
 - [Store package staging script](https://github.com/mbezruchko/Snowhush/blob/main/windows/store/stage.sh) (First party)
+- [Microsoft Store catalog mapping of product 9P00NQMGBKGP to package family](https://storeedgefd.dsx.mp.microsoft.com/v9.0/products/9P00NQMGBKGP?market=US&locale=en-US&deviceFamily=Windows.Desktop) (Third party catalog, checked 2026-12-28 UTC)
 - [Linux packaging paths](https://github.com/mbezruchko/Snowhush/blob/main/linux/packaging/package.sh) (First party)
 - [macOS process and path diagnostic](https://github.com/mbezruchko/Snowhush/issues/104) (First party maintainer, user report)
 - [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Snowhush) (Third party)

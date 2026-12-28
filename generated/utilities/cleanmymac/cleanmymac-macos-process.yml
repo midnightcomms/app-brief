@@ -1,0 +1,21 @@
+title: CleanMyMac by MacPaw macOS Process Presence
+id: dcb5d3d9-2325-5e57-af29-a7bb1182773d
+description: Finds macOS processes associated with CleanMyMac by MacPaw; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://macpaw.com/support/cleanmymac/knowledgebase/collect-technical-details-for-support
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /CleanMyMac
+  condition: selection

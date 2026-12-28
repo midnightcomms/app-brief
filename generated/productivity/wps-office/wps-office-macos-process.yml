@@ -1,0 +1,21 @@
+title: WPS Office macOS Process Presence
+id: 16699cd8-dd26-53bc-80fc-8ca0501d523c
+description: Finds macOS processes associated with WPS Office; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/Rsec-1/wps/blob/main/README.md
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /wpsoffice
+  condition: selection

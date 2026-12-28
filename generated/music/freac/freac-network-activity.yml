@@ -1,0 +1,21 @@
+title: fre:ac - free audio converter Process Network Activity
+id: 9c53b478-f487-5932-a6eb-d913c4a2c77b
+description: Finds network connections by Windows processes associated with fre:ac
+  - free audio converter; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/enzo1982/freac/blob/master/Readme.md
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \freac.exe
+  condition: selection

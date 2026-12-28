@@ -1,0 +1,24 @@
+title: fre:ac - free audio converter Application Path Presence
+id: 98fc172f-b917-564e-a332-d4ce1a47b5ba
+description: Finds fre:ac - free audio converter process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/enzo1982/freac/blob/master/Readme.md
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \freac.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Users\\[^\\]*\\AppData\\Local\\Packages\\17479thefreacproject\.freac\-freeaudioconverter_b4f9ysynd7xvm\\
+  condition: selection_name and selection_path

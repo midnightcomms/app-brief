@@ -1,0 +1,23 @@
+title: Feedback Hub Application Path Presence
+id: 68f4ebfc-ee0c-5693-a74e-de195c1eda1b
+description: Finds Feedback Hub process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://learn.microsoft.com/en-us/answers/questions/3269421/uwp-apps-crashing
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \PilotshubApp.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\Microsoft\.WindowsFeedbackHub_[^\\]*__8wekyb3d8bbwe\\PilotshubApp\.exe$
+  condition: selection_name and selection_path

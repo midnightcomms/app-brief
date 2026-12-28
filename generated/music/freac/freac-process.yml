@@ -1,0 +1,21 @@
+title: fre:ac - free audio converter Application Process Presence
+id: c48be3e0-df0c-5246-a359-7ee0953a017b
+description: Finds Windows processes associated with fre:ac - free audio converter
+  for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/enzo1982/freac/blob/master/Readme.md
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \freac.exe
+  condition: selection

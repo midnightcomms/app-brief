@@ -1,0 +1,25 @@
+title: ShareX Application Path Presence
+id: d78f26e9-bdf8-5a13-8679-507a117f820c
+description: Finds ShareX process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/ShareX/ShareX/blob/master/ShareX.Setup/MicrosoftStore/AppxManifest.xml
+- https://learn.microsoft.com/en-us/answers/questions/3839600/special-name-for-microsoft-store-app-user-data-loc
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ShareX.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\19568ShareX\.ShareX_[^\\]*\\ShareX\.exe$
+    - ^C:\\Users\\[^\\]*\\AppData\\Local\\Packages\\19568ShareX\.ShareX_egrzcvs15399j\\LocalCache\\Roaming\\ShareX\\
+  condition: selection_name and selection_path

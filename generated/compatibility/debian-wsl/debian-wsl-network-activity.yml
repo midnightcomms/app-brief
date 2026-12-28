@@ -1,0 +1,24 @@
+title: Debian for WSL Process Network Activity
+id: 0d487ef7-de01-59b8-a563-df8412b09ac7
+description: Finds network connections by Windows processes associated with Debian
+  for WSL; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://phaidra.ustp.at/api/object/o:5177/get
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \debian.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\TheDebianProject\.DebianGNULinux_[^\\]*__76v4gfsz19hv4\\debian\.exe$
+  condition: selection_name and selection_path

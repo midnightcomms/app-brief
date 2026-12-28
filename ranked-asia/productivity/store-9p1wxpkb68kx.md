@@ -9,9 +9,10 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9P1WXPKB68KX?market=TW&languages=en-US
-updated_utc: '2026-12-23T16:35:06Z'
-status: in-progress
+updated_utc: '2026-12-28T16:37:57Z'
+status: completed
 asia_position: 50
+research_brief: snipaste
 ---
 
 # Snipaste
@@ -36,5 +37,5 @@ Hong Kong | 28 | [Official Windows chart](https://www.microsoft.com/zh-hk/store/
 
 ## Status
 
-**In progress.**
-This store-listed desktop application has not yet been linked to a product-specific reviewed brief for this OS. No process, signer, path, network, or detection claim is made here. A chart position does not prove installation on an endpoint.
+**Completed.**
+The product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/snipaste/index.html) contains sourced Windows endpoint evidence and detection downloads. Official download page links this exact Store item; Microsoft catalog family 45479liulios.17062D84F7C46\_p7pnf6hceqser matches a 2025 user's Store-process log showing snipaste.exe and the WindowsApps package path. The log is version-specific, so verify current installed image and signer. The chart position is a popularity signal, not evidence of use on a particular endpoint.

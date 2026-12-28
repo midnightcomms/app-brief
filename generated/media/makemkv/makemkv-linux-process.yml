@@ -1,0 +1,23 @@
+title: MakeMKV Linux Process Presence
+id: 644cc0ac-3ff6-5a11-b947-2acf285a84d0
+description: Finds Linux processes associated with MakeMKV; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/flathub/com.makemkv.MakeMKV/blob/master/com.makemkv.MakeMKV.yaml
+- https://github.com/flathub/com.makemkv.MakeMKV/issues/123
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /makemkv
+    - /makemkvcon
+  condition: selection

@@ -1,0 +1,7 @@
+// Application: Mp3tag
+// Category: music
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Mp3tag.exe") and ((FolderPath startswith "C:\\Program Files\\WindowsApps\\35795FlorianHeidenreich.Mp3tag_" and FolderPath endswith "\\Mp3tag.exe") or (FolderPath startswith "C:\\Users\\" and FolderPath contains "\\AppData\\Local\\Packages\\35795FlorianHeidenreich.Mp3tag_rf0p6xgxmspcc\\LocalCache\\Roaming\\Mp3tag\\"))
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

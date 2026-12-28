@@ -1,0 +1,25 @@
+title: Microsoft Wireless Display Adapter Application Process Presence
+id: 66329d48-6ca3-58bd-adea-f56f4d077240
+description: Finds Windows processes associated with Microsoft Wireless Display Adapter
+  for application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://learn.microsoft.com/en-us/answers/questions/5513537/microsoft-display-adapter-windows-ui-xaml-dll-cras
+- https://www.bleepingcomputer.com/forums/t/738058/possible-trojan-appearing-as-summary-account-pdf-in-appdata-folder/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \WirelessDisplayAdapter.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\Microsoft.SurfaceWirelessDisplayAdapter_
+  condition: selection_name and selection_path

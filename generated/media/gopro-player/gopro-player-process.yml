@@ -1,0 +1,27 @@
+title: GoPro Player Application Process Presence
+id: a869263d-b3bb-55be-aea2-2b6c721e72c5
+description: Finds Windows processes associated with GoPro Player for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://displaycatalog.mp.microsoft.com/v7.0/products/9MW2BVRCG0B2?market=US&languages=en-US
+- https://learn.microsoft.com/en-us/answers/questions/4348822/app-fails-to-launch-kernelbase-dll-error
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \GoPro Player.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\GoPro\.GoProPlayer_[^\\]*\\Player\\GoPro\
+      Player\.exe$
+    - ^C:\\Users\\[^\\]*\\AppData\\Local\\Packages\\GoPro\.GoProPlayer_1h9vz9xjm6b8c\\
+  condition: selection_name and selection_path

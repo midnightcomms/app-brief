@@ -1,0 +1,27 @@
+title: OMEN Gaming Hub Application Process Presence
+id: 2b5e91fd-91a4-5d8a-a81f-4dc3cde672c2
+description: Finds Windows processes associated with OMEN Gaming Hub for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://h30434.www3.hp.com/t5/Gaming-Desktops/HP-Omen-Command-Centre-will-not-launch/m-p/7096997
+- https://h30434.www3.hp.com/t5/Gaming-Desktops/Omen-Command-Center-no-longer-comes-up-on-desktop/td-p/7254275
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \HP.Omen.OmenCommandCenter.exe
+    - \OmenCommandCenterBackground.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\AD2F1837\.OMENCommandCenter_[^\\]*__v10z8vjag6ke6\\win32\\HP\.Omen\.OmenCommandCenter\.exe$
+    - ^C:\\Program\ Files\\WindowsApps\\AD2F1837\.OMENCommandCenter_[^\\]*__v10z8vjag6ke6\\win32\\OmenCommandCenterBackground\.exe$
+  condition: selection_name and selection_path

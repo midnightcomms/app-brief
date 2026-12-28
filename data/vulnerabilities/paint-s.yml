@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Paint+S
+  scope_note: NVD keyword results concern Adobe Substance 3D Painter, Corel Paint Shop, and other paint products; no exact
+    CPE for the Paint S Mac App Store bundle was established.
+cves: []
+checked_utc: '2026-12-28T16:32:12Z'
+window_start_utc: '2026-06-28'

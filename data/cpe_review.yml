@@ -1708,11 +1708,6 @@ unzip-one:
   families: []
   scope_note: No exact Unzip One product CPE established in this batch.
   search_term: Trend Micro Unzip One
-firstorder-authenticator:
-  status: not-found
-  families: []
-  scope_note: No exact FirstOrder Authenticator product CPE established in this batch.
-  search_term: FirstOrder Authenticator
 copyclip:
   status: not-found
   families: []
@@ -2520,3 +2515,258 @@ czkawka:
   scope_note: The reviewed NVD search returned no exact current CPE for Czkawka scoped to this linux package. Similar names,
     other editions, hardware, and dependencies are excluded.
   search_term: Czkawka
+sigma-file-manager:
+  status: not-found
+  families: []
+  scope_note: NVD CPE keyword search returned no exact Sigma File Manager family; the product-specific CVE is tracked separately
+    from a CPE.
+  search_term: Sigma File Manager
+mp3tag:
+  status: matched
+  families:
+  - a:mp3tag:mp3tag
+  scope_note: NVD names the Mp3tag application family; verify edition, installed package, and affected version before CVE
+    attribution.
+  search_term: Mp3tag
+sharex:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed ShareX product. Similar names and other editions
+    are excluded.
+  search_term: ShareX
+windows-performance-analyzer:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed Windows Performance Analyzer product. Similar names
+    and other editions are excluded.
+  search_term: Windows Performance Analyzer
+crystalfetch:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed CrystalFetch ISO Downloader product. Similar names
+    and other editions are excluded.
+  search_term: CrystalFetch
+feedback-hub:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed Feedback Hub product. Similar names and other editions
+    are excluded.
+  search_term: Feedback Hub
+file-viewer-plus:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed File Viewer Plus product. Similar names and other
+    editions are excluded.
+  search_term: File Viewer Plus
+monitorian:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed Monitorian product. Similar names and other editions
+    are excluded.
+  search_term: Monitorian
+sysinternals-suite:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed Sysinternals Suite product. Similar names and other
+    editions are excluded.
+  search_term: Sysinternals Suite
+debian-wsl:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed Debian for WSL product. Similar names and other editions
+    are excluded.
+  search_term: Debian WSL
+filezilla-pro:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed FileZilla Pro - FTP and Cloud product. Similar names
+    and other editions are excluded.
+  search_term: FileZilla Pro
+mkplayer:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed MKPlayer product. Similar names and other editions
+    are excluded.
+  search_term: MKPlayer
+freac:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed fre:ac - free audio converter product. Similar names
+    and other editions are excluded.
+  search_term: fre:ac
+remarkable-desktop:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed reMarkable desktop product. Similar names and other
+    editions are excluded.
+  search_term: reMarkable desktop
+elmedia-video-player:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed Elmedia Video Player product. Similar names and other
+    editions are excluded.
+  search_term: Elmedia Video Player
+movies-and-tv:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed Movies & TV product. Similar names and other editions
+    are excluded.
+  search_term: Movies and TV
+keeper-password-manager:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed Keeper Password Manager product. Similar names and
+    other editions are excluded.
+  search_term: Keeper Password Manager
+cleanmymac:
+  status: not-found
+  families: []
+  scope_note: NVD returned only legacy CleanMyMac X 4.x CPEs; the exact current Mac App Store item is CleanMyMac 5.x. Do not
+    transfer the older family without version and edition evidence.
+  search_term: CleanMyMac
+hidden-bar:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed Hidden Bar product. Similar names and other editions
+    are excluded.
+  search_term: Hidden Bar
+devcleaner-for-xcode:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed DevCleaner for Xcode product. Similar names and other
+    editions are excluded.
+  search_term: DevCleaner for Xcode
+pixea:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed Pixea product. Similar names and other editions are
+    excluded.
+  search_term: Pixea
+drawboard-pdf:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed Drawboard PDF + Notes product. Similar names and
+    other editions are excluded.
+  search_term: Drawboard PDF + Notes
+hp-accessory-center:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed HP Accessory Center product. Similar names and other
+    editions are excluded.
+  search_term: HP Accessory Center
+omen-gaming-hub:
+  status: matched
+  families:
+  - a:hp:omen_gaming_hub
+  scope_note: NVD names the OMEN Gaming Hub application family; verify edition, installed package, and affected version before
+    CVE attribution.
+  search_term: OMEN Gaming Hub
+gopro-player:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed GoPro Player product. Similar names and other editions
+    are excluded.
+  search_term: GoPro Player
+textnow:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed TextNow product. Similar names and other editions
+    are excluded.
+  search_term: TextNow
+paint-s:
+  status: not-found
+  families: []
+  scope_note: NVD keyword results concern Adobe Substance 3D Painter, Corel Paint Shop, and other paint products; no exact
+    CPE for the Paint S Mac App Store bundle was established.
+  search_term: Paint S
+commander-one:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed Commander One product. Similar names and other editions
+    are excluded.
+  search_term: Commander One
+autohotkey-v2-store-edition:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed AutoHotkey v2 Store Edition product. Similar names
+    and other editions are excluded.
+  search_term: AutoHotkey v2 Store Edition
+djay-pro:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed djay Pro product. Similar names and other editions
+    are excluded.
+  search_term: djay Pro
+gnome-extensions:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed GNOME Extensions product. Similar names and other
+    editions are excluded.
+  search_term: GNOME Extensions
+xtreme-download-manager:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed Xtreme Download Manager (XDM) product. Similar names
+    and other editions are excluded.
+  search_term: Xtreme Download Manager (XDM)
+microsoft-wireless-display-adapter:
+  status: not-found
+  families: []
+  scope_note: NVD keyword results identify the separate Microsoft Wireless Display Adapter receiver hardware and firmware,
+    not this Windows management application. Do not transfer hardware CVEs to the Store app.
+  search_term: Microsoft Wireless Display Adapter
+snipaste:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed Snipaste product. Similar names and other editions
+    are excluded.
+  search_term: Snipaste
+lanscan:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed LanScan product. Similar names and other editions
+    are excluded.
+  search_term: LanScan
+linkedin:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed LinkedIn product. Similar names and other editions
+    are excluded.
+  search_term: LinkedIn Windows
+photoscape-x:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed PhotoScape X product. Similar names and other editions
+    are excluded.
+  search_term: PhotoScape X
+silicio:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed Silicio product. Similar names and other editions
+    are excluded.
+  search_term: Silicio
+railway:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed Railway product. Similar names and other editions
+    are excluded.
+  search_term: de.schmidhuberj.DieBahn
+polaris-office:
+  status: not-found
+  families: []
+  scope_note: NVD returned legacy Polaris Office 2017, Polaris ML Report, and versions 9.102.66/9.103.83.44230; none is established
+    as the sampled Mac App Store bundle com.infraware.polarisofficeService version 9.0.86. Android-only CVE-2026-109106 is
+    excluded.
+  search_term: Polaris Office
+makemkv:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed MakeMKV product. Similar names and other editions
+    are excluded.
+  search_term: MakeMKV
+twofa-guard:
+  status: not-found
+  families: []
+  scope_note: NVD search did not establish an exact CPE for the reviewed 2FAGuard product. Similar names and other editions
+    are excluded.
+  search_term: 2FAGuard

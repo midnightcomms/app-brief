@@ -1,0 +1,20 @@
+title: DevCleaner for Xcode macOS Process Presence
+id: 93cc7126-be69-55e2-98c9-880e309b71bb
+description: Finds macOS processes associated with DevCleaner for Xcode; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-28'
+references:
+- https://github.com/vashpan/xcode-dev-cleaner/blob/master/DevCleaner.xcodeproj/project.pbxproj
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/DevCleaner.app/Contents/MacOS/DevCleaner
+  condition: selection_guarded_1

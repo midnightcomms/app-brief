@@ -1,0 +1,10 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:mp3tag:mp3tag:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Mp3tag
+  scope_note: NVD names the Mp3tag application family; verify edition, installed package, and affected version before CVE
+    attribution.
+cves: []
+checked_utc: '2026-12-28T16:14:11Z'
+window_start_utc: '2026-06-28'

@@ -1,0 +1,8 @@
+// Application: OMEN Gaming Hub
+// Category: gaming
+// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.
+// Purpose: presence hunting, not a maliciousness verdict.
+#event_simpleName=ProcessRollup2
+| event_platform=Win
+| (ImageFileName=/\\(?:HP\.Omen\.OmenCommandCenter\.exe|OmenCommandCenterBackground\.exe)$/i and ImageFileName=/^(?:C:\\Program Files\\WindowsApps\\AD2F1837\.OMENCommandCenter_[^\\]*__v10z8vjag6ke6\\win32\\HP\.Omen\.OmenCommandCenter\.exe|C:\\Program Files\\WindowsApps\\AD2F1837\.OMENCommandCenter_[^\\]*__v10z8vjag6ke6\\win32\\OmenCommandCenterBackground\.exe)/i)
+| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)
