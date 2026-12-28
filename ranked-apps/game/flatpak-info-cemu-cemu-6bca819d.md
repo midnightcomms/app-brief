@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/info.cemu.Cemu
-updated_utc: '2026-12-28T14:02:43Z'
+updated_utc: '2026-12-28T20:12:21Z'
 status: completed
 research_brief: cemu
 app_id: info.cemu.Cemu
@@ -23,11 +23,11 @@ app_id: info.cemu.Cemu
 - **Store product ID:** `info.cemu.Cemu`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/info.cemu.Cemu) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/info.cemu.Cemu)
-- **Collection snapshot:** 2026-12-23T16:35:06Z UTC
+- **Collection snapshot:** 2026-12-28T20:12:21Z UTC
 
 ## Popularity signal
 
-Position 245 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 247 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

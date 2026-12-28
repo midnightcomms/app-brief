@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/org.gnome.Logs
-updated_utc: '2026-12-25T16:37:17Z'
+updated_utc: '2026-12-28T20:12:21Z'
 status: completed
 research_brief: gnome-logs
 app_id: org.gnome.Logs
@@ -23,11 +23,11 @@ app_id: org.gnome.Logs
 - **Store product ID:** `org.gnome.Logs`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/org.gnome.Logs) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/org.gnome.Logs)
-- **Collection snapshot:** 2026-12-23T16:35:06Z UTC
+- **Collection snapshot:** 2026-12-28T20:12:21Z UTC
 
 ## Popularity signal
 
-Position 157 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 153 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

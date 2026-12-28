@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/org.kde.kolourpaint
-updated_utc: '2026-12-26T21:28:01Z'
+updated_utc: '2026-12-28T20:12:21Z'
 status: completed
 research_brief: kolourpaint
 app_id: org.kde.kolourpaint
@@ -23,7 +23,7 @@ app_id: org.kde.kolourpaint
 - **Store product ID:** `org.kde.kolourpaint`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/org.kde.kolourpaint) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/org.kde.kolourpaint)
-- **Collection snapshot:** 2026-12-23T16:35:06Z UTC
+- **Collection snapshot:** 2026-12-28T20:12:21Z UTC
 
 ## Popularity signal
 

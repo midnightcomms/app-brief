@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/org.jellyfin.JellyfinDesktop
-updated_utc: '2026-12-23T16:35:06Z'
+updated_utc: '2026-12-28T20:12:21Z'
 status: completed
 research_brief: jellyfin-desktop
 app_id: org.jellyfin.JellyfinDesktop
@@ -23,11 +23,11 @@ app_id: org.jellyfin.JellyfinDesktop
 - **Store product ID:** `org.jellyfin.JellyfinDesktop`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/org.jellyfin.JellyfinDesktop) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/org.jellyfin.JellyfinDesktop)
-- **Collection snapshot:** 2026-12-23T16:35:06Z UTC
+- **Collection snapshot:** 2026-12-28T20:12:21Z UTC
 
 ## Popularity signal
 
-Position 80 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 77 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

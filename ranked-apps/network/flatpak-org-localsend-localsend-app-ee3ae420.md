@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/org.localsend.localsend_app
-updated_utc: '2026-12-23T16:35:06Z'
+updated_utc: '2026-12-28T20:12:21Z'
 status: completed
 research_brief: localsend
 app_id: org.localsend.localsend_app
@@ -23,11 +23,11 @@ app_id: org.localsend.localsend_app
 - **Store product ID:** `org.localsend.localsend_app`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/org.localsend.localsend_app) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/org.localsend.localsend_app)
-- **Collection snapshot:** 2026-12-23T16:35:06Z UTC
+- **Collection snapshot:** 2026-12-28T20:12:21Z UTC
 
 ## Popularity signal
 
-Position 15 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 16 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/com.google.Chrome
-updated_utc: '2026-12-23T16:35:06Z'
+updated_utc: '2026-12-28T20:12:21Z'
 status: completed
 research_brief: google-chrome
 app_id: com.google.Chrome
@@ -23,7 +23,7 @@ app_id: com.google.Chrome
 - **Store product ID:** `com.google.Chrome`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/com.google.Chrome) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/com.google.Chrome)
-- **Collection snapshot:** 2026-12-23T16:35:06Z UTC
+- **Collection snapshot:** 2026-12-28T20:12:21Z UTC
 
 ## Popularity signal
 

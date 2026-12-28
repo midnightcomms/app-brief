@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/de.schmidhuberj.DieBahn
-updated_utc: '2026-12-28T16:41:45Z'
+updated_utc: '2026-12-28T20:12:21Z'
 status: completed
 research_brief: railway
 app_id: de.schmidhuberj.DieBahn
@@ -23,11 +23,11 @@ app_id: de.schmidhuberj.DieBahn
 - **Store product ID:** `de.schmidhuberj.DieBahn`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/de.schmidhuberj.DieBahn) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/de.schmidhuberj.DieBahn)
-- **Collection snapshot:** 2026-12-23T16:35:06Z UTC
+- **Collection snapshot:** 2026-12-28T20:12:21Z UTC
 
 ## Popularity signal
 
-Position 192 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 244 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

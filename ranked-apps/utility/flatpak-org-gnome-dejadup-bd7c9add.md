@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/org.gnome.DejaDup
-updated_utc: '2026-12-26T21:28:01Z'
+updated_utc: '2026-12-28T20:12:21Z'
 status: completed
 research_brief: deja-dup-backups
 app_id: org.gnome.DejaDup
@@ -23,11 +23,11 @@ app_id: org.gnome.DejaDup
 - **Store product ID:** `org.gnome.DejaDup`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/org.gnome.DejaDup) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/org.gnome.DejaDup)
-- **Collection snapshot:** 2026-12-23T16:35:06Z UTC
+- **Collection snapshot:** 2026-12-28T20:12:21Z UTC
 
 ## Popularity signal
 
-Position 169 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 165 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

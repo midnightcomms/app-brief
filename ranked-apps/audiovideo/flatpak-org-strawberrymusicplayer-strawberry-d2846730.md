@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/org.strawberrymusicplayer.strawberry
-updated_utc: '2026-12-25T16:32:38Z'
+updated_utc: '2026-12-28T20:12:21Z'
 status: completed
 research_brief: strawberry-music-player
 app_id: org.strawberrymusicplayer.strawberry
@@ -23,11 +23,11 @@ app_id: org.strawberrymusicplayer.strawberry
 - **Store product ID:** `org.strawberrymusicplayer.strawberry`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/org.strawberrymusicplayer.strawberry) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/org.strawberrymusicplayer.strawberry)
-- **Collection snapshot:** 2026-12-23T16:35:06Z UTC
+- **Collection snapshot:** 2026-12-28T20:12:21Z UTC
 
 ## Popularity signal
 
-Position 177 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 174 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 
