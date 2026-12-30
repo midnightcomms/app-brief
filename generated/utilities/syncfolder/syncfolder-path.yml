@@ -1,0 +1,24 @@
+title: SyncFolder Application Path Presence
+id: 9d7246af-8367-55a7-8c5f-697cdfa6cd07
+description: Finds SyncFolder process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://syncfolder.compuwise.be/en/faq
+- https://syncfolder.compuwise.be/en/guide/command-line
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SyncFolder.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\38124JosHuybrighs.SyncFolder_
+  condition: selection_name and selection_path

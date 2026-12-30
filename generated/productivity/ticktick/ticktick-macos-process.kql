@@ -1,0 +1,7 @@
+// Application: TickTick
+// Category: productivity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where (FileName =~ "TickTick" and FolderPath =~ "/Applications/TickTick.app/Contents/MacOS/TickTick")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

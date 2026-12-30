@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Pine%20Player
+  scope_note: Live NVD keyword search found no exact Pine Player product CPE. Bundled media components require separate version-specific review.
+cves: []
+checked_utc: '2026-12-30T00:09:00Z'
+window_start_utc: '2026-06-30'

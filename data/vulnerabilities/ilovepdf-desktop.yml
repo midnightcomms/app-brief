@@ -2,10 +2,8 @@ cpe:
   status: not-found
   identifiers: []
   source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=iLovePDF%20Desktop
-  scope_note: >-
-    The NVD CPE API returned zero candidates for "iLovePDF Desktop" on 2026-12-10.
-    The NVD CVE keyword search also returned zero results. Web and mobile
-    variants are excluded; this is not proof of no vulnerabilities.
+  scope_note: Exact-name NVD CPE and CVE keyword searches returned zero records on 2026-12-29. Other platform, web, and similarly
+    named products are excluded; this is not evidence of no vulnerabilities.
 cves: []
-checked_utc: '2026-12-10T13:09:07Z'
-window_start_utc: '2026-06-10'
+checked_utc: '2026-12-29T23:43:48Z'
+window_start_utc: '2026-06-29'

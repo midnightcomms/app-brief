@@ -508,7 +508,11 @@ for href, source_rows in reviewed_by_page.items():
     assert card['data-chart'] == 'true'
     assert all(str(row['source_id']).lower() in card['data-search'] for row in source_rows)
     assert all(row['supported_os'][0].lower() in card['data-os'].split() for row in source_rows)
-    assert set(card['data-chart-os'].split()) == {row['supported_os'][0].lower() for row in source_rows}
+    assert set(card['data-chart-completed-os'].split()) == {
+        row['supported_os'][0].lower() for row in source_rows}
+    assert set(card['data-chart-os'].split()) == (
+        set(card['data-chart-completed-os'].split()) |
+        set(card['data-chart-in-progress-os'].split()))
 for group in manifest['product_groups']:
     href = group['page']
     assert sum(card['href'] == href for card in cards) == 1

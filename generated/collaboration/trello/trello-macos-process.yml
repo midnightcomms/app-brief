@@ -4,7 +4,7 @@ description: Finds macOS processes associated with Trello; corroborate with pack
   and path evidence.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-29'
 references:
 - https://community.atlassian.com/forums/discussion/2792953/is-anyone-else-unable-to-use-the-trello-desktop-app-since-last-update-on-mac-os
 falsepositives:

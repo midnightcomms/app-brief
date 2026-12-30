@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Samsung+Pass+Windows
+  scope_note: No CPE was verified for the Windows SamsungPass Store family. Samsung Pass mobile findings cannot be assigned to this PC client by product name alone.
+cves: []
+checked_utc: '2026-12-29T23:42:06Z'
+window_start_utc: '2026-06-29'

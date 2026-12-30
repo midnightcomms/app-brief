@@ -4,7 +4,7 @@ description: Finds network connections by Windows processes associated with One 
   Viewer; review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-29'
 references:
 - https://www.advanceduninstaller.com/One-Photo-Viewer-32a069b21755eabe428a8700576493f5-application.htm
 falsepositives:

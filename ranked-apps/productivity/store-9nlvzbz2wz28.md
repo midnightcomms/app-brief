@@ -8,8 +8,9 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NLVZBZ2WZ28?market=BG&languages=en-US
-updated_utc: '2026-12-23T16:35:06Z'
-status: in-progress
+updated_utc: '2026-12-29T23:43:48Z'
+status: completed
+research_brief: ilovepdf-desktop
 store_id: 9NLVZBZ2WZ28
 ---
 
@@ -41,5 +42,5 @@ Germany | 237 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store
 
 ## Status
 
-**In progress.**
-This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.
+**Completed.**
+A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/ilovepdf-desktop/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The vendor offers iLovePDF Desktop through Microsoft Store and separate business installers for Windows. The sourced iLovePDF.exe and C:\\Program Files\\iLovePDF\\iLovePDF.exe are from conventional Windows installer version 2.1.24, not a measured Store MSIX. The process detection is path guarded to that installer footprint. Verify the Store package family ILOVEPDFS.L.iLovePDF-PDFReaderandEditor\_0q01bhdkqq106, executable, version, and signer before attributing a hit to the Store build. The chart position is a popularity signal, not evidence of use on a particular endpoint.

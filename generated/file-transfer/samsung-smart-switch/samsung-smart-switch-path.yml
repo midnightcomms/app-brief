@@ -1,0 +1,24 @@
+title: Samsung Smart Switch Application Path Presence
+id: a5241149-fe19-5716-8f4d-26a6e4932945
+description: Finds Samsung Smart Switch process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.advanceduninstaller.com/Smart-Switch-6dc852a3809394f3b46427b8d70877d7-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SmartSwitchPC.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Samsung\Smart Switch PC\SmartSwitchPC.exe
+  condition: selection_name and selection_path

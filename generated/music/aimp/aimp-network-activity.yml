@@ -1,0 +1,24 @@
+title: AIMP Process Network Activity
+id: c87ed0b7-c3b2-551c-975b-2aec0dcf37b1
+description: Finds network connections by Windows processes associated with AIMP;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.aimp.ru/forum/index.php?topic=74775.0
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \AIMP.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\25018ArtemIzmaylov\.AIMP_[^\\]*__4hdg3aaevdv22\\AIMP\.exe$
+  condition: selection_name and selection_path

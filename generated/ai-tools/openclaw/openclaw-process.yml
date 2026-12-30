@@ -1,0 +1,24 @@
+title: OpenClaw Windows Hub Application Process Presence
+id: 279be082-d3c0-5a88-9805-ac989e69157b
+description: Finds Windows processes associated with OpenClaw Windows Hub for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://github.com/openclaw/openclaw-windows-node/blob/main/src/OpenClaw.Tray.WinUI/Package.appxmanifest
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \OpenClaw.Tray.WinUI.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\OpenClawFoundation.OpenClaw_
+  condition: selection_name and selection_path

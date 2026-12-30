@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Windows+Sound+Recorder
+  scope_note: No NVD CPE was verified for Microsoft Store item 9WZDNCRFHWKN and the Microsoft.WindowsSoundRecorder package. Operating-system or unrelated sound-recorder CPEs are not equivalent.
+cves: []
+checked_utc: '2026-12-29T23:42:06Z'
+window_start_utc: '2026-06-29'

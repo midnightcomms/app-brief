@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  historical_only: true
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=VPN%20Unlimited
+  scope_note: NVD's only matching CPE is for historical VPN Unlimited 4.2.0 on macOS, so it is not mapped to the current Windows Store or standalone build. Older Windows CVE-2020-37101 is outside the six-month window and requires its own version check.
+cves: []
+checked_utc: '2026-12-30T00:01:40Z'
+window_start_utc: '2026-06-30'

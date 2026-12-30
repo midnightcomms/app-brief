@@ -1,0 +1,9 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:apple:compressor:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Apple%20Compressor
+  scope_note: NVD identifies historical Apple Compressor releases. Current 6.0 Store and Creator Studio package applicability to each historical CPE version or CVE requires explicit version and package review.
+cves: []
+checked_utc: '2026-12-29T23:59:50Z'
+window_start_utc: '2026-06-29'

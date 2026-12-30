@@ -1,0 +1,23 @@
+title: Project Plan 365 Application Path Presence
+id: d4170cd8-9445-5509-88c8-a8a5c4b1d937
+description: Finds Project Plan 365 process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.processchecker.com/file/ProjectPlan.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ProjectPlan.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\05980FDA.ProjectPlan365_
+  condition: selection_name and selection_path

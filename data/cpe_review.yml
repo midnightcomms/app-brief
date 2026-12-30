@@ -2770,3 +2770,304 @@ twofa-guard:
   scope_note: NVD search did not establish an exact CPE for the reviewed 2FAGuard product. Similar names and other editions
     are excluded.
   search_term: 2FAGuard
+hiddify-proxyvpn:
+  status: not-found
+  families: []
+  scope_note: NVD CPE keyword search did not return an exact Hiddify client product CPE; bundled VPN engine components have separate scope.
+  search_term: Hiddify
+gdevelop:
+  status: not-found
+  families: []
+  scope_note: NVD CPE keyword search did not return an exact GDevelop desktop CPE; CVE-2026-112303 is recorded from its product-specific CNA advisory.
+  search_term: GDevelop
+naps2:
+  status: not-found
+  families: []
+  scope_note: NVD CPE keyword search did not return an exact NAPS2 product CPE; bundled components have separate applicability.
+  search_term: NAPS2
+mgba:
+  status: not-found
+  families: []
+  scope_note: NVD CPE keyword search did not return an exact mGBA product CPE; bundled components and frontends have separate applicability.
+  search_term: mGBA
+openshot-video-editor:
+  status: not-found
+  families: []
+  scope_note: NVD CPE keyword search did not establish an exact OpenShot Video Editor product CPE; CVE-2026-134704 is recorded from a product-specific CNA record.
+  search_term: OpenShot
+stud:
+  status: not-found
+  families: []
+  scope_note: NVD CPE keyword search did not establish an exact CatPieLeaf Stud product CPE; Roblox and bundled Rosemary are separate product scopes.
+  search_term: CatPieLeaf Stud
+desktop-plus:
+  status: not-found
+  families: []
+  scope_note: NVD CPE keyword search did not establish an exact Desktop Plus fork CPE; GitHub Desktop and similarly named extensions are separate products.
+  search_term: Desktop Plus
+samsung-smart-switch:
+  status: matched
+  families:
+  - cpe:2.3:a:samsung:smart_switch_pc:*:*:*:*:*:*:*:*
+  scope_note: Exact PC product family in NVD; current Store version applicability not established. Separate Android
+    CPE family excluded.
+  search_term: Samsung Electronics Co., Ltd.
+x-vpn:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE for the Windows X-VPN client; do not transfer platform-specific findings to the Store
+    package.
+  search_term: LIGHTNINGLINK NETWORKS PTE. LTD.
+kali-linux:
+  status: not-found
+  families: []
+  scope_note: NVD's exact-name application CPE search returned no current Store WSL launcher identity; Kali operating-system
+    or individual tool CPEs do not describe this Windows package.
+  search_term: kali linux
+power-bi-report-builder:
+  status: not-found
+  families: []
+  scope_note: NVD's exact-name search returned no product-specific application CPE for this Windows authoring client;
+    Power BI service and other Report Builder editions are not substituted.
+  search_term: power bi report builder
+shapr3d:
+  status: not-found
+  families: []
+  scope_note: The reviewed exact-name NVD search returned no current Shapr3D application CPE; similarly named products
+    or dependencies are excluded.
+  search_term: shapr3d
+aimp:
+  status: not-found
+  families: []
+  scope_note: The reviewed exact-name NVD search returned no application CPE for the AIMP Store edition; other similarly
+    named software is excluded.
+  search_term: aimp
+smartthings:
+  status: not-found
+  families: []
+  scope_note: The reviewed exact Windows-app search returned no CPE for this Store client; SmartThings hubs, mobile
+    applications, and device firmware are separate scopes.
+  search_term: smartthings
+surface-diagnostic-toolkit:
+  status: not-found
+  families: []
+  scope_note: NVD's reviewed exact-name search returned no product-specific application CPE for this toolkit; Surface
+    firmware, drivers, and other diagnostic software are separate.
+  search_term: surface diagnostic toolkit
+fantastical-calendar:
+  status: not-found
+  families: []
+  scope_note: NVD's reviewed exact-name search returned no Fantastical application CPE; calendar providers and plug-ins
+    are separate product scopes.
+  search_term: fantastical calendar
+winzip-microsoft-store-edition:
+  status: not-found
+  families: []
+  scope_note: NVD's reviewed exact-edition search returned no Store-specific CPE. Generic WinZip application CPEs
+    exist but cannot be assumed to describe this subscription package without version evidence.
+  search_term: winzip microsoft store edition
+samsung-flow:
+  status: matched
+  families:
+  - cpe:2.3:a:samsung:samsung_flow:-:*:*:*:*:windows:*:*
+  scope_note: The Windows-tagged Samsung Flow CPE is product-specific but does not encode the Microsoft Store package
+    family. Android Samsung Flow CVEs must not be assigned to this PC package by product name alone.
+  search_term: samsung flow
+pipifier:
+  status: not-found
+  families: []
+  scope_note: NVD CPE keyword search did not establish an exact PiPifier product CPE; Safari platform vulnerabilities are separate scope.
+  search_term: PiPifier
+arduino-ide:
+  status: not-found
+  families: []
+  scope_note: The live NVD Arduino IDE keyword search returned CPEs for IDE 2.x, but no exact CPE for this charted
+    IDE 1.x Microsoft Store package. Do not transfer IDE 2.x findings.
+  search_term: arduino ide
+em-client:
+  status: not-found
+  families: []
+  scope_note: NVD lists historical emclient:emclient and emclient:em_client CPE families, but the live exact-phrase
+    search found no version 11 MSIX mapping. Do not apply legacy CPE versions to the current vendor MSIX.
+  search_term: em client
+galaxy-buds-windows:
+  status: not-found
+  families: []
+  scope_note: No CPE was established for Windows Store Galaxy Buds item 9NHTLWTKFZNB and its BudsManager.exe client.
+    Earbud firmware and unrelated third-party managers are separate products.
+  search_term: galaxy buds windows
+ngrok:
+  status: not-found
+  families: []
+  scope_note: The live NVD CPE keyword search returned no exact official ngrok Agent CPE. npm wrappers and similarly
+    named tunneling alternatives are separate products.
+  search_term: ngrok
+proton-pass-for-safari:
+  status: not-found
+  families: []
+  scope_note: Live NVD keyword search returned no exact CPE for the Safari extension wrapper. Proton Pass desktop,
+    browser-extension, and service findings require separate component review.
+  search_term: proton pass for safari
+samsung-pass-windows:
+  status: not-found
+  families: []
+  scope_note: No CPE was verified for the Windows SamsungPass Store family. Samsung Pass mobile findings cannot
+    be assigned to this PC client by product name alone.
+  search_term: samsung pass windows
+syncfolder:
+  status: not-found
+  families: []
+  scope_note: The live NVD CPE keyword search returned no exact CPE for Jos Huybrighs' Windows Store SyncFolder;
+    similarly named SyncFolders software is excluded.
+  search_term: syncfolder
+ticktick:
+  status: not-found
+  families: []
+  scope_note: No product-and-macOS-specific CPE was established for Mac App Store item 966085870. Recent TickTick
+    Android advisories do not establish a vulnerability of the macOS client.
+  search_term: ticktick
+windows-sound-recorder:
+  status: not-found
+  families: []
+  scope_note: No NVD CPE was verified for Microsoft Store item 9WZDNCRFHWKN and the Microsoft.WindowsSoundRecorder
+    package. Operating-system or unrelated sound-recorder CPEs are not equivalent.
+  search_term: windows sound recorder
+wsl-ui:
+  status: not-found
+  families: []
+  scope_note: The live NVD CPE keyword search returned no exact Octasoft WSL UI CPE; Windows Subsystem for Linux
+    and guest distribution issues are separate component scopes.
+  search_term: wsl ui
+virtualdj:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD name search did not establish a current Atomix VirtualDJ macOS application CPE tied
+    to App Store item 1061963639. Historical Virtual DJ VDJ records under another publisher must not be mapped to
+    this build by name alone.
+  search_term: virtualdj
+mainstage:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD keyword search returned no MainStage product CPE; operating-system and Logic Pro
+    vulnerabilities are not automatically MainStage findings.
+  search_term: mainstage
+screenpresso:
+  status: not-found
+  families: []
+  scope_note: No Learnpulse Screenpresso application CPE was returned. A name-matching 2026 CVE concerns FFmpeg's
+    Screenpresso-format decoder, not a verified vulnerability in this client.
+  search_term: screenpresso
+focus-to-do:
+  status: not-found
+  families: []
+  scope_note: The reviewed exact-name NVD CPE and CVE keyword searches returned no product records; this does not
+    establish absence of vulnerabilities.
+  search_term: focus to do
+anlink:
+  status: not-found
+  families: []
+  scope_note: No exact ECOLINK AnLink Android mirroring client CPE was established; similarly named products are
+    excluded.
+  search_term: AnLink
+kde-connect:
+  status: matched
+  families:
+  - cpe:2.3:a:kde:kdeconnect:*:*:*:*:*:*:*:*
+  scope_note: NVD lists KDEConnect desktop-family versions under this name. The exact Store AppX package version
+    and platform applicability require local validation; Android and protocol-only findings must be separately scoped.
+  search_term: kde connect
+openclaw:
+  status: not-found
+  families: []
+  scope_note: NVD returned no exact OpenClaw Windows Node CPE. Do not transfer broader OpenClaw npm package CPEs
+    to the Windows Store Companion.
+  search_term: openclaw
+project-plan-365:
+  status: not-found
+  families: []
+  scope_note: Live NVD keyword search returned no exact Housatonic Project Plan 365 CPE on 2026-12-29.
+  search_term: project plan 365
+motion:
+  status: matched
+  families:
+  - cpe:2.3:a:apple:motion:*:*:*:*:*:*:*:*
+  scope_note: NVD identifies older Apple Motion 5.0.x releases. The current 7.0 Mac App Store item is the same product
+    family, but its version applicability has not been established from the historical CPE dictionary.
+  search_term: motion
+compressor:
+  status: matched
+  families:
+  - cpe:2.3:a:apple:compressor:*:*:*:*:*:*:*:*
+  scope_note: NVD identifies historical Apple Compressor releases. Current 6.0 Store and Creator Studio package
+    applicability to each historical CPE version or CVE requires explicit version and package review.
+  search_term: compressor
+outline-client:
+  status: not-found
+  families: []
+  scope_note: Live NVD keyword search returned no exact Outline Client CPE on 2026-12-29; do not mix Client, Manager,
+    server, and Shadowsocks scopes.
+  search_term: outline client
+vpn-unlimited:
+  status: not-found
+  families: []
+  scope_note: NVD's only matching CPE is for historical VPN Unlimited 4.2.0 on macOS, so it is not mapped to the
+    current Windows Store or standalone build. Older Windows CVE-2020-37101 is outside the six-month window and
+    requires its own version check.
+  search_term: vpn unlimited
+musescore-3:
+  status: not-found
+  families: []
+  scope_note: The reviewed NVD exact MuseScore 3 CPE search did not establish a product CPE; do not merge legacy
+    Store version 3.3.4 with MuseScore Studio 4 by name alone.
+  search_term: musescore 3
+adblock-plus-for-safari:
+  status: not-found
+  families: []
+  scope_note: Live NVD search returned no exact CPE for this Mac App Store Safari host. Broader Adblock Plus CPEs
+    refer to other browser-specific builds and cannot establish this package's six-month CVE count.
+  search_term: adblock plus for safari
+hand-mirror:
+  status: not-found
+  families: []
+  scope_note: No exact NVD CPE product mapping was established for Rafael Conde's Hand Mirror. The NVD API was unavailable
+    during review, so the CVE count is unestablished; other mirror products are excluded.
+pine-player:
+  status: not-found
+  families: []
+  scope_note: Live NVD keyword search found no exact Pine Player product CPE. Bundled media components require separate
+    version-specific review.
+  search_term: pine player
+wayback-machine-safari:
+  status: not-found
+  families: []
+  scope_note: Live NVD search returned no exact product CPE for the Internet Archive Mac Safari app; website and
+    backend findings have separate scope.
+  search_term: wayback machine safari
+cewe-fotowelt:
+  status: not-found
+  families: []
+  scope_note: NVD exact-name CPE search returned no CEWE Fotowelt product CPE; there is no verified mapping for
+    either Store package or conventional installer.
+  search_term: CEWE Fotowelt
+arcgis-earth:
+  status: matched
+  families:
+  - cpe:2.3:a:esri:arcgis_earth:*:*:*:*:*:*:*:*
+  scope_note: NVD CVE-2021-29100 identifies the ArcGIS Earth CPE and limits that old issue to versions 1.11.0 and
+    earlier. NVD API was unavailable for the current six-month count. ArcGIS Server, Enterprise, and Pro are separate
+    products.
+  search_term: Esri ArcGIS Earth
+samsung-update:
+  status: not-found
+  families: []
+  scope_note: No Samsung Update product CPE was returned by NVD exact-name search. CVE-2026-21175 is included from
+    Samsung's product-specific November 2026 PC advisory and requires local version review.
+  search_term: Samsung Update
+xmind:
+  status: matched
+  families:
+  - cpe:2.3:a:xmind:xmind:*:*:*:*:*:*:*:*
+  scope_note: Product-family CPE appears in CVE-2026-0777 affected-software references. Vendor reportedly mitigated
+    that February 2026 attachment issue in 26.02; it predates the six-month table. NVD API was unavailable for current
+    six-month count.
+  search_term: Xmind

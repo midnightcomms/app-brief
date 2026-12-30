@@ -48,31 +48,6 @@ groups:
     corroboration_party: first-party
     scope_note: The vendor download page links this exact Mac App Store ID, whose publisher display name
       is FABA S.R.L.
-- slug: thunderbird-esr
-  title: Thunderbird ESR
-  category: productivity
-  publisher: MZLA Technologies / Thunderbird
-  identity_evidence: https://support.mozilla.org/en-US/kb/choosing-thunderbird-release-channel
-  identity_party: first-party
-  scope_note: Thunderbird documents its Extended Support Release as a distinct desktop release channel.
-    Thunderbird's website configuration links the exact Microsoft Store ID, and Thunderbird support documents
-    the exact current ESR Flathub ID. These are Windows and Linux distribution routes for the ESR product,
-    with separate package identities and no implied endpoint indicators.
-  members:
-  - source_type: windows
-    source_id: 9PM5VM1S3VMQ
-    identity_source: https://www.microsoft.com/en-us/p/mozilla-thunderbird-esr/9pm5vm1s3vmq
-    corroboration_source: https://github.com/thunderbird/thunderbird-website/blob/master/settings.py
-    corroboration_party: first-party
-    scope_note: The official Thunderbird website settings link this exact Microsoft Store ID; the store
-      listing names Mozilla Thunderbird ESR.
-  - source_type: linux
-    source_id: org.mozilla.thunderbird_esr
-    identity_source: https://flathub.org/apps/org.mozilla.thunderbird_esr
-    corroboration_source: https://support.mozilla.org/en-US/kb/channel-choices-thunderbird-snap-and-flatpak
-    corroboration_party: first-party
-    scope_note: Official Thunderbird support names this exact lower-case ESR Flatpak ID after the May
-      2026 channel migration; the older org.mozilla.Thunderbird ID is distinct historical context.
 - slug: vpn-super-unlimited
   title: VPN Super Unlimited
   category: vpn

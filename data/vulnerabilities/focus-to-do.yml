@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Focus%20To-Do
+  scope_note: The reviewed exact-name NVD CPE and CVE keyword searches returned no product records; this does not establish absence of vulnerabilities.
+cves: []
+checked_utc: '2026-12-29T23:52:00Z'
+window_start_utc: '2026-06-29'

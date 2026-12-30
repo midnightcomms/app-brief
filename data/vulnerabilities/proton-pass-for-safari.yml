@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Proton%20Pass%20for%20Safari
+  scope_note: Live NVD keyword search returned no exact CPE for the Safari extension wrapper. Proton Pass desktop, browser-extension, and service findings require separate component review.
+cves: []
+checked_utc: '2026-12-29T23:46:00Z'
+window_start_utc: '2026-06-29'

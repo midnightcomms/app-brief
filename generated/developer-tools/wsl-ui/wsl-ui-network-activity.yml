@@ -1,0 +1,24 @@
+title: WSL UI Process Network Activity
+id: 39dcc505-973f-56a8-9036-abcebfade94b
+description: Finds network connections by Windows processes associated with WSL UI;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://wsl-ui.octasoft.co.uk/blog/building-wsl-ui-microsoft-store
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \wsl-ui.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\OctasoftLtd.wslui_
+  condition: selection_name and selection_path

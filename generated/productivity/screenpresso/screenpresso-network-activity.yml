@@ -1,0 +1,24 @@
+title: Screenpresso Process Network Activity
+id: 52c1f8d8-f033-5f9c-8f7c-cadc0e29567f
+description: Finds network connections by Windows processes associated with Screenpresso;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.en.screenpresso.com/support/does-not-start-with-windows/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Screenpresso.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Learnpulse\Screenpresso\Screenpresso.exe
+  condition: selection_name and selection_path

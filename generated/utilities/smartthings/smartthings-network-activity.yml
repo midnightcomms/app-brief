@@ -1,0 +1,22 @@
+title: SmartThings Process Network Activity
+id: 2e40d6d9-ca18-5978-b3a1-1e8729c1dbe2
+description: Finds network connections by Windows processes associated with SmartThings;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.file.net/prozess/smartthingsservice.exe.html
+- https://www.glarysoft.com/startups/smartthings/smartthingsexe/600130
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \SmartThingsService.exe
+  condition: selection

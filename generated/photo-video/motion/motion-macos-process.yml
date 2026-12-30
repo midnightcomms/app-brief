@@ -1,0 +1,20 @@
+title: Motion macOS Process Presence
+id: 7eddb250-4462-56fc-90ac-33afb1c90df6
+description: Finds macOS processes associated with Motion; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://forums.macrumors.com/threads/macos-15-sequoia-on-unsupported-macs-thread.2428654/page-177
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/Motion.app/Contents/MacOS/Motion
+  condition: selection_guarded_1

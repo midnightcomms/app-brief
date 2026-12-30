@@ -1,0 +1,21 @@
+title: ArcGIS Earth Application Process Presence
+id: fcf27fc4-a8e4-5a23-81b8-c6eb76b143bb
+description: Finds Windows processes associated with ArcGIS Earth for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-30'
+references:
+- https://www.advanceduninstaller.com/ArcGIS-Earth-162f45cc8cafd4e7a1a443e5559db25b-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ArcGISEarth.exe
+  condition: selection

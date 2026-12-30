@@ -1,0 +1,20 @@
+title: Pine Player macOS Process Presence
+id: 8d18e063-d362-5c76-be0e-121b05b9c231
+description: Finds macOS processes associated with Pine Player; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-30'
+references:
+- https://develop.doesitarm.com/app/pine-player/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/Pine Player.app/Contents/MacOS/Pine Player
+  condition: selection_guarded_1

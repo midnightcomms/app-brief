@@ -1,0 +1,24 @@
+title: Galaxy Buds for Windows Application Process Presence
+id: f40e0282-b149-535a-b66d-7ff9935d655e
+description: Finds Windows processes associated with Galaxy Buds for Windows for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://r1.community.samsung.com/t5/%EC%9B%A8%EC%96%B4%EB%9F%AC%EB%B8%94-%EC%9B%8C%EC%B9%98-%EB%B2%84%EC%A6%88-%EA%B8%B0%ED%83%80/windows-10-%EC%8B%9C%EC%9E%91%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-galaxy-buds-quick-controls-%EC%9D%B4-%EC%9E%91%EB%8F%99%ED%95%98%EC%A7%80-%EC%95%8A%EC%9D%8C/td-p/28497484
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \BudsManager.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\SAMSUNGELECTRONICSCO\.LTD\.GalaxyBuds_[^\\]*__3c1yjt4zspk6g\\BudsManager\.exe$
+  condition: selection_name and selection_path

@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Project%20Plan%20365
+  scope_note: Live NVD keyword search returned no exact Housatonic Project Plan 365 CPE on 2026-12-29.
+cves: []
+checked_utc: '2026-12-29T23:56:36Z'
+window_start_utc: '2026-06-29'

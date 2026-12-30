@@ -8,8 +8,9 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9NDGWM32BNXK?market=US&languages=en-US
-updated_utc: '2026-12-23T16:35:06Z'
-status: in-progress
+updated_utc: '2026-12-29T23:30:00Z'
+status: completed
+research_brief: hiddify-proxyvpn
 store_id: 9NDGWM32BNXK
 ---
 
@@ -34,5 +35,5 @@ Germany | 529 | [Microsoft Store PC chart](https://www.microsoft.com/de-de/store
 
 ## Status
 
-**In progress.**
-This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.
+**Completed.**
+A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/hiddify-proxyvpn/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The exact Store listing names Hiddify ProxyVPN by Hiddify, and the publisher documents the Hiddify.App.Win MSIX identity and Hiddify.exe Windows build. The Store-installed image path and current signature were not sampled; corroborate both on the endpoint. The chart position is a popularity signal, not evidence of use on a particular endpoint.

@@ -1,0 +1,7 @@
+// Application: VirtualDJ
+// Category: music
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where (FileName =~ "VirtualDJ" and FolderPath =~ "/Applications/VirtualDJ.app/Contents/MacOS/VirtualDJ")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

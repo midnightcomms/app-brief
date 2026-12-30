@@ -1,0 +1,24 @@
+title: VPN Unlimited Application Path Presence
+id: ce273991-31fd-548f-9473-2f29b60cefe7
+description: Finds VPN Unlimited process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-30'
+references:
+- https://www.advanceduninstaller.com/VPN-Unlimited-9_0_5-a15a7e15822f9e23832d2ac3357c4ee5-application.htm
+- https://www.vpnunlimited.com/help/manuals/windows-10
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \vpn-unlimited.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\VPN Unlimited\
+  condition: selection_name and selection_path

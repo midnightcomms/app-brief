@@ -1,0 +1,25 @@
+title: VPN Unlimited Process Network Activity
+id: cc97ff09-df02-5a1f-8445-c755acce69dc
+description: Finds network connections by Windows processes associated with VPN Unlimited;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-30'
+references:
+- https://www.advanceduninstaller.com/VPN-Unlimited-9_0_5-a15a7e15822f9e23832d2ac3357c4ee5-application.htm
+- https://www.vpnunlimited.com/help/manuals/windows-10
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \vpn-unlimited.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\VPN Unlimited\
+  condition: selection_name and selection_path

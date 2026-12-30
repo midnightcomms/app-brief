@@ -1,0 +1,21 @@
+title: Desktop Plus Linux Process Presence
+id: e43c244f-ad5e-5ca9-99e7-9c87320aec1c
+description: Finds Linux processes associated with Desktop Plus; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://github.com/flathub/org.desktop_plus.desktop-plus/blob/master/org.desktop_plus.desktop-plus.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /desktop-plus
+  condition: selection

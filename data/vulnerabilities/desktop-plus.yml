@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Desktop%20Plus
+  scope_note: No exact Desktop Plus fork CPE was established; GitHub Desktop and same-name extensions have separate scope.
+cves: []
+checked_utc: '2026-12-29T23:43:35Z'
+window_start_utc: '2026-06-29'

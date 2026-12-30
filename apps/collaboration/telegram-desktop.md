@@ -6,15 +6,16 @@ summary: Cloud messaging client with chats, channels, file transfer, and multi-d
   access.
 vendor: Telegram
 website: https://telegram.org/
-updated: '2026-12-25'
-updated_utc: '2026-12-25T16:40:36Z'
+updated: '2026-12-29'
+updated_utc: '2026-12-29T23:32:17Z'
 supported_os:
 - name: Windows
   scope: Desktop client; feature and version support follow the linked vendor requirements.
   source: https://telegram.org/apps
 - name: macOS
-  scope: Desktop client; feature and version support follow the linked vendor requirements.
-  source: https://telegram.org/apps
+  scope: Telegram Lite Mac App Store item 946399090 is the cross-platform Telegram Desktop client; a distinct native Telegram for macOS item is 747648890.
+  source: https://telegram.org/faq
+  source_party: first-party
 - name: Linux
   scope: Desktop client; feature and version support follow the linked vendor requirements.
   source: https://telegram.org/apps
@@ -39,12 +40,22 @@ indicators:
 platform_indicators:
   macOS:
     processes:
+    - value: Telegram Lite
+      role: Mac App Store Telegram Lite executable observed in a Telegram Desktop project issue; require its distinct full bundle image path.
+      image_path_guard: /Applications/Telegram Lite.app/Contents/MacOS/Telegram Lite
+      source: https://github.com/telegramdesktop/tdesktop/issues/28558
+      source_party: third-party
     - value: Telegram
       role: Telegram Desktop 6.9.1 executable observed from the official website build; shared name, context only
       source: https://github.com/telegramdesktop/tdesktop/issues/30795
       source_party: third-party
       detect: false
     paths:
+    - value: /Applications/Telegram Lite.app/Contents/MacOS/Telegram Lite
+      role: Mac App Store Telegram Lite main image in a version 5.5.5 user debug log; verify current bundle ID and receipt.
+      source: https://github.com/telegramdesktop/tdesktop/issues/28558
+      source_party: third-party
+      detect: false
     - value: /Applications/Telegram.app/Contents/MacOS/Telegram
       role: Telegram Desktop 6.9.1 website build path; can overlap the separate Telegram for macOS app
       source: https://github.com/telegramdesktop/tdesktop/issues/30795
@@ -72,7 +83,9 @@ NVD CPE family: `cpe:2.3:a:telegram:telegram_desktop:*:*:*:*:*:*:*:*`. [NVD CPE 
 
 The community package manifest identifies `Telegram.exe` on Windows. [Review the source](https://github.com/ScoopInstaller/Extras/blob/master/bucket/telegram.json) alongside the observed file hash and signer. A stable default Windows executable directory was not established from the reviewed sources; confirm the observed `FolderPath` before attribution. The generated searches are presence leads; a filename can be copied or renamed.
 
-On macOS, a [Telegram Desktop 6.9.1 report](https://github.com/telegramdesktop/tdesktop/issues/30795) from an official website build logs `Telegram` at `/Applications/Telegram.app/Contents/MacOS/Telegram`. The [Homebrew telegram-desktop cask](https://formulae.brew.sh/cask/telegram-desktop) instead places its app at `/Applications/Telegram Desktop.app`; its package record does not prove the inner executable path. The separate [Telegram for macOS cask](https://formulae.brew.sh/cask/telegram) also installs `Telegram.app`. Because process and default path can overlap between these two products, the macOS entries are context only until bundle identity or signing evidence can distinguish Telegram Desktop.
+On macOS, Telegram's [official FAQ](https://telegram.org/faq) calls **Telegram Lite** the Mac App Store distribution of its multi-platform client and distinguishes it from the separate native Telegram for macOS app. The exact [Mac App Store item 946399090](https://apps.apple.com/si/app/telegram-lite/id946399090) names Telegram Lite. A [Telegram Desktop project issue with a user-supplied version 5.5.5 debug log](https://github.com/telegramdesktop/tdesktop/issues/28558) records `/Applications/Telegram Lite.app/Contents/MacOS/Telegram Lite` and the sandbox data container `~/Library/Containers/org.telegram.desktop/Data/Library/Application Support/Telegram Desktop/`. The generated macOS hunt requires the full Lite image path; confirm the current bundle identifier, App Store receipt, version, and code signature before attribution. This historical observation covers the Mac App Store edition, not every macOS Telegram Desktop download.
+
+A separate [Telegram Desktop 6.9.1 report](https://github.com/telegramdesktop/tdesktop/issues/30795) from an official website build logs `Telegram` at `/Applications/Telegram.app/Contents/MacOS/Telegram`. The [Homebrew telegram-desktop cask](https://formulae.brew.sh/cask/telegram-desktop) instead places its app at `/Applications/Telegram Desktop.app`; its package record does not prove the inner executable path. The separate [Telegram for macOS cask](https://formulae.brew.sh/cask/telegram) also installs `Telegram.app`. Because process and default path can overlap between these two products, those non-Lite macOS entries remain context only until bundle identity or signing evidence can distinguish Telegram Desktop.
 
 Telegram's [stable release channel](https://telegram.me/s/tgstable?after=668) (First party) links the Microsoft Store product ID. A [Telegram Desktop issue log](https://github.com/telegramdesktop/tdesktop/issues/30953) (Third party, user-submitted) records `Telegram.exe` in `C:\Program Files\WindowsApps\TelegramMessengerLLP.TelegramDesktop_6.8.2.0_x64__t4vj0pshhgkwm\`. The generated path filter uses the version-independent package-family prefix; verify the installed AppX identity and binary hash before attribution.
 

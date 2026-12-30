@@ -1,0 +1,24 @@
+title: Shapr3D Application Process Presence
+id: 8ffcc4b1-64f5-5339-8a01-3b65bf698a1c
+description: Finds Windows processes associated with Shapr3D for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.processchecker.com/file/Shapr3D.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \Shapr3D.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\Shapr3D\.Shapr3D_[^\\]*__j403pzjkqtqbj\\Shapr3D\.exe$
+  condition: selection_name and selection_path

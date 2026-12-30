@@ -1,0 +1,25 @@
+title: WinZip Microsoft Store Edition Application Path Presence
+id: f0357a21-ffa8-51a5-98dd-f883c39f08d0
+description: Finds WinZip Microsoft Store Edition process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://silentinstallhq.com/winzip-microsoft-store-edition-app-install-uninstall-powershell/
+- https://www.bleepingcomputer.com/forums/t/796979/possible-virus-infection/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \WzBGTToolsManager64.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\WinZipComputing\.WinZipDesktopSubscription_[^\\]*__3ykzqggjzj4z0\\WzBGTToolsManager64\.exe$
+  condition: selection_name and selection_path

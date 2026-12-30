@@ -5,26 +5,35 @@ category: security
 summary: Desktop companion for YubiKeys that manages hardware-backed one-time passwords, passkeys, PIV credentials, and key settings.
 vendor: Yubico AB
 website: https://www.yubico.com/products/yubico-authenticator/
-updated: '2026-12-25'
-updated_utc: '2026-12-25T16:43:13Z'
+updated: '2026-12-29'
+updated_utc: '2026-12-29T23:32:17Z'
 supported_os:
 - name: macOS
   scope: Official Mac App Store product 1497506650; researched process image is from a 6.x-era user report and an independently observed 7.2.3 build, so current 7.5.x path needs tenant confirmation.
   source: https://docs.yubico.com/software/yubikey/tools/authenticator/auth-guide/ykauth-download.html
   source_party: first-party
 - name: Windows
-  scope: Official Windows desktop application and Microsoft Store channel; no Windows executable or package path is asserted by this Mac-focused brief.
-  source: https://docs.yubico.com/software/yubikey/tools/authenticator/auth-guide/ykauth-download.html
-  source_party: first-party
+  scope: Microsoft Store item 9NFNG39387K0 is package YubicoAB.YubicoAuthenticator; the Store executable/path observation is from version 6.0.2 and needs current-version verification.
+  source: https://displaycatalog.mp.microsoft.com/v7.0/products/9NFNG39387K0?market=US&languages=en-US
+  source_party: third-party
 - name: Linux
   scope: Official Linux desktop direct-download build; no Linux executable path is asserted by this Mac-focused brief.
   source: https://docs.yubico.com/software/yubikey/tools/authenticator/auth-guide/ykauth-download.html
   source_party: first-party
 indicators:
-  binaries: []
-  paths: []
+  binaries:
+  - value: authenticator.exe
+    role: Yubico Authenticator 6.0.2 Windows Store main image; guard with exact package-family prefix because this basename is shared
+    source: https://www.processchecker.com/file/Authenticator.exe.html
+    source_party: third-party
+  paths:
+  - value: C:\Program Files\WindowsApps\YubicoAB.YubicoAuthenticator_
+    role: Version-independent prefix of the Store package containing observed authenticator.exe under its VFS tree
+    source: https://www.processchecker.com/file/Authenticator.exe.html
+    source_party: third-party
   domains: []
   certificates: []
+windows_process_path_guard: true
 platform_indicators:
   macOS:
     processes:
@@ -64,11 +73,13 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 
 ## Operating system support
 
-The [vendor download guide](https://docs.yubico.com/software/yubikey/tools/authenticator/auth-guide/ykauth-download.html) lists Windows, macOS, and Linux desktop editions. Its Mac App Store link resolves to exact product **1497506650**, which Apple classifies as Mac only. The endpoint detector below is scoped to that Mac application bundle; the Windows and Linux release channels require separate process and package review.
+The [vendor download guide](https://docs.yubico.com/software/yubikey/tools/authenticator/auth-guide/ykauth-download.html) lists Windows, macOS, and Linux desktop editions. Its Mac App Store link resolves to exact product **1497506650**, which Apple classifies as Mac only. The Windows [Store item 9NFNG39387K0](https://displaycatalog.mp.microsoft.com/v7.0/products/9NFNG39387K0?market=US&languages=en-US) lists `YubicoAB.YubicoAuthenticator_pjam772p9bs2g`; the Store process observation below is historical. The Linux release channel still requires separate process and package review.
 
 ## Endpoint footprint
 
 A [Yubico project issue with a user-supplied 6.x log](https://github.com/Yubico/yubioath-flutter/issues/764) records `/Applications/Yubico Authenticator.app/Contents/MacOS/Yubico Authenticator` as the main image and an architecture-specific `authenticator-helper` under the bundle's Resources directory. An [independent 7.2.3 Mach-O inspection](https://www.auul.pri.ee/wiki/Mac_OS_X_operatsioonis%C3%BCsteemi_kasutamine_f%C3%BC%C3%BCsilise_MacBook_Air_M4_arvutiga) corroborates the same main image name and path. The App Store currently lists 7.5.x, so validate the installed receipt, app version, bundle ID, and main image path before relying on this older observation. The helper path is context only because its architecture and packaging can vary. [Yubico's user guide](https://docs.yubico.com/software/yubikey/tools/authenticator/auth-guide/webdocs.pdf) names `~/Library/Containers/com.yubico.yubioath/Data/` as a sandboxed log-data area; it is not a live-installation indicator.
+
+A [third-party file observation](https://www.processchecker.com/file/Authenticator.exe.html) records `authenticator.exe` under `C:\Program Files\WindowsApps\YubicoAB.YubicoAuthenticator_6.0.2.0_x64__pjam772p9bs2g\VFS\ProgramFilesX64\Yubico\Yubico Authenticator\`. Microsoft's [current catalog record](https://displaycatalog.mp.microsoft.com/v7.0/products/9NFNG39387K0?market=US&languages=en-US) independently assigns the same package family to the ranked Windows item. The Windows detection requires the package-family prefix because `authenticator.exe` is shared by unrelated products. Version 6.0.2 is historical; compare the current Store package, installed image, and signature before concluding that a hit belongs to a newer Yubico build.
 
 ## Network telemetry
 
@@ -84,7 +95,7 @@ Apple lists **Yubico** as developer for exact Mac App Store ID 1497506650, and t
 
 ## Analyst notes
 
-The application can be legitimate on a managed endpoint yet have sensitive administrative capability over attached YubiKeys. Distinguish the 6.x-plus Flutter application from older `yubioath-desktop` binaries and from `ykman` CLI. Inspect installed app version, bundle receipt, code signature, and user session before interpreting a process hit or a key-management event.
+The application can be legitimate on a managed endpoint yet have sensitive administrative capability over attached YubiKeys. Distinguish the 6.x-plus Flutter application from older `yubioath-desktop` binaries and from `ykman` CLI. On Windows, the `authenticator.exe` name alone is not unique; check the Store package-family path. Inspect installed app version, bundle receipt, code signature, and user session before interpreting a process hit or a key-management event.
 
 ## TPRM intake considerations
 
@@ -108,3 +119,5 @@ No six-month malware or security article was verified as specifically assessing 
 - [Independent 7.2.3 Mach-O inspection](https://www.auul.pri.ee/wiki/Mac_OS_X_operatsioonis%C3%BCsteemi_kasutamine_f%C3%BC%C3%BCsilise_MacBook_Air_M4_arvutiga) (Third party; later main-image corroboration; GET reviewed 2026-12-25 UTC)
 - [Yubico investor company profile](https://investors.yubico.com/en/about-yubico/) (First party; founding and headquarters; GET reviewed 2026-12-25 UTC)
 - [Yubico installation guide](https://docs.yubico.com/software/yubikey/tools/authenticator/auth-guide/installation.html) (First party; permissions and package channel; GET reviewed 2026-12-25 UTC)
+- [Microsoft Store catalog for Windows item 9NFNG39387K0](https://displaycatalog.mp.microsoft.com/v7.0/products/9NFNG39387K0?market=US&languages=en-US) (Third party; exact Windows package identity; GET reviewed 2026-12-29 UTC)
+- [Observed 6.0.2 Windows Store executable under the package VFS tree](https://www.processchecker.com/file/Authenticator.exe.html) (Third party; historical image and path; GET reviewed 2026-12-29 UTC)

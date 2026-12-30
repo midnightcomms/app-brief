@@ -1,0 +1,7 @@
+// Application: Project Plan 365
+// Category: productivity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("ProjectPlan.exe") and (FolderPath startswith "C:\\Program Files\\WindowsApps\\05980FDA.ProjectPlan365_")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

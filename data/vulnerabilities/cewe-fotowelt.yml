@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=CEWE%20Fotowelt
+  scope_note: The reviewed exact-name NVD CPE search returned no CEWE Fotowelt product record; the Microsoft Store package and conventional desktop installer have no verified mapped CPE.
+cves: []
+checked_utc: '2026-12-30T00:11:00Z'
+window_start_utc: '2026-06-30'

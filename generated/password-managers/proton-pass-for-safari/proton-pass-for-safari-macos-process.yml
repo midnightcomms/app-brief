@@ -1,0 +1,21 @@
+title: Proton Pass for Safari macOS Process Presence
+id: 517a88bb-7165-57c2-95eb-5014928e3cc1
+description: Finds macOS processes associated with Proton Pass for Safari; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://github.com/ProtonMail/WebClients/blob/main/applications/pass-extension/safari/Proton%20Pass.xcodeproj/project.pbxproj
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/Proton Pass for Safari.app/Contents/MacOS/Proton Pass for
+      Safari
+  condition: selection_guarded_1

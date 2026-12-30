@@ -3135,3 +3135,406 @@ links:
   reviewed_utc: '2026-12-28T16:46:37Z'
   scope_note: Exact Windows Store package TimoKssler.2FAGuard_d615dpb13503t; source Package.appxmanifest matches catalog identity
     and names 2FAGuard.exe. Direct installers and portable builds use different paths and signatures.
+- source_type: windows
+  source_id: 9NDGWM32BNXK
+  brief_slug: hiddify-proxyvpn
+  identity_source: https://www.microsoft.com/en-us/p/hiddify-proxyvpn/9ndgwm32bnxk
+  reviewed_utc: '2026-12-29T23:30:00Z'
+  scope_note: The exact Store listing names Hiddify ProxyVPN by Hiddify, and the publisher documents the Hiddify.App.Win MSIX identity and Hiddify.exe Windows build. The Store-installed image path and current signature were not sampled; corroborate both on the endpoint.
+- source_type: windows
+  source_id: 9NGS8QR5D9PL
+  brief_slug: gdevelop
+  identity_source: https://www.microsoft.com/en-us/p/gdevelop/9ngs8qr5d9pl
+  reviewed_utc: '2026-12-29T23:32:00Z'
+  scope_note: Exact Store item names the GDevelop game engine editor and its publisher; the publisher documents GDevelop.exe for Windows and an official Microsoft Store distribution. The recorded direct-installer folder is context only; verify the Store package image and version locally, especially for CVE-2026-112303.
+- source_type: linux
+  source_id: com.naps2.Naps2
+  brief_slug: naps2
+  identity_source: https://flathub.org/apps/com.naps2.Naps2
+  reviewed_utc: '2026-12-29T23:35:50Z'
+  scope_note: Exact Flathub desktop ref com.naps2.Naps2; its build manifest declares command naps2 and copies the published image into /app/bin. Verify the installed Flatpak revision and process path; Windows and macOS channels have separate footprints.
+- source_type: linux
+  source_id: io.mgba.mGBA
+  brief_slug: mgba
+  identity_source: https://flathub.org/apps/io.mgba.mGBA
+  reviewed_utc: '2026-12-29T23:37:50Z'
+  scope_note: Exact Flathub desktop ref io.mgba.mGBA; its manifest declares the mgba-qt command and builds it into the /app prefix. Verify the installed revision; Windows, macOS, and other Linux channels have separate footprints.
+- source_type: linux
+  source_id: org.openshot.OpenShot
+  brief_slug: openshot-video-editor
+  identity_source: https://flathub.org/apps/org.openshot.OpenShot
+  reviewed_utc: '2026-12-29T23:39:01Z'
+  scope_note: Exact Flathub desktop ref org.openshot.OpenShot; the manifest declares openshot-qt and installs it into /app. Verify the installed revision and version; publisher AppImage, Windows, and macOS packages have separate footprints.
+- source_type: linux
+  source_id: io.github.catpieleaf.Stud
+  brief_slug: stud
+  identity_source: https://flathub.org/apps/io.github.catpieleaf.Stud
+  reviewed_utc: '2026-12-29T23:41:15Z'
+  scope_note: Exact verified Flathub desktop ref io.github.catpieleaf.Stud; the manifest declares stud and installs its rosemary helper under /app/libexec/stud. Verify installed revision; other Linux channels have separate footprints.
+- source_type: linux
+  source_id: org.desktop_plus.desktop-plus
+  brief_slug: desktop-plus
+  identity_source: https://flathub.org/apps/org.desktop_plus.desktop-plus
+  reviewed_utc: '2026-12-29T23:43:35Z'
+  scope_note: Exact verified Flathub desktop ref org.desktop_plus.desktop-plus; the wrapper executes /app/desktop-plus/desktop-plus. Verify installed revision; other desktop packaging channels have separate footprints.
+- source_type: windows
+  source_id: 9NH4F7J77CPD
+  brief_slug: samsung-smart-switch
+  identity_source: https://www.microsoft.com/de-at/p/samsung-smart-switch/9nh4f7j77cpd
+  scope_note: Samsung first-party support links this exact Store item. Windows installer 4.3.24094.1 has sourced
+    SmartSwitchPC.exe and C:\Program Files (x86)\Samsung\Smart Switch PC\SmartSwitchPC.exe. The current Store MSIX
+    executable/path was not independently measured; verify package, version, path and signature on an endpoint before
+    Store-specific attribution.
+  reviewed_utc: '2026-12-29T23:40:04Z'
+- source_type: windows
+  source_id: 9PKL3H9LWMB7
+  brief_slug: x-vpn
+  identity_source: https://www.microsoft.com/en-us/p/x-vpn-fast-vpn-secure-proxy/9pkl3h9lwmb7
+  scope_note: First-party Windows download links this exact Store product and installer. The installer distribution
+    has sourced X-VPN.exe at C:\Program Files (x86)\X-VPN\X-VPN.exe. The Store MSIX executable/path was not independently
+    measured. Historical package family and sample metadata mention Free Connected; the current Store publisher
+    and vendor site name LIGHTNINGLINK NETWORKS PTE. LTD. Verify installed distribution and signature before attribution.
+  reviewed_utc: '2026-12-29T23:40:04Z'
+- source_type: windows
+  source_id: 9NLVZBZ2WZ28
+  brief_slug: ilovepdf-desktop
+  identity_source: https://www.microsoft.com/el-gr/p/ilovepdf-pdf-reader-%CE%BA%CE%B1%CE%B9-editor/9nlvzbz2wz28
+  scope_note: The vendor offers iLovePDF Desktop through Microsoft Store and separate business installers for Windows.
+    The sourced iLovePDF.exe and C:\Program Files\iLovePDF\iLovePDF.exe are from conventional Windows installer
+    version 2.1.24, not a measured Store MSIX. The process detection is path guarded to that installer footprint.
+    Verify the Store package family ILOVEPDFS.L.iLovePDF-PDFReaderandEditor_0q01bhdkqq106, executable, version,
+    and signer before attributing a hit to the Store build.
+  reviewed_utc: '2026-12-29T23:43:48Z'
+- source_type: windows
+  source_id: 9PM6W4F0XW3H
+  brief_slug: one-photo-viewer
+  identity_source: https://www.microsoft.com/en-us/p/one-photo-viewer/9pm6w4f0xw3h
+  scope_note: The developer directly links this free Store item and a separate legacy Windows installer for the
+    same One Photo Viewer product. The sourced One Photo Viewer.exe and C:\Program Files\One Photo Viewer\ path
+    are from the conventional installer; current Store executable remains unmeasured. The Pro Store edition has
+    a separate package. Verify the free Store family 48914EllipticPhenomena.OnePhotoViewer_8w313s78tpvfc and actual
+    executable and signer before Store-build attribution.
+  reviewed_utc: '2026-12-29T23:43:48Z'
+- source_type: windows
+  source_id: 9PKR34TNCV07
+  brief_slug: kali-linux
+  identity_source: https://www.microsoft.com/en-us/p/kali-linux/9pkr34tncv07
+  reviewed_utc: '2026-12-29T23:44:22Z'
+  scope_note: The observed kali.exe WindowsApps image belongs to the Kali Linux WSL Store family; Linux distribution
+    processes inside WSL are separate.
+- source_type: windows
+  source_id: 9N3BL69HC2MC
+  brief_slug: power-bi-report-builder
+  identity_source: https://www.microsoft.com/en-us/p/power-bi-report-builder/9n3bl69hc2mc
+  reviewed_utc: '2026-12-29T23:44:22Z'
+  scope_note: Observed PowerBIReportBuilder.exe image is in the Microsoft.PowerBIReportBuilder Store package; direct
+    installers and Power BI Desktop are separate.
+- source_type: windows
+  source_id: 9N4K9QFV4XFC
+  brief_slug: shapr3d
+  identity_source: https://www.microsoft.com/en-us/p/shapr3d/9n4k9qfv4xfc
+  reviewed_utc: '2026-12-29T23:44:22Z'
+  scope_note: Observed Shapr3D.exe WindowsApps image belongs to the Shapr3D Store family; other operating-system
+    editions are separate.
+- source_type: windows
+  source_id: 9PCLLLH15SMT
+  brief_slug: aimp
+  identity_source: https://www.microsoft.com/en-us/p/aimp/9pclllh15smt
+  reviewed_utc: '2026-12-29T23:44:22Z'
+  scope_note: Observed AIMP.exe image belongs to the 25018ArtemIzmaylov.AIMP Store family; vendor says this Store
+    channel is abandoned, and direct installs differ.
+- source_type: windows
+  source_id: 9N3ZBH5V7HX6
+  brief_slug: smartthings
+  identity_source: https://www.microsoft.com/en-us/p/smartthings/9n3zbh5v7hx6
+  reviewed_utc: '2026-12-29T23:44:22Z'
+  scope_note: Observed SmartThingsService.exe image belongs to the SmartThingsWindows Store package; Samsung mobile
+    clients are separate.
+- source_type: windows
+  source_id: 9NF1MR6C60ZF
+  brief_slug: surface-diagnostic-toolkit
+  identity_source: https://www.microsoft.com/en-us/p/surface-diagnostic-toolkit/9nf1mr6c60zf
+  reviewed_utc: '2026-12-29T23:44:22Z'
+  scope_note: Observed calibration helper under Microsoft.SurfaceDiagnostics Store package is narrow; absence of
+    helper does not rule out installation.
+- source_type: macos
+  source_id: '975937182'
+  brief_slug: fantastical-calendar
+  identity_source: https://apps.apple.com/ie/app/fantastical-calendar/id975937182
+  reviewed_utc: '2026-12-29T23:44:22Z'
+  scope_note: Historical Mac App Store report ties ID 975937182 to Fantastical main image path; verify current image
+    on endpoints; Windows and other platform editions differ.
+- source_type: windows
+  source_id: 9P5FK8K82G11
+  brief_slug: winzip-microsoft-store-edition
+  identity_source: https://www.microsoft.com/en-us/p/winzip-microsoft-store-edition/9p5fk8k82g11
+  reviewed_utc: '2026-12-29T23:44:22Z'
+  scope_note: Observed Store background helper image belongs to WinZipDesktopSubscription family; absence of helper
+    does not rule out installation or archive use.
+- source_type: windows
+  source_id: 9NBLGGH5GB0M
+  brief_slug: samsung-flow
+  identity_source: https://www.microsoft.com/en-us/p/samsung-flow/9nblggh5gb0m
+  reviewed_utc: '2026-12-29T23:44:22Z'
+  scope_note: Observed SamsungFlowDesktop.exe image belongs to SamsungFlux Store family; Android Flow and Samsung
+    Continuity Service for Windows are distinct components.
+- source_type: macos
+  source_id: '1160374471'
+  brief_slug: pipifier
+  identity_source: https://apps.apple.com/us/app/pipifier/id1160374471
+  reviewed_utc: '2026-12-29T23:47:12Z'
+  scope_note: Developer README links the exact Mac App Store ID, and the Xcode project declares PiPifier.app, its Safari extension, and bundle ID. The standard Applications image path is build-derived; verify current Store receipt, image, and extension status locally.
+- source_type: windows
+  source_id: 9NBLGGH4RSD8
+  brief_slug: arduino-ide
+  scope_note: The exact Store item is Arduino IDE 1.x package ArduinoLLC.ArduinoIDE; an Arduino forum user reports
+    arduino.exe and arduino_debug.exe inside that WindowsApps package. The observation is historical; verify current
+    version and signer. Do not merge with IDE 2.
+  identity_source: https://www.microsoft.com/en-us/p/arduino-ide/9nblggh4rsd8
+  reviewed_utc: '2026-12-29T23:32:17Z'
+- source_type: macos
+  source_id: '6502835663'
+  brief_slug: proton-pass-for-safari
+  scope_note: Apple lists a mac-software app with bundle ID me.proton.pass.catalyst; the vendor Xcode project names
+    the Proton Pass for Safari.app target and executable. The process selector requires the system Applications
+    bundle path and does not prove the Safari extension is enabled or that the separate desktop app is installed.
+  identity_source: https://apps.apple.com/be/app/proton-pass-for-safari/id6502835663
+  reviewed_utc: '2026-12-29T23:32:17Z'
+- source_type: windows
+  source_id: 9NFNG39387K0
+  brief_slug: yubico-authenticator
+  scope_note: The exact ranked Store package is YubicoAB.YubicoAuthenticator; a third-party 6.0.2 installed-file
+    report places authenticator.exe under its WindowsApps VFS tree. The basename is generic, so the generated selector
+    requires the Store package-family prefix. Recheck current package version and signature.
+  identity_source: https://www.microsoft.com/en-us/p/yubico-authenticator/9nfng39387k0
+  reviewed_utc: '2026-12-29T23:32:17Z'
+- source_type: windows
+  source_id: 9MVS1J51GMK6
+  brief_slug: ngrok
+  scope_note: Exact Store product ngrok.ngrok is tied to official ngrok.exe image and a third-party WindowsApps
+    package-family path observation for 3.39.8.0. Guarded Store process and default control hostname are documented;
+    portable and package-manager builds are distinct installation channels.
+  identity_source: https://www.microsoft.com/en-us/p/ngrok/9mvs1j51gmk6
+  reviewed_utc: '2026-12-29T23:32:17Z'
+- source_type: windows
+  source_id: 9P8548KNJ2M9
+  brief_slug: wsl-ui
+  scope_note: Vendor-published MSIX manifest names OctasoftLtd.wslui, Windows.Desktop, and wsl-ui.exe; exact Store
+    catalog corroborates package identity. WindowsApps prefix is standard package-layout-derived, not a direct managed-host
+    observation.
+  identity_source: https://www.microsoft.com/en-us/p/wsl-ui/9p8548knj2m9
+  reviewed_utc: '2026-12-29T23:32:17Z'
+- source_type: macos
+  source_id: '946399090'
+  brief_slug: telegram-desktop
+  scope_note: Telegram official FAQ identifies Telegram Lite as its cross-platform Desktop client, distinct from
+    native Telegram for macOS. User debug log from version 5.5.5 gives exact /Applications/Telegram Lite.app/Contents/MacOS/Telegram
+    Lite image; detector requires full image path. Verify current App Store bundle ID, receipt, and version.
+  identity_source: https://apps.apple.com/si/app/telegram-lite/id946399090
+  reviewed_utc: '2026-12-29T23:32:17Z'
+- source_type: macos
+  source_id: '966085870'
+  brief_slug: ticktick
+  identity_source: https://apps.apple.com/ee/app/ticktick-to-do-list-calendar/id966085870
+  reviewed_utc: '2026-12-29T23:51:44Z'
+  scope_note: Mac crash report records exact App Item ID 966085870, bundle com.TickTick.task.mac, process TickTick
+    and full image path; sampled version is historical.
+- source_type: windows
+  source_id: 9MVWDZ5KX9LH
+  brief_slug: samsung-pass-windows
+  identity_source: https://www.microsoft.com/en-us/p/samsung-pass/9mvwdz5kx9lh
+  reviewed_utc: '2026-12-29T23:51:44Z'
+  scope_note: Observed SamsungPass.exe image is in SamsungPass Store package family; Samsung mobile Pass and browser
+    extensions are distinct.
+- source_type: windows
+  source_id: 9WZDNCRFHWKN
+  brief_slug: windows-sound-recorder
+  identity_source: https://www.microsoft.com/en-us/p/windows-sound-recorder/9wzdncrfhwkn
+  reviewed_utc: '2026-12-29T23:51:44Z'
+  scope_note: Observed SoundRec.exe is an older Voice Recorder image in the same Microsoft.WindowsSoundRecorder
+    Store family; current Windows 11 image may differ.
+- source_type: windows
+  source_id: 9NHTLWTKFZNB
+  brief_slug: galaxy-buds-windows
+  identity_source: https://www.microsoft.com/en-us/p/galaxy-buds/9nhtlwtkfznb
+  reviewed_utc: '2026-12-29T23:51:44Z'
+  scope_note: Observed BudsManager.exe image is in the GalaxyBuds Store family; earbud firmware and mobile managers
+    are distinct.
+- source_type: macos
+  source_id: '1061963639'
+  brief_slug: virtualdj
+  identity_source: https://apps.apple.com/bg/app/virtualdj/id1061963639
+  reviewed_utc: '2026-12-29T23:54:24Z'
+  scope_note: The ranked Mac App Store item is VirtualDJ by Atomix Development FZE. A same-product Mac crash report
+    gives the exact VirtualDJ process and /Applications/VirtualDJ.app/Contents/MacOS/VirtualDJ image, but it does
+    not establish an App Store receipt. Confirm bundle ID, installed channel, version, and signature before Store-specific
+    attribution.
+- source_type: macos
+  source_id: '6746637089'
+  brief_slug: mainstage
+  identity_source: https://apps.apple.com/ee/app/mainstage-perform-live/id6746637089
+  reviewed_utc: '2026-12-29T23:54:24Z'
+  scope_note: The exact ranked Mac App Store item is Apple's MainStage. A user who explicitly says they bought MainStage
+    from the App Store supplied a macOS 26.0.1 crash report for MainStage 3.7.1 with the process name and full application
+    image path. The current Store listing advertises a newer version, so confirm bundle ID, version, image path,
+    and signing on the endpoint before version-specific attribution.
+- source_type: windows
+  source_id: 9N3GRQTX1QPF
+  brief_slug: screenpresso
+  identity_source: https://www.microsoft.com/de-de/p/screenpresso/9n3grqtx1qpf
+  reviewed_utc: '2026-12-29T23:54:24Z'
+  scope_note: The vendor documents Screenpresso's Microsoft Store channel and separate EXE, MSI, and MSIX channels.
+    The sourced Screenpresso.exe Program Files path is from its conventional all-users installer; the Store package
+    family is Learnpulse.84085011C492_1kbmp61ey3egr, but its exact executable and installed path were not measured.
+    Confirm package, channel, version, and signature before attributing a process hit to the Store build.
+- source_type: windows
+  source_id: 9N8GPB2TK8GB
+  brief_slug: focus-to-do
+  identity_source: https://www.microsoft.com/en-us/p/focus-to-do/9n8gpb2tk8gb
+  reviewed_utc: '2026-12-29T23:54:24Z'
+  scope_note: The current Microsoft catalog package family for exact Store item 9N8GPB2TK8GB is 52299SuperElement.119436511DDC8_792yctbvabkar.
+    Third-party process observations list FocusToDo.exe under that same family for versions 6.3.5.0 through 7.0.0.0.
+    The detection combines that package root and executable name; confirm installed version, publisher, signature,
+    and package receipt on the endpoint.
+- source_type: windows
+  source_id: 9NP036014JTG
+  brief_slug: anlink
+  identity_source: https://www.microsoft.com/en-us/p/anlink/9np036014jtg
+  reviewed_utc: '2026-12-29T23:55:58Z'
+  scope_note: The ranked AnLink Store item has independent older AnLink.exe observations under the ECOLINK.AnLink
+    WindowsApps family; direct installer paths are separate. Confirm current package identity and version locally.
+- source_type: windows
+  source_id: 9N93MRMSXBF0
+  brief_slug: kde-connect
+  identity_source: https://www.microsoft.com/en-us/p/kde-connect/9n93mrmsxbf0
+  reviewed_utc: '2026-12-29T23:57:04Z'
+  scope_note: KDE first-party download page links the exact Microsoft Store product. The Microsoft catalog family
+    KDEe.V.KDEConnect_7vt06qxq7ptv8 matches a KDE bug reporter's Store installation root and the reporter identifies
+    kdeconnectd.exe, kdeconnect-app.exe, and kdeconnect-indicator.exe as running processes. The detection uses that
+    package-family root plus process names; check actual drive, version, package receipt, and signature on each
+    endpoint.
+- source_type: windows
+  source_id: 9NFPR3BGDRR5
+  brief_slug: openclaw
+  scope_note: Exact Store product OpenClaw Companion has package family OpenClawFoundation.OpenClaw_rfcbke2p71se2
+    and first-party manifest names OpenClaw.Tray.WinUI.exe. Guard process by WindowsApps package prefix. Excludes
+    separate Gateway, development MSIX, portable/Inno, and core CLI.
+  identity_source: https://www.microsoft.com/en-us/p/openclaw/9nfpr3bgdrr5
+  reviewed_utc: '2026-12-29T23:56:36Z'
+- source_type: windows
+  source_id: 9WZDNCRDFC3M
+  brief_slug: project-plan-365
+  scope_note: Exact Windows Store package 05980FDA.ProjectPlan365_nmsmjdffts02y. Vendor documents ProjectPlan.exe
+    and third-party installed-file report observes that executable inside its WindowsApps package at version 21.42.1126.0
+    x86. Require package-path guard; recheck current version and signature. Mac and direct MSI channels are separate.
+  identity_source: https://www.microsoft.com/en-us/p/project-plan-365/9wzdncrdfc3m
+  reviewed_utc: '2026-12-29T23:56:36Z'
+- source_type: windows
+  source_id: 9NBLGGH4XXVW
+  brief_slug: trello
+  identity_source: https://www.microsoft.com/en-us/p/trello/9nblggh4xxvw
+  reviewed_utc: '2026-12-29T23:59:21Z'
+  scope_note: Atlassian support observed app\Trello.exe in a redacted PawsforTrello_ WindowsApps package path; a
+    separate exact Store ID report identifies the same executable. The detection uses a guarded wildcard path and
+    requires current AppX/signature verification.
+- source_type: windows
+  source_id: 9PM5VM1S3VMQ
+  brief_slug: mozilla-thunderbird
+  identity_source: https://www.microsoft.com/en-us/p/mozilla-thunderbird-esr/9pm5vm1s3vmq
+  reviewed_utc: '2026-12-30T00:00:10Z'
+  scope_note: The exact Store ESR identity is linked to a Mozilla Bugzilla reporter's observed thunderbird.exe WindowsApps
+    path under MozillaThunderbird.MZLA version 140.7.1.0; the shared package-family detector needs installed version
+    and receipt to distinguish ESR from release.
+- source_type: macos
+  source_id: '6746637149'
+  brief_slug: motion
+  identity_source: https://apps.apple.com/cy/app/motion-animate-effects/id6746637149
+  reviewed_utc: '2026-12-30T00:00:35Z'
+  scope_note: The ranked Mac Store item is Apple's current Motion 7.0. A version 5.11 Motion crash report gives
+    the Motion image and full app path, and a plugin supplier independently documents the same path for Apple Motion.
+    The earlier crash report names legacy App Item ID 434290957, so it does not prove the newer 6746637149 bundle's
+    executable or receipt. Check current bundle ID, path, version, and signature locally before Store-specific attribution.
+- source_type: macos
+  source_id: '6746516157'
+  brief_slug: compressor
+  identity_source: https://apps.apple.com/cy/app/compressor-encode-media/id6746516157
+  reviewed_utc: '2026-12-30T00:00:35Z'
+  scope_note: The ranked item is Apple's Mac Compressor 6.0. The current Apple guide names the Compressor executable
+    in standalone Compressor.app and Compressor Creator Studio.app bundles. The active detector guards only the
+    standalone /Applications/Compressor.app image; the exact installed bundle and App Store receipt of item 6746516157
+    were not independently measured. Check package channel, bundle ID, version, and signature on the endpoint.
+- source_type: macos
+  source_id: '1356178125'
+  brief_slug: outline-client
+  scope_note: Live Apple mac-software record has bundle org.outline.macos.client; a Mac App Store client user and
+    maintainer issue records the exact /Applications/Outline.app/Contents/MacOS/Outline process path and matching
+    sandbox container. Path observation is from 2018, so verify current 1.23.0 and code signature. Selector requires
+    full image path; separate Outline Manager and other OS builds excluded.
+  identity_source: https://apps.apple.com/lv/app/outline-secure-internet-access/id1356178125
+  reviewed_utc: '2026-12-29T23:58:38Z'
+- source_type: windows
+  source_id: 9NRQBLR605RG
+  brief_slug: vpn-unlimited
+  identity_source: https://www.microsoft.com/en-us/p/vpn-unlimited/9nrqblr605rg
+  reviewed_utc: '2026-12-30T00:02:43Z'
+  scope_note: The exact Windows Store product is VPN Unlimited by KeepSolid Inc., package family 89E2DF08.VPNUnlimited-SecurePrivateInternetConnect_6bkczb78q4msy.
+    KeepSolid documents a Store edition separately from its standalone installer. The sourced vpn-unlimited.exe
+    process and Program Files (x86) root belong to the conventional installer; the Store package executable/path
+    was not independently measured. Confirm distribution, package, version, and signature before Store-specific
+    attribution.
+- source_type: windows
+  source_id: 9P0CNR9RWZSX
+  brief_slug: musescore-3
+  identity_source: https://www.microsoft.com/en-mt/p/musescore-3/9p0cnr9rwzsx
+  reviewed_utc: '2026-12-30T00:02:43Z'
+  scope_note: The exact ranked Microsoft Store item is the legacy MuseScore 3 package published by MuseScore BVBA.
+    The vendor documents MuseScore3.exe at C:\Program Files\MuseScore 3\bin\MuseScore3.exe for the separate conventional
+    WinGet package, and explicitly says the same Store ID installs an outdated sandboxed 3.3.4 build. The active
+    path guard therefore covers the conventional installation only; the Store package executable and full path are
+    not independently measured. Confirm channel, package family, image path, version, and signature before Store-specific
+    attribution.
+- source_type: macos
+  source_id: '1432731683'
+  brief_slug: adblock-plus-for-safari
+  scope_note: Exact Apple mac-software ID maps to bundle org.adblockplus.adblockplussafarimac, matching eyeo first-party
+    Xcode target Adblock Plus.app and Adblock Plus executable. An independent historical macOS plugin inventory
+    corroborates /Applications/Adblock Plus.app and its Safari toolbar extension. Process selector requires the
+    conventional full host image path; verify current 2.2.22 Store receipt, path, and signature. A host hit does
+    not prove the Safari extensions are enabled. Distinct from AdBlock for Safari and browser extensions.
+  identity_source: https://apps.apple.com/bg/app/adblock-plus-for-safari-abp/id1432731683
+  reviewed_utc: '2026-12-30T00:02:55Z'
+- source_type: macos
+  source_id: '1502839586'
+  brief_slug: hand-mirror
+  identity_source: https://apps.apple.com/hr/app/hand-mirror/id1502839586
+  reviewed_utc: '2026-12-30T00:10:00Z'
+  scope_note: Exact Mac App Store identity for Rafael Conde's Hand Mirror. Bundle net.rafaelconde.Hand-Mirror and
+    CFBundleExecutable Hand Mirror are inspected; /Applications placement is a conventional system-wide location
+    inferred from that bundle, so verify the installed receipt and image path.
+- source_type: macos
+  source_id: '1112075769'
+  brief_slug: pine-player
+  scope_note: Exact Apple mac-software ID 1112075769 has bundle com.digipine.pineplayer. Independent Info.plist
+    inventory for same bundle records executable Pine Player at historical version 1.40.01; another inventory reports
+    /Applications/Pine Player.app. Require conventional full process image path, and verify current 7.0.4 Store
+    receipt, install location, and signature. Pine Player Pro, Neo, and Remote are distinct.
+  identity_source: https://apps.apple.com/lt/app/pine-player/id1112075769
+  reviewed_utc: '2026-12-30T00:02:55Z'
+- source_type: macos
+  source_id: '1472432422'
+  brief_slug: wayback-machine-safari
+  scope_note: Exact Apple mac-software ID has bundle archive.org.waybackmachine.mac. Product-specific 2025 codesign
+    observation identifies /Applications/Wayback Machine.app/Contents/PlugIns/Wayback Machine Extension.appex/Contents/MacOS/Wayback
+    Machine Extension, child ID archive.org.waybackmachine.mac.extension and Team ID ZSFX78H3ZT. Hunt requires full
+    extension image; recheck current 3.3 Store receipt and signature. Presence does not prove enabled Safari extension
+    or Auto Save.
+  identity_source: https://apps.apple.com/mt/app/wayback-machine/id1472432422
+  reviewed_utc: '2026-12-30T00:02:55Z'
+- source_type: windows
+  source_id: 9NC73MJWHSWW
+  brief_slug: syncfolder
+  identity_source: https://www.microsoft.com/en-gb/p/syncfolder/9nc73mjwhsww
+  reviewed_utc: '2026-12-30T00:24:50Z'
+  scope_note: Exact Microsoft Store SyncFolder 9NC73MJWHSWW, package family 38124JosHuybrighs.SyncFolder. Vendor
+    command-line guide identifies SyncFolder.exe and vendor FAQ shows the matching WindowsApps package-family prefix;
+    verify installed version and image path locally. Distinct from SyncFolders.

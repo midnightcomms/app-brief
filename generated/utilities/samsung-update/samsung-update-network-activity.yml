@@ -1,0 +1,26 @@
+title: Samsung Update Process Network Activity
+id: 68b61286-0996-539e-8db4-5adb77f2847f
+description: Finds network connections by Windows processes associated with Samsung
+  Update; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-30'
+references:
+- https://any.run/report/eb6cadab7275f2faf3c6386408de764c1a7b7ce6e9b09dbf56cc9accb5a8ebd6/e9756f37-5675-4c90-be58-f89964af5f1f
+- https://www.bleepingcomputer.com/forums/t/811775/teams-taken-over-by-rouge-program/page-2
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SUService.exe
+    - \SUUserModeWorker.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\Samsung\SamsungUpdate\
+  condition: selection_name and selection_path

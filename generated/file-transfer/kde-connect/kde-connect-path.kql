@@ -1,0 +1,7 @@
+// Application: KDE Connect
+// Category: file-transfer
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("kdeconnectd.exe", "kdeconnect-app.exe", "kdeconnect-indicator.exe") and (FolderPath startswith "C:\\Program Files\\WindowsApps\\KDEe.V.KDEConnect_" or FolderPath startswith "D:\\WindowsApps\\KDEe.V.KDEConnect_")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

@@ -164,13 +164,6 @@ class ChartGroupTests(unittest.TestCase):
                               .update(scope_note=""))
 
     def test_first_party_sources_are_pinned_to_product_hosts(self):
-        def change_thunderbird_github(data, source):
-            group = next(item for item in data["groups"]
-                         if item["slug"] == "thunderbird-esr")
-            member = next(item for item in group["members"]
-                          if item["corroboration_source"].startswith("https://github.com/"))
-            member["corroboration_source"] = source
-
         with self.assertRaisesRegex(ValueError, "first-party identity source"):
             self.load_mutated(lambda data: data["groups"][0]
                               .update(identity_evidence="https://unrelated.example/claim"))
@@ -181,11 +174,8 @@ class ChartGroupTests(unittest.TestCase):
             self.load_mutated(lambda data: data["groups"][0]["members"][0]
                               .update(corroboration_source="https://unrelated.example/claim"))
         with self.assertRaisesRegex(ValueError, "first-party corroboration"):
-            self.load_mutated(lambda data: change_thunderbird_github(
-                data, "https://github.com/thunderbird/unrelated/blob/main/settings.py"))
-        with self.assertRaisesRegex(ValueError, "first-party corroboration"):
-            self.load_mutated(lambda data: change_thunderbird_github(
-                data, "https://github.com/thunderbird/thunderbird-website/../other"))
+            self.load_mutated(lambda data: data["groups"][0]["members"][0]
+                              .update(corroboration_source="https://github.com/thunderbird/thunderbird-website/blob/master/settings.py"))
         with self.assertRaisesRegex(ValueError, "identity evidence"):
             self.load_mutated(lambda data: data["groups"][0]
                               .update(identity_evidence="https://todoist.com:bad/downloads"))

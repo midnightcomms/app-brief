@@ -1,0 +1,24 @@
+title: OpenClaw Windows Hub Process Network Activity
+id: e21fea70-f7c5-5d31-ab10-2025d35cd21c
+description: Finds network connections by Windows processes associated with OpenClaw
+  Windows Hub; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://github.com/openclaw/openclaw-windows-node/blob/main/src/OpenClaw.Tray.WinUI/Package.appxmanifest
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \OpenClaw.Tray.WinUI.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\OpenClawFoundation.OpenClaw_
+  condition: selection_name and selection_path

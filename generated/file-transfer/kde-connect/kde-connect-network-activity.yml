@@ -1,0 +1,27 @@
+title: KDE Connect Process Network Activity
+id: 12b9af69-b94e-520f-932c-c8320d646bbd
+description: Finds network connections by Windows processes associated with KDE Connect;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.mail-archive.com/kde-bugs-dist@kde.org/msg1130991.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \kdeconnectd.exe
+    - \kdeconnect-app.exe
+    - \kdeconnect-indicator.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\KDEe.V.KDEConnect_
+    - D:\WindowsApps\KDEe.V.KDEConnect_
+  condition: selection_name and selection_path

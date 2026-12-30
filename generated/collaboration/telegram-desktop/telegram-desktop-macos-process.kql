@@ -1,0 +1,7 @@
+// Application: Telegram Desktop
+// Category: collaboration
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where (FileName =~ "Telegram Lite" and FolderPath =~ "/Applications/Telegram Lite.app/Contents/MacOS/Telegram Lite")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

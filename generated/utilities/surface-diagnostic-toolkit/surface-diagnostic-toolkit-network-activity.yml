@@ -1,0 +1,25 @@
+title: Surface Diagnostic Toolkit Process Network Activity
+id: 6d5a97a2-8db8-58e2-a1e9-8e194b8a39fa
+description: Finds network connections by Windows processes associated with Surface
+  Diagnostic Toolkit; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://learn.microsoft.com/en-us/surface/service-guides/surface-software-repair-tools
+- https://www.reddit.com/r/crowdstrike/comments/1ssovmf/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \GetTDMCalibrationData_x64.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\Microsoft\.SurfaceDiagnostics_[^\\]*__8wekyb3d8bbwe\\Diagnostics\.App\.Wpf\.DesktopBridge\\Scripts\\GetTDMCalibrationData\\arch_x64\\GetTDMCalibrationData_x64\.exe$
+  condition: selection_name and selection_path

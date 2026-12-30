@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=TickTick
+  scope_note: No product-and-macOS-specific CPE was established for Mac App Store item 966085870. Recent TickTick Android advisories do not establish a vulnerability of the macOS client.
+cves: []
+checked_utc: '2026-12-29T23:42:06Z'
+window_start_utc: '2026-06-29'

@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Hiddify
+  scope_note: No exact Hiddify client product CPE was returned; components and protocols have separate vulnerability scope.
+cves: []
+checked_utc: '2026-12-29T23:30:00Z'
+window_start_utc: '2026-06-29'

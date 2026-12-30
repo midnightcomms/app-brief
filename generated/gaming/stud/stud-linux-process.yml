@@ -1,0 +1,23 @@
+title: Stud Linux Process Presence
+id: b05cfcbb-7cbb-525b-8db2-88687a6e1312
+description: Finds Linux processes associated with Stud; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://github.com/CatPieLeaf/Stud/blob/main/README.md
+- https://github.com/flathub/io.github.catpieleaf.Stud/blob/master/io.github.catpieleaf.Stud.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /stud
+    - /rosemary
+  condition: selection

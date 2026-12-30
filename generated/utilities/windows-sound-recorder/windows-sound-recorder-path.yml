@@ -1,0 +1,24 @@
+title: Windows Sound Recorder Application Path Presence
+id: b9090037-cc37-5ac7-9411-5d4e94332d75
+description: Finds Windows Sound Recorder process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://learn.microsoft.com/en-us/answers/questions/4165437/voice-recorder-crashing
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SoundRec.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\Microsoft\.WindowsSoundRecorder_[^\\]*__8wekyb3d8bbwe\\SoundRec\.exe$
+  condition: selection_name and selection_path

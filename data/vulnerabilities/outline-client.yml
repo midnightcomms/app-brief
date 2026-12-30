@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Outline%20VPN
+  scope_note: Live NVD keyword search returned no exact Outline Client CPE on 2026-12-29; do not mix Client, Manager, server, and Shadowsocks scopes.
+cves: []
+checked_utc: '2026-12-29T23:58:38Z'
+window_start_utc: '2026-06-29'

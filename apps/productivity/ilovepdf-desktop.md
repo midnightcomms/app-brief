@@ -5,8 +5,8 @@ category: productivity
 summary: Local PDF reading, editing, conversion, compression, and document protection client.
 vendor: ILOVEPDF S.L.
 website: https://www.ilovepdf.com/desktop
-updated: '2026-12-10'
-updated_utc: '2026-12-10T14:11:34Z'
+updated: '2026-12-29'
+updated_utc: '2026-12-29T23:43:48Z'
 supported_os:
 - name: Windows
   scope: Vendor desktop app offered through Microsoft Store and business installer channels; executable evidence covers a vendor installer build, not a sampled Store MSIX.
@@ -16,6 +16,7 @@ supported_os:
   scope: Vendor-offered Mac App Store edition; its process and path were not established in this review.
   source: https://www.ilovepdf.com/desktop
   source_party: first-party
+windows_process_path_guard: true
 indicators:
   binaries:
   - value: iLovePDF.exe
@@ -27,7 +28,6 @@ indicators:
     role: Observed version 2.1.24 vendor installer path; not established for Microsoft Store package
     source: https://www.advanceduninstaller.com/iLovePDF-f27f42845387a4045ad304c876f19fd9-application.htm
     source_party: third-party
-    detect: false
   domains: []
   certificates: []
 platform_indicators:
@@ -35,13 +35,20 @@ platform_indicators:
     processes: []
     paths: []
 recent_research: []
+chart_aliases:
+- source_type: windows
+  source_id: 9NLVZBZ2WZ28
+  name: 'iLovePDF: PDF Reader and Editor'
+  identity_source: https://www.microsoft.com/bg-bg/p/ilovepdf-pdf-четец-и-редактор/9nlvzbz2wz28
+  corroboration_source: https://www.ilovepdf.com/desktop
+  scope_note: The exact Store product is iLovePDF Desktop by ILOVEPDF S.L., which also offers a business installer. The process/path evidence is from the same product's conventional Windows installer, not a measured Store MSIX. Search results cover that installer footprint; validate Store package family, executable, path, version, and signature on an endpoint before attributing a match to the Store build.
 ---
 
 # iLovePDF Desktop
 
 ## CPE and vulnerability identity
 
-NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=iLovePDF%20Desktop). The NVD CPE API returned zero candidates for "iLovePDF Desktop" on 2026-12-10. The NVD CVE keyword search also returned zero results. Web and mobile variants are excluded; this is not proof of no vulnerabilities.
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=iLovePDF%20Desktop). Exact-name NVD CPE and CVE keyword searches returned zero records on 2026-12-29. Other platform, web, and similarly named products are excluded; this is not evidence of no vulnerabilities.
 
 ## Application brief
 
@@ -49,12 +56,12 @@ NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.n
 
 ## Operating system support
 
-- **Windows:** The vendor lists a Microsoft Store channel and separate business installers. The [store listing](https://www.microsoft.com/el-gr/p/ilovepdf-pdf-reader-%CE%BA%CE%B1%CE%B9-editor/9nlvzbz2wz28) is product identity **9NLVZBZ2WZ28**. Its exact MSIX process and path still need a sampled package. [Vendor desktop page](https://www.ilovepdf.com/desktop) (First party).
+- **Windows:** The vendor lists a Microsoft Store channel and separate business installers. The [store listing](https://www.microsoft.com/el-gr/p/ilovepdf-pdf-reader-%CE%BA%CE%B1%CE%B9-editor/9nlvzbz2wz28) is product identity **9NLVZBZ2WZ28** with package family `ILOVEPDFS.L.iLovePDF-PDFReaderandEditor_0q01bhdkqq106` in the [Microsoft catalog](https://displaycatalog.mp.microsoft.com/v7.0/products/9NLVZBZ2WZ28?market=US&languages=en-US). Its exact MSIX process and path still need a sampled package. [Vendor desktop page](https://www.ilovepdf.com/desktop) (First party).
 - **macOS:** The vendor lists a Mac App Store edition. Its executable name and bundle path are **not established** here; no macOS process or path detection is generated. [Vendor desktop page](https://www.ilovepdf.com/desktop) (First party).
 
 ## Endpoint footprint
 
-The vendor's [Windows default-app instructions](https://plataformaeducativauds.com.mx/assets/trabajos/2022/08/62f7f7cc6a3a4/tareas/f1570081153bc0b44682827a1d4dafc9.pdf) name `iLovePDF.exe`. A [version 2.1.24 installer inventory](https://www.advanceduninstaller.com/iLovePDF-f27f42845387a4045ad304c876f19fd9-application.htm) reports `C:\Program Files\iLovePDF\iLovePDF.exe`, but the install directory can vary and that evidence is **not** from the Microsoft Store MSIX. The path is context only, excluded from detections. Confirm the installed package family, process image, and signer before attributing a Windows process hit to the Store listing.
+The vendor's [Windows default-app instructions](https://plataformaeducativauds.com.mx/assets/trabajos/2022/08/62f7f7cc6a3a4/tareas/f1570081153bc0b44682827a1d4dafc9.pdf) name `iLovePDF.exe`. A [version 2.1.24 installer inventory](https://www.advanceduninstaller.com/iLovePDF-f27f42845387a4045ad304c876f19fd9-application.htm) reports `C:\Program Files\iLovePDF\iLovePDF.exe`, but the install directory can vary and that evidence is **not** from the Microsoft Store MSIX. The generated process search now requires that observed name and conventional installer path together. Confirm the installed package family, process image, and signer before attributing a Windows process hit to the Store listing.
 
 The macOS binary, bundle path, and signed publisher are a research gap. The vendor's cross-platform support statement establishes availability, not an endpoint selector.
 
@@ -72,7 +79,7 @@ The [vendor's history](https://www.ilovepdf.com/help/about) says iLovePDF began 
 
 ## Analyst notes
 
-The Windows `iLovePDF.exe` search is a product-family presence lead. The current Microsoft Store package **9NLVZBZ2WZ28** has not been inspected for its exact executable/path, so its chart record must stay In progress until Store-build endpoint evidence is obtained. Do not copy the installer path into a Store detection. Browser use and cloud processing require separate proxy and identity evidence.
+The Windows `iLovePDF.exe` search is a guarded product-family presence lead from the conventional installer. The current Microsoft Store package **9NLVZBZ2WZ28** has not been inspected for its exact executable/path. The chart identity is linked through the vendor's same-product Windows distribution statement; the generated search covers the installer footprint only. Browser use and cloud processing require separate proxy and identity evidence.
 
 ## TPRM intake considerations
 
@@ -82,7 +89,7 @@ The Windows `iLovePDF.exe` search is a product-family presence lead. The current
 
 ## CVEs published in the past six months
 
-**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T13:09:07Z. This is not a claim of zero vulnerabilities.
+**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-29 through 2026-12-29 UTC; checked 2026-12-29T23:43:48Z. This is not a claim of zero vulnerabilities.
 
 ## Threat intelligence and security research
 

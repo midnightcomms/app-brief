@@ -4208,3 +4208,272 @@ products:
     scope: Reviewed windows chart package 9P6HR4GSZJRM and publisher Timo Kössler; no current executable leaf subject, issuer,
       serial, or fingerprint was sampled. Store publisher metadata alone is not a leaf signer.
     reviewed_utc: '2026-12-28T16:46:37Z'
+  hiddify-proxyvpn:
+    status: not-established
+    scope: The Hiddify.App.Win MSIX publisher field is a package identity, not an observed Authenticode leaf signer; current Store executable and package certificates were not sampled.
+    reviewed_utc: '2026-12-29T23:30:00Z'
+  gdevelop:
+    status: signer-observed
+    signers:
+    - name: GDevelop Ltd
+      source: https://addremoveprograms.com/application/gdevelop/
+      source_party: third-party
+      scope: October 2026 direct-installer Windows build; Store APPX executable signer not independently measured.
+      queryable: false
+    reviewed_utc: '2026-12-29T23:32:00Z'
+  naps2:
+    status: not-established
+    scope: The exact com.naps2.Naps2 Flathub package has a reviewed launcher and image path, but no product-specific Linux executable leaf signer or certificate was observed.
+    reviewed_utc: '2026-12-29T23:35:50Z'
+  mgba:
+    status: not-established
+    scope: The exact io.mgba.mGBA Flathub package has a reviewed launcher and derived image path, but no product-specific Linux executable leaf signer or certificate was observed.
+    reviewed_utc: '2026-12-29T23:37:50Z'
+  openshot-video-editor:
+    status: not-established
+    scope: The exact org.openshot.OpenShot Flathub package has a reviewed launcher and derived image path, but no product-specific Linux executable leaf signer or certificate was observed.
+    reviewed_utc: '2026-12-29T23:39:01Z'
+  stud:
+    status: not-established
+    scope: The exact io.github.catpieleaf.Stud Flatpak has reviewed launcher and helper processes, but no Linux executable leaf signer or certificate was observed; verified app-ID ownership is not a code signature.
+    reviewed_utc: '2026-12-29T23:41:15Z'
+  desktop-plus:
+    status: not-established
+    scope: The exact org.desktop_plus.desktop-plus Flathub image was reviewed, but no Linux executable leaf signer or certificate was observed; the publisher's Windows SignPath statement is not transferable to Linux.
+    reviewed_utc: '2026-12-29T23:43:35Z'
+  samsung-smart-switch:
+    status: signer-observed
+    signers:
+    - name: Samsung Electronics
+      source: https://softwaretested.com/file-library/file/smartswitchpc.exe-samsung-electronics/
+      source_party: third-party
+      scope: Older SmartSwitchPC.exe version 4.2.20113.5; the source gives a signer name but no leaf certificate subject
+        or fingerprint; current Store MSIX not observed.
+      queryable: false
+    reviewed_utc: '2026-12-29T23:40:04Z'
+  x-vpn:
+    status: not-established
+    scope: Current Store and Windows installer signer not established. A third-party 2024 X-VPN.exe sample reports
+      historical signer Free Connected Limited, while the current Store publisher is LIGHTNINGLINK NETWORKS PTE. LTD.;
+      see brief for scope.
+    reviewed_utc: '2026-12-29T23:40:04Z'
+  kali-linux:
+    status: not-established
+    scope: No current product-specific Authenticode or macOS leaf signing certificate was verified from the reviewed
+      public sources; the store publisher alone is not a signer measurement.
+    reviewed_utc: '2026-12-29T23:44:22Z'
+  power-bi-report-builder:
+    status: not-established
+    scope: No current product-specific Authenticode or macOS leaf signing certificate was verified from the reviewed
+      public sources; the store publisher alone is not a signer measurement.
+    reviewed_utc: '2026-12-29T23:44:22Z'
+  shapr3d:
+    status: not-established
+    scope: No current product-specific Authenticode or macOS leaf signing certificate was verified from the reviewed
+      public sources; the store publisher alone is not a signer measurement.
+    reviewed_utc: '2026-12-29T23:44:22Z'
+  aimp:
+    status: not-established
+    scope: No current product-specific Authenticode or macOS leaf signing certificate was verified from the reviewed
+      public sources; the store publisher alone is not a signer measurement.
+    reviewed_utc: '2026-12-29T23:44:22Z'
+  smartthings:
+    status: not-established
+    scope: No current product-specific Authenticode or macOS leaf signing certificate was verified from the reviewed
+      public sources; the store publisher alone is not a signer measurement.
+    reviewed_utc: '2026-12-29T23:44:22Z'
+  surface-diagnostic-toolkit:
+    status: not-established
+    scope: No current product-specific Authenticode or macOS leaf signing certificate was verified from the reviewed
+      public sources; the store publisher alone is not a signer measurement.
+    reviewed_utc: '2026-12-29T23:44:22Z'
+  fantastical-calendar:
+    status: not-established
+    scope: No current product-specific Authenticode or macOS leaf signing certificate was verified from the reviewed
+      public sources; the store publisher alone is not a signer measurement.
+    reviewed_utc: '2026-12-29T23:44:22Z'
+  winzip-microsoft-store-edition:
+    status: not-established
+    scope: No current product-specific Authenticode or macOS leaf signing certificate was verified from the reviewed
+      public sources; the store publisher alone is not a signer measurement.
+    reviewed_utc: '2026-12-29T23:44:22Z'
+  samsung-flow:
+    status: not-established
+    scope: No current product-specific Authenticode or macOS leaf signing certificate was verified from the reviewed
+      public sources; the store publisher alone is not a signer measurement.
+    reviewed_utc: '2026-12-29T23:44:22Z'
+  pipifier:
+    status: not-established
+    scope: Developer Xcode project specifies a generic Mac Developer build setting, but the current Mac App Store leaf executable signer and certificate were not sampled.
+    reviewed_utc: '2026-12-29T23:47:12Z'
+  arduino-ide:
+    status: not-established
+    scope: No current product-specific executable leaf signing certificate subject, serial, or fingerprint was established;
+      Store publisher metadata alone is not a signer measurement.
+    reviewed_utc: '2026-12-29T23:53:59Z'
+  proton-pass-for-safari:
+    status: not-established
+    scope: No current product-specific executable leaf signing certificate subject, serial, or fingerprint was established;
+      Store publisher metadata alone is not a signer measurement.
+    reviewed_utc: '2026-12-29T23:53:59Z'
+  em-client:
+    status: signer-observed
+    scope: vendor version 11 MSIX only; no current leaf certificate fingerprint or serial
+    reviewed_utc: '2026-12-29T23:53:59Z'
+    signers:
+    - name: eM Client s.r.o.
+      source: https://www.emclient.com/msix-deployment
+      source_party: first-party
+      scope: vendor version 11 MSIX only; no current leaf certificate fingerprint or serial
+      queryable: false
+  ngrok:
+    status: not-established
+    scope: Vendor says Windows releases are Authenticode signed, but no current leaf signer/serial/hash was sampled.
+    reviewed_utc: '2026-12-29T23:53:59Z'
+  wsl-ui:
+    status: not-established
+    scope: No current product-specific executable leaf signing certificate subject, serial, or fingerprint was established;
+      Store publisher metadata alone is not a signer measurement.
+    reviewed_utc: '2026-12-29T23:53:59Z'
+  syncfolder:
+    status: not-established
+    scope: No current product-specific executable leaf signing certificate subject, serial, or fingerprint was established;
+      Store publisher metadata alone is not a signer measurement.
+    reviewed_utc: '2026-12-29T23:53:59Z'
+  ticktick:
+    status: not-established
+    scope: No current product-specific Authenticode or macOS leaf signing certificate was verified from the reviewed
+      public sources; the store publisher alone is not a signer measurement.
+    reviewed_utc: '2026-12-29T23:51:44Z'
+  samsung-pass-windows:
+    status: not-established
+    scope: No current product-specific Authenticode or macOS leaf signing certificate was verified from the reviewed
+      public sources; the store publisher alone is not a signer measurement.
+    reviewed_utc: '2026-12-29T23:51:44Z'
+  windows-sound-recorder:
+    status: not-established
+    scope: No current product-specific Authenticode or macOS leaf signing certificate was verified from the reviewed
+      public sources; the store publisher alone is not a signer measurement.
+    reviewed_utc: '2026-12-29T23:51:44Z'
+  galaxy-buds-windows:
+    status: not-established
+    scope: No current product-specific Authenticode or macOS leaf signing certificate was verified from the reviewed
+      public sources; the store publisher alone is not a signer measurement.
+    reviewed_utc: '2026-12-29T23:51:44Z'
+  virtualdj:
+    status: not-established
+    scope: No current Mac App Store code-signing leaf subject, Team ID, serial, or fingerprint was established from
+      the sourced crash report.
+    reviewed_utc: '2026-12-29T23:54:24Z'
+  mainstage:
+    status: not-established
+    scope: App Store seller Apple Inc. is verified, but the current Mac bundle code-signing leaf, Team ID, and fingerprint
+      were not measured.
+    reviewed_utc: '2026-12-29T23:54:24Z'
+  screenpresso:
+    status: signer-observed
+    signers:
+    - name: Learnpulse
+      source: https://www.freefixer.com/library/file/ScreenpressoUpd.exe-297362/
+      source_party: third-party
+      scope: Historical ScreenpressoUpd.exe updater sample only; current Screenpresso.exe and Store package signer
+        not established.
+      queryable: false
+    reviewed_utc: '2026-12-29T23:54:24Z'
+  focus-to-do:
+    status: not-established
+    scope: Current FocusToDo.exe PE signer and Store package leaf certificate not measured; catalog publisher Super
+      Element alone is not certificate evidence.
+    reviewed_utc: '2026-12-29T23:54:24Z'
+  anlink:
+    status: not-established
+    scope: Current AnLink Store executable leaf signer, serial, and fingerprint were not measured; Store publisher
+      metadata is not certificate evidence.
+    reviewed_utc: '2026-12-29T23:55:58Z'
+  kde-connect:
+    status: not-established
+    scope: Current Windows Store KDE Connect PE signer and package leaf certificate not verified from the bug report
+      or catalog.
+    reviewed_utc: '2026-12-29T23:57:04Z'
+  openclaw:
+    status: not-established
+    scope: Store package publisher DN CN=4BA40A7A-B719-4C40-BF91-84AF4F1136FC, not verified leaf certificate. Direct
+      release signer separate.
+    reviewed_utc: '2026-12-29T23:59:00Z'
+  project-plan-365:
+    status: not-established
+    scope: Store publisher DN CN=9DAF8F87-8D52-4493-B694-E0788217F093, not a sampled leaf certificate.
+    reviewed_utc: '2026-12-29T23:59:00Z'
+  motion:
+    status: not-established
+    scope: Mac App Store seller Apple Inc. is known; current installed bundle leaf code-signing certificate and Team
+      ID were not independently measured.
+    reviewed_utc: '2026-12-30T00:00:35Z'
+  compressor:
+    status: not-established
+    scope: Mac App Store seller Apple Inc. is known; current installed bundle leaf code-signing certificate and Team
+      ID were not independently measured.
+    reviewed_utc: '2026-12-30T00:00:35Z'
+  outline-client:
+    status: not-established
+    scope: Apple developer Outline Foundation; no leaf signer/Team ID sampled.
+    reviewed_utc: '2026-12-30T00:01:44Z'
+  vpn-unlimited:
+    status: signer-observed
+    signers:
+    - name: KeepSolid Inc.
+      source: https://download.org/windows/vpn-unlimited
+      source_party: third-party
+      scope: Historical standalone EXE installer version 9.6.0 only; installed PE and Store MSIX signatures not established.
+      queryable: false
+    reviewed_utc: '2026-12-30T00:02:43Z'
+  musescore-3:
+    status: not-established
+    scope: The catalog display publisher and package identity do not establish the current Store PE or conventional
+      WinGet installer leaf signing certificate. No serial, thumbprint, or endpoint signer is claimed.
+    reviewed_utc: '2026-12-30T00:02:43Z'
+  adblock-plus-for-safari:
+    status: not-established
+    scope: Apple lists eyeo GmbH as developer, but current installed App Store leaf certificate, Team ID, serial and
+      hash were not sampled.
+    reviewed_utc: '2026-12-30T00:08:26Z'
+  hand-mirror:
+    status: not-established
+    scope: Reviewed macOS chart package 1502839586 and publisher Rafael Conde. No current installed-app leaf subject,
+      Team ID, issuer, serial, or fingerprint was sampled; Store developer identity is not a signer observation.
+    reviewed_utc: '2026-12-30T00:10:00Z'
+  pine-player:
+    status: not-established
+    scope: Apple Store provider Siseong Ahn, but current leaf signing authority, Team ID, serial, and fingerprint
+      were not sampled.
+    reviewed_utc: '2026-12-30T00:10:47Z'
+  wayback-machine-safari:
+    status: not-established
+    scope: Historical 2025 extension codesign observation has Team ID ZSFX78H3ZT. No current 3.3 leaf certificate
+      subject, serial, fingerprint, chain, or host signature sampled; Team ID is not a signer name.
+    reviewed_utc: '2026-12-30T00:13:18Z'
+  cewe-fotowelt:
+    status: not-established
+    scope: Store publisher CEWE Stiftung & Co. KGaA, Oldenburg verified, but neither a current installed PE nor Store
+      MSIX leaf signing certificate was observed.
+    reviewed_utc: '2026-12-30T00:13:54Z'
+  arcgis-earth:
+    status: not-established
+    scope: Reviewed Windows ArcGIS Earth product and Store chart 9NCLGCQT5PG2. Esri is the product publisher, but
+      no installed Store or MSI executable leaf certificate subject, issuer, serial, expiry, or fingerprint was sampled.
+    reviewed_utc: '2026-12-30T00:14:00Z'
+  samsung-update:
+    status: signer-observed
+    signers:
+    - name: Samsung Electronics Co., Ltd.
+      source: https://www.bleepingcomputer.com/forums/t/811775/teams-taken-over-by-rouge-program/page-2
+      source_party: third-party
+      scope: Historical SUService.exe and SUUserModeWorker.exe service and worker files in a 2025 user system inventory;
+        current Store package leaf signer not established.
+      queryable: false
+    reviewed_utc: '2026-12-30T00:16:59Z'
+  xmind:
+    status: not-established
+    scope: Reviewed Xmind 26.05 direct-download macOS process and app bundle. No installed executable leaf signer
+      subject, Team ID, issuer, serial, expiry, or fingerprint was sampled; App Store and direct builds may differ.
+    reviewed_utc: '2026-12-30T00:16:00Z'

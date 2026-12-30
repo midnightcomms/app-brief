@@ -1,0 +1,20 @@
+title: Outline Client macOS Process Presence
+id: 6c89faa0-2230-5602-9ce1-72ba8255dbe9
+description: Finds macOS processes associated with Outline Client; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-30'
+references:
+- https://github.com/OutlineFoundation/outline-apps/issues/100
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/Outline.app/Contents/MacOS/Outline
+  condition: selection_guarded_1

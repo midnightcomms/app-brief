@@ -1,0 +1,22 @@
+title: SmartThings Application Process Presence
+id: b0019ac5-9198-5ab6-a093-5ac2f44a8609
+description: Finds Windows processes associated with SmartThings for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.file.net/prozess/smartthingsservice.exe.html
+- https://www.glarysoft.com/startups/smartthings/smartthingsexe/600130
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \SmartThingsService.exe
+  condition: selection

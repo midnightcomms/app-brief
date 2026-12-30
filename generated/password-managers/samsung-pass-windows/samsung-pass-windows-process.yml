@@ -1,0 +1,24 @@
+title: Samsung Pass for Windows Application Process Presence
+id: d811b1ee-617c-523f-b25c-e6e696d215fc
+description: Finds Windows processes associated with Samsung Pass for Windows for
+  application inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.processchecker.com/file/SamsungPass.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SamsungPass.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\SAMSUNGELECTRONICSCO\.LTD\.SamsungPass_[^\\]*__3c1yjt4zspk6g\\SamsungPass\.exe$
+  condition: selection_name and selection_path

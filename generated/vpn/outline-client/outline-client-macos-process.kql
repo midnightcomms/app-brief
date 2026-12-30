@@ -1,0 +1,7 @@
+// Application: Outline Client
+// Category: vpn
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where (FileName =~ "Outline" and FolderPath =~ "/Applications/Outline.app/Contents/MacOS/Outline")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

@@ -1,0 +1,7 @@
+// Application: Xmind
+// Category: productivity
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("Xmind") and (FolderPath startswith "/Applications/Xmind.app")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

@@ -1,0 +1,21 @@
+title: mGBA Linux Process Presence
+id: 23b8e79b-d9bd-5683-bc3b-d923863b6529
+description: Finds Linux processes associated with mGBA; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://github.com/flathub/io.mgba.mGBA/blob/master/io.mgba.mGBA.json
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /mgba-qt
+  condition: selection

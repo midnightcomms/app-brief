@@ -1,0 +1,24 @@
+title: Samsung Flow Application Process Presence
+id: 6562fbc2-f4f8-5df9-ace8-ee4d3c55dbcf
+description: Finds Windows processes associated with Samsung Flow for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.file.net/process/samsungflowdesktop.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SamsungFlowDesktop.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\SAMSUNGELECTRONICSCoLtd\.SamsungFlux_[^\\]*__wyx1vj98g3asy\\DesktopApp\\SamsungFlowDesktop\.exe$
+  condition: selection_name and selection_path

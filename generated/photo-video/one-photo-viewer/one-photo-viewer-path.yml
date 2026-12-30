@@ -3,7 +3,7 @@ id: 253caa4d-df7c-52b5-b437-6d4ec32f61a0
 description: Finds One Photo Viewer process images in documented installation paths.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-29'
 references:
 - https://www.advanceduninstaller.com/One-Photo-Viewer-32a069b21755eabe428a8700576493f5-application.htm
 falsepositives:

@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Galaxy+Buds+Windows+app
+  scope_note: No CPE was established for Windows Store Galaxy Buds item 9NHTLWTKFZNB and its BudsManager.exe client. Earbud firmware and unrelated third-party managers are separate products.
+cves: []
+checked_utc: '2026-12-29T23:42:06Z'
+window_start_utc: '2026-06-29'

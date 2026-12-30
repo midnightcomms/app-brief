@@ -1,0 +1,24 @@
+title: Samsung Flow Process Network Activity
+id: 8c95a800-2ec3-5f39-8cbe-8ab08229a047
+description: Finds network connections by Windows processes associated with Samsung
+  Flow; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.file.net/process/samsungflowdesktop.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SamsungFlowDesktop.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\SAMSUNGELECTRONICSCoLtd\.SamsungFlux_[^\\]*__wyx1vj98g3asy\\DesktopApp\\SamsungFlowDesktop\.exe$
+  condition: selection_name and selection_path

@@ -1,0 +1,21 @@
+title: Fantastical - Calendar macOS Process Presence
+id: 2c79bcb9-b4ca-52d7-80b8-f6b8bd05d5eb
+description: Finds macOS processes associated with Fantastical - Calendar; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://flexibits.com/fantastical/help/fantastical-mcp-server-in-app
+- https://gist.github.com/tylerball/4158094
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/Fantastical.app/Contents/MacOS/Fantastical
+  condition: selection_guarded_1

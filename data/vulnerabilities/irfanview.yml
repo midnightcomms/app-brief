@@ -1,7 +1,8 @@
 cpe:
   status: not-found
   identifiers: []
-  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=IrfanView64%20Microsoft%20Store
-  scope_note: NVD lists IrfanView x64 CPEs for historical versions, but a distinct Store package CPE and current-version
-    applicability were not verified for 64-bit Store item 9PJZ3BTL5PV6.
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=IrfanView
+  scope_note: NVD lists historical IrfanView product CPEs, but neither reviewed Store package has a verified current-version mapping; do not apply a historical CPE to either Store item by display name alone.
 cves: []
+checked_utc: '2026-12-30T00:09:00Z'
+window_start_utc: '2026-06-30'

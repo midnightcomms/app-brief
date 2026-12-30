@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=AIMP
+  scope_note: The reviewed exact-name NVD search returned no application CPE for the AIMP Store edition; other similarly named software is excluded.
+cves: []
+checked_utc: '2026-12-29T23:28:12Z'
+window_start_utc: '2026-06-29'

@@ -1,0 +1,16 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:xmind:xmind:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Xmind
+  scope_note: >-
+    The Xmind product family CPE appears in CVE-2026-0777's affected-software
+    references. That disclosure predates the six-month window and the vendor
+    reports mitigation in version 26.02. The NVD CPE API was unavailable at
+    review; npm packages and legacy edition-specific vulnerabilities are not
+    attributed to the current direct-download macOS build without version checks.
+cves: []
+count_status: unknown
+count_note: The NVD CVE API was unreachable during this review, so a complete six-month count for the mapped Xmind CPE could not be verified.
+checked_utc: '2026-12-30T00:15:00Z'
+window_start_utc: '2026-06-30'

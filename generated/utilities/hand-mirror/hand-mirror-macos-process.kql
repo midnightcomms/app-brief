@@ -1,0 +1,7 @@
+// Application: Hand Mirror
+// Category: utilities
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where (FileName =~ "Hand Mirror" and FolderPath =~ "/Applications/Hand Mirror.app/Contents/MacOS/Hand Mirror")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

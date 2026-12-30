@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Power+BI+Report+Builder
+  scope_note: NVD's exact-name search returned no product-specific application CPE for this Windows authoring client; Power BI service and other Report Builder editions are not substituted.
+cves: []
+checked_utc: '2026-12-29T23:28:12Z'
+window_start_utc: '2026-06-29'

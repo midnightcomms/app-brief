@@ -4,9 +4,10 @@ description: Finds network connections by Windows processes associated with Irfa
   review destinations and signer before attribution.
 status: experimental
 author: AppBrief
-date: '2026-12-10'
+date: '2026-12-30'
 references:
 - https://hepokon365.hatenablog.com/entry/2024/04/06/210000
+- https://strontic.github.io/xcyclopedia/library/i_view32.exe-EA39FDA0014FC6DD21CC55AEEE92ECCD.html
 falsepositives:
 - Authorized installation or use; verify against the organization's approved software
   inventory.

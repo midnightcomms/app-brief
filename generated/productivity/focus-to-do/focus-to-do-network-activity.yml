@@ -1,0 +1,24 @@
+title: Focus To-Do Process Network Activity
+id: a9eae242-e9f2-5b51-a463-a50bfb2ece38
+description: Finds network connections by Windows processes associated with Focus
+  To-Do; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://processchecker.com/file/FocusToDo.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \FocusToDo.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\52299SuperElement.119436511DDC8_
+  condition: selection_name and selection_path

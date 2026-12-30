@@ -1,0 +1,9 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:apple:motion:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Apple%20Motion
+  scope_note: NVD identifies older Apple Motion 5.0.x releases. The current 7.0 Mac App Store item is the same product family, but its version applicability has not been established from the historical CPE dictionary.
+cves: []
+checked_utc: '2026-12-29T23:58:57Z'
+window_start_utc: '2026-06-29'

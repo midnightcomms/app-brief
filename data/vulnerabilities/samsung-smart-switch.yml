@@ -1,0 +1,9 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:samsung:smart_switch_pc:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Samsung%20Smart%20Switch
+  scope_note: Desktop Smart Switch PC CPE family. Windows Store package version applicability must be checked separately; Android Smart Switch is a different CPE family.
+checked_utc: '2026-12-29T23:40:04Z'
+window_start_utc: '2026-06-29'
+cves: []

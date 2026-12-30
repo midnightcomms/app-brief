@@ -1,0 +1,24 @@
+title: WSL UI Application Process Presence
+id: 1d28a47f-1ffd-5d5d-98f5-3a9bef1b2877
+description: Finds Windows processes associated with WSL UI for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://wsl-ui.octasoft.co.uk/blog/building-wsl-ui-microsoft-store
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \wsl-ui.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\OctasoftLtd.wslui_
+  condition: selection_name and selection_path

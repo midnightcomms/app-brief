@@ -1,0 +1,20 @@
+title: Compressor macOS Process Presence
+id: c0a5a111-a7a1-57f2-871d-bd07e17d37b2
+description: Finds macOS processes associated with Compressor; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://support.apple.com/en-lamr/guide/compressor/cpsr9be73312/mac
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/Compressor.app/Contents/MacOS/Compressor
+  condition: selection_guarded_1

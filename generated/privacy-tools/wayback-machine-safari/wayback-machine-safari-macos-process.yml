@@ -1,0 +1,21 @@
+title: Wayback Machine for Safari macOS Process Presence
+id: cd874c11-2653-5cf6-92c0-1589deff0052
+description: Finds macOS processes associated with Wayback Machine for Safari; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-30'
+references:
+- https://derflounder.wordpress.com/2025/09/06/managing-safari-extensions-on-macos-sequoia-using-blueprints-in-jamf-pro/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/Wayback Machine.app/Contents/PlugIns/Wayback Machine Extension.appex/Contents/MacOS/Wayback
+      Machine Extension
+  condition: selection_guarded_1

@@ -1,0 +1,25 @@
+title: Arduino IDE Application Process Presence
+id: ef50fccc-fe8f-5ae0-b29e-4d6a6a8cf237
+description: Finds Windows processes associated with Arduino IDE for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://forum.arduino.cc/t/arduino-ide-version-1-8-11-hangs-upon-adding-a-zip-library/634270
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \arduino.exe
+    - \arduino_debug.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\ArduinoLLC.ArduinoIDE_
+  condition: selection_name and selection_path

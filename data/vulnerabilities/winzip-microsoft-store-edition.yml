@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=WinZip+Microsoft+Store+Edition
+  scope_note: NVD's reviewed exact-edition search returned no Store-specific CPE. Generic WinZip application CPEs exist but cannot be assumed to describe this subscription package without version evidence.
+cves: []
+checked_utc: '2026-12-29T23:28:12Z'
+window_start_utc: '2026-06-29'

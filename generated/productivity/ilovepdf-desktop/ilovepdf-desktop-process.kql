@@ -3,5 +3,5 @@
 // Purpose: presence hunting, not a maliciousness verdict
 DeviceProcessEvents
 | where Timestamp > ago(30d)
-| where FileName in~ ("iLovePDF.exe")
+| where FileName in~ ("iLovePDF.exe") and (FolderPath startswith "C:\\Program Files\\iLovePDF\\iLovePDF.exe")
 | project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

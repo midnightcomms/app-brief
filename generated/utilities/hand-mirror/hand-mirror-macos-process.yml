@@ -1,0 +1,20 @@
+title: Hand Mirror macOS Process Presence
+id: 783f7072-deb1-5823-a35d-a1f0524631e0
+description: Finds macOS processes associated with Hand Mirror; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-30'
+references:
+- https://doesitarm.com/app/hand-mirror/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/Hand Mirror.app/Contents/MacOS/Hand Mirror
+  condition: selection_guarded_1

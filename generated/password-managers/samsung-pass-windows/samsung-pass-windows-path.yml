@@ -1,0 +1,24 @@
+title: Samsung Pass for Windows Application Path Presence
+id: 47bf3d11-a17b-5cc0-8a9e-875219390075
+description: Finds Samsung Pass for Windows process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.processchecker.com/file/SamsungPass.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SamsungPass.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\SAMSUNGELECTRONICSCO\.LTD\.SamsungPass_[^\\]*__3c1yjt4zspk6g\\SamsungPass\.exe$
+  condition: selection_name and selection_path

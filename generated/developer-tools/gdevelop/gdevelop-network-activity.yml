@@ -1,0 +1,21 @@
+title: GDevelop Process Network Activity
+id: 79cdfc94-2570-5da7-ae7b-96df6eb86ba2
+description: Finds network connections by Windows processes associated with GDevelop;
+  review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://github.com/4ian/GDevelop/blob/master/newIDE/README.md
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \GDevelop.exe
+  condition: selection

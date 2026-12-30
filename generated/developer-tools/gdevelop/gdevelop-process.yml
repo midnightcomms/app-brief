@@ -1,0 +1,21 @@
+title: GDevelop Application Process Presence
+id: 9d23bc31-e58f-5d4a-ad0f-8b4000a50490
+description: Finds Windows processes associated with GDevelop for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://github.com/4ian/GDevelop/blob/master/newIDE/README.md
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \GDevelop.exe
+  condition: selection

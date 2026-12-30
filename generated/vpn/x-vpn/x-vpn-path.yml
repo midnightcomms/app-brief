@@ -1,0 +1,23 @@
+title: X-VPN Application Path Presence
+id: bbec9108-3b13-5842-9d71-69a186b06844
+description: Finds X-VPN process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://any.run/report/d3e35e6fc6fbffc97da93717590e25741237ca4a64574e3e02b6e1712e404918/7d332de1-143e-41d8-9bb2-cdd064829ef8
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \X-VPN.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\X-VPN\X-VPN.exe
+  condition: selection_name and selection_path

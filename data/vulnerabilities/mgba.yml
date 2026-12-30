@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=mGBA
+  scope_note: No exact mGBA emulator CPE was returned; RetroArch and bundled libraries are separate product scopes.
+cves: []
+checked_utc: '2026-12-29T23:37:50Z'
+window_start_utc: '2026-06-29'

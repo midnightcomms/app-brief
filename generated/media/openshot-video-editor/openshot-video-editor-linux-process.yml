@@ -1,0 +1,21 @@
+title: OpenShot Video Editor Linux Process Presence
+id: ea5f3cd4-f023-51c1-925a-2f3e1c7491c1
+description: Finds Linux processes associated with OpenShot Video Editor; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://github.com/flathub/org.openshot.OpenShot/blob/master/org.openshot.OpenShot.yaml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /openshot-qt
+  condition: selection

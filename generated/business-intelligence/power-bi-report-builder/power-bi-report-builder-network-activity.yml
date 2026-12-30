@@ -1,0 +1,25 @@
+title: Power BI Report Builder Process Network Activity
+id: 69dc1353-11e0-52de-8602-3bd9e858d1aa
+description: Finds network connections by Windows processes associated with Power
+  BI Report Builder; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://community.fabric.microsoft.com/discussions/reportserver/report-builder-no-longer-opens/4125384
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \PowerBIReportBuilder.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\Microsoft\.PowerBIReportBuilder_[^\\]*__8wekyb3d8bbwe\\VFS\\ProgramFilesX64\\Power\
+      BI\ Report\ Builder\\PowerBIReportBuilder\.exe$
+  condition: selection_name and selection_path

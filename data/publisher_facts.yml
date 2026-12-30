@@ -4963,3 +4963,321 @@ Timo Kössler:
   fact_scope: project
   entity: Individual 2FAGuard developer; corporate founding and legal origin not established
   reviewed_utc: '2026-12-28T16:46:37Z'
+Hiddify:
+  year: null
+  country: Not established
+  source: https://hiddify.com/
+  source_party: first-party
+  fact_scope: project
+  entity: Open-source Hiddify client and server project; legal entity founding year and country not established
+  reviewed_utc: '2026-12-29T23:30:00Z'
+GDevelop Ltd:
+  year: 2021
+  country: United Kingdom
+  source: https://find-and-update.company-information.service.gov.uk/company/13354928
+  source_party: third-party
+  fact_scope: organization
+  entity: GDevelop Ltd, UK company number 13354928; incorporation year differs from the older software project
+  reviewed_utc: '2026-12-29T23:32:00Z'
+Ben Olden-Cooligan:
+  year: 2013
+  country: Not established
+  source: https://www.versio.io/en/product-release-end-of-life-eol-ben-olden-cooligan-naps2.html
+  source_party: third-party
+  fact_scope: project
+  entity: NAPS2 project, first release in 2013; the individual developer's country and corporate status were not established
+  reviewed_utc: '2026-12-29T23:35:50Z'
+Vicki Pfau:
+  year: 2013
+  country: Not established
+  source: https://mgba.io/faq.html
+  source_party: first-party
+  fact_scope: project
+  entity: mGBA project started in April 2013; the individual developer's country and corporate status were not established
+  reviewed_utc: '2026-12-29T23:37:50Z'
+OpenShot Studios, LLC:
+  year: 2012
+  country: United States
+  source: https://www.openshot.org/company/
+  source_party: first-party
+  fact_scope: organization
+  entity: OpenShot Studios, LLC, founded in Texas in early 2012; distinct from the editor project created in 2008
+  reviewed_utc: '2026-12-29T23:39:01Z'
+CatPieLeaf:
+  year: null
+  country: Not established
+  source: https://github.com/CatPieLeaf/Stud/blob/main/README.md
+  source_party: first-party
+  fact_scope: project
+  entity: Individual Stud developer; company founding year and origin country were not established
+  reviewed_utc: '2026-12-29T23:41:15Z'
+Pol Rivero:
+  year: null
+  country: Not established
+  source: https://flathub.org/apps/org.desktop_plus.desktop-plus
+  source_party: third-party
+  fact_scope: project
+  entity: Desktop Plus developer; company founding year and origin country were not established
+  reviewed_utc: '2026-12-29T23:43:35Z'
+LIGHTNINGLINK NETWORKS PTE. LTD.:
+  country: Singapore
+  source: https://xvpn.io/about-us
+  source_party: first-party
+  year: 2017
+  fact_scope: product
+  entity: X-VPN service; current operator LIGHTNINGLINK NETWORKS PTE. LTD.
+  reviewed_utc: '2026-12-29T23:40:04Z'
+OffSec:
+  year: 2006
+  country: United States
+  source: https://www.offsec.com/blog/offsec-recap-2023/
+  source_party: first-party
+  country_source: https://www.offsec.com/legal/privacy-policy/
+  country_source_party: first-party
+  fact_scope: organization
+  reviewed_utc: '2026-12-29T23:44:22Z'
+Shapr3D:
+  year: 2014
+  country: Hungary
+  source: https://www.ebrd.com/home/work-with-us/projects/psd/53930.html
+  source_party: third-party
+  fact_scope: organization
+  reviewed_utc: '2026-12-29T23:44:22Z'
+Artem Izmaylov:
+  year: 2006
+  country: Russia
+  source: https://aimp.ru/blogs/?language=en&p=133
+  source_party: first-party
+  country_source: https://appmetis.com/developers/google-play/artem-izmaylov--7668577963825821748
+  country_source_party: third-party
+  fact_scope: project
+  entity: AIMP project (Artem Izmaylov)
+  reviewed_utc: '2026-12-29T23:44:22Z'
+Flexibits Inc.:
+  year: 2011
+  country: United States
+  source: https://flexibits.com/blog/2026/05/happy-15th-birthday-fantastical-and-flexibits/
+  source_party: first-party
+  country_source: https://flexibits.com/about
+  country_source_party: first-party
+  fact_scope: organization
+  reviewed_utc: '2026-12-29T23:44:22Z'
+WinZip Computing:
+  year: 1991
+  country: United States
+  source: https://www.vectorcapital.com/investments/case-study/winzip
+  source_party: third-party
+  fact_scope: organization
+  reviewed_utc: '2026-12-29T23:44:22Z'
+Arno Appenzeller:
+  year: 2016
+  country: Not established
+  source: https://apps.apple.com/us/app/pipifier/id1160374471
+  source_party: third-party
+  fact_scope: product
+  entity: PiPifier Mac product initial release in 2016; developer company formation and country not established
+  reviewed_utc: '2026-12-29T23:47:12Z'
+eM Client s.r.o.:
+  year: 2007
+  country: Czech Republic
+  source: https://www.emclient.com/about-us
+  source_party: first-party
+  country_source: https://www.emclient.com/terms-of-use
+  country_source_party: first-party
+  fact_scope: product
+  entity: eM Client started in Prague in 2007; current legal entity is eM Client s.r.o.
+  reviewed_utc: '2026-12-29T23:53:59Z'
+ngrok, Inc.:
+  year: 2015
+  country: United States
+  source: https://ngrok.com/careers
+  source_party: first-party
+  fact_scope: organization
+  entity: ngrok, Inc.; project began in 2013
+  reviewed_utc: '2026-12-29T23:53:59Z'
+Octasoft Ltd:
+  year: null
+  country: United Kingdom
+  source: https://wsl-ui.octasoft.co.uk/about
+  source_party: first-party
+  fact_scope: organization
+  entity: Octasoft Ltd; founding year not established
+  reviewed_utc: '2026-12-29T23:53:59Z'
+Jos Huybrighs:
+  year: null
+  country: Not established
+  source: https://syncfolder.compuwise.be/
+  source_party: first-party
+  fact_scope: project
+  entity: SyncFolder publisher; company founding year and country not established
+  reviewed_utc: '2026-12-29T23:53:59Z'
+Appest Limited:
+  year: 2012
+  country: China
+  source: https://apptail.io/developer/appest-OXg
+  source_party: third-party
+  fact_scope: organization
+  entity: Appest Limited / TickTick publisher
+  reviewed_utc: '2026-12-29T23:51:44Z'
+Atomix Development FZE:
+  year: 1996
+  country: France
+  source: https://www.virtualdj.com/atomixproductions/
+  source_party: first-party
+  fact_scope: organization
+  entity: Atomix Development; Original Atomix Development started as a French startup in 1996. The current App Store
+    seller is Atomix Development FZE; its legal incorporation date and jurisdiction were not established by this
+    source.
+  reviewed_utc: '2026-12-29T23:54:24Z'
+Learnpulse SAS:
+  year: 2012
+  country: France
+  source: https://www.en.screenpresso.com/fr/a-propos/
+  source_party: first-party
+  fact_scope: organization
+  entity: Learnpulse SAS
+  reviewed_utc: '2026-12-29T23:54:24Z'
+Super Element:
+  year: null
+  country: China
+  source: https://www.focustodo.cn/privacy-policy
+  source_party: first-party
+  fact_scope: product
+  entity: Focus To-Do; service operator Shenzhen Tomato Software Technology Co., Ltd.; The current Windows catalog
+    publisher is Super Element. The product privacy policy names Shenzhen Tomato Software Technology Co., Ltd.;
+    exact legal relationship and founding year not independently established.
+  country_source: https://apps.apple.com/de/app/focus-to-do/id966057213?platform=watch
+  country_source_party: third-party
+  reviewed_utc: '2026-12-29T23:54:24Z'
+EcoLink Technology Co., Ltd.:
+  year: null
+  country: China
+  source: https://alternativeto.net/software/anlink/about/
+  source_party: third-party
+  fact_scope: organization
+  entity: AnLink Android mirroring product publisher; incorporation year and legal registry match not established
+  reviewed_utc: '2026-12-29T23:55:58Z'
+KDE e.V.:
+  year: 1997
+  country: Germany
+  source: https://timeline.kde.org/
+  source_party: first-party
+  fact_scope: organization
+  entity: KDE e.V.
+  reviewed_utc: '2026-12-29T23:57:04Z'
+OpenClaw Foundation:
+  year: 2026
+  country: United States
+  source: https://openclaw.ai/blog/introducing-openclaw-foundation
+  source_party: first-party
+  fact_scope: organization
+  entity: OpenClaw Foundation, launched in July 2026; distinct from the earlier OpenClaw project origin
+  reviewed_utc: '2026-12-29T23:59:00Z'
+Housatonic Software Inc.:
+  year: 2001
+  country: United States
+  source: https://www.projectplan365.com/about/
+  source_party: first-party
+  country_source: https://www.projectplan365.com/articles/eulapp365/
+  country_source_party: first-party
+  fact_scope: organization
+  entity: Housatonic Software; year refers to operating history documented by publisher
+  reviewed_utc: '2026-12-29T23:59:00Z'
+Outline Foundation:
+  year: 2018
+  country: Not established
+  source: https://getoutline.org/faq/
+  source_party: first-party
+  fact_scope: project
+  entity: Outline project launched by Jigsaw in 2018; Outline Foundation assumed ownership in 2026; foundation incorporation
+    country not established
+  reviewed_utc: '2026-12-30T00:01:44Z'
+KeepSolid Inc.:
+  year: 2013
+  country: Ukraine
+  source: https://www.keepsolid.com/history
+  source_party: first-party
+  fact_scope: organization
+  entity: KeepSolid predecessor Simplex Solutions; Predecessor founded in Odessa, Ukraine in 2013; current KeepSolid
+    Inc. gives a New York, United States address. Origin is separate from current legal domicile.
+  country_source: https://www.top10vpn.com/reviews/vpn-unlimited/?tab=key_data
+  country_source_party: third-party
+  reviewed_utc: '2026-12-30T00:02:43Z'
+MuseScore BVBA:
+  year: null
+  country: Belgium
+  source: https://www.mu.se/posts/i125mfl9s1-muse-group-opens-its-headquarters-in-lim
+  source_party: first-party
+  fact_scope: organization
+  entity: MuseScore BVBA; Muse Group says MuseScore BVBA moved from Belgium to Cyprus beginning in 2021. The exact
+    founding year of MuseScore BVBA was not established; this country reflects the prior Belgian publisher origin,
+    not the current Muse Group domicile.
+  reviewed_utc: '2026-12-30T00:02:43Z'
+eyeo GmbH:
+  year: 2011
+  country: Germany
+  source: https://eyeo.com/company/
+  source_party: first-party
+  country_source: https://eyeo.com/imprint/
+  country_source_party: first-party
+  fact_scope: organization
+  entity: eyeo GmbH, publisher of Adblock Plus for Safari
+  reviewed_utc: '2026-12-30T00:08:44Z'
+Rafael Conde:
+  year: 2020
+  country: Not established
+  source: https://handmirror.app/press
+  source_party: first-party
+  fact_scope: product
+  entity: Hand Mirror
+  country_source: https://indiedevmonday.com/issue-118
+  country_source_party: third-party
+  reviewed_utc: '2026-12-30T00:10:00Z'
+Siseong Ahn:
+  year: 2016
+  country: South Korea
+  source: https://www.pineplayer.com/
+  source_party: first-party
+  country_source: https://apps.apple.com/bg/app/pine-player/id1112075769
+  country_source_party: third-party
+  fact_scope: project
+  entity: Pine Player project by Siseong Ahn; founding of Digipine Inc. not established
+  reviewed_utc: '2026-12-30T00:10:56Z'
+Internet Archive:
+  year: 1996
+  country: United States
+  source: https://www.charitynavigator.org/ein/943242767
+  source_party: third-party
+  country_source: https://www.charitynavigator.org/ein/943242767
+  country_source_party: third-party
+  fact_scope: organization
+  entity: Internet Archive, San Francisco nonprofit publisher of Wayback Machine
+  reviewed_utc: '2026-12-30T00:13:39Z'
+CEWE Stiftung & Co. KGaA:
+  year: 1961
+  country: Germany
+  source: https://www.cewe-group.com/en/about-us/corporate-group/the-company.html
+  source_party: first-party
+  fact_scope: organization
+  entity: CEWE
+  country_source: https://www.cewe-group.com/en/about-us/corporate-group/sites/oldenburg-site.html
+  country_source_party: first-party
+  reviewed_utc: '2026-12-30T00:13:54Z'
+Esri:
+  year: 1969
+  country: United States
+  source: https://www.esri.com/en-us/about/media-relations/fact-sheet
+  source_party: first-party
+  fact_scope: organization
+  entity: Environmental Systems Research Institute, Inc. (Esri)
+  reviewed_utc: '2026-12-30T00:14:00Z'
+Xmind Ltd.:
+  year: 2006
+  country: Hong Kong
+  source: https://assets.xmind.net/static/whitepaper/xmind_whitepaper_2024_en.pdf
+  source_party: first-party
+  country_source: https://platform.softwareone.com/vendor/xmind/VND-0603-9495
+  country_source_party: third-party
+  fact_scope: organization
+  entity: Xmind Ltd.
+  reviewed_utc: '2026-12-30T00:16:00Z'

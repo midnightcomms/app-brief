@@ -1,0 +1,25 @@
+title: Power BI Report Builder Application Path Presence
+id: aa2f33f9-e5ce-5607-8d31-0e1833921923
+description: Finds Power BI Report Builder process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://community.fabric.microsoft.com/discussions/reportserver/report-builder-no-longer-opens/4125384
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \PowerBIReportBuilder.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\Microsoft\.PowerBIReportBuilder_[^\\]*__8wekyb3d8bbwe\\VFS\\ProgramFilesX64\\Power\
+      BI\ Report\ Builder\\PowerBIReportBuilder\.exe$
+  condition: selection_name and selection_path

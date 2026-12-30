@@ -7,11 +7,12 @@ vendor: Thunderbird Technologies Corporation
 website: https://www.thunderbird.net/en-US/desktop/
 first_party_domains:
 - support.mozilla.org
-updated: '2026-12-22'
-updated_utc: '2026-12-22T22:23:02Z'
+- bugzilla.mozilla.org
+updated: '2026-12-30'
+updated_utc: '2026-12-30T00:00:10Z'
 supported_os:
 - name: Windows
-  scope: The ranked Microsoft Store item 9MX7TGVGQFCL wraps Thunderbird under the MozillaThunderbird.MZLA package; direct MSI and installer channels use other paths.
+  scope: The ranked Microsoft Store release item 9MX7TGVGQFCL and separate ESR item 9PM5VM1S3VMQ use the MozillaThunderbird.MZLA package family in reviewed observations; distinguish channels by package/version and Store receipt. Direct MSI and installer channels use other paths.
   source: https://www.microsoft.com/en-us/p/mozilla-thunderbird/9mx7tgvgqfcl
   source_party: first-party
 - name: macOS
@@ -62,6 +63,13 @@ recent_research:
   published_utc: '2026-11-10'
   scope_note: Mozilla describes an Exchange OAuth2 token exposure when a configured server URL used unencrypted HTTP; do not infer that all Thunderbird accounts were affected.
 windows_process_path_guard: true
+chart_aliases:
+- source_type: windows
+  source_id: 9PM5VM1S3VMQ
+  name: Mozilla Thunderbird ESR
+  identity_source: https://www.microsoft.com/en-us/p/mozilla-thunderbird-esr/9pm5vm1s3vmq
+  corroboration_source: https://bugzilla.mozilla.org/show_bug.cgi?id=2017922
+  scope_note: The exact Windows Store ESR item is separate from the release item. A Mozilla bug reporter explicitly identifies an ESR Store installation and supplies the thunderbird.exe path inside MozillaThunderbird.MZLA version 140.7.1.0. The shared package-family detector cannot establish ESR channel without version and Store-receipt checks.
 ---
 
 # Mozilla Thunderbird
@@ -76,11 +84,13 @@ NVD CPE family: `cpe:2.3:a:mozilla:thunderbird:*:*:*:*:*:*:*:*`. [NVD CPE search
 
 ## Operating system support
 
-The publisher supports **Windows, macOS, and Linux**. The Windows detection below is scoped to [Microsoft Store item 9MX7TGVGQFCL](https://www.microsoft.com/en-us/p/mozilla-thunderbird/9mx7tgvgqfcl). The macOS observation is the standard `Thunderbird.app` bundle. Flathub publishes separate [`org.mozilla.thunderbird` Release](https://flathub.org/apps/org.mozilla.thunderbird) and [`org.mozilla.thunderbird_esr` Extended Support Release](https://flathub.org/apps/org.mozilla.thunderbird_esr) IDs. [Mozilla documents the 2026 ESR ID migration](https://support.mozilla.org/en-US/kb/channel-choices-thunderbird-snap-and-flatpak) from the retired mixed-case package. No current executable path was established for either Linux Flatpak ID, so package presence remains an inventory check rather than a process-path detection in this brief.
+The publisher supports **Windows, macOS, and Linux**. The Windows detection below covers the `MozillaThunderbird.MZLA_` package family observed with both the [release Store item 9MX7TGVGQFCL](https://www.microsoft.com/en-us/p/mozilla-thunderbird/9mx7tgvgqfcl) and the separate [ESR Store item 9PM5VM1S3VMQ](https://www.microsoft.com/en-us/p/mozilla-thunderbird-esr/9pm5vm1s3vmq); determine the release channel from installed version and package receipt. The macOS observation is the standard `Thunderbird.app` bundle. Flathub publishes separate [`org.mozilla.thunderbird` Release](https://flathub.org/apps/org.mozilla.thunderbird) and [`org.mozilla.thunderbird_esr` Extended Support Release](https://flathub.org/apps/org.mozilla.thunderbird_esr) IDs. [Mozilla documents the 2026 ESR ID migration](https://support.mozilla.org/en-US/kb/channel-choices-thunderbird-snap-and-flatpak) from the retired mixed-case package. No current executable path was established for either Linux Flatpak ID, so package presence remains an inventory check rather than a process-path detection in this brief.
 
 ## Endpoint footprint
 
 A [Windows Store installation record](https://learn-attachment.microsoft.com/api/attachments/3a7fed7a-e005-4a42-bcd2-c0f636179cfd?platform=QnA#page=8) shows `thunderbird.exe` under `C:\Program Files\WindowsApps\MozillaThunderbird.MZLA_140.7.0.0_x64__h5892qc0xkpca\VFS\ProgramFiles\MZLA Package Root\`. The generated Windows searches join `thunderbird.exe` to the version-independent `MozillaThunderbird.MZLA_` prefix; a direct installer under `C:\Program Files\Mozilla Thunderbird\` is context, not an exact Store hit. [Mozilla's profile guide](https://support.mozilla.org/en-US/kb/profiles-where-thunderbird-stores-user-data) gives `%APPDATA%\Thunderbird\Profiles\` as the default data root. Profiles may persist after uninstall, so this folder alone does not prove current installation.
+
+A [Mozilla Bugzilla report](https://bugzilla.mozilla.org/show_bug.cgi?id=2017922) independently identifies an ESR Microsoft Store installation and records the full `thunderbird.exe` image under `MozillaThunderbird.MZLA_140.7.1.0_x64__h5892qc0xkpca`. The existing package-family selector is a Windows Thunderbird presence lead across those Store records. It cannot identify ESR solely from a process hit; collect the installed package version, release channel, and Store receipt.
 
 The [Thunderbird profile manager instructions](https://support.mozilla.org/en-US/kb/profile-manager-create-and-remove-thunderbird-profiles) identify the standard macOS image `/Applications/Thunderbird.app/Contents/MacOS/thunderbird-bin`. The default macOS data root is `~/Library/Thunderbird/Profiles/`. On Linux, [Mozilla documents both current Flatpak IDs](https://support.mozilla.org/en-US/kb/installing-thunderbird-linux). Its [channel migration guide](https://support.mozilla.org/en-US/kb/channel-choices-thunderbird-snap-and-flatpak) names `~/.var/app/org.mozilla.thunderbird_esr` as the ESR user-data root after migration. That data root is not an executable path or proof of current installation. Older `org.mozilla.Thunderbird` manifests and paths are not transferred to the current Release or ESR packages without a current artifact review.
 

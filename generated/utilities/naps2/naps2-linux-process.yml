@@ -1,0 +1,21 @@
+title: NAPS2 Linux Process Presence
+id: 60bca4d6-0c9a-5675-9293-6ac2fe6483f9
+description: Finds Linux processes associated with NAPS2; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://github.com/flathub/com.naps2.Naps2/blob/master/com.naps2.Naps2.yml
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+    - /naps2
+  condition: selection

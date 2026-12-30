@@ -8,8 +8,9 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9P5FK8K82G11?market=US&languages=en-US
-updated_utc: '2026-12-23T16:35:06Z'
-status: in-progress
+updated_utc: '2026-12-29T23:44:22Z'
+status: completed
+research_brief: winzip-microsoft-store-edition
 store_id: 9P5FK8K82G11
 ---
 
@@ -35,5 +36,5 @@ France | 487 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/
 
 ## Status
 
-**In progress.**
-This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.
+**Completed.**
+A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/winzip-microsoft-store-edition/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. Observed Store background helper image belongs to WinZipDesktopSubscription family; absence of helper does not rule out installation or archive use. The chart position is a popularity signal, not evidence of use on a particular endpoint.

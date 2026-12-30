@@ -1,0 +1,21 @@
+title: ArcGIS Earth Process Network Activity
+id: a3021821-759c-5b7b-a261-82f398be06dc
+description: Finds network connections by Windows processes associated with ArcGIS
+  Earth; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-30'
+references:
+- https://www.advanceduninstaller.com/ArcGIS-Earth-162f45cc8cafd4e7a1a443e5559db25b-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \ArcGISEarth.exe
+  condition: selection

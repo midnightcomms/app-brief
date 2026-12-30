@@ -1,0 +1,15 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:esri:arcgis_earth:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ArcGIS%20Earth
+  scope_note: >-
+    NVD CVE-2021-29100 lists this exact Esri ArcGIS Earth product CPE and
+    bounds that historical vulnerability to versions 1.11.0 and earlier.
+    The CPE API could not be reached in this review. ArcGIS Server,
+    Enterprise, and Pro are distinct products.
+cves: []
+count_status: unknown
+count_note: The NVD CVE API was unreachable during this review, so a complete six-month count for this mapped CPE could not be verified; the known 2021 ArcGIS Earth CVE predates the window.
+checked_utc: '2026-12-30T00:12:30Z'
+window_start_utc: '2026-06-30'

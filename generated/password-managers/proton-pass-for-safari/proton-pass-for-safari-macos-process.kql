@@ -1,0 +1,7 @@
+// Application: Proton Pass for Safari
+// Category: password-managers
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where (FileName =~ "Proton Pass for Safari" and FolderPath =~ "/Applications/Proton Pass for Safari.app/Contents/MacOS/Proton Pass for Safari")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

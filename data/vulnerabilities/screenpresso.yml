@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Screenpresso
+  scope_note: No Learnpulse Screenpresso application CPE was returned. A name-matching 2026 CVE concerns FFmpeg's Screenpresso-format decoder, not a verified vulnerability in this client.
+cves: []
+checked_utc: '2026-12-29T23:52:00Z'
+window_start_utc: '2026-06-29'

@@ -1,0 +1,7 @@
+// Application: Kali Linux
+// Category: security
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("kali.exe") and ((FolderPath startswith "C:\\Program Files\\WindowsApps\\KaliLinux.54290C8133FEE_" and FolderPath endswith "__ey8k8hqnwqnmg\\kali.exe"))
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

@@ -1,0 +1,21 @@
+title: Hiddify ProxyVPN Process Network Activity
+id: f30f4989-121a-5d7c-9129-9c289e6f31b5
+description: Finds network connections by Windows processes associated with Hiddify
+  ProxyVPN; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://github.com/hiddify/hiddify-app/blob/main/windows/CMakeLists.txt
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \Hiddify.exe
+  condition: selection

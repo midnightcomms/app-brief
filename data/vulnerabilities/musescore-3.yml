@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=MuseScore%203
+  scope_note: Live NVD keyword search returned no exact MuseScore 3 product CPE on 2026-12-30; do not merge legacy Store build with MuseScore Studio 4.
+cves: []
+checked_utc: '2026-12-30T00:02:55Z'
+window_start_utc: '2026-06-30'

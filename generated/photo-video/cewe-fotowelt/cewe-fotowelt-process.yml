@@ -1,0 +1,24 @@
+title: CEWE Fotowelt Application Process Presence
+id: 3f305088-e705-56f3-82e8-e99b5570e788
+description: Finds Windows processes associated with CEWE Fotowelt for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-30'
+references:
+- https://www.advanceduninstaller.com/CEWE-FOTOWELT-816459d5f0ff1ebc2b4c3a9e4d3e63cf-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \CEWE Fotowelt.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\CEWE\CEWE Fotowelt\
+  condition: selection_name and selection_path

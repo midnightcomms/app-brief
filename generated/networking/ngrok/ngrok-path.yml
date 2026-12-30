@@ -1,0 +1,25 @@
+title: ngrok Agent Application Path Presence
+id: f423c0bf-e03d-5fe8-9db6-d6f22b457e4d
+description: Finds ngrok Agent process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://ngrok.com/docs/faq/is-ngrok-a-virus
+- https://ngrok.com/docs/gateway/agent/connect-url
+- https://qcai.kr/host-ai-service-on-local-pc-using-fastapi-ngrok/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \ngrok.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\ngrok.ngrok_
+  condition: selection_name and selection_path

@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=CatPieLeaf%20Stud
+  scope_note: No exact CatPieLeaf Stud product CPE was established; Roblox and Rosemary have separate applicability.
+cves: []
+checked_utc: '2026-12-29T23:41:15Z'
+window_start_utc: '2026-06-29'

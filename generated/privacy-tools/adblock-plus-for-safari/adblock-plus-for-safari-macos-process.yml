@@ -1,0 +1,20 @@
+title: Adblock Plus for Safari macOS Process Presence
+id: 765bfe72-3096-555f-a39c-bab2b87c89b9
+description: Finds macOS processes associated with Adblock Plus for Safari; corroborate
+  with package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-30'
+references:
+- https://gitlab.com/eyeo/adblockplus/adblockplussafarimacos/-/blob/main/Adblock%20Plus%20for%20Safari.xcodeproj/project.pbxproj
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/Adblock Plus.app/Contents/MacOS/Adblock Plus
+  condition: selection_guarded_1

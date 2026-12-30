@@ -1,0 +1,8 @@
+// Application: Surface Diagnostic Toolkit
+// Category: utilities
+// Source: CrowdStrike Falcon FDR/FLTR parsed events; set the query time range to 30 days in LogScale.
+// Purpose: presence hunting, not a maliciousness verdict.
+#event_simpleName=ProcessRollup2
+| event_platform=Win
+| ImageFileName=/^(?:C:\\Program Files\\WindowsApps\\Microsoft\.SurfaceDiagnostics_[^\\]*__8wekyb3d8bbwe\\Diagnostics\.App\.Wpf\.DesktopBridge\\Scripts\\GetTDMCalibrationData\\arch_x64\\GetTDMCalibrationData_x64\.exe)/i
+| table([@timestamp, aid, event_platform, ImageFileName, CommandLine, SHA256HashData], limit=1000)

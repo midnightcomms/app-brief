@@ -1,0 +1,18 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:kde:kdeconnect:*:*:*:*:*:*:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=kdeconnect
+  scope_note: NVD lists KDEConnect desktop-family versions under this name. The exact Store AppX package version and platform applicability require local validation; Android and protocol-only findings must be separately scoped.
+cve_basis: vendor-advisory
+cves:
+- id: CVE-2026-111426
+  published_utc: '2026-12-25'
+  summary: Malformed LAN packets repeatedly trigger D-Bus signals, degrading or freezing the KDE Connect desktop process.
+  score: 3.1
+  score_version: '3.1'
+  severity: LOW
+  evidence_url: https://kde.org/info/security/advisory-20261030-2.txt
+  scope_note: KDE says desktop KDE Connect before 26.08.3 is affected; the current Windows Store package version and platform-specific behavior were not independently measured.
+checked_utc: '2026-12-29T23:56:10Z'
+window_start_utc: '2026-06-29'

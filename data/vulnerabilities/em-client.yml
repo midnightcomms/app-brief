@@ -1,0 +1,9 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=eM%20Client&keywordExactMatch
+  scope_note: NVD lists historical emclient:emclient and emclient:em_client CPE families, but the live exact-phrase search found no version 11 MSIX mapping. Do not apply legacy CPE versions to the current vendor MSIX.
+  historical_only: true
+cves: []
+checked_utc: '2026-12-29T23:46:00Z'
+window_start_utc: '2026-06-29'

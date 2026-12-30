@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Surface+Diagnostic+Toolkit
+  scope_note: NVD's reviewed exact-name search returned no product-specific application CPE for this toolkit; Surface firmware, drivers, and other diagnostic software are separate.
+cves: []
+checked_utc: '2026-12-29T23:28:12Z'
+window_start_utc: '2026-06-29'

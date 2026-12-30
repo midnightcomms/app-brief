@@ -1,0 +1,25 @@
+title: Surface Diagnostic Toolkit Application Path Presence
+id: 8c349e5f-6917-5ae4-b43d-140ca9ecd91f
+description: Finds Surface Diagnostic Toolkit process images in documented installation
+  paths.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://learn.microsoft.com/en-us/surface/service-guides/surface-software-repair-tools
+- https://www.reddit.com/r/crowdstrike/comments/1ssovmf/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \GetTDMCalibrationData_x64.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\Microsoft\.SurfaceDiagnostics_[^\\]*__8wekyb3d8bbwe\\Diagnostics\.App\.Wpf\.DesktopBridge\\Scripts\\GetTDMCalibrationData\\arch_x64\\GetTDMCalibrationData_x64\.exe$
+  condition: selection_name and selection_path

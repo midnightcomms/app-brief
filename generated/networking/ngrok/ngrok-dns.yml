@@ -1,0 +1,22 @@
+title: ngrok Agent DNS Presence
+id: b78f5c3d-cdc7-5064-b729-498a422b2cd6
+description: Finds DNS lookups for documented ngrok Agent destinations; corroborate
+  with browser history and account records.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://ngrok.com/docs/faq/is-ngrok-a-virus
+- https://ngrok.com/docs/gateway/agent/connect-url
+- https://qcai.kr/host-ai-service-on-local-pc-using-fastapi-ngrok/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: dns_query
+detection:
+  selection_exact:
+    QueryName:
+    - connect.ngrok-agent.com
+  condition: selection_exact

@@ -1,0 +1,7 @@
+// Application: MainStage
+// Category: music
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where (FileName =~ "MainStage" and FolderPath =~ "/Applications/MainStage.app/Contents/MacOS/MainStage")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1, ProcessCommandLine

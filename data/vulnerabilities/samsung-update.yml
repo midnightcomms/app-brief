@@ -1,0 +1,18 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Samsung%20Update
+  scope_note: NVD's reviewed exact-name CPE search returned no Samsung Update product CPE. Samsung's directly scoped PC advisory establishes the listed CVE despite the unmapped CPE; Store and preinstalled build applicability requires installed-version review.
+cves:
+- id: CVE-2026-21175
+  published_utc: '2026-11-16'
+  summary: Incorrect permissions on a critical resource allow a local attacker to execute arbitrary code in Samsung Update before 3.0.111.0.
+  score: 8.6
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://security.samsungmobile.com/serviceWeb.smsb?year=2026&month=11
+  scope_note: Samsung's November 2026 PC Updates advisory names Samsung Update and fixes the issue in 3.0.111.0. The ranked Store package and observed standalone image versions were not measured.
+  nvd_indexed: true
+checked_utc: '2026-12-30T00:14:20Z'
+window_start_utc: '2026-06-30'
+cve_basis: vendor-advisory

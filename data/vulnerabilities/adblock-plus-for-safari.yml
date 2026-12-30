@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Adblock%20Plus%20for%20Safari
+  scope_note: Live NVD search returned no exact CPE for this Mac App Store Safari host. Broader Adblock Plus CPEs refer to other browser-specific builds and cannot establish this package's six-month CVE count.
+cves: []
+checked_utc: '2026-12-30T00:07:05Z'
+window_start_utc: '2026-06-30'

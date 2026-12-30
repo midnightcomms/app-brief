@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Arduino%20IDE
+  scope_note: The live NVD Arduino IDE keyword search returned CPEs for IDE 2.x, but no exact CPE for this charted IDE 1.x Microsoft Store package. Do not transfer IDE 2.x findings.
+cves: []
+checked_utc: '2026-12-29T23:46:00Z'
+window_start_utc: '2026-06-29'

@@ -5,8 +5,8 @@ category: photo-video
 summary: Windows image viewer and light editor for local photos, slideshows, format conversion, crop, rotation, color changes, and printing.
 vendor: Elliptic Phenomena
 website: https://onephotoviewer.com/
-updated: '2026-12-10'
-updated_utc: '2026-12-10T14:11:34Z'
+updated: '2026-12-29'
+updated_utc: '2026-12-29T23:43:48Z'
 windows_process_path_guard: true
 supported_os:
 - name: Windows
@@ -37,13 +37,20 @@ indicators:
   domains: []
   certificates: []
 recent_research: []
+chart_aliases:
+- source_type: windows
+  source_id: 9PM6W4F0XW3H
+  name: One Photo Viewer
+  identity_source: https://www.microsoft.com/en-us/p/one-photo-viewer/9pm6w4f0xw3h
+  corroboration_source: https://onephotoviewer.com/download/
+  scope_note: The developer explicitly links the free Store item and a separate Windows 7/8 legacy installer for the same One Photo Viewer product. The reviewed process/path is from the conventional installer; the current free Store package executable remains unmeasured. The Pro edition is a different product and is excluded.
 ---
 
 # One Photo Viewer
 
 ## CPE and vulnerability identity
 
-NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=One%20Photo%20Viewer). Exact-name NVD CPE and CVE keyword searches returned no records on 2026-12-10. Other publishers' photo-viewer findings are not in scope.
+NVD CPE: **No exact product CPE found**. [NVD CPE search](https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=One%20Photo%20Viewer). Exact-name NVD CPE and CVE keyword searches returned zero records on 2026-12-29. Other platform, web, and similarly named products are excluded; this is not evidence of no vulnerabilities.
 
 ## Application brief
 
@@ -72,7 +79,7 @@ The Store and independent inventory identify **Elliptic Phenomena** as the packa
 
 ## Analyst notes
 
-The free Store package, paid Pro Store package, and legacy installer are related products with different packaging. Only the **free Store ID 9PM6W4F0XW3H** is the chart identity. The process-plus-path hunt covers the observed legacy binary only; capture a current Store package file inventory to confirm its main executable. A WindowsApps folder alone indicates package installation, not that photos were opened or changed.
+The free Store package, paid Pro Store package, and legacy installer are related products with different packaging. Only the **free Store ID 9PM6W4F0XW3H** is the chart identity. The developer links the Store item and legacy download for the same product. The process-plus-path hunt covers the observed legacy binary only; capture a current Store package file inventory to confirm its main executable. A WindowsApps folder alone indicates package installation, not that photos were opened or changed.
 
 ## TPRM intake considerations
 
@@ -82,7 +89,7 @@ The free Store package, paid Pro Store package, and legacy installer are related
 
 ## CVEs published in the past six months
 
-**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-10 through 2026-12-10 UTC; checked 2026-12-10T13:43:03Z. This is not a claim of zero vulnerabilities.
+**NVD count: not established.** No exact product CPE was found for a reliable product-specific count. The review window was 2026-06-29 through 2026-12-29 UTC; checked 2026-12-29T23:43:48Z. This is not a claim of zero vulnerabilities.
 
 ## Threat intelligence and security research
 

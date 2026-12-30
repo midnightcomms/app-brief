@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=AnLink
+  scope_note: No exact NVD CPE for ECOLINK AnLink Android mirroring client was established; similarly named products are excluded.
+cves: []
+checked_utc: '2026-12-29T23:55:58Z'
+window_start_utc: '2026-06-29'

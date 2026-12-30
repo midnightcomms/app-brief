@@ -1,0 +1,24 @@
+title: AIMP Application Process Presence
+id: f625b764-084f-5821-b22e-b35ab4bd86fd
+description: Finds Windows processes associated with AIMP for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.aimp.ru/forum/index.php?topic=74775.0
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \AIMP.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\25018ArtemIzmaylov\.AIMP_[^\\]*__4hdg3aaevdv22\\AIMP\.exe$
+  condition: selection_name and selection_path

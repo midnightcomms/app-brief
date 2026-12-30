@@ -1,0 +1,20 @@
+title: MainStage macOS Process Presence
+id: 41049a12-d7ff-55a4-a816-bd318b9c15bc
+description: Finds macOS processes associated with MainStage; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.logicprohelp.com/forums/topic/162225-newly-installed-mainstage-crashes/
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/MainStage.app/Contents/MacOS/MainStage
+  condition: selection_guarded_1

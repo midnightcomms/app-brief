@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Wayback%20Machine%20Safari
+  scope_note: Live NVD search returned no exact product CPE for the Internet Archive Mac Safari app; website and backend findings have separate scope.
+cves: []
+checked_utc: '2026-12-30T00:11:30Z'
+window_start_utc: '2026-06-30'

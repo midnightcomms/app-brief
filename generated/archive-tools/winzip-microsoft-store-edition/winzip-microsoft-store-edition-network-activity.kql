@@ -1,0 +1,8 @@
+// Application: WinZip Microsoft Store Edition
+// Category: archive-tools
+// Purpose: presence hunting, not a maliciousness verdict
+// Process-attributed network activity; destinations are observations, not vendor IOCs.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName in~ ("WzBGTToolsManager64.exe") and ((InitiatingProcessFolderPath startswith "C:\\Program Files\\WindowsApps\\WinZipComputing.WinZipDesktopSubscription_" and InitiatingProcessFolderPath endswith "__3ykzqggjzj4z0\\WzBGTToolsManager64.exe"))
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA1, RemoteUrl, RemoteIP, RemotePort, Protocol, ActionType

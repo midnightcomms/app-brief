@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=SmartThings+Windows
+  scope_note: The reviewed exact Windows-app search returned no CPE for this Store client; SmartThings hubs, mobile applications, and device firmware are separate scopes.
+cves: []
+checked_utc: '2026-12-29T23:28:12Z'
+window_start_utc: '2026-06-29'

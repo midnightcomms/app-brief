@@ -1,0 +1,25 @@
+title: MuseScore 3 Application Process Presence
+id: 87f8ba41-dcca-573f-9c01-6c1d66d3e257
+description: Finds Windows processes associated with MuseScore 3 for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-30'
+references:
+- https://musescore.org/en/handbook/3/command-line-options
+- https://musescore.org/en/print/book/export/html/278606
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \MuseScore3.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\MuseScore 3\bin\MuseScore3.exe
+  condition: selection_name and selection_path

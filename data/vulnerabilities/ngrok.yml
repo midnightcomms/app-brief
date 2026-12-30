@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=ngrok
+  scope_note: The live NVD CPE keyword search returned no exact official ngrok Agent CPE. npm wrappers and similarly named tunneling alternatives are separate products.
+cves: []
+checked_utc: '2026-12-29T23:46:00Z'
+window_start_utc: '2026-06-29'

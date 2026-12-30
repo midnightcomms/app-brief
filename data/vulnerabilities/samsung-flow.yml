@@ -1,0 +1,11 @@
+cpe:
+  status: matched
+  identifiers:
+  - cpe:2.3:a:samsung:samsung_flow:-:*:*:*:*:windows:*:*
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Samsung+Flow
+  scope_note: The Windows-tagged Samsung Flow CPE is product-specific but does not encode the Microsoft Store package family. Android Samsung Flow CVEs must not be assigned to this PC package by product name alone.
+cves: []
+count_status: unknown
+count_note: The NVD CVE API was unreachable during this review, so a complete six-month count for the Windows-tagged CPE could not be verified. Samsung's October 2026 Flow advisories are under Android Applications Updates and are not attributed to the Windows client.
+checked_utc: '2026-12-29T23:42:06Z'
+window_start_utc: '2026-06-29'

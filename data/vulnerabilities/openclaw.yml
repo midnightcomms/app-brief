@@ -1,0 +1,57 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=OpenClaw%20Windows%20Node
+  scope_note: NVD returned no exact OpenClaw Windows Node CPE. Do not transfer broader OpenClaw npm package CPEs to the Windows Store Companion.
+cves:
+- id: CVE-2026-101879
+  published_utc: '2026-09-30'
+  summary: Windows Node capture handlers could permit screen, camera, and location capture without required consent prompts.
+  score: 7.1
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-101879
+  scope_note: NVD explicitly names OpenClaw Windows Node before 2026.7.1-3; compare installed Companion version.
+- id: CVE-2026-101880
+  published_utc: '2026-09-30'
+  summary: Exec approval parser could miss piped or substituted command stages and allow arbitrary command execution.
+  score: 8.7
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-101880
+  scope_note: NVD explicitly names OpenClaw Windows Node before 2026.7.1; compare installed Companion version.
+- id: CVE-2026-101881
+  published_utc: '2026-09-30'
+  summary: Unbounded Gateway WebSocket continuation frames could exhaust Windows Node memory and cause a crash.
+  score: 7.1
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-101881
+  scope_note: NVD explicitly names OpenClaw Windows Node before 2026.7.1; compare installed Companion version.
+- id: CVE-2026-101882
+  published_utc: '2026-09-30'
+  summary: Exec approval management could accept wildcard or abusable system-binary allow rules and permit arbitrary commands.
+  score: 8.7
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-101882
+  scope_note: NVD explicitly names OpenClaw Windows Node before 2026.7.1; compare installed Companion version.
+- id: CVE-2026-101883
+  published_utc: '2026-09-30'
+  summary: canvas.present could bypass URL risk checks and request local or private network resources through the node.
+  score: 5.3
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-101883
+  scope_note: NVD explicitly names OpenClaw Windows Node through 2026.12.16; verify the installed build and advisory update, as the record's affected-version wording extends beyond its original publication date.
+- id: CVE-2026-101884
+  published_utc: '2026-09-30'
+  summary: Exec environment sanitization could miss tool code-injection variables and permit arbitrary code execution.
+  score: 7.7
+  score_version: '4.0'
+  severity: HIGH
+  evidence_url: https://nvd.nist.gov/vuln/detail/CVE-2026-101884
+  scope_note: NVD explicitly names OpenClaw Windows Node before 2026.7.1; compare installed Companion version.
+checked_utc: '2026-12-29T23:54:09Z'
+window_start_utc: '2026-06-29'
+cve_basis: product-mention

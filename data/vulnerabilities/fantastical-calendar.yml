@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Fantastical
+  scope_note: NVD's reviewed exact-name search returned no Fantastical application CPE; calendar providers and plug-ins are separate product scopes.
+cves: []
+checked_utc: '2026-12-29T23:28:12Z'
+window_start_utc: '2026-06-29'

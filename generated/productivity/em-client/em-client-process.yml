@@ -1,0 +1,24 @@
+title: eM Client Application Process Presence
+id: 05c8e1f1-7079-5816-ad45-705be89045a7
+description: Finds Windows processes associated with eM Client for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.emclient.com/msix-deployment
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \MailClient.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\eMClient.20054CA46072C_
+  condition: selection_name and selection_path

@@ -1,0 +1,23 @@
+title: Samsung Flow Application Path Presence
+id: d6d0057a-0ffd-5577-841f-c01a2761b6db
+description: Finds Samsung Flow process images in documented installation paths.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.file.net/process/samsungflowdesktop.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SamsungFlowDesktop.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\SAMSUNGELECTRONICSCoLtd\.SamsungFlux_[^\\]*__wyx1vj98g3asy\\DesktopApp\\SamsungFlowDesktop\.exe$
+  condition: selection_name and selection_path

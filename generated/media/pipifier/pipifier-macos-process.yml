@@ -1,0 +1,21 @@
+title: PiPifier macOS Process Presence
+id: 6ab168e5-05e4-5067-b5d3-f9cfa467fa96
+description: Finds macOS processes associated with PiPifier; corroborate with package
+  and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://github.com/arnoappenzeller/PiPifier/blob/main/macOS/PiPifier%20macOS.xcodeproj/project.pbxproj
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection:
+    Image|endswith:
+    - /PiPifier
+  condition: selection

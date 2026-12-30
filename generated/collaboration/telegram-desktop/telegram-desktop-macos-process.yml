@@ -1,0 +1,21 @@
+title: Telegram Desktop macOS Process Presence
+id: f9869da0-eecc-509e-bf6d-732718bab2b1
+description: Finds macOS processes associated with Telegram Desktop; corroborate with
+  package and path evidence.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://github.com/telegramdesktop/tdesktop/issues/28558
+- https://github.com/telegramdesktop/tdesktop/issues/30795
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_guarded_1:
+    Image: /Applications/Telegram Lite.app/Contents/MacOS/Telegram Lite
+  condition: selection_guarded_1

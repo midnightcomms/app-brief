@@ -1,0 +1,24 @@
+title: Kali Linux Application Process Presence
+id: 46cf7be9-cf2f-5726-b9d8-7768cf9a7041
+description: Finds Windows processes associated with Kali Linux for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://github.com/microsoft/WSL/issues/5973
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \kali.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\KaliLinux\.54290C8133FEE_[^\\]*__ey8k8hqnwqnmg\\kali\.exe$
+  condition: selection_name and selection_path

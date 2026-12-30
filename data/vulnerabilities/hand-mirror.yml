@@ -1,0 +1,11 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=Hand%20Mirror
+  scope_note: >-
+    No exact Hand Mirror product mapping was established. The NVD API was
+    unavailable from this research environment at review; absence of an
+    indexed match is not proof of no CPE. Other mirror products are excluded.
+cves: []
+checked_utc: '2026-12-30T00:06:11Z'
+window_start_utc: '2026-06-30'

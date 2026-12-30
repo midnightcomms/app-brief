@@ -1,0 +1,24 @@
+title: Windows Sound Recorder Process Network Activity
+id: 8264d4de-972c-5782-bbee-7e0981d58ecd
+description: Finds network connections by Windows processes associated with Windows
+  Sound Recorder; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://learn.microsoft.com/en-us/answers/questions/4165437/voice-recorder-crashing
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SoundRec.exe
+  selection_path:
+    Image|re:
+    - ^C:\\Program\ Files\\WindowsApps\\Microsoft\.WindowsSoundRecorder_[^\\]*__8wekyb3d8bbwe\\SoundRec\.exe$
+  condition: selection_name and selection_path

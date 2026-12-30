@@ -1,0 +1,8 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=VirtualDJ
+  scope_note: The reviewed NVD name search did not establish a current Atomix VirtualDJ macOS application CPE tied to App Store item 1061963639. Historical Virtual DJ VDJ records under another publisher must not be mapped to this build by name alone.
+cves: []
+checked_utc: '2026-12-29T23:42:06Z'
+window_start_utc: '2026-06-29'

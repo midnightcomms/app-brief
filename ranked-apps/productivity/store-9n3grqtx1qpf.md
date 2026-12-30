@@ -8,8 +8,9 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9N3GRQTX1QPF?market=DE&languages=en-US
-updated_utc: '2026-12-23T16:35:06Z'
-status: in-progress
+updated_utc: '2026-12-29T23:54:24Z'
+status: completed
+research_brief: screenpresso
 store_id: 9N3GRQTX1QPF
 ---
 
@@ -33,5 +34,5 @@ France | 412 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/
 
 ## Status
 
-**In progress.**
-This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.
+**Completed.**
+A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/screenpresso/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. The vendor documents Screenpresso's Microsoft Store channel and separate EXE, MSI, and MSIX channels. The sourced Screenpresso.exe Program Files path is from its conventional all-users installer; the Store package family is Learnpulse.84085011C492\_1kbmp61ey3egr, but its exact executable and installed path were not measured. Confirm package, channel, version, and signature before attributing a process hit to the Store build. The chart position is a popularity signal, not evidence of use on a particular endpoint.

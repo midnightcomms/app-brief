@@ -1,0 +1,24 @@
+title: Samsung Smart Switch Process Network Activity
+id: 378eb1c2-c01f-5570-a0cb-71f2d1686f18
+description: Finds network connections by Windows processes associated with Samsung
+  Smart Switch; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.advanceduninstaller.com/Smart-Switch-6dc852a3809394f3b46427b8d70877d7-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SmartSwitchPC.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Samsung\Smart Switch PC\SmartSwitchPC.exe
+  condition: selection_name and selection_path

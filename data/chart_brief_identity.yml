@@ -11,6 +11,14 @@ links:
   scope_note: Todoist links this exact Store item from its Windows MSIX guide. Microsoft Store metadata names package family 88449BC3.TodoistPlannerCalendarMSIX_71ef4824z52ta, but no Store-scoped executable image was verified. The Windows chart identity remains in progress while the Mac Store chart is completed in the shared brief.
   status: in-progress
 - source_type: linux
+  source_id: org.mozilla.thunderbird_esr
+  brief_slug: mozilla-thunderbird
+  identity_source: https://flathub.org/apps/org.mozilla.thunderbird_esr
+  corroboration_source: https://support.mozilla.org/en-US/kb/channel-choices-thunderbird-snap-and-flatpak
+  corroboration_party: first-party
+  scope_note: Thunderbird support identifies this exact ESR Flathub package as a Linux distribution route. Its current package executable path remains unreviewed, so the ESR chart stays in progress. The completed Windows ESR chart has separate, Store-scoped evidence.
+  status: in-progress
+- source_type: linux
   source_id: org.mozilla.thunderbird
   brief_slug: mozilla-thunderbird
   identity_source: https://flathub.org/apps/org.mozilla.thunderbird
@@ -144,23 +152,6 @@ links:
   scope_note: certSIGN 2026 guide links exact Mac Store ID; Mac executable/path not established, so Windows MSI
     indicators in brief do not complete Mac chart.
   status: in-progress
-- source_type: windows
-  source_id: 9NLVZBZ2WZ28
-  brief_slug: ilovepdf-desktop
-  identity_source: https://www.microsoft.com/el-gr/p/ilovepdf-pdf-reader-και-editor/9nlvzbz2wz28
-  corroboration_source: https://www.ilovepdf.com/desktop
-  corroboration_party: first-party
-  scope_note: Vendor documents Windows Store edition; reviewed iLovePDF.exe is a separate installer build, so exact
-    Store package remains in progress.
-  status: in-progress
-- source_type: windows
-  source_id: 9PM6W4F0XW3H
-  brief_slug: one-photo-viewer
-  identity_source: https://www.microsoft.com/en-us/p/one-photo-viewer/9pm6w4f0xw3h
-  corroboration_source: https://onephotoviewer.com/download/
-  corroboration_party: first-party
-  scope_note: The developer links this exact free Microsoft Store item, but the brief's process and guarded path detection cover the separate legacy installer. The Store executable is unverified, so the chart remains in progress.
-  status: in-progress
 - source_type: macos
   source_id: '414781829'
   brief_slug: keeper-password-manager
@@ -168,4 +159,53 @@ links:
   corroboration_source: https://www.keepersecurity.com/download.html
   corroboration_party: first-party
   scope_note: The vendor links this exact Mac App Store identity, but the Mac bundle process and image path have not been reviewed for this brief; this chart remains in progress.
+  status: in-progress
+- source_type: windows
+  source_id: 9P4MJ8WVKBJK
+  brief_slug: cewe-fotowelt
+  identity_source: https://www.microsoft.com/de-de/p/cewe-fotowelt-bestellsoftware/9p4mj8wvkbjk
+  corroboration_source: https://www.microsoft.com/de-de/p/cewe-fotowelt-bestellsoftware/9p4mj8wvkbjk
+  corroboration_party: third-party
+  scope_note: Exact Store product identity and package family CEWE.cewefotowelt_3058hcgh00656 verified. Only conventional
+    installer image/path were sourced; leave chart in progress until the Store image is observed.
+  status: in-progress
+- source_type: windows
+  source_id: 9NCLGCQT5PG2
+  brief_slug: arcgis-earth
+  identity_source: https://www.microsoft.com/en-us/p/arcgis-earth/9nclgcqt5pg2
+  corroboration_source: https://community.esri.com/nl/discussion/1570407/whats-new-in-arcgis-earth-december-2024
+  corroboration_party: first-party
+  scope_note: Esri links this exact Store ID to ArcGIS Earth Desktop for Windows. ArcGISEarth.exe and C:\Program
+    Files\ArcGIS paths were sourced from MSI installations of the same product; the Store MSIX executable and package
+    root were not directly sampled. This is an identity-only association; keep the ranked Store chart in progress.
+  status: in-progress
+- source_type: windows
+  source_id: 9NQ3HDB99VBF
+  brief_slug: samsung-update
+  identity_source: https://www.microsoft.com/en-us/p/samsung-update/9nq3hdb99vbf
+  corroboration_source: https://www.microsoft.com/en-us/p/samsung-update/9nq3hdb99vbf
+  corroboration_party: third-party
+  scope_note: Exact ranked Store package family SAMSUNGELECTRONICSCO.LTD.SamsungUpdate_3c1yjt4zspk6g is observed
+    in a user inventory, but the active SUService.exe and SUUserModeWorker.exe paths are installed separately and
+    no Store image path was sampled. Leave chart in progress.
+  status: in-progress
+- source_type: macos
+  source_id: '1327661892'
+  brief_slug: xmind
+  identity_source: https://apps.apple.com/us/app/xmind-ai-mind-map/id1327661892
+  corroboration_source: https://xmind.com/help/recover-deleted-corrupted-local-files-macos
+  corroboration_party: first-party
+  scope_note: Xmind documents the Mac App Store distribution and its separate net.xmind.vana.app data container.
+    The reviewed process and /Applications/Xmind.app path are from a 26.05 direct-download installation, not the
+    Store build; no Store-specific executable image was sampled. Keep the ranked chart in progress.
+  status: in-progress
+- source_type: macos
+  source_id: '1321448290'
+  brief_slug: cewe-fotowelt
+  identity_source: https://apps.apple.com/de/app/cewe-fotowelt/id1321448290
+  corroboration_source: https://apps.apple.com/de/app/cewe-fotowelt/id1321448290
+  corroboration_party: third-party
+  scope_note: Exact Mac App Store CEWE Fotowelt from CEWE Stiftung & Co. KGaA. The linked brief documents this product,
+    but its Mac bundle executable/path remain unreviewed; Windows conventional installer indicators do not establish
+    Mac package presence.
   status: in-progress

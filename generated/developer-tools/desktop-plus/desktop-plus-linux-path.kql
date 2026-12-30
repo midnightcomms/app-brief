@@ -1,0 +1,7 @@
+// Application: Desktop Plus
+// Category: developer-tools
+// Purpose: presence hunting, not a maliciousness verdict
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("desktop-plus") and (FolderPath startswith "/app/desktop-plus/desktop-plus")
+| project Timestamp, DeviceName, FileName, FolderPath, SHA1

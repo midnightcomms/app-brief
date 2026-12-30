@@ -1,0 +1,24 @@
+title: Yubico Authenticator Process Network Activity
+id: 4caae348-64fc-50e8-a7f7-1b37da7b9c66
+description: Finds network connections by Windows processes associated with Yubico
+  Authenticator; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.processchecker.com/file/Authenticator.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \authenticator.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\YubicoAB.YubicoAuthenticator_
+  condition: selection_name and selection_path

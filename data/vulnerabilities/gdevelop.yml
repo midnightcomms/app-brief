@@ -1,0 +1,18 @@
+cpe:
+  status: not-found
+  identifiers: []
+  source: https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=GDevelop
+  scope_note: No exact GDevelop desktop CPE was returned; the product-specific CVE is recorded from a direct CNA advisory instead.
+cves:
+- id: CVE-2026-112303
+  published_utc: '2026-10-19'
+  summary: A crafted project resource URL can disclose the gd_resource cloud cookie to an attacker-controlled host in desktop versions through 5.6.284.
+  score: 5.3
+  score_version: '4.0'
+  severity: MEDIUM
+  evidence_url: https://www.vulncheck.com/advisories/gdevelop-through-5.6.284-cookie-leak-via-localfiledownloader-resource-urls
+  scope_note: VulnCheck CNA advisory for GDevelop desktop through 5.6.284; the ranked Store build version is unverified.
+  nvd_indexed: true
+checked_utc: '2026-12-29T23:32:00Z'
+window_start_utc: '2026-06-29'
+cve_basis: cna-advisory

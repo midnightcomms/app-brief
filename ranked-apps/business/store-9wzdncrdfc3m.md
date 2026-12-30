@@ -8,8 +8,9 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9WZDNCRDFC3M?market=US&languages=en-US
-updated_utc: '2026-12-23T16:35:06Z'
-status: in-progress
+updated_utc: '2026-12-29T23:56:36Z'
+status: completed
+research_brief: project-plan-365
 store_id: 9WZDNCRDFC3M
 ---
 
@@ -34,5 +35,5 @@ France | 609 | [Microsoft Store PC chart](https://www.microsoft.com/fr-fr/store/
 
 ## Status
 
-**In progress.**
-This is a source-linked desktop chart card. Product ownership beyond the store publisher display name, founding year, country of origin, signing names, process names, folders, network destinations, CPE/CVEs, and threat intelligence have not been reviewed for this product. No Sigma, Defender KQL, or LogScale template is published for this card. A chart or collection position is a popularity signal, not evidence of use on a specific endpoint or in a workplace.
+**Completed.**
+A product-specific [researched brief](https://midnightcomms.github.io/app-brief/apps/project-plan-365/index.html) contains sourced Windows process and path observations, company and TPRM context, signing review, CPE/CVE review, and validated detection downloads. Exact Windows Store package 05980FDA.ProjectPlan365\_nmsmjdffts02y. Vendor documents ProjectPlan.exe and third-party installed-file report observes that executable inside its WindowsApps package at version 21.42.1126.0 x86. Require package-path guard; recheck current version and signature. Mac and direct MSI channels are separate. The chart position is a popularity signal, not evidence of use on a particular endpoint.

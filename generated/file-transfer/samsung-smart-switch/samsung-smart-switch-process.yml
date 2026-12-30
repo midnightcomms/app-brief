@@ -1,0 +1,24 @@
+title: Samsung Smart Switch Application Process Presence
+id: 6c5673c0-73da-56f9-8e25-bdb4410bdf62
+description: Finds Windows processes associated with Samsung Smart Switch for application
+  inventory and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://www.advanceduninstaller.com/Smart-Switch-6dc852a3809394f3b46427b8d70877d7-application.htm
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \SmartSwitchPC.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files (x86)\Samsung\Smart Switch PC\SmartSwitchPC.exe
+  condition: selection_name and selection_path

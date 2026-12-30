@@ -1,0 +1,24 @@
+title: Focus To-Do Application Process Presence
+id: d004c386-7f88-567b-b519-91204ff2bdde
+description: Finds Windows processes associated with Focus To-Do for application inventory
+  and threat hunting.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://processchecker.com/file/FocusToDo.exe.html
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \FocusToDo.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\52299SuperElement.119436511DDC8_
+  condition: selection_name and selection_path

@@ -1,0 +1,25 @@
+title: Arduino IDE Process Network Activity
+id: ad5bb224-992d-5b18-ada5-41b6545594ce
+description: Finds network connections by Windows processes associated with Arduino
+  IDE; review destinations and signer before attribution.
+status: experimental
+author: AppBrief
+date: '2026-12-29'
+references:
+- https://forum.arduino.cc/t/arduino-ide-version-1-8-11-hangs-upon-adding-a-zip-library/634270
+falsepositives:
+- Authorized installation or use; verify against the organization's approved software
+  inventory.
+level: informational
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_name:
+    Image|endswith:
+    - \arduino.exe
+    - \arduino_debug.exe
+  selection_path:
+    Image|startswith:
+    - C:\Program Files\WindowsApps\ArduinoLLC.ArduinoIDE_
+  condition: selection_name and selection_path

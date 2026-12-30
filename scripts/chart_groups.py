@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -31,12 +31,8 @@ FIRST_PARTY_HOSTS = {
     "planner-5d": ("planner5d.com",),
     "myfaba-desktop": ("myfaba.it", "myfaba.com"),
     "scratch": ("scratchfoundation.org",),
-    "thunderbird-esr": ("support.mozilla.org",),
     "vpn-super-unlimited": ("vpnproxymaster.app",),
 }
-# Thunderbird also publishes its website configuration in this exact GitHub
-# repository. Do not treat every repository on github.com as first-party.
-FIRST_PARTY_REPOS = {"thunderbird-esr": ("github.com", "thunderbird", "thunderbird-website")}
 
 
 class _UniqueKeyLoader(yaml.SafeLoader):
@@ -75,16 +71,8 @@ def _first_party_url(value: object, group_slug: str) -> bool:
         return False
     parsed = urlsplit(value)
     host = parsed.hostname.lower()
-    if any(host == allowed or host.endswith("." + allowed)
-           for allowed in FIRST_PARTY_HOSTS.get(group_slug, ())):
-        return True
-    repo = FIRST_PARTY_REPOS.get(group_slug)
-    if not repo or host != repo[0]:
-        return False
-    parts = [unquote(part) for part in parsed.path.split("/") if part]
-    return (len(parts) >= 3 and parts[:2] == list(repo[1:])
-            and all(part not in {".", ".."} and "/" not in part and "\\" not in part
-                    for part in parts))
+    return any(host == allowed or host.endswith("." + allowed)
+               for allowed in FIRST_PARTY_HOSTS.get(group_slug, ()))
 
 
 def _nonempty(value: object) -> bool:
