@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/com.github.Matoking.protontricks
-updated_utc: '2026-12-28T20:12:21Z'
+updated_utc: '2027-01-01T17:20:41Z'
 status: completed
 research_brief: protontricks
 app_id: com.github.Matoking.protontricks
@@ -23,7 +23,7 @@ app_id: com.github.Matoking.protontricks
 - **Store product ID:** `com.github.Matoking.protontricks`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/com.github.Matoking.protontricks) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/com.github.Matoking.protontricks)
-- **Collection snapshot:** 2026-12-28T20:12:21Z UTC
+- **Collection snapshot:** 2027-01-01T17:20:41Z UTC
 
 ## Popularity signal
 

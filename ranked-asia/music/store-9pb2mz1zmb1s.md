@@ -9,9 +9,9 @@ supported_os:
 - Windows
 platform_evidence: Windows.Desktop
 platform_evidence_url: https://displaycatalog.mp.microsoft.com/v7.0/products/9PB2MZ1ZMB1S?market=JP&languages=en-US
-updated_utc: '2026-12-23T16:35:06Z'
+updated_utc: '2027-01-01T17:20:41Z'
 status: completed
-asia_position: 13
+asia_position: 20
 research_brief: itunes-windows
 ---
 
@@ -19,24 +19,24 @@ research_brief: itunes-windows
 
 ## Application identity
 
-- **Asia cohort position:** 13 of 50. This is a selection order, not a regional market-share rank.
+- **Asia cohort position:** 20 of 50. This is a selection order, not a regional market-share rank.
 - **Publisher display name:** Apple Inc. ([product metadata](https://displaycatalog.mp.microsoft.com/v7.0/products/9PB2MZ1ZMB1S?market=JP&languages=en-US); official store source for chart and package identity)
 - **Store category:** Music
 - **Store product ID:** `9PB2MZ1ZMB1S`
 - **Supported OS:** Windows ([product-specific platform evidence](https://displaycatalog.mp.microsoft.com/v7.0/products/9PB2MZ1ZMB1S?market=JP&languages=en-US); Windows.Desktop).
 - **Product listing:** [Microsoft Store](https://www.microsoft.com/ja-jp/p/itunes/9pb2mz1zmb1s)
-- **Chart snapshot:** 2026-12-23T16:35:06Z UTC
+- **Chart snapshot:** 2027-01-01T17:20:41Z UTC
 
 ## Asian market chart positions
 
 Market | Top Free desktop apps | Chart source
 --- | ---: | ---
-Japan | 3 | [Official Windows chart](https://www.microsoft.com/ja-jp/store/top-free/apps/pc)
-South Korea | 28 | [Official Windows chart](https://www.microsoft.com/ko-kr/store/top-free/apps/pc)
-India | 20 | [Official Windows chart](https://www.microsoft.com/en-in/store/top-free/apps/pc)
-Singapore | 5 | [Official Windows chart](https://www.microsoft.com/en-sg/store/top-free/apps/pc)
-Taiwan | 4 | [Official Windows chart](https://www.microsoft.com/zh-tw/store/top-free/apps/pc)
-Hong Kong | 8 | [Official Windows chart](https://www.microsoft.com/zh-hk/store/top-free/apps/pc)
+Japan | 6 | [Official Windows chart](https://www.microsoft.com/ja-jp/store/top-free/apps/pc)
+South Korea | 40 | [Official Windows chart](https://www.microsoft.com/ko-kr/store/top-free/apps/pc)
+India | 34 | [Official Windows chart](https://www.microsoft.com/en-in/store/top-free/apps/pc)
+Singapore | 11 | [Official Windows chart](https://www.microsoft.com/en-sg/store/top-free/apps/pc)
+Taiwan | 6 | [Official Windows chart](https://www.microsoft.com/zh-tw/store/top-free/apps/pc)
+Hong Kong | 15 | [Official Windows chart](https://www.microsoft.com/zh-hk/store/top-free/apps/pc)
 
 ## Status
 

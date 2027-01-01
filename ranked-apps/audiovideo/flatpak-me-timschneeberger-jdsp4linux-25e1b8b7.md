@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/me.timschneeberger.jdsp4linux
-updated_utc: '2026-12-28T20:12:21Z'
+updated_utc: '2027-01-01T17:20:41Z'
 status: completed
 research_brief: jamesdsp
 app_id: me.timschneeberger.jdsp4linux
@@ -23,11 +23,11 @@ app_id: me.timschneeberger.jdsp4linux
 - **Store product ID:** `me.timschneeberger.jdsp4linux`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/me.timschneeberger.jdsp4linux) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/me.timschneeberger.jdsp4linux)
-- **Collection snapshot:** 2026-12-28T20:12:21Z UTC
+- **Collection snapshot:** 2027-01-01T17:20:41Z UTC
 
 ## Popularity signal
 
-Position 246 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 242 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

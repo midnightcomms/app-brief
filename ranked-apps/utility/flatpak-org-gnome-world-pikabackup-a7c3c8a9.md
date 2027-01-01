@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/org.gnome.World.PikaBackup
-updated_utc: '2026-12-28T20:12:21Z'
+updated_utc: '2027-01-01T17:20:41Z'
 status: completed
 research_brief: pika-backup
 app_id: org.gnome.World.PikaBackup
@@ -23,11 +23,11 @@ app_id: org.gnome.World.PikaBackup
 - **Store product ID:** `org.gnome.World.PikaBackup`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/org.gnome.World.PikaBackup) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/org.gnome.World.PikaBackup)
-- **Collection snapshot:** 2026-12-28T20:12:21Z UTC
+- **Collection snapshot:** 2027-01-01T17:20:41Z UTC
 
 ## Popularity signal
 
-Position 201 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 198 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

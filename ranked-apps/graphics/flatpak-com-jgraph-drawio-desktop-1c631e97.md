@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/com.jgraph.drawio.desktop
-updated_utc: '2026-12-28T20:12:21Z'
+updated_utc: '2027-01-01T17:20:41Z'
 status: completed
 research_brief: draw-io-diagrams
 app_id: com.jgraph.drawio.desktop
@@ -23,11 +23,11 @@ app_id: com.jgraph.drawio.desktop
 - **Store product ID:** `com.jgraph.drawio.desktop`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/com.jgraph.drawio.desktop) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/com.jgraph.drawio.desktop)
-- **Collection snapshot:** 2026-12-28T20:12:21Z UTC
+- **Collection snapshot:** 2027-01-01T17:20:41Z UTC
 
 ## Popularity signal
 
-Position 230 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 234 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

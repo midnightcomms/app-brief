@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/org.mozilla.thunderbird_esr
-updated_utc: '2026-12-28T20:12:21Z'
+updated_utc: '2027-01-01T17:20:41Z'
 status: in-progress
 app_id: org.mozilla.thunderbird_esr
 ---
@@ -22,11 +22,11 @@ app_id: org.mozilla.thunderbird_esr
 - **Store product ID:** `org.mozilla.thunderbird_esr`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/org.mozilla.thunderbird_esr) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/org.mozilla.thunderbird_esr)
-- **Collection snapshot:** 2026-12-28T20:12:21Z UTC
+- **Collection snapshot:** 2027-01-01T17:20:41Z UTC
 
 ## Popularity signal
 
-Position 85 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 84 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

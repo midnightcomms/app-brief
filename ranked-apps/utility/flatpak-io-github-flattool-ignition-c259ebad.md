@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/io.github.flattool.Ignition
-updated_utc: '2026-12-28T20:12:21Z'
+updated_utc: '2027-01-01T17:20:41Z'
 status: completed
 research_brief: ignition
 app_id: io.github.flattool.Ignition
@@ -23,11 +23,11 @@ app_id: io.github.flattool.Ignition
 - **Store product ID:** `io.github.flattool.Ignition`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/io.github.flattool.Ignition) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/io.github.flattool.Ignition)
-- **Collection snapshot:** 2026-12-28T20:12:21Z UTC
+- **Collection snapshot:** 2027-01-01T17:20:41Z UTC
 
 ## Popularity signal
 
-Position 187 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 183 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/com.naps2.Naps2
-updated_utc: '2026-12-29T23:35:50Z'
+updated_utc: '2027-01-01T17:20:41Z'
 status: completed
 research_brief: naps2
 app_id: com.naps2.Naps2
@@ -23,11 +23,11 @@ app_id: com.naps2.Naps2
 - **Store product ID:** `com.naps2.Naps2`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/com.naps2.Naps2) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/com.naps2.Naps2)
-- **Collection snapshot:** 2026-12-28T20:12:21Z UTC
+- **Collection snapshot:** 2027-01-01T17:20:41Z UTC
 
 ## Popularity signal
 
-Position 229 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
+Position 230 in the global [Flathub popular collection](https://flathub.org/api/v2/collection/popular). This is not a country-specific rank.
 
 ## Status
 

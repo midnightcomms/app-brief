@@ -8,7 +8,7 @@ supported_os:
 - Linux
 platform_evidence: flatpak-desktop
 platform_evidence_url: https://flathub.org/api/v2/appstream/io.gitlab.secu_design.usb-imager
-updated_utc: '2026-12-28T20:12:21Z'
+updated_utc: '2027-01-01T17:20:41Z'
 status: completed
 research_brief: usb-imager
 app_id: io.gitlab.secu_design.usb-imager
@@ -23,7 +23,7 @@ app_id: io.gitlab.secu_design.usb-imager
 - **Store product ID:** `io.gitlab.secu_design.usb-imager`
 - **Supported OS:** Linux desktop. [Flathub AppStream](https://flathub.org/api/v2/appstream/io.gitlab.secu_design.usb-imager) lists a desktop Flatpak application bundle.
 - **Product listing:** [Flathub](https://flathub.org/apps/io.gitlab.secu_design.usb-imager)
-- **Collection snapshot:** 2026-12-28T20:12:21Z UTC
+- **Collection snapshot:** 2027-01-01T17:20:41Z UTC
 
 ## Popularity signal
 
